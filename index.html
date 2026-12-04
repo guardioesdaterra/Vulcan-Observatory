@@ -155,6 +155,26 @@ footer p{max-width:72ch;line-height:1.6;margin-bottom:1.6vh;font-size:.95rem}
 .qtools{display:flex;flex-wrap:wrap;gap:2vh 2vw;align-items:center;margin:4vh 0 2vh}.qtools input{border:2px solid #000;background:#fff;color:#000;padding:1.2vh 1rem;font-size:1rem;min-width:min(100%,22rem);font-family:inherit}.qtools .chips{margin:0}.qall{all:unset;cursor:pointer;border-bottom:1px solid #000;margin-left:auto}
 .qi{border-top:2px solid #000}.qi:last-child{border-bottom:2px solid #000}.qi summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.5rem 1fr 2rem;gap:1rem;padding:2.2vh 0;align-items:baseline}.qi summary::-webkit-details-marker{display:none}.qi summary b{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.3rem,2.3vw,2.3rem);line-height:1.1}.qi summary i{font-style:normal;font-size:1.8rem;text-align:right;transition:transform .3s}.qi[open] summary i{transform:rotate(45deg)}.qa{padding:0 0 3vh 4.5rem;max-width:80ch;line-height:1.55;font-size:1.05rem}.qa p{margin-bottom:1.2vh}.qa ul{margin:0 0 1.4vh 1.2rem}.qa li{margin:.5vh 0}.qa h5{font:inherit;font-weight:700;margin:2vh 0 .6vh}.qa mark{background:#000;color:#fff}.qa table{border-collapse:collapse;width:100%;font-size:.95rem}.qa td{border-top:1px solid #000;padding:.7vh .6rem .7vh 0}.qa .note{border:1px solid #000;padding:1vh 1rem;font-size:.9rem}.qa a{text-decoration:underline}
 @media(max-width:900px){.sp{grid-template-columns:1fr}.wl div{grid-template-columns:1fr}.qa{padding-left:0}.stats[style]{grid-template-columns:1fr 1fr!important}.hb{grid-template-columns:1fr}}
+
+/* mobile + touch polish */
+@supports (height:100svh){@media(max-width:900px){section{min-height:100svh}}}
+@media(max-width:900px){
+nav{left:1vw;right:1vw;top:max(1vh,env(safe-area-inset-top));gap:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 .2rem}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:.8rem .7rem;min-height:44px;display:inline-flex;align-items:center;flex:none;white-space:nowrap}
+.ach{grid-template-columns:2.6rem 1fr 1.6rem;gap:.6rem;min-height:44px}
+.acp p{padding-left:3.2rem}
+.qi summary{grid-template-columns:2.4rem 1fr 1.6rem;gap:.6rem;min-height:44px}
+.tb{min-height:44px;display:inline-flex;align-items:center;padding:1.2vh 4vw}
+.hs{width:34px;height:34px}
+.chips button{box-sizing:border-box;padding:.4rem .9rem;min-height:40px;display:inline-flex;align-items:center}
+.aclose{padding:.6rem .8rem;right:2vw}
+.spl button{min-height:44px;display:flex;align-items:center}
+.mos{grid-auto-rows:18vh}.gal img{height:22vh}
+.btn{max-width:100%}
+.info p{min-height:0}
+}
+@media(max-width:480px){.hb{font-size:.85rem}.fb button b{font-size:1.1rem}.acontent p{font-size:1rem}.mono{letter-spacing:.14em}}
 </style></head><body>
 <div id="bar"></div><div id="cur"></div><div id="dot"></div><canvas id="trail"></canvas>
 <nav class="mono"><a href="#crew">Crew</a><a href="#state">Now</a><a href="#data">Data</a><a href="#qa">Q&amp;A</a><a href="#context">Context</a><a href="#land">Land</a><a href="#axes">Axes</a><a href="#demands">Demands</a><a href="#allies">Allies</a><a href="#watch">Watch</a><a href="#map">Map</a><a href="#join">Join</a></nav>
