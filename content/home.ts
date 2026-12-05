@@ -36,3 +36,4 @@ export const LAYERS = [
   { n: '04', y: 'Fauna e flora', t: 'Registros públicos de espécies da região, de fontes abertas de biodiversidade.', img: 'tree-climb', to: '/explorar' },
   { n: '05', y: 'Ciência', t: 'Geologia, relevo 3D, isóbasas e terras raras: as figuras que explicam a caldeira.', img: 'fig-dem-3d', to: '/fontes' }
 ]
+export const HERO_IMG = 'rara-e-a-nossa'

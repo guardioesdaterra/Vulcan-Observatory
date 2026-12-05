@@ -187,5 +187,17 @@ export const EN: Record<string, string> = {
  "que ainda": "that still",
  "fala": "speaks",
  "Vulcão que ainda fala": "Volcano that still speaks",
- "A gente vive de água, não de minério": "We live on water, not on ore"
+ "A gente vive de água, não de minério": "We live on water, not on ore",
+ "Buscar por autor ou tag": "Search by author or tag",
+ "Todas as cidades": "All cities",
+ "Todas as tags": "All tags",
+ "posts": "posts",
+ "O Instagram bloqueou o player incorporado (bloqueador de privacidade?). Os links abrem no Instagram.": "Instagram blocked the embedded player (privacy blocker?). The links open on Instagram.",
+ "Mostrar mais": "Show more",
+ "Fonte": "Source",
+ "Ver post": "See post",
+ "no Instagram": "on Instagram",
+ "Posts de coletivos": "Posts from collectives",
+ "Posts públicos do Instagram, incorporados pelo player oficial a partir de links curados. Sem raspagem.": "Public Instagram posts, embedded with the official player from curated links. No scraping.",
+ "Pessoa com cartaz “Água não é minério” em ato": "Person holding a sign reading “Water is not ore” at a rally"
 }

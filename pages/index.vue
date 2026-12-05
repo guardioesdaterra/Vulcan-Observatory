@@ -18,7 +18,7 @@
         <span class="mask-line"><span class="hl o">{{ t(`que ainda`) }}</span></span>
         <span class="mask-line"><span class="hl">{{ t(`fala`) }}</span></span>
       </h1>
-      <div ref="photo" class="hero-photo"><img :src="img('ceremony-lake')" :alt="t(`Cerimônia à beira da represa, com pessoas ao redor`)" width="1800" height="1200" fetchpriority="high" /></div>
+      <div ref="photo" class="hero-photo"><img :src="img(HERO_IMG)" :alt="t(`Pessoa com cartaz “Água não é minério” em ato`)" width="1800" height="1200" fetchpriority="high" /></div>
       <div class="hero-foot">
         <p class="hero-p">{{ t(`Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.`) }}</p>
         <a href="#diretorio" class="btn lava" data-cursor="ver">{{ t(`Ver o diretório`) }} <span>↓</span></a><a :href="legacyUrl" class="btn line" data-cursor="html">{{ t(`Página original`) }} <span>↗</span></a>
@@ -106,6 +106,11 @@
       </ul>
       <p class="mono dir-c">{{ filtered.length }} {{ t('de') }} {{ agents.length }} {{ t('registros públicos. Fonte: Mapa Cultura Viva e Floresta Ativista, atualizados pela coleta diária.') }}</p>
       <button v-if="filtered.length > limit" class="btn line" @click="limit += 40">{{ t(`Ver mais`) }}</button>
+      <div v-if="hasIg" class="ig-sec">
+        <h3 class="display ig-h">{{ t(`Posts de coletivos`) }}</h3>
+        <p class="mono mut">{{ t(`Posts públicos do Instagram, incorporados pelo player oficial a partir de links curados. Sem raspagem.`) }}</p>
+        <LazyInstagramGrid />
+      </div>
     </section>
 
     <!-- CANAIS -->
@@ -163,6 +168,8 @@
 <script setup lang="ts">
 const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
 const { t, locale } = useLocale()
+const igData = await useInstagramPosts()
+const hasIg = computed(() => (igData.value?.posts?.length ?? 0) > 0)
 const legacyUrl = useRuntimeConfig().app.baseURL + 'legacy/'
 const CHIP: Record<string, string> = { ambiental: 'ambiental', social: 'social', criminal: 'criminal', comunitario: 'comunitário', camara: 'câmara', prefeitura: 'prefeitura' }
 const labelOf = (k: string) => KIND_LABEL[k] ?? k
@@ -176,7 +183,7 @@ const q = ref(''); const kind = ref(''); const limit = ref(40)
 const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
 const filtered = computed(() => agents.value.filter((a) => (!kind.value || a[5] === kind.value) && (!q.value || a[2].toLowerCase().includes(q.value.toLowerCase()))))
 const shown = computed(() => filtered.value.slice(0, limit.value))
-import { CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
+import { HERO_IMG, CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
 const img = useImg()
 const { isDark } = useTheme()
 const entities = await useEntities()
@@ -333,4 +340,5 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 @media(max-width:700px){.dir-list a{grid-template-columns:1fr}}
 .can-q{display:block;font-size:.9rem;font-weight:400;opacity:.7;margin-top:.2rem}
 .can-t{display:inline-block;margin-left:.8rem;padding:.1rem .6rem;border:2px solid var(--lava);color:var(--lava);border-radius:999px;font-size:.8rem;vertical-align:middle}
+.ig-sec{margin-top:4rem}.ig-h{font-size:clamp(2rem,5vw,4rem);margin:0 0 .5rem}
 </style>
