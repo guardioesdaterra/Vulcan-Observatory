@@ -2,6 +2,7 @@
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs'
 import { collectOsm } from './collect-osm.mjs'
 import { collectRss } from './collect-rss.mjs'
+import { collectEg } from './collect-eg.mjs'
 
 mkdirSync('public/data', { recursive: true })
 const prev = existsSync('public/data/entities.json') ? JSON.parse(readFileSync('public/data/entities.json', 'utf8')).entities : []
@@ -10,6 +11,15 @@ let osm = [], rss = []
 try { osm = await collectOsm(); health.push({ id: 'osm', name: 'OpenStreetMap (Overpass)', url: 'https://www.openstreetmap.org', kind: 'mapa aberto', status: 'ok', items: osm.length }) }
 catch (e) { osm = prev.filter((x) => x.id.startsWith('osm-')); health.push({ id: 'osm', name: 'OpenStreetMap (Overpass)', url: 'https://www.openstreetmap.org', kind: 'mapa aberto', status: 'falhou, mantendo dados anteriores', items: osm.length, note: String(e.message ?? e) }) }
 const r = await collectRss(); rss = r.items; health.push(...r.health)
+// EG-Maps datasets: on failure the previous files stay as they are.
+try {
+  const eg = await collectEg()
+  writeFileSync('public/data/eg-agents.json', JSON.stringify(eg.agents))
+  writeFileSync('public/data/eg-claims.geojson', JSON.stringify(eg.claims))
+  writeFileSync('public/data/eg-protected.geojson', JSON.stringify(eg.protectedAreas))
+  writeFileSync('public/data/eg-summary.json', JSON.stringify(eg.summary))
+  health.push({ id: 'eg-maps', name: 'EG-Maps (Mapa Cultura, Floresta Ativista, ANM)', url: 'https://guardioesdaterra.github.io/EG-Maps/vulcan-observatory/', kind: 'dados da organização', status: 'ok', items: eg.agents.length + eg.claims.features.length })
+} catch (e) { health.push({ id: 'eg-maps', name: 'EG-Maps (Mapa Cultura, Floresta Ativista, ANM)', url: 'https://guardioesdaterra.github.io/EG-Maps/vulcan-observatory/', kind: 'dados da organização', status: 'falhou, mantendo dados anteriores', items: 0, note: String(e.message ?? e) }) }
 // Keep older headlines of a feed that failed today.
 const failed = new Set(r.health.filter((h) => h.status === 'falhou').map((h) => h.name))
 rss.push(...prev.filter((x) => x.type === 'noticia' && failed.has(x.source.name)))

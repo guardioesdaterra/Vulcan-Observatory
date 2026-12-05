@@ -1,0 +1,32 @@
+{
+  "note": "Official or press links found per city on 2026-12-05. Status says what each link is. Artists are not parsed yet. Águas da Prata and São João da Boa Vista are in São Paulo state, the rest in Minas Gerais.",
+  "cities": {
+    "Caldas": [
+      { "status": "news: 33 projetos contemplados, termos assinados", "url": "https://jornalpanoramaminas.com.br/caldas-assina-termos-de-execucao-de-33-projetos-culturais-contemplados-pela-politica-nacional-aldir-blanc/" }
+    ],
+    "Poços de Caldas": [
+      { "status": "official: resultado preliminar da habilitação (edital de oportunidades)", "url": "https://pocosdecaldas.mg.gov.br/noticias/secult-republica-resultado-preliminar-da-etapa-de-habilitacao-do-edital-de-oportunidades-da-politica-nacional-aldir-blanc/" },
+      { "status": "official: resultados preliminares dos editais especiais", "url": "https://pocosdecaldas.mg.gov.br/noticias/publicados-os-resultados-preliminares-dos-editais-especiais-da-politica-nacional-aldir-blanc/" }
+    ],
+    "Águas da Prata": [
+      { "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)", "url": "https://falasaojoao.com.br/aguas-da-prata-edital-cultural-pnab-2026" },
+      { "status": "official: escuta PNAB (prefeitura SP)", "url": "https://www.aguasdaprata.sp.gov.br/noticia/6078/prefeitura-de-aguas-da-prata-realiza-escuta-sobre-pnab-2025/" }
+    ],
+    "Andradas": [
+      { "status": "official: editais PNAB Andradas, resultado preliminar", "url": "https://www.andradas.mg.gov.br/pagina/54/editais-pnab-andradas/sub-pagina/51/" },
+      { "status": "official: PNAB ciclo 2", "url": "https://www.andradas.mg.gov.br/pagina/54/editais-pnab-andradas/sub-pagina/100/" }
+    ],
+    "Santa Rita de Caldas": [
+      { "status": "official: escuta pública Lei Aldir Blanc", "url": "https://prefeiturasrc.mg.gov.br/noticia/2277/escuta-publica-sobre-a-lei-aldir-blanc/" },
+      { "status": "press: edital lançado (Oct 2025)", "url": "https://jornalpanoramaminas.com.br/santa-rita-de-caldas-lanca-edital-da-politica-aldir-blanc-para-fomentar-a-cultura-local/" }
+    ],
+    "São João da Boa Vista": [
+      { "status": "official: chamada pública 001/26", "url": "https://www.saojoao.sp.gov.br/documentos-da-cultura/editais/chamada-publica-n-00126" },
+      { "status": "official: chamada pública 003/26", "url": "https://www.saojoao.sp.gov.br/documentos-da-cultura/editais/chamada-publica-n-00326-" }
+    ],
+    "Ibitiura de Minas": [
+      { "status": "official: página Lei Paulo Gustavo e Aldir Blanc", "url": "http://www.ibitiurademinas.mg.gov.br/pagina/20/lei-paulo-gustavo-lei-aldir-blanc" }
+    ]
+  },
+  "state_panel": { "status": "official: SECULT MG painel de resultados PNAB", "url": "https://secult.mg.gov.br/editais/editais-pnab/painel-de-consulta-resultados" }
+}
