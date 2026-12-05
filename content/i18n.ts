@@ -9,7 +9,7 @@ export const EN: Record<string, string> = {
  "Evidência da comunidade": "Community evidence",
  "Planalto Vulcânico": "Volcanic Plateau",
  "Manifesto": "Manifesto",
- "Sob 1.300 metros de altitude, uma caldera colapsada de 33 km guarda as nascentes de sete cidades. Em 2012, uma criança de sete anos entrou numa campanha contra uma mina de bauxita. Hoje a pergunta é outra e maior: terras raras. Este observatório junta o que é público, com fonte e data, para a água ser defendida com evidência.": "At 1,300 meters, a collapsed caldera 33 km wide holds the springs of seven cities. In 2012, a seven-year-old joined a campaign against a bauxite mine. Today the question is different and bigger: rare earths. This observatory gathers what is public, with source and date, so the water can be defended with evidence.",
+ "Sob 1.300 metros de altitude, uma caldera colapsada de 33 km guarda as nascentes de sete cidades. Hoje a pergunta é grande: terras raras. Este observatório junta o que é público, com fonte e data, para a água ser defendida com evidência.": "At 1,300 meters, a collapsed caldera 33 km wide holds the springs of seven cities. Today the question is big: rare earths. This observatory gathers what is public, with source and date, so the water can be defended with evidence.",
  "A caldera": "The caldera",
  "Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)": "SRTM relief in 3D, vertical exaggeration 3.5×. Source: Grohmann, Riccomini and Alves, Computers & Geosciences 33 (2007)",
  "Camadas do vulcão": "Layers of the volcano",

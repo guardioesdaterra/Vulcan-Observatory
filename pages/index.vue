@@ -33,7 +33,7 @@
     <!-- 02 MANIFESTO -->
     <section class="sec manifesto">
       <div class="chap mono"><b>01</b><i /><span>{{ t(`Manifesto`) }}</span></div>
-      <p ref="manifesto" class="man-t">{{ t(`Sob 1.300 metros de altitude, uma caldera colapsada de 33 km guarda as nascentes de sete cidades. Em 2012, uma criança de sete anos entrou numa campanha contra uma mina de bauxita. Hoje a pergunta é outra e maior: terras raras. Este observatório junta o que é público, com fonte e data, para a água ser defendida com evidência.`) }}</p>
+      <p ref="manifesto" class="man-t">{{ t(`Sob 1.300 metros de altitude, uma caldera colapsada de 33 km guarda as nascentes de sete cidades. Hoje a pergunta é grande: terras raras. Este observatório junta o que é público, com fonte e data, para a água ser defendida com evidência.`) }}</p>
     </section>
 
     <!-- 03 DESCENT -->
