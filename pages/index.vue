@@ -7,16 +7,17 @@
         <BitsBeams v-if="isDark" color="#ff2d6f" :opacity="0.35" :speed="0.6" :glow="0.8" background-color="transparent" :mouse-interaction="false" />
       </FxView></div>
       <svg class="caldera" viewBox="0 0 800 800" aria-hidden="true">
-        <g fill="none" stroke="currentColor" stroke-width="1">
-          <circle v-for="r in [380, 300, 220, 140]" :key="r" cx="400" cy="400" :r="r" class="ring" :stroke-opacity="0.35" />
-          <g class="ticks"><line v-for="i in 72" :key="i" x1="400" y1="8" x2="400" :y2="i % 6 === 1 ? 34 : 20" :transform="`rotate(${i * 5} 400 400)`" /></g>
+        <g v-for="(l, i) in STRATA" :key="i" :class="`strata s${i}`">
+          <path :d="l.d" :fill="l.fill" :fill-opacity="l.fo" :stroke="l.stroke" :stroke-opacity="l.so" :stroke-width="l.sw" :stroke-dasharray="l.dash" />
+        </g>
+        <g class="faults" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round">
+          <path v-for="(f, i) in FAULTS" :key="i" :d="f" />
         </g>
       </svg>
       <div class="hero-meta mono"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>21°47′S 46°33′O</span><span>{{ t(`ALT. 1300 M`) }}</span></div>
-      <h1 class="display hero-h" :aria-label="t(`Vulcão que ainda fala`)">
-        <span class="mask-line"><span class="hl">{{ t(`Vulcão`) }}</span></span>
-        <span class="mask-line"><span class="hl o">{{ t(`que ainda`) }}</span></span>
-        <span class="mask-line"><span class="hl">{{ t(`fala`) }}</span></span>
+      <h1 class="display hero-h" aria-label="Vulcan Observatory">
+        <span class="mask-line"><span class="hl">VULCAN</span></span>
+        <span class="mask-line"><span class="hl o">OBSERVATORY</span></span>
       </h1>
       <div ref="photo" class="hero-photo" aria-hidden="false"><img v-for="(n, i) in HERO_LOOP" :key="n" :class="{ on: i === heroIdx }" :src="img(n)" :alt="i === heroIdx ? t(`Fotos reais do território e das pessoas do Planalto`) : ''" width="1800" height="1200" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" /></div>
       <div class="hero-foot">
@@ -183,9 +184,38 @@ const q = ref(''); const kind = ref(''); const limit = ref(40)
 const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
 const filtered = computed(() => agents.value.filter((a) => (!kind.value || a[5] === kind.value) && (!q.value || a[2].toLowerCase().includes(q.value.toLowerCase()))))
 const shown = computed(() => filtered.value.slice(0, limit.value))
-import { HERO_IMG, HERO_LOOP_IMGS, HERO_LOOP_MS, HERO_CIRCLE_START, CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
+import { HERO_IMG, HERO_LOOP_IMGS, HERO_LOOP_MS, HERO_CIRCLE_START, HERO_CIRCLE_MOBILE, CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
 const img = useImg()
 const HERO_LOOP = HERO_LOOP_IMGS
+// Geological crust: irregular concentric strata around the photo, deterministic so server and client match.
+const blob = (r: number, amp: number, k: number, ph: number) => {
+  const pts: string[] = []
+  for (let i = 0; i <= 120; i++) {
+    const a = (i / 120) * Math.PI * 2
+    const w = Math.sin(a * k + ph) * amp + Math.sin(a * (k * 2 + 1) + ph * 2.3) * amp * 0.45 + Math.sin(a * 3 + ph * 0.7) * amp * 0.6
+    pts.push(`${(400 + (r + w) * Math.cos(a)).toFixed(1)} ${(400 + (r + w) * Math.sin(a)).toFixed(1)}`)
+  }
+  return 'M' + pts.join('L') + 'Z'
+}
+const STRATA = [
+  { r: 392, amp: 7, k: 5, ph: 0.4, fill: 'currentColor', fo: 0.04, stroke: 'currentColor', so: 0.3, sw: 1, dash: '2 7' },
+  { r: 352, amp: 9, k: 6, ph: 1.7, fill: 'currentColor', fo: 0.07, stroke: 'currentColor', so: 0.5, sw: 1.4, dash: '' },
+  { r: 308, amp: 10, k: 4, ph: 2.9, fill: 'currentColor', fo: 0.1, stroke: 'currentColor', so: 0.55, sw: 1, dash: '14 5 3 5' },
+  { r: 262, amp: 9, k: 7, ph: 4.1, fill: 'currentColor', fo: 0.14, stroke: 'currentColor', so: 0.6, sw: 1.6, dash: '' },
+  { r: 222, amp: 8, k: 5, ph: 5.3, fill: '#ff3b1d', fo: 0.22, stroke: '#ff3b1d', so: 0.85, sw: 1.2, dash: '3 6' },
+  { r: 188, amp: 7, k: 8, ph: 0.9, fill: '#ff3b1d', fo: 0.5, stroke: '#ffb347', so: 0.9, sw: 2, dash: '' },
+  { r: 150, amp: 5, k: 6, ph: 2.2, fill: '#ff3b1d', fo: 0.95, stroke: '#ffb347', so: 1, sw: 1.5, dash: '' },
+]
+STRATA.forEach((l: any) => { l.d = blob(l.r, l.amp, l.k, l.ph) })
+const FAULTS = Array.from({ length: 9 }, (_, j) => {
+  const a0 = (j / 9) * Math.PI * 2 + 0.3, r0 = 225 + (j % 3) * 20, r1 = 392 - (j % 2) * 30
+  let d = '', n = 5
+  for (let i = 0; i <= n; i++) {
+    const r = r0 + ((r1 - r0) * i) / n, a = a0 + Math.sin(i * 2.1 + j) * 0.05
+    d += `${i ? 'L' : 'M'}${(400 + r * Math.cos(a)).toFixed(1)} ${(400 + r * Math.sin(a)).toFixed(1)}`
+  }
+  return d
+})
 const heroIdx = ref(0)
 let heroTimer: any
 onMounted(() => {
@@ -213,14 +243,16 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
     // Hero intro: big words rise out of masks, rings draw, photo circle appears.
     const intro = gsap.timeline({ delay: sessionStorage.getItem('vo-pre-done') ? 0.1 : 2.4 })
     intro.from('.hero .hl', { yPercent: 115, duration: 1.3, ease: 'power4.out', stagger: 0.12 })
-      .from('.hero .ring', { scale: 0.6, opacity: 0, duration: 1.6, ease: 'expo.out', transformOrigin: '50% 50%', stagger: 0.1 }, 0)
+      .from('.hero .strata', { scale: 0.5, opacity: 0, duration: 1.6, ease: 'expo.out', transformOrigin: '50% 50%', stagger: 0.12 }, 0)
       .from('.hero-photo', { scale: 0.6, opacity: 0, duration: 1.2 }, 0.3)
       .from('.hero-meta span, .hero-foot > *', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8 }, 0.6)
-    gsap.to('.hero .ticks', { rotation: 360, transformOrigin: '50% 50%', duration: 120, repeat: -1, ease: 'none' })
+    gsap.utils.toArray<SVGElement>('.hero .strata').forEach((g, i) => gsap.to(g, { rotation: (i % 2 ? -360 : 360), transformOrigin: '50% 50%', duration: 90 + i * 40, repeat: -1, ease: 'none' }))
+    gsap.to('.hero .faults', { rotation: 360, transformOrigin: '50% 50%', duration: 240, repeat: -1, ease: 'none' })
 
     // Hero scroll: the photo circle opens until it fills the screen, the words drift apart.
+    const mob = window.innerWidth < 700
     const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero.value, start: 'top top', end: '+=140%', scrub: 0.6, pin: true, anticipatePin: 1 } })
-    heroTl.fromTo(photo.value, { clipPath: `circle(${HERO_CIRCLE_START}% at 50% 62%)` }, { clipPath: 'circle(95% at 50% 56%)', ease: 'none' }, 0)
+    heroTl.fromTo(photo.value, { clipPath: `circle(${mob ? HERO_CIRCLE_MOBILE : HERO_CIRCLE_START}% at 50% ${mob ? 40 : 62}%)` }, { clipPath: 'circle(95% at 50% 56%)', ease: 'none' }, 0)
       .to('.hero .hl', { yPercent: (i: number) => (i === 1 ? -20 : 0), scale: 1.12, ease: 'none' }, 0)
       .to('.hero .caldera', { scale: 1.6, opacity: 0, ease: 'none' }, 0)
       .to('.hero-foot', { opacity: 0, y: 60, ease: 'none' }, 0)
@@ -281,13 +313,13 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .o { color:transparent; -webkit-text-stroke:2px var(--ink) } .big { font-size:clamp(3.2rem,11vw,10rem); margin:0 }
 /* hero */
 .hero { position:relative; height:100svh; min-height:640px; overflow:hidden; display:grid; place-items:center; isolation:isolate }
-.caldera { position:absolute; width:min(120vh,110vw); left:50%; top:50%; translate:-50% -50%; color:var(--ink); z-index:0; opacity:.7 }
+.caldera { position:absolute; width:min(130vh,112vw); left:50%; top:62%; translate:-50% -50%; color:var(--ink); z-index:0; opacity:.7 }
 .hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:3 }
-.hero-h { position:relative; z-index:3; font-size:clamp(4.5rem,min(23vw,23vh),26rem); text-align:center; margin:0; mix-blend-mode:difference; color:#fff; pointer-events:none }
-.hero-h .mask-line { padding-top:.06em } .hero-h .o { -webkit-text-stroke-color:#fff }
-.hero-photo { position:absolute; inset:0; z-index:1; clip-path:circle(12.5% at 50% 62%) } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1); opacity:0 } .hero-photo img.on { opacity:1 }
+.hero-h { position:relative; z-index:3; font-size:clamp(4rem,min(17vw,33vh),30rem); text-align:center; margin:0; color:var(--ink); pointer-events:none }
+.hero-h .mask-line { padding:.06em .08em 0 } .hero-h .o { -webkit-text-stroke-color:var(--ink) }
+.hero-photo { position:absolute; inset:0; z-index:1; clip-path:circle(21% at 50% 62%) } @media (max-width:700px) { .hero-photo { clip-path:circle(16% at 50% 40%) } .caldera { top:40% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1); opacity:0 } .hero-photo img.on { opacity:1 }
 .hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
-.hero-p { max-width:34ch; margin:0; font-weight:500; color:#fff; padding:.7rem .9rem; border-radius:12px; background:rgba(8,8,10,.62); backdrop-filter:blur(6px); text-shadow:0 1px 8px rgba(0,0,0,.6) }
+.hero-p { max-width:34ch; margin:0; font-weight:500; color:var(--ink); padding:.7rem .9rem; border-radius:12px; background:color-mix(in srgb,var(--bg) 80%,transparent); backdrop-filter:blur(6px) }
 .scroll-cue { color:#fff; mix-blend-mode:difference }
 .band { background:var(--lava); color:#000; font-size:clamp(2.5rem,7vw,6rem); padding:1rem 0 .7rem; border-block:2px solid #000 } .band i { font-style:normal }
 /* manifesto */
