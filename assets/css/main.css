@@ -61,3 +61,11 @@ html.light body::after { opacity:.08 }
 .chip { border-radius:0 !important }
 .px-corners { position:relative } .px-corners::before, .px-corners::after { content:''; position:absolute; width:14px; height:14px; border:2px solid var(--edge); pointer-events:none }
 .px-corners::before { left:-2px; top:-2px; border-right:0; border-bottom:0 } .px-corners::after { right:-2px; bottom:-2px; border-left:0; border-top:0 }
+/* Mobile header: let the nav wrap under the logo instead of squeezing one row. */
+@media (max-width:700px) {
+  .hdr { flex-wrap:wrap; gap:.45rem .9rem; padding:.8rem 1rem; align-items:flex-start }
+  .nav { flex-wrap:wrap; gap:.5rem .8rem; font-size:.6rem; justify-content:flex-end; max-width:calc(100vw - 9rem) }
+  .nav .orig { display:none }
+  .tsw { padding:1px } .tsw button { padding:.2rem .42rem }
+  .logo { font-size:1.25rem }
+}
