@@ -39,5 +39,5 @@ export const LAYERS = [
 export const HERO_IMG = 'rara-e-a-nossa'
 // Hero loop: ms per photo, and starting radius of the photo circle (% of the viewport diagonal).
 export const HERO_LOOP_MS = 700
-export const HERO_CIRCLE_START = 9
+export const HERO_CIRCLE_START = 12.5
 export const HERO_LOOP_IMGS = ['rara-e-a-nossa', 'cheer-circle', 'ceremony-joy', 'field-sampling', 'smoke-ceremony', 'crew-group', 'tree-climb', 'ceremony-lake']

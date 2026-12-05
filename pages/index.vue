@@ -285,7 +285,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:3 }
 .hero-h { position:relative; z-index:3; font-size:clamp(4.5rem,min(23vw,23vh),26rem); text-align:center; margin:0; mix-blend-mode:difference; color:#fff; pointer-events:none }
 .hero-h .mask-line { padding-top:.06em } .hero-h .o { -webkit-text-stroke-color:#fff }
-.hero-photo { position:absolute; inset:0; z-index:1; clip-path:circle(9% at 50% 62%) } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1); opacity:0 } .hero-photo img.on { opacity:1 }
+.hero-photo { position:absolute; inset:0; z-index:1; clip-path:circle(12.5% at 50% 62%) } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1); opacity:0 } .hero-photo img.on { opacity:1 }
 .hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
 .hero-p { max-width:34ch; margin:0; font-weight:500; color:#fff; padding:.7rem .9rem; border-radius:12px; background:rgba(8,8,10,.62); backdrop-filter:blur(6px); text-shadow:0 1px 8px rgba(0,0,0,.6) }
 .scroll-cue { color:#fff; mix-blend-mode:difference }
