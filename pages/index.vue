@@ -183,14 +183,14 @@ const q = ref(''); const kind = ref(''); const limit = ref(40)
 const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
 const filtered = computed(() => agents.value.filter((a) => (!kind.value || a[5] === kind.value) && (!q.value || a[2].toLowerCase().includes(q.value.toLowerCase()))))
 const shown = computed(() => filtered.value.slice(0, limit.value))
-import { HERO_IMG, HERO_LOOP_IMGS, CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
+import { HERO_IMG, HERO_LOOP_IMGS, HERO_LOOP_MS, HERO_CIRCLE_START, CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
 const img = useImg()
 const HERO_LOOP = HERO_LOOP_IMGS
 const heroIdx = ref(0)
 let heroTimer: any
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  heroTimer = setInterval(() => { heroIdx.value = (heroIdx.value + 1) % HERO_LOOP.length }, 240)
+  heroTimer = setInterval(() => { heroIdx.value = (heroIdx.value + 1) % HERO_LOOP.length }, HERO_LOOP_MS)
 })
 onBeforeUnmount(() => clearInterval(heroTimer))
 const { isDark } = useTheme()
@@ -220,7 +220,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 
     // Hero scroll: the photo circle opens until it fills the screen, the words drift apart.
     const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero.value, start: 'top top', end: '+=140%', scrub: 0.6, pin: true, anticipatePin: 1 } })
-    heroTl.fromTo(photo.value, { clipPath: 'circle(16% at 50% 56%)' }, { clipPath: 'circle(95% at 50% 56%)', ease: 'none' }, 0)
+    heroTl.fromTo(photo.value, { clipPath: `circle(${HERO_CIRCLE_START}% at 50% 62%)` }, { clipPath: 'circle(95% at 50% 56%)', ease: 'none' }, 0)
       .to('.hero .hl', { yPercent: (i: number) => (i === 1 ? -20 : 0), scale: 1.12, ease: 'none' }, 0)
       .to('.hero .caldera', { scale: 1.6, opacity: 0, ease: 'none' }, 0)
       .to('.hero-foot', { opacity: 0, y: 60, ease: 'none' }, 0)
@@ -283,9 +283,9 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .hero { position:relative; height:100svh; min-height:640px; overflow:hidden; display:grid; place-items:center; isolation:isolate }
 .caldera { position:absolute; width:min(120vh,110vw); left:50%; top:50%; translate:-50% -50%; color:var(--ink); z-index:0; opacity:.7 }
 .hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:3 }
-.hero-h { position:relative; z-index:3; font-size:clamp(5rem,23vw,26rem); text-align:center; margin:0; mix-blend-mode:difference; color:#fff; pointer-events:none }
+.hero-h { position:relative; z-index:3; font-size:clamp(4.5rem,min(23vw,23vh),26rem); text-align:center; margin:0; mix-blend-mode:difference; color:#fff; pointer-events:none }
 .hero-h .mask-line { padding-top:.06em } .hero-h .o { -webkit-text-stroke-color:#fff }
-.hero-photo { position:absolute; inset:0; z-index:1; clip-path:circle(16% at 50% 56%) } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1); opacity:0 } .hero-photo img.on { opacity:1 }
+.hero-photo { position:absolute; inset:0; z-index:1; clip-path:circle(9% at 50% 62%) } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1); opacity:0 } .hero-photo img.on { opacity:1 }
 .hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
 .hero-p { max-width:34ch; margin:0; font-weight:500; color:#fff; padding:.7rem .9rem; border-radius:12px; background:rgba(8,8,10,.62); backdrop-filter:blur(6px); text-shadow:0 1px 8px rgba(0,0,0,.6) }
 .scroll-cue { color:#fff; mix-blend-mode:difference }
