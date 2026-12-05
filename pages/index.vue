@@ -5,12 +5,13 @@
       
       <svg class="caldera" viewBox="0 0 800 800" aria-hidden="true">
         <g v-for="(l, i) in STRATA" :key="i" :class="`strata s${i}`">
-          <path :d="l.d" :fill="l.fill" :fill-opacity="l.fo" :stroke="l.stroke" :stroke-opacity="l.so" :stroke-width="l.sw" :stroke-dasharray="l.dash" />
+          <path :d="l.d" :fill="l.fill" :fill-opacity="l.fo" :stroke="l.stroke" :stroke-opacity="l.so" :stroke-width="l.sw" stroke-linejoin="miter" shape-rendering="crispEdges" :stroke-dasharray="l.dash" />
         </g>
-        <g class="faults" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round">
+        <g class="faults" fill="none" stroke="#e8ff2a" stroke-opacity=".8" stroke-width="2.5" stroke-linejoin="miter">
           <path v-for="(f, i) in FAULTS" :key="i" :d="f" />
         </g>
       </svg>
+      <svg class="hero-sprite" viewBox="0 0 30 20" aria-hidden="true" shape-rendering="crispEdges"><rect v-for="(c, i) in SPRITE" :key="i" :x="c.x" :y="c.y" width="1" height="1" :class="c.c" /></svg>
       <div class="hero-meta mono"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>21°47′S 46°33′O</span><span>{{ t(`ALT. 1300 M`) }}</span></div>
       <h1 class="display hero-h" aria-label="Vulcan Observatory">
         <span class="mask-line"><span class="hl">VULCAN</span></span>
@@ -20,7 +21,7 @@
       <div ref="photo" class="hero-photo"><img :src="img(HERO_LOOP_IMGS[0])" :alt="t(`Fotos reais do território e das pessoas do Planalto`)" width="1800" height="1200" fetchpriority="high" /><canvas ref="cvPhoto" /></div>
       <div class="hero-foot">
         <p class="hero-p">{{ t(`Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.`) }}</p>
-        <a href="#diretorio" class="btn lava" data-cursor="ver">{{ t(`Ver o diretório`) }} <span>↓</span></a><a :href="legacyUrl" class="btn line" data-cursor="html">{{ t(`Página original`) }} <span>↗</span></a>
+        <BitsClickSpark spark-color="#e8ff2a" :spark-count="10" shape="dot" :duration="450"><a href="#diretorio" class="btn lava" data-cursor="ver">{{ t(`Ver o diretório`) }} <span>↓</span></a></BitsClickSpark><BitsClickSpark spark-color="#00f0ff" :spark-count="10" shape="dot" :duration="450"><a :href="legacyUrl" class="btn line" data-cursor="html">{{ t(`Página original`) }} <span>↗</span></a></BitsClickSpark>
         <span class="mono scroll-cue">{{ t(`Role ↓`) }}</span>
       </div>
     </section>
@@ -51,23 +52,22 @@
       <div class="d-cap mono">{{ t(`Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)`) }}</div>
     </section>
 
-    <!-- 04 LAYERS (horizontal) -->
-    <section ref="crew" class="crew">
+    <!-- 04 LAYERS: a geological column, stepped like strata -->
+    <section class="gcol">
       <div class="crew-head"><div class="chap mono"><b>03</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div><h2 class="display big">{{ t(`Um vulcão,`) }}<br /><span class="o">{{ t(`cinco camadas`) }}</span></h2></div>
-      <div ref="track" class="crew-track">
-        <article v-for="(p, i) in LAYERS" :key="p.n" class="panel">
-          <div class="p-y display">{{ p.n }}</div>
-          <NuxtLink :to="p.to" class="p-link"><figure class="p-img" :class="'v' + (i % 3)"><img :src="img(p.img)" :alt="t(p.y)" loading="lazy" width="1200" height="800" /></figure></NuxtLink>
-          <h3 class="display p-h">{{ t(p.y) }}</h3>
-          <p class="p-t">{{ t(p.t) }}</p>
-        </article>
-        <article class="panel end"><a href="#diretorio" class="display big end-t" data-cursor="ver">{{ t(`Tudo isso,`) }}<br />{{ t(`aqui embaixo ↓`) }}</a></article>
+      <div class="gcol-col">
+        <NuxtLink v-for="(p, i) in LAYERS" :key="p.n" :to="p.to" class="stratum rv" :style="{ '--sa': STRATA_ACC[i % STRATA_ACC.length] }">
+          <span class="st-n display">{{ p.n }}</span>
+          <figure class="st-img"><img :src="img(p.img)" :alt="t(p.y)" loading="lazy" width="1200" height="800" /></figure>
+          <span class="st-b"><span class="display st-h">{{ t(p.y) }}</span><span class="st-t">{{ t(p.t) }}</span><span class="mono st-go">{{ t(`Abrir camada`) }} →</span></span>
+        </NuxtLink>
       </div>
+      <div class="strata-end"><a href="#diretorio" class="display big end-t" data-cursor="ver">{{ t(`Tudo isso,`) }}<br />{{ t(`aqui embaixo ↓`) }}</a></div>
     </section>
 
     <!-- 05 RUSH -->
     <section class="sec rush">
-      <div class="fx"><FxView><BitsPrismaticBurst :colors="['#ff3b1d', '#ff2d6f', '#ffb000']" :intensity="1.4" :speed="0.4" :light-mode="!isDark" :grain="0.2" mix-blend-mode="screen" /></FxView></div>
+      <div class="fx"><FxView><BitsPixelBurst :colors="['#ff4d1f', '#ff2bd6', '#7b3dff', '#e8ff2a']" :speed="0.8" :light-mode="!isDark" /></FxView></div>
       <div class="chap mono"><b>04</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
       <div class="rush-grid">
         <div class="rush-l">
@@ -81,7 +81,7 @@
           <figure class="r-fig"><img :src="img('fig-rare-earth-map')" :alt="t(`Mapa de processos de terras raras ao redor do planalto, por titular`)" loading="lazy" width="1800" height="1300" /></figure>
         </div>
       </div>
-      <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<span class="o">{{ t(`6 delas aqui`) }}</span></h3>
+      <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<span class="o grad-anim">{{ t(`6 delas aqui`) }}</span></h3>
       <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i" class="rv"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ t(d) }}</p></li></ol>
       <p class="mono mut" style="margin-top:2rem">{{ t(`Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.`) }}</p>
     </section>
@@ -96,6 +96,7 @@
 
     <!-- DIRETORIO -->
     <section id="diretorio" class="dir">
+      <div class="fx"><FxView><BitsPixelStars :light-mode="!isDark" /></FxView></div>
       <div class="chap mono"><b>06</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
       <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><span class="o">{{ t(`e movimentos`) }}</span></h2>
       <div class="dir-bar">
@@ -190,21 +191,30 @@ const HERO_LOOP = HERO_LOOP_IMGS
 // Geological crust: irregular concentric strata around the photo, deterministic so server and client match.
 const blob = (r: number, amp: number, k: number, ph: number) => {
   const pts: string[] = []
-  for (let i = 0; i <= 120; i++) {
-    const a = (i / 120) * Math.PI * 2
+  for (let i = 0; i <= 90; i++) {
+    const a = (i / 90) * Math.PI * 2
     const w = Math.sin(a * k + ph) * amp + Math.sin(a * (k * 2 + 1) + ph * 2.3) * amp * 0.45 + Math.sin(a * 3 + ph * 0.7) * amp * 0.6
-    pts.push(`${(400 + (r + w) * Math.cos(a)).toFixed(1)} ${(400 + (r + w) * Math.sin(a)).toFixed(1)}`)
+    pts.push(`${Math.round((400 + (r + w) * Math.cos(a)) / 10) * 10} ${Math.round((400 + (r + w) * Math.sin(a)) / 10) * 10}`)
   }
   return 'M' + pts.join('L') + 'Z'
 }
+// Pixel-art volcano: outline only (line art), lava in the crater, smoke and sparks that blink in steps.
+const SPRITE = (() => {
+  const out: { x: number; y: number; c: string }[] = []
+  for (let y = 6; y < 19; y++) { const hw = 2 + Math.round((y - 6) * 1.05); out.push({ x: 15 - hw, y, c: 'sp-o' }, { x: 14 + hw, y, c: 'sp-o' }); if (y % 4 === 2 && y > 8) for (let x = 15 - hw + 1; x < 14 + hw; x += 2) out.push({ x, y, c: 'sp-s' }) }
+  for (let x = 0; x < 30; x++) out.push({ x, y: 19, c: 'sp-o' })
+  for (let x = 12; x <= 17; x++) out.push({ x, y: 6, c: x % 2 ? 'sp-y' : 'sp-r' }, { x, y: 7, c: 'sp-r' })
+  ;[[14, 4, 'sp-r b1'], [16, 3, 'sp-y b2'], [12, 3, 'sp-y b3'], [15, 1, 'sp-r b2'], [13, 0, 'sp-m b1'], [17, 5, 'sp-r b3'], [11, 5, 'sp-r b2']].forEach(([x, y, c]) => out.push({ x: x as number, y: y as number, c: c as string }))
+  return out
+})()
 const STRATA = [
-  { r: 392, amp: 7, k: 5, ph: 0.4, fill: 'currentColor', fo: 0.04, stroke: 'currentColor', so: 0.3, sw: 1, dash: '2 7' },
-  { r: 352, amp: 9, k: 6, ph: 1.7, fill: 'currentColor', fo: 0.07, stroke: 'currentColor', so: 0.5, sw: 1.4, dash: '' },
-  { r: 308, amp: 10, k: 4, ph: 2.9, fill: 'currentColor', fo: 0.1, stroke: 'currentColor', so: 0.55, sw: 1, dash: '14 5 3 5' },
-  { r: 262, amp: 9, k: 7, ph: 4.1, fill: 'currentColor', fo: 0.14, stroke: 'currentColor', so: 0.6, sw: 1.6, dash: '' },
-  { r: 222, amp: 8, k: 5, ph: 5.3, fill: '#ff3b1d', fo: 0.22, stroke: '#ff3b1d', so: 0.85, sw: 1.2, dash: '3 6' },
-  { r: 188, amp: 7, k: 8, ph: 0.9, fill: '#ff3b1d', fo: 0.5, stroke: '#ffb347', so: 0.9, sw: 2, dash: '' },
-  { r: 150, amp: 5, k: 6, ph: 2.2, fill: '#ff3b1d', fo: 0.95, stroke: '#ffb347', so: 1, sw: 1.5, dash: '' },
+  { r: 392, amp: 7, k: 5, ph: 0.4, fill: 'none', fo: 0, stroke: 'var(--edge)', so: 0.55, sw: 2, dash: '4 10' },
+  { r: 352, amp: 9, k: 6, ph: 1.7, fill: 'none', fo: 0, stroke: '#7b3dff', so: 0.95, sw: 3, dash: '' },
+  { r: 308, amp: 10, k: 4, ph: 2.9, fill: 'none', fo: 0, stroke: '#ff2bd6', so: 0.95, sw: 3, dash: '' },
+  { r: 262, amp: 9, k: 7, ph: 4.1, fill: 'none', fo: 0, stroke: '#00f0ff', so: 0.95, sw: 3, dash: '18 8' },
+  { r: 222, amp: 8, k: 5, ph: 5.3, fill: '#ff4d1f', fo: 0.12, stroke: '#e8ff2a', so: 0.95, sw: 3, dash: '' },
+  { r: 188, amp: 7, k: 8, ph: 0.9, fill: '#ff4d1f', fo: 0.4, stroke: '#ff4d1f', so: 1, sw: 4, dash: '' },
+  { r: 150, amp: 5, k: 6, ph: 2.2, fill: '#ff4d1f', fo: 0.9, stroke: '#e8ff2a', so: 1, sw: 3, dash: '' },
 ]
 STRATA.forEach((l: any) => { l.d = blob(l.r, l.amp, l.k, l.ph) })
 const FAULTS = Array.from({ length: 9 }, (_, j) => {
@@ -223,7 +233,7 @@ let heroTimer: any
 const heroStart = async () => {
   const frames = await Promise.all(HERO_LOOP_IMGS.map((n) => new Promise<HTMLImageElement>((ok) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => ok(im); im.src = img(n) })))
   const cvs = [cvHalo.value, cvPhoto.value].filter(Boolean) as HTMLCanvasElement[]
-  const size = () => { const k = Math.min(devicePixelRatio || 1, 1.25); cvs.forEach((c) => { c.width = Math.round(c.clientWidth * k); c.height = Math.round(c.clientHeight * k) }) }
+  const size = () => { const k = Math.min(devicePixelRatio || 1, 1.25); cvs.forEach((c) => { const px = c === cvHalo.value ? 1 / 12 : k; c.width = Math.max(8, Math.round(c.clientWidth * px)); c.height = Math.max(8, Math.round(c.clientHeight * px)) }) }
   const draw = (i: number) => {
     const im = frames[i]; if (!im?.naturalWidth) return
     cvs.forEach((c) => { const g = c.getContext('2d')!, r = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r; g.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h) })
@@ -245,7 +255,8 @@ const cityCount = computed(() => entities.value.entities.reduce<Record<string, n
 const news = computed(() => entities.value.entities.filter((e) => e.type === 'noticia' && e.published_at).sort((a, b) => b.published_at!.localeCompare(a.published_at!)).slice(0, 8))
 const figs = ['fig-geology', 'fig-isobase-3d', 'fig-radial', 'fig-charts', 'fig-processos-map', 'fig-dem-3d']
 
-const root = ref<HTMLElement>(), hero = ref<HTMLElement>(), photo = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), descent = ref<HTMLElement>(), crew = ref<HTMLElement>(), track = ref<HTMLElement>()
+const root = ref<HTMLElement>(), hero = ref<HTMLElement>(), photo = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), descent = ref<HTMLElement>()
+const STRATA_ACC = ['#00f0ff', '#ff2bd6', '#e8ff2a', '#7b3dff', '#ff4d1f']
 const mapSec = ref<HTMLElement>(), cities = ref<HTMLElement>(), hoverImg = ref<HTMLElement>(), outro = ref<HTMLElement>()
 const cClaims = ref<HTMLElement>(), cAgents = ref<HTMLElement>(), cProt = ref<HTMLElement>()
 let mapRef: any
@@ -288,13 +299,6 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
       dt.fromTo('.ds' + i, { yPercent: i ? 60 : 0, opacity: i ? 0 : 1 }, { yPercent: 0, opacity: 1, duration: 0.5 }, i ? i - 0.05 : 0)
     })
 
-    // Crew: pinned horizontal story on desktop (the layout stacks on small screens).
-    mm.add('(min-width: 900px)', () => {
-      const dist = () => track.value!.scrollWidth - window.innerWidth
-      gsap.to(track.value, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: crew.value, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } })
-      gsap.utils.toArray<HTMLElement>('.p-img img').forEach((im) => gsap.fromTo(im, { xPercent: -12 }, { xPercent: 12, ease: 'none', scrollTrigger: { trigger: im.parentElement, containerAnimation: gsap.getTweensOf(track.value)[0], start: 'left right', end: 'right left', scrub: true } }))
-    })
-
     // Counters
     const count = (el: HTMLElement | undefined, to: number) => { if (!el) return; const o = { v: 0 }; gsap.to(o, { v: to, duration: 2.2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true }, onUpdate: () => (el.textContent = Math.round(o.v).toLocaleString('pt-BR')) }) }
     watch(() => eg.value?.claims, (n) => { if (n) { count(cClaims.value, n); count(cAgents.value, eg.value?.agents); count(cProt.value, eg.value?.protected_areas); nextTick(() => ScrollTrigger.refresh()) } }, { immediate: true })
@@ -334,8 +338,9 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .caldera { position:absolute; width:min(130vh,112vw); left:50%; top:62%; translate:-50% -50%; color:var(--ink); z-index:0; opacity:.7 }
 .hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:3 }
 .hero-h { position:relative; z-index:3; font-size:clamp(4rem,min(17vw,33vh),30rem); text-align:center; margin:0; color:var(--ink); pointer-events:none }
-.hero-h .mask-line { padding:.06em .08em 0 } .hero-h .o { -webkit-text-stroke-color:var(--ink) }
-.hero-halo { position:absolute; inset:0; z-index:1; clip-path:circle(37% at 50% 62%); filter:grayscale(1) contrast(1.3) brightness(.7); opacity:.5; pointer-events:none } .hero-halo::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 62%, rgba(255,59,29,0) 30%, rgba(255,59,29,.55) 100%); mix-blend-mode:multiply } html.light .hero-halo { filter:grayscale(1) contrast(1.2) brightness(1.05); opacity:.4 }
+.hero-h .mask-line { padding:.06em .14em .14em .04em } .hero-h .hl { text-shadow:.045em .045em 0 var(--edge2) } .hero-h .o { -webkit-text-stroke:3px var(--edge); text-shadow:.04em .04em 0 var(--edge2) }
+.hero-halo { position:absolute; inset:0; z-index:1; clip-path:circle(37% at 50% 62%); opacity:.85; pointer-events:none; background:#120620 } .hero-halo img, .hero-halo canvas { filter:grayscale(1) contrast(1.35) brightness(.9); image-rendering:pixelated } .hero-halo::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,#7b3dff 0%,#ff2bd6 45%,#ff4d1f 75%,#e8ff2a 100%); mix-blend-mode:color } html.light .hero-halo { opacity:.7 } html.light .hero-halo img, html.light .hero-halo canvas { filter:grayscale(1) contrast(1.1) brightness(1.1) }
+.hero-sprite { position:absolute; z-index:4; right:clamp(1rem,4vw,4rem); bottom:clamp(7rem,18vh,11rem); width:clamp(110px,13vw,190px); height:auto; pointer-events:none } .sp-o { fill:var(--edge) } .sp-s { fill:var(--edge2); opacity:.7 } .sp-y { fill:#e8ff2a } .sp-r { fill:#ff4d1f } .sp-m { fill:var(--mut) } .b1 { animation:bl 1.2s steps(2) infinite } .b2 { animation:bl 1.6s steps(2) infinite .3s } .b3 { animation:bl 1s steps(2) infinite .6s } @keyframes bl { 50% { opacity:0 } } @media (max-width:700px) { .hero-sprite { display:none } } @media (prefers-reduced-motion:reduce) { .b1,.b2,.b3 { animation:none } }
 .hero-halo img, .hero-halo canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
 .hero-photo { position:absolute; inset:0; z-index:2; clip-path:circle(21% at 50% 62%) } @media (max-width:700px) { .hero-photo { clip-path:circle(16% at 50% 40%) } .hero-halo { clip-path:circle(30% at 50% 40%) } .caldera { top:40% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1) } .hero-photo canvas { position:absolute; inset:0; width:100%; height:100%; filter:contrast(1.1) saturate(1.1) }
 .hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
@@ -353,13 +358,17 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .d-step:not(:first-child) { opacity:0 } .d-n { font-size:clamp(7rem,28vw,28rem); display:flex; align-items:baseline; gap:.1em; color:#ff3b1d; text-shadow:0 0 60px rgba(255,59,29,.55) } .d-n small { font-size:.28em; color:#f4f1ea; text-shadow:none }
 .d-step p { max-width:30ch; font-size:clamp(1.1rem,2.2vw,1.8rem); margin:0; font-weight:500; backdrop-filter:blur(10px); padding:.4rem .8rem; background:rgba(0,0,0,.35) }
 .d-cap { position:absolute; bottom:1.4rem; left:clamp(1rem,4vw,3.5rem); z-index:3; opacity:.7 }
-/* crew */
-.crew { position:relative; overflow:hidden; height:100svh; display:flex; flex-direction:column; justify-content:center; padding-top:4rem }
+/* layers: geological column */
 .crew-head { padding:0 clamp(1rem,4vw,3.5rem); margin-bottom:1rem } .crew-head .big { font-size:clamp(2.6rem,7vw,6.5rem) }
-.crew-track { display:flex; gap:clamp(2rem,5vw,5rem); padding:0 clamp(1rem,4vw,3.5rem); width:max-content; align-items:center }
-.panel { position:relative; flex:0 0 clamp(300px,34vw,520px); display:grid; gap:1rem } .panel.end { flex-basis:60vw; place-items:center } .p-y { font-size:clamp(5rem,12vw,11rem); color:transparent; -webkit-text-stroke:2px var(--ink); line-height:.8; margin-bottom:-.35em; z-index:2; position:relative }
-.p-img { margin:0; overflow:hidden; aspect-ratio:4/5; max-height:46vh; width:100% } .p-img.v0 { border-radius:999px 999px 0 0 } .p-img.v1 { border-radius:0 } .p-img.v2 { border-radius:0 999px 0 0 } .p-img img { width:130%; max-width:none; height:100%; object-fit:cover; margin-left:-15% }
-.p-t { margin:0; font-size:clamp(.92rem,1.1vw,1.1rem); max-width:42ch }
+.gcol { position:relative; padding:clamp(4rem,9vw,8rem) 0 }
+.gcol-col { display:grid; gap:clamp(1rem,2vw,1.6rem); margin-top:2.5rem; padding:0 clamp(1rem,4vw,3.5rem) }
+.stratum { --sa:#00f0ff; position:relative; display:grid; grid-template-columns:auto minmax(200px,32%) 1fr; gap:clamp(1rem,3vw,2.5rem); align-items:center; padding:clamp(1rem,2.5vw,2rem); border:2px solid var(--sa); background:color-mix(in srgb, var(--panel) 45%, transparent); text-decoration:none; color:var(--ink); box-shadow:var(--step) var(--step) 0 color-mix(in srgb, var(--sa) 45%, transparent); transition:transform .12s steps(2), box-shadow .12s steps(2) }
+.stratum:nth-child(2) { margin-left:clamp(0px,4vw,64px) } .stratum:nth-child(3) { margin-left:clamp(0px,8vw,128px) } .stratum:nth-child(4) { margin-left:clamp(0px,12vw,192px) } .stratum:nth-child(5) { margin-left:clamp(0px,16vw,256px) }
+.stratum:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 color-mix(in srgb, var(--sa) 60%, transparent) }
+.st-n { font-size:clamp(2.6rem,6vw,5rem); color:var(--sa); text-shadow:.06em .06em 0 var(--edge2); line-height:.8 }
+.st-img { margin:0; aspect-ratio:3/2; overflow:hidden; border:2px solid var(--sa); position:relative } .st-img::after { content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode:overlay } .st-img img { width:100%; height:100%; object-fit:cover }
+.st-b { display:grid; gap:.55rem; align-content:center } .st-h { font-size:clamp(1.8rem,3.6vw,3.2rem); line-height:.95; text-transform:uppercase } .st-t { color:var(--mut); line-height:1.45; max-width:52ch } .st-go { color:var(--sa); letter-spacing:.1em; text-transform:uppercase }
+.strata-end { margin-top:clamp(2.5rem,6vw,4.5rem); text-align:center; padding:0 clamp(1rem,4vw,3.5rem) }
 /* rush */
 .rush { background:#0a0a0a; color:#f4f1ea; overflow:hidden } html.light .rush { background:#f4f1ea; color:#0a0a0a }
 .rush-grid { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(2rem,6vw,6rem); align-items:start }
@@ -367,6 +376,8 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .r-blk { padding-block:2.2rem; border-top:1px solid var(--line) } .r-blk h3 { font-size:clamp(3.5rem,9vw,8rem); margin:.3rem 0 .8rem } .r-blk p { max-width:46ch; margin:0 }
 .r-fig { margin:2rem 0 0; overflow:hidden; aspect-ratio:4/3 } .r-fig img { width:100%; height:120%; object-fit:cover }
 .demands-h { margin-top:clamp(5rem,10vw,9rem) !important }
+.grad-anim { -webkit-text-stroke:0 !important; color:transparent !important; background:linear-gradient(90deg,var(--cyan),var(--pink),var(--acid),var(--pink),var(--cyan)); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; animation:grad-x 7s linear infinite }
+@keyframes grad-x { to { background-position:300% 0 } } @media (prefers-reduced-motion:reduce) { .grad-anim { animation:none } }
 .demands { list-style:none; padding:0; margin:2rem 0 0; counter-reset:d } .demands li { display:grid; grid-template-columns:4rem 1fr; gap:1rem; padding:1.4rem 0; border-top:1px solid var(--line); font-size:clamp(1.2rem,2.4vw,2.2rem); font-weight:500; line-height:1.15 } .demands p { margin:0; max-width:34em }
 /* map */
 .mapsec { position:relative; height:120svh; padding:6rem clamp(1rem,4vw,3.5rem) 3rem; display:flex; flex-direction:column }
@@ -385,12 +396,12 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .outro { position:relative; min-height:100svh; display:grid; place-content:center; text-align:center; overflow:hidden; padding:6rem 1rem; gap:2rem }
 .o-t { position:relative; z-index:2; font-size:clamp(4rem,15vw,15rem); margin:0 } .o-b { position:relative; z-index:2; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap }
 @media (max-width:899px) {
-  .crew { height:auto; padding-bottom:4rem } .crew-track { flex-direction:column; width:auto; align-items:stretch } .panel { flex-basis:auto }
+  .stratum { grid-template-columns:auto 1fr; margin-left:0 !important } .stratum .st-img { grid-column:1 / -1; order:-1; aspect-ratio:16/10 }
   .rush-grid { grid-template-columns:1fr } .rush-l { position:static } .n-list a { grid-template-columns:1fr } .hero-meta span:nth-child(2) { display:none } .c-hover { display:none }
 }
-.p-h{font-size:clamp(2rem,4vw,3.4rem);margin:0}.p-link{display:block}
 .end-t{text-decoration:none;color:var(--ink)}
 .dir{position:relative;padding:8rem clamp(1rem,4vw,3.5rem)}
+.dir .fx { z-index:0 } .dir > *:not(.fx) { position:relative; z-index:1 }
 .dir-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0}
 .dir-q{flex:1 1 16rem;background:transparent;border:2px solid var(--ink);color:var(--ink);padding:.7rem 1rem;font:inherit;border-radius:999px}
 .chip{background:transparent;border:2px solid var(--ink);color:var(--ink);padding:.6rem 1rem;border-radius:999px;font:inherit;cursor:pointer}.chip i{font-style:normal;opacity:.6;margin-left:.3rem}
