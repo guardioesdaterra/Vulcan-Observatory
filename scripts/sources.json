@@ -1,0 +1,9 @@
+{
+  "rss": [
+    { "id": "caldas-prefeitura", "name": "Prefeitura Municipal de Caldas", "url": "https://www.caldas.mg.gov.br/feed/", "city": "Caldas", "kind": "prefeitura" },
+    { "id": "santarita-camara", "name": "Câmara Municipal de Santa Rita de Caldas", "url": "https://www.santaritadecaldas.mg.gov.br/feed/", "city": "Santa Rita de Caldas", "kind": "câmara" },
+    { "id": "pocos-prefeitura", "name": "Prefeitura de Poços de Caldas", "url": "https://www.pocosdecaldas.mg.gov.br/feed/", "city": "Poços de Caldas", "kind": "prefeitura", "note": "feed antigo (2018), procurar fonte atual" },
+    { "id": "jornal-da-regiao", "name": "Jornal da Região", "url": "https://jornaldaregiao.com.br/feed/", "city": "Região", "kind": "jornal", "note": "cobertura por cidade a confirmar" },
+    { "id": "jornal-cidade-rc", "name": "Jornal Cidade RC", "url": "https://www.jornalcidade.net/feed/", "city": "Região", "kind": "jornal", "note": "cobertura por cidade a confirmar" }
+  ]
+}
