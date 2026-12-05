@@ -3,15 +3,15 @@
     <!-- 01 HERO -->
     <section ref="hero" class="hero">
       
+      <div class="fx hero-fx" aria-hidden="true"><FxView><BitsLightRays rays-origin="top-center" rays-color="#ff4d1f" :rays-speed="0.55" :light-spread="0.75" :ray-length="2.6" :ray-sharpness="0.3" :glow="0.85" :haze="0.45" :intensity="1.15" :saturation="1.2" :mouse-influence="0.08" :cursor-shadow="false" :click-pulse="false" :max-device-pixel-ratio="1.25" :light-mode="!isDark" /></FxView></div>
       <svg class="caldera" viewBox="0 0 800 800" aria-hidden="true">
         <g v-for="(l, i) in STRATA" :key="i" :class="`strata s${i}`">
-          <path :d="l.d" :fill="l.fill" :fill-opacity="l.fo" :stroke="l.stroke" :stroke-opacity="l.so" :stroke-width="l.sw" stroke-linejoin="miter" shape-rendering="crispEdges" :stroke-dasharray="l.dash" />
+          <path :d="l.d" :fill="l.fill" :fill-opacity="l.fo" :stroke="l.stroke" :stroke-opacity="l.so" :stroke-width="l.sw" :stroke-dasharray="l.dash" />
         </g>
-        <g class="faults" fill="none" stroke="#e8ff2a" stroke-opacity=".8" stroke-width="2.5" stroke-linejoin="miter">
+        <g class="faults" fill="none" stroke="#e8ff2a" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round">
           <path v-for="(f, i) in FAULTS" :key="i" :d="f" />
         </g>
       </svg>
-      <svg class="hero-sprite" viewBox="0 0 30 20" aria-hidden="true" shape-rendering="crispEdges"><rect v-for="(c, i) in SPRITE" :key="i" :x="c.x" :y="c.y" width="1" height="1" :class="c.c" /></svg>
       <div class="hero-meta mono"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>21°47′S 46°33′O</span><span>{{ t(`ALT. 1300 M`) }}</span></div>
       <h1 class="display hero-h" aria-label="Vulcan Observatory">
         <span class="mask-line"><span class="hl">VULCAN</span></span>
@@ -198,15 +198,6 @@ const blob = (r: number, amp: number, k: number, ph: number) => {
   }
   return 'M' + pts.join('L') + 'Z'
 }
-// Pixel-art volcano: outline only (line art), lava in the crater, smoke and sparks that blink in steps.
-const SPRITE = (() => {
-  const out: { x: number; y: number; c: string }[] = []
-  for (let y = 6; y < 19; y++) { const hw = 2 + Math.round((y - 6) * 1.05); out.push({ x: 15 - hw, y, c: 'sp-o' }, { x: 14 + hw, y, c: 'sp-o' }); if (y % 4 === 2 && y > 8) for (let x = 15 - hw + 1; x < 14 + hw; x += 2) out.push({ x, y, c: 'sp-s' }) }
-  for (let x = 0; x < 30; x++) out.push({ x, y: 19, c: 'sp-o' })
-  for (let x = 12; x <= 17; x++) out.push({ x, y: 6, c: x % 2 ? 'sp-y' : 'sp-r' }, { x, y: 7, c: 'sp-r' })
-  ;[[14, 4, 'sp-r b1'], [16, 3, 'sp-y b2'], [12, 3, 'sp-y b3'], [15, 1, 'sp-r b2'], [13, 0, 'sp-m b1'], [17, 5, 'sp-r b3'], [11, 5, 'sp-r b2']].forEach(([x, y, c]) => out.push({ x: x as number, y: y as number, c: c as string }))
-  return out
-})()
 const STRATA = [
   { r: 392, amp: 7, k: 5, ph: 0.4, fill: 'none', fo: 0, stroke: 'var(--edge)', so: 0.55, sw: 2, dash: '4 10' },
   { r: 352, amp: 9, k: 6, ph: 1.7, fill: 'none', fo: 0, stroke: '#7b3dff', so: 0.95, sw: 3, dash: '' },
@@ -233,7 +224,7 @@ let heroTimer: any
 const heroStart = async () => {
   const frames = await Promise.all(HERO_LOOP_IMGS.map((n) => new Promise<HTMLImageElement>((ok) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => ok(im); im.src = img(n) })))
   const cvs = [cvHalo.value, cvPhoto.value].filter(Boolean) as HTMLCanvasElement[]
-  const size = () => { const k = Math.min(devicePixelRatio || 1, 1.25); cvs.forEach((c) => { const px = c === cvHalo.value ? 1 / 12 : k; c.width = Math.max(8, Math.round(c.clientWidth * px)); c.height = Math.max(8, Math.round(c.clientHeight * px)) }) }
+  const size = () => { const k = Math.min(devicePixelRatio || 1, 1.25); cvs.forEach((c) => { c.width = Math.round(c.clientWidth * k); c.height = Math.round(c.clientHeight * k) }) }
   const draw = (i: number) => {
     const im = frames[i]; if (!im?.naturalWidth) return
     cvs.forEach((c) => { const g = c.getContext('2d')!, r = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r; g.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h) })
@@ -338,9 +329,10 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .caldera { position:absolute; width:min(130vh,112vw); left:50%; top:62%; translate:-50% -50%; color:var(--ink); z-index:0; opacity:.7 }
 .hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:3 }
 .hero-h { position:relative; z-index:3; font-size:clamp(4rem,min(17vw,33vh),30rem); text-align:center; margin:0; color:var(--ink); pointer-events:none }
-.hero-h .mask-line { padding:.06em .14em .14em .04em } .hero-h .hl { text-shadow:.045em .045em 0 var(--edge2) } .hero-h .o { -webkit-text-stroke:3px var(--edge); text-shadow:.04em .04em 0 var(--edge2) }
-.hero-halo { position:absolute; inset:0; z-index:1; clip-path:circle(37% at 50% 62%); opacity:.85; pointer-events:none; background:#120620 } .hero-halo img, .hero-halo canvas { filter:grayscale(1) contrast(1.35) brightness(.9); image-rendering:pixelated } .hero-halo::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,#7b3dff 0%,#ff2bd6 45%,#ff4d1f 75%,#e8ff2a 100%); mix-blend-mode:color } html.light .hero-halo { opacity:.7 } html.light .hero-halo img, html.light .hero-halo canvas { filter:grayscale(1) contrast(1.1) brightness(1.1) }
-.hero-sprite { position:absolute; z-index:4; right:clamp(1rem,4vw,4rem); bottom:clamp(7rem,18vh,11rem); width:clamp(110px,13vw,190px); height:auto; pointer-events:none } .sp-o { fill:var(--edge) } .sp-s { fill:var(--edge2); opacity:.7 } .sp-y { fill:#e8ff2a } .sp-r { fill:#ff4d1f } .sp-m { fill:var(--mut) } .b1 { animation:bl 1.2s steps(2) infinite } .b2 { animation:bl 1.6s steps(2) infinite .3s } .b3 { animation:bl 1s steps(2) infinite .6s } @keyframes bl { 50% { opacity:0 } } @media (max-width:700px) { .hero-sprite { display:none } } @media (prefers-reduced-motion:reduce) { .b1,.b2,.b3 { animation:none } }
+.hero-fx { z-index:0 }
+.hero-h .mask-line { padding:.06em .14em .14em .04em } .hero-h .hl { text-shadow:0 0 42px color-mix(in srgb, var(--edge2) 65%, transparent), 0 0 120px color-mix(in srgb, var(--edge2) 35%, transparent) } .hero-h .o { -webkit-text-stroke:2.5px var(--edge); text-shadow:0 0 34px color-mix(in srgb, var(--edge) 55%, transparent) }
+.hero-halo { position:absolute; inset:0; z-index:1; clip-path:circle(37% at 50% 62%); opacity:.55; pointer-events:none } .hero-halo img, .hero-halo canvas { filter:saturate(1.35) contrast(1.12) brightness(.92) } .hero-halo::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 62%, rgba(255,77,31,0) 34%, rgba(123,61,255,.32) 72%, rgba(255,43,214,.42) 100%); mix-blend-mode:screen } html.light .hero-halo { opacity:.45 } html.light .hero-halo img, html.light .hero-halo canvas { filter:saturate(1.2) contrast(1.05) }
+/* sprite removed in the modern pass */
 .hero-halo img, .hero-halo canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
 .hero-photo { position:absolute; inset:0; z-index:2; clip-path:circle(21% at 50% 62%) } @media (max-width:700px) { .hero-photo { clip-path:circle(16% at 50% 40%) } .hero-halo { clip-path:circle(30% at 50% 40%) } .caldera { top:40% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1) } .hero-photo canvas { position:absolute; inset:0; width:100%; height:100%; filter:contrast(1.1) saturate(1.1) }
 .hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
@@ -362,11 +354,11 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .crew-head { padding:0 clamp(1rem,4vw,3.5rem); margin-bottom:1rem } .crew-head .big { font-size:clamp(2.6rem,7vw,6.5rem) }
 .gcol { position:relative; padding:clamp(4rem,9vw,8rem) 0 }
 .gcol-col { display:grid; gap:clamp(1rem,2vw,1.6rem); margin-top:2.5rem; padding:0 clamp(1rem,4vw,3.5rem) }
-.stratum { --sa:#00f0ff; position:relative; display:grid; grid-template-columns:auto minmax(200px,32%) 1fr; gap:clamp(1rem,3vw,2.5rem); align-items:center; padding:clamp(1rem,2.5vw,2rem); border:2px solid var(--sa); background:color-mix(in srgb, var(--panel) 45%, transparent); text-decoration:none; color:var(--ink); box-shadow:var(--step) var(--step) 0 color-mix(in srgb, var(--sa) 45%, transparent); transition:transform .12s steps(2), box-shadow .12s steps(2) }
+.stratum { --sa:#00f0ff; position:relative; display:grid; grid-template-columns:auto minmax(200px,32%) 1fr; gap:clamp(1rem,3vw,2.5rem); align-items:center; padding:clamp(1rem,2.5vw,2rem); border:1px solid color-mix(in srgb, var(--sa) 45%, transparent); border-radius:20px; background:color-mix(in srgb, var(--panel) 45%, transparent); text-decoration:none; color:var(--ink); box-shadow:0 18px 50px rgba(0,0,0,.35); transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s }
 .stratum:nth-child(2) { margin-left:clamp(0px,4vw,64px) } .stratum:nth-child(3) { margin-left:clamp(0px,8vw,128px) } .stratum:nth-child(4) { margin-left:clamp(0px,12vw,192px) } .stratum:nth-child(5) { margin-left:clamp(0px,16vw,256px) }
-.stratum:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 color-mix(in srgb, var(--sa) 60%, transparent) }
-.st-n { font-size:clamp(2.6rem,6vw,5rem); color:var(--sa); text-shadow:.06em .06em 0 var(--edge2); line-height:.8 }
-.st-img { margin:0; aspect-ratio:3/2; overflow:hidden; border:2px solid var(--sa); position:relative } .st-img::after { content:''; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); mix-blend-mode:overlay } .st-img img { width:100%; height:100%; object-fit:cover }
+.stratum:hover { transform:translateY(-4px); border-color:var(--sa); box-shadow:0 26px 60px rgba(0,0,0,.45), 0 0 40px color-mix(in srgb, var(--sa) 22%, transparent) }
+.st-n { font-size:clamp(2.6rem,6vw,5rem); color:var(--sa); text-shadow:0 0 30px color-mix(in srgb, var(--sa) 60%, transparent); line-height:.8 }
+.st-img { margin:0; aspect-ratio:3/2; overflow:hidden; border-radius:14px; position:relative } .st-img img { width:100%; height:100%; object-fit:cover }
 .st-b { display:grid; gap:.55rem; align-content:center } .st-h { font-size:clamp(1.8rem,3.6vw,3.2rem); line-height:.95; text-transform:uppercase } .st-t { color:var(--mut); line-height:1.45; max-width:52ch } .st-go { color:var(--sa); letter-spacing:.1em; text-transform:uppercase }
 .strata-end { margin-top:clamp(2.5rem,6vw,4.5rem); text-align:center; padding:0 clamp(1rem,4vw,3.5rem) }
 /* rush */

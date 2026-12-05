@@ -1,4 +1,4 @@
-:root { --lava:#ff4d1f; --pink:#ff2bd6; --acid:#e8ff2a; --cyan:#00f0ff; --violet:#7b3dff; --display:'Anton','Impact','Arial Narrow',sans-serif; --body:'Space Grotesk Variable','Space Grotesk',system-ui,sans-serif; --mono:'Silkscreen',ui-monospace,'SFMono-Regular',Menlo,monospace; --step:6px; }
+:root { --lava:#ff4d1f; --pink:#ff2bd6; --acid:#e8ff2a; --cyan:#00f0ff; --violet:#7b3dff; --display:'Anton','Impact','Arial Narrow',sans-serif; --body:'Space Grotesk Variable','Space Grotesk',system-ui,sans-serif; --mono:'Space Grotesk Variable',ui-monospace,'SFMono-Regular',Menlo,monospace; --step:6px; }
 html.dark { --bg:#0b0618; --ink:#f7f2ff; --mut:#b3a7da; --panel:#150d2e; --line:rgba(0,240,255,.45); --edge:#00f0ff; --edge2:#ff2bd6; color-scheme:dark }
 html.light { --bg:#fff3dc; --ink:#170a35; --mut:#58458a; --panel:#ffe6bd; --line:rgba(23,10,53,.5); --edge:#170a35; --edge2:#e0189f; color-scheme:light }
 *,*::before,*::after { box-sizing:border-box }
@@ -50,17 +50,14 @@ html.light body::after{mix-blend-mode:multiply;opacity:.12}
 .hero-foot { z-index:6 !important } .hero-foot .hero-p { text-shadow:0 0 12px #000, 0 0 2px #000 }
 html.light .hero-foot .hero-p { text-shadow:0 0 12px #f4f1ea, 0 0 2px #f4f1ea; color:#0b0b0b }
 
-/* ---- Line-art + pixel-art cyberpunk layer (commit "UI: tokens"). Revert this block and the --mono/--bg tokens above to get the previous look. ---- */
-.mono { font-size:.7rem; letter-spacing:.08em }
-body::after { content:''; position:fixed; inset:0; pointer-events:none; z-index:89; background:repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px); opacity:.35 }
-html.light body::after { opacity:.08 }
-.btn { border:2px solid var(--edge); background:transparent; color:var(--ink); border-radius:0; box-shadow:var(--step) var(--step) 0 var(--edge2); transition:transform .12s steps(2), box-shadow .12s steps(2); clip-path:none; padding:.9rem 1.4rem; text-transform:uppercase; letter-spacing:.04em; font-weight:700 }
-.btn:hover { transform:translate(3px,3px); box-shadow:3px 3px 0 var(--edge2) }
-.btn.lava { background:var(--lava); color:#120620; border-color:var(--ink); box-shadow:var(--step) var(--step) 0 var(--edge) }
+/* ---- Modern neon layer (vue-bits direction). Revert this block and the --mono/--bg tokens above to get the previous look. ---- */
+.mono { font-size:.7rem; letter-spacing:.1em }
+.btn { border:1px solid color-mix(in srgb, var(--edge) 55%, transparent); background:color-mix(in srgb, var(--panel) 60%, transparent); color:var(--ink); border-radius:999px; box-shadow:0 0 0 rgba(0,0,0,0); transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; padding:.95rem 1.5rem; text-transform:uppercase; letter-spacing:.05em; font-weight:600; backdrop-filter:blur(8px) }
+.btn:hover { transform:translateY(-2px); border-color:var(--edge); box-shadow:0 10px 34px color-mix(in srgb, var(--edge) 30%, transparent) }
+.btn.lava { background:linear-gradient(120deg,#ff4d1f,#ff2bd6); color:#fff; border-color:transparent }
+.btn.lava:hover { box-shadow:0 12px 40px rgba(255,45,111,.45) }
 .btn.line { background:transparent }
-.chip { border-radius:0 !important }
-.px-corners { position:relative } .px-corners::before, .px-corners::after { content:''; position:absolute; width:14px; height:14px; border:2px solid var(--edge); pointer-events:none }
-.px-corners::before { left:-2px; top:-2px; border-right:0; border-bottom:0 } .px-corners::after { right:-2px; bottom:-2px; border-left:0; border-top:0 }
+.chip { border-radius:999px !important }
 /* Mobile header: let the nav wrap under the logo instead of squeezing one row. */
 @media (max-width:700px) {
   .hdr { flex-wrap:wrap; gap:.45rem .9rem; padding:.8rem 1rem; align-items:flex-start }
