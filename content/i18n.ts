@@ -230,5 +230,8 @@ export const EN: Record<string, string> = {
  "cidades, uma caldera": "cities, one caldera",
  "Planalto": "Plateau",
  "Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas.": "Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista and Ibitiura de Minas.",
- "Ver as cidades": "See the cities"
+ "Ver as cidades": "See the cities",
+ "Mapa EG-Maps do Planalto Vulcânico": "EG-Maps map of the Volcanic Plateau",
+ "Carregando o mapa…": "Loading the map…",
+ "Abrir o mapa em outra aba": "Open the map in a new tab"
 }

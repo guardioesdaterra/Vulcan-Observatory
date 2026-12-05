@@ -90,7 +90,7 @@
     <section ref="mapSec" class="mapsec">
       <div class="chap mono ms-chap"><b>05</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
       <h2 class="display big ms-h">{{ t(`O território`) }}<br /><span class="o">{{ t(`em camadas`) }}</span></h2>
-      <div class="ms-map"><LiveMap v-if="mapOn" :legend="true" :zoom="8.4" :interactive="true" @ready="onMap" /></div>
+      <div class="ms-map"><EgMapFrame /></div>
       <NuxtLink to="/mapa" class="btn ms-cta" data-cursor="ver">{{ t(`Tela cheia →`) }}</NuxtLink>
     </section>
 
