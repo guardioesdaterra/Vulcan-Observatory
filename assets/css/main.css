@@ -66,3 +66,24 @@ html.light .hero-foot .hero-p { text-shadow:0 0 12px #f4f1ea, 0 0 2px #f4f1ea; c
   .tsw { padding:1px } .tsw button { padding:.2rem .42rem }
   .logo { font-size:1.25rem }
 }
+
+/* ---- Inner pages (explorar / fontes / sobre / mapa shell) ---- */
+main:not(.home) { padding:7.5rem clamp(1rem,4vw,3.5rem) 5rem; max-width:80rem; margin:0 auto }
+main:not(.home) h1 { font-family:var(--display); font-size:clamp(2.6rem,7vw,5rem); text-transform:uppercase; line-height:.9; letter-spacing:-.01em; margin:0 0 1rem }
+.muted { color:var(--mut) }
+.lede { font-size:1.15rem; max-width:62ch }
+main:not(.home) ul { line-height:1.8; padding-left:1.2rem; max-width:62ch }
+main:not(.home) a { text-underline-offset:3px }
+.filters { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; margin:1.4rem 0 2rem }
+.filters input[type=search], .filters select { background-color:color-mix(in srgb,var(--panel) 60%,transparent); background-image:var(--geo); background-size:340px 340px; border:1px solid color-mix(in srgb,var(--edge) 45%,transparent); color:var(--ink); border-radius:999px; padding:.7rem 1.1rem; font:inherit; outline:none }
+.filters input[type=search]:focus, .filters select:focus { border-color:var(--edge) }
+.filters .muted { margin-left:auto }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(19rem,1fr)); gap:1.2rem }
+.card { border:1px solid color-mix(in srgb,var(--edge) 25%,transparent); background-color:color-mix(in srgb,var(--panel) 45%,transparent); background-image:var(--geo); background-size:340px 340px; border-radius:20px; padding:1.1rem 1.2rem; transition:transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s }
+.card:hover { transform:translateY(-3px); border-color:var(--edge); box-shadow:0 14px 40px color-mix(in srgb,var(--edge) 18%,transparent) }
+.card h3 { margin:.7rem 0 .5rem; font-size:1.15rem; line-height:1.25 }
+table.velvet { width:100%; border-collapse:collapse; margin-top:1.4rem }
+table.velvet th { font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); padding:.6rem .8rem; border-bottom:1px solid var(--line) }
+table.velvet td { padding:.8rem; border-top:1px solid color-mix(in srgb,var(--line) 35%,transparent) }
+table.velvet tbody tr:hover td { background:color-mix(in srgb,var(--panel) 50%,transparent) }
+@media (max-width:700px) { main:not(.home) { padding-top:8.5rem } }
