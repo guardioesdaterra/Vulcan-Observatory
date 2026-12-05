@@ -4,8 +4,8 @@
     <div ref="curtain" class="curtain" />
     <Cursor />
     <SiteHeader />
-    <NuxtPage :key="locale" :transition="transition" />
-    <SiteFooter />
+    <div class="page-wrap"><NuxtPage :key="locale" :transition="quiet ? false : transition" /></div>
+    <SiteFooter v-show="!swapping" />
   </div>
 </template>
 
@@ -15,9 +15,14 @@ const { locale, setLocale, t } = useLocale()
 onNuxtReady(() => { const l = detectLocale(); if (l !== locale.value) setLocale(l); else document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR' })
 useHead(() => ({ title: t('Observatório Vulcão · Planalto Alcalino') }))
 const curtain = ref<HTMLElement>()
+const quiet = ref(false) // a language switch remounts the page without the curtain
+watch(locale, () => { quiet.value = true; setTimeout(() => { quiet.value = false }, 200) }, { flush: 'sync' })
+const swapping = ref(false) // footer hidden while the route is swapped, so it never jumps to the top
 // Page transition: the lava curtain rises, the route swaps behind it, the curtain leaves.
 const transition = {
   name: 'vo', mode: 'out-in' as const, css: false,
+  onBeforeLeave() { swapping.value = true },
+  onAfterEnter() { swapping.value = false },
   onLeave(_el: Element, done: () => void) {
     const { $gsap: gsap } = useNuxtApp() as any
     gsap.fromTo(curtain.value, { yPercent: 0, y: 0 }, { y: 0, yPercent: -100, duration: 0.7, ease: 'power4.inOut', startAt: { yPercent: 0 }, onComplete: done })
@@ -29,3 +34,7 @@ const transition = {
   },
 }
 </script>
+
+<style>
+.page-wrap { min-height: 100vh }
+</style>

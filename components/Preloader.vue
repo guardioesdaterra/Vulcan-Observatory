@@ -17,8 +17,8 @@ onMounted(() => {
   const { $gsap: gsap } = useNuxtApp() as any
   const o = { v: 0 }
   const tl = gsap.timeline({ onComplete: () => { show.value = false; useNuxtApp().$ScrollTrigger?.refresh(); document.dispatchEvent(new Event('vo:ready')) } })
-  tl.to(o, { v: 100, duration: 1.7, ease: 'power2.inOut', onUpdate: () => { if (n.value) n.value.textContent = String(Math.round(o.v)) } }, 0)
-    .to(c.value, { strokeDashoffset: 0, duration: 1.7, ease: 'power2.inOut' }, 0)
+  tl.to(o, { v: 100, duration: 0.8, ease: 'power2.inOut', onUpdate: () => { if (n.value) n.value.textContent = String(Math.round(o.v)) } }, 0)
+    .to(c.value, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, 0)
     .to(el.value, { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '+=0.1')
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) tl.progress(1)
 })
