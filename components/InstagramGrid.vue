@@ -63,11 +63,11 @@ useIntersectionObserver(sentinel, ([entry]) => { if (entry?.isIntersecting) load
 .ig-chip { background:transparent; border:2px solid var(--ink); color:var(--ink); padding:.6rem 1rem; border-radius:999px; font:inherit; cursor:pointer; transition:color .2s,border-color .2s }
 .ig-chip.sm { padding:.25rem .75rem; border-width:1px; border-color:var(--line); font-size:.85em }
 .ig-chip:hover { color:var(--lava); border-color:var(--lava) }
-.ig-chip.on { background:var(--lava); border-color:var(--lava); color:#000 }
+.ig-chip.on { background-color:var(--lava); background-image:var(--geo); background-size:340px 340px; border-color:var(--lava); color:#000 }
 .ig-q:focus-visible, .ig-chip:focus-visible { outline:2px solid var(--lava); outline-offset:2px }
 .ig-note { margin:1rem 0 }
 .ig-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); gap:1.25rem; align-items:start; margin-top:1.4rem }
-.ig-card { background:var(--panel); border:1px solid var(--line); display:flex; flex-direction:column; min-width:0; transition:border-color .25s,transform .3s }
+.ig-card { background-color:var(--panel); background-image:var(--geo); background-size:340px 340px; border:1px solid var(--line); display:flex; flex-direction:column; min-width:0; transition:border-color .25s,transform .3s }
 .ig-card:hover { border-color:var(--lava); transform:translateY(-3px) }
 .ig-top { display:flex; justify-content:space-between; gap:.75rem; padding:.8rem 1rem; border-bottom:1px solid var(--line) }
 .ig-who { color:var(--lava) }
