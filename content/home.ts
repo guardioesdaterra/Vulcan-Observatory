@@ -42,3 +42,13 @@ export const HERO_LOOP_MS = 700
 export const HERO_CIRCLE_START = 21
 export const HERO_CIRCLE_MOBILE = 16
 export const HERO_LOOP_IMGS = ['rara-e-a-nossa', 'cheer-circle', 'ceremony-joy', 'field-sampling', 'smoke-ceremony', 'crew-group', 'tree-climb', 'ceremony-lake']
+
+// Second section: big highlights slider and a draggable strip with more. Numbers come from the mirrored EG-Maps and Canais data (checked 2026-12-05).
+export const HIGHLIGHTS = [
+  { n: '238', u: 'processos minerários', y: 'Território', t: 'Pedidos e concessões da ANM sobre o planalto, com as áreas protegidas ao lado.', img: 'fig-processos-map', to: '/mapa', cta: 'Abrir o mapa' },
+  { n: '136', u: 'agentes culturais', y: 'Cultura', t: 'Coletivos, mestres e espaços do Mapa Cultura Viva e da Floresta Ativista nas sete cidades.', img: 'smoke-ceremony', to: '#diretorio', cta: 'Ver o diretório' },
+  { n: '41', u: 'canais oficiais', y: 'Poder público', t: 'Ouvidorias, Ministério Público, defensorias e órgãos ambientais, com link oficial de cada um.', img: 'crew-group', to: '#canais', cta: 'Ver os canais' },
+  { n: '12', u: 'demandas', y: 'Água', t: 'Água não é minério. O que a comunidade pede, em doze pontos, com a evidência de cada um.', img: 'rara-e-a-nossa', to: '/explorar', cta: 'Explorar' },
+  { n: '3D', u: 'relevo da caldeira', y: 'Ciência', t: 'Relevo SRTM em 3D, isóbasas e geologia: as figuras que explicam o vulcão.', img: 'fig-dem-3d', to: '/fontes', cta: 'Ver as fontes' },
+  { n: '7', u: 'cidades, uma caldera', y: 'Planalto', t: 'Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas.', img: 'cheer-circle', to: '#cidades', cta: 'Ver as cidades' },
+]

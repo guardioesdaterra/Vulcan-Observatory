@@ -9,6 +9,7 @@
 
 <script setup lang="ts">
 import type { Map as MlMap, GeoJSONSource } from 'maplibre-gl'
+import 'maplibre-gl/dist/maplibre-gl.css'
 // Map of the plateau: ANM mining claims, protected areas, cultural agents (all from the EG-Maps data we mirror) and what the daily collector finds.
 const { t } = useLocale()
 const props = withDefaults(defineProps<{ height?: string; legend?: boolean; zoom?: number; interactive?: boolean }>(), { height: '100%', legend: true, zoom: 9.2, interactive: true })

@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-05-01',
   ssr: true,
   modules: ['@vueuse/nuxt'],
-  css: ['@fontsource-variable/space-grotesk', '@fontsource/anton', '~/assets/css/main.css', 'maplibre-gl/dist/maplibre-gl.css'],
+  css: ['@fontsource-variable/space-grotesk', '@fontsource/anton', '~/assets/css/main.css'],
   app: {
     baseURL: base,
     head: {
@@ -19,6 +19,7 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#0a0a0a' },
       ],
+      link: [{ rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
       script: [{ innerHTML: boot, tagPriority: 'critical' }],
     },
   },

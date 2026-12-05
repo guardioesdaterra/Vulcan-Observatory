@@ -2,10 +2,7 @@
   <main ref="root" class="home">
     <!-- 01 HERO -->
     <section ref="hero" class="hero">
-      <div class="fx"><FxView>
-        <BitsLightRays v-if="isDark" rays-origin="top-center" rays-color="#ff3b1d" :rays-speed="0.7" :light-spread="1.1" :ray-length="1.6" :follow-mouse="true" :mouse-influence="0.12" :noise-amount="0.12" :light-mode="!isDark" :opacity="isDark ? 0.9 : 0.55" />
-        <BitsBeams v-if="isDark" color="#ff2d6f" :opacity="0.35" :speed="0.6" :glow="0.8" background-color="transparent" :mouse-interaction="false" />
-      </FxView></div>
+      
       <svg class="caldera" viewBox="0 0 800 800" aria-hidden="true">
         <g v-for="(l, i) in STRATA" :key="i" :class="`strata s${i}`">
           <path :d="l.d" :fill="l.fill" :fill-opacity="l.fo" :stroke="l.stroke" :stroke-opacity="l.so" :stroke-width="l.sw" :stroke-dasharray="l.dash" />
@@ -19,13 +16,16 @@
         <span class="mask-line"><span class="hl">VULCAN</span></span>
         <span class="mask-line"><span class="hl o">OBSERVATORY</span></span>
       </h1>
-      <div ref="photo" class="hero-photo" aria-hidden="false"><img v-for="(n, i) in HERO_LOOP" :key="n" :class="{ on: i === heroIdx }" :src="img(n)" :alt="i === heroIdx ? t(`Fotos reais do território e das pessoas do Planalto`) : ''" width="1800" height="1200" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" /></div>
+      <div class="hero-halo" aria-hidden="true"><img :src="img(HERO_LOOP_IMGS[0])" alt="" width="1800" height="1200" decoding="async" /><canvas ref="cvHalo" /></div>
+      <div ref="photo" class="hero-photo"><img :src="img(HERO_LOOP_IMGS[0])" :alt="t(`Fotos reais do território e das pessoas do Planalto`)" width="1800" height="1200" fetchpriority="high" /><canvas ref="cvPhoto" /></div>
       <div class="hero-foot">
         <p class="hero-p">{{ t(`Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.`) }}</p>
         <a href="#diretorio" class="btn lava" data-cursor="ver">{{ t(`Ver o diretório`) }} <span>↓</span></a><a :href="legacyUrl" class="btn line" data-cursor="html">{{ t(`Página original`) }} <span>↗</span></a>
         <span class="mono scroll-cue">{{ t(`Role ↓`) }}</span>
       </div>
     </section>
+
+    <Highlights />
 
     <Marquee class="band display" :speed="90"><span>{{ t(`Água é bem comum`) }}</span><i>✦</i><span>{{ t(`Evidência da comunidade`) }}</span><i>✦</i><span>{{ t(`Planalto Vulcânico`) }}</span><i>✦</i></Marquee>
 
@@ -37,7 +37,7 @@
 
     <!-- 03 DESCENT -->
     <section ref="descent" class="descent">
-      <div class="fx"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" class="d-bg" /></div>
+      <div class="fx"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" class="d-bg" loading="lazy" decoding="async" /></div>
       <div class="chap mono d-chap"><b>02</b><i /><span>{{ t(`A caldera`) }}</span></div>
       <svg class="d-rings" viewBox="0 0 800 800" aria-hidden="true">
         <circle v-for="(r, i) in [360, 270, 180, 90]" :key="r" :class="'dr dr' + i" cx="400" cy="400" :r="r" fill="none" stroke="#ff3b1d" stroke-width="3" pathLength="1" />
@@ -90,7 +90,7 @@
     <section ref="mapSec" class="mapsec">
       <div class="chap mono ms-chap"><b>05</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
       <h2 class="display big ms-h">{{ t(`O território`) }}<br /><span class="o">{{ t(`em camadas`) }}</span></h2>
-      <div class="ms-map"><LiveMap :legend="true" :zoom="8.4" :interactive="true" @ready="onMap" /></div>
+      <div class="ms-map"><LiveMap v-if="mapOn" :legend="true" :zoom="8.4" :interactive="true" @ready="onMap" /></div>
       <NuxtLink to="/mapa" class="btn ms-cta" data-cursor="ver">{{ t(`Tela cheia →`) }}</NuxtLink>
     </section>
 
@@ -134,7 +134,7 @@
     </section>
 
     <!-- 08 CITIES -->
-    <section ref="cities" class="sec cities">
+    <section id="cidades" ref="cities" class="sec cities">
       <div class="chap mono"><b>07</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
       <ul class="c-list">
         <li v-for="(c, i) in CITY_ORDER" :key="c" :data-img="CITY_IMG[c]">
@@ -158,7 +158,7 @@
     <!-- OUTRO -->
     <section ref="outro" class="outro">
       <div class="fx"><FxView><BitsLightRays v-if="isDark" rays-origin="bottom-center" rays-color="#ff2d6f" :ray-length="1.8" :light-mode="!isDark" :opacity="0.85" /></FxView></div>
-      <p class="display o-t" :aria-label="t(`A gente vive de água, não de minério`)">
+      <p class="display o-t">
         <span class="mask-line"><span class="ol">{{ t(`A gente vive`) }}</span></span><span class="mask-line"><span class="ol">{{ t(`de água,`) }}</span></span><span class="mask-line"><span class="ol o">{{ t(`não de minério`) }}</span></span>
       </p>
       <div class="o-b"><a href="#diretorio" class="btn lava">{{ t(`Diretório`) }}</a><NuxtLink to="/mapa" class="btn line">{{ t(`Mapa em tela cheia`) }}</NuxtLink></div>
@@ -216,11 +216,26 @@ const FAULTS = Array.from({ length: 9 }, (_, j) => {
   }
   return d
 })
-const heroIdx = ref(0)
+// The hero loop is drawn on two canvases (centre photo untouched, halo filtered by CSS). Frames after the first are not <img> elements,
+// so they do not become late LCP candidates. The first <img> stays for the first paint, for no-JS and for reduced motion.
+const cvHalo = ref<HTMLCanvasElement>(), cvPhoto = ref<HTMLCanvasElement>()
 let heroTimer: any
+const heroStart = async () => {
+  const frames = await Promise.all(HERO_LOOP_IMGS.map((n) => new Promise<HTMLImageElement>((ok) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => ok(im); im.src = img(n) })))
+  const cvs = [cvHalo.value, cvPhoto.value].filter(Boolean) as HTMLCanvasElement[]
+  const size = () => { const k = Math.min(devicePixelRatio || 1, 1.25); cvs.forEach((c) => { c.width = Math.round(c.clientWidth * k); c.height = Math.round(c.clientHeight * k) }) }
+  const draw = (i: number) => {
+    const im = frames[i]; if (!im?.naturalWidth) return
+    cvs.forEach((c) => { const g = c.getContext('2d')!, r = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r; g.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h) })
+  }
+  size(); addEventListener('resize', () => { size(); draw(cur) })
+  let cur = 0; draw(0)
+  heroTimer = setInterval(() => { cur = (cur + 1) % frames.length; draw(cur) }, HERO_LOOP_MS)
+}
 onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  heroTimer = setInterval(() => { heroIdx.value = (heroIdx.value + 1) % HERO_LOOP.length }, HERO_LOOP_MS)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const go = () => setTimeout(heroStart, 300)
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true })
 })
 onBeforeUnmount(() => clearInterval(heroTimer))
 const { isDark } = useTheme()
@@ -235,6 +250,8 @@ const mapSec = ref<HTMLElement>(), cities = ref<HTMLElement>(), hoverImg = ref<H
 const cClaims = ref<HTMLElement>(), cAgents = ref<HTMLElement>(), cProt = ref<HTMLElement>()
 let mapRef: any
 const onMap = (m: any) => { mapRef = m }
+const mapOn = ref(false)
+if (import.meta.client) useIntersectionObserver(mapSec, ([e]) => { if (e?.isIntersecting) mapOn.value = true }, { rootMargin: '60% 0px' })
 
 useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
   const reduce = '(prefers-reduced-motion: reduce)', ok = '(prefers-reduced-motion: no-preference)'
@@ -252,6 +269,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
     // Hero scroll: the photo circle opens until it fills the screen, the words drift apart.
     const mob = window.innerWidth < 700
     const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero.value, start: 'top top', end: '+=140%', scrub: 0.6, pin: true, anticipatePin: 1 } })
+    heroTl.to('.hero-halo', { opacity: 0, ease: 'none' }, 0)
     heroTl.fromTo(photo.value, { clipPath: `circle(${mob ? HERO_CIRCLE_MOBILE : HERO_CIRCLE_START}% at 50% ${mob ? 40 : 62}%)` }, { clipPath: 'circle(95% at 50% 56%)', ease: 'none' }, 0)
       .to('.hero .hl', { yPercent: (i: number) => (i === 1 ? -20 : 0), scale: 1.12, ease: 'none' }, 0)
       .to('.hero .caldera', { scale: 1.6, opacity: 0, ease: 'none' }, 0)
@@ -317,7 +335,9 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:3 }
 .hero-h { position:relative; z-index:3; font-size:clamp(4rem,min(17vw,33vh),30rem); text-align:center; margin:0; color:var(--ink); pointer-events:none }
 .hero-h .mask-line { padding:.06em .08em 0 } .hero-h .o { -webkit-text-stroke-color:var(--ink) }
-.hero-photo { position:absolute; inset:0; z-index:1; clip-path:circle(21% at 50% 62%) } @media (max-width:700px) { .hero-photo { clip-path:circle(16% at 50% 40%) } .caldera { top:40% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1); opacity:0 } .hero-photo img.on { opacity:1 }
+.hero-halo { position:absolute; inset:0; z-index:1; clip-path:circle(37% at 50% 62%); filter:grayscale(1) contrast(1.3) brightness(.7); opacity:.5; pointer-events:none } .hero-halo::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 62%, rgba(255,59,29,0) 30%, rgba(255,59,29,.55) 100%); mix-blend-mode:multiply } html.light .hero-halo { filter:grayscale(1) contrast(1.2) brightness(1.05); opacity:.4 }
+.hero-halo img, .hero-halo canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.hero-photo { position:absolute; inset:0; z-index:2; clip-path:circle(21% at 50% 62%) } @media (max-width:700px) { .hero-photo { clip-path:circle(16% at 50% 40%) } .hero-halo { clip-path:circle(30% at 50% 40%) } .caldera { top:40% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1) } .hero-photo canvas { position:absolute; inset:0; width:100%; height:100%; filter:contrast(1.1) saturate(1.1) }
 .hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
 .hero-p { max-width:34ch; margin:0; font-weight:500; color:var(--ink); padding:.7rem .9rem; border-radius:12px; background:color-mix(in srgb,var(--bg) 80%,transparent); backdrop-filter:blur(6px) }
 .scroll-cue { color:#fff; mix-blend-mode:difference }
@@ -328,7 +348,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 /* descent */
 .descent { position:relative; height:100svh; overflow:hidden; display:grid; place-items:center; background:#000; color:#f4f1ea }
 .descent .fx img { object-fit:cover; opacity:.5; filter:grayscale(1) contrast(1.4) } .d-chap { position:absolute; top:5.5rem; left:clamp(1rem,4vw,3.5rem); z-index:3; margin:0 }
-.d-rings { position:absolute; height:min(92vh,92vw); aspect-ratio:1; z-index:1; filter:drop-shadow(0 0 14px #ff3b1d) } .dr { stroke-dasharray:1; stroke-dashoffset:0 }
+.d-rings { position:absolute; height:min(92vh,92vw); aspect-ratio:1; z-index:1;  } .dr { stroke-dasharray:1; stroke-dashoffset:0 }
 .d-steps { position:relative; z-index:2; width:min(90%,60rem); height:60vh } .d-step { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; text-align:center; gap:1.5rem }
 .d-step:not(:first-child) { opacity:0 } .d-n { font-size:clamp(7rem,28vw,28rem); display:flex; align-items:baseline; gap:.1em; color:#ff3b1d; text-shadow:0 0 60px rgba(255,59,29,.55) } .d-n small { font-size:.28em; color:#f4f1ea; text-shadow:none }
 .d-step p { max-width:30ch; font-size:clamp(1.1rem,2.2vw,1.8rem); margin:0; font-weight:500; backdrop-filter:blur(10px); padding:.4rem .8rem; background:rgba(0,0,0,.35) }

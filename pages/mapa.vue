@@ -11,6 +11,7 @@
 
 <script setup lang="ts">
 import type { Map as MlMap, GeoJSONSource } from 'maplibre-gl'
+import 'maplibre-gl/dist/maplibre-gl.css'
 const entities = await useEntities()
 const type = ref('')
 const el = ref<HTMLElement>()
