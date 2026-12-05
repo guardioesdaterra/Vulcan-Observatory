@@ -1,0 +1,31 @@
+{
+  "name": "vulcan-observatory",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.9.0",
+  "scripts": {
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "typecheck": "nuxi prepare && vue-tsc --noEmit",
+    "test": "node --test scripts/lib.test.mjs",
+    "collect": "node scripts/collect.mjs",
+    "collect:osm": "node scripts/collect-osm.mjs",
+    "collect:rss": "node scripts/collect-rss.mjs"
+  },
+  "dependencies": {
+    "@vueuse/core": "^13.0.0",
+    "@vueuse/nuxt": "^13.0.0",
+    "gsap": "^3.13.0",
+    "maplibre-gl": "^5.0.0",
+    "nuxt": "^3.17.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.8.0",
+    "vue-tsc": "^2.2.0"
+  }
+}
