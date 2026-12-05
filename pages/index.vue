@@ -12,128 +12,128 @@
           <g class="ticks"><line v-for="i in 72" :key="i" x1="400" y1="8" x2="400" :y2="i % 6 === 1 ? 34 : 20" :transform="`rotate(${i * 5} 400 400)`" /></g>
         </g>
       </svg>
-      <div class="hero-meta mono"><span>PLANALTO VULCÂNICO</span><span>21°47′S 46°33′O</span><span>ALT. 1300 M</span></div>
-      <h1 class="display hero-h" aria-label="Vulcão que ainda fala">
-        <span class="mask-line"><span class="hl">Vulcão</span></span>
-        <span class="mask-line"><span class="hl o">que ainda</span></span>
-        <span class="mask-line"><span class="hl">fala</span></span>
+      <div class="hero-meta mono"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>21°47′S 46°33′O</span><span>{{ t(`ALT. 1300 M`) }}</span></div>
+      <h1 class="display hero-h" :aria-label="t(`Vulcão que ainda fala`)">
+        <span class="mask-line"><span class="hl">{{ t(`Vulcão`) }}</span></span>
+        <span class="mask-line"><span class="hl o">{{ t(`que ainda`) }}</span></span>
+        <span class="mask-line"><span class="hl">{{ t(`fala`) }}</span></span>
       </h1>
-      <div ref="photo" class="hero-photo"><img :src="img('ceremony-lake')" alt="Cerimônia à beira da represa, com pessoas ao redor" width="1800" height="1200" fetchpriority="high" /></div>
+      <div ref="photo" class="hero-photo"><img :src="img('ceremony-lake')" :alt="t(`Cerimônia à beira da represa, com pessoas ao redor`)" width="1800" height="1200" fetchpriority="high" /></div>
       <div class="hero-foot">
-        <p class="hero-p">Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.</p>
-        <a href="#diretorio" class="btn lava" data-cursor="ver">Ver o diretório <span>↓</span></a>
-        <span class="mono scroll-cue">Role ↓</span>
+        <p class="hero-p">{{ t(`Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.`) }}</p>
+        <a href="#diretorio" class="btn lava" data-cursor="ver">{{ t(`Ver o diretório`) }} <span>↓</span></a><a :href="legacyUrl" class="btn line" data-cursor="html">{{ t(`Página original`) }} <span>↗</span></a>
+        <span class="mono scroll-cue">{{ t(`Role ↓`) }}</span>
       </div>
     </section>
 
-    <Marquee class="band display" :speed="90"><span>Água é bem comum</span><i>✦</i><span>Evidência da comunidade</span><i>✦</i><span>Planalto Vulcânico</span><i>✦</i></Marquee>
+    <Marquee class="band display" :speed="90"><span>{{ t(`Água é bem comum`) }}</span><i>✦</i><span>{{ t(`Evidência da comunidade`) }}</span><i>✦</i><span>{{ t(`Planalto Vulcânico`) }}</span><i>✦</i></Marquee>
 
     <!-- 02 MANIFESTO -->
     <section class="sec manifesto">
-      <div class="chap mono"><b>01</b><i /><span>Manifesto</span></div>
-      <p ref="manifesto" class="man-t">Sob 1.300 metros de altitude, uma caldera colapsada de 33 km guarda as nascentes de sete cidades. Em 2012, uma criança de sete anos entrou numa campanha contra uma mina de bauxita. Hoje a pergunta é outra e maior: terras raras. Este observatório junta o que é público, com fonte e data, para a água ser defendida com evidência.</p>
+      <div class="chap mono"><b>01</b><i /><span>{{ t(`Manifesto`) }}</span></div>
+      <p ref="manifesto" class="man-t">{{ t(`Sob 1.300 metros de altitude, uma caldera colapsada de 33 km guarda as nascentes de sete cidades. Em 2012, uma criança de sete anos entrou numa campanha contra uma mina de bauxita. Hoje a pergunta é outra e maior: terras raras. Este observatório junta o que é público, com fonte e data, para a água ser defendida com evidência.`) }}</p>
     </section>
 
     <!-- 03 DESCENT -->
     <section ref="descent" class="descent">
-      <div class="fx"><img :src="img('fig-dem-3d')" alt="Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte" class="d-bg" /></div>
-      <div class="chap mono d-chap"><b>02</b><i /><span>A caldera</span></div>
+      <div class="fx"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" class="d-bg" /></div>
+      <div class="chap mono d-chap"><b>02</b><i /><span>{{ t(`A caldera`) }}</span></div>
       <svg class="d-rings" viewBox="0 0 800 800" aria-hidden="true">
         <circle v-for="(r, i) in [360, 270, 180, 90]" :key="r" :class="'dr dr' + i" cx="400" cy="400" :r="r" fill="none" stroke="#ff3b1d" stroke-width="3" pathLength="1" />
       </svg>
       <div class="d-steps">
         <div v-for="(s, i) in CALDERA_STEPS" :key="s.n" :class="'d-step ds' + i">
           <div class="d-n display">{{ s.n }}<small>{{ s.u }}</small></div>
-          <p>{{ s.t }}</p>
+          <p>{{ t(s.t) }}</p>
         </div>
       </div>
-      <div class="d-cap mono">Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)</div>
+      <div class="d-cap mono">{{ t(`Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)`) }}</div>
     </section>
 
     <!-- 04 LAYERS (horizontal) -->
     <section ref="crew" class="crew">
-      <div class="crew-head"><div class="chap mono"><b>03</b><i /><span>Camadas do vulcão</span></div><h2 class="display big">Um vulcão,<br /><span class="o">cinco camadas</span></h2></div>
+      <div class="crew-head"><div class="chap mono"><b>03</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div><h2 class="display big">{{ t(`Um vulcão,`) }}<br /><span class="o">{{ t(`cinco camadas`) }}</span></h2></div>
       <div ref="track" class="crew-track">
         <article v-for="(p, i) in LAYERS" :key="p.n" class="panel">
           <div class="p-y display">{{ p.n }}</div>
-          <NuxtLink :to="p.to" class="p-link"><figure class="p-img" :class="'v' + (i % 3)"><img :src="img(p.img)" :alt="p.y" loading="lazy" width="1200" height="800" /></figure></NuxtLink>
-          <h3 class="display p-h">{{ p.y }}</h3>
-          <p class="p-t">{{ p.t }}</p>
+          <NuxtLink :to="p.to" class="p-link"><figure class="p-img" :class="'v' + (i % 3)"><img :src="img(p.img)" :alt="t(p.y)" loading="lazy" width="1200" height="800" /></figure></NuxtLink>
+          <h3 class="display p-h">{{ t(p.y) }}</h3>
+          <p class="p-t">{{ t(p.t) }}</p>
         </article>
-        <article class="panel end"><a href="#diretorio" class="display big end-t" data-cursor="ver">Tudo isso,<br />aqui embaixo ↓</a></article>
+        <article class="panel end"><a href="#diretorio" class="display big end-t" data-cursor="ver">{{ t(`Tudo isso,`) }}<br />{{ t(`aqui embaixo ↓`) }}</a></article>
       </div>
     </section>
 
     <!-- 05 RUSH -->
     <section class="sec rush">
       <div class="fx"><FxView><BitsPrismaticBurst :colors="['#ff3b1d', '#ff2d6f', '#ffb000']" :intensity="1.4" :speed="0.4" :light-mode="!isDark" :grain="0.2" mix-blend-mode="screen" /></FxView></div>
-      <div class="chap mono"><b>04</b><i /><span>A corrida das terras raras</span></div>
+      <div class="chap mono"><b>04</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
       <div class="rush-grid">
         <div class="rush-l">
           <div class="rush-num display"><span ref="cClaims">0</span></div>
-          <div class="mono">processos minerários registrados na ANM no recorte do planalto. Um polígono é um direito ou pedido, não uma licença.</div>
-          <div class="rush-mini mono"><div><b ref="cAgents">0</b>agentes culturais no mapa</div><div><b ref="cProt">0</b>áreas protegidas</div></div>
+          <div class="mono">{{ t(`processos minerários registrados na ANM no recorte do planalto. Um polígono é um direito ou pedido, não uma licença.`) }}</div>
+          <div class="rush-mini mono"><div><b ref="cAgents">0</b>{{ t(`agentes culturais no mapa`) }}</div><div><b ref="cProt">0</b>{{ t(`áreas protegidas`) }}</div></div>
         </div>
         <div class="rush-r">
-          <div class="r-blk rv"><div class="mono">Poços de Caldas · Viridis</div><h3 class="display">Colossus</h3><p>Licença prévia aprovada pelo Copam em 19 de dezembro de 2025, depois de duas votações adiadas. Preocupações: mineração na zona de recarga do Aquífero Alcalino e 93 nascentes na área do projeto, segundo o movimento (98 segundo o MPF).</p></div>
-          <div class="r-blk rv"><div class="mono">Caldas · Meteoric</div><h3 class="display">Caldeira</h3><p>Licença prévia aprovada em 19 de dezembro de 2025. A menos de 2 km da unidade de descomissionamento da INB, que produziu urânio de 1982 a 1995.</p></div>
-          <figure class="r-fig"><img :src="img('fig-rare-earth-map')" alt="Mapa de processos de terras raras ao redor do planalto, por titular" loading="lazy" width="1800" height="1300" /></figure>
+          <div class="r-blk rv"><div class="mono">{{ t(`Poços de Caldas · Viridis`) }}</div><h3 class="display">Colossus</h3><p>{{ t(`Licença prévia aprovada pelo Copam em 19 de dezembro de 2025, depois de duas votações adiadas. Preocupações: mineração na zona de recarga do Aquífero Alcalino e 93 nascentes na área do projeto, segundo o movimento (98 segundo o MPF).`) }}</p></div>
+          <div class="r-blk rv"><div class="mono">{{ t(`Caldas · Meteoric`) }}</div><h3 class="display">Caldeira</h3><p>{{ t(`Licença prévia aprovada em 19 de dezembro de 2025. A menos de 2 km da unidade de descomissionamento da INB, que produziu urânio de 1982 a 1995.`) }}</p></div>
+          <figure class="r-fig"><img :src="img('fig-rare-earth-map')" :alt="t(`Mapa de processos de terras raras ao redor do planalto, por titular`)" loading="lazy" width="1800" height="1300" /></figure>
         </div>
       </div>
-      <h3 class="display demands-h big">12 demandas, <span class="o">6 delas aqui</span></h3>
-      <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i" class="rv"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ d }}</p></li></ol>
-      <p class="mono mut" style="margin-top:2rem">Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.</p>
+      <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<span class="o">{{ t(`6 delas aqui`) }}</span></h3>
+      <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i" class="rv"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ t(d) }}</p></li></ol>
+      <p class="mono mut" style="margin-top:2rem">{{ t(`Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.`) }}</p>
     </section>
 
     <!-- 06 LIVE MAP -->
     <section ref="mapSec" class="mapsec">
-      <div class="chap mono ms-chap"><b>05</b><i /><span>Mapa vivo</span></div>
-      <h2 class="display big ms-h">O território<br /><span class="o">em camadas</span></h2>
+      <div class="chap mono ms-chap"><b>05</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
+      <h2 class="display big ms-h">{{ t(`O território`) }}<br /><span class="o">{{ t(`em camadas`) }}</span></h2>
       <div class="ms-map"><LiveMap :legend="true" :zoom="8.4" :interactive="true" @ready="onMap" /></div>
-      <NuxtLink to="/mapa" class="btn ms-cta" data-cursor="ver">Tela cheia →</NuxtLink>
+      <NuxtLink to="/mapa" class="btn ms-cta" data-cursor="ver">{{ t(`Tela cheia →`) }}</NuxtLink>
     </section>
 
     <!-- DIRETORIO -->
     <section id="diretorio" class="dir">
-      <div class="chap mono"><b>06</b><i /><span>Diretório vivo</span></div>
-      <h2 class="display big">Coletivos, espaços<br /><span class="o">e movimentos</span></h2>
+      <div class="chap mono"><b>06</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
+      <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><span class="o">{{ t(`e movimentos`) }}</span></h2>
       <div class="dir-bar">
-        <input v-model="q" class="dir-q" type="search" placeholder="Buscar por nome" aria-label="Buscar no diretório" />
-        <button v-for="k in kinds" :key="k.k" class="chip" :class="{ on: kind === k.k }" @click="kind = kind === k.k ? '' : k.k">{{ k.label }} <i>{{ k.n }}</i></button>
+        <input v-model="q" class="dir-q" type="search" :placeholder="t(`Buscar por nome`)" :aria-label="t(`Buscar no diretório`)" />
+        <button v-for="k in kinds" :key="k.k" class="chip" :class="{ on: kind === k.k }" @click="kind = kind === k.k ? '' : k.k">{{ t(k.label) }} <i>{{ k.n }}</i></button>
       </div>
       <ul class="dir-list">
         <li v-for="a in shown" :key="a[4] + a[2]"><a :href="a[4]" target="_blank" rel="noopener"><span class="mono">{{ labelOf(a[5]) }}</span><span class="dir-n">{{ a[2] }}</span><span class="mono">{{ a[3] === 'f' ? 'Floresta Ativista' : 'Mapa Cultura Viva' }} ↗</span></a></li>
       </ul>
-      <p class="mono dir-c">{{ filtered.length }} de {{ agents.length }} registros públicos. Fonte: Mapa Cultura Viva e Floresta Ativista, atualizados pela coleta diária.</p>
-      <button v-if="filtered.length > limit" class="btn line" @click="limit += 40">Ver mais</button>
+      <p class="mono dir-c">{{ filtered.length }} {{ t('de') }} {{ agents.length }} {{ t('registros públicos. Fonte: Mapa Cultura Viva e Floresta Ativista, atualizados pela coleta diária.') }}</p>
+      <button v-if="filtered.length > limit" class="btn line" @click="limit += 40">{{ t(`Ver mais`) }}</button>
     </section>
 
     <!-- CANAIS -->
     <section id="canais" class="dir canais">
-      <div class="chap mono"><b>07</b><i /><span>Quem pode resolver</span></div>
-      <h2 class="display big">Canais de<br /><span class="o">denúncia e acesso</span></h2>
-      <div class="dir-bar"><button v-for="t in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="t" class="chip" :class="{ on: ctipo === t }" @click="ctipo = t">{{ t || 'todos' }}</button></div>
+      <div class="chap mono"><b>07</b><i /><span>{{ t(`Quem pode resolver`) }}</span></div>
+      <h2 class="display big">{{ t(`Canais de`) }}<br /><span class="o">{{ t(`denúncia e acesso`) }}</span></h2>
+      <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
       <ul class="dir-list">
-        <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ c.tipo }}<br />{{ c.ambito }}</span><span class="dir-n">{{ c.nome }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ c.quem }}</small></span><span class="mono">{{ c.status === 'ok' ? 'Site oficial ↗' : 'Site oficial ↗ (confirmar)' }}</span></a></li>
+        <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial ↗' : 'Site oficial ↗ (confirmar)') }}</span></a></li>
       </ul>
-      <p class="mono dir-c">Só canais institucionais públicos, sem telefones pessoais. Verificado em {{ canais?.checked_at }}. Números só quando publicados na página oficial.</p>
+      <p class="mono dir-c">{{ t('Só canais institucionais públicos, sem telefones pessoais. Verificado em') }} {{ canais?.checked_at }}. {{ t('Números só quando publicados na página oficial.') }}</p>
     </section>
 
     <!-- 07 SCIENCE -->
     <section class="sec sci">
-      <div class="chap mono"><b>06</b><i /><span>Ciência</span></div>
-      <h2 class="display big">O chão tem memória</h2>
-      <p class="sci-p">Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.</p>
+      <div class="chap mono"><b>06</b><i /><span>{{ t(`Ciência`) }}</span></div>
+      <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
+      <p class="sci-p">{{ t(`Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.`) }}</p>
       <Marquee class="figs" :speed="60"><figure v-for="f in figs" :key="f"><img :src="img(f)" :alt="'Figura científica ' + f" loading="lazy" height="520" /></figure></Marquee>
     </section>
 
     <!-- 08 CITIES -->
     <section ref="cities" class="sec cities">
-      <div class="chap mono"><b>07</b><i /><span>Sete cidades</span></div>
+      <div class="chap mono"><b>07</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
       <ul class="c-list">
         <li v-for="(c, i) in CITY_ORDER" :key="c" :data-img="CITY_IMG[c]">
           <NuxtLink :to="{ path: '/explorar', query: { cidade: c } }" class="c-row" data-cursor="ver">
-            <span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display c-n">{{ c }}</span><span class="mono c-k">{{ cityCount[c] ?? 0 }} itens</span>
+            <span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display c-n">{{ c }}</span><span class="mono c-k">{{ cityCount[c] ?? 0 }} {{ t('itens') }}</span>
           </NuxtLink>
         </li>
       </ul>
@@ -142,26 +142,29 @@
 
     <!-- 09 NEWS -->
     <section class="sec news">
-      <div class="chap mono"><b>08</b><i /><span>Agora na região</span></div>
+      <div class="chap mono"><b>08</b><i /><span>{{ t(`Agora na região`) }}</span></div>
       <ul class="n-list">
         <li v-for="n in news" :key="n.id" class="rv"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ n.published_at?.slice(0, 10) }}</span><span class="n-t">{{ n.title }}</span><span class="mono mut">{{ n.source.name }}</span></a></li>
       </ul>
-      <p class="mono mut">Só título e link, com a fonte. Coleta diária.</p>
+      <p class="mono mut">{{ t(`Só título e link, com a fonte. Coleta diária.`) }}</p>
     </section>
 
     <!-- OUTRO -->
     <section ref="outro" class="outro">
       <div class="fx"><FxView><BitsLightRays v-if="isDark" rays-origin="bottom-center" rays-color="#ff2d6f" :ray-length="1.8" :light-mode="!isDark" :opacity="0.85" /></FxView></div>
-      <p class="display o-t" aria-label="A gente vive de água, não de minério">
-        <span class="mask-line"><span class="ol">A gente vive</span></span><span class="mask-line"><span class="ol">de água,</span></span><span class="mask-line"><span class="ol o">não de minério</span></span>
+      <p class="display o-t" :aria-label="t(`A gente vive de água, não de minério`)">
+        <span class="mask-line"><span class="ol">{{ t(`A gente vive`) }}</span></span><span class="mask-line"><span class="ol">{{ t(`de água,`) }}</span></span><span class="mask-line"><span class="ol o">{{ t(`não de minério`) }}</span></span>
       </p>
-      <div class="o-b"><a href="#diretorio" class="btn lava">Diretório</a><NuxtLink to="/mapa" class="btn line">Mapa em tela cheia</NuxtLink></div>
+      <div class="o-b"><a href="#diretorio" class="btn lava">{{ t(`Diretório`) }}</a><NuxtLink to="/mapa" class="btn line">{{ t(`Mapa em tela cheia`) }}</NuxtLink></div>
     </section>
   </main>
 </template>
 
 <script setup lang="ts">
 const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
+const { t, locale } = useLocale()
+const legacyUrl = useRuntimeConfig().app.baseURL + 'legacy/'
+const CHIP: Record<string, string> = { ambiental: 'ambiental', social: 'social', criminal: 'criminal', comunitario: 'comunitário', camara: 'câmara', prefeitura: 'prefeitura' }
 const labelOf = (k: string) => KIND_LABEL[k] ?? k
 const base0 = useRuntimeConfig().app.baseURL
 const { data: agentsData } = await useFetch<any[]>(`${base0}data/eg-agents.json`, { server: false, default: () => [] })
@@ -229,7 +232,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 
     // Counters
     const count = (el: HTMLElement | undefined, to: number) => { if (!el) return; const o = { v: 0 }; gsap.to(o, { v: to, duration: 2.2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true }, onUpdate: () => (el.textContent = Math.round(o.v).toLocaleString('pt-BR')) }) }
-    watch(() => eg.value.claims, (n) => { if (n) { count(cClaims.value, n); count(cAgents.value, eg.value.agents); count(cProt.value, eg.value.protected_areas); nextTick(() => ScrollTrigger.refresh()) } }, { immediate: true })
+    watch(() => eg.value?.claims, (n) => { if (n) { count(cClaims.value, n); count(cAgents.value, eg.value?.agents); count(cProt.value, eg.value?.protected_areas); nextTick(() => ScrollTrigger.refresh()) } }, { immediate: true })
 
     // Blocks that slide in
     gsap.utils.toArray<HTMLElement>('.rv').forEach((el) => gsap.to(el, { opacity: 1, y: 0, duration: 0.9, startAt: { y: 50 }, scrollTrigger: { trigger: el, start: 'top 88%' } }))

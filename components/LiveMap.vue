@@ -2,7 +2,7 @@
   <div class="lm" :style="{ height }">
     <div ref="el" class="lm-map" />
     <div v-if="legend" class="lm-leg glass mono">
-      <label v-for="l in layers" :key="l.id"><input v-model="l.on" type="checkbox" /><i :style="{ background: l.color }" />{{ l.label }}<b>{{ l.count }}</b></label>
+      <label v-for="l in layers" :key="l.id"><input v-model="l.on" type="checkbox" /><i :style="{ background: l.color }" />{{ t(l.label) }}<b>{{ l.count }}</b></label>
     </div>
   </div>
 </template>
@@ -10,6 +10,7 @@
 <script setup lang="ts">
 import type { Map as MlMap, GeoJSONSource } from 'maplibre-gl'
 // Map of the plateau: ANM mining claims, protected areas, cultural agents (all from the EG-Maps data we mirror) and what the daily collector finds.
+const { t } = useLocale()
 const props = withDefaults(defineProps<{ height?: string; legend?: boolean; zoom?: number; interactive?: boolean }>(), { height: '100%', legend: true, zoom: 9.2, interactive: true })
 const emit = defineEmits<{ ready: [map: MlMap] }>()
 const el = ref<HTMLElement>()
