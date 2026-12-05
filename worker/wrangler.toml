@@ -1,0 +1,13 @@
+name = "vulcan-ig-connect"
+main = "ig-connect.mjs"
+compatibility_date = "2026-01-01"
+[triggers]
+crons = ["17 6 * * *"]
+[vars]
+IG_APP_ID = "FILL_ME"
+REDIRECT_URI = "https://FILL_ME.workers.dev/callback"
+SITE_URL = "https://guardioesdaterra.github.io/Vulcan-Observatory/"
+[[kv_namespaces]]
+binding = "TOKENS"
+id = "FILL_ME"
+# Secrets (set with wrangler secret put, never committed): IG_APP_SECRET, STATE_SECRET
