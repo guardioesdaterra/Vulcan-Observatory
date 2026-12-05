@@ -2,12 +2,13 @@
   <div v-if="show" ref="el" class="pre" aria-hidden="true">
     <svg class="ring" viewBox="0 0 200 200" width="70%" style="position:absolute;max-width:640px;opacity:.9"><circle ref="c" cx="100" cy="100" r="92" fill="none" stroke="#ff3b1d" stroke-width="1.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" /></svg>
     <div class="pre-n"><span ref="n">0</span></div>
-    <div class="pre-t mono">Observatório Vulcão · Planalto Alcalino · alt. 1300 m</div>
+    <div class="pre-t mono">{{ t(`Observatório Vulcão · Planalto Alcalino · alt. 1300 m`) }}</div>
   </div>
 </template>
 
 <script setup lang="ts">
 // Shown on the first visit of a session only. Counts with GSAP while the caldera ring draws, then lifts away.
+const { t } = useLocale()
 const show = ref(true)
 const el = ref<HTMLElement>(), c = ref<SVGCircleElement>(), n = ref<HTMLElement>()
 onMounted(() => {

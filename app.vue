@@ -4,13 +4,16 @@
     <div ref="curtain" class="curtain" />
     <Cursor />
     <SiteHeader />
-    <NuxtPage :transition="transition" />
+    <NuxtPage :key="locale" :transition="transition" />
     <SiteFooter />
   </div>
 </template>
 
 <script setup lang="ts">
-const { isDark } = useTheme()
+const { locale, setLocale, t } = useLocale()
+// Detect the language once Nuxt is ready (the static HTML is Portuguese). A saved choice wins over the browser language.
+onNuxtReady(() => { const l = detectLocale(); if (l !== locale.value) setLocale(l); else document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR' })
+useHead(() => ({ title: t('Observatório Vulcão · Planalto Alcalino') }))
 const curtain = ref<HTMLElement>()
 // Page transition: the lava curtain rises, the route swaps behind it, the curtain leaves.
 const transition = {
