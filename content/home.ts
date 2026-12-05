@@ -52,3 +52,6 @@ export const HIGHLIGHTS = [
   { n: '3D', u: 'relevo da caldeira', y: 'Ciência', t: 'Relevo SRTM em 3D, isóbasas e geologia: as figuras que explicam o vulcão.', img: 'fig-dem-3d', to: '/fontes', cta: 'Ver as fontes' },
   { n: '7', u: 'cidades, uma caldera', y: 'Planalto', t: 'Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas.', img: 'cheer-circle', to: '#cidades', cta: 'Ver as cidades' },
 ]
+
+// The map the platform integrates: the EG-Maps Vulcan Observatory page (embeddable, no X-Frame-Options header).
+export const EG_MAP_URL = 'https://guardioesdaterra.github.io/EG-Maps/vulcan-observatory/'
