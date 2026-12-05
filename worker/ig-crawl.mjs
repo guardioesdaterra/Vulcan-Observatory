@@ -1,7 +1,7 @@
 // EXPERIMENT, not a supported route. Edge function: given an Instagram handle, try to read the public
 // post links of that profile without login, cache the answer, and say honestly when Instagram blocks it.
 // Instagram's terms forbid automated collection; this exists only for the owner's own profile as a test,
-// behind a handle allow-list. Bindings: TOKENS (KV), SITE_URL (var), ALLOWED_HANDLES (var, comma list).
+// behind a handle allow-list. Bindings: TOKENS (KV), SITE_URL (var, comma list of allowed site origins), ALLOWED_HANDLES (var, comma list).
 // Be gentle: one upstream request per handle per cache window, global cap per hour, no retries, no header tricks.
 const HANDLE = /^[a-z0-9._]{1,30}$/
 const OK_TTL = 6 * 3600, FAIL_TTL = 3600, HOURLY_CAP = 20
@@ -9,7 +9,9 @@ const OK_TTL = 6 * 3600, FAIL_TTL = 3600, HOURLY_CAP = 20
 export default {
   async fetch(req, env) {
     const u = new URL(req.url)
-    const cors = { 'access-control-allow-origin': new URL(env.SITE_URL).origin, 'content-type': 'application/json' }
+    const origins = env.SITE_URL.split(',').map((o) => new URL(o.trim()).origin)
+    const o = req.headers.get('origin')
+    const cors = { 'access-control-allow-origin': origins.includes(o) ? o : origins[0], vary: 'origin', 'content-type': 'application/json' }
     const handle = (u.searchParams.get('handle') ?? '').toLowerCase().replace(/^@/, '')
     if (!HANDLE.test(handle)) return new Response('{"ok":false,"reason":"bad_handle"}', { status: 400, headers: cors })
     if (!(env.ALLOWED_HANDLES ?? '').split(',').map((s) => s.trim().toLowerCase()).includes(handle)) return new Response('{"ok":false,"reason":"handle_not_allowed"}', { status: 403, headers: cors })

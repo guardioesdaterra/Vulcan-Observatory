@@ -1,0 +1,9 @@
+name = "vulcan-ig-crawl"
+main = "ig-crawl.mjs"
+compatibility_date = "2026-01-01"
+[vars]
+SITE_URL = "https://vulcan-preview.earthguardians-host.workers.dev,https://guardioesdaterra.github.io"
+ALLOWED_HANDLES = "earthguardians_br"
+[[kv_namespaces]]
+binding = "TOKENS"
+id = "CREATE_A_NEW_KV_NAMESPACE_AND_PUT_ID_HERE"
