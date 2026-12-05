@@ -11,7 +11,7 @@
     </header>
 
     <div ref="big" class="hl-big" tabindex="0" role="region" :aria-label="t('Destaques')" @keydown.left.prevent="go(idx - 1)" @keydown.right.prevent="go(idx + 1)">
-      <article v-for="(h, i) in HIGHLIGHTS" :key="h.n + h.y" class="hl-slide" :class="{ on: i === idx }">
+      <article v-for="(h, i) in HIGHLIGHTS" :key="h.n + h.y" class="hl-slide px-corners" :class="{ on: i === idx }">
         <img :src="img(h.img)" alt="" width="1200" height="800" :loading="i < 1 ? 'eager' : 'lazy'" decoding="async" draggable="false" />
         <div class="hl-shade" />
         <div class="hl-body">
@@ -86,35 +86,38 @@ onMounted(() => {
 .hl-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem 2rem; margin-bottom: 1.6rem }
 .hl-head .chap { grid-column: 1 / -1; margin: 0 }
 .hl-h { font-size: clamp(2.4rem, 6vw, 5.2rem); line-height: .92; margin: 0 }
+.hl-h .o { color: transparent; -webkit-text-stroke: 2px var(--edge); text-shadow: .05em .05em 0 var(--edge2) }
 .hl-ctl { display: flex; align-items: center; gap: .6rem }
-.hl-count { margin-right: .8rem } .hl-count b { color: var(--lava); font-weight: 500 }
-.hl-btn { width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); font-size: 1.2rem; cursor: pointer; transition: background .2s, color .2s, opacity .2s }
-.hl-btn:hover:not(:disabled) { background: var(--lava); border-color: var(--lava); color: #000 } .hl-btn:disabled { opacity: .3; cursor: default }
+.hl-count { margin-right: .8rem } .hl-count b { color: var(--acid); font-weight: 500 }
+.hl-btn { width: 3.2rem; height: 3.2rem; border-radius: 0; border: 2px solid var(--edge); background: transparent; color: var(--ink); font-size: 1.2rem; cursor: pointer; box-shadow: 4px 4px 0 var(--edge2); transition: transform .12s steps(2), box-shadow .12s steps(2), background .2s, color .2s, opacity .2s }
+.hl-btn:hover:not(:disabled) { background: var(--cyan); border-color: var(--cyan); color: #120620; transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--edge2) } .hl-btn:disabled { opacity: .3; cursor: default }
 .hl-big, .hl-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab }
 .hl-big::-webkit-scrollbar, .hl-strip::-webkit-scrollbar { display: none }
 .hl-big.drag, .hl-strip.drag { cursor: grabbing; scroll-snap-type: none; user-select: none }
-.hl-big:focus-visible { outline: 2px solid var(--lava); outline-offset: 4px }
-.hl-slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; height: clamp(26rem, 74vh, 44rem); overflow: hidden; border-radius: 4px; isolation: isolate }
+.hl-big:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px }
+.hl-slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; height: clamp(26rem, 74vh, 44rem); overflow: hidden; border-radius: 0; border: 2px solid var(--edge); box-shadow: var(--step) var(--step) 0 color-mix(in srgb, var(--edge2) 55%, transparent); isolation: isolate }
+.hl-slide::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px); mix-blend-mode: overlay }
 .hl-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); z-index: -2 }
 .hl-slide.on img { transform: scale(1) }
-.hl-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8, 8, 8, .86) 0%, rgba(8, 8, 8, .5) 45%, rgba(8, 8, 8, .08) 100%), linear-gradient(0deg, rgba(8, 8, 8, .6), transparent 40%) }
-.hl-body { position: absolute; left: clamp(1.2rem, 4vw, 3.5rem); bottom: clamp(1.2rem, 4vw, 3.2rem); max-width: min(34rem, 86%); color: #f4f1ea; display: grid; gap: .9rem; justify-items: start }
-.hl-y { color: var(--lava); letter-spacing: .1em; text-transform: uppercase }
-.hl-n { font-size: clamp(5rem, 16vw, 13rem); line-height: .85; display: flex; align-items: flex-end; gap: .9rem; flex-wrap: wrap }
-.hl-n small { font-family: var(--body); font-size: clamp(1rem, 1.8vw, 1.5rem); font-weight: 600; letter-spacing: 0; padding-bottom: 1.2rem; max-width: 12ch; line-height: 1.1 }
+.hl-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(11, 6, 24, .88) 0%, rgba(11, 6, 24, .5) 45%, rgba(11, 6, 24, .08) 100%), linear-gradient(0deg, rgba(11, 6, 24, .62), transparent 40%) }
+.hl-body { position: absolute; left: clamp(1.2rem, 4vw, 3.5rem); bottom: clamp(1.2rem, 4vw, 3.2rem); max-width: min(34rem, 86%); color: #f7f2ff; display: grid; gap: .9rem; justify-items: start; z-index: 2 }
+.hl-y { display: inline-block; background: var(--acid); color: #120620; padding: .2em .55em; letter-spacing: .1em; text-transform: uppercase; box-shadow: 3px 3px 0 var(--edge2) }
+.hl-n { font-size: clamp(5rem, 16vw, 13rem); line-height: .85; display: flex; align-items: flex-end; gap: .9rem; flex-wrap: wrap; text-shadow: .045em .045em 0 var(--edge2) }
+.hl-n small { font-family: var(--mono); font-size: clamp(.9rem, 1.6vw, 1.3rem); font-weight: 400; letter-spacing: .08em; text-transform: uppercase; padding: 0 0 1.1rem .8rem; border-left: 3px solid var(--acid); max-width: 14ch; line-height: 1.2; text-shadow: none }
 .hl-t { margin: 0; line-height: 1.5; opacity: .92 }
 .hl-slide .btn.lava { margin-top: .4rem }
-.hl-bar { height: 2px; background: var(--line); margin-top: 1rem } .hl-bar i { display: block; height: 100%; background: var(--lava); transition: width .5s cubic-bezier(.2, .7, .2, 1) }
+.hl-bar { height: 8px; background: var(--panel); border: 1px solid var(--line); margin-top: 1rem } .hl-bar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--cyan) 0 10px, transparent 10px 14px); transition: width .5s steps(12) }
 .hl-more { margin-top: clamp(2.5rem, 5vw, 4rem) }
 .hl-more-k { display: flex; justify-content: space-between; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .08em }
 .hl-strip { gap: 1rem; scroll-snap-type: x proximity; padding-bottom: .4rem }
-.hl-card { flex: 0 0 clamp(11rem, 20vw, 17rem); scroll-snap-align: start; color: var(--ink); text-decoration: none; display: grid; gap: .45rem; align-content: start }
-.hl-card figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 3px; background: var(--panel) }
-.hl-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .5s; filter: grayscale(.85) contrast(1.1) } .hl-card:hover img { transform: scale(1.06); filter: none }
-.hl-ck { color: var(--mut); text-transform: uppercase; letter-spacing: .08em; font-size: .75rem }
+.hl-card { flex: 0 0 clamp(11rem, 20vw, 17rem); scroll-snap-align: start; color: var(--ink); text-decoration: none; display: grid; gap: .45rem; align-content: start; border: 2px solid var(--line); background: color-mix(in srgb, var(--panel) 55%, transparent); padding: .6rem; transition: transform .12s steps(2), box-shadow .12s steps(2), border-color .2s }
+.hl-card:hover { border-color: var(--edge); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--edge2) }
+.hl-card figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 0; background: var(--panel); border: 1px solid var(--line) }
+.hl-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1) } .hl-card:hover img { transform: scale(1.06) }
+.hl-ck { display: inline-block; width: fit-content; background: var(--edge2); color: #120620; padding: .12em .5em; text-transform: uppercase; letter-spacing: .08em; font-size: .68rem }
 .hl-cn { font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1 }
-.hl-line { position: relative; height: 2px; background: var(--line); margin-top: 1.4rem }
-.hl-line i { position: absolute; left: 0; top: -9px; height: 20px; background: var(--lava); border-radius: 99px; cursor: grab; touch-action: none; min-width: 3rem }
+.hl-line { position: relative; height: 4px; background: var(--panel); border: 1px solid var(--line); margin-top: 1.4rem }
+.hl-line i { position: absolute; left: 0; top: -8px; height: 18px; background: var(--acid); border-radius: 0; box-shadow: 4px 4px 0 var(--edge2); cursor: grab; touch-action: none; min-width: 3rem }
 @media (max-width: 700px) { .hl-head { grid-template-columns: 1fr } .hl-slide { height: min(32rem, 78vh) } .hl-n small { padding-bottom: .6rem } }
 @media (prefers-reduced-motion: reduce) { .hl-slide img { transition: none; transform: none } }
 </style>
