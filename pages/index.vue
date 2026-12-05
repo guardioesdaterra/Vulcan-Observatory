@@ -112,11 +112,11 @@
     <section id="canais" class="dir canais">
       <div class="chap mono"><b>07</b><i /><span>Quem pode resolver</span></div>
       <h2 class="display big">Canais de<br /><span class="o">denúncia e acesso</span></h2>
-      <div class="dir-bar"><button v-for="t in ['', 'ambiental', 'social', 'comunitario', 'prefeitura']" :key="t" class="chip" :class="{ on: ctipo === t }" @click="ctipo = t">{{ t || 'todos' }}</button></div>
+      <div class="dir-bar"><button v-for="t in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="t" class="chip" :class="{ on: ctipo === t }" @click="ctipo = t">{{ t || 'todos' }}</button></div>
       <ul class="dir-list">
-        <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ c.tipo }}</span><span class="dir-n">{{ c.nome }}<small class="can-q">{{ c.quem }}</small></span><span class="mono">{{ c.status === 'ok' ? 'Site oficial ↗' : 'Site oficial ↗ (confirmar)' }}</span></a></li>
+        <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ c.tipo }}<br />{{ c.ambito }}</span><span class="dir-n">{{ c.nome }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ c.quem }}</small></span><span class="mono">{{ c.status === 'ok' ? 'Site oficial ↗' : 'Site oficial ↗ (confirmar)' }}</span></a></li>
       </ul>
-      <p class="mono dir-c">Só canais institucionais públicos, sem telefones pessoais. Verificado em {{ canais?.checked_at }}. Faltam: câmaras e vereadores, polícias ambientais e outros canais, em coleta.</p>
+      <p class="mono dir-c">Só canais institucionais públicos, sem telefones pessoais. Verificado em {{ canais?.checked_at }}. Números só quando publicados na página oficial.</p>
     </section>
 
     <!-- 07 SCIENCE -->
@@ -329,4 +329,5 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .dir-list a:hover{color:var(--lava);padding-left:1rem}.dir-n{font-size:clamp(1.1rem,2vw,1.8rem);font-weight:500}.dir-c{margin:1.5rem 0;opacity:.7}
 @media(max-width:700px){.dir-list a{grid-template-columns:1fr}}
 .can-q{display:block;font-size:.9rem;font-weight:400;opacity:.7;margin-top:.2rem}
+.can-t{display:inline-block;margin-left:.8rem;padding:.1rem .6rem;border:2px solid var(--lava);color:var(--lava);border-radius:999px;font-size:.8rem;vertical-align:middle}
 </style>
