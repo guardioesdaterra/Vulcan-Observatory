@@ -1,18 +1,24 @@
-import { useColorMode, useStorage } from '@vueuse/core'
+import { useColorMode, useStorage, usePreferredReducedMotion } from '@vueuse/core'
 
-// Light/dark with VueUse; the choice is stored in localStorage.
+export type ThemeChoice = 'light' | 'dark' | 'auto'
+
+// Light, dark or follow the system. Stored in localStorage; an inline head script applies it before first paint.
 export function useTheme() {
-  const state = useColorMode({ modes: { light: 'light', dark: 'dark' }, initialValue: 'light', storageKey: 'vo-theme' })
-  const mode = computed(() => (state.value === 'dark' ? 'dark' : 'light'))
-  const cycle = () => { state.value = mode.value === 'dark' ? 'light' : 'dark' }
-  return { mode, cycle }
+  const state = useColorMode({ modes: { light: 'light', dark: 'dark' }, storageKey: 'vo-theme', initialValue: 'auto', emitAuto: true })
+  const choice = computed<ThemeChoice>({ get: () => (state.store.value as ThemeChoice), set: (v) => { state.value = v as any } })
+  const isDark = computed(() => state.value === 'dark')
+  return { choice, isDark }
 }
 
-// Heavy WebGL effects only when the user allows motion, is online with a good link, and has a capable device.
+// Heavy WebGL layers only when motion is allowed and the device looks capable. User override in localStorage ("off").
 export function useFxEnabled() {
   const reduce = usePreferredReducedMotion()
-  const saveData = useStorage('vo-fx', 'auto')
-  const mem = import.meta.client ? ((navigator as any).deviceMemory ?? 8) : 8
-  const cores = import.meta.client ? navigator.hardwareConcurrency ?? 8 : 8
-  return computed(() => saveData.value !== 'off' && reduce.value !== 'reduce' && mem >= 4 && cores >= 4)
+  const pref = useStorage('vo-fx', 'auto')
+  const ok = ref(false)
+  onMounted(() => {
+    const mem = (navigator as any).deviceMemory ?? 8
+    const cores = navigator.hardwareConcurrency ?? 8
+    ok.value = mem >= 4 && cores >= 4
+  })
+  return computed(() => ok.value && pref.value !== 'off' && reduce.value !== 'reduce')
 }

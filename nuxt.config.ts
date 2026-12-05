@@ -1,20 +1,25 @@
 // Static site (SSG) served from GitHub Pages and mirrored on Cloudflare R2.
 const base = process.env.NUXT_APP_BASE_URL || '/Vulcan-Observatory/'
 
+// Applied before first paint: theme class (dark by default) and the "js" flag.
+const boot = `(function(){try{var t=localStorage.getItem('vo-theme');var d=t==='dark'||t===null||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);var c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d);c.add('js')}catch(e){}})()`
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-01',
   ssr: true,
   modules: ['@vueuse/nuxt'],
-  css: ['~/assets/css/main.css', 'maplibre-gl/dist/maplibre-gl.css'],
+  css: ['@fontsource-variable/space-grotesk', '@fontsource/anton', '~/assets/css/main.css', 'maplibre-gl/dist/maplibre-gl.css'],
   app: {
     baseURL: base,
     head: {
-      htmlAttrs: { lang: 'pt-BR' },
+      htmlAttrs: { lang: 'pt-BR', class: 'dark' },
       title: 'Observatório Vulcão · Planalto Alcalino',
       meta: [
-        { name: 'description', content: 'Plataforma colaborativa do Planalto Alcalino: eventos, espaços culturais, nascentes, jornais, órgãos públicos e pesquisas.' },
+        { name: 'description', content: 'O vulcão que ainda fala: mapa vivo, território, pessoas e água do Planalto Alcalino (Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiura de Minas).' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: '#0a0a0a' },
       ],
+      script: [{ innerHTML: boot, tagPriority: 'critical' }],
     },
   },
   nitro: { prerender: { routes: ['/', '/mapa', '/explorar', '/sobre', '/fontes'], crawlLinks: false, ignore: ['/legacy'] } },

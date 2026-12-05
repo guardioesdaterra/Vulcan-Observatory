@@ -1,29 +1,332 @@
 <template>
-  <main>
-    <section class="hero">
-      <span class="pill">Planalto Alcalino · Minas Gerais e São Paulo</span>
-      <h1 class="title"><BitsSplitText text="O vulcão que ainda fala" tag="span" split-type="words" text-align="left" :delay="90" :duration="0.9" trigger="load" /></h1>
-      <p class="lede">Eventos, espaços culturais, nascentes, jornais, órgãos públicos e pesquisas das sete cidades do vulcão alcalino, reunidos em um lugar, com a fonte de cada informação.</p>
-      <p><NuxtLink to="/mapa"><BitsStarBorder as="span" :radius="999" color="#e0a35c" text-color="inherit" background-color="transparent" border-color="transparent" style="display:inline-block">Abrir o mapa</BitsStarBorder></NuxtLink>
-        <NuxtLink to="/explorar" class="btn" style="margin-left:.6rem;text-decoration:none">Explorar a lista</NuxtLink></p>
+  <main ref="root" class="home">
+    <!-- 01 HERO -->
+    <section ref="hero" class="hero">
+      <div class="fx"><FxView>
+        <BitsLightRays v-if="isDark" rays-origin="top-center" rays-color="#ff3b1d" :rays-speed="0.7" :light-spread="1.1" :ray-length="1.6" :follow-mouse="true" :mouse-influence="0.12" :noise-amount="0.12" :light-mode="!isDark" :opacity="isDark ? 0.9 : 0.55" />
+        <BitsBeams v-if="isDark" color="#ff2d6f" :opacity="0.35" :speed="0.6" :glow="0.8" background-color="transparent" :mouse-interaction="false" />
+      </FxView></div>
+      <svg class="caldera" viewBox="0 0 800 800" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <circle v-for="r in [380, 300, 220, 140]" :key="r" cx="400" cy="400" :r="r" class="ring" :stroke-opacity="0.35" />
+          <g class="ticks"><line v-for="i in 72" :key="i" x1="400" y1="8" x2="400" :y2="i % 6 === 1 ? 34 : 20" :transform="`rotate(${i * 5} 400 400)`" /></g>
+        </g>
+      </svg>
+      <div class="hero-meta mono"><span>PLANALTO VULCÂNICO</span><span>21°47′S 46°33′O</span><span>ALT. 1300 M</span></div>
+      <h1 class="display hero-h" aria-label="Vulcão que ainda fala">
+        <span class="mask-line"><span class="hl">Vulcão</span></span>
+        <span class="mask-line"><span class="hl o">que ainda</span></span>
+        <span class="mask-line"><span class="hl">fala</span></span>
+      </h1>
+      <div ref="photo" class="hero-photo"><img :src="img('ceremony-lake')" alt="Cerimônia à beira da represa, com pessoas ao redor" width="1800" height="1200" fetchpriority="high" /></div>
+      <div class="hero-foot">
+        <p class="hero-p">Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.</p>
+        <a href="#diretorio" class="btn lava" data-cursor="ver">Ver o diretório <span>↓</span></a>
+        <span class="mono scroll-cue">Role ↓</span>
+      </div>
     </section>
-    <section class="stats">
-      <div class="stat velvet"><b>{{ entities.entities.length }}</b><span class="muted">itens coletados</span></div>
-      <div class="stat velvet" v-for="(n, t) in counts" :key="t"><b>{{ n }}</b><span class="muted">{{ TYPE_LABEL[t] ?? t }}</span></div>
-      <div class="stat velvet"><b>{{ CITIES.length }}</b><span class="muted">cidades</span></div>
+
+    <Marquee class="band display" :speed="90"><span>Água é bem comum</span><i>✦</i><span>Evidência da comunidade</span><i>✦</i><span>Planalto Vulcânico</span><i>✦</i></Marquee>
+
+    <!-- 02 MANIFESTO -->
+    <section class="sec manifesto">
+      <div class="chap mono"><b>01</b><i /><span>Manifesto</span></div>
+      <p ref="manifesto" class="man-t">Sob 1.300 metros de altitude, uma caldera colapsada de 33 km guarda as nascentes de sete cidades. Em 2012, uma criança de sete anos entrou numa campanha contra uma mina de bauxita. Hoje a pergunta é outra e maior: terras raras. Este observatório junta o que é público, com fonte e data, para a água ser defendida com evidência.</p>
     </section>
-    <p class="muted" v-if="entities.generated_at">Última coleta: {{ new Date(entities.generated_at).toLocaleString('pt-BR') }}</p>
-    <h2>Cidades</h2>
-    <div class="grid">
-      <NuxtLink v-for="c in CITIES" :key="c" :to="{ path: '/explorar', query: { cidade: c } }" class="card velvet" style="text-decoration:none;color:inherit">
-        <h3>{{ c }}</h3><span class="muted">{{ cityCount[c] ?? 0 }} itens</span>
-      </NuxtLink>
-    </div>
+
+    <!-- 03 DESCENT -->
+    <section ref="descent" class="descent">
+      <div class="fx"><img :src="img('fig-dem-3d')" alt="Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte" class="d-bg" /></div>
+      <div class="chap mono d-chap"><b>02</b><i /><span>A caldera</span></div>
+      <svg class="d-rings" viewBox="0 0 800 800" aria-hidden="true">
+        <circle v-for="(r, i) in [360, 270, 180, 90]" :key="r" :class="'dr dr' + i" cx="400" cy="400" :r="r" fill="none" stroke="#ff3b1d" stroke-width="3" pathLength="1" />
+      </svg>
+      <div class="d-steps">
+        <div v-for="(s, i) in CALDERA_STEPS" :key="s.n" :class="'d-step ds' + i">
+          <div class="d-n display">{{ s.n }}<small>{{ s.u }}</small></div>
+          <p>{{ s.t }}</p>
+        </div>
+      </div>
+      <div class="d-cap mono">Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)</div>
+    </section>
+
+    <!-- 04 LAYERS (horizontal) -->
+    <section ref="crew" class="crew">
+      <div class="crew-head"><div class="chap mono"><b>03</b><i /><span>Camadas do vulcão</span></div><h2 class="display big">Um vulcão,<br /><span class="o">cinco camadas</span></h2></div>
+      <div ref="track" class="crew-track">
+        <article v-for="(p, i) in LAYERS" :key="p.n" class="panel">
+          <div class="p-y display">{{ p.n }}</div>
+          <NuxtLink :to="p.to" class="p-link"><figure class="p-img" :class="'v' + (i % 3)"><img :src="img(p.img)" :alt="p.y" loading="lazy" width="1200" height="800" /></figure></NuxtLink>
+          <h3 class="display p-h">{{ p.y }}</h3>
+          <p class="p-t">{{ p.t }}</p>
+        </article>
+        <article class="panel end"><a href="#diretorio" class="display big end-t" data-cursor="ver">Tudo isso,<br />aqui embaixo ↓</a></article>
+      </div>
+    </section>
+
+    <!-- 05 RUSH -->
+    <section class="sec rush">
+      <div class="fx"><FxView><BitsPrismaticBurst :colors="['#ff3b1d', '#ff2d6f', '#ffb000']" :intensity="1.4" :speed="0.4" :light-mode="!isDark" :grain="0.2" mix-blend-mode="screen" /></FxView></div>
+      <div class="chap mono"><b>04</b><i /><span>A corrida das terras raras</span></div>
+      <div class="rush-grid">
+        <div class="rush-l">
+          <div class="rush-num display"><span ref="cClaims">0</span></div>
+          <div class="mono">processos minerários registrados na ANM no recorte do planalto. Um polígono é um direito ou pedido, não uma licença.</div>
+          <div class="rush-mini mono"><div><b ref="cAgents">0</b>agentes culturais no mapa</div><div><b ref="cProt">0</b>áreas protegidas</div></div>
+        </div>
+        <div class="rush-r">
+          <div class="r-blk rv"><div class="mono">Poços de Caldas · Viridis</div><h3 class="display">Colossus</h3><p>Licença prévia aprovada pelo Copam em 19 de dezembro de 2025, depois de duas votações adiadas. Preocupações: mineração na zona de recarga do Aquífero Alcalino e 93 nascentes na área do projeto, segundo o movimento (98 segundo o MPF).</p></div>
+          <div class="r-blk rv"><div class="mono">Caldas · Meteoric</div><h3 class="display">Caldeira</h3><p>Licença prévia aprovada em 19 de dezembro de 2025. A menos de 2 km da unidade de descomissionamento da INB, que produziu urânio de 1982 a 1995.</p></div>
+          <figure class="r-fig"><img :src="img('fig-rare-earth-map')" alt="Mapa de processos de terras raras ao redor do planalto, por titular" loading="lazy" width="1800" height="1300" /></figure>
+        </div>
+      </div>
+      <h3 class="display demands-h big">12 demandas, <span class="o">6 delas aqui</span></h3>
+      <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i" class="rv"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ d }}</p></li></ol>
+      <p class="mono mut" style="margin-top:2rem">Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.</p>
+    </section>
+
+    <!-- 06 LIVE MAP -->
+    <section ref="mapSec" class="mapsec">
+      <div class="chap mono ms-chap"><b>05</b><i /><span>Mapa vivo</span></div>
+      <h2 class="display big ms-h">O território<br /><span class="o">em camadas</span></h2>
+      <div class="ms-map"><LiveMap :legend="true" :zoom="8.4" :interactive="true" @ready="onMap" /></div>
+      <NuxtLink to="/mapa" class="btn ms-cta" data-cursor="ver">Tela cheia →</NuxtLink>
+    </section>
+
+    <!-- DIRETORIO -->
+    <section id="diretorio" class="dir">
+      <div class="chap mono"><b>06</b><i /><span>Diretório vivo</span></div>
+      <h2 class="display big">Coletivos, espaços<br /><span class="o">e movimentos</span></h2>
+      <div class="dir-bar">
+        <input v-model="q" class="dir-q" type="search" placeholder="Buscar por nome" aria-label="Buscar no diretório" />
+        <button v-for="k in kinds" :key="k.k" class="chip" :class="{ on: kind === k.k }" @click="kind = kind === k.k ? '' : k.k">{{ k.label }} <i>{{ k.n }}</i></button>
+      </div>
+      <ul class="dir-list">
+        <li v-for="a in shown" :key="a[4] + a[2]"><a :href="a[4]" target="_blank" rel="noopener"><span class="mono">{{ labelOf(a[5]) }}</span><span class="dir-n">{{ a[2] }}</span><span class="mono">{{ a[3] === 'f' ? 'Floresta Ativista' : 'Mapa Cultura Viva' }} ↗</span></a></li>
+      </ul>
+      <p class="mono dir-c">{{ filtered.length }} de {{ agents.length }} registros públicos. Fonte: Mapa Cultura Viva e Floresta Ativista, atualizados pela coleta diária.</p>
+      <button v-if="filtered.length > limit" class="btn line" @click="limit += 40">Ver mais</button>
+    </section>
+
+    <!-- CANAIS -->
+    <section id="canais" class="dir canais">
+      <div class="chap mono"><b>07</b><i /><span>Quem pode resolver</span></div>
+      <h2 class="display big">Canais de<br /><span class="o">denúncia e acesso</span></h2>
+      <div class="dir-bar"><button v-for="t in ['', 'ambiental', 'social', 'comunitario', 'prefeitura']" :key="t" class="chip" :class="{ on: ctipo === t }" @click="ctipo = t">{{ t || 'todos' }}</button></div>
+      <ul class="dir-list">
+        <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ c.tipo }}</span><span class="dir-n">{{ c.nome }}<small class="can-q">{{ c.quem }}</small></span><span class="mono">{{ c.status === 'ok' ? 'Site oficial ↗' : 'Site oficial ↗ (confirmar)' }}</span></a></li>
+      </ul>
+      <p class="mono dir-c">Só canais institucionais públicos, sem telefones pessoais. Verificado em {{ canais?.checked_at }}. Faltam: câmaras e vereadores, polícias ambientais e outros canais, em coleta.</p>
+    </section>
+
+    <!-- 07 SCIENCE -->
+    <section class="sec sci">
+      <div class="chap mono"><b>06</b><i /><span>Ciência</span></div>
+      <h2 class="display big">O chão tem memória</h2>
+      <p class="sci-p">Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.</p>
+      <Marquee class="figs" :speed="60"><figure v-for="f in figs" :key="f"><img :src="img(f)" :alt="'Figura científica ' + f" loading="lazy" height="520" /></figure></Marquee>
+    </section>
+
+    <!-- 08 CITIES -->
+    <section ref="cities" class="sec cities">
+      <div class="chap mono"><b>07</b><i /><span>Sete cidades</span></div>
+      <ul class="c-list">
+        <li v-for="(c, i) in CITY_ORDER" :key="c" :data-img="CITY_IMG[c]">
+          <NuxtLink :to="{ path: '/explorar', query: { cidade: c } }" class="c-row" data-cursor="ver">
+            <span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display c-n">{{ c }}</span><span class="mono c-k">{{ cityCount[c] ?? 0 }} itens</span>
+          </NuxtLink>
+        </li>
+      </ul>
+      <div ref="hoverImg" class="c-hover"><img v-for="c in CITY_ORDER" :key="c" :src="img(CITY_IMG[c]!)" :data-c="c" alt="" /></div>
+    </section>
+
+    <!-- 09 NEWS -->
+    <section class="sec news">
+      <div class="chap mono"><b>08</b><i /><span>Agora na região</span></div>
+      <ul class="n-list">
+        <li v-for="n in news" :key="n.id" class="rv"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ n.published_at?.slice(0, 10) }}</span><span class="n-t">{{ n.title }}</span><span class="mono mut">{{ n.source.name }}</span></a></li>
+      </ul>
+      <p class="mono mut">Só título e link, com a fonte. Coleta diária.</p>
+    </section>
+
+    <!-- OUTRO -->
+    <section ref="outro" class="outro">
+      <div class="fx"><FxView><BitsLightRays v-if="isDark" rays-origin="bottom-center" rays-color="#ff2d6f" :ray-length="1.8" :light-mode="!isDark" :opacity="0.85" /></FxView></div>
+      <p class="display o-t" aria-label="A gente vive de água, não de minério">
+        <span class="mask-line"><span class="ol">A gente vive</span></span><span class="mask-line"><span class="ol">de água,</span></span><span class="mask-line"><span class="ol o">não de minério</span></span>
+      </p>
+      <div class="o-b"><a href="#diretorio" class="btn lava">Diretório</a><NuxtLink to="/mapa" class="btn line">Mapa em tela cheia</NuxtLink></div>
+    </section>
   </main>
 </template>
 
 <script setup lang="ts">
+const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
+const labelOf = (k: string) => KIND_LABEL[k] ?? k
+const base0 = useRuntimeConfig().app.baseURL
+const { data: agentsData } = await useFetch<any[]>(`${base0}data/eg-agents.json`, { server: false, default: () => [] })
+const agents = computed(() => agentsData.value ?? [])
+const { data: canais } = await useFetch<any>(`${base0}data/canais.json`, { server: false, default: () => ({ items: [] }) })
+const ctipo = ref('')
+const canaisShown = computed(() => (canais.value?.items ?? []).filter((c: any) => !ctipo.value || c.tipo === ctipo.value))
+const q = ref(''); const kind = ref(''); const limit = ref(40)
+const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
+const filtered = computed(() => agents.value.filter((a) => (!kind.value || a[5] === kind.value) && (!q.value || a[2].toLowerCase().includes(q.value.toLowerCase()))))
+const shown = computed(() => filtered.value.slice(0, limit.value))
+import { CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
+const img = useImg()
+const { isDark } = useTheme()
 const entities = await useEntities()
-const counts = computed(() => entities.value.entities.reduce<Record<string, number>>((a, e) => ((a[e.type] = (a[e.type] ?? 0) + 1), a), {}))
+const eg = await useEgSummary()
 const cityCount = computed(() => entities.value.entities.reduce<Record<string, number>>((a, e) => ((a[e.city] = (a[e.city] ?? 0) + 1), a), {}))
+const news = computed(() => entities.value.entities.filter((e) => e.type === 'noticia' && e.published_at).sort((a, b) => b.published_at!.localeCompare(a.published_at!)).slice(0, 8))
+const figs = ['fig-geology', 'fig-isobase-3d', 'fig-radial', 'fig-charts', 'fig-processos-map', 'fig-dem-3d']
+
+const root = ref<HTMLElement>(), hero = ref<HTMLElement>(), photo = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), descent = ref<HTMLElement>(), crew = ref<HTMLElement>(), track = ref<HTMLElement>()
+const mapSec = ref<HTMLElement>(), cities = ref<HTMLElement>(), hoverImg = ref<HTMLElement>(), outro = ref<HTMLElement>()
+const cClaims = ref<HTMLElement>(), cAgents = ref<HTMLElement>(), cProt = ref<HTMLElement>()
+let mapRef: any
+const onMap = (m: any) => { mapRef = m }
+
+useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
+  const reduce = '(prefers-reduced-motion: reduce)', ok = '(prefers-reduced-motion: no-preference)'
+
+  mm.add(ok, () => {
+    // Hero intro: big words rise out of masks, rings draw, photo circle appears.
+    const intro = gsap.timeline({ delay: sessionStorage.getItem('vo-pre-done') ? 0.1 : 2.4 })
+    intro.from('.hero .hl', { yPercent: 115, duration: 1.3, ease: 'power4.out', stagger: 0.12 })
+      .from('.hero .ring', { scale: 0.6, opacity: 0, duration: 1.6, ease: 'expo.out', transformOrigin: '50% 50%', stagger: 0.1 }, 0)
+      .from('.hero-photo', { scale: 0.6, opacity: 0, duration: 1.2 }, 0.3)
+      .from('.hero-meta span, .hero-foot > *', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8 }, 0.6)
+    gsap.to('.hero .ticks', { rotation: 360, transformOrigin: '50% 50%', duration: 120, repeat: -1, ease: 'none' })
+
+    // Hero scroll: the photo circle opens until it fills the screen, the words drift apart.
+    const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero.value, start: 'top top', end: '+=140%', scrub: 0.6, pin: true, anticipatePin: 1 } })
+    heroTl.fromTo(photo.value, { clipPath: 'circle(16% at 50% 56%)' }, { clipPath: 'circle(95% at 50% 56%)', ease: 'none' }, 0)
+      .to('.hero .hl', { yPercent: (i: number) => (i === 1 ? -20 : 0), scale: 1.12, ease: 'none' }, 0)
+      .to('.hero .caldera', { scale: 1.6, opacity: 0, ease: 'none' }, 0)
+      .to('.hero-foot', { opacity: 0, y: 60, ease: 'none' }, 0)
+
+    // Manifesto: each word lights up with the scroll.
+    const sp = new SplitText(manifesto.value, { type: 'words' })
+    gsap.fromTo(sp.words, { opacity: 0.12 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: manifesto.value, start: 'top 80%', end: 'bottom 45%', scrub: true } })
+
+    // Descent: four rings draw one by one while the numerals swap.
+    const dt = gsap.timeline({ scrollTrigger: { trigger: descent.value, start: 'top top', end: '+=320%', scrub: 0.5, pin: true } })
+    dt.from('.d-bg', { scale: 1.25, ease: 'none', duration: 4 }, 0)
+    CALDERA_STEPS.forEach((_, i) => {
+      dt.fromTo('.dr' + i, { strokeDashoffset: 1, strokeDasharray: 1 }, { strokeDashoffset: 0, ease: 'none', duration: 1 }, i)
+      if (i) dt.to('.ds' + (i - 1), { yPercent: -60, opacity: 0, duration: 0.4 }, i - 0.1)
+      dt.fromTo('.ds' + i, { yPercent: i ? 60 : 0, opacity: i ? 0 : 1 }, { yPercent: 0, opacity: 1, duration: 0.5 }, i ? i - 0.05 : 0)
+    })
+
+    // Crew: pinned horizontal story on desktop (the layout stacks on small screens).
+    mm.add('(min-width: 900px)', () => {
+      const dist = () => track.value!.scrollWidth - window.innerWidth
+      gsap.to(track.value, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: crew.value, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } })
+      gsap.utils.toArray<HTMLElement>('.p-img img').forEach((im) => gsap.fromTo(im, { xPercent: -12 }, { xPercent: 12, ease: 'none', scrollTrigger: { trigger: im.parentElement, containerAnimation: gsap.getTweensOf(track.value)[0], start: 'left right', end: 'right left', scrub: true } }))
+    })
+
+    // Counters
+    const count = (el: HTMLElement | undefined, to: number) => { if (!el) return; const o = { v: 0 }; gsap.to(o, { v: to, duration: 2.2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true }, onUpdate: () => (el.textContent = Math.round(o.v).toLocaleString('pt-BR')) }) }
+    watch(() => eg.value.claims, (n) => { if (n) { count(cClaims.value, n); count(cAgents.value, eg.value.agents); count(cProt.value, eg.value.protected_areas); nextTick(() => ScrollTrigger.refresh()) } }, { immediate: true })
+
+    // Blocks that slide in
+    gsap.utils.toArray<HTMLElement>('.rv').forEach((el) => gsap.to(el, { opacity: 1, y: 0, duration: 0.9, startAt: { y: 50 }, scrollTrigger: { trigger: el, start: 'top 88%' } }))
+    gsap.from('.r-fig', { clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'power4.inOut', scrollTrigger: { trigger: '.r-fig', start: 'top 80%' } })
+    gsap.fromTo('.r-fig img', { yPercent: -10, scale: 1.15 }, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.r-fig', scrub: true } })
+
+    // Live map: zoom follows the scroll.
+    ScrollTrigger.create({ trigger: mapSec.value, start: 'top 80%', end: 'bottom 20%', scrub: true, onUpdate: (s: any) => { mapRef?.jumpTo({ zoom: 8.4 + s.progress * 1.5, center: [-46.55 + s.progress * 0.04, -21.95] }) } })
+    gsap.from('.ms-h', { y: 80, opacity: 0, scrollTrigger: { trigger: mapSec.value, start: 'top 75%' } })
+
+    // Cities: a photo follows the cursor over the list.
+    const box = hoverImg.value!; const imgs = Array.from(box.querySelectorAll('img'))
+    const mx = gsap.quickTo(box, 'x', { duration: 0.5 }), my = gsap.quickTo(box, 'y', { duration: 0.5 })
+    gsap.set(box, { xPercent: -50, yPercent: -50, scale: 0, opacity: 0 })
+    cities.value!.addEventListener('pointermove', (e) => { mx(e.clientX); my(e.clientY - cities.value!.getBoundingClientRect().top) })
+    gsap.utils.toArray<HTMLElement>('.c-list li').forEach((li) => {
+      li.addEventListener('pointerenter', () => { imgs.forEach((im) => (im.style.opacity = im.dataset.c === li.querySelector('.c-n')!.textContent ? '1' : '0')); gsap.to(box, { scale: 1, opacity: 1, duration: 0.4 }) })
+      li.addEventListener('pointerleave', () => gsap.to(box, { scale: 0, opacity: 0, duration: 0.3 }))
+      gsap.from(li, { yPercent: 40, opacity: 0, duration: 0.9, scrollTrigger: { trigger: li, start: 'top 92%' } })
+    })
+
+    // Outro words
+    gsap.from('.ol', { yPercent: 115, duration: 1.2, ease: 'power4.out', stagger: 0.12, scrollTrigger: { trigger: outro.value, start: 'top 60%' } })
+  })
+
+  mm.add(reduce, () => { document.documentElement.classList.remove('gsap-ready') })
+})
 </script>
+
+<style scoped>
+.o { color:transparent; -webkit-text-stroke:2px var(--ink) } .big { font-size:clamp(3.2rem,11vw,10rem); margin:0 }
+/* hero */
+.hero { position:relative; height:100svh; min-height:640px; overflow:hidden; display:grid; place-items:center; isolation:isolate }
+.caldera { position:absolute; width:min(120vh,110vw); left:50%; top:50%; translate:-50% -50%; color:var(--ink); z-index:0; opacity:.7 }
+.hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:3 }
+.hero-h { position:relative; z-index:3; font-size:clamp(5rem,23vw,26rem); text-align:center; margin:0; mix-blend-mode:difference; color:#fff; pointer-events:none }
+.hero-h .mask-line { padding-top:.06em } .hero-h .o { -webkit-text-stroke-color:#fff }
+.hero-photo { position:absolute; inset:0; z-index:1; clip-path:circle(16% at 50% 56%) } .hero-photo img { width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1) }
+.hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
+.hero-p { max-width:34ch; margin:0; font-weight:500; color:#fff; mix-blend-mode:difference }
+.scroll-cue { color:#fff; mix-blend-mode:difference }
+.band { background:var(--lava); color:#000; font-size:clamp(2.5rem,7vw,6rem); padding:1rem 0 .7rem; border-block:2px solid #000 } .band i { font-style:normal }
+/* manifesto */
+.manifesto { padding-block:clamp(7rem,16vw,15rem) }
+.man-t { font-size:clamp(1.8rem,5.2vw,5rem); line-height:1.08; font-weight:600; letter-spacing:-.025em; max-width:22em; margin:0 }
+/* descent */
+.descent { position:relative; height:100svh; overflow:hidden; display:grid; place-items:center; background:#000; color:#f4f1ea }
+.descent .fx img { object-fit:cover; opacity:.5; filter:grayscale(1) contrast(1.4) } .d-chap { position:absolute; top:5.5rem; left:clamp(1rem,4vw,3.5rem); z-index:3; margin:0 }
+.d-rings { position:absolute; height:min(92vh,92vw); aspect-ratio:1; z-index:1; filter:drop-shadow(0 0 14px #ff3b1d) } .dr { stroke-dasharray:1; stroke-dashoffset:0 }
+.d-steps { position:relative; z-index:2; width:min(90%,60rem); height:60vh } .d-step { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; text-align:center; gap:1.5rem }
+.d-step:not(:first-child) { opacity:0 } .d-n { font-size:clamp(7rem,28vw,28rem); display:flex; align-items:baseline; gap:.1em; color:#ff3b1d; text-shadow:0 0 60px rgba(255,59,29,.55) } .d-n small { font-size:.28em; color:#f4f1ea; text-shadow:none }
+.d-step p { max-width:30ch; font-size:clamp(1.1rem,2.2vw,1.8rem); margin:0; font-weight:500; backdrop-filter:blur(10px); padding:.4rem .8rem; background:rgba(0,0,0,.35) }
+.d-cap { position:absolute; bottom:1.4rem; left:clamp(1rem,4vw,3.5rem); z-index:3; opacity:.7 }
+/* crew */
+.crew { position:relative; overflow:hidden; height:100svh; display:flex; flex-direction:column; justify-content:center; padding-top:4rem }
+.crew-head { padding:0 clamp(1rem,4vw,3.5rem); margin-bottom:1rem } .crew-head .big { font-size:clamp(2.6rem,7vw,6.5rem) }
+.crew-track { display:flex; gap:clamp(2rem,5vw,5rem); padding:0 clamp(1rem,4vw,3.5rem); width:max-content; align-items:center }
+.panel { position:relative; flex:0 0 clamp(300px,34vw,520px); display:grid; gap:1rem } .panel.end { flex-basis:60vw; place-items:center } .p-y { font-size:clamp(5rem,12vw,11rem); color:transparent; -webkit-text-stroke:2px var(--ink); line-height:.8; margin-bottom:-.35em; z-index:2; position:relative }
+.p-img { margin:0; overflow:hidden; aspect-ratio:4/5; max-height:46vh; width:100% } .p-img.v0 { border-radius:999px 999px 0 0 } .p-img.v1 { border-radius:0 } .p-img.v2 { border-radius:0 999px 0 0 } .p-img img { width:130%; max-width:none; height:100%; object-fit:cover; margin-left:-15% }
+.p-t { margin:0; font-size:clamp(.92rem,1.1vw,1.1rem); max-width:42ch }
+/* rush */
+.rush { background:#0a0a0a; color:#f4f1ea; overflow:hidden } html.light .rush { background:#f4f1ea; color:#0a0a0a }
+.rush-grid { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(2rem,6vw,6rem); align-items:start }
+.rush-l { position:sticky; top:6rem } .rush-num { font-size:clamp(8rem,30vw,30rem); color:var(--lava); text-shadow:0 0 80px rgba(255,59,29,.35) } .rush-mini { display:flex; gap:2.5rem; margin-top:2rem } .rush-mini b { display:block; font:400 3.4rem/1 var(--display); color:var(--ink) }
+.r-blk { padding-block:2.2rem; border-top:1px solid var(--line) } .r-blk h3 { font-size:clamp(3.5rem,9vw,8rem); margin:.3rem 0 .8rem } .r-blk p { max-width:46ch; margin:0 }
+.r-fig { margin:2rem 0 0; overflow:hidden; aspect-ratio:4/3 } .r-fig img { width:100%; height:120%; object-fit:cover }
+.demands-h { margin-top:clamp(5rem,10vw,9rem) !important }
+.demands { list-style:none; padding:0; margin:2rem 0 0; counter-reset:d } .demands li { display:grid; grid-template-columns:4rem 1fr; gap:1rem; padding:1.4rem 0; border-top:1px solid var(--line); font-size:clamp(1.2rem,2.4vw,2.2rem); font-weight:500; line-height:1.15 } .demands p { margin:0; max-width:34em }
+/* map */
+.mapsec { position:relative; height:120svh; padding:6rem clamp(1rem,4vw,3.5rem) 3rem; display:flex; flex-direction:column }
+.ms-h { position:absolute; z-index:3; left:clamp(1rem,4vw,3.5rem); top:8rem; pointer-events:none; mix-blend-mode:difference; color:#fff; font-size:clamp(3rem,9vw,8.5rem) } .ms-h .o { -webkit-text-stroke-color:#fff }
+.ms-chap { position:relative; z-index:3; mix-blend-mode:normal } .ms-map { position:relative; flex:1; border-radius:28px; overflow:hidden; border:1px solid var(--line) } .ms-cta { align-self:flex-end; margin-top:1.2rem }
+/* sci */
+.sci-p { max-width:36ch; font-size:clamp(1.2rem,2.4vw,2rem); margin:1.5rem 0 3rem } .figs { margin-inline:calc(-1 * clamp(1rem,4vw,3.5rem)) } .figs figure { margin:0 1rem } .figs img { height:min(52vh,520px); width:auto; max-width:none; filter:grayscale(1) contrast(1.15); transition:filter .4s } .figs figure:hover img { filter:none }
+/* cities */
+.cities { position:relative } .c-list { list-style:none; padding:0; margin:0 } .c-row { display:grid; grid-template-columns:4rem 1fr auto; align-items:baseline; gap:1rem; text-decoration:none; border-top:1px solid var(--line); padding:.4rem 0 .2rem; transition:padding .4s, color .3s }
+.c-row:hover { padding-left:2rem; color:var(--lava) } .c-n { font-size:clamp(3rem,10vw,9rem) } .c-list li:last-child .c-row { border-bottom:1px solid var(--line) }
+.c-hover { position:absolute; left:0; top:0; width:min(32vw,420px); aspect-ratio:4/5; pointer-events:none; z-index:5; overflow:hidden; border-radius:12px } .c-hover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0 }
+/* news */
+.n-list { list-style:none; padding:0; margin:0 0 2rem } .n-list a { display:grid; grid-template-columns:8rem 1fr auto; gap:1rem; padding:1.2rem 0; border-top:1px solid var(--line); text-decoration:none; align-items:baseline; transition:color .25s, padding .35s } .n-list a:hover { color:var(--lava); padding-left:1rem }
+.n-t { font-size:clamp(1.1rem,2.2vw,1.9rem); font-weight:600; line-height:1.15 }
+/* outro */
+.outro { position:relative; min-height:100svh; display:grid; place-content:center; text-align:center; overflow:hidden; padding:6rem 1rem; gap:2rem }
+.o-t { position:relative; z-index:2; font-size:clamp(4rem,15vw,15rem); margin:0 } .o-b { position:relative; z-index:2; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap }
+@media (max-width:899px) {
+  .crew { height:auto; padding-bottom:4rem } .crew-track { flex-direction:column; width:auto; align-items:stretch } .panel { flex-basis:auto }
+  .rush-grid { grid-template-columns:1fr } .rush-l { position:static } .n-list a { grid-template-columns:1fr } .hero-meta span:nth-child(2) { display:none } .c-hover { display:none }
+}
+.p-h{font-size:clamp(2rem,4vw,3.4rem);margin:0}.p-link{display:block}
+.end-t{text-decoration:none;color:var(--ink)}
+.dir{position:relative;padding:8rem clamp(1rem,4vw,3.5rem)}
+.dir-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0}
+.dir-q{flex:1 1 16rem;background:transparent;border:2px solid var(--ink);color:var(--ink);padding:.7rem 1rem;font:inherit;border-radius:999px}
+.chip{background:transparent;border:2px solid var(--ink);color:var(--ink);padding:.6rem 1rem;border-radius:999px;font:inherit;cursor:pointer}.chip i{font-style:normal;opacity:.6;margin-left:.3rem}
+.chip.on{background:var(--lava);border-color:var(--lava);color:#000}
+.dir-list{list-style:none;padding:0;margin:0}.dir-list a{display:grid;grid-template-columns:9rem 1fr auto;gap:1rem;padding:1rem 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;align-items:baseline;transition:padding .3s,color .25s}
+.dir-list a:hover{color:var(--lava);padding-left:1rem}.dir-n{font-size:clamp(1.1rem,2vw,1.8rem);font-weight:500}.dir-c{margin:1.5rem 0;opacity:.7}
+@media(max-width:700px){.dir-list a{grid-template-columns:1fr}}
+.can-q{display:block;font-size:.9rem;font-weight:400;opacity:.7;margin-top:.2rem}
+</style>
