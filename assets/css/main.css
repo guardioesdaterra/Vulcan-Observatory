@@ -1,9 +1,9 @@
-:root { --lava:#ff4d1f; --pink:#ff2bd6; --acid:#e8ff2a; --cyan:#00f0ff; --violet:#7b3dff; --display:'Anton','Impact','Arial Narrow',sans-serif; --body:'Space Grotesk Variable','Space Grotesk',system-ui,sans-serif; --mono:'Space Grotesk Variable',ui-monospace,'SFMono-Regular',Menlo,monospace; --step:6px; }
-html.dark { --bg:#0b0618; --ink:#f7f2ff; --mut:#b3a7da; --panel:#150d2e; --line:rgba(0,240,255,.45); --edge:#00f0ff; --edge2:#ff2bd6; color-scheme:dark }
-html.light { --bg:#fff3dc; --ink:#170a35; --mut:#58458a; --panel:#ffe6bd; --line:rgba(23,10,53,.5); --edge:#170a35; --edge2:#e0189f; color-scheme:light }
+:root { --lava:#ff4d1f; --pink:#ff3b30; --acid:#2bff88; --cyan:#2bff88; --violet:#ff3b30; --display:'Anton','Impact','Arial Narrow',sans-serif; --body:'Space Grotesk Variable','Space Grotesk',system-ui,sans-serif; --mono:'Space Grotesk Variable',ui-monospace,'SFMono-Regular',Menlo,monospace; --step:6px; }
+html.dark { --bg:#000; --ink:#fff; --mut:#9aa79f; --panel:#0b0d0c; --line:rgba(43,255,136,.4); --edge:#2bff88; --edge2:#ff3b30; color-scheme:dark; --geo:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'><g fill='none' stroke='%23ffffff' stroke-width='1' stroke-opacity='.07'><path d='M-10 60 Q60 40 120 62 T250 58 T360 66'/><path d='M-10 95 Q70 78 140 96 T280 92 T360 100'/><path d='M-10 130 Q50 118 110 134 T240 128 T360 138'/><path d='M-10 170 Q80 152 150 172 T290 166 T360 176'/><path d='M-10 210 Q60 196 130 212 T270 206 T360 216'/><path d='M-10 250 Q70 236 140 252 T280 246 T360 256'/><path d='M-10 290 Q60 276 130 292 T270 286 T360 296'/><path d='M120 20 L180 340' stroke-dasharray='2 6'/><path d='M260 -10 L200 350' stroke-dasharray='2 6'/><circle cx='60' cy='150' r='14'/><circle cx='60' cy='150' r='6'/><circle cx='300' cy='240' r='14'/><circle cx='300' cy='240' r='6'/><path d='M170 150 l10 10 M180 160 l10 -10'/></g></svg>") }
+html.light { --bg:#fff; --ink:#0b0b0b; --mut:#4d5a52; --panel:#f2f4f2; --line:rgba(11,11,11,.4); --edge:#00914c; --edge2:#d81f2a; color-scheme:light; --geo:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'><g fill='none' stroke='%230b0b0b' stroke-width='1' stroke-opacity='.055'><path d='M-10 60 Q60 40 120 62 T250 58 T360 66'/><path d='M-10 95 Q70 78 140 96 T280 92 T360 100'/><path d='M-10 130 Q50 118 110 134 T240 128 T360 138'/><path d='M-10 170 Q80 152 150 172 T290 166 T360 176'/><path d='M-10 210 Q60 196 130 212 T270 206 T360 216'/><path d='M-10 250 Q70 236 140 252 T280 246 T360 256'/><path d='M-10 290 Q60 276 130 292 T270 286 T360 296'/><path d='M120 20 L180 340' stroke-dasharray='2 6'/><path d='M260 -10 L200 350' stroke-dasharray='2 6'/><circle cx='60' cy='150' r='14'/><circle cx='60' cy='150' r='6'/><circle cx='300' cy='240' r='14'/><circle cx='300' cy='240' r='6'/><path d='M170 150 l10 10 M180 160 l10 -10'/></g></svg>") }
 *,*::before,*::after { box-sizing:border-box }
 html { background:var(--bg) } html.lenis, html.lenis body { height:auto } .lenis.lenis-smooth { scroll-behavior:auto !important }
-body { margin:0; background:var(--bg); color:var(--ink); font:400 clamp(1rem,.9rem + .3vw,1.2rem)/1.5 var(--body); overflow-x:clip; -webkit-font-smoothing:antialiased }
+body { margin:0; background:var(--bg); background-image:var(--geo); background-size:340px 340px; color:var(--ink); font:400 clamp(1rem,.9rem + .3vw,1.2rem)/1.5 var(--body); overflow-x:clip; -webkit-font-smoothing:antialiased }
 a { color:inherit } img { display:block; max-width:100% }
 ::selection { background:var(--lava); color:#000 }
 .display { font-family:var(--display); font-weight:400; text-transform:uppercase; line-height:.86; letter-spacing:-.01em }
@@ -20,16 +20,16 @@ html.light .noise-layer { mix-blend-mode:multiply; opacity:.35 }
 .logo { font-family:var(--display); text-transform:uppercase; font-size:1.5rem; letter-spacing:.02em; text-decoration:none; line-height:1 }
 .nav { display:flex; gap:clamp(.8rem,2vw,2rem); align-items:center }
 .nav a { text-decoration:none; position:relative } .nav a::after { content:''; position:absolute; left:0; right:100%; bottom:-3px; height:2px; background:currentColor; transition:right .35s } .nav a:hover::after,.nav a.router-link-exact-active::after { right:0 }
-.tsw { display:flex; border:1px solid currentColor; border-radius:99px; padding:2px } .tsw button { all:unset; cursor:pointer; padding:.28rem .6rem; border-radius:99px; font:inherit } .tsw button.on { background:#fff; color:#000 }
-.glass { backdrop-filter:blur(16px) saturate(1.4); background:color-mix(in srgb,var(--bg) 55%,transparent); border:1px solid var(--line) }
+.tsw { display:flex; border:1px solid currentColor; border-radius:99px; padding:2px; background-image:var(--geo); background-size:340px 340px } .tsw button { all:unset; cursor:pointer; padding:.28rem .6rem; border-radius:99px; font:inherit } .tsw button.on { background:#fff; color:#000 }
+.glass { backdrop-filter:blur(16px) saturate(1.4); background-color:color-mix(in srgb,var(--bg) 55%,transparent); background-image:var(--geo); background-size:340px 340px; border:1px solid var(--line) }
 /* Cursor */
 .cur { position:fixed; left:0; top:0; z-index:100; pointer-events:none; mix-blend-mode:difference; color:#fff }
 .cur-dot { position:absolute; width:8px; height:8px; margin:-4px; border-radius:50%; background:#fff }
 .cur-ring { position:absolute; width:42px; height:42px; margin:-21px; border-radius:50%; border:1px solid #fff; display:grid; place-items:center; font:600 .62rem var(--mono); text-transform:uppercase; letter-spacing:.1em }
 @media (hover:none) { .cur { display:none } }
 /* Preloader */
-.pre { position:fixed; inset:0; z-index:200; background:#0a0a0a; color:#f4f1ea; display:grid; place-items:center; animation:pre-fail 0s 6s forwards }
-@keyframes pre-fail { to { visibility:hidden } }
+.pre { position:fixed; inset:0; z-index:200; background:#000; background-image:var(--geo); background-size:340px 340px; color:#f4f1ea; display:grid; place-items:center; animation:pre-out .6s ease 2.3s forwards }
+@keyframes pre-out { to { opacity:0; visibility:hidden } }
 .pre-n { font-family:var(--display); font-size:clamp(6rem,24vw,22rem); line-height:.8 } .pre-t { position:absolute; left:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem) }
 /* Transition curtain */
 .curtain { position:fixed; inset:0; z-index:150; background:var(--lava); transform:translateY(100%); pointer-events:none }
@@ -41,7 +41,7 @@ html.light .noise-layer { mix-blend-mode:multiply; opacity:.35 }
 .btn.lava { background:var(--lava); color:#000 } .btn.line { background:transparent; color:var(--ink); border:1px solid var(--ink) }
 .pill { display:inline-block; padding:.3rem .8rem; border:1px solid var(--line); border-radius:99px }
 main { min-height:100vh }
-.foot { padding:clamp(4rem,10vw,9rem) clamp(1rem,4vw,3.5rem) 2rem; position:relative; overflow:hidden }
+.foot { padding:clamp(4rem,10vw,9rem) clamp(1rem,4vw,3.5rem) 2rem; position:relative; overflow:hidden; background-image:var(--geo); background-size:340px 340px }
 @media (prefers-reduced-motion:reduce) { .gsap-ready .rv { opacity:1 } .gsap-ready .rv-img { clip-path:none } }
 html.light .hero-h { mix-blend-mode:normal !important; color:#0b0b0b !important }
 html.light .hero-h .o { -webkit-text-stroke-color:#0b0b0b !important }
@@ -52,10 +52,10 @@ html.light .hero-foot .hero-p { text-shadow:0 0 12px #f4f1ea, 0 0 2px #f4f1ea; c
 
 /* ---- Modern neon layer (vue-bits direction). Revert this block and the --mono/--bg tokens above to get the previous look. ---- */
 .mono { font-size:.7rem; letter-spacing:.1em }
-.btn { border:1px solid color-mix(in srgb, var(--edge) 55%, transparent); background:color-mix(in srgb, var(--panel) 60%, transparent); color:var(--ink); border-radius:999px; box-shadow:0 0 0 rgba(0,0,0,0); transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; padding:.95rem 1.5rem; text-transform:uppercase; letter-spacing:.05em; font-weight:600; backdrop-filter:blur(8px) }
+.btn { border:1px solid color-mix(in srgb, var(--edge) 55%, transparent); background-color:color-mix(in srgb, var(--panel) 60%, transparent); background-image:var(--geo); background-size:340px 340px; color:var(--ink); border-radius:999px; box-shadow:0 0 0 rgba(0,0,0,0); transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; padding:.95rem 1.5rem; text-transform:uppercase; letter-spacing:.05em; font-weight:600; backdrop-filter:blur(8px) }
 .btn:hover { transform:translateY(-2px); border-color:var(--edge); box-shadow:0 10px 34px color-mix(in srgb, var(--edge) 30%, transparent) }
-.btn.lava { background:linear-gradient(120deg,#ff4d1f,#ff2bd6); color:#fff; border-color:transparent }
-.btn.lava:hover { box-shadow:0 12px 40px rgba(255,45,111,.45) }
+.btn.lava { background-color:transparent; background-image:var(--geo), linear-gradient(120deg,#ff4d1f,#ff3b30); background-size:340px 340px, 100% 100%; background-repeat:repeat, no-repeat; color:#fff; border-color:transparent }
+.btn.lava:hover { box-shadow:0 12px 40px rgba(255,59,48,.45) }
 .btn.line { background:transparent }
 .chip { border-radius:999px !important }
 /* Mobile header: let the nav wrap under the logo instead of squeezing one row. */
