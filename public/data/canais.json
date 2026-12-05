@@ -1,18 +1,376 @@
 {
-  "checked_at": "2026-12-05",
-  "note": "Only public institutional channels. 'ok' means the link answered on 2026-12-05. 'blocked' means it answered 403 or 406 to an automated check and must be confirmed by hand. Águas da Prata and São João da Boa Vista are in São Paulo state, so São Paulo bodies apply there.",
-  "items": [
-    { "tipo": "ambiental", "nome": "CETESB, ouvidoria", "quem": "Denúncias ambientais no estado de São Paulo (Águas da Prata, São João da Boa Vista)", "url": "https://cetesb.sp.gov.br/ouvidoria/", "status": "ok" },
-    { "tipo": "ambiental", "nome": "SEMAD MG", "quem": "Secretaria de Meio Ambiente de Minas Gerais: licenciamento e denúncias nas cidades mineiras", "url": "https://www.semad.mg.gov.br/", "status": "ok" },
-    { "tipo": "ambiental", "nome": "IBAMA, ouvidoria", "quem": "Crimes e infrações ambientais de competência federal", "url": "https://www.gov.br/ibama/pt-br/canais_atendimento/ouvidoria", "status": "ok" },
-    { "tipo": "comunitario", "nome": "Ministério Público de Minas Gerais", "quem": "Fiscaliza poder público, meio ambiente e patrimônio cultural (cidades mineiras)", "url": "https://www.mpmg.mp.br/", "status": "ok" },
-    { "tipo": "comunitario", "nome": "Ministério Público de São Paulo", "quem": "Mesmo papel nas cidades paulistas", "url": "https://www.mpsp.mp.br/", "status": "blocked" },
-    { "tipo": "social", "nome": "Ouvidoria Nacional de Direitos Humanos", "quem": "Violações de direitos humanos, discriminação e violência (Disque 100)", "url": "https://www.gov.br/mdh/pt-br/ondh", "status": "ok" },
-    { "tipo": "prefeitura", "nome": "Prefeitura de Poços de Caldas", "quem": "Executivo municipal", "url": "https://www.pocosdecaldas.mg.gov.br/", "status": "ok" },
-    { "tipo": "prefeitura", "nome": "Prefeitura de Andradas", "quem": "Executivo municipal", "url": "https://www.andradas.mg.gov.br/", "status": "ok" },
-    { "tipo": "prefeitura", "nome": "Prefeitura de Caldas", "quem": "Executivo municipal", "url": "https://www.caldas.mg.gov.br/", "status": "blocked" },
-    { "tipo": "prefeitura", "nome": "Prefeitura de Águas da Prata", "quem": "Executivo municipal (SP)", "url": "https://www.aguasdaprata.sp.gov.br/", "status": "ok" },
-    { "tipo": "prefeitura", "nome": "Prefeitura de São João da Boa Vista", "quem": "Executivo municipal (SP)", "url": "https://www.saojoao.sp.gov.br/", "status": "blocked" }
-  ],
-  "todo": ["Polícia Militar de Meio Ambiente (MG) e Polícia Ambiental (SP): site oficial a confirmar", "Câmaras municipais e vereadores das 7 cidades", "Prefeituras de Santa Rita de Caldas (prefeiturasrc.mg.gov.br) e Ibitiura de Minas", "Fala.BR e ouvidoria geral de MG: links a confirmar", "Canais criminais (Polícia Civil, Disque Denúncia)"]
+ "checked_at": "2026-12-05",
+ "note": "Canais institucionais públicos. Números só quando publicados na página oficial. status ok: o link respondeu em 2026-12-05. confirmar: não respondeu ou bloqueou a checagem automática.",
+ "items": [
+  {
+   "tipo": "ambiental",
+   "nome": "CETESB, ouvidoria",
+   "quem": "Denúncias ambientais no estado de São Paulo (Águas da Prata, São João da Boa Vista)",
+   "url": "https://cetesb.sp.gov.br/ouvidoria/",
+   "status": "ok",
+   "ambito": ""
+  },
+  {
+   "tipo": "ambiental",
+   "nome": "SEMAD MG",
+   "quem": "Secretaria de Meio Ambiente de Minas Gerais: licenciamento e denúncias nas cidades mineiras",
+   "url": "https://www.semad.mg.gov.br/",
+   "status": "ok",
+   "ambito": ""
+  },
+  {
+   "tipo": "ambiental",
+   "nome": "IBAMA, ouvidoria",
+   "quem": "Crimes e infrações ambientais de competência federal",
+   "url": "https://www.gov.br/ibama/pt-br/canais_atendimento/ouvidoria",
+   "status": "ok",
+   "ambito": ""
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "Ministério Público de Minas Gerais",
+   "quem": "Fiscaliza poder público, meio ambiente e patrimônio cultural (cidades mineiras)",
+   "url": "https://www.mpmg.mp.br/",
+   "status": "ok",
+   "ambito": ""
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "Ministério Público de São Paulo",
+   "quem": "Mesmo papel nas cidades paulistas",
+   "url": "https://www.mpsp.mp.br/",
+   "status": "blocked",
+   "ambito": ""
+  },
+  {
+   "tipo": "social",
+   "nome": "Ouvidoria Nacional de Direitos Humanos",
+   "quem": "Violações de direitos humanos, discriminação e violência (Disque 100)",
+   "url": "https://www.gov.br/mdh/pt-br/ondh",
+   "status": "ok",
+   "ambito": ""
+  },
+  {
+   "tipo": "prefeitura",
+   "nome": "Prefeitura de Poços de Caldas",
+   "quem": "Executivo municipal",
+   "url": "https://www.pocosdecaldas.mg.gov.br/",
+   "status": "ok",
+   "ambito": ""
+  },
+  {
+   "tipo": "prefeitura",
+   "nome": "Prefeitura de Andradas",
+   "quem": "Executivo municipal",
+   "url": "https://www.andradas.mg.gov.br/",
+   "status": "ok",
+   "ambito": ""
+  },
+  {
+   "tipo": "prefeitura",
+   "nome": "Prefeitura de Caldas",
+   "quem": "Executivo municipal",
+   "url": "https://www.caldas.mg.gov.br/",
+   "status": "blocked",
+   "ambito": ""
+  },
+  {
+   "tipo": "prefeitura",
+   "nome": "Prefeitura de Águas da Prata",
+   "quem": "Executivo municipal (SP)",
+   "url": "https://www.aguasdaprata.sp.gov.br/",
+   "status": "ok",
+   "ambito": ""
+  },
+  {
+   "tipo": "prefeitura",
+   "nome": "Prefeitura de São João da Boa Vista",
+   "quem": "Executivo municipal (SP)",
+   "url": "https://www.saojoao.sp.gov.br/",
+   "status": "blocked",
+   "ambito": ""
+  },
+  {
+   "tipo": "social",
+   "nome": "Disque 100 e Ligue 180",
+   "quem": "Violações de direitos humanos (100) e violência contra a mulher (180). Gratuito, pode ser anônimo.",
+   "url": "https://www.gov.br/mdh/pt-br/campanha/direitoshumanosparatodos/disque-100-e-ligue-180",
+   "tel": "100 e 180",
+   "ambito": "nacional",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "social",
+   "nome": "App Direitos Humanos Brasil",
+   "quem": "Aplicativo oficial do governo federal para denúncias e pedidos de informação sobre direitos humanos.",
+   "url": "https://privacidade.mdh.gov.br/direitoshumanosbrasil.html",
+   "app": true,
+   "ambito": "nacional",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "social",
+   "nome": "Ligue 180, Central de Atendimento à Mulher",
+   "quem": "Violência contra a mulher.",
+   "url": "https://www.gov.br/mulheres/pt-br/ligue180",
+   "tel": "180",
+   "ambito": "nacional",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "Fala.BR",
+   "quem": "Ouvidoria e pedidos de acesso à informação para órgãos federais, estaduais e municipais que aderiram.",
+   "url": "https://falabr.cgu.gov.br/v2/",
+   "ambito": "nacional",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "criminal",
+   "nome": "Disque Denúncia Unificado (DDU) MG",
+   "quem": "Denúncia anônima às forças de segurança de Minas Gerais.",
+   "url": "https://www.denuncia181.mg.gov.br/inicio",
+   "tel": "181",
+   "ambito": "MG",
+   "http": "000",
+   "status": "confirmar"
+  },
+  {
+   "tipo": "criminal",
+   "nome": "Delegacia Virtual MG",
+   "quem": "Registro de ocorrência online, Polícia Civil de Minas Gerais.",
+   "url": "https://www.delegaciavirtual.sids.mg.gov.br/sxgn/ocorrencia/index",
+   "ambito": "MG",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "ambiental",
+   "nome": "Denúncia ambiental, SEMAD e SISEMA",
+   "quem": "Solicitar fiscalização ambiental em Minas Gerais.",
+   "url": "https://www.meioambiente.mg.gov.br/fazer-denuncia-ambiental-/-solicitar-fiscalizacao-ambiental",
+   "ambito": "MG",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "ambiental",
+   "nome": "IEF MG, denúncia",
+   "quem": "Instituto Estadual de Florestas: fauna, flora, unidades de conservação.",
+   "url": "https://ief.mg.gov.br/w/denuncia",
+   "ambito": "MG",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "Defensoria Pública de Minas Gerais",
+   "quem": "Atendimento jurídico gratuito para quem não pode pagar.",
+   "url": "https://defensoria.mg.def.br/atendimento/",
+   "ambito": "MG",
+   "http": "000",
+   "status": "confirmar"
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "MPMG, canais de denúncia",
+   "quem": "Ministério Público de Minas: ouvidoria e canais de denúncia.",
+   "url": "https://www.mpmg.mp.br/portal/menu/servicos/atendimento-ao-cidadao/canais-de-denuncia.htm",
+   "ambito": "MG",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "Ouvidoria-Geral do Estado de MG",
+   "quem": "Reclamações e denúncias sobre serviços públicos estaduais.",
+   "url": "https://www.ouvidoriageral.mg.gov.br/canais-atendimento",
+   "tel": "162",
+   "ambito": "MG",
+   "http": "403",
+   "status": "confirmar"
+  },
+  {
+   "tipo": "criminal",
+   "nome": "Web Denúncia SP",
+   "quem": "Denúncia anônima da SSP de São Paulo.",
+   "url": "https://www.webdenuncia.sp.gov.br/cidadao/denuncie",
+   "ambito": "SP",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "criminal",
+   "nome": "Delegacia Digital SP",
+   "quem": "Boletim de ocorrência online, Polícia Civil de São Paulo.",
+   "url": "http://delegaciadigital.policia-civil.sp.gov.br/",
+   "ambito": "SP",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "ambiental",
+   "nome": "PM Ambiental SP, como denunciar",
+   "quem": "Polícia Militar Ambiental do Estado de São Paulo.",
+   "url": "https://www.policiamilitar.sp.gov.br/unidades/ambiental/denuncie.html",
+   "ambito": "SP",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "ambiental",
+   "nome": "SEMIL SP, denúncia ambiental",
+   "quem": "Secretaria de Meio Ambiente, Infraestrutura e Logística de São Paulo.",
+   "url": "https://semil.sp.gov.br/denuncia-ambiental/",
+   "ambito": "SP",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "social",
+   "nome": "App SP Mulher Segura",
+   "quem": "Aplicativo oficial do governo de SP para mulheres em risco.",
+   "url": "https://play.google.com/store/apps/details?hl=pt_BR&id=br.gov.sp.ssp.spmulher",
+   "app": true,
+   "ambito": "SP",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "Defensoria Pública de São Paulo",
+   "quem": "Formatos de atendimento.",
+   "url": "https://www.defensoria.sp.def.br/atendimento/formatos-de-atendimento",
+   "ambito": "SP",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "MPSP, atendimento ao cidadão",
+   "quem": "Ministério Público de São Paulo.",
+   "url": "https://sis.mpsp.mp.br/atendimentocidadao",
+   "ambito": "SP",
+   "http": "403",
+   "status": "confirmar"
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "Ouvidoria-Geral de SP (Fala SP)",
+   "quem": "Reclamações e denúncias sobre serviços do governo paulista.",
+   "url": "https://fala.sp.gov.br/",
+   "ambito": "SP",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "social",
+   "nome": "Denúncia de trabalho escravo (MTE)",
+   "quem": "Canal de denúncia do Ministério do Trabalho.",
+   "url": "https://denuncia.sit.trabalho.gov.br/",
+   "ambito": "nacional",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "social",
+   "nome": "Denúncia de trabalho infantil (TST)",
+   "quem": "Como denunciar trabalho infantil.",
+   "url": "https://www.tst.jus.br/web/trabalho-infantil/denuncias",
+   "ambito": "nacional",
+   "http": "202",
+   "status": "ok"
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "Procon SP",
+   "quem": "Reclamações de consumo em SP.",
+   "url": "https://www.procon.sp.gov.br/espaco-consumidor/",
+   "ambito": "SP",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "comunitario",
+   "nome": "Procon MG (Portal MG)",
+   "quem": "Reclamação de consumo em MG.",
+   "url": "https://www.mg.gov.br/servico/registrar-reclamacao-referente-ao-codigo-de-defesa-do-consumidor",
+   "ambito": "MG",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "camara",
+   "nome": "Câmara de Poços de Caldas",
+   "quem": "Vereadores e contatos.",
+   "url": "https://siave.pocosdecaldas.mg.leg.br/vereadores",
+   "ambito": "Poços de Caldas",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "camara",
+   "nome": "Câmara de Andradas",
+   "quem": "Vereadores.",
+   "url": "https://www.andradas.mg.leg.br/processo-legislativo/vereadores",
+   "ambito": "Andradas",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "camara",
+   "nome": "Câmara de Caldas",
+   "quem": "Câmara Municipal.",
+   "url": "https://camaracaldas.mg.gov.br/",
+   "ambito": "Caldas",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "camara",
+   "nome": "Câmara de São João da Boa Vista",
+   "quem": "Câmara Municipal.",
+   "url": "https://www.saojoaodaboavista.sp.leg.br/",
+   "ambito": "São João da Boa Vista",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "camara",
+   "nome": "Câmara de Águas da Prata",
+   "quem": "Fale conosco.",
+   "url": "http://www.cmaguasdaprata.sp.gov.br/fale-conosco",
+   "ambito": "Águas da Prata",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "camara",
+   "nome": "Câmara de Santa Rita de Caldas",
+   "quem": "Contato.",
+   "url": "https://santaritadecaldas.mg.gov.br/contato/",
+   "ambito": "Santa Rita de Caldas",
+   "http": "200",
+   "status": "ok"
+  },
+  {
+   "tipo": "camara",
+   "nome": "Câmara de Ibitiura de Minas",
+   "quem": "Fale conosco.",
+   "url": "https://www.camaraibitiurademinas.mg.gov.br/fale-conosco/",
+   "ambito": "Ibitiura de Minas",
+   "http": "200",
+   "status": "ok"
+  }
+ ],
+ "todo": [
+  "Polícia Militar de Meio Ambiente (MG): página oficial com canal",
+  "Prefeituras de Santa Rita de Caldas e Ibitiura de Minas",
+  "Telefones de denúncia da SSP/SP: confirmar na página oficial",
+  "Conselhos tutelares das 7 cidades"
+ ]
 }
