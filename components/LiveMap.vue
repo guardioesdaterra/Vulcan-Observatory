@@ -22,9 +22,9 @@ const layers = reactive([
   { id: 'claims', label: 'Processos minerários (ANM)', color: '#ff3b1d', on: true, count: 0, ids: ['claims-fill', 'claims-line'] },
   { id: 'prot', label: 'Áreas protegidas', color: '#d4ff00', on: true, count: 0, ids: ['prot-fill', 'prot-line'] },
   { id: 'agents', label: 'Agentes culturais', color: '#00e5ff', on: true, count: 0, ids: ['agents', 'agents-count', 'agents-pt'] },
-  { id: 'ents', label: 'Nascentes, espaços e pontos', color: '#ff2d6f', on: true, count: 0, ids: ['ents'] },
+  { id: 'ents', label: 'Nascentes, espaços e pontos', color: '#ff3b30', on: true, count: 0, ids: ['ents'] },
 ])
-const ENT_COLOR: Record<string, string> = { nascente: '#00b8ff', espaco_cultural: '#ff2d6f', ponto_turistico: '#ffb000', pomar: '#7cff4d' }
+const ENT_COLOR: Record<string, string> = { nascente: '#00b8ff', espaco_cultural: '#ff3b30', ponto_turistico: '#ffb000', pomar: '#7cff4d' }
 let map: MlMap | undefined
 const fetchJson = (p: string) => fetch(base + 'data/' + p).then((r) => r.json())
 const tiles = (s: string) => ['a', 'b', 'c'].map((x) => `https://${x}.basemaps.cartocdn.com/${s}/{z}/{x}/{y}.png`)

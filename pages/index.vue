@@ -8,7 +8,7 @@
         <g v-for="(l, i) in STRATA" :key="i" :class="`strata s${i}`">
           <path :d="l.d" :fill="l.fill" :fill-opacity="l.fo" :stroke="l.stroke" :stroke-opacity="l.so" :stroke-width="l.sw" :stroke-dasharray="l.dash" />
         </g>
-        <g class="faults" fill="none" stroke="#e8ff2a" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round">
+        <g class="faults" fill="none" stroke="#2bff88" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round">
           <path v-for="(f, i) in FAULTS" :key="i" :d="f" />
         </g>
       </svg>
@@ -21,7 +21,7 @@
       <div ref="photo" class="hero-photo"><img :src="img(HERO_LOOP_IMGS[0])" :alt="t(`Fotos reais do território e das pessoas do Planalto`)" width="1800" height="1200" fetchpriority="high" /><canvas ref="cvPhoto" /></div>
       <div class="hero-foot">
         <p class="hero-p">{{ t(`Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.`) }}</p>
-        <BitsClickSpark spark-color="#e8ff2a" :spark-count="10" shape="dot" :duration="450"><a href="#diretorio" class="btn lava" data-cursor="ver">{{ t(`Ver o diretório`) }} <span>↓</span></a></BitsClickSpark><BitsClickSpark spark-color="#00f0ff" :spark-count="10" shape="dot" :duration="450"><a :href="legacyUrl" class="btn line" data-cursor="html">{{ t(`Página original`) }} <span>↗</span></a></BitsClickSpark>
+        <BitsClickSpark spark-color="#2bff88" :spark-count="10" shape="dot" :duration="450"><a href="#diretorio" class="btn lava" data-cursor="ver">{{ t(`Ver o diretório`) }} <span>↓</span></a></BitsClickSpark><BitsClickSpark spark-color="#2bff88" :spark-count="10" shape="dot" :duration="450"><a :href="legacyUrl" class="btn line" data-cursor="html">{{ t(`Página original`) }} <span>↗</span></a></BitsClickSpark>
         <span class="mono scroll-cue">{{ t(`Role ↓`) }}</span>
       </div>
     </section>
@@ -67,7 +67,7 @@
 
     <!-- 05 RUSH -->
     <section class="sec rush">
-      <div class="fx"><FxView><BitsPixelBurst :colors="['#ff4d1f', '#ff2bd6', '#7b3dff', '#e8ff2a']" :speed="0.8" :light-mode="!isDark" /></FxView></div>
+      <div class="fx"><FxView><BitsPixelBurst :colors="['#ff4d1f', '#ff3b30', '#ff3b30', '#2bff88']" :speed="0.8" :light-mode="!isDark" /></FxView></div>
       <div class="chap mono"><b>04</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
       <div class="rush-grid">
         <div class="rush-l">
@@ -158,7 +158,7 @@
 
     <!-- OUTRO -->
     <section ref="outro" class="outro">
-      <div class="fx"><FxView><BitsLightRays v-if="isDark" rays-origin="bottom-center" rays-color="#ff2d6f" :ray-length="1.8" :light-mode="!isDark" :opacity="0.85" /></FxView></div>
+      <div class="fx"><FxView><BitsLightRays v-if="isDark" rays-origin="bottom-center" rays-color="#ff3b30" :ray-length="1.8" :light-mode="!isDark" :opacity="0.85" /></FxView></div>
       <p class="display o-t">
         <span class="mask-line"><span class="ol">{{ t(`A gente vive`) }}</span></span><span class="mask-line"><span class="ol">{{ t(`de água,`) }}</span></span><span class="mask-line"><span class="ol o">{{ t(`não de minério`) }}</span></span>
       </p>
@@ -200,12 +200,12 @@ const blob = (r: number, amp: number, k: number, ph: number) => {
 }
 const STRATA = [
   { r: 392, amp: 7, k: 5, ph: 0.4, fill: 'none', fo: 0, stroke: 'var(--edge)', so: 0.55, sw: 2, dash: '4 10' },
-  { r: 352, amp: 9, k: 6, ph: 1.7, fill: 'none', fo: 0, stroke: '#7b3dff', so: 0.95, sw: 3, dash: '' },
-  { r: 308, amp: 10, k: 4, ph: 2.9, fill: 'none', fo: 0, stroke: '#ff2bd6', so: 0.95, sw: 3, dash: '' },
-  { r: 262, amp: 9, k: 7, ph: 4.1, fill: 'none', fo: 0, stroke: '#00f0ff', so: 0.95, sw: 3, dash: '18 8' },
-  { r: 222, amp: 8, k: 5, ph: 5.3, fill: '#ff4d1f', fo: 0.12, stroke: '#e8ff2a', so: 0.95, sw: 3, dash: '' },
+  { r: 352, amp: 9, k: 6, ph: 1.7, fill: 'none', fo: 0, stroke: '#ff3b30', so: 0.95, sw: 3, dash: '' },
+  { r: 308, amp: 10, k: 4, ph: 2.9, fill: 'none', fo: 0, stroke: '#ff3b30', so: 0.95, sw: 3, dash: '' },
+  { r: 262, amp: 9, k: 7, ph: 4.1, fill: 'none', fo: 0, stroke: '#2bff88', so: 0.95, sw: 3, dash: '18 8' },
+  { r: 222, amp: 8, k: 5, ph: 5.3, fill: '#ff4d1f', fo: 0.12, stroke: '#2bff88', so: 0.95, sw: 3, dash: '' },
   { r: 188, amp: 7, k: 8, ph: 0.9, fill: '#ff4d1f', fo: 0.4, stroke: '#ff4d1f', so: 1, sw: 4, dash: '' },
-  { r: 150, amp: 5, k: 6, ph: 2.2, fill: '#ff4d1f', fo: 0.9, stroke: '#e8ff2a', so: 1, sw: 3, dash: '' },
+  { r: 150, amp: 5, k: 6, ph: 2.2, fill: '#ff4d1f', fo: 0.9, stroke: '#2bff88', so: 1, sw: 3, dash: '' },
 ]
 STRATA.forEach((l: any) => { l.d = blob(l.r, l.amp, l.k, l.ph) })
 const FAULTS = Array.from({ length: 9 }, (_, j) => {
@@ -247,7 +247,7 @@ const news = computed(() => entities.value.entities.filter((e) => e.type === 'no
 const figs = ['fig-geology', 'fig-isobase-3d', 'fig-radial', 'fig-charts', 'fig-processos-map', 'fig-dem-3d']
 
 const root = ref<HTMLElement>(), hero = ref<HTMLElement>(), photo = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), descent = ref<HTMLElement>()
-const STRATA_ACC = ['#00f0ff', '#ff2bd6', '#e8ff2a', '#7b3dff', '#ff4d1f']
+const STRATA_ACC = ['#2bff88', '#ff3b30', '#2bff88', '#ff3b30', '#ff4d1f']
 const mapSec = ref<HTMLElement>(), cities = ref<HTMLElement>(), hoverImg = ref<HTMLElement>(), outro = ref<HTMLElement>()
 const cClaims = ref<HTMLElement>(), cAgents = ref<HTMLElement>(), cProt = ref<HTMLElement>()
 let mapRef: any
@@ -261,8 +261,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
   mm.add(ok, () => {
     // Hero intro: big words rise out of masks, rings draw, photo circle appears.
     const intro = gsap.timeline({ delay: sessionStorage.getItem('vo-pre-done') ? 0.1 : 2.4 })
-    intro.from('.hero .hl', { yPercent: 115, duration: 1.3, ease: 'power4.out', stagger: 0.12 })
-      .from('.hero .strata', { scale: 0.5, opacity: 0, duration: 1.6, ease: 'expo.out', transformOrigin: '50% 50%', stagger: 0.12 }, 0)
+    intro.from('.hero .strata', { scale: 0.5, opacity: 0, duration: 1.6, ease: 'expo.out', transformOrigin: '50% 50%', stagger: 0.12 }, 0)
       .from('.hero-photo', { scale: 0.6, opacity: 0, duration: 1.2 }, 0.3)
       .from('.hero-meta span, .hero-foot > *', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8 }, 0.6)
     gsap.utils.toArray<SVGElement>('.hero .strata').forEach((g, i) => gsap.to(g, { rotation: (i % 2 ? -360 : 360), transformOrigin: '50% 50%', duration: 90 + i * 40, repeat: -1, ease: 'none' }))
@@ -330,20 +329,20 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:3 }
 .hero-h { position:relative; z-index:3; font-size:clamp(4rem,min(17vw,33vh),30rem); text-align:center; margin:0; color:var(--ink); pointer-events:none }
 .hero-fx { z-index:0 }
-.hero-h .mask-line { padding:.06em .14em .14em .04em } .hero-h .hl { text-shadow:0 0 42px color-mix(in srgb, var(--edge2) 65%, transparent), 0 0 120px color-mix(in srgb, var(--edge2) 35%, transparent) } .hero-h .o { -webkit-text-stroke:2.5px var(--edge); text-shadow:0 0 34px color-mix(in srgb, var(--edge) 55%, transparent) }
-.hero-halo { position:absolute; inset:0; z-index:1; clip-path:circle(37% at 50% 62%); opacity:.55; pointer-events:none } .hero-halo img, .hero-halo canvas { filter:saturate(1.35) contrast(1.12) brightness(.92) } .hero-halo::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 62%, rgba(255,77,31,0) 34%, rgba(123,61,255,.32) 72%, rgba(255,43,214,.42) 100%); mix-blend-mode:screen } html.light .hero-halo { opacity:.45 } html.light .hero-halo img, html.light .hero-halo canvas { filter:saturate(1.2) contrast(1.05) }
+.hero-h .mask-line { padding:.06em .14em .14em .04em } .hero-h .mask-line:nth-child(1) .hl { animation:hl-rise 1.05s cubic-bezier(.16,.84,.24,1) 2.35s backwards } .hero-h .mask-line:nth-child(2) .hl { animation:hl-rise 1.05s cubic-bezier(.16,.84,.24,1) 2.47s backwards } @keyframes hl-rise { from { transform:translateY(115%) } } @media (prefers-reduced-motion:reduce) { .hero-h .hl { animation:none !important } } .hero-h .hl { text-shadow:0 0 42px color-mix(in srgb, var(--edge2) 65%, transparent), 0 0 120px color-mix(in srgb, var(--edge2) 35%, transparent) } .hero-h .o { -webkit-text-stroke:2.5px var(--edge); text-shadow:0 0 34px color-mix(in srgb, var(--edge) 55%, transparent) }
+.hero-halo { position:absolute; inset:0; z-index:1; clip-path:circle(37% at 50% 62%); opacity:.55; pointer-events:none } .hero-halo img, .hero-halo canvas { filter:saturate(1.35) contrast(1.12) brightness(.92) } .hero-halo::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 62%, rgba(255,77,31,0) 34%, rgba(255,59,48,.30) 72%, rgba(43,255,136,.30) 100%); mix-blend-mode:screen } html.light .hero-halo { opacity:.45 } html.light .hero-halo img, html.light .hero-halo canvas { filter:saturate(1.2) contrast(1.05) }
 /* sprite removed in the modern pass */
 .hero-halo img, .hero-halo canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
 .hero-photo { position:absolute; inset:0; z-index:2; clip-path:circle(21% at 50% 62%) } @media (max-width:700px) { .hero-photo { clip-path:circle(16% at 50% 40%) } .hero-halo { clip-path:circle(30% at 50% 40%) } .caldera { top:40% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1) } .hero-photo canvas { position:absolute; inset:0; width:100%; height:100%; filter:contrast(1.1) saturate(1.1) }
 .hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
 .hero-p { max-width:34ch; margin:0; font-weight:500; color:var(--ink); padding:.7rem .9rem; border-radius:12px; background:color-mix(in srgb,var(--bg) 80%,transparent); backdrop-filter:blur(6px) }
 .scroll-cue { color:#fff; mix-blend-mode:difference }
-.band { background:var(--lava); color:#000; font-size:clamp(2.5rem,7vw,6rem); padding:1rem 0 .7rem; border-block:2px solid #000 } .band i { font-style:normal }
+.band { background-color:var(--lava); background-image:var(--geo); background-size:340px 340px; color:#000; font-size:clamp(2.5rem,7vw,6rem); padding:1rem 0 .7rem; border-block:2px solid #000 } .band i { font-style:normal }
 /* manifesto */
 .manifesto { padding-block:clamp(7rem,16vw,15rem) }
 .man-t { font-size:clamp(1.8rem,5.2vw,5rem); line-height:1.08; font-weight:600; letter-spacing:-.025em; max-width:22em; margin:0 }
 /* descent */
-.descent { position:relative; height:100svh; overflow:hidden; display:grid; place-items:center; background:#000; color:#f4f1ea }
+.descent { position:relative; height:100svh; overflow:hidden; display:grid; place-items:center; background:#000; background-image:var(--geo); background-size:340px 340px; color:#f4f1ea }
 .descent .fx img { object-fit:cover; opacity:.5; filter:grayscale(1) contrast(1.4) } .d-chap { position:absolute; top:5.5rem; left:clamp(1rem,4vw,3.5rem); z-index:3; margin:0 }
 .d-rings { position:absolute; height:min(92vh,92vw); aspect-ratio:1; z-index:1;  } .dr { stroke-dasharray:1; stroke-dashoffset:0 }
 .d-steps { position:relative; z-index:2; width:min(90%,60rem); height:60vh } .d-step { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; text-align:center; gap:1.5rem }
@@ -354,7 +353,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .crew-head { padding:0 clamp(1rem,4vw,3.5rem); margin-bottom:1rem } .crew-head .big { font-size:clamp(2.6rem,7vw,6.5rem) }
 .gcol { position:relative; padding:clamp(4rem,9vw,8rem) 0 }
 .gcol-col { display:grid; gap:clamp(1rem,2vw,1.6rem); margin-top:2.5rem; padding:0 clamp(1rem,4vw,3.5rem) }
-.stratum { --sa:#00f0ff; position:relative; display:grid; grid-template-columns:auto minmax(200px,32%) 1fr; gap:clamp(1rem,3vw,2.5rem); align-items:center; padding:clamp(1rem,2.5vw,2rem); border:1px solid color-mix(in srgb, var(--sa) 45%, transparent); border-radius:20px; background:color-mix(in srgb, var(--panel) 45%, transparent); text-decoration:none; color:var(--ink); box-shadow:0 18px 50px rgba(0,0,0,.35); transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s }
+.stratum { --sa:#2bff88; position:relative; display:grid; grid-template-columns:auto minmax(200px,32%) 1fr; gap:clamp(1rem,3vw,2.5rem); align-items:center; padding:clamp(1rem,2.5vw,2rem); border:1px solid color-mix(in srgb, var(--sa) 45%, transparent); border-radius:20px; background-color:color-mix(in srgb, var(--panel) 45%, transparent); background-image:var(--geo); background-size:340px 340px; text-decoration:none; color:var(--ink); box-shadow:0 18px 50px rgba(0,0,0,.35); transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s }
 .stratum:nth-child(2) { margin-left:clamp(0px,4vw,64px) } .stratum:nth-child(3) { margin-left:clamp(0px,8vw,128px) } .stratum:nth-child(4) { margin-left:clamp(0px,12vw,192px) } .stratum:nth-child(5) { margin-left:clamp(0px,16vw,256px) }
 .stratum:hover { transform:translateY(-4px); border-color:var(--sa); box-shadow:0 26px 60px rgba(0,0,0,.45), 0 0 40px color-mix(in srgb, var(--sa) 22%, transparent) }
 .st-n { font-size:clamp(2.6rem,6vw,5rem); color:var(--sa); text-shadow:0 0 30px color-mix(in srgb, var(--sa) 60%, transparent); line-height:.8 }
@@ -362,7 +361,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .st-b { display:grid; gap:.55rem; align-content:center } .st-h { font-size:clamp(1.8rem,3.6vw,3.2rem); line-height:.95; text-transform:uppercase } .st-t { color:var(--mut); line-height:1.45; max-width:52ch } .st-go { color:var(--sa); letter-spacing:.1em; text-transform:uppercase }
 .strata-end { margin-top:clamp(2.5rem,6vw,4.5rem); text-align:center; padding:0 clamp(1rem,4vw,3.5rem) }
 /* rush */
-.rush { background:#0a0a0a; color:#f4f1ea; overflow:hidden } html.light .rush { background:#f4f1ea; color:#0a0a0a }
+.rush { background:#000; background-image:var(--geo); background-size:340px 340px; color:#f4f1ea; overflow:hidden } html.light .rush { background:#fff; background-image:var(--geo); background-size:340px 340px; color:#0a0a0a }
 .rush-grid { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(2rem,6vw,6rem); align-items:start }
 .rush-l { position:sticky; top:6rem } .rush-num { font-size:clamp(8rem,30vw,30rem); color:var(--lava); text-shadow:0 0 80px rgba(255,59,29,.35) } .rush-mini { display:flex; gap:2.5rem; margin-top:2rem } .rush-mini b { display:block; font:400 3.4rem/1 var(--display); color:var(--ink) }
 .r-blk { padding-block:2.2rem; border-top:1px solid var(--line) } .r-blk h3 { font-size:clamp(3.5rem,9vw,8rem); margin:.3rem 0 .8rem } .r-blk p { max-width:46ch; margin:0 }

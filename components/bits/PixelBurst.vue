@@ -7,7 +7,7 @@
 // Lean replacement for the WebGL PrismaticBurst (988-line shader + 4-pass bloom): this is one
 // small 2D canvas, redrawn in steps at ~9 fps, paused offscreen/hidden/reduced-motion.
 const props = withDefaults(defineProps<{ colors?: string[]; speed?: number; lightMode?: boolean }>(), {
-  colors: () => ['#ff4d1f', '#ff2bd6', '#7b3dff', '#e8ff2a'],
+  colors: () => ['#ff4d1f', '#ff3b30', '#ff3b30', '#2bff88'],
   speed: 1,
   lightMode: false,
 })
@@ -19,7 +19,7 @@ const draw = () => {
   const c = cv.value; if (!c) return
   const g = c.getContext('2d')!
   const { width: w, height: h } = c
-  g.fillStyle = props.lightMode ? '#fff3dc' : '#0b0618'
+  g.fillStyle = props.lightMode ? '#ffffff' : '#000000'
   g.fillRect(0, 0, w, h)
   const cx = w * 0.5, cy = h * 0.62, R = Math.hypot(w, h)
   const n = 26

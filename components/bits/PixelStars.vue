@@ -7,7 +7,7 @@
 // Canvas 2D, ~8 fps stepped redraws, static single frame under reduced motion, paused offscreen/hidden.
 const props = withDefaults(defineProps<{ density?: number; lightMode?: boolean }>(), { density: 1, lightMode: false })
 const cv = ref<HTMLCanvasElement>()
-const PALETTE = ['#f7f2ff', '#00f0ff', '#ff2bd6', '#e8ff2a', '#7b3dff']
+const PALETTE = ['#f7f2ff', '#2bff88', '#ff3b30', '#2bff88', '#ff3b30']
 let timer = 0, phase = 0, visible = true
 const reduce = import.meta.client && matchMedia('(prefers-reduced-motion: reduce)').matches
 let stars: { x: number; y: number; c: string; p: number; s: number }[] = []
