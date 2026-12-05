@@ -37,3 +37,4 @@ export const LAYERS = [
   { n: '05', y: 'Ciência', t: 'Geologia, relevo 3D, isóbasas e terras raras: as figuras que explicam a caldeira.', img: 'fig-dem-3d', to: '/fontes' }
 ]
 export const HERO_IMG = 'rara-e-a-nossa'
+export const HERO_LOOP_IMGS = ['rara-e-a-nossa', 'cheer-circle', 'ceremony-joy', 'field-sampling', 'smoke-ceremony', 'crew-group', 'tree-climb', 'ceremony-lake']

@@ -18,7 +18,7 @@
         <span class="mask-line"><span class="hl o">{{ t(`que ainda`) }}</span></span>
         <span class="mask-line"><span class="hl">{{ t(`fala`) }}</span></span>
       </h1>
-      <div ref="photo" class="hero-photo"><img :src="img(HERO_IMG)" :alt="t(`Pessoa com cartaz “Água não é minério” em ato`)" width="1800" height="1200" fetchpriority="high" /></div>
+      <div ref="photo" class="hero-photo" aria-hidden="false"><img v-for="(n, i) in HERO_LOOP" :key="n" :class="{ on: i === heroIdx }" :src="img(n)" :alt="i === heroIdx ? t(`Fotos reais do território e das pessoas do Planalto`) : ''" width="1800" height="1200" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" /></div>
       <div class="hero-foot">
         <p class="hero-p">{{ t(`Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.`) }}</p>
         <a href="#diretorio" class="btn lava" data-cursor="ver">{{ t(`Ver o diretório`) }} <span>↓</span></a><a :href="legacyUrl" class="btn line" data-cursor="html">{{ t(`Página original`) }} <span>↗</span></a>
@@ -183,8 +183,16 @@ const q = ref(''); const kind = ref(''); const limit = ref(40)
 const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
 const filtered = computed(() => agents.value.filter((a) => (!kind.value || a[5] === kind.value) && (!q.value || a[2].toLowerCase().includes(q.value.toLowerCase()))))
 const shown = computed(() => filtered.value.slice(0, limit.value))
-import { HERO_IMG, CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
+import { HERO_IMG, HERO_LOOP_IMGS, CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
 const img = useImg()
+const HERO_LOOP = HERO_LOOP_IMGS
+const heroIdx = ref(0)
+let heroTimer: any
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  heroTimer = setInterval(() => { heroIdx.value = (heroIdx.value + 1) % HERO_LOOP.length }, 240)
+})
+onBeforeUnmount(() => clearInterval(heroTimer))
 const { isDark } = useTheme()
 const entities = await useEntities()
 const eg = await useEgSummary()
@@ -277,9 +285,9 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:3 }
 .hero-h { position:relative; z-index:3; font-size:clamp(5rem,23vw,26rem); text-align:center; margin:0; mix-blend-mode:difference; color:#fff; pointer-events:none }
 .hero-h .mask-line { padding-top:.06em } .hero-h .o { -webkit-text-stroke-color:#fff }
-.hero-photo { position:absolute; inset:0; z-index:1; clip-path:circle(16% at 50% 56%) } .hero-photo img { width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1) }
+.hero-photo { position:absolute; inset:0; z-index:1; clip-path:circle(16% at 50% 56%) } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1); opacity:0 } .hero-photo img.on { opacity:1 }
 .hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
-.hero-p { max-width:34ch; margin:0; font-weight:500; color:#fff; mix-blend-mode:difference }
+.hero-p { max-width:34ch; margin:0; font-weight:500; color:#fff; padding:.7rem .9rem; border-radius:12px; background:rgba(8,8,10,.62); backdrop-filter:blur(6px); text-shadow:0 1px 8px rgba(0,0,0,.6) }
 .scroll-cue { color:#fff; mix-blend-mode:difference }
 .band { background:var(--lava); color:#000; font-size:clamp(2.5rem,7vw,6rem); padding:1rem 0 .7rem; border-block:2px solid #000 } .band i { font-style:normal }
 /* manifesto */
