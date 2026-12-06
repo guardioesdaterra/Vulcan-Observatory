@@ -85,6 +85,33 @@ async function inat(c) {
   }
 }
 function dsDate(s) { const m = s.match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null }
+const MESES = { janeiro: '01', fevereiro: '02', 'março': '03', marco: '03', abril: '04', maio: '05', junho: '06', julho: '07', agosto: '08', setembro: '09', outubro: '10', novembro: '11', dezembro: '12' }
+function ptDate(s) { const m = norm(s).match(/(\d{1,2}) de ([a-z]+) de (\d{4})/); return m && MESES[m[2]] ? `${m[3]}-${MESES[m[2]]}-${m[1].padStart(2, '0')}` : null }
+async function dsNews(site, max) {
+  const html = await get(site, { as: 'text' })
+  const blocks = html.split('<article class="ds-noticia">').slice(1, max + 1)
+  const items = []
+  for (const b of blocks) {
+    const h = b.match(/ds-noticia__cabecalho"[^>]*href="([^"]+)"[\s\S]*?ds-noticia__titulo">([\s\S]*?)<\/h3>/)
+    if (!h) continue
+    const url = new URL(decodeEntities(h[1]), site).href
+    // The date is the one printed on the item ("03 de Dezembro de 2026"), or the full date read inside the news page; without one the item is not shown.
+    let date = ptDate(strip(b.match(/ds-noticia__quando">([\s\S]*?)<\/span>/)?.[1] ?? ''))
+    let title = strip(h[2])
+    const full = b.match(/ds-noticia__imagem"[^>]*title="([^"]+)"/)?.[1]
+    if (full && title.endsWith('...')) title = strip(full)
+    if (!date || title.endsWith('...')) {
+      try {
+        const page = await get(url, { as: 'text', tries: 1 })
+        if (!date) date = dsDate(page)
+      } catch {}
+      await sleep(400)
+    }
+    if (!date) continue
+    items.push({ title, date, url })
+  }
+  return items
+}
 async function camara(c) {
   const k = c.camara
   const out = { name: k.name, site: k.site, items: [], method: k.kind }
@@ -100,17 +127,7 @@ async function camara(c) {
     out.items = parseFeed(xml).slice(0, 15).map((i) => ({ title: i.title, date: iso(i.date), url: i.link }))
     out.what = 'notícias do site da Câmara (feed RSS)'
   } else if (k.kind === 'ds') {
-    const html = await get(k.site, { as: 'text' })
-    const blocks = html.split('<article class="ds-noticia">').slice(1, 9)
-    for (const b of blocks) {
-      const h = b.match(/ds-noticia__cabecalho"[^>]*href="([^"]+)"[\s\S]*?ds-noticia__titulo">([\s\S]*?)<\/h3>/)
-      if (!h) continue
-      const url = new URL(decodeEntities(h[1]), k.site).href
-      let date = null
-      try { date = dsDate(await get(url, { as: 'text', tries: 1 })) } catch {}
-      if (!date) continue // without a full date the item is not shown
-      out.items.push({ title: strip(h[2]), date, url }); await sleep(400)
-    }
+    out.items = await dsNews(k.site, 8)
     out.what = 'notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)'
   } else if (k.kind === 'link') { out.what = 'sem coleta automática: o site da Câmara não oferece feed nem API aberta'; return out
   } else throw new Error('camara: unknown collector')
@@ -148,46 +165,103 @@ async function pnab(c) {
   return { links, snc, note: 'Links oficiais e de imprensa levantados por cidade. O "status" diz o que cada link é. Valores e prazos devem ser lidos na fonte.', checked: JSON.parse(readFileSync('scripts/sources/pnab.json', 'utf8')).note ? '2026-12-05' : null }
 }
 let overpassDown = false
-async function overpass(c) {
+// Overpass is a shared public server and often at capacity: ask one query at a time, back off on 429/502/504, give up after the retries
+// (the page then keeps the previous data, marked, or says there is no data). The municipality is addressed by its OSM relation id (Wikidata P402).
+async function overpass(c, ctx) {
   if (overpassDown) throw new Error('overpass: unavailable (skipped after earlier failure in this run)')
-  const area = `area["name"="${c.osm_name ?? c.name}"]["boundary"="administrative"]["admin_level"="8"]["ISO3166-2"~"BR-${c.uf}"]->.a;`
-  const q = (body) => `[out:json][timeout:60];${area}${body}`
-  const run = async (data) => {
-    for (const host of ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']) {
-      try { const r = await fetch(host, { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(data), signal: AbortSignal.timeout(70000) }); if (r.ok) return await r.json() } catch {}
-      await sleep(1500)
+  if (!c.osm_rel) throw new Error('overpass: no OSM relation id for this city')
+  const area = `area(${3600000000 + c.osm_rel})->.a;`
+  const run = async (body) => {
+    const data = `[out:json][timeout:90];${area}${body}`
+    const hosts = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
+    for (let i = 0; i < 5; i++) {
+      const host = hosts[i % hosts.length]
+      try {
+        const r = await fetch(host, { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(data), signal: AbortSignal.timeout(100000) })
+        if (r.ok) { const j = await r.json(); if (!/runtime error/.test(j.remark ?? '')) return j }
+      } catch {}
+      await sleep(4000 * 2 ** i)
     }
     overpassDown = true
-    throw new Error('overpass: unavailable')
+    throw new Error('overpass: unavailable (all attempts failed)')
   }
-  const prot = await run(q('(nwr(area.a)["boundary"="protected_area"];nwr(area.a)["leisure"="nature_reserve"];);out tags center 60;'))
-  const wat = await run(q('(way(area.a)["waterway"~"^(river|stream)$"];);out count;'))
-  const lakes = await run(q('(nwr(area.a)["natural"="water"]["water"~"^(reservoir|lake|pond)$"];);out count;'))
+  // One query (one wait in the public queue): protected areas, named rivers and springs as elements, then three counts (waterways, water bodies, springs).
+  const j = await run('(nwr(area.a)["boundary"="protected_area"];nwr(area.a)["leisure"="nature_reserve"];)->.p;way(area.a)["waterway"~"^(river|stream)$"]->.w;nwr(area.a)["natural"="water"]["water"~"^(reservoir|lake|pond)$"]->.l;way(area.a)["waterway"="river"]["name"]->.rv;nwr(area.a)["natural"="spring"]->.sp;.p out tags center 80;.rv out tags 80;.sp out tags center 60;.w out count;.l out count;.sp out count;')
+  const counts = j.elements.filter((e) => e.type === 'count').map((e) => +(e.tags?.total ?? 0))
+  const els = j.elements.filter((e) => e.type !== 'count')
   const seen = new Set()
-  const areas = prot.elements.filter((e) => e.tags?.name && !seen.has(e.tags.name) && seen.add(e.tags.name)).map((e) => ({ name: e.tags.name, class: e.tags.protect_class ?? null, designation: e.tags.designation ?? e.tags.protection_title ?? null, url: `https://www.openstreetmap.org/${e.type}/${e.id}` }))
-  return { areas, waterways: +(wat.elements?.[0]?.tags?.total ?? 0), water_bodies: +(lakes.elements?.[0]?.tags?.total ?? 0), license: 'ODbL, © colaboradores do OpenStreetMap', url: 'https://www.openstreetmap.org/', note: 'Contagem de elementos mapeados no OSM, não é medição oficial.' }
+  const uniq = (list, f) => list.filter((e) => e.tags?.name && !seen.has(f + e.tags.name) && seen.add(f + e.tags.name))
+  const areas = uniq(els.filter((e) => e.tags.boundary === 'protected_area' || e.tags.leisure === 'nature_reserve'), 'a').map((e) => ({ name: e.tags.name, class: e.tags.protect_class ?? null, designation: e.tags.designation ?? e.tags.protection_title ?? null, url: `https://www.openstreetmap.org/${e.type}/${e.id}` }))
+  const rivers = uniq(els.filter((e) => e.tags.waterway === 'river'), 'r').map((e) => ({ name: e.tags.name, url: `https://www.openstreetmap.org/${e.type}/${e.id}` }))
+  const springs = uniq(els.filter((e) => e.tags.natural === 'spring'), 's').map((e) => ({ name: e.tags.name, url: `https://www.openstreetmap.org/${e.type}/${e.id}`, lat: e.lat ?? e.center?.lat ?? null, lon: e.lon ?? e.center?.lon ?? null }))
+  const placesSprings = ctx.places.filter((p) => p.kind === 'nascente' && (p.city === c.name || (c.alias && p.city === c.alias))).map((p) => ({ name: p.name, url: p.url ?? p.sources?.[0]?.url ?? null, source: p.sources?.[0]?.system ?? 'banco de lugares do Vulcan', lat: p.lat, lon: p.lon }))
+  return { areas, rivers, springs, places_springs: placesSprings, waterways: counts[0] ?? 0, water_bodies: counts[1] ?? 0, springs_total: counts[2] ?? 0, license: 'ODbL, © colaboradores do OpenStreetMap', url: `https://www.openstreetmap.org/relation/${c.osm_rel}`, note: 'Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.' }
 }
-function cnuc(c, ctx) {
-  const items = ctx.unidades.filter((u) => u.municipalities.split(' - ').map((x) => norm(x.trim())).includes(`${norm(c.name)} (${c.uf.toLowerCase()})`))
-  return { items: items.map((u) => ({ name: u.name, sphere: u.sphere, category: u.category, year: u.year, act: u.act })), source: ctx.unidadesMeta.source, source_url: ctx.unidadesMeta.source_url, fetched_at: ctx.unidadesMeta.fetched_at }
+// Full CNUC list (MMA open data, newest CSV on the dataset page). The CSV is windows-1252, ';'-separated, with quoted fields.
+function parseCsv(text) {
+  const rows = []; let row = [], f = '', q = false
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++ } else q = false } else f += ch }
+    else if (ch === '"') q = true
+    else if (ch === ';') { row.push(f); f = '' }
+    else if (ch === '\n') { row.push(f.replace(/\r$/, '')); rows.push(row); row = []; f = '' }
+    else f += ch
+  }
+  if (f || row.length) { row.push(f); rows.push(row) }
+  return rows
 }
-function news(c, ctx) {
+async function loadCnuc() {
+  const page = await get('https://dados.mma.gov.br/dataset/unidadesdeconservacao', { as: 'text' })
+  const urls = [...new Set([...page.matchAll(/https:\/\/dados\.mma\.gov\.br\/dataset\/[^"'\s]*download\/(cnuc_(\d{4})_(\d{2})[^"'\s]*\.csv)/g)].map((m) => ({ url: m[0], file: m[1], key: m[2] + m[3] })))]
+  if (!urls.length) throw new Error('cnuc: no CSV link on the dataset page')
+  urls.sort((x, y) => y.key.localeCompare(x.key))
+  const buf = await get(urls[0].url, { as: 'buf', timeout: 90000 })
+  const rows = parseCsv(new TextDecoder('windows-1252').decode(buf))
+  const h = rows[0], ix = (name) => h.findIndex((x) => x.trim() === name)
+  const col = { name: ix('Nome da UC'), sphere: ix('Esfera Administrativa'), cat: ix('Categoria de Manejo'), uf: ix('UF'), year: ix('Ano de Criação'), act: ix('Ato Legal de Criação'), mun: ix('Municípios Abrangidos'), area: ix('Área Ato Legal de Criação') }
+  if (Object.values(col).some((v) => v < 0)) throw new Error('cnuc: unexpected CSV columns')
+  const items = rows.slice(1).filter((r) => r[col.name]).map((r) => ({ name: r[col.name].trim(), sphere: r[col.sphere], category: r[col.cat], uf: r[col.uf], year: +r[col.year] || null, act: r[col.act], municipalities: r[col.mun] }))
+  return { items, file: urls[0].file, url: urls[0].url }
+}
+async function cnuc(c, ctx) {
+  if (!ctx.cnuc) ctx.cnuc = await loadCnuc()
+  const key = `${norm(c.name)} (${c.uf.toLowerCase()})`
+  const items = ctx.cnuc.items.filter((u) => u.municipalities.split(' - ').map((x) => norm(x.trim())).includes(key))
+  const extra = (JSON.parse(readFileSync('scripts/sources/ucs-extra.json', 'utf8')).cities[c.slug] ?? [])
+  return {
+    items: items.map((u) => ({ name: u.name, sphere: u.sphere, category: u.category, year: u.year, act: u.act, covers: u.municipalities.replace(/ - /g, ', ') })),
+    extra, source: `MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo ${ctx.cnuc.file} (CC BY)`, source_url: ctx.cnuc.url, list_url: 'https://dados.mma.gov.br/dataset/unidadesdeconservacao', total_in_cnuc: ctx.cnuc.items.length,
+  }
+}
+async function ibge(c) {
+  const g = (u) => get(u)
+  const [cs, est] = await Promise.all([g(`https://apisidra.ibge.gov.br/values/t/4714/n6/${c.ibge}/v/all/p/last`), g(`https://apisidra.ibge.gov.br/values/t/6579/n6/${c.ibge}/v/9324/p/last`).catch(() => null)])
+  const v = (rows, name) => { const r = rows?.slice(1).find((x) => x.D2N === name); return r && /^[\d.]+$/.test(r.V) ? { value: +r.V, year: +r.D3N } : null }
+  const out = { population: v(cs, 'População residente'), area_km2: v(cs, 'Área da unidade territorial'), density: v(cs, 'Densidade demográfica'), estimate: v(est, 'População residente estimada'),
+    url: 'https://sidra.ibge.gov.br/tabela/4714', estimate_url: 'https://sidra.ibge.gov.br/tabela/6579', source: 'IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)' }
+  if (!out.population) throw new Error('ibge: no census value')
+  return out
+}
+async function news(c, ctx) {
   const ents = ctx.entities.filter((e) => e.type === 'noticia' && (e.city === c.name || e.city === c.alias))
   const fromPipe = ctx.news.filter((n) => n.city === c.name || n.city === c.alias)
   const items = [...fromPipe.map((n) => ({ title: n.title, url: n.url ?? n.link, source: n.source?.name ?? n.source, date: (n.published_at ?? n.date ?? '').slice(0, 10) || null })), ...ents.map((e) => ({ title: e.name, url: e.url, source: e.source.name, date: (e.published_at ?? e.source.collected_at ?? '').slice(0, 10), collected: !e.published_at }))]
+  if (c.prefeitura?.kind === 'ds') {
+    try { for (const i of await dsNews(c.prefeitura.site, 8)) items.push({ ...i, source: c.prefeitura.name }) } catch (e) { console.error(`prefeitura ${c.slug}: ${e.message}`) }
+  }
   const seen = new Set()
   return { items: items.filter((i) => i.url && !seen.has(i.url) && seen.add(i.url)).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).slice(0, 40) }
 }
 
 // ---------- run ----------
-const ctx = { places: [], unidades: [], unidadesMeta: {}, entities: [], news: [] }
+const ctx = { places: [], entities: [], news: [], cnuc: null }
 try { ctx.places = (await get(`${WORKER}/api/places`)).places } catch (e) { console.error('places API:', e.message); if (existsSync(OUT + '/_places.json')) ctx.places = JSON.parse(readFileSync(OUT + '/_places.json', 'utf8')) }
 if (ctx.places.length) writeFileSync(OUT + '/_places.json', JSON.stringify(ctx.places))
-if (existsSync('public/data/explorar/unidades.json')) { const u = JSON.parse(readFileSync('public/data/explorar/unidades.json', 'utf8')); ctx.unidades = u.items; ctx.unidadesMeta = u }
 if (existsSync('public/data/entities.json')) ctx.entities = JSON.parse(readFileSync('public/data/entities.json', 'utf8')).entities
 for (const f of ['public/data/news.json', 'public/data/noticias.json']) if (existsSync(f)) { const j = JSON.parse(readFileSync(f, 'utf8')); ctx.news = j.items ?? j.entities ?? (Array.isArray(j) ? j : []); break }
 
-const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['cnuc', cnuc], ['news', news]]
+const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['ibge', ibge], ['cnuc', cnuc], ['news', news]]
 const index = { generated_at: now, cities: [] }
 let failed = 0
 for (const c of CITIES) {

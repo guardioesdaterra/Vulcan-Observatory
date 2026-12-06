@@ -5,7 +5,7 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-06T18:24:52.805Z",
+ "generated_at": "2026-12-06T18:56:02.985Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:17:41.225Z",
@@ -515,11 +515,85 @@
    "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
    "checked": "2026-12-05"
   },
+  "osm": {
+   "fetched_at": "2026-12-06T18:46:32.572Z",
+   "areas": [],
+   "rivers": [
+    {
+     "name": "Rio Pardo",
+     "url": "https://www.openstreetmap.org/way/43959515"
+    },
+    {
+     "name": "Rio Capivari",
+     "url": "https://www.openstreetmap.org/way/428121995"
+    },
+    {
+     "name": "Rio Verde",
+     "url": "https://www.openstreetmap.org/way/441436498"
+    },
+    {
+     "name": "Rio Taquari",
+     "url": "https://www.openstreetmap.org/way/441438504"
+    }
+   ],
+   "springs": [],
+   "places_springs": [],
+   "waterways": 13,
+   "water_bodies": 7,
+   "springs_total": 0,
+   "license": "ODbL, © colaboradores do OpenStreetMap",
+   "url": "https://www.openstreetmap.org/relation/314816",
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-06T18:56:02.985Z",
+   "population": {
+    "value": 14217,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 711.414,
+    "year": 2022
+   },
+   "density": {
+    "value": 19.98,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 14666,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
   "cnuc": {
-   "fetched_at": "2026-12-06T15:59:03.208Z",
+   "fetched_at": "2026-12-06T18:46:06.528Z",
    "items": [],
-   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
-   "source_url": "https://dados.mma.gov.br/dataset/cnuc"
+   "extra": [
+    {
+     "name": "APA Municipal Santuário Ecológico da Pedra Branca",
+     "sphere": "Municipal",
+     "category": "Área de Proteção Ambiental",
+     "year": 2006,
+     "act": "Lei municipal 1.973 de 29/12/2006",
+     "date": "2006-12-29",
+     "covers": "Caldas (MG); o limite sul acompanha as divisas com Santa Rita de Caldas e Ibitiúra de Minas",
+     "cnuc": false,
+     "url": "https://app.sogi.com.br/Manager/texto/arquivo/exibir/arquivo?eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9AFFIjAvNTY1NTcvU0dfUmVxdWlzaXRvX0xlZ2FsX1RleHRvLzAvMC9MRUkgTsK6IDEuOTczLCBERSAyOS0xMi0yMDA2LmRvYy8wLzAiAFF1I1bDEjQpi5CGaNbEwzV806jz_bcjTzTWuyZVZLSwfE=",
+     "source": "Texto da lei (Câmara Municipal de Caldas)",
+     "also": [
+      {
+       "label": "G1 Sul de Minas, 23/03/2017",
+       "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2017/03/associacoes-se-unem-para-defender-area-de-protecao-ambiental-em-mg.html"
+      }
+     ]
+    }
+   ],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
   },
   "news": {
    "fetched_at": "2026-12-06T18:24:52.805Z",
@@ -646,7 +720,8 @@
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
@@ -664,12 +739,18 @@
    "kept": true
   },
   {
-   "id": "cnuc",
+   "id": "ibge",
    "ok": true
   },
   {
+   "id": "cnuc",
+   "ok": true,
+   "kept": true
+  },
+  {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

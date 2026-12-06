@@ -15,8 +15,12 @@
         <div class="chap mono"><b>01</b><i /><span>{{ t('Resumo') }}</span></div>
         <h2 id="mp-h-resumo" class="display mp-h">{{ t('Quem é a cidade, em números e em texto') }}</h2>
         <ul class="mp-facts">
-          <li v-if="B.wikidata?.population"><b class="display">{{ n(B.wikidata.population.value) }}</b><p>{{ t('habitantes') }} ({{ B.wikidata.population.year }}) <a :href="B.wikidata.url" target="_blank" rel="noopener" class="mono">Wikidata</a></p></li>
-          <li v-if="B.wikidata?.area_km2"><b class="display">{{ n(Math.round(B.wikidata.area_km2)) }} km²</b><p>{{ t('área do município') }} <a :href="B.wikidata.url" target="_blank" rel="noopener" class="mono">Wikidata</a></p></li>
+          <li v-if="B.ibge?.population"><b class="display">{{ n(B.ibge.population.value) }}</b><p>{{ t('habitantes no Censo') }} {{ B.ibge.population.year }} <a :href="B.ibge.url" target="_blank" rel="noopener" class="mono">IBGE</a></p></li>
+          <li v-if="B.ibge?.estimate"><b class="display">{{ n(B.ibge.estimate.value) }}</b><p>{{ t('habitantes, estimativa de') }} {{ B.ibge.estimate.year }} <a :href="B.ibge.estimate_url" target="_blank" rel="noopener" class="mono">IBGE</a></p></li>
+          <li v-if="B.ibge?.area_km2"><b class="display">{{ n(Math.round(B.ibge.area_km2.value)) }} km²</b><p>{{ t('área do município') }} ({{ B.ibge.area_km2.year }}) <a :href="B.ibge.url" target="_blank" rel="noopener" class="mono">IBGE</a></p></li>
+          <li v-if="B.ibge?.density"><b class="display">{{ n(Math.round(B.ibge.density.value * 10) / 10) }}</b><p>{{ t('habitantes por km²') }} ({{ B.ibge.density.year }}) <a :href="B.ibge.url" target="_blank" rel="noopener" class="mono">IBGE</a></p></li>
+          <li v-if="!B.ibge?.population && B.wikidata?.population"><b class="display">{{ n(B.wikidata.population.value) }}</b><p>{{ t('habitantes') }} ({{ B.wikidata.population.year }}) <a :href="B.wikidata.url" target="_blank" rel="noopener" class="mono">Wikidata</a></p></li>
+          <li v-if="!B.ibge?.area_km2 && B.wikidata?.area_km2"><b class="display">{{ n(Math.round(B.wikidata.area_km2)) }} km²</b><p>{{ t('área do município') }} <a :href="B.wikidata.url" target="_blank" rel="noopener" class="mono">Wikidata</a></p></li>
           <li v-if="B.wikidata?.elevation_m"><b class="display">{{ n(Math.round(B.wikidata.elevation_m)) }} m</b><p>{{ t('altitude registrada') }} <a :href="B.wikidata.url" target="_blank" rel="noopener" class="mono">Wikidata</a></p></li>
           <li v-if="B.inat"><b class="display">{{ n(B.inat.species_total) }}</b><p>{{ t('espécies com registro confirmado no iNaturalist') }} <a :href="B.inat.species_url" target="_blank" rel="noopener" class="mono">iNaturalist</a></p></li>
         </ul>
@@ -43,7 +47,7 @@
       <section id="mp-camara" class="mp-s" aria-labelledby="mp-h-camara">
         <div class="chap mono"><b>03</b><i /><span>{{ t('Câmara municipal') }}</span></div>
         <h2 id="mp-h-camara" class="display mp-h">{{ B.camara?.name ?? t('Câmara municipal') }}</h2>
-        <p class="mp-lede">{{ B.camara?.what ? t(B.camara.what) : '' }}</p>
+        <p v-if="B.camara?.items?.length" class="mp-lede">{{ B.camara?.what ? t(B.camara.what) : '' }}</p>
         <MoreList v-if="B.camara?.items?.length" tag="ul" :n="6" class="mp-list">
           <li v-for="i in B.camara.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.title }}</a><span v-if="i.text" class="mp-sub">{{ i.text }}</span><span class="mono mut">{{ i.type ? i.type + ' · ' : '' }}{{ d(i.date) }}</span></li>
         </MoreList>
@@ -115,10 +119,19 @@
           <li v-for="u in B.cnuc.items" :key="u.name"><b>{{ u.name }}</b><span class="mono mut">{{ u.category }} · {{ u.sphere }}<template v-if="u.year"> · {{ u.year }}</template></span></li>
         </MoreList>
         <p v-else class="mut">{{ t('O cadastro nacional (CNUC) não lista unidade de conservação que abranja este município.') }}</p>
-        <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.cnuc?.source_url" target="_blank" rel="noopener">{{ B.cnuc?.source }}</a></p>
+        <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.cnuc?.source_url" target="_blank" rel="noopener">{{ B.cnuc?.source }}</a> · {{ t('coletado em') }} {{ d(B.cnuc?.fetched_at) }}</p>
+        <template v-if="B.cnuc?.extra?.length">
+          <h3 class="display mp-h3">{{ t('Criadas por lei municipal e fora do CNUC') }}</h3>
+          <ul class="mp-list">
+            <li v-for="u in B.cnuc.extra" :key="u.name"><a :href="u.url" target="_blank" rel="noopener">{{ u.name }}</a><span class="mono mut">{{ u.category }} · {{ u.sphere }} · {{ u.act }}</span><span class="mp-sub">{{ u.covers }}</span><span class="mono mp-src"><template v-for="(a, k) in u.also" :key="a.url"><a :href="a.url" target="_blank" rel="noopener">{{ a.label }}</a></template> · {{ t('lei de') }} {{ d(u.date) }}</span></li>
+          </ul>
+        </template>
         <template v-if="B.osm">
           <h3 class="display mp-h3">{{ t('Mapeado no OpenStreetMap') }}</h3>
           <p class="mp-lede">{{ n(B.osm.waterways) }} {{ t('trechos de rios e córregos e') }} {{ n(B.osm.water_bodies) }} {{ t('represas, lagos ou lagoas mapeados. É contagem de elementos do mapa colaborativo, não medição oficial.') }}</p>
+          <p v-if="B.osm.rivers?.length" class="mp-lede">{{ t('Rios com nome no mapa') }}: {{ B.osm.rivers.map((r: any) => r.name).join(', ') }}.</p>
+          <p class="mp-lede">{{ B.osm.springs_total ? n(B.osm.springs_total) + ' ' + t('nascentes mapeadas (posição aproximada)') : t('Nenhuma nascente está mapeada no OpenStreetMap para este município.') }}</p>
+          <MoreList v-if="B.osm.springs?.length || B.osm.places_springs?.length" tag="ul" :n="6" class="mp-list"><li v-for="x in [...(B.osm.springs ?? []), ...(B.osm.places_springs ?? [])]" :key="x.name + x.lat"><a v-if="x.url" :href="x.url" target="_blank" rel="noopener">{{ x.name }}</a><b v-else>{{ x.name }}</b><span class="mono mut">{{ t('nascente') }}</span></li></MoreList>
           <MoreList v-if="B.osm.areas?.length" tag="ul" :n="6" class="mp-list"><li v-for="a in B.osm.areas" :key="a.url"><a :href="a.url" target="_blank" rel="noopener">{{ a.name }}</a><span class="mono mut">{{ a.designation ?? '' }}</span></li></MoreList>
           <p class="mono mp-src">{{ t('Fonte') }}: <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · ODbL · {{ t('coletado em') }} {{ d(B.osm.fetched_at) }}</p>
         </template>

@@ -5,7 +5,7 @@
  "ibge": 3102605,
  "lat": -22.0711,
  "lon": -46.5703,
- "generated_at": "2026-12-06T18:24:52.805Z",
+ "generated_at": "2026-12-06T18:56:02.985Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:21:34.730Z",
@@ -685,11 +685,54 @@
    "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
    "checked": "2026-12-05"
   },
+  "osm": {
+   "fetched_at": "2026-12-06T18:50:59.872Z",
+   "areas": [],
+   "rivers": [
+    {
+     "name": "Rio Jaguari-Mirim",
+     "url": "https://www.openstreetmap.org/way/439833654"
+    }
+   ],
+   "springs": [],
+   "places_springs": [],
+   "waterways": 48,
+   "water_bodies": 27,
+   "springs_total": 0,
+   "license": "ODbL, © colaboradores do OpenStreetMap",
+   "url": "https://www.openstreetmap.org/relation/315087",
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-06T18:56:02.985Z",
+   "population": {
+    "value": 40553,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 469.396,
+    "year": 2022
+   },
+   "density": {
+    "value": 86.39,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 42708,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
   "cnuc": {
-   "fetched_at": "2026-12-06T15:59:03.208Z",
+   "fetched_at": "2026-12-06T18:46:06.528Z",
    "items": [],
-   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
-   "source_url": "https://dados.mma.gov.br/dataset/cnuc"
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
   },
   "news": {
    "fetched_at": "2026-12-06T18:24:52.805Z",
@@ -865,7 +908,8 @@
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
@@ -883,12 +927,18 @@
    "kept": true
   },
   {
-   "id": "cnuc",
+   "id": "ibge",
    "ok": true
   },
   {
+   "id": "cnuc",
+   "ok": true,
+   "kept": true
+  },
+  {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

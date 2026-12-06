@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T18:24:52.805Z",
+ "generated_at": "2026-12-06T18:56:02.985Z",
  "cities": [
   {
    "slug": "caldas",
@@ -29,7 +29,7 @@
     "culture": 92,
     "pnab_links": 2,
     "ucs": 1,
-    "osm_areas": 0
+    "osm_areas": 2
    },
    "failed": []
   },
@@ -45,7 +45,7 @@
     "culture": 11,
     "pnab_links": 2,
     "ucs": 1,
-    "osm_areas": 0
+    "osm_areas": 1
    },
    "failed": []
   },
@@ -92,7 +92,7 @@
     "species": 290,
     "culture": 16,
     "pnab_links": 2,
-    "ucs": 1,
+    "ucs": 2,
     "osm_areas": 0
    },
    "failed": []
@@ -102,7 +102,7 @@
    "name": "Ibitiúra de Minas",
    "uf": "MG",
    "counts": {
-    "news": 0,
+    "news": 10,
     "camara": 6,
     "photos": 18,
     "species": 3,

@@ -5,7 +5,7 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T18:24:52.805Z",
+ "generated_at": "2026-12-06T18:56:02.985Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:21:34.730Z",
@@ -648,19 +648,111 @@
    "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
    "checked": "2026-12-05"
   },
+  "osm": {
+   "fetched_at": "2026-12-06T18:48:22.217Z",
+   "areas": [
+    {
+     "name": "Reserva Estadual de Águas da Prata",
+     "class": "7",
+     "designation": "reserva estadual",
+     "url": "https://www.openstreetmap.org/way/245380404"
+    }
+   ],
+   "rivers": [
+    {
+     "name": "Rio da Prata",
+     "url": "https://www.openstreetmap.org/way/255710857"
+    }
+   ],
+   "springs": [
+    {
+     "name": "Fontanário Prata",
+     "url": "https://www.openstreetmap.org/node/3980755525",
+     "lat": -21.9396173,
+     "lon": -46.7154913
+    },
+    {
+     "name": "Fonte Vilela",
+     "url": "https://www.openstreetmap.org/node/4156378416",
+     "lat": -21.9334788,
+     "lon": -46.7153654
+    },
+    {
+     "name": "Gruta",
+     "url": "https://www.openstreetmap.org/node/4709071193",
+     "lat": -21.9371859,
+     "lon": -46.7163336
+    }
+   ],
+   "places_springs": [
+    {
+     "name": "Fontanário Prata",
+     "url": "https://www.openstreetmap.org/node/3980755525",
+     "source": "OpenStreetMap",
+     "lat": -21.939617,
+     "lon": -46.715491
+    },
+    {
+     "name": "Fonte Vilela",
+     "url": "https://www.openstreetmap.org/node/4156378416",
+     "source": "OpenStreetMap",
+     "lat": -21.933479,
+     "lon": -46.715365
+    },
+    {
+     "name": "Gruta",
+     "url": "https://www.openstreetmap.org/node/4709071193",
+     "source": "OpenStreetMap",
+     "lat": -21.937186,
+     "lon": -46.716334
+    }
+   ],
+   "waterways": 19,
+   "water_bodies": 28,
+   "springs_total": 3,
+   "license": "ODbL, © colaboradores do OpenStreetMap",
+   "url": "https://www.openstreetmap.org/relation/298075",
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-06T18:56:02.985Z",
+   "population": {
+    "value": 7369,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 142.673,
+    "year": 2022
+   },
+   "density": {
+    "value": 51.65,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 7457,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
   "cnuc": {
-   "fetched_at": "2026-12-06T15:59:03.208Z",
+   "fetched_at": "2026-12-06T18:46:06.528Z",
    "items": [
     {
      "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
      "sphere": "Estadual",
      "category": "Parque",
      "year": 2018,
-     "act": "Decreto 63.454/2018 de 05/06/2018"
+     "act": "Decreto 63.454/2018 de 05/06/2018",
+     "covers": "ÁGUAS DA PRATA (SP)"
     }
    ],
-   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
-   "source_url": "https://dados.mma.gov.br/dataset/cnuc"
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
   },
   "news": {
    "fetched_at": "2026-12-06T18:24:52.805Z",
@@ -752,7 +844,8 @@
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
@@ -770,12 +863,18 @@
    "kept": true
   },
   {
-   "id": "cnuc",
+   "id": "ibge",
    "ok": true
   },
   {
+   "id": "cnuc",
+   "ok": true,
+   "kept": true
+  },
+  {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

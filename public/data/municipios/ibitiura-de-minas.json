@@ -5,7 +5,7 @@
  "ibge": 3129905,
  "lat": -22.0514,
  "lon": -46.4586,
- "generated_at": "2026-12-06T18:24:52.805Z",
+ "generated_at": "2026-12-06T18:56:02.985Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:23:16.188Z",
@@ -277,38 +277,38 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "fetched_at": "2026-12-06T18:37:24.922Z",
    "name": "Câmara Municipal de Ibitiúra de Minas",
    "site": "https://camaraibitiurademinas.mg.gov.br/",
    "items": [
     {
-     "title": "PARLAMENTO JOVEM REALIZA PLENÁRIA MUNICIPAL E LEVA VOZ DA JUVENTUDE...",
-     "date": "2026-12-04",
+     "title": "PARLAMENTO JOVEM REALIZA PLENÁRIA MUNICIPAL E LEVA VOZ DA JUVENTUDE DE IBITIÚRA PARA AS ETAPAS REGIONAL E ESTADUAL",
+     "date": "2026-07-06",
      "url": "https://camaraibitiurademinas.mg.gov.br/noticia/300/parlamento-jovem-realiza-plenaria-municipal-e-leva-voz-da-juventude-de-ibitiura-para-as-etapas-regional-e-estadual/"
     },
     {
-     "title": "CÂMARA DE IBITIÚRA RECEBE VISITA DOS ALUNOS DOS 4º ANOS A E B DA ES...",
-     "date": "2026-12-04",
+     "title": "CÂMARA DE IBITIÚRA RECEBE VISITA DOS ALUNOS DOS 4º ANOS A E B DA ESCOLA MUNICIPAL",
+     "date": "2025-06-13",
      "url": "https://camaraibitiurademinas.mg.gov.br/noticia/299/camara-de-ibitiura-recebe-visita-dos-alunos-dos-4-anos-a-e-b-da-escola-municipal/"
     },
     {
-     "title": "REUNIÃO SOLENE MARCA POSSE DOS ELEITOS PARA A LEGISLATURA 2025-2028...",
-     "date": "2026-12-04",
+     "title": "REUNIÃO SOLENE MARCA POSSE DOS ELEITOS PARA A LEGISLATURA 2025-2028 EM IBITIÚRA DE MINAS",
+     "date": "2025-01-01",
      "url": "https://camaraibitiurademinas.mg.gov.br/noticia/297/reuniao-solene-marca-posse-dos-eleitos-para-a-legislatura-2025-2028-em-ibitiura-de-minas/"
     },
     {
-     "title": "CÂMARA DE VEREADORES DE IBITIÚRA DE MINAS ENTREGA TÍTULOS DE CIDADÃ...",
-     "date": "2026-12-04",
+     "title": "CÂMARA DE VEREADORES DE IBITIÚRA DE MINAS ENTREGA TÍTULOS DE CIDADÃO IBITIURENSE EM CERIMÔNIA SOLENE",
+     "date": "2024-12-05",
      "url": "https://camaraibitiurademinas.mg.gov.br/noticia/296/camara-de-vereadores-de-ibitiura-de-minas-entrega-titulos-de-cidadao-ibitiurense-em-cerimonia-solene/"
     },
     {
      "title": "CÂMARA DE VEREADORES DE IBITIÚRA RETOMA TRABALHOS APÓS RECESSO",
-     "date": "2026-12-04",
+     "date": "2024-02-19",
      "url": "https://camaraibitiurademinas.mg.gov.br/noticia/295/camara-de-vereadores-de-ibitiura-retoma-trabalhos-apos-recesso/"
     },
     {
-     "title": "REVISÃO SALARIAL, PROJETOS DE RESOLUÇÃO E NOVAS PROPOSTAS EM DESTAQ...",
-     "date": "2026-12-04",
+     "title": "REVISÃO SALARIAL, PROJETOS DE RESOLUÇÃO E NOVAS PROPOSTAS EM DESTAQUE NAS SESSÕES DE JANEIRO DE 2024",
+     "date": "2024-01-24",
      "url": "https://camaraibitiurademinas.mg.gov.br/noticia/293/revisao-salarial-projetos-de-resolucao-e-novas-propostas-em-destaque-nas-sessoes-de-janeiro-de-2024/"
     }
    ],
@@ -420,15 +420,118 @@
    "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
    "checked": "2026-12-05"
   },
+  "osm": {
+   "fetched_at": "2026-12-06T18:55:13.407Z",
+   "areas": [],
+   "rivers": [],
+   "springs": [],
+   "places_springs": [],
+   "waterways": 9,
+   "water_bodies": 2,
+   "springs_total": 0,
+   "license": "ODbL, © colaboradores do OpenStreetMap",
+   "url": "https://www.openstreetmap.org/relation/314934",
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-06T18:56:02.985Z",
+   "population": {
+    "value": 3365,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 68.316,
+    "year": 2022
+   },
+   "density": {
+    "value": 49.26,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 3441,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
   "cnuc": {
-   "fetched_at": "2026-12-06T15:59:03.208Z",
+   "fetched_at": "2026-12-06T18:46:06.528Z",
    "items": [],
-   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
-   "source_url": "https://dados.mma.gov.br/dataset/cnuc"
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T18:24:52.805Z",
-   "items": []
+   "fetched_at": "2026-12-06T18:37:24.922Z",
+   "items": [
+    {
+     "title": "Ibitiúra de Minas inaugura Natal Iluminado com mais de três milhões de luzes; Veja imagens",
+     "url": "https://andradas.portaldacidade.com/noticias/regiao/ibitiura-de-minas/ibitiura-de-minas-inaugura-natal-iluminado-com-mais-de-tres-milhoes-de-luzes-veja-imagens-2759",
+     "source": "Portal da Cidade - Andradas",
+     "date": "2026-12-05",
+     "collected": false
+    },
+    {
+     "title": "Praça central de Ibitiúra de Minas ganha luzes e decoração para o fim de ano",
+     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNZGdQVTl0MVZNNzRSSnBpWVlWOVRpcVpyXzFycmFfSnhXTlBxaUI4a1BqamdkbGVxcGFxamMyT0R5dmRLZFI4aGdtSEdncVdaVnN1VlkyX3VVRDBjMnFZRFkwczlxT3FJMWcwT2Q5SWprdk9KbUNPQmdFYXQtTktJSzhPTEhub1RDQjk5RjRmdHJEY0M1R3RlWWdLMENacE91NFE4UzQ3bmpBTm8zVXQ0UVNCU21nUVdDS1JyVm5ST1lRenc4ZEI5b0lLV0JLX1psX09GeF9UZk1EXzBicVFhb25kVlJMZDZzbmIya2k5Ml9TUUxtQ2psTVdhLTJhWUZabzhYZVdWRdIBhwJBVV95cUxNZGdQVTl0MVZNNzRSSnBpWVlWOVRpcVpyXzFycmFfSnhXTlBxaUI4a1BqamdkbGVxcGFxamMyT0R5dmRLZFI4aGdtSEdncVdaVnN1VlkyX3VVRDBjMnFZRFkwczlxT3FJMWcwT2Q5SWprdk9KbUNPQmdFYXQtTktJSzhPTEhub1RDQjk5RjRmdHJEY0M1R3RlWWdLMENacE91NFE4UzQ3bmpBTm8zVXQ0UVNCU21nUVdDS1JyVm5ST1lRenc4ZEI5b0lLV0JLX1psX09GeF9UZk1EXzBicVFhb25kVlJMZDZzbmIya2k5Ml9TUUxtQ2psTVdhLTJhWUZabzhYZVdWRQ?oc=5",
+     "source": "G1",
+     "date": "2026-12-04",
+     "collected": false
+    },
+    {
+     "title": "COZINHA CURIOSA: UMA RECEITA DE APRENDIZADO E EDUCAÇÃO FINANCEIRA",
+     "date": "2026-12-03",
+     "url": "https://ibitiurademinas.mg.gov.br/noticia/3105/cozinha-curiosa-uma-receita-de-aprendizado-e-educacao-financeira/",
+     "source": "Prefeitura Municipal de Ibitiúra de Minas"
+    },
+    {
+     "title": "NATAL ILUMINADO 2026 TRANSFORMA A PRAÇA CENTRAL DE IBITIÚRA DE MINAS EM UM CENÁRIO DE ENCANTAMENTO",
+     "date": "2026-12-03",
+     "url": "https://ibitiurademinas.mg.gov.br/noticia/3102/natal-iluminado-2026-transforma-a-praca-central-de-ibitiura-de-minas-em-um-cenario-de-encantamento/",
+     "source": "Prefeitura Municipal de Ibitiúra de Minas"
+    },
+    {
+     "title": "PREFEITURA REALIZA RECOMPOSIÇÃO DO CALÇAMENTO NA RUA CAPITÃO CORREGIO",
+     "date": "2026-12-03",
+     "url": "https://ibitiurademinas.mg.gov.br/noticia/3101/prefeitura-realiza-recomposicao-do-calcamento-na-rua-capitao-corregio/",
+     "source": "Prefeitura Municipal de Ibitiúra de Minas"
+    },
+    {
+     "title": "PREFEITURA INTENSIFICA SERVIÇOS DE CAPINA QUÍMICA NAS RUAS DE IBITIÚRA",
+     "date": "2026-12-02",
+     "url": "https://ibitiurademinas.mg.gov.br/noticia/3100/prefeitura-intensifica-servicos-de-capina-quimica-nas-ruas-de-ibitiura/",
+     "source": "Prefeitura Municipal de Ibitiúra de Minas"
+    },
+    {
+     "title": "ESTRADA DOS MESSIAS RECEBE MELHORIAS E REFORÇO NA DRENAGEM DURANTE O PERÍODO CHUVOSO",
+     "date": "2026-12-01",
+     "url": "https://ibitiurademinas.mg.gov.br/noticia/3104/estrada-dos-messias-recebe-melhorias-e-reforco-na-drenagem-durante-o-periodo-chuvoso/",
+     "source": "Prefeitura Municipal de Ibitiúra de Minas"
+    },
+    {
+     "title": "IBITIÚRA DE MINAS MANTÉM REPRESENTATIVIDADE NA DIRETORIA DA AMARP PARA 2027",
+     "date": "2026-12-01",
+     "url": "https://ibitiurademinas.mg.gov.br/noticia/3099/ibitiura-de-minas-mantem-representatividade-na-diretoria-da-amarp-para-2027/",
+     "source": "Prefeitura Municipal de Ibitiúra de Minas"
+    },
+    {
+     "title": "Ibitiúra de Minas sediou neste mês, mais uma etapa do Circuito Mineiro de Cafeicultura",
+     "url": "https://www.tvandradas.com.br/2026/11/24/ibitiura-de-minas-sediou-neste-mes-mais-uma-etapa-do-circuito-mineiro-de-cafeicultura/",
+     "source": "ANTV",
+     "date": "2026-11-24",
+     "collected": false
+    },
+    {
+     "title": "Trabalho preventivo mantém estradas rurais de Ibitiúra de Minas transitáveis durante período de chuvas",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOOEpEeVR6NzcyZW0zUHpZRW9fOEY4bjNmZHc2VzMzOUpscWJJR0tJRF85Tzg0NjdRWnF1eF92ZUhXWTZibU9zRTVzU2VnaFdZejBibkVTZXpWVk5KMDNMeXZZYVA3bUlwVVVOU294cEdoMGQ1NHdmdXlwTTVBWng2aTN3SXk2aTZucnJiNlVIdTNSbVg3SWNsWjBpODNKdHVTRU9mcXJwUFYtM0hpbDM0UHM0SXhRclo5bW1kQ0c4a1lfMmRiWldXamdBOVk5cEswODNwdQ?oc=5",
+     "source": "Jornal Panorama Minas",
+     "date": "2026-11-11",
+     "collected": false
+    }
+   ]
   }
  },
  "status": [
@@ -459,7 +562,8 @@
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
@@ -477,12 +581,18 @@
    "kept": true
   },
   {
-   "id": "cnuc",
+   "id": "ibge",
    "ok": true
   },
   {
+   "id": "cnuc",
+   "ok": true,
+   "kept": true
+  },
+  {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

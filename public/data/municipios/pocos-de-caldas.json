@@ -5,7 +5,7 @@
  "ibge": 3151800,
  "lat": -21.7878,
  "lon": -46.5619,
- "generated_at": "2026-12-06T18:24:52.805Z",
+ "generated_at": "2026-12-06T18:56:02.985Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:19:34.888Z",
@@ -1588,19 +1588,92 @@
    "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
    "checked": "2026-12-05"
   },
+  "osm": {
+   "fetched_at": "2026-12-06T18:46:32.572Z",
+   "areas": [
+    {
+     "name": "Parque Grande",
+     "class": null,
+     "designation": null,
+     "url": "https://www.openstreetmap.org/node/12618381185"
+    },
+    {
+     "name": "Parque Municipal da Serra de São Domingos",
+     "class": null,
+     "designation": null,
+     "url": "https://www.openstreetmap.org/way/232931950"
+    }
+   ],
+   "rivers": [
+    {
+     "name": "Ribeirão das Antas",
+     "url": "https://www.openstreetmap.org/way/150783975"
+    },
+    {
+     "name": "Rio Lambari",
+     "url": "https://www.openstreetmap.org/way/152462869"
+    },
+    {
+     "name": "Ribeirão das Vargens",
+     "url": "https://www.openstreetmap.org/way/254977755"
+    },
+    {
+     "name": "Rio Pardo",
+     "url": "https://www.openstreetmap.org/way/297642535"
+    },
+    {
+     "name": "Ribeirão de Caldas",
+     "url": "https://www.openstreetmap.org/way/732489515"
+    }
+   ],
+   "springs": [],
+   "places_springs": [],
+   "waterways": 264,
+   "water_bodies": 82,
+   "springs_total": 0,
+   "license": "ODbL, © colaboradores do OpenStreetMap",
+   "url": "https://www.openstreetmap.org/relation/315315",
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-06T18:56:02.985Z",
+   "population": {
+    "value": 163742,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 546.958,
+    "year": 2022
+   },
+   "density": {
+    "value": 299.37,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 173100,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
   "cnuc": {
-   "fetched_at": "2026-12-06T15:59:03.208Z",
+   "fetched_at": "2026-12-06T18:46:06.528Z",
    "items": [
     {
      "name": "PARQUE NATURAL MUNICIPAL DA SERRA DE SÃO DOMINGOS",
      "sphere": "Municipal",
      "category": "Parque",
      "year": 1988,
-     "act": "Lei ordinária 4197 de 19/05/1988"
+     "act": "Lei ordinária 4197 de 19/05/1988",
+     "covers": "POÇOS DE CALDAS (MG)"
     }
    ],
-   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
-   "source_url": "https://dados.mma.gov.br/dataset/cnuc"
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
   },
   "news": {
    "fetched_at": "2026-12-06T18:24:52.805Z",
@@ -1916,7 +1989,8 @@
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
@@ -1934,12 +2008,18 @@
    "kept": true
   },
   {
-   "id": "cnuc",
+   "id": "ibge",
    "ok": true
   },
   {
+   "id": "cnuc",
+   "ok": true,
+   "kept": true
+  },
+  {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }
