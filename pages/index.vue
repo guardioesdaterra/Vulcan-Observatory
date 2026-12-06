@@ -189,9 +189,9 @@
       <div class="chap mono"><b>10</b><i /><span>{{ t(`Agora na região`) }}</span></div>
       <h2 class="display big">{{ t(`Manchetes`) }}</h2>
       <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
-      <ul class="n-list">
+      <MoreList tag="ul" class="n-list" :n="4" :step="8" lazy>
         <li v-for="n in news" :key="n.id" class="n-item"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ (n.published_at || n.source.collected_at).slice(0, 10) }}</span><span class="n-t display">{{ n.title }}</span><span class="mono mut">{{ n.city }} · {{ n.source.name }}</span></a><ContributeBtn :city="n.city" kind="noticia" :note="n.title" :text="t('Sugerir fonte')" sm /></li>
-      </ul>
+      </MoreList>
       <p class="mono mut cap">{{ t(`Só título e link, com cidade, fonte e data de publicação. Filtrado por município e tema (água, mineração, terras raras, radioatividade, ambiente). Coleta a cada 6 horas.`) }}</p>
       <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
     </section>
@@ -211,7 +211,7 @@
         <li v-for="a in shown" :key="a[4] + a[2]"><a :href="a[4]" target="_blank" rel="noopener"><span class="mono">{{ labelOf(a[5]) }}</span><span class="dir-n">{{ a[2] }}</span><span class="mono">{{ a[3] === 'f' ? 'Floresta Ativista' : 'Mapa Cultura Viva' }}</span></a></li>
       </ul>
       <p class="mono dir-c">{{ filtered.length }} {{ t('de') }} {{ agents.length }} {{ t('registros públicos. Fonte: Mapa Cultura Viva e Floresta Ativista, atualizados pela coleta diária.') }}</p>
-      <button v-if="filtered.length > limit" class="btn line" @click="limit += 24">{{ t(`Ver mais`) }} <span class="mono" style="opacity:.7">+{{ Math.min(24, filtered.length - limit) }}</span></button>
+      <div v-if="filtered.length > 8" class="ml-m"><button type="button" class="btn line ml-b" :aria-expanded="limit > 8" @click="filtered.length > limit ? (limit += 12) : (limit = 8)">{{ filtered.length > limit ? t(`Ver mais`) : t(`Ver menos`) }}<span class="mono ml-c">{{ filtered.length > limit ? ` +${filtered.length - limit}` : '' }}</span></button></div>
       <div v-if="hasIg" class="ig-sec">
         <h3 class="display ig-h">{{ t(`Posts de coletivos`) }}</h3>
         <p class="mono mut">{{ t(`Posts públicos do Instagram, incorporados pelo player oficial a partir de links curados. Sem raspagem.`) }}</p>
@@ -239,7 +239,7 @@
       <div class="chap mono"><b>13</b><i /><span>{{ t(`História das águas`) }}</span></div>
       <h2 class="display big">{{ t(`Um fio d'água,`) }}<br /><i class="o">{{ t(`cinco séculos`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
-      <ol class="tl">
+      <MoreList tag="ol" class="tl" :n="5" :step="5">
         <li class="rv"><span class="badge">{{ t(`Antes de Minas`) }}</span><p>{{ t(`Povos indígenas, como os Caiapó em Poços de Caldas, viviam neste território com outras ocupações e outras visões de mundo, muito antes do ouro e da mineração.`) }}</p></li>
         <li class="rv"><span class="badge">{{ t(`Séc. XV em diante`) }}</span><p>{{ t(`Bandeirantes paulistas descobrem ouro no território. Para escoar a riqueza nascem os caminhos do ouro, com postos militares e de controle fiscal — um deles entre o atual Bairro do Marco e o centro de Águas da Prata, com uma tranqueira de troncos documentada em registros da época.`) }}</p></li>
         <li class="rv"><span class="badge">1823</span><p>{{ t(`Nasce em Cabo Verde (MG) Rufino Luiz de Castro Gavião. Negro em tempo pré-Abolição, viveu e trabalhou em São João da Boa Vista como alfaiate, dentista, curador, secretário e vereador.`) }}</p></li>
@@ -248,7 +248,7 @@
         <li class="rv"><span class="badge">1913</span><p>{{ t(`As nascentes de Águas da Prata são arrendadas para a iniciativa privada.`) }}</p></li>
         <li class="rv"><span class="badge warn">1982–1995</span><p>{{ t(`A INB produz urânio em Caldas. A unidade está hoje em descomissionamento, a menos de 2 km do projeto Caldeira.`) }}</p></li>
         <li class="rv"><span class="badge warn">2025</span><p>{{ t(`Copam aprova, em 19 de dezembro, as licenças prévias Colossus (Viridis, Poços de Caldas) e Caldeira (Meteoric, Caldas).`) }}</p></li>
-      </ol>
+      </MoreList>
       <p class="mono mut cap">{{ t(`Fonte: documentário PRATA ATIVA (Bhumisparsha School, 2024), citando a pesquisa do historiador Rodrigo Falcone.`) }}</p>
       <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
     </section>
@@ -260,9 +260,9 @@
       <h2 class="display big">{{ t(`Canais de`) }}<br /><i class="o">{{ t(`denúncia e acesso`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
-      <ul class="dir-list">
+      <MoreList tag="ul" class="dir-list" :n="6" :step="12" lazy :key="ctipo">
         <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial' : 'Site oficial (confirmar)') }}</span></a></li>
-      </ul>
+      </MoreList>
       <p class="mono dir-c">{{ t('Só canais institucionais públicos, sem telefones pessoais. Verificado em') }} {{ canais?.checked_at }}. {{ t('Números só quando publicados na página oficial.') }}</p>
       <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
     </section>
@@ -290,7 +290,8 @@ const agents = computed<any[]>(() => placesLoaded.value
 const { data: canais } = await useFetch<any>(`${base0}data/canais.json`, { server: false, default: () => ({ items: [] }) })
 const ctipo = ref('')
 const canaisShown = computed(() => (canais.value?.items ?? []).filter((c: any) => !ctipo.value || c.tipo === ctipo.value))
-const q = ref(''); const kind = ref(''); const limit = ref(12)
+const q = ref(''); const kind = ref(''); const limit = ref(8)
+watch([q, kind], () => (limit.value = 8))
 const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
 const filtered = computed(() => agents.value.filter((a) => (!kind.value || a[5] === kind.value) && (!q.value || a[2].toLowerCase().includes(q.value.toLowerCase()))))
 const shown = computed(() => filtered.value.slice(0, limit.value))

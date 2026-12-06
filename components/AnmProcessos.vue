@@ -23,7 +23,7 @@
         <div class="mono">{{ r[2] }} · {{ r[3] }}<span v-if="r[4]"> · {{ r[4] }} ha</span></div>
       </li>
     </ul>
-    <p v-if="visible.length < rows.length" class="anm-m"><button class="btn lava" @click="limit += 30">{{ t(`Ver mais`) }}</button></p>
+    <div v-if="rows.length > 6" class="ml-m"><button type="button" class="btn line ml-b" :aria-expanded="limit > 6" @click="visible.length < rows.length ? (limit += 12) : (limit = 6)">{{ visible.length < rows.length ? t(`Ver mais`) : t(`Ver menos`) }}<span class="mono ml-c">{{ visible.length < rows.length ? ` +${rows.length - visible.length}` : '' }}</span></button></div>
   </section>
 </template>
 
@@ -32,7 +32,7 @@ type Row = [string, string, string, string, number, number, number, string]
 const { t, locale } = useLocale()
 const eg = await useEgSummary()
 const base = useRuntimeConfig().app.baseURL
-const all = ref<Row[]>([]), loaded = ref(false), ree = ref(false), raw = ref(''), limit = ref(15)
+const all = ref<Row[]>([]), loaded = ref(false), ree = ref(false), raw = ref(''), limit = ref(6)
 const q = refDebounced(raw, 150)
 const n = (x: number) => x.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')
 const date = computed(() => eg.value?.anm ? new Date(eg.value.anm.fetched_at).toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'pt-BR') : '')
@@ -42,7 +42,7 @@ const rows = computed(() => {
   return all.value.filter((r) => (!ree.value || r[5]) && (!s || (r[0] + ' ' + r[1] + ' ' + r[2]).toLowerCase().includes(s)))
 })
 const visible = computed(() => rows.value.slice(0, limit.value))
-watch([ree, q], () => (limit.value = 15))
+watch([ree, q], () => (limit.value = 6))
 onMounted(async () => { all.value = await fetch(base + 'data/eg-processos.json').then((r) => r.json()).catch(() => []); loaded.value = true })
 </script>
 
