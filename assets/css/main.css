@@ -92,3 +92,23 @@ table.velvet tbody tr:hover td { background:color-mix(in srgb,var(--panel) 50%,t
 .btn, .card, .hl-card, .stratum, .pill, .chip, .dir-q, .ig-card, .ig-q, .ig-chip, .tsw, .tsw button, .filters input[type=search], .filters select, .glass, .hl-btn, .egm-open, .card figure, .hl-card figure { border-radius:0 !important }
 .card:hover, .hl-card:hover { box-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 var(--shadow) }
 .hl-bar, .hl-bar i, .hl-line, .hl-line i { border-radius:0 !important }
+
+/* ---- MPA full-site system additions ---- */
+/* dither tile used by posters, dividers and panels */
+html { --dither:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><rect x='0' y='0' width='4' height='4' fill='%23888'/><rect x='4' y='4' width='4' height='4' fill='%23888'/></svg>") }
+html.dark { --dither:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><rect x='0' y='0' width='4' height='4' fill='%23262626'/><rect x='4' y='4' width='4' height='4' fill='%23262626'/></svg>") }
+html.light { --dither:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8'><rect x='0' y='0' width='4' height='4' fill='%23d3d7d4'/><rect x='4' y='4' width='4' height='4' fill='%23d3d7d4'/></svg>") }
+
+/* 12-col pixel-aligned grid: 4 cols <640, 6 cols 640-1023, 12 cols >=1024 */
+.grid12 { display:grid; grid-template-columns:repeat(4,1fr); gap:calc(var(--px)*4) }
+@media (min-width:640px) { .grid12 { grid-template-columns:repeat(6,1fr); gap:calc(var(--px)*5) } }
+@media (min-width:1024px) { .grid12 { grid-template-columns:repeat(12,1fr); gap:calc(var(--px)*6) } }
+@media (min-width:1024px) { .g-span-4{grid-column:span 4} .g-span-6{grid-column:span 6} .g-span-8{grid-column:span 8} .g-span-12{grid-column:span 12} .g-start-5{grid-column-start:5} .g-start-7{grid-column-start:7} }
+
+/* pixel stair-step divider */
+.divider-pixel { height:calc(var(--px)*2); margin:calc(var(--px)*12) 0; background-image:repeating-linear-gradient(90deg, var(--edge) 0 var(--px), transparent var(--px) calc(var(--px)*2)); image-rendering:pixelated; opacity:.8 }
+
+/* badge */
+.badge { display:inline-block; font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:.06em; padding:calc(var(--px)/2) calc(var(--px)*2); border:2px solid var(--edge); background:var(--surface); color:var(--ink) }
+.badge.warn { border-color:var(--accent); color:var(--accent) }
+.badge.ok { border-color:var(--accent-2); color:var(--accent-2) }
