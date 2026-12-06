@@ -3,44 +3,66 @@
 // Visibility:hidden at rest and a hard timeout on every wait mean a stuck tween can never leave the page covered.
 // Reduced motion: a short plain fade, no growth.
 const NS = 'http://www.w3.org/2000/svg'
-const W = 100, H = 178
+const W = 100
 const rnd = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647) })()
 const el = (n: string, a: Record<string, string | number>, p?: Element) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, String(a[k])); p?.appendChild(e); return e }
+const greens = ['#2f6b3f', '#3f8a52', '#5aa468', '#86bd7d', '#a6cf8a']
+const palettes = [['#d9c27a', '#c8643a', '#efeae2', '#8a3b2a'], ['#e9a8c0', '#b84a74', '#f6e3ea', '#6e2347'], ['#8fd0c8', '#3f9a96', '#e6f6f2', '#1f5d63'], ['#f0c46a', '#e08a2e', '#fff1cf', '#9a4b12'], ['#c7b3ea', '#7d5cc0', '#efe9fb', '#3f2a7a']]
 
-function build(host: HTMLElement) {
+function build(host: HTMLElement, H: number) {
   const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: 'xMidYMid slice', class: 'vn', 'aria-hidden': 'true' }) as SVGElement
   const gM = el('g', {}, svg), gV = el('g', {}, svg), gL = el('g', {}, svg)
-  const greens = ['#2f6b3f', '#3f8a52', '#5aa468', '#86bd7d']
-  // vines
-  const xs = [6, 20, 34, 50, 66, 80, 94]
-  xs.forEach((x0, vi) => {
-    const amp = 5 + rnd() * 5, f = 0.05 + rnd() * 0.03, ph = rnd() * 6
+  const n = H < 90 ? 9 : 7
+  const step = 7
+  for (let vi = 0; vi < n; vi++) {
+    const x0 = ((vi + 0.5) / n) * W + (rnd() - 0.5) * 4
+    const amp = 4 + rnd() * 5, f = 0.05 + rnd() * 0.035, ph = rnd() * 6
     const pts: [number, number][] = []
-    for (let y = H + 6; y > -8; y -= 7) pts.push([x0 + amp * Math.sin((H - y) * f + ph), y])
+    for (let y = H + 6; y > -8; y -= step) pts.push([x0 + amp * Math.sin((H - y) * f + ph), y])
     let d = `M${pts[0]![0]} ${pts[0]![1]}`
     for (let i = 1; i < pts.length - 1; i++) { const m: [number, number] = [(pts[i]![0] + pts[i + 1]![0]) / 2, (pts[i]![1] + pts[i + 1]![1]) / 2]; d += `Q${pts[i]![0]} ${pts[i]![1]} ${m[0]} ${m[1]}` }
-    el('path', { d, pathLength: 1, class: 'vn-v', stroke: greens[vi % 4]!, 'stroke-width': 1.1 + rnd() * 0.7, fill: 'none', 'stroke-linecap': 'round' }, gV)
-    // leaves
-    for (let i = 2; i < pts.length - 2; i += 2) {
-      const [px, py] = pts[i]!, [qx, qy] = pts[i + 1]!
-      const ang = (Math.atan2(qy - py, qx - px) * 180) / Math.PI + 90
-      const side = i % 4 === 0 ? 1 : -1, s = 2.2 + rnd() * 2.2
-      el('path', { d: 'M0 0C-1 -1.4 -.9 -3.4 0 -5 C.9 -3.4 1 -1.4 0 0Z', class: 'vn-l', fill: greens[(vi + i) % 4]!, transform: `translate(${px} ${py}) rotate(${ang + side * 58}) scale(${s})`, 'data-y': py, 'data-s': s }, gL)
-    }
-  })
-  // mandalas
-  const spots: [number, number, number][] = [[22, 150, 17], [74, 126, 20], [38, 92, 22], [82, 58, 16], [20, 38, 15], [58, 12, 18], [52, 138, 9], [10, 100, 9]]
-  const petal = 'M0 0C-.3 -.35 -.2 -.8 0 -1C.2 -.8 .3 -.35 0 0Z'
-  spots.forEach(([cx, cy, R]) => {
-    const g = el('g', { class: 'vn-m', 'data-y': cy, transform: `translate(${cx} ${cy})` }, gM)
-    const inner = el('g', {}, g)
-    ;([[12, 1, '#d9c27a', 0.9], [16, 0.62, '#c8643a', 0.8], [8, 0.34, '#efeae2', 0.8]] as const).forEach(([n, k, col, w]) => {
-      for (let i = 0; i < n; i++) el('path', { d: petal, transform: `rotate(${(360 / n) * i}) scale(${R * k})`, fill: 'none', stroke: col, 'stroke-width': w, 'vector-effect': 'non-scaling-stroke' }, inner)
+    const sw = 0.9 + rnd() * 0.7
+    el('path', { d, pathLength: 1, class: 'vn-v', 'data-d': vi * 0.03, stroke: greens[vi % 4]!, 'stroke-width': sw, fill: 'none', 'stroke-linecap': 'round' }, gV)
+    pts.forEach(([px, py], i) => {
+      if (i < 1 || i >= pts.length - 2) return
+      const [qx, qy] = pts[i + 1]!
+      const base = (Math.atan2(qy - py, qx - px) * 180) / Math.PI + 90
+      const prog = 1 - py / (H + 6) // 0 bottom, 1 top
+      const t0 = vi * 0.03 + prog * 0.5
+      // leaves unfurl
+      const side = i % 2 ? 1 : -1, sc = 2 + rnd() * 2.2
+      const og = el('g', { transform: `translate(${px} ${py}) rotate(${base + side * 60})` }, gL)
+      el('path', { d: 'M0 0C-1 -1.4 -.9 -3.4 0 -5 C.9 -3.4 1 -1.4 0 0Z', class: 'vn-l', fill: greens[(vi + i) % 5]!, 'data-s': sc, 'data-t': t0, 'data-r': -side * 70 }, og)
+      // tendrils: curling spiral
+      if (i % 3 === 0 && rnd() > 0.2) {
+        const dir = side, len = 5 + rnd() * 4
+        let td = `M${px} ${py}`, ang = (base - 90) * Math.PI / 180 + dir * 0.9, cx = px, cy = py, r = len
+        for (let k = 0; k < 14; k++) { cx += Math.cos(ang) * r * 0.35; cy += Math.sin(ang) * r * 0.35; ang += dir * (0.25 + k * 0.07); r *= 0.9; td += `L${cx.toFixed(2)} ${cy.toFixed(2)}` }
+        el('path', { d: td, pathLength: 1, class: 'vn-t', 'data-t': t0 + 0.04, stroke: greens[(vi + 2) % 5]!, 'stroke-width': 0.35, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gV)
+      }
     })
-    for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; el('circle', { cx: Math.cos(a) * R * 1.1, cy: Math.sin(a) * R * 1.1, r: 0.55, fill: '#86bd7d' }, inner) }
-    el('circle', { r: R * 0.1, fill: '#d9c27a' }, inner)
-    el('circle', { r: R * 1.05, fill: 'none', stroke: '#5aa468', 'stroke-width': 0.7, 'vector-effect': 'non-scaling-stroke' }, inner)
-  })
+  }
+  // mandalas, jittered grid, bloom bottom to top
+  const cols = H < 90 ? 5 : 3, rows = Math.max(3, Math.round((H / W) * cols * 1.05))
+  const petal = 'M0 0C-.34 -.35 -.24 -.8 0 -1C.24 -.8 .34 -.35 0 0Z'
+  let mi = 0
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const cx = ((c + 0.5 + (r % 2 ? 0.3 : -0.2)) / cols) * W + (rnd() - 0.5) * 6
+    const cy = H - ((r + 0.5) / rows) * H + (rnd() - 0.5) * 6
+    const R = (W / cols) * (0.38 + rnd() * 0.12), pal = palettes[mi++ % palettes.length]!
+    const prog = 1 - cy / H
+    const outer = el('g', { transform: `translate(${cx.toFixed(1)} ${cy.toFixed(1)})` }, gM)
+    const rings: [number, number, number, string, number][] = [[14, 1, 0.45, pal[0]!, 0.3], [18, 0.74, 0.5, pal[1]!, 0.35], [12, 0.5, 0.55, pal[2]!, 0.5], [8, 0.28, 0.6, pal[3]!, 0.7]]
+    rings.forEach(([cnt, k, w, col, fo], ri) => {
+      const g = el('g', { class: 'vn-m', 'data-t': 0.12 + prog * 0.42 + ri * 0.06, 'data-r': ri % 2 ? 30 : -30 }, outer)
+      for (let i = 0; i < cnt; i++) el('path', { d: petal, transform: `rotate(${(360 / cnt) * i}) scale(${R * k})`, fill: col, 'fill-opacity': fo * 0.35, stroke: col, 'stroke-width': w / (R * k), 'stroke-opacity': 0.9 }, g)
+    })
+    const dots = el('g', { class: 'vn-m', 'data-t': 0.3 + prog * 0.42, 'data-r': 60 }, outer)
+    for (let i = 0; i < 28; i++) { const a = (i / 28) * Math.PI * 2; el('circle', { cx: (Math.cos(a) * R * 1.12).toFixed(2), cy: (Math.sin(a) * R * 1.12).toFixed(2), r: 0.5, fill: greens[3]! }, dots) }
+    el('circle', { r: R * 1.04, fill: 'none', stroke: greens[2]!, 'stroke-width': 0.35 }, dots)
+    const core = el('g', { class: 'vn-m', 'data-t': 0.36 + prog * 0.42, 'data-r': 0 }, outer)
+    el('circle', { r: R * 0.12, fill: pal[0]! }, core); el('circle', { r: R * 0.05, fill: pal[3]! }, core)
+  }
   host.appendChild(svg)
   return svg
 }
@@ -50,11 +72,11 @@ export default defineNuxtPlugin((nuxtApp) => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   const el0 = () => document.querySelector<HTMLElement>('.curtain')
   const g = () => (nuxtApp as any).$gsap
-  let covering = false, safety: ReturnType<typeof setTimeout> | undefined, tl: any, svg: SVGElement | null = null
-  const parts = () => svg ? { v: svg.querySelectorAll('.vn-v'), l: svg.querySelectorAll('.vn-l'), m: svg.querySelectorAll('.vn-m') } : null
+  let svgH = 0, covering = false, safety: ReturnType<typeof setTimeout> | undefined, tl: any, svg: SVGElement | null = null
+  const parts = () => svg ? { v: svg.querySelectorAll('.vn-v'), t: svg.querySelectorAll('.vn-t'), l: svg.querySelectorAll('.vn-l'), m: svg.querySelectorAll('.vn-m') } : null
   const rest = () => {
     const p = parts(); if (!p || !g()) return
-    g().set(p.v, { strokeDasharray: 1, strokeDashoffset: 1 }); g().set(p.l, { scale: 0, transformOrigin: '0 0' }); g().set(p.m, { scale: 0, rotation: -40, transformOrigin: '0 0' })
+    g().set([p.v, p.t], { strokeDasharray: 1, strokeDashoffset: 1 }); p.l.forEach((l: Element) => g().set(l, { scale: 0, rotation: Number(l.getAttribute('data-r')), transformOrigin: '0 0' })); p.m.forEach((m: Element) => g().set(m, { scale: 0, rotation: Number(m.getAttribute('data-r')), transformOrigin: '0 0' }))
   }
   const reset = () => {
     clearTimeout(safety); covering = false; tl?.kill()
@@ -65,17 +87,19 @@ export default defineNuxtPlugin((nuxtApp) => {
   const cover = () => new Promise<void>((ok) => {
     const c = el0(); if (!c || !g()) return ok()
     covering = true; c.classList.add('on')
-    const t = setTimeout(ok, 1500)
+    const t = setTimeout(ok, 1800)
     const done = () => { clearTimeout(t); ok() }
     safety = setTimeout(reset, 6000)
     if (reduce) { g().fromTo(c, { yPercent: 0, opacity: 0 }, { opacity: 1, duration: 0.15, onComplete: done }); return }
-    if (!svg) { svg = build(c); rest() }
+    const H = Math.round((W * innerHeight) / innerWidth)
+    if (!svg || Math.abs(H - svgH) / svgH > 0.2) { svg?.remove(); svgH = H; svg = build(c, H); rest() }
     const p = parts()!, G = g()
     tl = G.timeline({ onComplete: done })
-    tl.fromTo(c, { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: 'power3.out' }, 0)
-    tl.to(p.v, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.out', stagger: 0.035 }, 0)
-    p.l.forEach((l: Element) => { const y = Number(l.getAttribute('data-y')); tl.to(l, { scale: Number(l.getAttribute('data-s') || 1), duration: 0.22, ease: 'back.out(2)' }, 0.05 + (1 - y / H) * 0.4) })
-    p.m.forEach((m: Element) => { const y = Number(m.getAttribute('data-y')); tl.to(m, { scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(1.4)' }, 0.1 + (1 - y / H) * 0.3) })
+    tl.fromTo(c, { yPercent: 0, opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, 0)
+    p.v.forEach((v: Element) => tl.to(v, { strokeDashoffset: 0, duration: 0.62, ease: 'power1.inOut' }, Number(v.getAttribute('data-d'))))
+    p.t.forEach((t: Element) => tl.to(t, { strokeDashoffset: 0, duration: 0.3, ease: 'power2.out' }, Number(t.getAttribute('data-t'))))
+    p.l.forEach((l: Element) => tl.to(l, { scale: Number(l.getAttribute('data-s')), rotation: 0, duration: 0.28, ease: 'back.out(1.8)' }, Number(l.getAttribute('data-t'))))
+    p.m.forEach((m: Element) => tl.to(m, { scale: 1, rotation: 0, duration: 0.38, ease: 'back.out(1.3)' }, Number(m.getAttribute('data-t'))))
   })
   const reveal = () => {
     const c = el0(); if (!covering || !c) return reset()
@@ -83,7 +107,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     lenis?.scrollTo(0, { immediate: true }); window.scrollTo(0, 0)
     clearTimeout(safety)
     if (reduce) { g().to(c, { opacity: 0, duration: 0.2, onComplete: reset }); return }
-    g().to(c, { yPercent: -100, duration: 0.55, ease: 'power3.inOut', delay: 0.05, onComplete: reset })
+    g().to(c, { yPercent: -100, duration: 0.5, ease: 'power3.inOut', onComplete: reset })
   }
   reset()
   router.beforeEach(async (to, from) => {
