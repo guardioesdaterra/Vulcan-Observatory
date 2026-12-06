@@ -20,6 +20,10 @@ function items(doc) {
   for (const l of B.pnab?.links ?? []) add('pnab', h(l.url), l.status, l.url, null, {}, 'pnab_links', null, l.url, at('pnab'))
   for (const m of B.munic?.items ?? []) if (!m.error) add('munic', String(m.table), m.label, m.url, null, { year: m.year, answers: m.answers }, 'ibge_munic', null, m.url, at('munic'))
   for (const u of B.cnuc?.items ?? []) add('protected', 'cnuc:' + h(u.name), u.name, B.cnuc.source_url, null, u, 'mma_cnuc', 'CC-BY', B.cnuc.source_url, at('cnuc'))
+  if (B.ibge?.population) add('summary', 'ibge', 'IBGE', B.ibge.url, null, { population: B.ibge.population, estimate: B.ibge.estimate, area_km2: B.ibge.area_km2, density: B.ibge.density }, 'ibge_sidra', null, B.ibge.url, at('ibge'))
+  for (const w of B.wikisections?.items ?? []) add('summary', 'wikisec:' + h(w.url), w.title, w.url, null, { text: w.text, article: B.wikisections.article, license: B.wikisections.license }, 'wikipedia', 'CC BY-SA 4.0', w.url, at('wikisections'))
+  for (const u of B.cnuc?.extra ?? []) add('protected', 'extra:' + h(u.name), u.name, u.url, day(u.date), u, u.source || 'lei municipal', null, u.url, at('cnuc'))
+  for (const x of B.heritage?.items ?? []) add('culture_ref', 'heritage:' + h(x.url), x.title, x.url, day(x.date), { source: x.source, kind: x.kind }, 'heritage', null, x.url, at('heritage'))
   for (const a of B.osm?.areas ?? []) add('osm', h(a.url), a.name, a.url, null, a, 'openstreetmap', 'ODbL', a.url, at('osm'))
   return out
 }
