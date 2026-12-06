@@ -1,0 +1,488 @@
+{
+ "slug": "ibitiura-de-minas",
+ "name": "Ibitiúra de Minas",
+ "uf": "MG",
+ "ibge": 3129905,
+ "lat": -22.0514,
+ "lon": -46.4586,
+ "generated_at": "2026-12-06T18:24:52.805Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "title": "Ibitiúra de Minas",
+   "description": "município brasileiro do estado de Minas Gerais",
+   "extract": "Ibitiúra de Minas é um município brasileiro do estado de Minas Gerais. Sua população em 2010, segundo o censo realizado pelo IBGE é de 3.406 habitantes.",
+   "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas",
+   "revised": "2024-09-29",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "Ibitiúra de Minas is a municipality in the state of Minas Gerais in the Southeast region of Brazil.Its estimated population in 2020 was 3,492 inhabitants.\n",
+    "url": "https://en.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas"
+   },
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Jardim_ibitiura.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "qid": "Q642595",
+   "url": "https://www.wikidata.org/wiki/Q642595",
+   "population": {
+    "value": 3440,
+    "year": 2025
+   },
+   "area_km2": 68.386,
+   "elevation_m": 934,
+   "website": null,
+   "ibge": "3129905",
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "items": [
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio.jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (1).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%281%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(1).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (2).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%282%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(2).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (3).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%283%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(3).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (4).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%284%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(4).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (5).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%285%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(5).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (6).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%286%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(6).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (7).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%287%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(7).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (8).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%288%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(8).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (9).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%289%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(9).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 9 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (10).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2810%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(10).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (11).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2811%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(11).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 9 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (12).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2812%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(12).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (13).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2813%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2813%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(13).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (14).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2814%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2814%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(14).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (15).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2815%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2815%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(15).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (16).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2816%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2816%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(16).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (17).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2817%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%2817%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(17).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0514,-46.4586"
+  },
+  "inat": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "place_id": 21987,
+   "place": "Ibitiúra de Minas, MG, BR",
+   "url": "https://www.inaturalist.org/observations?place_id=21987&quality_grade=research",
+   "species_url": "https://www.inaturalist.org/observations?place_id=21987&quality_grade=research&view=species",
+   "species_total": 3,
+   "observations_total": 3,
+   "by_group": {
+    "Aves": 0,
+    "Mammalia": 0,
+    "Reptilia": 0,
+    "Amphibia": 1,
+    "Insecta": 1,
+    "Plantae": 1,
+    "Fungi": 0,
+    "Arachnida": 0,
+    "Actinopterygii": 0
+   },
+   "quality": "grau pesquisa (identificação confirmada pela comunidade)",
+   "top": [
+    {
+     "name": "Liquidambar styraciflua",
+     "common": "Liquidâmbar",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/49658",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/239888168/square.jpeg",
+     "photo_credit": "(c) Randy Puckett, some rights reserved (CC BY-NC), uploaded by Randy Puckett",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Boana faber",
+     "common": "Sapo-martelo",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/555104",
+     "photo": "https://static.inaturalist.org/photos/433471386/square.jpeg",
+     "photo_credit": "(c) Victor Fávaro Augusto, all rights reserved, uploaded by Victor Fávaro Augusto",
+     "photo_license": null
+    },
+    {
+     "name": "Macraspis clavata",
+     "common": null,
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/1006845",
+     "photo": "https://static.inaturalist.org/photos/107908113/square.jpg",
+     "photo_credit": "(c) Lakshmi Bayer, all rights reserved, uploaded by Lakshmi Bayer",
+     "photo_license": null
+    }
+   ],
+   "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
+  },
+  "camara": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "name": "Câmara Municipal de Ibitiúra de Minas",
+   "site": "https://camaraibitiurademinas.mg.gov.br/",
+   "items": [
+    {
+     "title": "PARLAMENTO JOVEM REALIZA PLENÁRIA MUNICIPAL E LEVA VOZ DA JUVENTUDE...",
+     "date": "2026-12-04",
+     "url": "https://camaraibitiurademinas.mg.gov.br/noticia/300/parlamento-jovem-realiza-plenaria-municipal-e-leva-voz-da-juventude-de-ibitiura-para-as-etapas-regional-e-estadual/"
+    },
+    {
+     "title": "CÂMARA DE IBITIÚRA RECEBE VISITA DOS ALUNOS DOS 4º ANOS A E B DA ES...",
+     "date": "2026-12-04",
+     "url": "https://camaraibitiurademinas.mg.gov.br/noticia/299/camara-de-ibitiura-recebe-visita-dos-alunos-dos-4-anos-a-e-b-da-escola-municipal/"
+    },
+    {
+     "title": "REUNIÃO SOLENE MARCA POSSE DOS ELEITOS PARA A LEGISLATURA 2025-2028...",
+     "date": "2026-12-04",
+     "url": "https://camaraibitiurademinas.mg.gov.br/noticia/297/reuniao-solene-marca-posse-dos-eleitos-para-a-legislatura-2025-2028-em-ibitiura-de-minas/"
+    },
+    {
+     "title": "CÂMARA DE VEREADORES DE IBITIÚRA DE MINAS ENTREGA TÍTULOS DE CIDADÃ...",
+     "date": "2026-12-04",
+     "url": "https://camaraibitiurademinas.mg.gov.br/noticia/296/camara-de-vereadores-de-ibitiura-de-minas-entrega-titulos-de-cidadao-ibitiurense-em-cerimonia-solene/"
+    },
+    {
+     "title": "CÂMARA DE VEREADORES DE IBITIÚRA RETOMA TRABALHOS APÓS RECESSO",
+     "date": "2026-12-04",
+     "url": "https://camaraibitiurademinas.mg.gov.br/noticia/295/camara-de-vereadores-de-ibitiura-retoma-trabalhos-apos-recesso/"
+    },
+    {
+     "title": "REVISÃO SALARIAL, PROJETOS DE RESOLUÇÃO E NOVAS PROPOSTAS EM DESTAQ...",
+     "date": "2026-12-04",
+     "url": "https://camaraibitiurademinas.mg.gov.br/noticia/293/revisao-salarial-projetos-de-resolucao-e-novas-propostas-em-destaque-nas-sessoes-de-janeiro-de-2024/"
+    }
+   ],
+   "method": "ds",
+   "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
+  },
+  "culture": {
+   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "counts": {},
+   "total": 0,
+   "items": [],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
+  },
+  "munic": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sem Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sim"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio material"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio imaterial"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "links": [],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3129905"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-06T15:59:03.208Z",
+   "items": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/cnuc"
+  },
+  "news": {
+   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "items": []
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "photos",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "inat",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "camara",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "pnab",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "osm",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

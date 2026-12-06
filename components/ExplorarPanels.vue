@@ -95,13 +95,14 @@
       <template v-else-if="id === 'municipios'">
         <div class="chap mono"><b>{{ num('municipios') }}</b><i /><span>{{ t(`Por município`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O que se sabe, cidade por cidade`) }}</h2>
-        <p class="xp-lede">{{ t(`Geologia, rios e vida de cada um dos sete municípios. "Sem estudo municipal específico" quer dizer que a revisão em que nos baseamos não achou um. Isso não prova que não exista.`) }}</p>
+        <p class="xp-lede">{{ t(`Geologia, rios e vida de cada um dos sete municípios. "Sem estudo municipal específico" quer dizer que a revisão em que nos baseamos não achou um. Isso não prova que não exista. Cada cidade tem uma página própria com notícias, Câmara, fotos, biodiversidade, cultura e áreas protegidas.`) }}</p>
         <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in MUN_MASSIF" :key="f.big"><b class="display">{{ en2(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
         <MoreList tag="div" class="xp-mun" :n="4">
           <article v-for="r in MUN_ROWS" :key="r.city" :class="{ gap: !r.geo }">
             <h3 class="display">{{ r.city }}</h3>
             <template v-if="r.geo && r.hid"><p><b class="mono">{{ t('Geologia') }}</b> {{ pl(r.geo) }} <RefLinks :refs="r.geo.ref!" /></p><p><b class="mono">{{ t('Hidrografia') }}</b> {{ pl(r.hid) }} <RefLinks :refs="r.hid.ref!" /></p></template>
             <p v-else class="mut">{{ t('Sem estudo municipal específico encontrado na revisão.') }}</p>
+            <NuxtLink :to="'/municipio/' + munSlug(r.city)" class="mun-open mono">{{ t('Abrir a página da cidade') }} →</NuxtLink>
             <ContributeBtn kind="noticia" :city="r.city === 'Ibitiúra de Minas' ? 'Ibitiura de Minas' : r.city" :note="'Estudo sobre ' + r.city" :text="t('Enviar um estudo')" sm />
           </article>
         </MoreList>
@@ -162,7 +163,7 @@
 
 <script setup lang="ts">
 import { BIO_FACTS, BIO_NOTES, BIO_REFS } from '~/content/bio'
-import { MUN_BIOTA, MUN_MASSIF, MUN_REFS, MUN_ROWS } from '~/content/municipios'
+import { MUN_BIOTA, MUN_MASSIF, MUN_REFS, MUN_ROWS, munSlug } from '~/content/municipios'
 import { CLIMA_ANNUAL, CLIMA_CALDAS, CLIMA_COP, CLIMA_COP_SESSIONS, CLIMA_COP_TXT, CLIMA_DRY, CLIMA_FACTS, CLIMA_FLOOD, CLIMA_MEAN, CLIMA_NINO, CLIMA_PRATA, CLIMA_REFS, CLIMA_TXT } from '~/content/clima'
 import { PRATA_CONS, PRATA_CONS_NOTES, PRATA_GEO, PRATA_GEO_NOTES, PRATA_HYDRO, PRATA_REFS } from '~/content/prata'
 const en2 = (b: string) => (locale.value === 'en' ? b.replace(/(\d),(\d)/g, '$1.$2').replace(' e ', ' and ').replace('Maior', 'Largest').replace('Segundo', 'Second') : b)
@@ -208,6 +209,7 @@ onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.va
 </script>
 
 <style scoped>
+.mun-open { display:inline-flex; align-items:center; min-height:44px; margin-right:.8rem; color:var(--acc-t) !important; font-size:.75rem !important; letter-spacing:.06em; text-transform:uppercase; text-decoration:none }
 .xp-idx { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0 0 } .xp-idx a { min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; text-decoration:none; color:var(--ink); font-size:.75rem }
 .xp-idx a:hover, .xp-idx a[aria-current] { border-color:var(--acc) }
 .xp-water { display:flex; gap:1.2rem; align-items:baseline; margin:1.2rem 0; flex-wrap:wrap } .xp-water b { font-size:3rem; font-weight:400 } .xp-water p { margin:0; max-width:50ch; color:var(--mut) }

@@ -1,0 +1,781 @@
+{
+ "slug": "aguas-da-prata",
+ "name": "Águas da Prata",
+ "uf": "SP",
+ "ibge": 3500402,
+ "lat": -21.9319,
+ "lon": -46.7178,
+ "generated_at": "2026-12-06T18:24:52.805Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "title": "Águas da Prata",
+   "description": "município brasileiro do estado de São Paulo",
+   "extract": "Águas da Prata é um município brasileiro do estado de São Paulo, localizado a 238 km da capital, na encosta do planalto do vulcão de Poços de Caldas. Suas atrações naturais atraem turistas de todo país. O município é formado pela sede e pelo distrito de São Roque da Fartura.",
+   "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata",
+   "revised": "2026-11-06",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "Águas da Prata is a Brazilian municipality in the state of São Paulo. As of 2020, it had an estimated population of 8,221 in an area of 143 km2 (55 sq mi).",
+    "url": "https://en.wikipedia.org/wiki/%C3%81guas_da_Prata"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Aguas_da_Prata_-_Brazil.JPG/330px-Aguas_da_Prata_-_Brazil.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "qid": "Q1647805",
+   "url": "https://www.wikidata.org/wiki/Q1647805",
+   "population": {
+    "value": 7463,
+    "year": 2025
+   },
+   "area_km2": 142.588,
+   "elevation_m": null,
+   "website": "http://www.aguasdaprata.sp.gov.br",
+   "ibge": "3500402",
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "items": [
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda 12.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/ParqueestadualAguasdaPrataPessoabsurda_12.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda_12.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-08 16:03:16",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda 11.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/ParqueestadualAguasdaPrataPessoabsurda_11.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda_11.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-05-27 16:16:36",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataAndrea 5.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/ParqueestadualAguasdaPrataAndrea_5.jpg/960px-ParqueestadualAguasdaPrataAndrea_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataAndrea_5.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-05-27 16:15:32",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataAndrea 3.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/ParqueestadualAguasdaPrataAndrea_3.jpg/960px-ParqueestadualAguasdaPrataAndrea_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataAndrea_3.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-05-27 16:16:17",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda2345.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/ParqueestadualAguasdaPrataPessoabsurda2345.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda2345.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda2345.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-14 15:41:51",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda005.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/ParqueestadualAguasdaPrataPessoabsurda005.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda005.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:05",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda006.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/ParqueestadualAguasdaPrataPessoabsurda006.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda006.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:22",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda010.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/ParqueestadualAguasdaPrataPessoabsurda010.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda010.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:55",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda009.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ParqueestadualAguasdaPrataPessoabsurda009.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda009.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:31",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda011.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ParqueestadualAguasdaPrataPessoabsurda011.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda011.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:45:14",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda012.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/ParqueestadualAguasdaPrataPessoabsurda012.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda012.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:45:36",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda013.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/ParqueestadualAguasdaPrataPessoabsurda013.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda013.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:46:04",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda014.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/ParqueestadualAguasdaPrataPessoabsurda014.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda014.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:46:25",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda016.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/ParqueestadualAguasdaPrataPessoabsurda016.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda016.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:49:17",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda017.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/ParqueestadualAguasdaPrataPessoabsurda017.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda017.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:55:54",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda018.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ParqueestadualAguasdaPrataPessoabsurda018.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda018.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:56:27",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda019.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/ParqueestadualAguasdaPrataPessoabsurda019.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda019.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:56:35",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda020.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/ParqueestadualAguasdaPrataPessoabsurda020.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda020.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:57:04",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9319,-46.7178"
+  },
+  "inat": {
+   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "place_id": 24751,
+   "place": "Águas da Prata, SP, BR",
+   "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research",
+   "species_url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research&view=species",
+   "species_total": 294,
+   "observations_total": 562,
+   "by_group": {
+    "Aves": 68,
+    "Mammalia": 10,
+    "Reptilia": 21,
+    "Amphibia": 4,
+    "Insecta": 128,
+    "Plantae": 38,
+    "Fungi": 5,
+    "Arachnida": 17,
+    "Actinopterygii": 1
+   },
+   "quality": "grau pesquisa (identificação confirmada pela comunidade)",
+   "top": [
+    {
+     "name": "Sapajus nigritus",
+     "common": "Macaco-prego-preto",
+     "count": 20,
+     "url": "https://www.inaturalist.org/taxa/410834",
+     "photo": "https://static.inaturalist.org/photos/38817686/square.jpg",
+     "photo_credit": "(c) Eden Fontes, all rights reserved, uploaded by Eden Fontes",
+     "photo_license": null
+    },
+    {
+     "name": "Boa constrictor",
+     "common": "Jiboia",
+     "count": 11,
+     "url": "https://www.inaturalist.org/taxa/32093",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/588689904/square.jpg",
+     "photo_credit": "(c) nicolas burnel, some rights reserved (CC BY-NC), uploaded by nicolas burnel",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Methona themisto",
+     "common": "Borboleta-do-manacá",
+     "count": 10,
+     "url": "https://www.inaturalist.org/taxa/119084",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/181548391/square.jpg",
+     "photo_credit": "no rights reserved, uploaded by Frank Thomas Sautter",
+     "photo_license": "cc0"
+    },
+    {
+     "name": "Cariama cristata",
+     "common": "Seriema",
+     "count": 9,
+     "url": "https://www.inaturalist.org/taxa/14",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/467050157/square.jpg",
+     "photo_credit": "(c) Mauricio Silvera, some rights reserved (CC BY-NC), uploaded by Mauricio Silvera",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Penelope obscura",
+     "common": "Jacuguaçu",
+     "count": 8,
+     "url": "https://www.inaturalist.org/taxa/2060",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/254236224/square.jpg",
+     "photo_credit": "(c) Claudio Martins de Souza, some rights reserved (CC BY-NC), uploaded by Claudio Martins de Souza",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Sicalis flaveola",
+     "common": "Canário-da-terra",
+     "count": 8,
+     "url": "https://www.inaturalist.org/taxa/9864",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/220765971/square.jpg",
+     "photo_credit": "(c) Alejandro  Bayer Tamayo, some rights reserved (CC BY-SA)",
+     "photo_license": "cc-by-sa"
+    },
+    {
+     "name": "Ramphastos toco",
+     "common": "Tucano-toco",
+     "count": 8,
+     "url": "https://www.inaturalist.org/taxa/18793",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/63281117/square.jpg",
+     "photo_credit": "(c) Paul Steeves, some rights reserved (CC BY-NC), uploaded by Paul Steeves",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Spilotes pullatus",
+     "common": "Caninana",
+     "count": 8,
+     "url": "https://www.inaturalist.org/taxa/28627",
+     "photo": "https://static.inaturalist.org/photos/123107755/square.jpeg",
+     "photo_credit": "(c) Jose Cueva Santos, all rights reserved, uploaded by Jose Cueva Santos",
+     "photo_license": null
+    },
+    {
+     "name": "Pachycoris torridus",
+     "common": "Percevejo-do-Pinhão-Manso",
+     "count": 7,
+     "url": "https://www.inaturalist.org/taxa/119097",
+     "photo": "https://static.inaturalist.org/photos/32018942/square.jpg",
+     "photo_credit": "(c) pbertner, all rights reserved, uploaded by pbertner",
+     "photo_license": null
+    },
+    {
+     "name": "Ortilia ithra",
+     "common": null,
+     "count": 7,
+     "url": "https://www.inaturalist.org/taxa/370815",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/2933982/square.jpg",
+     "photo_credit": "(c) Gustavo Fernando Durán, some rights reserved (CC BY-NC-SA)",
+     "photo_license": "cc-by-nc-sa"
+    },
+    {
+     "name": "Lepidocolaptes angustirostris",
+     "common": "Arapaçu-de-cerrado",
+     "count": 6,
+     "url": "https://www.inaturalist.org/taxa/11589",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/53389617/square.jpg",
+     "photo_credit": "(c) Paul Donahue, some rights reserved (CC BY-NC), uploaded by Paul Donahue",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Fluvicola nengeta",
+     "common": "Lavadeira-mascarada",
+     "count": 6,
+     "url": "https://www.inaturalist.org/taxa/17278",
+     "photo": "https://static.inaturalist.org/photos/432771775/square.jpg",
+     "photo_credit": "(c) Luciano Bernardes, all rights reserved, uploaded by Luciano Bernardes",
+     "photo_license": null
+    }
+   ],
+   "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
+  },
+  "camara": {
+   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "name": "Câmara Municipal de Águas da Prata",
+   "site": "https://www.cmaguasdaprata.sp.gov.br/",
+   "items": [
+    {
+     "title": "Câmara realiza audiência pública da LOA 2027 e 26ª Sessão Extraordi...",
+     "date": "2026-12-04",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/684/camara-realiza-audiencia-publica-da-loa-2027-e-26-sessao-extraordinaria-na-proxima-segunda-feira-7/"
+    },
+    {
+     "title": "Câmara Municipal promove audiência pública para debater os impactos...",
+     "date": "2026-12-04",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/683/camara-municipal-promove-audiencia-publica-para-debater-os-impactos-da-estrada-municipal-entre-aguas-da-prata-e-sao-roque-da-fartura/"
+    },
+    {
+     "title": "AVISO À POPULAÇÃO",
+     "date": "2026-12-04",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/682/aviso-a-populacao/"
+    },
+    {
+     "title": "11ª sessão extraordinária será na próxima segunda-feira, dia 23 de ...",
+     "date": "2026-12-04",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/681/11-sessao-extraordinaria-sera-na-proxima-segunda-feira-dia-23-de-novembro/"
+    },
+    {
+     "title": "25ª sessão ordinária será na próxima segunda-feira, dia 16 de novem...",
+     "date": "2026-12-04",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/680/25-sessao-ordinaria-sera-na-proxima-segunda-feira-dia-16-de-novembro/"
+    },
+    {
+     "title": "Câmara Municipal realiza sessões solenes nesta sexta-feira",
+     "date": "2026-12-04",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/679/camara-municipal-realiza-sessoes-solenes-nesta-sexta-feira/"
+    }
+   ],
+   "method": "ds",
+   "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
+  },
+  "culture": {
+   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "counts": {
+    "espaco_cultural": 2,
+    "ponto_turistico": 4,
+    "nascente": 3,
+    "agente_cultural": 2
+   },
+   "total": 11,
+   "items": [
+    {
+     "name": "Biblioteca Municipal",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/477737175",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.936214,
+     "lon": -46.715169,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Carro do seriado \"O Vigilante Rodoviário\"",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/4719734960",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.94893,
+     "lon": -46.720705,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cristo Redentor de Águas da Prata",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/3980755524",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.939509,
+     "lon": -46.721601,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Espaço Cultural Boca do Leão",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/545374006",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.946565,
+     "lon": -46.683285,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Fontanário Prata",
+     "kind": "nascente",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/3980755525",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.939617,
+     "lon": -46.715491,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Fonte Vilela",
+     "kind": "nascente",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/4156378416",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.933479,
+     "lon": -46.715365,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Gruta",
+     "kind": "nascente",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/4709071193",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.937186,
+     "lon": -46.716334,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Gruta Nossa Senhora das Lourdes",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/477582696",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.937284,
+     "lon": -46.716429,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Guardiões da Terra BR",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/9327/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.945672729936,
+     "lon": -46.722729482038,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Museu Boca do Leão",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/545374007",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.946478,
+     "lon": -46.68304,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "TUPÃ LEVI",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/1006822/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.945553312967,
+     "lon": -46.722750525781,
+     "updated": "2026-12-06"
+    }
+   ],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
+  },
+  "munic": {
+   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sem Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sim"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio material"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio imaterial"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "links": [
+    {
+     "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)",
+     "url": "https://falasaojoao.com.br/aguas-da-prata-edital-cultural-pnab-2026"
+    },
+    {
+     "status": "official: escuta PNAB (prefeitura SP)",
+     "url": "https://www.aguasdaprata.sp.gov.br/noticia/6078/prefeitura-de-aguas-da-prata-realiza-escuta-sobre-pnab-2025/"
+    }
+   ],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3500402"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-06T15:59:03.208Z",
+   "items": [
+    {
+     "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
+     "sphere": "Estadual",
+     "category": "Parque",
+     "year": 2018,
+     "act": "Decreto 63.454/2018 de 05/06/2018"
+    }
+   ],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/cnuc"
+  },
+  "news": {
+   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "items": [
+    {
+     "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
+     "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/contorno-viario-aguas-da-prata/",
+     "source": "Poços Já",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "Tambaú, Águas da Prata e Divinolândia lideram acumulados de chuva em São Paulo",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNbFBLV25CME1adTZrbk9nQnNhQmNHY1JhMnJEUTFhMjU4VEFYRVg4cDNQOC02eUhtSEhPeWdIWk1qR2VXcWF3bm5pcHp3eERPaEVZMUpRa0lIUnRadG02WGhCQWxMSkVpbzJhM3FKYXhnR2JVSjJVUWlCS0dES21naDdVcWdRRDlVckdMRWpIQ3BqY3ctVEFFQlNtRm03MTRFRVFJOGtuRzV3Z0N5a0JYTjA2U2dPTkVGaEkzTzlpaHY4NFhnaGQ4VDZvS0NacE8yVW9RazRrX2xfRFE?oc=5",
+     "source": "Portal da Cidade - Casa Branca / SP",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "Rota Mogiana prevê contorno viário em Águas da Prata",
+     "url": "https://diario.dopovo.com.br/2026/11/25/rota-mogiana-preve-contorno-viario-na-sp-342-em-aguas-da-prata/",
+     "source": "diario.dopovo",
+     "date": "2026-11-25",
+     "collected": false
+    },
+    {
+     "title": "Governo de SP prevê contorno viário em Águas da Prata para dar mais segurança e melhorar conexões rodoviárias na região",
+     "url": "https://www.jornaldeuberaba.com.br/noticia/172285/governo-de-sp-preve-contorno-viario-em-aguas-da-prata-para-dar-mais-seguranca-e-melhorar-conexoes-rodoviarias-na-regiao",
+     "source": "Jornal de Uberaba",
+     "date": "2026-11-25",
+     "collected": false
+    },
+    {
+     "title": "Águas da Prata proíbe banho na Cascatinha devido ao alto nível da água",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Jekp3QU9vX21OUFRWaVVMRFlIUTh3ZUVERGo4RVI4RlJzSmRZa3RXQmM3N1ZPZ0hoaTA4VzJ4Mmd1NjcyNEVwQ1liQV9Fd3hzVTVhS1NhLW1xajA?oc=5",
+     "source": "Jornal do Parabrisa",
+     "date": "2026-11-24",
+     "collected": false
+    },
+    {
+     "title": "Águas da Prata reúne 10 fontes minerais e mais de 90 cachoeiras: rota virou roteiro disputado e impulsiona turismo em 2026",
+     "url": "https://www.correio24horas.com.br/em-alta/aguas-da-prata-reune-10-fontes-minerais-e-mais-de-90-cachoeiras-rota-virou-roteiro-disputado-e-impulsiona-turismo-em-2026-0926",
+     "source": "Correio da Bahia",
+     "date": "2026-09-30",
+     "collected": false
+    },
+    {
+     "title": "Ação ambiental envolve cerca de 600 alunos da rede municipal de Águas da Prata",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQSTV5N3AzNlJGVmRSMS1xcnZYemlJUHF4UkdYelJnMVJYbWdHRHdaNkplejg2RUFkQzY4NGZFTEJEQ3V4ZlpPOGNjS3NRTmtPT2V4ZUdfMHBOZGVQajR1dElvQkctNUJHakR4XzEyZHFvWnJNNjJkV183M1VTOENhSWxrWk1zN2RZMzZsRnBJTi1QMzB1ZG9FRGNxM2J1N2FReTZxaXNnWmo5T2VyY3dkRXRGSDA2YkNjUjJva1BHc1FRbDhqUWszaDRhak1pNkRxSGdRZV9KYmY5U0xpS01NcDlvY1k1MTA?oc=5",
+     "source": "Portal da Cidade - Casa Branca / SP",
+     "date": "2026-09-28",
+     "collected": false
+    },
+    {
+     "title": "Temporal derruba seis árvores e interdita ruas em Águas da Prata",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZm44b2ZHdW1rNV95YUZDZ2pUMFRiZ1ZuSFk5S3ZtU2MzZ1ZLTUVTT3hpekpTQ1BfTENzTmZ1OFNyZGhTd042aWxZdjg0QXFSdVJJUnhrMEtjYXZheGtrZkN6Y0hHeW80TV9KcmhuYk9lLVRUYmZicV96d09DbVZRS0Y2bVRoYUhHc1UyQW1uVG5EbHc5Nmd2S0lrclVZRTBsRFhZLW5EbXpvZ0J5bXlLeVJQdWpnbHNFUTNKMlYxZVYzU1U?oc=5",
+     "source": "Poços Já",
+     "date": "2026-09-11",
+     "collected": false
+    }
+   ]
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "photos",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "inat",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "camara",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "pnab",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "osm",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

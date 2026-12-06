@@ -1,0 +1,675 @@
+{
+ "slug": "caldas",
+ "name": "Caldas",
+ "uf": "MG",
+ "ibge": 3110301,
+ "lat": -21.9167,
+ "lon": -46.3833,
+ "generated_at": "2026-12-06T18:24:52.805Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "title": "Caldas",
+   "description": "município brasileiro do estado de Minas Gerais",
+   "extract": "Caldas é um município brasileiro do interior do estado de Minas Gerais, localizado na Região Geográfica Imediata de Poços de Caldas, no Sul de Minas. De acordo com o censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE) em 2022, sua população é de 14 217 habitantes.",
+   "url": "https://pt.wikipedia.org/wiki/Caldas",
+   "revised": "2016-10-07",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "Caldas is a municipality in the state of Minas Gerais in the Southeast region of Brazil.",
+    "url": "https://en.wikipedia.org/wiki/Caldas%2C_Minas_Gerais"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/BANDEIRA_DE_CALDAS_20X14-01.png/330px-BANDEIRA_DE_CALDAS_20X14-01.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://pt.wikipedia.org/wiki/Caldas_(Minas_Gerais)"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "qid": "-1",
+   "url": "https://www.wikidata.org/wiki/-1",
+   "population": null,
+   "area_km2": null,
+   "elevation_m": null,
+   "website": null,
+   "ibge": null,
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "items": [
+    {
+     "title": "Pocinhos do Rio Verde - MG - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Pocinhos_do_Rio_Verde_-_MG_-_panoramio.jpg/960px-Pocinhos_do_Rio_Verde_-_MG_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pocinhos_do_Rio_Verde_-_MG_-_panoramio.jpg",
+     "author": "Valtair Gomes",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "16 March 2007 (original upload date)",
+     "description": "Pocinhos do Rio Verde - MG"
+    },
+    {
+     "title": "Caldas - Fim de Tarde - Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Caldas_-_Fim_de_Tarde_-_Pedra_Branca_-_panoramio.jpg/960px-Caldas_-_Fim_de_Tarde_-_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Caldas_-_Fim_de_Tarde_-_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 21 May 2006",
+     "description": "Caldas - Fim de Tarde - Pedra Branca"
+    },
+    {
+     "title": "Santa Rita de Caldas - Interior da Mata Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Santa_Rita_de_Caldas_-_Interior_da_Mata_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Interior_da_Mata_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Interior_da_Mata_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 24 December 2006",
+     "description": "Santa Rita de Caldas - Interior da Mata Pedra Branca"
+    },
+    {
+     "title": "Santa Rita de Caldas - Cajarana - Árvore Centenária na Mata Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Santa_Rita_de_Caldas_-_Cajarana_-_%C3%81rvore_Centen%C3%A1ria_na_Mata_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Cajarana_-_%C3%81rvore_Centen%C3%A1ria_na_Mata_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Cajarana_-_%C3%81rvore_Centen%C3%A1ria_na_Mata_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 24 December 2006",
+     "description": "Santa Rita de Caldas - Cajarana - Árvore Centenária na Mata Pedra Branca"
+    },
+    {
+     "title": "Caldas - Chuva vista da Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Caldas_-_Chuva_vista_da_Pedra_Branca_-_panoramio.jpg/960px-Caldas_-_Chuva_vista_da_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Caldas_-_Chuva_vista_da_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 24 December 2006",
+     "description": "Caldas - Chuva vista da Pedra Branca"
+    },
+    {
+     "title": "Santa Rita de Caldas - Pedra Sofá na Mata da Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Santa_Rita_de_Caldas_-_Pedra_Sof%C3%A1_na_Mata_da_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Pedra_Sof%C3%A1_na_Mata_da_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Pedra_Sof%C3%A1_na_Mata_da_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 21 May 2006",
+     "description": "Santa Rita de Caldas - Pedra Sofá na Mata da Pedra Branca"
+    },
+    {
+     "title": "Caldas - Biruta Pedra do Coração - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Caldas_-_Biruta_Pedra_do_Cora%C3%A7%C3%A3o_-_panoramio.jpg/960px-Caldas_-_Biruta_Pedra_do_Cora%C3%A7%C3%A3o_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Caldas_-_Biruta_Pedra_do_Cora%C3%A7%C3%A3o_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 15 July 2006",
+     "description": "Caldas - Biruta Pedra do Coração"
+    },
+    {
+     "title": "ISS067-E-206308 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/ISS067-E-206308_-_View_of_Earth.jpg/960px-ISS067-E-206308_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS067-E-206308_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2022-07-23 16:09:30",
+     "description": "View of Earth taken during ISS Expedition 67."
+    },
+    {
+     "title": "Bird (4950275238).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Bird_%284950275238%29.jpg/960px-Bird_%284950275238%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Bird_(4950275238).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2010-08-23 16:32",
+     "description": "Bird"
+    },
+    {
+     "title": "Arabian Food (4949677681).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Arabian_Food_%284949677681%29.jpg/960px-Arabian_Food_%284949677681%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Arabian_Food_(4949677681).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2010-08-22 18:47",
+     "description": "Arabian Food"
+    },
+    {
+     "title": "Arabian Food (4949668523).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Arabian_Food_%284949668523%29.jpg/960px-Arabian_Food_%284949668523%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Arabian_Food_(4949668523).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2010-08-22 18:47",
+     "description": "Arabian Food"
+    },
+    {
+     "title": "Arabian Food (4949672945).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Arabian_Food_%284949672945%29.jpg/960px-Arabian_Food_%284949672945%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Arabian_Food_(4949672945).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2010-08-22 19:07",
+     "description": "Arabian Food"
+    },
+    {
+     "title": "Old decor (4949660447).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Old_decor_%284949660447%29.jpg/960px-Old_decor_%284949660447%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Old_decor_(4949660447).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2010-08-22 18:16",
+     "description": "Arabian restaurant at Caldas City"
+    },
+    {
+     "title": "Old decor (4950257568).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Old_decor_%284950257568%29.jpg/960px-Old_decor_%284950257568%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Old_decor_(4950257568).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2010-08-22 18:16",
+     "description": "Arabian restaurant at Caldas City"
+    },
+    {
+     "title": "Bird (4949646023).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Bird_%284949646023%29.jpg/960px-Bird_%284949646023%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Bird_(4949646023).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2010-08-22 16:16",
+     "description": "Bird"
+    },
+    {
+     "title": "Sunset (4950240964).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Sunset_%284950240964%29.jpg/960px-Sunset_%284950240964%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Sunset_(4950240964).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2010-08-22 17:34",
+     "description": "Sunset"
+    },
+    {
+     "title": "Old buiding (4949651903).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Old_buiding_%284949651903%29.jpg/960px-Old_buiding_%284949651903%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Old_buiding_(4949651903).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2010-08-22 18:12",
+     "description": "Old building, now a restaurant, at Caldas City"
+    },
+    {
+     "title": "Arabian ornamentation (4949657845).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Arabian_ornamentation_%284949657845%29.jpg/960px-Arabian_ornamentation_%284949657845%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Arabian_ornamentation_(4949657845).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2010-08-22 18:15",
+     "description": "Arabian restaurant at Caldas City"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833"
+  },
+  "inat": {
+   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "place_id": 21758,
+   "place": "Caldas, MG, BR",
+   "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research",
+   "species_url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research&view=species",
+   "species_total": 93,
+   "observations_total": 113,
+   "by_group": {
+    "Aves": 18,
+    "Mammalia": 8,
+    "Reptilia": 5,
+    "Amphibia": 4,
+    "Insecta": 25,
+    "Plantae": 27,
+    "Fungi": 4,
+    "Arachnida": 4,
+    "Actinopterygii": 0
+   },
+   "quality": "grau pesquisa (identificação confirmada pela comunidade)",
+   "top": [
+    {
+     "name": "Sicalis flaveola",
+     "common": "Canário-da-terra",
+     "count": 6,
+     "url": "https://www.inaturalist.org/taxa/9864",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/220765971/square.jpg",
+     "photo_credit": "(c) Alejandro  Bayer Tamayo, some rights reserved (CC BY-SA)",
+     "photo_license": "cc-by-sa"
+    },
+    {
+     "name": "Chromacris speciosa",
+     "common": "Gafanhoto-soldado",
+     "count": 3,
+     "url": "https://www.inaturalist.org/taxa/320746",
+     "photo": "https://static.inaturalist.org/photos/83013152/square.jpeg",
+     "photo_credit": "(c) josepayares, all rights reserved",
+     "photo_license": null
+    },
+    {
+     "name": "Aechmea distichantha",
+     "common": "planta-vaso",
+     "count": 3,
+     "url": "https://www.inaturalist.org/taxa/410902",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/61524699/square.jpg",
+     "photo_credit": "(c) Luís Roberto da Silva, some rights reserved (CC BY-NC), uploaded by Luís Roberto da Silva",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Cariama cristata",
+     "common": "Seriema",
+     "count": 2,
+     "url": "https://www.inaturalist.org/taxa/14",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/467050157/square.jpg",
+     "photo_credit": "(c) Mauricio Silvera, some rights reserved (CC BY-NC), uploaded by Mauricio Silvera",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Fluvicola nengeta",
+     "common": "Lavadeira-mascarada",
+     "count": 2,
+     "url": "https://www.inaturalist.org/taxa/17278",
+     "photo": "https://static.inaturalist.org/photos/432771775/square.jpg",
+     "photo_credit": "(c) Luciano Bernardes, all rights reserved, uploaded by Luciano Bernardes",
+     "photo_license": null
+    },
+    {
+     "name": "Apis mellifera",
+     "common": "Abelha-do-mel",
+     "count": 2,
+     "url": "https://www.inaturalist.org/taxa/47219",
+     "photo": "https://static.inaturalist.org/photos/2369526/square.jpg",
+     "photo_credit": "(c) Georges-Alexandre Cotnoir, all rights reserved, uploaded by Georges-Alexandre Cotnoir",
+     "photo_license": null
+    },
+    {
+     "name": "Amanita muscaria",
+     "common": "Amanita-mata-moscas",
+     "count": 2,
+     "url": "https://www.inaturalist.org/taxa/48715",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/111494893/square.jpg",
+     "photo_credit": "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Salvator merianae",
+     "common": "Teiú-gigante",
+     "count": 2,
+     "url": "https://www.inaturalist.org/taxa/318758",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/55249908/square.jpg",
+     "photo_credit": "(c) Allan Hopkins, some rights reserved (CC BY-NC-ND)",
+     "photo_license": "cc-by-nc-nd"
+    },
+    {
+     "name": "Nephilingis cruentata",
+     "common": "Maria-bola",
+     "count": 2,
+     "url": "https://www.inaturalist.org/taxa/425206",
+     "photo": "https://static.inaturalist.org/photos/3227112/square.JPG",
+     "photo_credit": "(c) Marco Rastelli, all rights reserved, uploaded by Marco Rastelli",
+     "photo_license": null
+    },
+    {
+     "name": "Thaumatophyllum undulatum",
+     "common": null,
+     "count": 2,
+     "url": "https://www.inaturalist.org/taxa/985723",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/268017558/square.jpeg",
+     "photo_credit": "(c) fehplantae, some rights reserved (CC BY-NC)",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Philodryas patagoniensis",
+     "common": "Parelheira",
+     "count": 2,
+     "url": "https://www.inaturalist.org/taxa/1250061",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/69166143/square.jpg",
+     "photo_credit": "(c) Reuber Brandão, some rights reserved (CC BY-NC), uploaded by Reuber Brandão",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Mesembrinibis cayennensis",
+     "common": "Coró-coró",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/3770",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/739170999/square.jpg",
+     "photo_credit": "(c) Matt Blue, some rights reserved (CC BY-NC), uploaded by Matt Blue",
+     "photo_license": "cc-by-nc"
+    }
+   ],
+   "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
+  },
+  "culture": {
+   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "counts": {
+    "agente_cultural": 4
+   },
+   "total": 4,
+   "items": [
+    {
+     "name": "Barracão da Tomiko - artes e criatividade",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/1730197/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.9211077,
+     "lon": -46.3895704,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Casa da Cultura Caldas",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/251356/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.9226532,
+     "lon": -46.3940223,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Juliana De Almeida",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/287789/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.9343725,
+     "lon": -46.420289,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Rafael Melo Ferreira",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/274016/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.923077254544,
+     "lon": -46.393456897583,
+     "updated": "2026-12-06"
+    }
+   ],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
+  },
+  "munic": {
+   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sem Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sim"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio material"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio imaterial"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "links": [
+    {
+     "status": "news: 33 projetos contemplados, termos assinados",
+     "url": "https://jornalpanoramaminas.com.br/caldas-assina-termos-de-execucao-de-33-projetos-culturais-contemplados-pela-politica-nacional-aldir-blanc/"
+    }
+   ],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3110301"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-06T15:59:03.208Z",
+   "items": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/cnuc"
+  },
+  "news": {
+   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "items": [
+    {
+     "title": "Projetos de valorização cultural recebem aporte para serem executados em Caldas",
+     "url": "https://caldas.mg.gov.br/projetos-de-valorizacao-cultural-ganham-verbas-para-serem-executados-em-caldas/",
+     "source": "Prefeitura Municipal de Caldas",
+     "date": "2026-12-02",
+     "collected": false
+    },
+    {
+     "title": "Caldas declara situação de emergência nas áreas do Município afetadas por CHUVAS INTENSAS por 180 dias a partir de 30/11/2026",
+     "url": "https://caldas.mg.gov.br/caldas-declara-situacao-de-emergencia-nas-areas-do-municipio-afetadas-por-chuvas-intensas-por-180-dias-a-partir-de-30-11-2026/",
+     "source": "Prefeitura Municipal de Caldas",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "Caldas, no Sul de Minas, busca evitar erros do passado com a chegada das terras-raras",
+     "url": "https://diariodocomercio.com.br/economia/caldas-sul-minas-terras-raras/",
+     "source": "Diário do Comércio",
+     "date": "2026-11-26",
+     "collected": false
+    },
+    {
+     "title": "CALDAS ATUALIZA O INVENTÁRIO DO PATRIMÔNIO CULTURAL E AMPLIA O REGISTRO DE SUA HISTÓRIA E IDENTIDADE",
+     "url": "https://caldas.mg.gov.br/caldas-atualiza-o-inventario-do-patrimonio-cultural-e-amplia-o-registro-de-sua-historia-e-identidade/",
+     "source": "Prefeitura Municipal de Caldas",
+     "date": "2026-11-09",
+     "collected": false
+    },
+    {
+     "title": "TERRAS RARAS | Axel REE revê projeto Caldas e planeja acelerar exploração",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPMG9KcHltZGFLRF96dXNLdURjWTVNNERNTjM3M0JpSlM0V1ppd0E1VXlDckgzdzctb3daZFBRVHB2UmxrX0xFbXFPTlFGWFNVUTVxMUFHeW5kUnhSUkI0YTBJUndGVjBIZzY5NnloTFR5X0dXQ0VlNVRPN05nazhxY3ROOFZvSTd1R3Y0djJsUkY5NnlldGg4cktkZl8?oc=5",
+     "source": "Brasil Mineral",
+     "date": "2026-10-14",
+     "collected": false
+    },
+    {
+     "title": "Parceria entre Governo de Minas, prefeitura de Caldas e Meteoric prevê investimento de R$ 60 milhões em infraestrutura",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWXRWLXFsS2Z6VENXbVVwRTZhcU5Lb0tUT20yTlhSWDNtUVFSSmRWZkllaFgxajVScFJGMzU1Nl8tSDBaNngwTHJkc0N3eElsUDJSamZXajc1TjB6dFluVkxoREwzVmRUdzRHZ3FzZnE1cENTOE1JRm1xb3B1ZU9VT1JJYUNiX3dnUFlvVDk4eFZQejFQcDhzTkMwS2hKM01KRTVVSFhR?oc=5",
+     "source": "Secretaria de Estado de Desenvolvimento Econômico",
+     "date": "2026-10-06",
+     "collected": false
+    },
+    {
+     "title": "Caldas, no sul de Minas, encanta pelas águas e pela natureza",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNdFdEWFhRbmwtZzVLRDJiQjNmTkpYeHR4Y3lUc3hpdENGT3ZwUTRNV0F2QUZNN3VmRHBEaG9mS2FLdF9wak1KRE9sQTctVFkwQ2xjd3dJV3cxeGlfeTAyVDJNNVlENkdZUkFBWU13OXNTdkwyT05ILWJBV3RoendHOTZiTy1LZGh3RV9FQ1B0cS12QWV0VEZzdUN5ZzVMTU9lN2pvUnB5dDJVMkRveld3?oc=5",
+     "source": "Folha de S.Paulo",
+     "date": "2026-09-09",
+     "collected": false
+    },
+    {
+     "title": "Estado e mineradora de terras raras firmam acordo para pavimentar estrada entre Caldas e Andradas",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNdDl0X2xCRWNZVzBYS1lfRWRRT21xSTRJUml3RzRTVVBiUlQ2OWktdnplVG9vTTVRRnhOVUdDY1F0bHhIb3hOOTV2dm1panpLeG9qMnY5Y01TOXN5NU92VDhtWnVyMmFva1IzSVNaM1pURjFUTjR6dFlRWlp6SHRpanVPUzV0Uy0tY19GXzA2NzVreU5ielBpWE5fSTE3cll1clFhME40VEpXT05hSEVWNC1RU2pCWnNGUTRMY05vZU9KelpzY3ZTdEFIa2NpbnBRbUMzZXlLSzdFcFVfN1VsaG5ZX3JONWtnOEFkLVJkZTPSAf8BQVVfeXFMTzAxNGJ6ZGlpMVhiU3E4UGcyQ1ZnSUwzMGJuLTZKcERJMEZUR3pLR1dLanplNVZkVWNFdDV0U3hDVEFCVXJkZnM4YzI2UkJ6QzRhV1BjZzkxS2cwVmZSRkFDaDBYZjBmeEZLVEUzVkwtVXZIdDZIeEhVV3ZlSTk2NnVPQXBCSklwdWpiWGZLTERPbGluSVkycWJtUjdJY1EzWUNSRnp3MnF5Q3MxcDVWWG11Qy03WXZsdktsd1FXWG1IWFdkODFvMFFFRG5CUnNpbWVlZFVwLVpuQ2lkUXZscVZjRHdSRU5IUjdnMmk5QTFHZmpyUGQwTFlqeEFnT2hn?oc=5",
+     "source": "G1",
+     "date": "2026-08-30",
+     "collected": false
+    },
+    {
+     "title": "Parceria de R$ 60 milhões para infraestrutura entre Caldas e Andradas, MG",
+     "url": "https://www.brasilmineral.com.br/noticias/parceria-de-r-60-milhoes-para-infraestrutura-entre-caldas-e-andradas-mg",
+     "source": "brasilmineral.com.br",
+     "date": "2026-08-29",
+     "collected": false
+    },
+    {
+     "title": "O passivo do urânio em Caldas (MG): resíduos radioativos, águas contaminadas e os riscos de uma nova fronteira minerária",
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQRmFKRzR0bWF1SnRhMlJzdWI4RGs4bkh1YlpQSXJDeEdkWXplMVdPTlJKd0Zpa3hOdWJBNEI4TlNZb3hHVVBXR054Q0pkYWFlQjZfMk9EODhnajdhM0t6aE5IMDV4MURQZHNCc1I3Nzh2bHhBZklDMXpfODRGUklHaG5jWlJWQ0l0X2l6OGZWYXJLWlV2WF84T2Nfd2RDRTRfRC1DNkplSko2em54S1MtV3Bjdko2LXB5YXU4d09SLUJJQXJOa2paQ3Y1Q1VOOFFKVnlTNjNmNGFDZGJlVmFEVmZ5LWhvZFBZVkpIeQ?oc=5",
+     "source": "Blog do Pedlowski",
+     "date": "2026-08-07",
+     "collected": false
+    },
+    {
+     "title": "Projetos em vitivinicultura da Epamig apoiam a produção de uva e vinho por agricultores familiares em Caldas e região",
+     "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNQWkxZjZDUW9lX2t6ZUJ1ZG9aVFJ3NXVlSTBqYXhyVU9VVEJGWk9DOTZUTzc1N3BQekFVTVVtNEstYzl5X3FEdEJXOGFTb2R3a3JxbHFfVnlDcmY4LUJ0VFlTUTdfUms1clA1MXpkME1pTS13Z3V2b1JrQU9TYmtxc2lBNGpIZlM2UDU4UWlDUC03WVRTUElldHN6bVU5dTFGQ2FOd09Jc2VnVHpjbjdoRWVkM1ZGT0twT19ZbjdXb2FQc1dudlI5Y0NicDcwRk9WMWxuSjhJcjRSNUQ1MFVHZ3lybENRcllHcWlwanI0MDh0QUQ5YXh4d2E3RQ?oc=5",
+     "source": "Agência Minas",
+     "date": "2026-06-15",
+     "collected": false
+    },
+    {
+     "title": "Barragem em antiga mina de urânio em Minas é colocada em emergência",
+     "url": "https://www.jb.com.br/brasil/meio-ambiente/2023/06/1044363-barragem-em-antiga-mina-de-uranio-em-minas-e-colocada-em-emergencia.html",
+     "source": "Jornal do Brasil",
+     "date": "2025-11-27",
+     "collected": false
+    },
+    {
+     "title": "Estudo revela impactos da mineração de urânio em Caldas (MG)",
+     "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOckxUTGhUMzRnZTdDUXE4Y25uSkpVRDFTazFMal9WdDVPcVItd3B5am5CaHVUVFgxY2ZrTmROdkNjaG8xWlRyb3g2d3RYUzhodHNyLTBBZ0FTb25mOEh6UkNnLU85NFBXTEZ3Uy1FanZNS1FjVW9NU0ZoT0FvZHhVTV95WHlfWmlKN2NrTndKRkpRVU4yQ2xiaG9NRnBFY2dwXzZUQ2VuSkEyblJvS25jU2l6QnhMcE1UNE56S2lSbzRVelljQ19SNHpwa0locGtDUmZla2FWaWVUeks0TFAtb05ONHNkeU5FVnAzMg?oc=5",
+     "source": "Jornal UNIFAL-MG",
+     "date": "2025-11-13",
+     "collected": false
+    }
+   ]
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "photos",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "inat",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "camara",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "pnab",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "osm",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}
