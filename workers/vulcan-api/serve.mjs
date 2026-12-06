@@ -11,8 +11,14 @@ export function parseRange(h) {
 async function getObject(env, k, req) {
   const r = req.method === 'GET' ? parseRange(req.headers.get('range')) : null;
   if (r === 'invalid') { const head = await env.BUCKET.head(k); return head ? { bad: head } : null; }
-  const o = r ? await env.BUCKET.get(k, { range: r }) : await env.BUCKET.get(k);
-  return o ? { o, ranged: !!r } : null;
+  if (!r) { const o = await env.BUCKET.get(k); return o ? { o, ranged: false } : null; }
+  // R2 throws when the range starts past the end of the object: answer 416 like any HTTP server.
+  let o;
+  try { o = await env.BUCKET.get(k, { range: r }); } catch {
+    const head = await env.BUCKET.head(k);
+    return head ? { bad: head } : null;
+  }
+  return o ? { o, ranged: true } : null;
 }
 export default {
   async fetch(req, env) {
