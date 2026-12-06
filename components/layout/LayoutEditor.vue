@@ -116,7 +116,7 @@
           <template v-if="cur.type === 'image' || cur.type === 'gif'">
             <div class="fld"><span class="mono">{{ t('Imagem do site') }}</span>
               <div class="tiles"><button v-for="n in HERO_IMAGES" :key="n" type="button" class="tile" :class="{ on: cur.props.src === 'img:' + n }" :aria-label="n" @click="setProp('src', 'img:' + n); commit()"><img :src="img(n)" alt="" loading="lazy" /></button></div></div>
-            <label class="fld"><span class="mono">{{ t('Ou link https / id de envio') }}</span><input :value="cur.props.src" maxlength="600" placeholder="https://…  ou  up:abc123" @input="setProp('src', val($event))" /><em v-if="cur.props.src && !srcOk(cur.props.src)" class="bad">{{ t('Fonte não permitida. Use https://, /caminho, img:id ou up:id.') }}</em></label>
+            <label class="fld"><span class="mono">{{ t('Ou link https / id de envio') }}</span><input :value="cur.props.src" maxlength="600" placeholder="https://…  ou  up-abc123" @input="setProp('src', val($event))" /><em v-if="cur.props.src && !srcOk(cur.props.src)" class="bad">{{ t('Fonte não permitida. Use https://, /caminho, img:id ou up-id.') }}</em></label>
             <label class="fld"><span class="mono">{{ t('Texto alternativo') }} PT</span><input :value="cur.props.alt_pt" maxlength="200" @input="setProp('alt_pt', val($event))" /></label>
             <label class="fld"><span class="mono">{{ t('Texto alternativo') }} EN</span><input :value="cur.props.alt_en" maxlength="200" @input="setProp('alt_en', val($event))" /></label>
             <label class="fld"><span class="mono">{{ t('Crédito e licença') }}</span><input :value="cur.props.credit" maxlength="160" @input="setProp('credit', val($event))" /></label>

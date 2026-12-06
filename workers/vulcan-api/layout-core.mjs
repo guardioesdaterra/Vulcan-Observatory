@@ -21,6 +21,7 @@ export function safeUrl(v, { allowId = false, allowHash = false } = {}) {
   const s = LINE(v, LIMITS.url);
   if (!s) return '';
   if (allowId && /^(img|up):[a-zA-Z0-9_.-]{1,80}$/.test(s)) return s;
+  if (allowId && /^up-[a-zA-Z0-9]{1,40}$/.test(s)) return s;
   if (allowHash && /^#[a-zA-Z0-9_-]{1,60}$/.test(s)) return s;
   if (/^\/(?!\/)[^\s\\]*$/.test(s)) return s;
   try { const u = new URL(s); if (u.protocol === 'https:' && !u.username && !u.password) return u.toString().slice(0, LIMITS.url); } catch { /* fall through */ }

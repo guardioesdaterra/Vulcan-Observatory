@@ -40,11 +40,11 @@ export function defaultEl(type: ElType, over: Partial<Box> = {}): LayoutEl {
 // Effective box of an element on a breakpoint: mobile falls back to desktop until it is edited separately.
 export const boxOf = (e: LayoutEl, bp: Bp): Box => (bp === 'm' && e.m ? e.m : e.d)
 
-// Image sources: site image id (img:<id>), an upload id (up:<id>, served by the API), a site path or https.
+// Image sources: site image id (img:<id>), an upload id (up-xxxx, resolved through useImg, never built from the id), a site path or https.
 export function resolveSrc(v: string, base: { img: (n: string) => string; api: string; site: string }): string {
   if (!v) return ''
   if (v.startsWith('img:')) return base.img(v.slice(4))
-  if (v.startsWith('up:')) return `${base.api}/api/media/${encodeURIComponent(v.slice(3))}`
+  if (/^up-[a-z0-9]+$/i.test(v)) return base.img(v)
   if (v.startsWith('/')) return base.site.replace(/\/$/, '') + v
   return v
 }
