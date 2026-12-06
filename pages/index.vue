@@ -106,12 +106,7 @@
     <section id="numeros" class="sec stats">
       <div class="chap mono"><b>05</b><i /><span>{{ t(`Em números`) }}</span></div>
       <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
-      <div class="st-grid">
-        <div><b class="display" ref="cAgents">0</b><span class="mono">{{ t(`agentes culturais no mapa`) }}</span></div>
-        <div><b class="display" ref="cClaims">0</b><span class="mono">{{ t(`processos minerários ativos na ANM`) }}</span></div>
-        <div><b class="display" ref="cCan">0</b><span class="mono">{{ t(`canais oficiais`) }}</span></div>
-        <div><b class="display" ref="cProt">0</b><span class="mono">{{ t(`áreas protegidas`) }}</span></div>
-      </div>
+      <LiveStats :items="statItems" :updated="liveUpdated" :stale="liveStale" />
       <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
     </section>
 
@@ -366,7 +361,24 @@ onMounted(() => {
   onBeforeUnmount(() => io.disconnect())
 })
 const root = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), mapSec = ref<HTMLElement>()
-const cClaims = ref<HTMLElement>(), cAgents = ref<HTMLElement>(), cProt = ref<HTMLElement>(), cCan = ref<HTMLElement>()
+// Live numbers: the summary JSON is re-read every 10 minutes and when the tab comes back, so the block follows the data instead of the page load.
+const liveEg = ref<any>(null), liveStale = ref(false)
+const egNow = computed<any>(() => liveEg.value || eg.value)
+const liveUpdated = computed(() => egNow.value?.generated_at || '')
+const statItems = computed(() => [
+  { key: 'agents', value: Number(egNow.value?.agents || agents.value.length || 0), label: t('agentes culturais no mapa'), to: '#diretorio' },
+  { key: 'claims', value: Number(egNow.value?.claims || 0), label: t('processos minerários ativos na ANM'), to: '#mapa-vivo' },
+  { key: 'channels', value: Number(canais.value?.items?.length || 0), label: t('canais oficiais'), to: '#canais' },
+  { key: 'prot', value: Number(egNow.value?.protected_areas || 0), label: t('áreas protegidas'), to: '#mapa-vivo' },
+])
+onMounted(() => {
+  const base = useRuntimeConfig().app.baseURL
+  const pull = async () => { try { liveEg.value = await $fetch(`${base}data/eg-summary.json?t=${Math.floor(Date.now() / 60000)}`); liveStale.value = false } catch { liveStale.value = true } }
+  pull()
+  const iv = setInterval(pull, 600000), vis = () => { if (!document.hidden) pull() }
+  document.addEventListener('visibilitychange', vis)
+  onBeforeUnmount(() => { clearInterval(iv); document.removeEventListener('visibilitychange', vis) })
+})
 useGsapScope(root, ({ gsap, SplitText, mm }) => {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.utils.toArray<HTMLElement>('.man-b').forEach((b) => {
@@ -376,8 +388,6 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
         gsap.fromTo(l, { opacity: 0, xPercent: r ? 55 : -55 }, { opacity: 1, xPercent: 0, duration: 0.95, delay: n * 0.08, ease: 'power4.out', scrollTrigger: { trigger: l, start: 'top 90%', once: true } })
       })
     })
-    const count = (el: HTMLElement | undefined, to: number) => { if (!el || !to) return; const o = { v: 0 }; gsap.to(o, { v: to, duration: 2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => (el.textContent = String(Math.round(o.v))) }) }
-    watch(() => [eg.value?.claims, agents.value.length, canais.value?.items?.length], () => { count(cClaims.value, eg.value?.claims); count(cAgents.value, eg.value?.agents || agents.value.length); count(cProt.value, eg.value?.protected_areas); count(cCan.value, canais.value?.items?.length) }, { immediate: true })
     gsap.utils.toArray<HTMLElement>('.rv').forEach((el) => gsap.to(el, { opacity: 1, y: 0, duration: 0.9, startAt: { y: 40 }, scrollTrigger: { trigger: el, start: 'top 90%' } }))
   })
   mm.add('(prefers-reduced-motion: reduce)', () => { document.documentElement.classList.remove('gsap-ready') })
@@ -399,7 +409,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .hero-hl a:hover { padding-left:1rem; color:var(--acc) }
 .hero-hl b { font-weight:400; font-size:clamp(1.8rem,4vw,3.2rem); line-height:1 }
 @media (max-width:700px) { .hero-hl a { grid-template-columns:2rem 1fr } .hero-hl a > span:last-child { display:none } }
-.dir-add { margin:1.2rem 0 0 }
+.dir-add { margin:1.2rem 0 0 } @media (max-width:800px) { .dir-add { display:flex; flex-direction:column; align-items:center; gap:.7rem } .dir-add > * { width:min(100%, 21rem) } }
 .band { padding:1.4rem 0; font-size:clamp(2.2rem,6vw,5rem); border-block:1px solid var(--hair); line-height:1 }
 .band i { color:var(--acc); font-style:normal } .band .dot { display:inline-block; width:.3em; height:.3em; background:var(--acc); transform:rotate(45deg); margin:0 .7em; vertical-align:middle }
 .manifesto .man-beats { display:grid; gap:clamp(3rem,8vw,6.5rem) }
@@ -444,7 +454,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .ms-lede { font:400 clamp(1.1rem,1.6vw,1.4rem)/1.3 var(--serif); margin:0 }
 .ms-steps { list-style:none; margin:0; padding:0; display:grid; gap:.8rem; border-top:1px solid var(--hair) }
 .ms-steps li { display:grid; grid-template-columns:2.2rem 1fr; gap:.6rem; padding:.8rem 0; border-bottom:1px solid var(--hair); font-size:15px; line-height:1.35 } .ms-steps b { color:var(--acc-t); font-weight:500 } .vbg .ms-steps b { color:var(--acc) }
-.ms-cta { display:flex; flex-wrap:wrap; gap:.8rem; align-items:center }
+.ms-cta { display:flex; flex-wrap:wrap; gap:.8rem; align-items:center } @media (max-width:800px) { .ms-cta { flex-direction:column; align-items:center; gap:.7rem } .ms-cta > * { width:min(100%, 21rem) } .ms-act, .ms-x { min-height:38px; padding:.4rem .8rem; font-size:10px } .ms-act { top:auto; bottom:1rem } }
 .mapsec .ms-map { position:relative; height:min(78svh,calc(100svh - 9rem)); border-radius:var(--r); overflow:hidden; border:1px solid var(--hair); box-shadow:0 20px 60px var(--shadow) }
 .mapsec .ms-map:not(.act) :deep(iframe) { pointer-events:none }
 .ms-act, .ms-x { position:absolute; z-index:5; border:1px solid currentColor; background:color-mix(in srgb,var(--bg) 88%,transparent); color:var(--ink); border-radius:99px; padding:.6rem 1rem; min-height:44px; cursor:pointer; font-size:11px; letter-spacing:.1em; text-transform:uppercase; backdrop-filter:blur(8px) }
@@ -497,7 +507,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .sc { all:unset; box-sizing:border-box; cursor:pointer; width:clamp(220px,26vw,340px); display:flex; flex-direction:column; gap:.5rem } .sc img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:16px; border:2px solid transparent; transition:transform .4s var(--ease) } .sc:hover img { transform:scale(1.03) } .sc.on img { border-color:var(--acc) } .sc b { font-weight:400; font-size:1.5rem; line-height:1.05 } .sc:focus-visible img { outline:2px solid var(--acc) }
 .n-list { list-style:none; padding:0; margin:2rem 0 0; border-top:1px solid var(--ink) } .n-item a:not(.cb) { display:grid; grid-template-columns:7rem 1fr 12rem; gap:1rem; align-items:baseline; padding:1.1rem 0; border-bottom:1px solid var(--hair); color:inherit; text-decoration:none; transition:padding .4s var(--ease), color .3s } .n-item a:not(.cb):hover { padding-left:1rem; color:var(--acc) } .n-t { font-size:clamp(1.4rem,2.6vw,2.3rem); line-height:1.05 }
 .n-item { display:flex; align-items:center; gap:1rem; border-bottom:1px solid var(--hair) } .n-item a:not(.cb) { flex:1; border-bottom:0 !important }
-@media (max-width:800px) { .n-item a:not(.cb) { grid-template-columns:1fr } .n-item { flex-wrap:wrap; padding-bottom:.6rem } }
+@media (max-width:800px) { .n-item a:not(.cb) { grid-template-columns:1fr } .n-item { flex-direction:column; align-items:stretch; gap:.2rem; padding-bottom:.9rem } .n-item .cb { align-self:flex-start } }
 .dir-bar { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0 }
 .dir-q { flex:1 1 16rem; background:transparent; border:1px solid var(--ink); color:var(--ink); padding:.8rem 1.2rem; font:inherit; border-radius:99px; outline:none } .dir-q:focus-visible { border-color:var(--acc) }
 .dir-list { list-style:none; padding:0; margin:0; border-top:1px solid var(--ink) } .dir-list a:not(.cb) { display:grid; grid-template-columns:12rem 1fr 14rem; gap:1rem; padding:.9rem 0; border-bottom:1px solid var(--hair); color:inherit; text-decoration:none; align-items:baseline; transition:padding .4s var(--ease), color .3s } .dir-list a:not(.cb):hover { padding-left:1rem; color:var(--acc) }

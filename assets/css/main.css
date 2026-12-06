@@ -122,3 +122,9 @@ body { background-image:var(--nf), var(--ns); background-size:160px 160px, 220px
 /* Bottom bars (dock, sections pill and sheet, long-press submenu, sound toggle) are black glass in every theme. */
 .dock, .dk-sub, .sn-dock, .sn-sheet, .snd { --g-bg:rgba(8,8,8,.88); --g-br:rgba(255,255,255,.16); --g-ink:#efeae2; --g-sh:0 10px 34px rgba(0,0,0,.5); --acc-t:var(--acc); --bg:#0b0a08; --ink:#efeae2; --mut:#a79f92; --hair:rgba(255,255,255,.18); --surface:rgba(255,255,255,.06) }
 .dock, .dk-sub, .sn-fab, .sn-top, .sn-sheet { -webkit-backdrop-filter:blur(24px) saturate(1.5) !important; backdrop-filter:blur(24px) saturate(1.5) !important }
+
+/* Mobile pass: buttons fit their label, sit centered, and never stretch edge to edge or clip. */
+@media (max-width:800px) {
+  .btn { padding:12px 22px; font-size:13px; min-height:44px; justify-content:center; max-width:100% }
+  .ml-m { display:flex; justify-content:center } .ml-b { width:auto !important; min-width:11rem; justify-content:center; padding:0 1.6rem }
+}
