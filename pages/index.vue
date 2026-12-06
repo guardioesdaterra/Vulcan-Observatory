@@ -340,7 +340,7 @@ const MAN: { kpt: string; ken: string; src?: boolean; lines: { pt: string; en: s
     { pt: 'um vulcão milenar colapsado de 33 km', en: 'an ancient volcano, collapsed, 33 km wide,', k: ['33 km', '33 km'] },
     { pt: 'guarda águas medicinais e riquezas do futuro.', en: 'keeps medicinal waters and the riches of the future.', k: ['águas medicinais', 'medicinal waters'] } ] },
   { kpt: 'A pergunta', ken: 'The question', lines: [
-    { pt: 'Hoje a pergunta é grande:', en: 'Today the question is big:' },
+    { pt: 'Hoje a pergunta é séria:', en: 'Today the question is serious:' },
     { pt: 'seremos “Zona de Sacrifício” colonial', en: 'will we be a colonial “Sacrifice Zone”', k: ['“Zona de Sacrifício”', '“Sacrifice Zone”'], big: true },
     { pt: 'ou “Reserva Federal”', en: 'or a “Federal Reserve”', k: ['“Reserva Federal”', '“Federal Reserve”'], big: true },
     { pt: 'com institutos de pesquisa e meio ambiente?', en: 'with research and environment institutes?' } ] },
