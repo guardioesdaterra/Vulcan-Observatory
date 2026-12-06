@@ -60,7 +60,7 @@ useHead(() => ({ title: post.value ? `${postTitle(post.value, en.value)} · Vulc
 </script>
 
 <style scoped>
-.post { padding-top: clamp(7rem, 14vw, 10rem) }
+main.post { padding-top: clamp(7rem, 14vw, 10rem) }
 .pnav { margin-bottom: 2rem } .pnav a { color: inherit; text-decoration: none; opacity: .75 } .pnav a:hover { opacity: 1 }
 .particle { max-width: 760px; margin: 0 auto; display: grid; gap: clamp(1.4rem, 3.5vw, 2.4rem); padding-bottom: 4rem }
 .pdate { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t); margin: 0 0 .8rem }
@@ -75,7 +75,7 @@ useHead(() => ({ title: post.value ? `${postTitle(post.value, en.value)} · Vulc
 .pgal figure { margin: 0 } .pgal img { width: 100%; height: auto; border-radius: var(--r); display: block }
 .pgal figcaption { margin-top: .4rem; font-size: 10px; opacity: .65 } .pgal figcaption a { color: inherit; text-decoration: underline }
 @media (max-width: 640px) { .pgal { grid-template-columns: repeat(2, 1fr); gap: .6rem } }
-.pvideo video { width: 100%; max-height: 82vh; border-radius: var(--r); display: block; background: #000 }
+.pvideo { display: grid; justify-items: center } .pvideo video { width: auto; max-width: 100%; max-height: 78vh; border-radius: var(--r); display: block; background: #000 }
 .pcover figcaption { margin-top: .5rem; font-size: 11px; opacity: .65 }
 .ptext p { line-height: 1.65; font-size: 1.05rem; margin: 0 0 1.1rem }
 .psrc h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 .6rem }
