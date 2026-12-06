@@ -58,6 +58,7 @@
         <div class="chap mono"><b>{{ num('unidades') }}</b><i /><span>{{ t(`Áreas protegidas`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Unidades de conservação: registradas, em processo e propostas`) }}</h2>
         <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
+        <p class="xp-stats"><LiveStat :value="Number(liveEg?.protected_areas || 0)" :label="t(`áreas protegidas`)" :stale="liveStale" /></p>
         <p class="xp-lede">{{ t(`Cada área mostra se está registrada, em processo ou só proposta, com a base legal e a fonte. Propostas e recomendações são identificadas como tal e não valem como proteção.`) }}</p>
         <ProtectedAreas />
         <h3 class="display xp-h3">{{ t(`Cadastro nacional (CNUC)`) }}</h3>
@@ -203,6 +204,7 @@ const hash = computed(() => useRoute().hash)
 const EXTRA = [{ id: 'processos', l: 'Processos minerários' }, { id: 'filme', l: 'O filme' }, { id: 'dir', l: 'Diretório' }]
 const SPC = ['puma', 'graxaim', 'sagui', 'perereca', 'scinax', 'libelula', 'vespa']
 const order = computed(() => props.order ?? ['regiao', 'municipios', 'unidades', 'bio', 'agua', 'prata', 'clima', 'minerio'])
+const { live: liveEg, stale: liveStale } = useLiveEg()
 const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', prata: 'Águas da Prata', municipios: 'Por município', clima: 'Clima' }
 const num = (id: string) => String(order.value.indexOf(id) + 1).padStart(2, '0')
 const proc = ref<any[]>([])
@@ -281,4 +283,5 @@ onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.va
 }
 @media (min-width:641px) and (max-width:900px) { .xp-facts { grid-template-columns:repeat(2,1fr) } .xp-facts li { text-align:left } }
 @media (max-width:600px) { .xp-bars li { grid-template-columns:1fr 5rem } .xp-bar { grid-column:1 / -1; order:3 } }
+.xp-stats { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0 0 }
 </style>

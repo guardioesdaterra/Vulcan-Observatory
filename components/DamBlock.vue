@@ -35,7 +35,7 @@
     </section>
 
     <section v-for="(g, gi) in DAM_GROUPS" :id="'barragem-' + g.id" :key="g.id" class="sec dm-sec" :class="gi % 2 ? 'dm-alt' : ''">
-      <div class="chap mono"><b>09.{{ gi + 1 }}</b><i /><span>{{ en ? g.kickerEn : g.kicker }}</span></div>
+      <div class="chap mono"><b>08.{{ gi + 1 }}</b><i /><span>{{ en ? g.kickerEn : g.kicker }}</span></div>
       <h3 class="display dm-h">{{ en ? g.titleEn : g.title }}</h3>
       <MoreList tag="ol" class="dm-list" :n="4" :step="6">
         <li v-for="(it, i) in g.items" :key="i" class="dm-row">
@@ -47,7 +47,7 @@
     </section>
 
     <section class="sec dm-sec dm-alt">
-      <div class="chap mono"><b>09.{{ DAM_GROUPS.length + 1 }}</b><i /><span>{{ t(`No documentário`) }}</span></div>
+      <div class="chap mono"><b>08.{{ DAM_GROUPS.length + 1 }}</b><i /><span>{{ t(`No documentário`) }}</span></div>
       <h3 class="display dm-h">{{ t(`O que as pessoas dizem no filme`) }}</h3>
       <p class="mono dm-note">{{ t(`Falas de participantes do PRATA ATIVA (2024), por transcrição automática. São afirmações deles.`) }}</p>
       <div class="dm-q">

@@ -84,6 +84,7 @@
           <div class="chap mono"><b>04</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
           <h2 class="display big ms-h">{{ t(`O território`) }}<br /><i class="o">{{ t(`em camadas`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
+          <p class="ms-stats"><LiveStat :value="stClaims" :label="t(`processos minerários ativos na ANM`)" :stale="liveStale" /><LiveStat :value="stProt" :label="t(`áreas protegidas`)" :stale="liveStale" /></p>
           <p class="ms-lede">{{ t(`Um mapa só com processos minerários da ANM, áreas protegidas e agentes culturais do planalto.`) }}</p>
           <ol class="ms-steps">
             <li><b class="mono">01</b><span>{{ t(`Explore as camadas e aproxime a sua cidade.`) }}</span></li>
@@ -103,16 +104,10 @@
     </section>
 
     <!-- 05 STATS -->
-    <section id="numeros" class="sec stats">
-      <div class="chap mono"><b>05</b><i /><span>{{ t(`Em números`) }}</span></div>
-      <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
-      <LiveStats :items="statItems" :updated="liveUpdated" :stale="liveStale" />
-      <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
-    </section>
 
     <!-- 06 CALDERA -->
     <section id="caldera" class="sec descent">
-      <div class="chap mono"><b>06</b><i /><span>{{ t(`A caldera`) }}</span></div>
+      <div class="chap mono"><b>05</b><i /><span>{{ t(`A caldera`) }}</span></div>
       <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
       <div ref="dWrap" class="d-wrap" :style="{ '--di': dActive }">
         <figure class="d-fig"><div class="d-frame"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" loading="lazy" decoding="async" width="1600" height="1100" /></div><figcaption class="mono cap">{{ t(`Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)`) }}</figcaption>
@@ -128,7 +123,7 @@
     <!-- 07 CAMADAS -->
     <section id="camadas" class="vbg sec gcol">
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
-      <div class="chap mono"><b>07</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div>
+      <div class="chap mono"><b>06</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div>
       <h2 class="display big">{{ t(`Um vulcão,`) }}<br /><i class="o">{{ t(`cinco camadas`) }}</i></h2>
       <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
       <div class="layers" @mouseleave="lActive = lActive">
@@ -143,7 +138,7 @@
 
     <!-- 08 TERRAS RARAS -->
     <section id="terras-raras" class="vbg sec dark rush">
-      <div class="chap mono"><b>08</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
+      <div class="chap mono"><b>07</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
       <div class="rush-grid">
         <div class="rush-l">
           <div class="rush-num display"><span>{{ eg?.claims ?? 2047 }}</span></div>
@@ -164,7 +159,7 @@
 
     <!-- 09 BARRAGEM -->
     <section id="barragem" class="sec vbg dam">
-      <div class="chap mono"><b>09</b><i /><span>{{ t(`Barragem`) }}</span></div>
+      <div class="chap mono"><b>08</b><i /><span>{{ t(`Barragem`) }}</span></div>
       <h2 class="display big">{{ t(`Barragem em nível alto`) }}</h2>
       <div class="fs-row fs-l"><FaunaSil id="graxaim" /></div>
       <p class="mono cap">{{ t(`Trecho do documentário PRATA ATIVA (2024), 14:00 a 15:50. Abaixo, o que as fontes públicas confirmam.`) }}</p>
@@ -175,7 +170,7 @@
 
     <!-- 10 NEWS -->
     <section id="news" class="vbg sec news">
-      <div class="chap mono"><b>10</b><i /><span>{{ t(`Agora na região`) }}</span></div>
+      <div class="chap mono"><b>09</b><i /><span>{{ t(`Agora na região`) }}</span></div>
       <h2 class="display big">{{ t(`Manchetes`) }}</h2>
       <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
       <MoreList tag="ul" class="n-list" :n="4" :step="8" lazy>
@@ -187,9 +182,10 @@
 
     <!-- 11 DIRETORIO -->
     <section id="diretorio" class="vbg sec dir">
-      <div class="chap mono"><b>11</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
+      <div class="chap mono"><b>10</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
       <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><i class="o">{{ t(`e movimentos`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
+      <p class="dir-stats"><LiveStat :value="stAgents" :label="t(`agentes culturais no mapa`)" :stale="liveStale" /></p>
       <p class="dir-add"><ContributeBtn kind="agente_cultural" :text="t('Adicionar um coletivo ou espaço')" solid /> <AddPersonBtn solid /></p>
       <div class="dir-bar">
         <input v-model="q" class="dir-q" type="search" :placeholder="t(`Buscar por nome`)" :aria-label="t(`Buscar no diretório`)" />
@@ -210,7 +206,7 @@
 
     <!-- 12 CIENCIA -->
     <section id="ciencia" class="vbg sec sci">
-      <div class="chap mono"><b>12</b><i /><span>{{ t(`Ciência`) }}</span></div>
+      <div class="chap mono"><b>11</b><i /><span>{{ t(`Ciência`) }}</span></div>
       <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
       <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
       <p class="lede">{{ t(`Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.`) }}</p>
@@ -222,7 +218,7 @@
 
     <!-- 13 HISTORIA -->
     <section id="historia" class="vbg sec hist">
-      <div class="chap mono"><b>13</b><i /><span>{{ t(`História das águas`) }}</span></div>
+      <div class="chap mono"><b>12</b><i /><span>{{ t(`História das águas`) }}</span></div>
       <h2 class="display big">{{ t(`Um fio d'água,`) }}<br /><i class="o">{{ t(`cinco séculos`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
       <MoreList tag="ol" class="tl" :n="5" :step="5">
@@ -241,9 +237,10 @@
 
     <!-- 14 CANAIS -->
     <section id="canais" class="vbg sec dir canais">
-      <div class="chap mono"><b>14</b><i /><span>{{ t(`Quem pode resolver`) }}</span></div>
+      <div class="chap mono"><b>13</b><i /><span>{{ t(`Quem pode resolver`) }}</span></div>
       <h2 class="display big">{{ t(`Canais de`) }}<br /><i class="o">{{ t(`denúncia e acesso`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
+      <p class="dir-stats"><LiveStat :value="stChannels" :label="t(`canais oficiais`)" :stale="liveStale" /></p>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
       <MoreList tag="ul" class="dir-list" :n="6" :step="12" lazy :key="ctipo">
         <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial' : 'Site oficial (confirmar)') }}</span></a></li>
@@ -361,24 +358,13 @@ onMounted(() => {
   onBeforeUnmount(() => io.disconnect())
 })
 const root = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), mapSec = ref<HTMLElement>()
-// Live numbers: the summary JSON is re-read every 10 minutes and when the tab comes back, so the block follows the data instead of the page load.
-const liveEg = ref<any>(null), liveStale = ref(false)
+// Live numbers shown as inline chips inside the sections they belong to (shared 10-minute refresh).
+const { live: liveEg, stale: liveStale } = useLiveEg()
 const egNow = computed<any>(() => liveEg.value || eg.value)
-const liveUpdated = computed(() => egNow.value?.generated_at || '')
-const statItems = computed(() => [
-  { key: 'agents', value: Number(egNow.value?.agents || agents.value.length || 0), label: t('agentes culturais no mapa'), to: '#diretorio' },
-  { key: 'claims', value: Number(egNow.value?.claims || 0), label: t('processos minerários ativos na ANM'), to: '#mapa-vivo' },
-  { key: 'channels', value: Number(canais.value?.items?.length || 0), label: t('canais oficiais'), to: '#canais' },
-  { key: 'prot', value: Number(egNow.value?.protected_areas || 0), label: t('áreas protegidas'), to: '#mapa-vivo' },
-])
-onMounted(() => {
-  const base = useRuntimeConfig().app.baseURL
-  const pull = async () => { try { liveEg.value = await $fetch(`${base}data/eg-summary.json?t=${Math.floor(Date.now() / 60000)}`); liveStale.value = false } catch { liveStale.value = true } }
-  pull()
-  const iv = setInterval(pull, 600000), vis = () => { if (!document.hidden) pull() }
-  document.addEventListener('visibilitychange', vis)
-  onBeforeUnmount(() => { clearInterval(iv); document.removeEventListener('visibilitychange', vis) })
-})
+const stAgents = computed(() => Number(egNow.value?.agents || agents.value.length || 0))
+const stClaims = computed(() => Number(egNow.value?.claims || 0))
+const stProt = computed(() => Number(egNow.value?.protected_areas || 0))
+const stChannels = computed(() => Number(canais.value?.items?.length || 0))
 useGsapScope(root, ({ gsap, SplitText, mm }) => {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.utils.toArray<HTMLElement>('.man-b').forEach((b) => {
@@ -409,7 +395,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .hero-hl a:hover { padding-left:1rem; color:var(--acc) }
 .hero-hl b { font-weight:400; font-size:clamp(1.8rem,4vw,3.2rem); line-height:1 }
 @media (max-width:700px) { .hero-hl a { grid-template-columns:2rem 1fr } .hero-hl a > span:last-child { display:none } }
-.dir-add { margin:1.2rem 0 0 } @media (max-width:800px) { .dir-add { display:flex; flex-direction:column; align-items:center; gap:.7rem } .dir-add > * { width:min(100%, 21rem) } }
+.dir-stats, .ms-stats { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 0 } .dir-add { margin:1.2rem 0 0 } @media (max-width:800px) { .dir-add { display:flex; flex-direction:column; align-items:center; gap:.7rem } .dir-add > * { width:min(100%, 21rem) } }
 .band { padding:1.4rem 0; font-size:clamp(2.2rem,6vw,5rem); border-block:1px solid var(--hair); line-height:1 }
 .band i { color:var(--acc); font-style:normal } .band .dot { display:inline-block; width:.3em; height:.3em; background:var(--acc); transform:rotate(45deg); margin:0 .7em; vertical-align:middle }
 .manifesto .man-beats { display:grid; gap:clamp(3rem,8vw,6.5rem) }
