@@ -20,7 +20,9 @@
       <div ref="manifesto" class="man-beats">
         <div v-for="(b, i) in MAN" :key="i" class="man-b">
           <span class="mono man-k">{{ locale === 'en' ? b.ken : b.kpt }}</span>
-          <p class="man-t display"><span v-for="(l, j) in b.lines" :key="j" class="man-l" v-html="manLine(l)" /></p>
+          <p class="man-t display">
+            <span v-for="(l, j) in b.lines" :key="j" class="man-l" :class="[`c${(i + j) % 4}`, (i + j) % 2 ? 'r' : 'l', { big: l.big }]" v-html="manLine(l)" />
+          </p>
           <NuxtLink v-if="b.src" class="mono man-src" to="/explorar#xp-prata">{{ t(`Fonte das medidas`) }}</NuxtLink>
         </div>
       </div>
@@ -305,16 +307,17 @@ const initials = (s: string) => s.replace(/[^\p{L}\s]/gu, '').split(/\s+/).filte
 // Intro text in short beats. Wording is the original paragraph, split; emphasised parts are in k.
 const MAN = [
   { kpt: 'Onde', ken: 'Where', src: true, lines: [
-    { pt: 'Sob 1.300 metros de altitude,', en: 'At 1,300 meters,', k: ['1.300 metros', '1,300 meters'] },
-    { pt: 'uma caldera colapsada de 33 km', en: 'a collapsed caldera 33 km wide', k: ['33 km', '33 km'] },
-    { pt: 'guarda as nascentes de sete cidades.', en: 'holds the springs of seven cities.', k: ['sete cidades', 'seven cities'] } ] },
+    { pt: 'Nos 1.300 metros de altitude,', en: 'At 1,300 meters of altitude,', k: ['1.300 metros', '1,300 meters'] },
+    { pt: 'um vulcão milenar colapsado de 33 km', en: 'an ancient volcano, collapsed, 33 km wide,', k: ['33 km', '33 km'] },
+    { pt: 'guarda águas medicinais e riquezas do futuro.', en: 'keeps medicinal waters and the riches of the future.', k: ['águas medicinais', 'medicinal waters'] } ] },
   { kpt: 'A pergunta', ken: 'The question', lines: [
     { pt: 'Hoje a pergunta é grande:', en: 'Today the question is big:' },
-    { pt: 'terras raras.', en: 'rare earths.', k: ['terras raras', 'rare earths'], big: true } ] },
-  { kpt: 'O que é isto', ken: 'What this is', lines: [
-    { pt: 'Este observatório junta o que é público,', en: 'This observatory gathers what is public,' },
-    { pt: 'com fonte e data,', en: 'with source and date,', k: ['fonte e data', 'source and date'] },
-    { pt: 'para a água ser defendida com evidência.', en: 'so the water can be defended with evidence.', k: ['evidência', 'evidence'] } ] },
+    { pt: 'seremos “Zona de Sacrifício” colonial', en: 'will we be a colonial “Sacrifice Zone”', k: ['“Zona de Sacrifício”', '“Sacrifice Zone”'], big: true },
+    { pt: 'ou “Reserva Federal”', en: 'or a “Federal Reserve”', k: ['“Reserva Federal”', '“Federal Reserve”'], big: true },
+    { pt: 'com institutos de pesquisa e meio ambiente?', en: 'with research and environment institutes?' } ] },
+  { kpt: 'O que é o Observatório', ken: 'What the Observatory is', lines: [
+    { pt: 'Este observatório junta o que é público no vulcão,', en: 'This observatory gathers what is public about the volcano,' },
+    { pt: 'para a água ser defendida, e o Vulcão inteiro federalizado.', en: 'so the water can be defended, and the whole Volcano made federal.', k: ['Vulcão inteiro federalizado', 'whole Volcano made federal'] } ] },
 ]
 const manLine = (l: { pt: string; en: string; k?: string[]; big?: boolean }) => {
   const en = locale.value === 'en', txt = en ? l.en : l.pt, key = l.k ? l.k[en ? 1 : 0] : ''
@@ -342,8 +345,11 @@ const cClaims = ref<HTMLElement>(), cAgents = ref<HTMLElement>(), cProt = ref<HT
 useGsapScope(root, ({ gsap, SplitText, mm }) => {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.utils.toArray<HTMLElement>('.man-b').forEach((b) => {
-      const ls = b.querySelectorAll('.man-l, .man-k, .man-src')
-      gsap.fromTo(ls, { opacity: 0, yPercent: 40 }, { opacity: 1, yPercent: 0, duration: 0.8, stagger: 0.14, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 82%', once: true } })
+      gsap.fromTo(b.querySelectorAll('.man-k, .man-src'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 85%', once: true } })
+      b.querySelectorAll('.man-l').forEach((l, n) => {
+        const r = l.classList.contains('r')
+        gsap.fromTo(l, { opacity: 0, xPercent: r ? 55 : -55 }, { opacity: 1, xPercent: 0, duration: 0.95, delay: n * 0.08, ease: 'power4.out', scrollTrigger: { trigger: l, start: 'top 90%', once: true } })
+      })
     })
     const count = (el: HTMLElement | undefined, to: number) => { if (!el || !to) return; const o = { v: 0 }; gsap.to(o, { v: to, duration: 2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => (el.textContent = String(Math.round(o.v))) }) }
     watch(() => [eg.value?.claims, agents.value.length, canais.value?.items?.length], () => { count(cClaims.value, eg.value?.claims); count(cAgents.value, eg.value?.agents || agents.value.length); count(cProt.value, eg.value?.protected_areas); count(cCan.value, canais.value?.items?.length) }, { immediate: true })
@@ -371,12 +377,21 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .dir-add { margin:1.2rem 0 0 }
 .band { padding:1.4rem 0; font-size:clamp(2.2rem,6vw,5rem); border-block:1px solid var(--hair); line-height:1 }
 .band i { color:var(--acc); font-style:normal } .band .dot { display:inline-block; width:.3em; height:.3em; background:var(--acc); transform:rotate(45deg); margin:0 .7em; vertical-align:middle }
-.manifesto .man-beats { display:grid; gap:clamp(2.5rem,7vw,5.5rem); max-width:1100px }
-.man-b { display:grid; gap:.9rem; grid-template-columns:minmax(6rem,10rem) 1fr; align-items:start } .man-k { color:var(--acc-t); padding-top:.9rem; letter-spacing:.14em; text-transform:uppercase; font-size:12px } .vbg .man-k { color:inherit }
-.manifesto .man-t { font-size:clamp(1.9rem,4.4vw,4rem); line-height:1.04; margin:0; display:flex; flex-direction:column; gap:.1em }
-.man-l { display:block } .man-t em { font-style:italic; color:var(--acc-t) } .vbg .man-t em { color:var(--acc) }
-.man-src { grid-column:2; font-size:12px; letter-spacing:.1em; text-transform:uppercase; text-decoration:underline; text-underline-offset:3px; width:fit-content }
-@media (max-width:700px) { .man-b { grid-template-columns:1fr; gap:.4rem } .man-k { padding-top:0 } .man-src { grid-column:1 } }
+.manifesto .man-beats { display:grid; gap:clamp(3rem,8vw,6.5rem) }
+.man-b { display:grid; gap:1rem; grid-template-columns:1fr; align-items:start } .man-k { color:var(--acc-t); padding-top:.9rem; letter-spacing:.14em; text-transform:uppercase; font-size:12px } .vbg .man-k { color:inherit }
+.manifesto .man-t { font-size:clamp(1.6rem,3.8vw,3.4rem); line-height:1.08; margin:0; display:flex; flex-direction:column; gap:.28em; overflow:hidden; padding-block:.1em }
+.man-l { display:block; width:fit-content; max-width:min(100%,38ch); padding:.28em 1.5em .3em .6em; color:var(--ink); background:var(--paper) }
+.man-l.big { max-width:min(100%,24ch); font-size:1.12em }
+.man-l.l { align-self:flex-start; padding:.28em 1.9em .3em .65em; clip-path:polygon(0 0,100% 0,calc(100% - .75em) 100%,0 100%) }
+.man-l.r { align-self:flex-end; text-align:right; padding:.28em .65em .3em 1.9em; clip-path:polygon(.75em 0,100% 0,100% 100%,0 100%) }
+.man-l.c0 { background:var(--acc); color:#0e0e0c }
+.man-l.c1 { background:var(--ink); color:var(--bg) }
+.man-l.c2 { background:var(--paper); color:var(--ink); box-shadow:inset 0 -3px 0 var(--acc) }
+.man-l.c3 { background:var(--accent-2); color:#0e0e0c }
+.man-t em { font-style:italic; text-decoration:underline; text-decoration-thickness:.05em; text-underline-offset:.12em }
+.man-l.c1 em { color:var(--acc) } .man-l.c1 em { text-decoration:none }
+.man-src { grid-column:1; font-size:12px; letter-spacing:.1em; text-transform:uppercase; text-decoration:underline; text-underline-offset:3px; width:fit-content }
+@media (max-width:700px) { .man-l { max-width:92% } .man-k { padding-top:0 } .man-src { grid-column:1 } }
 .dark { background:var(--dk); color:var(--dk-ink) }
 .dark .mut, .dark .cap { color:var(--dk-mut) }
 .big { font-size:clamp(3rem,9vw,8.5rem); margin:0 0 2rem; line-height:.9 }
