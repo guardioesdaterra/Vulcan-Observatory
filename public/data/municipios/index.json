@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T19:24:09.622Z",
+ "generated_at": "2026-12-06T19:32:53.043Z",
  "cities": [
   {
    "slug": "caldas",
@@ -15,7 +15,9 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "photos"
+   ]
   },
   {
    "slug": "pocos-de-caldas",
@@ -66,6 +68,7 @@
     "osm_areas": 0
    },
    "failed": [
+    "photos",
     "osm"
    ]
   },
@@ -84,6 +87,7 @@
     "osm_areas": 0
    },
    "failed": [
+    "photos",
     "osm"
    ]
   },
@@ -102,6 +106,7 @@
     "osm_areas": 0
    },
    "failed": [
+    "photos",
     "osm"
    ]
   },
@@ -120,6 +125,7 @@
     "osm_areas": 0
    },
    "failed": [
+    "photos",
     "osm"
    ]
   }
