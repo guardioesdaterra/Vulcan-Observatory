@@ -130,6 +130,7 @@
       <div class="chap mono"><b>09</b><i /><span>{{ t(`Barragem`) }}</span></div>
       <h2 class="display big">{{ t(`Barragem em nível alto`) }}</h2>
       <p class="mono cap">{{ t(`Trecho do documentário PRATA ATIVA (2024), 14:00 a 15:50. Abaixo, o que as fontes públicas confirmam.`) }}</p>
+      <DamHeroChips />
     </section>
     <DamBlock />
 

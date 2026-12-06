@@ -2,13 +2,36 @@
   <div class="dm">
     <section class="sec dm-sec dm-stats" aria-label="Status">
       <p class="mono dm-lead">{{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
+      <h3 class="display dm-h dm-h-top">{{ t(`O quadro hoje, nos dados oficiais`) }}</h3>
+      <ul class="dm-board">
+        <li v-for="b in DAM_BOARD" :key="b.name" :class="'l' + b.lvl">
+          <span class="dm-chip mono"><i />{{ en ? b.stEn : b.st }}</span>
+          <b class="display">{{ en ? b.nameEn : b.name }}</b>
+          <span class="mono dm-where">{{ en ? b.whereEn : b.where }}</span>
+          <a class="mono" :href="b.url" target="_blank" rel="noopener">{{ b.src }} · {{ fmt(b.d) }} ↗</a>
+        </li>
+      </ul>
+      <div class="dm-split">
+        <p class="mono">{{ t(`Poços de Caldas: barragens com Plano de Ação de Emergência`) }}</p>
+        <div class="dm-bar" role="img" :aria-label="`${DAM_SPLIT.total}: ` + DAM_SPLIT.parts.map((x) => x.k + ' ' + x.n).join(', ')">
+          <span v-for="(x, i) in DAM_SPLIT.parts" :key="x.k" :class="'p' + i" :style="{ flex: x.n }"><b class="display">{{ x.n }}</b><em class="mono">{{ x.k }}</em></span>
+        </div>
+        <a class="mono" :href="DAM_SPLIT.url" target="_blank" rel="noopener">{{ DAM_SPLIT.src }} ↗</a>
+      </div>
       <ul class="dm-big">
-        <li v-for="s in DAM_STATS" :key="s.l">
+        <li v-for="s in DAM_STATS.slice(2)" :key="s.l">
           <b class="display">{{ en ? s.kEn : s.k }}</b>
           <span>{{ en ? s.lEn : s.l }}</span>
           <a class="mono" :href="s.url" target="_blank" rel="noopener">{{ s.src }} · {{ fmt(s.d) }} ↗</a>
         </li>
       </ul>
+      <nav class="dm-nav mono" :aria-label="t(`Ir para`)">
+        <a v-for="g in DAM_GROUPS" :key="g.id" :href="'#barragem-' + g.id">{{ en ? g.kickerEn : g.kicker }}</a>
+      </nav>
+      <h4 class="mono dm-tl-h">{{ t(`Linha do tempo, só com datas das fontes`) }}</h4>
+      <ol class="dm-tl">
+        <li v-for="e in DAM_TIMELINE" :key="e.d + e.src"><span class="mono">{{ fmt(e.d) }}</span><p>{{ en ? e.en : e.pt }}</p><a class="mono" :href="e.url" target="_blank" rel="noopener">{{ e.src }} ↗</a></li>
+      </ol>
     </section>
 
     <section v-for="(g, gi) in DAM_GROUPS" :id="'barragem-' + g.id" :key="g.id" class="sec dm-sec" :class="gi % 2 ? 'dm-alt' : ''">
@@ -43,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-import { DAM_STATS, DAM_GROUPS, DAM_QUOTES, DAM_GAPS } from '~/content/dam'
+import { DAM_STATS, DAM_GROUPS, DAM_QUOTES, DAM_GAPS, DAM_BOARD, DAM_SPLIT, DAM_TIMELINE } from '~/content/dam'
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const M = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
@@ -89,4 +112,30 @@ const fmt = (d: string) => {
   .dm-row { grid-template-columns:1fr; gap:.5rem; padding:1.2rem 0 }
   .dm-q { grid-template-columns:1fr }
 }
+
+.dm-h-top { margin-bottom:1.6rem }
+.dm-board { list-style:none; margin:0 0 2rem; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--hair); border:1px solid var(--hair) }
+.dm-board li { background:#0b0a08; padding:1.4rem 1.3rem; display:flex; flex-direction:column; gap:.55rem; position:relative }
+.dm-board li::before { content:''; position:absolute; left:0; top:0; right:0; height:4px; background:#e0a526 }
+.dm-board li.l2::before { background:#ff4b1f }
+.dm-chip { display:inline-flex; align-items:center; gap:.5rem; align-self:flex-start; padding:.3rem .7rem; border:1px solid #e0a526; border-radius:99px; color:#f3c158; font-size:11px; letter-spacing:.1em; text-transform:uppercase }
+.dm-chip i { width:8px; height:8px; border-radius:50%; background:currentColor }
+.l2 .dm-chip { border-color:#ff6a3d; color:#ff8a63 }
+.dm-board b { font-size:clamp(1.4rem,2.4vw,2rem); line-height:1.05; font-weight:400 }
+.dm-where { color:var(--mut); font-size:12px }
+.dm-board a, .dm-split a, .dm-tl a { color:var(--mut); font-size:11px; text-decoration:underline; text-underline-offset:3px }
+.dm-split { margin:0 0 2rem } .dm-split p { margin:0 0 .6rem; color:var(--mut) }
+.dm-bar { display:flex; height:64px; margin-bottom:.5rem; gap:2px }
+.dm-bar span { display:flex; align-items:center; gap:.7rem; padding:0 1rem; min-width:0 }
+.dm-bar .p0 { background:#ff4b1f; color:#fff } .dm-bar .p1 { background:#efeae2; color:#0b0a08 }
+.dm-bar b { font-size:2rem; font-weight:400 } .dm-bar em { font-style:normal; font-size:12px; letter-spacing:.1em; text-transform:uppercase }
+.dm-nav { display:flex; flex-wrap:wrap; gap:.5rem; margin:2rem 0 }
+.dm-nav a { min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; font-size:12px; text-decoration:none; color:var(--ink); transition:background .2s, color .2s }
+.dm-nav a:hover { background:#efeae2; color:#0b0a08 }
+.dm-tl-h { margin:2.4rem 0 1rem; color:var(--mut); letter-spacing:.1em; text-transform:uppercase; font-weight:500 }
+.dm-tl { list-style:none; margin:0; padding:0 0 0 1.2rem; border-left:1px solid var(--hair) }
+.dm-tl li { position:relative; padding:0 0 1.3rem 1.2rem; display:grid; gap:.25rem }
+.dm-tl li::before { content:''; position:absolute; left:-1.2rem; top:.35rem; width:9px; height:9px; margin-left:-4px; border-radius:50%; background:#ff6a3d }
+.dm-tl span { color:#ff8a63; font-size:12px } .dm-tl p { margin:0; max-width:60ch }
+@media (max-width:800px) { .dm-board { grid-template-columns:1fr } .dm-bar { height:56px } }
 </style>

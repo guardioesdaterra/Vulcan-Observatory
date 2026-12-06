@@ -324,4 +324,10 @@ export const EN: Record<string, string> = {
  "Legenda automática do documentário PRATA ATIVA (2024). Pode conter erros.": "Automatic subtitles of the documentary PRATA ATIVA (2024). May contain errors.",
  "Ocultar legendas": "Hide subtitles",
  "Mostrar legendas": "Show subtitles",
+ "O quadro hoje, nos dados oficiais": "The picture today, in the official data",
+ "Poços de Caldas: barragens com Plano de Ação de Emergência": "Poços de Caldas: dams with an Emergency Action Plan",
+ "Ir para": "Jump to",
+ "Linha do tempo, só com datas das fontes": "Timeline, only with the sources' dates",
+ "Fonte: boletim mensal da ANM, dados até 02/12/2026.": "Source: ANM monthly bulletin, data up to 02/12/2026.",
+ "Ver fontes e detalhes": "See sources and details",
 }
