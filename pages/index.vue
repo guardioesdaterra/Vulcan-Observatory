@@ -35,10 +35,32 @@
       <p ref="manifesto" class="man-t">{{ t(`Sob 1.300 metros de altitude, uma caldera colapsada de 33 km guarda as nascentes de sete cidades. Hoje a pergunta é grande: terras raras. Este observatório junta o que é público, com fonte e data, para a água ser defendida com evidência.`) }}</p>
     </section>
 
+    <!-- 06 LIVE MAP -->
+    <section ref="mapSec" class="mapsec">
+      <div class="chap mono ms-chap"><b>02</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
+      <h2 class="display big ms-h">{{ t(`O território`) }}<br /><span class="o">{{ t(`em camadas`) }}</span></h2>
+      <div class="ms-map"><EgMapFrame /></div>
+      <div class="clip-slot rv"><SceneClip n="02" title="O ciclo e o território" :start="100" :end="287" /></div>
+      <NuxtLink to="/mapa" class="btn ms-cta" data-cursor="ver">{{ t(`Tela cheia →`) }}</NuxtLink>
+    </section>
+
+    <!-- 08 CITIES -->
+    <section id="cidades" ref="cities" class="sec cities">
+      <div class="chap mono"><b>03</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
+      <ul class="c-list">
+        <li v-for="(c, i) in CITY_ORDER" :key="c" :data-img="CITY_IMG[c]">
+          <NuxtLink :to="{ path: '/explorar', query: { cidade: c } }" class="c-row" data-cursor="ver">
+            <span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display c-n">{{ c }}</span><span class="mono c-k">{{ cityCount[c] ?? 0 }} {{ t('itens') }}</span>
+          </NuxtLink>
+        </li>
+      </ul>
+      <div ref="hoverImg" class="c-hover"><img v-for="c in CITY_ORDER" :key="c" :src="img(CITY_IMG[c]!)" :data-c="c" alt="" /></div>
+    </section>
+
     <!-- 03 DESCENT -->
     <section ref="descent" class="descent">
       <div class="fx"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" class="d-bg" loading="lazy" decoding="async" /></div>
-      <div class="chap mono d-chap"><b>02</b><i /><span>{{ t(`A caldera`) }}</span></div>
+      <div class="chap mono d-chap"><b>04</b><i /><span>{{ t(`A caldera`) }}</span></div>
       <svg class="d-rings" viewBox="0 0 800 800" aria-hidden="true">
         <circle v-for="(r, i) in [360, 270, 180, 90]" :key="r" :class="'dr dr' + i" cx="400" cy="400" :r="r" fill="none" stroke="#ff3b1d" stroke-width="3" pathLength="1" />
       </svg>
@@ -53,7 +75,7 @@
 
     <!-- 04 LAYERS: a geological column, stepped like strata -->
     <section class="gcol">
-      <div class="crew-head"><div class="chap mono"><b>03</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div><h2 class="display big">{{ t(`Um vulcão,`) }}<br /><span class="o">{{ t(`cinco camadas`) }}</span></h2></div>
+      <div class="crew-head"><div class="chap mono"><b>05</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div><h2 class="display big">{{ t(`Um vulcão,`) }}<br /><span class="o">{{ t(`cinco camadas`) }}</span></h2></div>
       <div class="gcol-col">
         <NuxtLink v-for="(p, i) in LAYERS" :key="p.n" :to="p.to" class="stratum rv" :style="{ '--sa': STRATA_ACC[i % STRATA_ACC.length] }">
           <span class="st-n display">{{ p.n }}</span>
@@ -61,13 +83,14 @@
           <span class="st-b"><span class="display st-h">{{ t(p.y) }}</span><span class="st-t">{{ t(p.t) }}</span><span class="mono st-go">{{ t(`Abrir camada`) }} →</span></span>
         </NuxtLink>
       </div>
+      <div class="clip-slot rv"><SceneClip n="04" title="Urânio no planalto" :start="420" :end="660" /></div>
       <div class="strata-end"><a href="#diretorio" class="display big end-t" data-cursor="ver">{{ t(`Tudo isso,`) }}<br />{{ t(`aqui embaixo ↓`) }}</a></div>
     </section>
 
     <!-- 05 RUSH -->
     <section class="sec rush">
       <div class="fx"><FxView><BitsPixelBurst :colors="['#ff4d1f', '#ff3b30', '#ff3b30', '#2bff88']" :speed="0.8" :light-mode="!isDark" /></FxView></div>
-      <div class="chap mono"><b>04</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
+      <div class="chap mono"><b>06</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
       <div class="rush-grid">
         <div class="rush-l">
           <div class="rush-num display"><span ref="cClaims">0</span></div>
@@ -80,23 +103,26 @@
           <figure class="r-fig"><img :src="img('fig-rare-earth-map')" :alt="t(`Mapa de processos de terras raras ao redor do planalto, por titular`)" loading="lazy" width="1800" height="1300" /></figure>
         </div>
       </div>
+      <div class="clip-slot rv"><SceneClip n="05" title="Caldas e a INB" :start="660" :end="950" /></div>
       <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<span class="o grad-anim">{{ t(`6 delas aqui`) }}</span></h3>
       <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i" class="rv"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ t(d) }}</p></li></ol>
       <p class="mono mut" style="margin-top:2rem">{{ t(`Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.`) }}</p>
     </section>
 
-    <!-- 06 LIVE MAP -->
-    <section ref="mapSec" class="mapsec">
-      <div class="chap mono ms-chap"><b>05</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
-      <h2 class="display big ms-h">{{ t(`O território`) }}<br /><span class="o">{{ t(`em camadas`) }}</span></h2>
-      <div class="ms-map"><EgMapFrame /></div>
-      <NuxtLink to="/mapa" class="btn ms-cta" data-cursor="ver">{{ t(`Tela cheia →`) }}</NuxtLink>
+    <!-- 09 NEWS -->
+    <section class="sec news">
+      <div class="chap mono"><b>07</b><i /><span>{{ t(`Agora na região`) }}</span></div>
+      <ul class="n-list">
+        <li v-for="n in news" :key="n.id" class="rv"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ n.published_at?.slice(0, 10) }}</span><span class="n-t">{{ n.title }}</span><span class="mono mut">{{ n.source.name }}</span></a></li>
+      </ul>
+      <div class="clip-slot rv"><SceneClip n="06" title="Monitorar para sempre" :start="950" :end="1230" /></div>
+      <p class="mono mut">{{ t(`Só título e link, com a fonte. Coleta diária.`) }}</p>
     </section>
 
     <!-- DIRETORIO -->
     <section id="diretorio" class="dir">
       <div class="fx"><FxView><BitsPixelStars :light-mode="!isDark" /></FxView></div>
-      <div class="chap mono"><b>06</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
+      <div class="chap mono"><b>08</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
       <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><span class="o">{{ t(`e movimentos`) }}</span></h2>
       <div class="dir-bar">
         <input v-model="q" class="dir-q" type="search" :placeholder="t(`Buscar por nome`)" :aria-label="t(`Buscar no diretório`)" />
@@ -107,6 +133,7 @@
       </ul>
       <p class="mono dir-c">{{ filtered.length }} {{ t('de') }} {{ agents.length }} {{ t('registros públicos. Fonte: Mapa Cultura Viva e Floresta Ativista, atualizados pela coleta diária.') }}</p>
       <button v-if="filtered.length > limit" class="btn line" @click="limit += 40">{{ t(`Ver mais`) }}</button>
+      <div class="clip-slot rv"><SceneClip n="07" title="Vozes da comunidade" :start="1230" :end="1680" /></div>
       <div v-if="hasIg" class="ig-sec">
         <h3 class="display ig-h">{{ t(`Posts de coletivos`) }}</h3>
         <p class="mono mut">{{ t(`Posts públicos do Instagram, incorporados pelo player oficial a partir de links curados. Sem raspagem.`) }}</p>
@@ -114,9 +141,36 @@
       </div>
     </section>
 
+    <!-- 07 SCIENCE -->
+    <section class="sec sci">
+      <div class="chap mono"><b>09</b><i /><span>{{ t(`Ciência`) }}</span></div>
+      <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
+      <p class="sci-p">{{ t(`Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.`) }}</p>
+      <Marquee class="figs" :speed="60"><figure v-for="f in figs" :key="f"><img :src="img(f)" :alt="'Figura científica ' + f" loading="lazy" height="520" /></figure></Marquee>
+          <div class="clip-slot rv"><SceneClip n="08" title="Pesquisa nos bairros" :start="1680" :end="1980" /></div>
+    </section>
+
+    <!-- 10 HISTORIA -->
+    <section class="sec hist">
+      <div class="chap mono"><b>10</b><i /><span>{{ t(`História das águas`) }}</span></div>
+      <h2 class="display big">{{ t(`Um fio d'água,`) }}<br /><span class="o">{{ t(`cinco séculos`) }}</span></h2>
+      <ol class="tl">
+        <li class="rv"><span class="badge">{{ t(`Antes de Minas`) }}</span><p>{{ t(`Povos indígenas, como os Caiapó em Poços de Caldas, viviam neste território com outras ocupações e outras visões de mundo, muito antes do ouro e da mineração.`) }}</p></li>
+        <li class="rv"><span class="badge">{{ t(`Séc. XV em diante`) }}</span><p>{{ t(`Bandeirantes paulistas descobrem ouro no território. Para escoar a riqueza nascem os caminhos do ouro, com postos militares e de controle fiscal — um deles entre o atual Bairro do Marco e o centro de Águas da Prata, com uma tranqueira de troncos documentada em registros da época.`) }}</p></li>
+        <li class="rv"><span class="badge">1823</span><p>{{ t(`Nasce em Cabo Verde (MG) Rufino Luiz de Castro Gavião. Negro em tempo pré-Abolição, viveu e trabalhou em São João da Boa Vista como alfaiate, dentista, curador, secretário e vereador.`) }}</p></li>
+        <li class="rv"><span class="badge">1876</span><p>{{ t(`Caçando na fazenda do coronel Gabriel Ferreira, Rufino nota um veio d'água às beiras do Ribeirão da Prata, procurado pelos animais. Ao beber, suas frequentes indisposições estomacais desaparecem — e ele espalha a notícia com a comunidade da Estrada de Ferro Mogiana.`) }}</p></li>
+        <li class="rv"><span class="badge ok">1910</span><p>{{ t(`Um laboratório em São Paulo confirma: a água é alcalina e de alta mineralização, semelhante à de Vichy, na França. O reconhecimento chega mais de 20 anos após a morte de Rufino.`) }}</p></li>
+        <li class="rv"><span class="badge">1913</span><p>{{ t(`As nascentes de Águas da Prata são arrendadas para a iniciativa privada.`) }}</p></li>
+        <li class="rv"><span class="badge warn">1982–1995</span><p>{{ t(`A INB produz urânio em Caldas. A unidade está hoje em descomissionamento, a menos de 2 km do projeto Caldeira.`) }}</p></li>
+        <li class="rv"><span class="badge warn">2025</span><p>{{ t(`Copam aprova, em 19 de dezembro, as licenças prévias Colossus (Viridis, Poços de Caldas) e Caldeira (Meteoric, Caldas).`) }}</p></li>
+      </ol>
+      <p class="mono mut">{{ t(`Fonte: documentário PRATA ATIVA (Bhumisparsha School, 2024), citando a pesquisa do historiador Rodrigo Falcone.`) }}</p>
+      <div class="clip-slot rv"><SceneClip n="11" title="História das fontes" :start="2829" :end="3290" /></div>
+    </section>
+
     <!-- CANAIS -->
     <section id="canais" class="dir canais">
-      <div class="chap mono"><b>07</b><i /><span>{{ t(`Quem pode resolver`) }}</span></div>
+      <div class="chap mono"><b>11</b><i /><span>{{ t(`Quem pode resolver`) }}</span></div>
       <h2 class="display big">{{ t(`Canais de`) }}<br /><span class="o">{{ t(`denúncia e acesso`) }}</span></h2>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
       <ul class="dir-list">
@@ -125,42 +179,13 @@
       <p class="mono dir-c">{{ t('Só canais institucionais públicos, sem telefones pessoais. Verificado em') }} {{ canais?.checked_at }}. {{ t('Números só quando publicados na página oficial.') }}</p>
     </section>
 
-    <!-- 07 SCIENCE -->
-    <section class="sec sci">
-      <div class="chap mono"><b>06</b><i /><span>{{ t(`Ciência`) }}</span></div>
-      <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
-      <p class="sci-p">{{ t(`Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.`) }}</p>
-      <Marquee class="figs" :speed="60"><figure v-for="f in figs" :key="f"><img :src="img(f)" :alt="'Figura científica ' + f" loading="lazy" height="520" /></figure></Marquee>
-    </section>
-
-    <!-- 08 CITIES -->
-    <section id="cidades" ref="cities" class="sec cities">
-      <div class="chap mono"><b>07</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
-      <ul class="c-list">
-        <li v-for="(c, i) in CITY_ORDER" :key="c" :data-img="CITY_IMG[c]">
-          <NuxtLink :to="{ path: '/explorar', query: { cidade: c } }" class="c-row" data-cursor="ver">
-            <span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display c-n">{{ c }}</span><span class="mono c-k">{{ cityCount[c] ?? 0 }} {{ t('itens') }}</span>
-          </NuxtLink>
-        </li>
-      </ul>
-      <div ref="hoverImg" class="c-hover"><img v-for="c in CITY_ORDER" :key="c" :src="img(CITY_IMG[c]!)" :data-c="c" alt="" /></div>
-    </section>
-
-    <!-- 09 NEWS -->
-    <section class="sec news">
-      <div class="chap mono"><b>08</b><i /><span>{{ t(`Agora na região`) }}</span></div>
-      <ul class="n-list">
-        <li v-for="n in news" :key="n.id" class="rv"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ n.published_at?.slice(0, 10) }}</span><span class="n-t">{{ n.title }}</span><span class="mono mut">{{ n.source.name }}</span></a></li>
-      </ul>
-      <p class="mono mut">{{ t(`Só título e link, com a fonte. Coleta diária.`) }}</p>
-    </section>
-
     <!-- OUTRO -->
     <section ref="outro" class="outro">
       <div class="fx"><FxView><BitsLightRays v-if="isDark" rays-origin="bottom-center" rays-color="#ff3b30" :ray-length="1.8" :light-mode="!isDark" :opacity="0.85" /></FxView></div>
       <p class="display o-t">
         <span class="mask-line"><span class="ol">{{ t(`A gente vive`) }}</span></span><span class="mask-line"><span class="ol">{{ t(`de água,`) }}</span></span><span class="mask-line"><span class="ol o">{{ t(`não de minério`) }}</span></span>
       </p>
+      <div class="clip-slot"><SceneClip n="12" title="Cuidado e ação" :start="3290" :end="3590" /></div>
       <div class="o-b"><a href="#diretorio" class="btn lava">{{ t(`Diretório`) }}</a><NuxtLink to="/mapa" class="btn line">{{ t(`Mapa em tela cheia`) }}</NuxtLink></div>
     </section>
   </main>
@@ -382,6 +407,13 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 /* news */
 .n-list { list-style:none; padding:0; margin:0 0 2rem } .n-list a { display:grid; grid-template-columns:8rem 1fr auto; gap:1rem; padding:1.2rem 0; border-top:1px solid var(--line); text-decoration:none; align-items:baseline; transition:color .25s, padding .35s } .n-list a:hover { color:var(--lava); padding-left:1rem }
 .n-t { font-size:clamp(1.1rem,2.2vw,1.9rem); font-weight:600; line-height:1.15 }
+/* clip slot */
+.clip-slot { max-width:560px; margin:calc(var(--px)*8) 0 }
+/* historia timeline */
+.tl { list-style:none; padding:0; margin:calc(var(--px)*10) 0 0; max-width:70ch }
+.tl li { display:grid; grid-template-columns:11rem 1fr; gap:calc(var(--px)*4); padding:calc(var(--px)*5) 0; border-top:2px solid var(--line) }
+.tl p { margin:0; max-width:56ch }
+@media (max-width:700px) { .tl li { grid-template-columns:1fr; gap:calc(var(--px)*2) } }
 /* outro */
 .outro { position:relative; min-height:100svh; display:grid; place-content:center; text-align:center; overflow:hidden; padding:6rem 1rem; gap:2rem }
 .o-t { position:relative; z-index:2; font-size:clamp(4rem,15vw,15rem); margin:0 } .o-b { position:relative; z-index:2; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap }
