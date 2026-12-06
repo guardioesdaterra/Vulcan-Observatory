@@ -103,10 +103,12 @@
     <!-- 06 CALDERA -->
     <section class="sec descent">
       <div class="chap mono"><b>06</b><i /><span>{{ t(`A caldera`) }}</span></div>
-      <div class="d-wrap">
-        <figure class="d-fig"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" loading="lazy" decoding="async" width="1600" height="1100" /><figcaption class="mono cap">{{ t(`Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)`) }}</figcaption></figure>
+      <div ref="dWrap" class="d-wrap" :style="{ '--di': dActive }">
+        <figure class="d-fig"><div class="d-frame"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" loading="lazy" decoding="async" width="1600" height="1100" /></div><figcaption class="mono cap">{{ t(`Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)`) }}</figcaption>
+          <p class="mono d-prog" aria-hidden="true"><b>{{ String(dActive + 1).padStart(2, '0') }}</b> / {{ String(CALDERA_STEPS.length).padStart(2, '0') }}<span class="d-bar"><i :style="{ transform: `scaleX(${(dActive + 1) / CALDERA_STEPS.length})` }" /></span></p>
+        </figure>
         <ol class="d-steps">
-          <li v-for="s in CALDERA_STEPS" :key="s.n"><div class="display d-n">{{ s.n }}<small>{{ s.u }}</small></div><p>{{ t(s.t) }}</p></li>
+          <li v-for="(s, i) in CALDERA_STEPS" :key="s.n" class="d-step" :class="{ on: i === dActive }" :data-i="i"><div class="display d-n">{{ s.n }}<small>{{ s.u }}</small></div><p>{{ t(s.t) }}</p></li>
         </ol>
       </div>
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
@@ -117,11 +119,11 @@
       <BgVideo clip="scene-04" bg="bg-04" />
       <div class="chap mono"><b>07</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div>
       <h2 class="display big">{{ t(`Um vulcão,`) }}<br /><i class="o">{{ t(`cinco camadas`) }}</i></h2>
-      <div class="layers">
-        <NuxtLink v-for="p in LAYERS" :key="p.n" :to="p.to" class="layer" data-cursor="ver">
+      <div class="layers" @mouseleave="lActive = lActive">
+        <NuxtLink v-for="(p, i) in LAYERS" :key="p.n" :to="p.to" class="layer" :class="{ on: i === lActive }" data-cursor="ver" @mouseenter="lActive = i" @focus="lActive = i">
           <span class="display ly-n">{{ p.n }}</span>
           <figure class="ly-img"><img :src="img(p.img)" :alt="t(p.y)" loading="lazy" width="1200" height="800" /></figure>
-          <span class="ly-b"><span class="display ly-h">{{ t(p.y) }}</span><span class="ly-t">{{ t(p.t) }}</span><span class="mono">{{ t(`Abrir camada`) }} →</span></span>
+          <span class="ly-b"><span class="display ly-h">{{ t(p.y) }}</span><span class="ly-t">{{ t(p.t) }}</span><span class="mono ly-go">{{ t(`Abrir camada`) }} →</span></span>
         </NuxtLink>
       </div>
       <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
@@ -319,6 +321,13 @@ async function toggleMapFs() {
   try { if (!el.requestFullscreen) throw new Error('nofs'); await el.requestFullscreen() } catch { mapFx.value = true; document.documentElement.style.overflow = 'hidden' }
 }
 onMounted(() => { const f = () => { if (!document.fullscreenElement && mapFs.value && !mapFx.value) mapFs.value = false }; document.addEventListener('fullscreenchange', f); onBeforeUnmount(() => document.removeEventListener('fullscreenchange', f)) })
+const dWrap = ref<HTMLElement>(), dActive = ref(0), lActive = ref(0)
+onMounted(() => {
+  if (!dWrap.value || !('IntersectionObserver' in window)) return
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) dActive.value = Number((e.target as HTMLElement).dataset.i) }, { rootMargin: '-42% 0px -42% 0px' })
+  dWrap.value.querySelectorAll('.d-step').forEach((el) => io.observe(el))
+  onBeforeUnmount(() => io.disconnect())
+})
 const root = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), mapSec = ref<HTMLElement>()
 const cClaims = ref<HTMLElement>(), cAgents = ref<HTMLElement>(), cProt = ref<HTMLElement>(), cCan = ref<HTMLElement>()
 useGsapScope(root, ({ gsap, SplitText, mm }) => {
@@ -395,15 +404,34 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .st-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:2rem; border-top:1px solid var(--ink); padding-top:1.5rem }
 .st-grid b { display:block; font-weight:400; font-size:clamp(4.5rem,11vw,10rem); line-height:.85; color:var(--acc) } .st-grid span { display:block; margin-top:.8rem; max-width:20ch }
 .d-wrap { display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(1.5rem,4vw,4rem); align-items:start }
-.d-fig { margin:0 } .d-fig img { width:100%; height:auto; border-radius:var(--r); display:block }
-.d-steps { list-style:none; padding:0; margin:0; display:grid; gap:1.6rem } .d-steps li { border-top:1px solid var(--hair); padding-top:1rem }
+.d-fig { margin:0; position:sticky; top:calc(var(--hdr, 72px) + 1.5rem) } .d-frame { overflow:hidden; border-radius:var(--r); border:1px solid var(--hair) } .d-fig img { width:100%; height:auto; display:block; transform:scale(calc(1 + var(--di,0) * .05)); transform-origin:50% 60%; transition:transform 1.1s var(--ease) }
+.d-prog { display:flex; align-items:center; gap:.7rem; margin:.9rem 0 0; font-size:11px; letter-spacing:.1em } .d-prog b { font-weight:500; color:var(--acc-t) } .d-bar { flex:1; height:2px; background:var(--hair); overflow:hidden } .d-bar i { display:block; height:100%; background:var(--acc); transform-origin:left; transition:transform .6s var(--ease) }
+.d-steps { list-style:none; padding:0; margin:0; display:grid; gap:clamp(3rem,16vh,9rem); padding-block:4vh 12vh } .d-steps li { border-top:1px solid var(--hair); padding-top:1rem; opacity:.3; transition:opacity .5s var(--ease), border-color .5s } .d-steps li.on { opacity:1; border-color:var(--acc) }
 .d-n { font-size:clamp(3.5rem,7vw,6rem); line-height:.9 } .d-n small { font:500 14px var(--sans); margin-left:.4rem; color:var(--acc-t) } .d-steps p { font:400 1.25rem/1.25 var(--serif); margin:.5rem 0 0; max-width:34ch }
-@media (max-width:800px) { .d-wrap { grid-template-columns:1fr } }
+@media (max-width:800px) { .d-wrap { grid-template-columns:1fr } .d-fig { position:static } .d-steps { gap:1.6rem; padding-block:0 } .d-steps li { opacity:1 } .d-fig img { transform:none } }
+@media (prefers-reduced-motion:reduce) { .d-fig img, .d-steps li, .d-bar i { transition:none } .d-fig img { transform:none } .d-steps li { opacity:1 } }
 .layers { border-top:1px solid var(--ink); margin-top:2rem }
 .layer { display:grid; grid-template-columns:5rem minmax(0,1fr) minmax(0,1.3fr); gap:clamp(1rem,3vw,3rem); align-items:center; padding:1.4rem 0; border-bottom:1px solid var(--hair); color:inherit; text-decoration:none }
 .ly-n { font-size:clamp(2.5rem,5vw,4.5rem); color:var(--acc) } .ly-img { margin:0; aspect-ratio:3/2; overflow:hidden; border-radius:var(--r) } .ly-img img { width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease) } .layer:hover img { transform:scale(1.05) }
 .ly-b { display:flex; flex-direction:column; gap:.8rem } .ly-h { font-size:clamp(2.2rem,4.5vw,4rem); line-height:.95 } .ly-t { font:400 1.2rem/1.3 var(--serif); max-width:40ch }
 @media (max-width:800px) { .layer { grid-template-columns:2.5rem 1fr } .ly-b { grid-column:1 / -1 } .ly-img { grid-column:2 } }
+@media (min-width:901px) {
+  .layers { display:flex; gap:.6rem; height:clamp(28rem,72svh,42rem); border-top:0 }
+  .layer { position:relative; display:block; flex:1 1 0; min-width:0; padding:0; border:0; border-radius:var(--r); overflow:hidden; color:#fff; transition:flex-grow .7s var(--ease) }
+  .layer.on { flex-grow:5 }
+  .ly-img { position:absolute; inset:0; aspect-ratio:auto; border-radius:0 } .ly-img::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(11,10,8,.35),rgba(11,10,8,.82)) }
+  .layer:not(.on) .ly-img::after { background:linear-gradient(180deg,rgba(11,10,8,.55),rgba(11,10,8,.88)) }
+  .ly-go { opacity:0 }
+  .layer .ly-n { z-index:2; position:absolute; left:1.2rem; top:1rem; color:#fff; font-size:clamp(2rem,3.5vw,3.2rem) }
+  .ly-b { z-index:2; position:absolute; inset:auto 1.2rem 1.4rem 1.2rem; gap:.7rem }
+  .layer:not(.on) .ly-h { writing-mode:vertical-rl; transform:rotate(180deg); font-size:clamp(1.6rem,2.4vw,2.2rem); align-self:flex-start }
+  .layer:not(.on) .ly-t, .layer:not(.on) .ly-go { display:none }
+  .layer.on .ly-t { color:#f2eee7 } .layer.on .ly-go { opacity:1; transition:opacity .5s .3s }
+  .layer:hover img, .layer.on img { transform:scale(1.04) }
+  .layer:focus-visible { outline:2px solid var(--acc); outline-offset:3px }
+}
+@media (min-width:901px) and (max-width:1100px) { .layer:not(.on) .ly-h { font-size:1.3rem } }
+@media (prefers-reduced-motion:reduce) { .layer, .ly-img img, .ly-go { transition:none !important } }
 .rush-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:clamp(1.5rem,4vw,4rem); margin-top:1rem; align-items:start }
 .rush-num { font-size:clamp(7rem,20vw,18rem); line-height:.8; color:var(--acc) } .rush-l p { max-width:30ch; color:var(--dk-mut) } .rush-src a { color:var(--acc-t) }
 .r-blk { border-top:1px solid var(--dk-hair); padding:1.2rem 0 1.6rem } .r-blk h3 { font-size:clamp(2.5rem,5vw,4.5rem); margin:.3rem 0 .6rem } .r-blk p { font:400 1.15rem/1.35 var(--serif); max-width:46ch; color:var(--dk-ink) }
