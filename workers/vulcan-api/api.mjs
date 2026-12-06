@@ -1,3 +1,4 @@
+import { handleMunicipios } from './municipios.mjs';
 // Vulcan platform API: Google sign-in session, admin allow-list, submissions.
 // Places (Supabase, EG-Maps project): SUPABASE_URL (text), SUPABASE_SERVICE_KEY (secret), TURNSTILE_SECRET (secret) and TURNSTILE_SITE_KEY (text) for the public form.
 // Bindings: ALLOW (KV), GOOGLE_CLIENT_ID (text), SESSION_SECRET (secret), ADMIN_EMAILS (secret, comma list), ALLOWED_ORIGIN (text, optional).
@@ -144,6 +145,7 @@ async function route(req, env) {
   const path = url.pathname.replace(/\/+$/, '');
   const m = req.method;
   const mutating = m === 'POST' || m === 'DELETE' || m === 'PATCH';
+  if (path === '/api/ingest/municipios' || path.startsWith('/api/municipios')) { const r = await handleMunicipios(req, env, url, path); if (r) return r; }
   if (mutating && !originOk(req, env)) return err(403, 'bad_origin');
 
   if (path === '/api/auth/config' && m === 'GET') {

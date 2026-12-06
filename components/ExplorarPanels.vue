@@ -143,6 +143,7 @@
         <ContributeBtn kind="noticia" city="Caldas" note="Estudo sobre água, solo e produção agrícola em Caldas" :text="t('Enviar um estudo ou registro')" sm />
         <h3 id="xp-clima-cop" class="display xp-h3">{{ cl('cop') }}</h3>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in CLIMA_COP" :key="f.pt.slice(0, 24)"><span>{{ pl(f) }} <CRefLinks :refs="f.ref" /></span></li></MoreList>
+        <figure class="xp-fig"><img :src="base + 'img/cop31-uganda-pavilion.webp'" width="1000" height="719" loading="lazy" decoding="async" :alt="t('Grupo de pessoas posando com exemplares do livro Digging Holes in Tomorrow diante de uma tela com o cartaz do lançamento, no Pavilhão de Uganda.')" /><figcaption>{{ t('Sessão presencial no Pavilhão de Uganda, COP31, Antalya. Foto fornecida por Tupã Levi.') }}</figcaption></figure>
         <h4 class="display xp-h4">{{ CLIMA_COP_TXT.h[locale] }}</h4>
         <p class="xp-note">{{ CLIMA_COP_TXT.p[locale] }}</p>
         <div v-for="ss in CLIMA_COP_SESSIONS" :key="ss.id" class="xp-sess">
@@ -238,5 +239,25 @@ onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.va
 .xp-ycol { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:.25rem } .xp-ycol i { display:block; width:100%; background:var(--acc); border-radius:3px 3px 0 0; min-height:2px; opacity:.55 } .xp-ycol.wet i, .xp-ycol.dry i { opacity:1 } .xp-ycol.dry i { background:var(--ink) }
 .xp-ycol b { font-size:.58rem; font-weight:500; writing-mode:vertical-rl; transform:rotate(180deg); color:var(--mut); height:2.2rem } .xp-ycol span { font-size:.62rem; color:var(--mut); height:1rem }
 .xp-mean { position:absolute; left:0; right:0; border-top:1px dashed var(--mut); text-decoration:none; pointer-events:none } .xp-mean span { position:absolute; right:0; top:-1.1rem; font-size:.62rem; color:var(--mut); background:var(--bg); padding:0 .3rem }
+.xp-facts a, .xp-notes a, .xp-mun a, .xp-src a { white-space:normal; overflow-wrap:anywhere }
+.xp-fig { margin:1.6rem 0; max-width:56rem } .xp-fig img { display:block; width:100%; height:auto; aspect-ratio:1000/719; object-fit:cover; background:var(--hair) } .xp-fig figcaption { margin-top:.5rem; font-size:.78rem; color:var(--mut); line-height:1.45 }
+@media (max-width:640px) {
+.xp-h { text-align:left }
+.xp-facts { gap:0; margin:1.2rem 0 } .xp-facts li { padding:1.3rem 0 1.4rem; text-align:center } .xp-facts b { font-size:clamp(2.3rem,12vw,3rem); line-height:1.05 } .xp-facts p { max-width:32ch; margin:.6rem auto 0; font-size:.95rem; line-height:1.5 } .xp-facts li > a { display:inline-flex; align-items:center; min-height:44px; margin-top:.2rem; line-height:1.3; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase; max-width:30ch; text-align:center; justify-content:center; gap:.35rem }
+.xp-water { flex-direction:column; align-items:center; text-align:center; gap:.4rem } .xp-water b { font-size:2.6rem } .xp-water p { max-width:32ch }
+.xp-notes { padding-left:1rem; gap:1.1rem } .xp-notes li { line-height:1.55 } .xp-notes a { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase }
+.xp-bars li { grid-template-columns:1fr auto; gap:.3rem .8rem } .xp-bars li .xp-bar { grid-column:1 / -1; grid-row:2 } .xp-bars li > b { grid-row:1; grid-column:2 }
+.xp-src, .xp-note { font-size:.8rem; line-height:1.5 } .xp-src a { display:inline-block; padding:.5rem 0 }
+.xp-res figcaption { flex-direction:column; align-items:center; text-align:center; gap:.1rem }
+.xp-ax { font-size:.62rem }
+.xp-yr { gap:.12rem } .xp-ycol b { font-size:.52rem } .xp-ycol span { font-size:.55rem }
+.xp-rain { gap:.15rem } .xp-col b, .xp-col span { font-size:.6rem }
+.xp-mun article { padding:1.2rem 1rem } .xp-mun a { display:inline-flex; align-items:center; min-height:44px }
+.xp-refs { padding-left:1.1rem; font-size:.78rem } .xp-refs a { word-break:normal; overflow-wrap:anywhere; display:inline-block; padding:.2rem 0 }
+.xp-h3, .xp-h4 { margin-top:2.2rem }
+.xp-ppl li { padding:.9rem 0 } .xp-ppl a { display:inline-flex; min-height:44px; align-items:center }
+.xp-sess h5 { line-height:1.4; margin-top:1.8rem }
+}
+@media (min-width:641px) and (max-width:900px) { .xp-facts { grid-template-columns:repeat(2,1fr) } .xp-facts li { text-align:left } }
 @media (max-width:600px) { .xp-bars li { grid-template-columns:1fr 5rem } .xp-bar { grid-column:1 / -1; order:3 } }
 </style>
