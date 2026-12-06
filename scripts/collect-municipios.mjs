@@ -234,6 +234,24 @@ async function cnuc(c, ctx) {
     extra, source: `MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo ${ctx.cnuc.file} (CC BY)`, source_url: ctx.cnuc.url, list_url: 'https://dados.mma.gov.br/dataset/unidadesdeconservacao', total_in_cnuc: ctx.cnuc.items.length,
   }
 }
+// Sections of the full pt.wikipedia article. Each excerpt is the section's opening text, cut at a sentence end, with a link to the section.
+async function wikisections(c) {
+  const j = await get(`https://pt.wikipedia.org/w/api.php?action=query&prop=extracts|info&inprop=url&explaintext=1&exsectionformat=wiki&redirects=1&titles=${encodeURIComponent(c.wiki)}&format=json&formatversion=2`)
+  const page = j.query?.pages?.[0]
+  if (!page?.extract) throw new Error('wikipedia sections: empty article')
+  const skip = /^(refer[êe]ncias|liga[çc][õo]es externas|ver tamb[ée]m|notas|bibliografia|ligações|galeria|ícones)/i
+  const parts = page.extract.split(/^(={2,3}) (.+?) ={2,3}\s*$/m)
+  const items = []
+  for (let i = 1; i < parts.length; i += 3) {
+    const level = parts[i].length, title = parts[i + 1].trim(), body = (parts[i + 2] ?? '').replace(/\n{2,}/g, '\n').trim()
+    if (skip.test(title) || body.length < 80) continue
+    let text = body.replace(/\s+/g, ' ')
+    if (text.length > 700) { const cut = text.slice(0, 700); const k = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('.\u00a0')); text = k > 250 ? cut.slice(0, k + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…' }
+    items.push({ title, level, text, url: `${page.fullurl}#${encodeURIComponent(title.replace(/ /g, '_'))}` })
+  }
+  if (!items.length) throw new Error('wikipedia sections: none usable')
+  return { items: items.slice(0, 12), article: page.title, url: page.fullurl, license: 'CC BY-SA 4.0', license_url: 'https://creativecommons.org/licenses/by-sa/4.0/', note: 'Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link).' }
+}
 function heritage(c) {
   const items = JSON.parse(readFileSync('scripts/sources/heritage.json', 'utf8')).cities[c.slug] ?? []
   return { items, note: 'Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data.' }
@@ -265,7 +283,7 @@ if (ctx.places.length) writeFileSync(OUT + '/_places.json', JSON.stringify(ctx.p
 if (existsSync('public/data/entities.json')) ctx.entities = JSON.parse(readFileSync('public/data/entities.json', 'utf8')).entities
 for (const f of ['public/data/news.json', 'public/data/noticias.json']) if (existsSync(f)) { const j = JSON.parse(readFileSync(f, 'utf8')); ctx.news = j.items ?? j.entities ?? (Array.isArray(j) ? j : []); break }
 
-const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['ibge', ibge], ['heritage', heritage], ['cnuc', cnuc], ['news', news]]
+const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['cnuc', cnuc], ['news', news]]
 const index = { generated_at: now, cities: [] }
 let failed = 0
 for (const c of CITIES) {

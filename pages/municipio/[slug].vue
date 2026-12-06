@@ -28,6 +28,13 @@
           <p class="mp-extract">{{ locale === 'en' && B.wikipedia.en ? B.wikipedia.en.extract : B.wikipedia.extract }}</p>
           <p class="mono mp-src">{{ t('Fonte') }}: <a :href="locale === 'en' && B.wikipedia.en ? B.wikipedia.en.url : B.wikipedia.url" target="_blank" rel="noopener">Wikipédia</a> · {{ B.wikipedia.license }} · {{ t('última edição do artigo') }} {{ d(B.wikipedia.revised) }} · {{ t('coletado em') }} {{ d(B.wikipedia.fetched_at) }}</p>
         </template>
+        <template v-if="B.wikisections?.items?.length">
+          <h3 class="display mp-h3">{{ t('Do artigo da Wikipédia') }}</h3>
+          <MoreList tag="ul" :n="4" class="mp-list">
+            <li v-for="x in B.wikisections.items" :key="x.url"><b>{{ x.title }}</b><span class="mp-sub">{{ x.text }}</span><a class="mono" :href="x.url" target="_blank" rel="noopener">{{ t('ver mais na Wikipédia') }}</a></li>
+          </MoreList>
+          <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.wikisections.url" target="_blank" rel="noopener">Wikipédia</a> · <a :href="B.wikisections.license_url" target="_blank" rel="noopener">{{ B.wikisections.license }}</a> · {{ t('autoria: colaboradores da Wikipédia') }} · {{ t('coletado em') }} {{ d(B.wikisections.fetched_at) }}</p>
+        </template>
         <p v-if="B.wikidata?.website" class="mono mp-src">{{ t('Site da prefeitura') }}: <a :href="B.wikidata.website" target="_blank" rel="noopener">{{ B.wikidata.website }}</a> (Wikidata)</p>
         <ContributeBtn kind="noticia" :city="cityKey" :note="'Dado sobre ' + doc.name" :text="t('Sugerir correção')" sm />
       </section>

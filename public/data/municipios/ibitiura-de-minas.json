@@ -5,7 +5,7 @@
  "ibge": 3129905,
  "lat": -22.0514,
  "lon": -46.4586,
- "generated_at": "2026-12-06T19:01:41.556Z",
+ "generated_at": "2026-12-06T19:11:18.734Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:23:16.188Z",
@@ -433,6 +433,40 @@
    "url": "https://www.openstreetmap.org/relation/314934",
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
+  "wikisections": {
+   "fetched_at": "2026-12-06T19:11:18.734Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "Uma das poucas cidades com o começo tão bem registrado, há documentos de até 100 anos antes da povoação do município. É uma pequena e pacata cidade que repousa entre as montanhas do Sul de Minas Gerais. No princípio, era Planalto da Pedra Branca onde os caiapós ocuparam até meados do século XVIII. As matas que rodeavam o Jaguari-Mirim, rio que nasce na cidade e desagua no Rio Moji-Guaçu, eram proibidas e o território do município não podia ser povoado para que fosse dificultado o contrabando de ouro nesta região. Todo o vale do Jaguari-Mirim, abrangia as cidades de Ibitiúra de Minas, passando por Andradas até chegar a São João da Boa Vista/SP, um território quase impossível de se transpor.",
+     "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas#Hist%C3%B3ria"
+    },
+    {
+     "title": "Fundadores",
+     "level": 3,
+     "text": "O primeiro a povoar o Planalto foi, em 1759, Veríssimo João de Carvalho, o fundador, da cidade de Cabo Verde, se assentou na região de Santa Rita de Caldas. Em 1776 Antônio Gomes da Freitas, fundador de Caldas, começou a avançar em direção ao Jaguari-Mirim. Em 1785 o português de Braga Alferes Manuel Antônio Marques veio da Conceição do Rio Verde, se apossou de terras na Serra da Bocaina. Estes personagens são os primeiros desbravadores do futuro arraial de São Benedito. Em 1789 o Alferes Manuel Marques, obteve licença para violar a área proibida da região do Jaguari-Mirim. Então dobrou a serra e se estendeu montanha abaixo até o Jaguari.",
+     "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas#Fundadores"
+    },
+    {
+     "title": "Economia",
+     "level": 2,
+     "text": "A economia do município está alicerçada na agropecuária. A Produção Agrícola Municipal (pesquisa do IBGE, relativa a 2006, divulgada em outubro de 2007) aponta Ibitiúra de Minas como um dos maiores produtores de café beneficiado de Minas Gerais (26º em quilogramas por hectare). Há também a extração do granito café nas pedreiras nos arredores da cidade. A fabricação de iogurtes, também explorada, uma alternativa para agregar valor ao leite, também abundante na região. A fabricação de Lingeries está começando com grande potencial e qualidade.",
+     "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas#Economia"
+    },
+    {
+     "title": "Turismo",
+     "level": 3,
+     "text": "As montanhas favorecem a prática de esportes de aventura, como rapel e trekker a pé. Um rally com jeeps, gaiolas e motos faz parte do calendário anual de eventos. As pousadas são refúgios para aqueles procuram por sossego, paisagens marcantes e o ar puro da região. Festas religiosas também constituem uma atração, como a festa de São Benedito e de Nossa Senhora Aparecida, que contam com novenas, missas, procissões, barraquinhas, cavalhadas e desfile de carros de boi.",
+     "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas#Turismo"
+    }
+   ],
+   "article": "Ibitiúra de Minas",
+   "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
   "ibge": {
    "fetched_at": "2026-12-06T18:56:02.985Z",
    "population": {
@@ -608,13 +642,18 @@
    "kept": true
   },
   {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
    "id": "ibge",
    "ok": true,
    "kept": true
   },
   {
    "id": "heritage",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",

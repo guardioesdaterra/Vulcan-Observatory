@@ -5,7 +5,7 @@
  "ibge": 3549102,
  "lat": -21.9697,
  "lon": -46.7939,
- "generated_at": "2026-12-06T19:01:41.556Z",
+ "generated_at": "2026-12-06T19:11:18.734Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:23:16.188Z",
@@ -815,6 +815,88 @@
    "url": "https://www.openstreetmap.org/relation/298438",
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
+  "wikisections": {
+   "fetched_at": "2026-12-06T19:11:18.734Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "As origens de São João da Boa Vista apresentam pontos controversos que jamais serão perfeitamente esclarecidos. Não há documentação fidedigna que traga prova irrefutável de como se deu sua fundação. Aceita-se, no entanto, como fato comprovado que as terras que formam hoje o município pertenciam a Mogi Mirim e foram ocupadas por Antônio Manuel de Oliveira (vulgo Antônio Machado), que, juntamente com seus cunhados Ignácio e Francisco, chegou às margens do Rio Jaguari-Mirim, vindos de Itajubá no ano de 1821.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Hist%C3%B3ria"
+    },
+    {
+     "title": "História da Bandeira de São João da Boa Vista!",
+     "level": 2,
+     "text": "É só em 26 de agosto de 1996 que São João da Boa Vista oficializa sua bandeira, desenhada pelo arquiteto Alberto Carlos Araújo. Baseado no texto do então presidente da Câmara, Ovídio Carlos Martins, Araújo estabelece as medidas exatas para colocação do escudo, no ângulo superior esquerdo da flâmula, obedecendo a um detalhe estabelecido pela lei número 434 daquele ano: na bandeira, o escudo deve ser representado sem os ornamentos externos. Sendo assim, os chifres frutificando os produtos da lavoura e a faixa inferior contendo a frase alusiva ao trabalho terminaram excluídas da bandeira.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Hist%C3%B3ria_da_Bandeira_de_S%C3%A3o_Jo%C3%A3o_da_Boa_Vista!"
+    },
+    {
+     "title": "Brasão oficial do município: a simbologia que nos representa",
+     "level": 2,
+     "text": "Toda cidade tem seus símbolos: brasões, desenhos, obras de arte, bandeiras e monumentos dedicados a seus patronos. Neles, são representados mais do que meros objetos: é possível visualizar um pouco da história, das diferentes épocas, da fé e da sequência dos acontecimentos que transformaram uma pequena comunidade num grande município. Em São João da Boa Vista não é diferente. O próprio nome já aponta para a devoção católica dos primeiros habitantes e dos religiosos que, em 1824, elegeram São João Batista como orago da cidade que despontava entre o verde das montanhas e o azul dos céus — cores que passaram a companhar as representações municipais desde então.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Bras%C3%A3o_oficial_do_munic%C3%ADpio%3A_a_simbologia_que_nos_representa"
+    },
+    {
+     "title": "História e Heráldica",
+     "level": 3,
+     "text": "É arriscado estabelecer a autoria dos primeiros desenhos que pudessem representar São João, bem como é praticamente impossível determinar que a cidade tenha tido algum outro brasão até 1965, quando a lei determinou a heráldica oficial. A Lei nº 93/1965 definiu como símbolo sanjoanense um escudo com as seguintes características: Coroa Mural: Oito torres prateadas (com apenas cinco visíveis). Campo Azul: Contém um cordeiro pascal prateado, símbolo do sacrifício de Cristo. Flâmula: Traz a inscrição latino \"ECCE AGNUS DEI\" (Eis o Cordeiro de Deus). Testeira: Prateada com a representação do Sol, celebrando os crepúsculos da cidade.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Hist%C3%B3ria_e_Her%C3%A1ldica"
+    },
+    {
+     "title": "Elementos Econômicos e Lema",
+     "level": 3,
+     "text": "O escudo é sustentado por dois chifres dourados (cornucópias) de onde emanam os frutos da terra, como ramos de café e cereais, simbolizando a vocação rural e a dedicação do povo à lavoura. Na base, uma faixa azul com letras douradas ostenta o lema: \"SÓ O TRABALHO DIGNIFICA O HOMEM\"",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Elementos_Econ%C3%B4micos_e_Lema"
+    },
+    {
+     "title": "Aspectos Físicos e Geográficos",
+     "level": 3,
+     "text": "São João da Boa Vista está na região cristalina da Serra da Mantiqueira (Região geomorfológica de Lindoia e Serra Negra) e próximas à linha de contato com a região sedimentar (Depressão Periférica), que estão a oeste do município, em direção a Aguaí. As terras do município se encontram na Média Mogiana, fazendo parte da 5ª Região Administrativa do Estado e ainda é sede da microrregião de São João da Boa Vista. O clima e o tipo de solo propiciam ao município a predominância das culturas agrícolas e pecuárias.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Aspectos_F%C3%ADsicos_e_Geogr%C3%A1ficos"
+    },
+    {
+     "title": "Topografia",
+     "level": 3,
+     "text": "A cidade ocupa as primeiras colinas dessa área, que, se elevam, gradativamente, até o rebordo do também chamado de planalto de Poços de Caldas. As colinas da parte urbana possuem altitudes de 730 metros, em média, e tendo como ponto mais alto o Morro do Mirante, com 1663 metros. Este sítio urbano, acidentado, explica a irregular malha urbana de São João da Boa Vista: algumas ruas, em ladeiras, não retilíneas, sem saídas ou praças parcialmente fechadas (Joaquim José). Tudo isto oferece ao habitante paisagens belíssimas, mesmo estando em meio aos edifícios.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Topografia"
+    },
+    {
+     "title": "Clima",
+     "level": 3,
+     "text": "O clima é tropical quente. Os invernos não são rigorosos. Os dias são quentes, no verão, mas a brisa agradável das noites refresca as madrugadas. Junto às serras, que funcionam como barreiras interceptoras das massas de ar, que participam da formação do clima do Estado de São Paulo, há descarregamento maior da umidade, em forma de chuvas orográficas. Muitas vezes fortes e copiosas. A pluviosidade está em 1.140 mm anuais e as chuvas se concentram nos meses mais quentes, a partir de outubro. Não há no município um posto meteorológico com funcionamento pleno. Os mais próximos são os de Casa Branca e de Mococa.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Clima"
+    },
+    {
+     "title": "Vegetação e ocupação do solo",
+     "level": 3,
+     "text": "A vegetação original já foi praticamente devastada. Dominava a mata tropical, com boas madeiras de lei. A prática da agricultura e, de modo especial, a do café, colocou fim à parte florestada. Hoje, temos apenas pequenos vestígios desta mata, em grotões íngremes ou protegendo as nascentes ou minas d'água. Na parte oeste do município, encontrávamos o início dos campos cerrados, com vegetação rasteira e arbustos retorcidos e de casca grossa. Hoje, já não existem mais. O solo, que era considerado improdutivo, foi corrigido pelas novas técnicas e esta área se tornou a melhor para a agricultura, pois é fácil a mecanização da lavoura, que aí se instalou.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Vegeta%C3%A7%C3%A3o_e_ocupa%C3%A7%C3%A3o_do_solo"
+    },
+    {
+     "title": "Solo",
+     "level": 3,
+     "text": "Dominam no município os solos: Podzólico Vermelho Amarelo - Orto (57%) - Este solo ocorre na área cristalina. É ácido e medianamente ácido. O relevo é o principal fator restritivo ao uso deste solo, seguido pela erosão, geralmente decorrente daquele fator e pela fertilidade. O manejo desse solo requer práticas agrícolas cuidadosas. É solo indicado para culturas permanentes, pastagens e florestamentos. Vem, em seguida, o solo Latossolo Vermelho Amarelo-Orto, ocupando 24,6% da área do município. Também é solo formado a partir do Complexo Cristalino da região serrana, ocupando a área das meias encostas das serra e relevo ondulado.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Solo"
+    },
+    {
+     "title": "Hidrografia",
+     "level": 3,
+     "text": "Os principais rios que cortam o município são: Rio Jaguari-Mirim, Córrego São João e Rio da Prata. O nome Jaguari-Mirim vem do tupi-guarani. Segundo o professor Doutor Plínio Airosa significa: Jaguari - \"rio da onça ou rio do cão\", Isto é, onde a onça (ou o cão) bebe água. Mirim - rio pequeno. Grande só o Guaçu. O rio Jaguari-Mirim é tão emblemático para São João da Boa Vista figurando, por isto, em sua bandeira. É o \"listrão\" de prata na parte inferior de sua flâmula atravessando-a por completo simbolizando que faz o rio em terras são-joanenses.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Hidrografia"
+    },
+    {
+     "title": "Dados demográficos",
+     "level": 3,
+     "text": "Em 2010, a população do município foi contada pelo Instituto Brasileiro de Geografia e Estatística em 83 639 habitantes, sendo o 84º mais populoso do estado e o 333º quarto do país, apresentando uma densidade populacional de 162,58 habitantes por quilômetro quadrado. O censo também revelou que 40 558 habitantes eram homens e 43 103 habitantes mulheres, sendo que 80 324 habitantes viviam na zona urbana e 3 337 na zona rural.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Dados_demogr%C3%A1ficos"
+    }
+   ],
+   "article": "São João da Boa Vista",
+   "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
   "ibge": {
    "fetched_at": "2026-12-06T18:56:02.985Z",
    "population": {
@@ -963,13 +1045,18 @@
    "kept": true
   },
   {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
    "id": "ibge",
    "ok": true,
    "kept": true
   },
   {
    "id": "heritage",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",

@@ -5,7 +5,7 @@
  "ibge": 3159209,
  "lat": -22.0289,
  "lon": -46.3311,
- "generated_at": "2026-12-06T19:01:41.556Z",
+ "generated_at": "2026-12-06T19:11:18.734Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:21:34.730Z",
@@ -580,6 +580,40 @@
    "url": "https://www.openstreetmap.org/relation/315222",
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
+  "wikisections": {
+   "fetched_at": "2026-12-06T19:11:18.734Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "Na história de Santa Rita de Caldas, não há nenhum registro de descoberta de ouro, porém, foi através da estrada fixada na Carta Geográfica do Itinerário feito pelo Governador Luiz Diogo da Silva Lobo – 1764- ligando as duas cidades do ouro – Cabo Verde e Ouro Fino – que a atual região do município começou a ser desbravada. No século XVIII o município de Santa Rita de Caldas não tinha minas de ouro para exploração, uma vez que predominavam em seu território as pastagens naturais, porém, com o esgotamento das minas auríferas de outras cidades do sul do estado, o povo da Capitania, que até então se preocupava com a comercialização do ouro, passou a interessar-se pelos campos de criar gado.",
+     "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas#Hist%C3%B3ria"
+    },
+    {
+     "title": "Turismo",
+     "level": 2,
+     "text": "Conhecida também por suas belezas naturais o município é explorado por turistas aventureiros que percorrem suas trilhas desfrutando do magnífico contato com a natureza. Seja para apreciar as vistas privilegiadas do alto de seus picos, seja para praticar esportes radicais como o rapel e o paraglayder, a certeza é que todos saem satisfeitos com os mistérios explorados. Santa Rita de Caldas faz parte do Circuito Turístico Caminhos Gerais que reúne uma cidade do estado de São Paulo (Caconde) e onze cidades do Sul de Minas (Andradas, Bandeira do Sul, Botelhos, Cabo Verde, Caldas, Congonhal, Ipuiúna, Poço Fundo, Poços de Caldas, Santa Rita de Caldas e Senador José Bento).",
+     "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas#Turismo"
+    },
+    {
+     "title": "Ensino Superior",
+     "level": 3,
+     "text": "No município de Santa Rita de Caldas está sediado um polo de apoio presencial da Universidade Aberta do Brasil, onde são oferecidos cursos de graduação e pós-graduação na modalidade a distância pelas Universidades Federais de Itajubá, Juiz de Fora e Lavras.",
+     "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas#Ensino_Superior"
+    },
+    {
+     "title": "Ensino Técnico",
+     "level": 3,
+     "text": "O município conta também com um polo da Rede e-Tec Brasil, onde são ofertados cursos técnico à distância oferecidos por 3 câmpus do IFSULDEMINAS - Muzambinho, Inconfidentes e Machado.",
+     "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas#Ensino_T%C3%A9cnico"
+    }
+   ],
+   "article": "Santa Rita de Caldas",
+   "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
   "ibge": {
    "fetched_at": "2026-12-06T18:56:02.985Z",
    "population": {
@@ -690,13 +724,18 @@
    "kept": true
   },
   {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
    "id": "ibge",
    "ok": true,
    "kept": true
   },
   {
    "id": "heritage",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",

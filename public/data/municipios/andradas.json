@@ -5,7 +5,7 @@
  "ibge": 3102605,
  "lat": -22.0711,
  "lon": -46.5703,
- "generated_at": "2026-12-06T19:01:41.556Z",
+ "generated_at": "2026-12-06T19:11:18.734Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:21:34.730Z",
@@ -703,6 +703,88 @@
    "url": "https://www.openstreetmap.org/relation/315087",
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
+  "wikisections": {
+   "fetched_at": "2026-12-06T19:11:18.734Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "O povoamento que gerou a cidade de Andradas começou a acontecer no início do século XIX, período de decadência da extração do ouro na região central do Estado e emergência da pecuária bovina e agricultura em outras regiões do Estado, embora desde 1792 \"campos\" da região já tivessem sido citados em inventários registrados por memorialistas como símbolos do início da ocupação local. A partir da década de 30 do mesmo século, começam a ser registradas as hipotecas e escrituras de compra e venda de terras do emergente núcleo populacional.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Hist%C3%B3ria"
+    },
+    {
+     "title": "Terra do vinho",
+     "level": 3,
+     "text": "Com a imigração italiana, houve a consolidação da vitivinicultura do município e a construção do epíteto, mas o cultivo de videiras foi introduzido no município no século«\"Terra do Vinho\"». Cópia arquivada em 27 de fevereiro de 2023 XIX pelo Coronel José Francisco de Oliveira. Tradições orais também apontam que as vinhas podem ter sido iniciadas no município pelo Coronel Gabriel de Oliveira, Joaquim Teixeira de Andrade e Francisco Daniel Pontes. Até meados da metade do século passado, cerca de 54 famílias produziam vinho em escala comercial. Fala-se também que o número chegou a 72 unidades produtivas. Atualmente, são 7 famílias, que produzem a bebida a partir de 11 variedades.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Terra_do_vinho"
+    },
+    {
+     "title": "Geografia",
+     "level": 2,
+     "text": "O município de Andradas está situado no sul do Estado de Minas Gerais, integrando a mesorregião Sul/Sudoeste de Minas e a microrregião de Poços de Caldas. A cidade de Andradas está a uma altitude de 920m e tem sua posição marcada pelas coordenadas geográficas 22º04'05\" de latitude Sul e 46º34'04\" de longitude Oeste, no ponto situado na Igreja Matriz. Os municípios limítrofes são Poços de Caldas a noroeste e norte; Caldas a nordeste; Ibitiúra de Minas e Santa Rita de Caldas a leste; Ouro Fino a sudeste; Jacutinga e Albertina a sul; e os paulistas Santo Antônio do Jardim a sudoeste; e Espírito Santo do Pinhal, São João da Boa Vista e Águas da Prata a oeste.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Geografia"
+    },
+    {
+     "title": "Relevo",
+     "level": 3,
+     "text": "São encontradas três tipos de relevo: o primeira na porção norte, situada entre a Serra do Caracol e o limite norte do município onde predominam planaltos, com altitude entre 1 350 e 1 500 m; o segundo compreende toda a porção central do município, limitada ao norte pelas Serras do Caracol, ao sul pela do Bebedouro e a sudeste, pela Serra do Pau d'Alho, corresponde a um relevo de colinas. Os topos são planos e ligeiramente inclinados e sua altitude situa-se entre 900 e 970 m, aproximadamente; o terceira parte compreende as áreas serranas. Ao norte da cidade, localiza-se a Serra do Caracol, que se prolonga para oeste através da Serra do Gavião.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Relevo"
+    },
+    {
+     "title": "Vegetação",
+     "level": 3,
+     "text": "Ocupada anteriormente por matas tropicais e pelos campos de altitude, atualmente são as pastagens que predominam na região. São encontradas apenas pequenas reservas da antiga mata muito degradada. O tipo de mata mais comum é a de galeria ou mata ciliar. Nos altos planaltos, a vegetação natural é o campo de altitude, onde predominam formas vegetais rasteiras, principalmente gramíneas.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Vegeta%C3%A7%C3%A3o"
+    },
+    {
+     "title": "Hidrografia",
+     "level": 3,
+     "text": "O município tem como rio principal o Jaguari-Mirim, que atravessa a parte central do município vindo de Ibitiúra de Minas, onde se localiza sua nascente. Na porção norte destacam-se os ribeirões do Tamanduá e das Antas. A cidade é rica em água: há pequenos córregos, razoavelmente, caudalosos em várias propriedades rurais. Um dos córregos mais conhecidos, da cidade, é o Córrego do Mosquito. Na área urbana, outros rios são: Rio Caracol, que passa pela Vila Leite; e Rio Pirapitinga, que passa pelos bairros João Teixeira Filho, Jardim Panorama, Jardim Itália e Vila Mosconi.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Hidrografia"
+    },
+    {
+     "title": "Ecologia",
+     "level": 3,
+     "text": "O município é, desde 2008, pioneiro regional - tanto do entorno que inclui cidades paulistas, assim como no Sul de Minas) - na instalação de um aterro sanitário, embora a coleta seletiva ainda não seja realizada no município e o próprio aterro ainda precise de adequação para o funcionamento. O esgoto é descartado em rios, inclusive da área urbana, cuja irregularidade originou um Termo de Ajuste de Conduta (TAC) emitido pelo Ministério Público Estadual para que o município dê o destino correto a dejetos. Entre os grupos que atuação na disseminação de políticas ambientais, como o plantio de árvores, está o Impressão Verde e a ONG Caracol.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Ecologia"
+    },
+    {
+     "title": "Capital Mineira do Vinho",
+     "level": 2,
+     "text": "Em 2025, o ex-Prefeito Rodrigo Lopes (Prefeito em 2013-2016/2017-2020) fez uma proposta de Lei que tornasse Andradas a \"Capital Mineira do Vinho\", visto que a vitivinícola Andradense sempre foi forte para todo o estado, sendo que Andradas é a maior produtora de vinho do estado de Minas Gerais. Em 8 de Setembro de 2025, o então Governador de Minas Gerais, Romeu Zema, sancionou a Lei nº 25.466, que garantiu o título para Andradas.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Capital_Mineira_do_Vinho"
+    },
+    {
+     "title": "Administração",
+     "level": 2,
+     "text": "A atual Prefeita Municipal é a Sra. Margot Navarro Graziani Pioli (Administração 2025/2028), a qual está em seu terceiro mandato à frente do Poder Executivo ao lado de seu Vice-Prefeito Sr. José Antônio Stivanin. Em seu primeiro mandato (Administração 2005/2008) teve como Vice-Prefeito o Sr. Delvo Stivanin, e em seu segundo mandato (Administração 2021/2024), teve como seu Vice-Prefeito o Sr. João Luiz Magalhães Teixeira.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Administra%C3%A7%C3%A3o"
+    },
+    {
+     "title": "Prefeitura",
+     "level": 3,
+     "text": "Dividida, atualmente (administração 2009/2012), nas Secretaria Municipal de Educação, Esporte e Lazer; Secretaria Municipal de Fazenda; Secretaria Municipal de Planejamento, Gestão e Projetos; Secretaria Municipal de Saúde e Ação Social; Secretaria Municipal de Serviços Públicos e Transporte Interno; Secretaria Municipal de Governo, Segurança Pública e Defesa do Cidadão; Secretaria Municipal de Agricultura, Meio Ambiente, Desenvolvimento Econômico, Turismo e Cultura; Controladoria Interna; e Procuradoria Geral.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Prefeitura"
+    },
+    {
+     "title": "Câmara Municipal",
+     "level": 3,
+     "text": "A Câmara Municipal de Andradas foi instituída juntamente com a emancipação do município, sendo chamada primeiramente de Conselho de Intendência, que se deu em 22 de fevereiro de 1890, sendo compostas pelos seguintes membros: Theodoro Higino Brandão (Presidente da Câmara e Agente do Poder Executivo Municipal nomeado por ato do Governador de Minas Gerais), Capitão Quirino Gonçalves Lopes, Dr. Guilherme de Oliveira Westin, Manoel Augusto de Oliveira e Francisco Pereira Caldas de Mesquita.",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#C%C3%A2mara_Municipal"
+    },
+    {
+     "title": "Sindicatos situados na cidade",
+     "level": 3,
+     "text": "Sindicato dos Trabalhadores da Indústria de Cerâmica de Andradas e Poços de Caldas Sindicato dos Servidores Públicos Municipais Sindicato dos Vitivinicultores Sindicato dos Trabalhadores Rurais de Ibitiura de Minas, Andradas e Caldas",
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Sindicatos_situados_na_cidade"
+    }
+   ],
+   "article": "Andradas",
+   "url": "https://pt.wikipedia.org/wiki/Andradas",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
   "ibge": {
    "fetched_at": "2026-12-06T18:56:02.985Z",
    "population": {
@@ -932,13 +1014,18 @@
    "kept": true
   },
   {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
    "id": "ibge",
    "ok": true,
    "kept": true
   },
   {
    "id": "heritage",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",
