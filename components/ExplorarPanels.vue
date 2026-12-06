@@ -71,6 +71,7 @@
         <ul class="xp-notes">
           <li v-for="f in BIO_NOTES" :key="f.ref + f.pt.slice(0, 12)"><span><span v-html="ital(locale === 'en' ? f.en : f.pt)" /> <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></span></li>
         </ul>
+        <FaunaFotos />
         <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }}</p>
         <ol class="xp-refs"><li v-for="r in BIO_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></ol>
         <ContributeBtn kind="noticia" note="Estudo ou registro de biodiversidade" :text="t('Enviar um estudo ou registro')" sm />
