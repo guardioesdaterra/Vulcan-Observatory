@@ -10,37 +10,41 @@ const flat = (vs: any[]): VNode[] => vs.flatMap((v) => (v.type === Fragment ? fl
 export default defineComponent({
   name: 'MoreList',
   inheritAttrs: false,
-  props: { tag: { type: String, default: 'ul' }, n: { type: Number, default: 6 } },
+  props: { tag: { type: String, default: 'ul' }, n: { type: Number, default: 6 }, step: { type: Number, default: 0 }, lazy: { type: Boolean, default: false } },
   setup(props, { slots, attrs }) {
     const { t } = useLocale()
     // scoped styles of the parent must reach the list element, which is not the component's single root
     const sid = (getCurrentInstance()?.parent?.type as any)?.__scopeId as string | undefined
     const open = ref(false)
+    const shown = ref(props.n)
+    const total = ref(0)
     const root = ref<HTMLElement | null>(null)
     const route = useRoute()
     const reveal = () => {
-      if (open.value || !route.hash || !root.value) return
+      if (!route.hash || !root.value || shown.value >= total.value) return
       let id = route.hash.slice(1); try { id = decodeURIComponent(id) } catch {}
       const el = document.getElementById(id)
-      if (el && root.value.contains(el)) open.value = true
+      if (el && root.value.contains(el)) { shown.value = total.value; open.value = true }
     }
     onMounted(reveal)
     watch(() => route.hash, () => nextTick(reveal))
     const toggle = () => {
-      const was = open.value
-      open.value = !was
-      if (was && root.value) { const r = root.value.getBoundingClientRect(); if (r.top < 90) scrollTo({ top: scrollY + r.top - 110, behavior: 'smooth' }) }
+      if (shown.value < total.value) { shown.value = Math.min(total.value, shown.value + (props.step || props.n)); open.value = true; return }
+      shown.value = props.n; open.value = false
+      if (root.value) { const r = root.value.getBoundingClientRect(); if (r.top < 90) scrollTo({ top: scrollY + r.top - 110, behavior: 'smooth' }) }
     }
     return () => {
       const items = flat(slots.default?.() ?? [])
-      const extra = items.length - props.n
-      const kids = items.map((v, i) => (i >= props.n && !open.value ? cloneVNode(v, { class: 'ml-x' }) : v))
-      const list = h(props.tag, { ...attrs, ...(sid ? { [sid]: '' } : {}), ref: root, class: [attrs.class, 'ml', { 'ml-open': open.value }] }, kids)
-      if (extra <= 0) return list
+      total.value = items.length
+      const extra = items.length - shown.value
+      const all = extra <= 0
+      const kids = props.lazy ? items.slice(0, shown.value) : items.map((v, i) => (i >= shown.value ? cloneVNode(v, { class: 'ml-x' }) : v))
+      const list = h(props.tag, { ...attrs, ...(sid ? { [sid]: '' } : {}), ref: root, class: [attrs.class, 'ml', { 'ml-open': all }] }, kids)
+      if (items.length <= props.n) return list
       return h(Fragment, [list, h('div', { class: 'ml-m' }, [
-        h('button', { type: 'button', class: 'btn line ml-b', 'aria-expanded': String(open.value), onClick: toggle }, [
-          open.value ? t('Ver menos') : t('Ver mais'),
-          h('span', { class: 'mono ml-c' }, open.value ? '' : ` +${extra}`),
+        h('button', { type: 'button', class: 'btn line ml-b', 'aria-expanded': String(shown.value > props.n), onClick: toggle }, [
+          all ? t('Ver menos') : t('Ver mais'),
+          h('span', { class: 'mono ml-c' }, all ? '' : ` +${extra}`),
         ]),
       ])])
     }

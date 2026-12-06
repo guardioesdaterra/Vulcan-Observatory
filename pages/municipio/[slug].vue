@@ -30,7 +30,7 @@
         </template>
         <template v-if="B.wikisections?.items?.length">
           <h3 class="display mp-h3">{{ t('Do artigo da Wikipédia') }}</h3>
-          <MoreList tag="ul" :n="4" class="mp-list">
+          <MoreList tag="ul" :n="3" class="mp-list">
             <li v-for="x in B.wikisections.items" :key="x.url"><b>{{ x.title }}</b><span class="mp-sub">{{ x.text }}</span><a class="mono" :href="x.url" target="_blank" rel="noopener">{{ t('ver mais na Wikipédia') }}</a></li>
           </MoreList>
           <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.wikisections.url" target="_blank" rel="noopener">Wikipédia</a> · <a :href="B.wikisections.license_url" target="_blank" rel="noopener">{{ B.wikisections.license }}</a> · {{ t('autoria: colaboradores da Wikipédia') }} · {{ t('coletado em') }} {{ d(B.wikisections.fetched_at) }}</p>
@@ -38,7 +38,7 @@
         <template v-if="B.geopark">
           <h3 class="display mp-h3" id="mp-geopark">{{ t('Geologia e projeto de geoparque') }}</h3>
           <p class="mp-lede">{{ locale === 'en' ? B.geopark.intro_en : B.geopark.intro_pt }}</p>
-          <MoreList tag="ul" :n="4" class="mp-list">
+          <MoreList tag="ul" :n="3" class="mp-list">
             <li v-for="x in B.geopark.facts" :key="x.pt"><span class="mp-sub">{{ locale === 'en' ? x.en : x.pt }}</span><span class="mono mut">{{ t('p.') }} {{ x.page }}</span></li>
           </MoreList>
           <template v-if="B.geopark.sites?.length">
@@ -61,7 +61,7 @@
         <div class="chap mono"><b>02</b><i /><span>{{ t('Últimas notícias') }}</span></div>
         <h2 id="mp-h-noticias" class="display mp-h">{{ t('O que a imprensa publicou sobre a cidade') }}</h2>
         <p class="mp-lede">{{ t('Só entram manchetes que citam a cidade e um tema do observatório (água, território, mineração, radioatividade, cultura). Mostramos título, veículo e data, e o link leva à matéria original.') }}</p>
-        <MoreList v-if="B.news?.items?.length" tag="ul" :n="6" class="mp-list">
+        <MoreList v-if="B.news?.items?.length" tag="ul" :n="5" class="mp-list">
           <li v-for="i in B.news.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.title }}</a><span class="mono mut">{{ i.source }} · {{ i.collected ? t('coletado em') + ' ' : '' }}{{ d(i.date) }}</span></li>
         </MoreList>
         <p v-else class="mut" role="status">{{ t('Nenhuma manchete relevante encontrada nesta coleta.') }}</p>
@@ -73,7 +73,7 @@
         <div class="chap mono"><b>03</b><i /><span>{{ t('Câmara municipal') }}</span></div>
         <h2 id="mp-h-camara" class="display mp-h">{{ B.camara?.name ?? t('Câmara municipal') }}</h2>
         <p v-if="B.camara?.items?.length" class="mp-lede">{{ B.camara?.what ? t(B.camara.what) : '' }}</p>
-        <MoreList v-if="B.camara?.items?.length" tag="ul" :n="6" class="mp-list">
+        <MoreList v-if="B.camara?.items?.length" tag="ul" :n="5" class="mp-list">
           <li v-for="i in B.camara.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.title }}</a><span v-if="i.text" class="mp-sub">{{ i.text }}</span><span class="mono mut">{{ i.type ? i.type + ' · ' : '' }}{{ d(i.date) }}</span></li>
         </MoreList>
         <p v-else class="mut" role="status">{{ t('Sem coleta automática para esta Câmara. Use o site oficial.') }}</p>
@@ -85,7 +85,7 @@
         <div class="chap mono"><b>04</b><i /><span>{{ t('Fotos') }}</span></div>
         <h2 id="mp-h-fotos" class="display mp-h">{{ t('Fotos do Wikimedia Commons perto da cidade') }}</h2>
         <p class="mp-lede">{{ t('Fotos com licença livre feitas num raio de 10 km do centro. Cada foto mostra autor e licença e leva à página original. Podem ser de um município vizinho.') }}</p>
-        <MoreList v-if="B.photos?.items?.length" tag="ul" :n="6" class="mp-photos">
+        <MoreList v-if="B.photos?.items?.length" tag="ul" :n="4" lazy class="mp-photos">
           <li v-for="p in B.photos.items" :key="p.page"><a :href="p.page" target="_blank" rel="noopener"><img :src="p.url" :alt="p.description || p.title" loading="lazy" /></a><span class="mono">{{ p.author }} · {{ p.license }}<template v-if="p.date"> · {{ p.date }}</template></span></li>
         </MoreList>
         <p v-else class="mut" role="status">{{ t('Nenhuma foto com licença livre encontrada perto da cidade.') }}</p>
@@ -99,7 +99,7 @@
         <template v-if="B.inat">
           <p class="mp-lede">{{ n(B.inat.species_total) }} {{ t('espécies e') }} {{ n(B.inat.observations_total ?? 0) }} {{ t('observações em') }} {{ B.inat.place }}. {{ t('Só entram registros de grau pesquisa, com identificação confirmada pela comunidade. Isso é registro de observação, não inventário científico completo.') }}</p>
           <ul class="mp-groups mono"><li v-for="(v, k) in B.inat.by_group" :key="k"><b>{{ n(v) }}</b> {{ t(GROUP[k] ?? k) }}</li></ul>
-          <MoreList tag="ul" :n="6" class="mp-spp">
+          <MoreList tag="ul" :n="4" lazy class="mp-spp">
             <li v-for="s in B.inat.top" :key="s.name"><img v-if="s.photo" :src="s.photo" :alt="s.common || s.name" loading="lazy" /><div><a :href="s.url" target="_blank" rel="noopener">{{ s.common || s.name }}</a><i class="mut"> {{ s.name }}</i><span class="mono mut">{{ n(s.count) }} {{ t('observações') }}<template v-if="s.photo_credit"> · {{ s.photo_credit }}</template></span></div></li>
           </MoreList>
           <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.inat.url" target="_blank" rel="noopener">iNaturalist</a> · {{ t('coletado em') }} {{ d(B.inat.fetched_at) }}</p>
@@ -112,7 +112,7 @@
         <div class="chap mono"><b>06</b><i /><span>{{ t('Cultura') }}</span></div>
         <h2 id="mp-h-cultura" class="display mp-h">{{ t('Artistas, espaços culturais e pontos') }}</h2>
         <p class="mp-lede">{{ cultureRows.length }} {{ t('lugares no banco do Vulcan para esta cidade') }} ({{ cultureSummary }}). {{ t('Vêm do Mapa da Cultura, do OpenStreetMap e de contribuições aprovadas. Não são verificados um a um.') }}</p>
-        <MoreList v-if="cultureRows.length" tag="ul" :n="8" class="mp-list">
+        <MoreList v-if="cultureRows.length" tag="ul" :n="5" class="mp-list">
           <li v-for="p in cultureRows" :key="p.key"><a v-if="p.url" :href="p.url" target="_blank" rel="noopener">{{ p.name }}</a><span v-else>{{ p.name }}</span><span class="mono mut">{{ t(KIND[p.kind] ?? p.kind) }}<template v-if="p.source"> · {{ p.source }}</template><template v-if="p.license"> · {{ p.license }}</template></span></li>
         </MoreList>
         <p v-else class="mut" role="status">{{ t('Nenhum agente ou espaço cultural cadastrado ainda. Ajude a cadastrar.') }}</p>
@@ -121,7 +121,7 @@
 
         <template v-if="B.heritage?.items?.length">
           <h3 class="display mp-h3">{{ t('Patrimônio e lugares') }}</h3>
-          <MoreList tag="ul" :n="6" class="mp-list">
+          <MoreList tag="ul" :n="5" class="mp-list">
             <li v-for="i in B.heritage.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.title }}</a><span class="mono mut">{{ i.source }}<template v-if="i.date"> · {{ d(i.date) }}</template></span></li>
           </MoreList>
           <p class="mono mp-src">{{ t('coletado em') }} {{ d(B.heritage.fetched_at) }}</p>
@@ -130,13 +130,13 @@
           <h3 class="display mp-h3">{{ t('Atrações e hospedagem no mapa') }}</h3>
           <template v-if="B.osmplaces.see.length">
             <h4 class="display mp-h4">{{ t('O que ver') }}</h4>
-            <MoreList tag="ul" :n="6" class="mp-list">
+            <MoreList tag="ul" :n="5" class="mp-list">
               <li v-for="i in B.osmplaces.see" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }}</span></li>
             </MoreList>
           </template>
           <template v-if="B.osmplaces.stay.length">
             <h4 class="display mp-h4">{{ t('Onde ficar') }}</h4>
-            <MoreList tag="ul" :n="6" class="mp-list">
+            <MoreList tag="ul" :n="5" class="mp-list">
               <li v-for="i in B.osmplaces.stay" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }}</span></li>
             </MoreList>
           </template>
@@ -146,23 +146,23 @@
         <template v-if="B.visit?.items?.length">
           <h3 class="display mp-h3">{{ t('Visitar e hospedar') }}</h3>
           <p class="mp-lede">{{ t('Atalhos para a fonte original. Não copiamos fotos, textos ou avaliações de sites comerciais.') }}</p>
-          <MoreList tag="ul" :n="6" class="mp-list">
+          <MoreList tag="ul" :n="5" class="mp-list">
             <li v-for="i in B.visit.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.label }}</a><span class="mono mut">{{ i.source }}<template v-if="i.license"> · {{ i.license }}</template></span><span class="mp-sub">{{ i.note }}</span></li>
           </MoreList>
         </template>
         <h3 class="display mp-h3" id="mp-pnab">{{ t('PNAB e instrumentos de cultura') }}</h3>
         <p class="mp-lede">{{ t('A PNAB (Política Nacional Aldir Blanc) repassa recursos federais à cultura local. Abaixo, os links oficiais e de imprensa levantados para a cidade e o que o IBGE registrou em 2021 sobre plano, fundo e conferência de cultura.') }}</p>
-        <MoreList v-if="B.pnab?.links?.length" tag="ul" :n="6" class="mp-list">
+        <MoreList v-if="B.pnab?.links?.length" tag="ul" :n="5" class="mp-list">
           <li v-for="l in B.pnab.links" :key="l.url"><a :href="l.url" target="_blank" rel="noopener">{{ l.status }}</a><span class="mono mut">{{ host(l.url) }}</span></li>
         </MoreList>
         <p v-else class="mut" role="status">{{ t('Nenhum link de PNAB levantado para esta cidade ainda.') }}</p>
-        <ul class="mp-list mp-munic">
+        <MoreList tag="ul" :n="5" class="mp-list mp-munic">
           <li v-for="m in B.munic?.items ?? []" :key="m.table"><b>{{ t(m.label) }}</b>
             <span v-if="m.error" class="mut">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</span>
             <span v-else-if="m.answers?.length">{{ m.answers.flatMap((a: any) => a.cats).join('; ') }}</span>
             <span v-else class="mut">{{ t('Sem resposta registrada.') }}</span>
             <span class="mono mut"><a :href="m.url" target="_blank" rel="noopener">IBGE, MUNIC {{ m.year }}</a></span></li>
-        </ul>
+        </MoreList>
         <p class="mono mp-src"><a v-if="B.pnab?.snc" :href="B.pnab.snc.url" target="_blank" rel="noopener">{{ t(B.pnab.snc.name) }}</a> · {{ t('links levantados em') }} {{ d(B.pnab?.checked) }}</p>
         <ContributeBtn kind="noticia" :city="cityKey" :note="'PNAB em ' + doc.name" :text="t('Sugerir fonte')" sm />
       </section>
@@ -190,7 +190,7 @@
         <div class="chap mono"><b>08</b><i /><span>{{ t('Áreas protegidas') }}</span></div>
         <h2 id="mp-h-protegidas" class="display mp-h">{{ t('Unidades de conservação, áreas mapeadas e APPs') }}</h2>
         <h3 class="display mp-h3">{{ t('Unidades de conservação (CNUC)') }}</h3>
-        <MoreList v-if="B.cnuc?.items?.length" tag="ul" :n="6" class="mp-list">
+        <MoreList v-if="B.cnuc?.items?.length" tag="ul" :n="5" class="mp-list">
           <li v-for="u in B.cnuc.items" :key="u.name"><b>{{ u.name }}</b><span class="mono mut">{{ u.category }} · {{ u.sphere }}<template v-if="u.year"> · {{ u.year }}</template></span></li>
         </MoreList>
         <p v-else class="mut">{{ t('O cadastro nacional (CNUC) não lista unidade de conservação que abranja este município.') }}</p>
@@ -206,8 +206,8 @@
           <p class="mp-lede">{{ n(B.osm.waterways) }} {{ t('trechos de rios e córregos e') }} {{ n(B.osm.water_bodies) }} {{ t('represas, lagos ou lagoas mapeados. É contagem de elementos do mapa colaborativo, não medição oficial.') }}</p>
           <p v-if="B.osm.rivers?.length" class="mp-lede">{{ t('Rios com nome no mapa') }}: {{ B.osm.rivers.map((r: any) => r.name).join(', ') }}.</p>
           <p class="mp-lede">{{ B.osm.springs_total ? n(B.osm.springs_total) + ' ' + t('nascentes mapeadas (posição aproximada)') : t('Nenhuma nascente está mapeada no OpenStreetMap para este município.') }}</p>
-          <MoreList v-if="B.osm.springs?.length || B.osm.places_springs?.length" tag="ul" :n="6" class="mp-list"><li v-for="x in [...(B.osm.springs ?? []), ...(B.osm.places_springs ?? [])]" :key="x.name + x.lat"><a v-if="x.url" :href="x.url" target="_blank" rel="noopener">{{ x.name }}</a><b v-else>{{ x.name }}</b><span class="mono mut">{{ t('nascente') }}</span></li></MoreList>
-          <MoreList v-if="B.osm.areas?.length" tag="ul" :n="6" class="mp-list"><li v-for="a in B.osm.areas" :key="a.url"><a :href="a.url" target="_blank" rel="noopener">{{ a.name }}</a><span class="mono mut">{{ a.designation ?? '' }}</span></li></MoreList>
+          <MoreList v-if="B.osm.springs?.length || B.osm.places_springs?.length" tag="ul" :n="5" class="mp-list"><li v-for="x in [...(B.osm.springs ?? []), ...(B.osm.places_springs ?? [])]" :key="x.name + x.lat"><a v-if="x.url" :href="x.url" target="_blank" rel="noopener">{{ x.name }}</a><b v-else>{{ x.name }}</b><span class="mono mut">{{ t('nascente') }}</span></li></MoreList>
+          <MoreList v-if="B.osm.areas?.length" tag="ul" :n="5" class="mp-list"><li v-for="a in B.osm.areas" :key="a.url"><a :href="a.url" target="_blank" rel="noopener">{{ a.name }}</a><span class="mono mut">{{ a.designation ?? '' }}</span></li></MoreList>
           <p class="mono mp-src">{{ t('Fonte') }}: <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · ODbL · {{ t('coletado em') }} {{ d(B.osm.fetched_at) }}</p>
         </template>
         <p v-else class="mut mp-note">{{ t('A leitura do OpenStreetMap (áreas protegidas, rios e represas) falhou na última coleta e será tentada de novo na próxima.') }}</p>
