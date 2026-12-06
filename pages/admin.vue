@@ -120,18 +120,13 @@ const gis = ref<HTMLElement>()
 const api = async <T>(path: string, opts: any = {}): Promise<T> =>
   await $fetch<T>(`/api${path}`, { credentials: 'include', headers: { 'content-type': 'application/json', ...(opts.headers || {}) }, ...opts })
 
-async function refresh() {
-  try {
-    const m = await api<Me>('/auth/me')
-    if (!m || typeof (m as any).email !== 'string') { state.value = 'offline'; return }
-    me.value = m
-    state.value = m.isAdmin ? 'admin' : 'member'
-    if (m.isAdmin) void loadAdmin()
-  } catch (e: any) {
-    const code = e?.response?.status
-    if (code === 401) state.value = 'out'
-    else state.value = 'offline'
-  }
+async function refresh(force = false) {
+  const r = await fetchVulcanMe(force)
+  if (r.kind === 'me') {
+    me.value = r.me
+    state.value = r.me.isAdmin ? 'admin' : 'member'
+    if (r.me.isAdmin) void loadAdmin()
+  } else state.value = r.kind === 'out' ? 'out' : 'offline'
 }
 
 async function loadAdmin() {
@@ -151,7 +146,7 @@ async function fetchConfig() {
 
 function onCredential(credential: string) {
   api<{ email: string; name: string; picture?: string; isAdmin: boolean }>('/auth/session', { method: 'POST', body: { credential } })
-    .then((m) => { if (!m || typeof m.email !== 'string') { state.value = 'offline'; return } me.value = { email: m.email, name: m.name || '', isAdmin: !!m.isAdmin }; state.value = m.isAdmin ? 'admin' : 'member'; if (m.isAdmin) void loadAdmin() })
+    .then((m) => { invalidateVulcanMe(); if (!m || typeof m.email !== 'string') { state.value = 'offline'; return } me.value = { email: m.email, name: m.name || '', isAdmin: !!m.isAdmin }; state.value = m.isAdmin ? 'admin' : 'member'; if (m.isAdmin) void loadAdmin() })
     .catch((e: any) => { state.value = e?.response?.status === 503 ? 'notcfg' : 'denied' })
 }
 
@@ -177,7 +172,7 @@ function bootSafe() { if (state.value === 'out') mountGis() }
 
 async function logout() {
   try { await api('/auth/logout', { method: 'POST', body: {} }) } catch { /* cookie may already be gone */ }
-  me.value = null; state.value = 'out'
+  invalidateVulcanMe(); me.value = null; state.value = 'out'
 }
 
 async function addEmail() {
