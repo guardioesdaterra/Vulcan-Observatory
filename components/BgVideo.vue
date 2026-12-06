@@ -30,7 +30,7 @@ const { t } = useLocale()
 const clipUrl = (name: string) => (location.pathname.startsWith('/Vulcan-Observatory/') ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '') + `/media/doc/${name}.mp4`
 const img = useImg()
 const poster = computed(() => img(props.poster || 'sc-' + props.clip.replace('scene-', '')))
-const box = ref<HTMLElement>(), vid = ref<HTMLVideoElement>()
+const box = ref<HTMLElement>(), vid = ref<HTMLVideoElement | null>(null)
 const enabled = ref(false), ready = ref(false)
 const { on: soundOn, ratios, report, forget, target, register } = useBgAudio()
 let inView = false, withAudio = false, cur = 0, raf = 0
@@ -74,7 +74,7 @@ onMounted(() => {
   io = new IntersectionObserver(async (es) => {
     const on = es[0]?.isIntersecting
     inView = !!on
-    if (on && !enabled.value && !vid.value) { await waitGate(); if (!inView || enabled.value) return; enabled.value = true; await nextTick(); if (vid.value) { vid.value.src = clipUrl(props.bg); vid.value.muted = true; register(props.bg, vid.value) } }
+    if (on && !enabled.value && !vid.value) { await waitGate(); if (!inView || enabled.value) return; enabled.value = true; await nextTick(); const v = vid.value as HTMLVideoElement | null; if (v) { v.src = clipUrl(props.bg); v.muted = true; register(props.bg, v) } }
     const v = vid.value
     if (!v) return
     if (on) v.play().catch(() => {}); else v.pause()
