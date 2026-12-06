@@ -375,6 +375,7 @@ export const EN: Record<string, string> = {
  "mesmo registro da seção abaixo": "same register as the section below",
  "Dados públicos do planalto em painéis, cada um com fonte e data. Abaixo, tudo o que a coleta diária junta de fontes públicas sobre o planalto: notícias, pesquisas, órgãos e registros. Cada item mostra a fonte, a licença e a data.": "Public data on the plateau in panels, each with its source and date. Below, everything the daily collection gathers from public sources: news, research, agencies and registers. Every item shows its source, licence and date.",
  "Diretório de notícias, pesquisas e órgãos": "Directory of news, research and agencies",
+ "O que foi dito no documentário": "What was said in the documentary",
  "Biodiversidade": "Biodiversity",
  "Espécies endêmicas e riqueza do planalto": "Endemic species and richness of the plateau",
  "Os números abaixo vêm de artigos científicos sobre o planalto, citados em cada item. Endêmica quer dizer que só foi registrada na área indicada.": "The numbers below come from scientific papers on the plateau, cited on each item. Endemic means recorded only in the area indicated.",
