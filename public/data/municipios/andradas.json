@@ -5,7 +5,7 @@
  "ibge": 3102605,
  "lat": -22.0711,
  "lon": -46.5703,
- "generated_at": "2026-12-06T19:24:09.622Z",
+ "generated_at": "2026-12-06T19:30:11.866Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -828,6 +828,136 @@
    ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
+  "osmplaces": {
+   "fetched_at": "2026-12-06T19:30:11.866Z",
+   "see": [
+    {
+     "name": "Parque Municipal Ricardo Sasseron",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/1135817772",
+     "lat": -22.0594147,
+     "lon": -46.5571115
+    },
+    {
+     "name": "Rua Capitão Cirilo",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/479967214",
+     "lat": -22.0681867,
+     "lon": -46.5687622
+    },
+    {
+     "name": "Museu Municipal de Andradas",
+     "category": "museu",
+     "url": "https://www.openstreetmap.org/node/10589186774",
+     "lat": -22.0701463,
+     "lon": -46.572441
+    },
+    {
+     "name": "Pedra da Cruz",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/9733483123",
+     "lat": -22.1099543,
+     "lon": -46.4365704
+    },
+    {
+     "name": "Pedra da Lua",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/9733475793",
+     "lat": -22.1330997,
+     "lon": -46.512362
+    },
+    {
+     "name": "Pedra do Elefante",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/3687273816",
+     "lat": -22.1232294,
+     "lon": -46.4866852
+    },
+    {
+     "name": "Pico do Gavião",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/536151078",
+     "lat": -22.0155101,
+     "lon": -46.6263065
+    }
+   ],
+   "stay": [
+    {
+     "name": "Andradas Palace Hotel",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/617307052",
+     "lat": -22.0722592,
+     "lon": -46.5746364
+    },
+    {
+     "name": "Hotel Dela Inn",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/617307051",
+     "lat": -22.0722046,
+     "lon": -46.5745574
+    },
+    {
+     "name": "Hotel Trevisan",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/14051487061",
+     "lat": -22.0748793,
+     "lon": -46.5760406
+    },
+    {
+     "name": "Manção da Rebeca",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/11121619911",
+     "lat": -22.071057,
+     "lon": -46.5715036
+    },
+    {
+     "name": "Pousada  Arpear",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/9491386757",
+     "lat": -22.0181451,
+     "lon": -46.5836627
+    },
+    {
+     "name": "Pousada Dª Natalína",
+     "category": "motel",
+     "url": "https://www.openstreetmap.org/node/9024478978",
+     "lat": -22.1742299,
+     "lon": -46.534838
+    },
+    {
+     "name": "Pousada do Guati",
+     "category": "motel",
+     "url": "https://www.openstreetmap.org/node/11379010739",
+     "lat": -22.1778328,
+     "lon": -46.5191055
+    },
+    {
+     "name": "Hospedagem D Elza",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/14317559583",
+     "lat": -22.12317,
+     "lon": -46.5602695
+    },
+    {
+     "name": "Pousada Joel e Joelma",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/9676446204",
+     "lat": -22.1836692,
+     "lon": -46.4866298
+    },
+    {
+     "name": "Pousada M.S",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/13185336611",
+     "lat": -22.1828723,
+     "lon": -46.488375
+    }
+   ],
+   "source": "OpenStreetMap",
+   "license": "ODbL",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+  },
   "visit": {
    "fetched_at": "2026-12-06T19:18:14.184Z",
    "items": [
@@ -1090,7 +1220,11 @@
   {
    "id": "geopark",
    "ok": true,
-   "skipped": true
+   "kept": true
+  },
+  {
+   "id": "osmplaces",
+   "ok": true
   },
   {
    "id": "visit",

@@ -5,7 +5,7 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T19:24:09.622Z",
+ "generated_at": "2026-12-06T19:32:18.562Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -1069,7 +1069,14 @@
   },
   {
    "id": "geopark",
-   "ok": true
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "osmplaces",
+   "ok": false,
+   "error": "osmplaces: overpass unavailable",
+   "kept_previous": false
   },
   {
    "id": "visit",

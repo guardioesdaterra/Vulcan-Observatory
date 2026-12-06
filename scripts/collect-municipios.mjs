@@ -281,6 +281,31 @@ function heritage(c) {
   const items = JSON.parse(readFileSync('scripts/sources/heritage.json', 'utf8')).cities[c.slug] ?? []
   return { items, note: 'Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data.' }
 }
+// Places to see and stay from OpenStreetMap (ODbL): name, category and a link to the map object. Nothing else is copied.
+const OSMCAT = { attraction: 'atração', viewpoint: 'mirante', museum: 'museu', gallery: 'galeria', zoo: 'zoo', theme_park: 'parque temático', artwork: 'arte pública', hotel: 'hotel', guest_house: 'pousada', hostel: 'hostel', motel: 'motel', chalet: 'chalé', apartment: 'apartamento', camp_site: 'camping', waterfall: 'cachoeira', peak: 'pico', monument: 'monumento', memorial: 'memorial', church: 'igreja', ruins: 'ruínas', building: 'edifício histórico', spring: 'fonte', cave_entrance: 'gruta' }
+const OSMSTAY = new Set(['hotel', 'guest_house', 'hostel', 'motel', 'chalet', 'apartment', 'camp_site'])
+async function osmplaces(c) {
+  if (!c.osm_rel) throw new Error('osmplaces: no OSM relation id')
+  const q = `[out:json][timeout:90];area(${3600000000 + c.osm_rel})->.a;(nwr(area.a)["tourism"~"^(attraction|viewpoint|museum|gallery|zoo|theme_park|hotel|guest_house|hostel|motel|chalet|apartment|camp_site)$"]["name"];nwr(area.a)["natural"~"^(waterfall|peak|cave_entrance)$"]["name"];nwr(area.a)["historic"~"^(monument|memorial|ruins|building)$"]["name"];);out center tags 400;`
+  const hosts = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
+  let j = null
+  for (let i = 0; i < 4 && !j; i++) {
+    try { const r = await fetch(hosts[i % 3], { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(60000) }); if (r.ok) { const x = await r.json(); if (!/runtime error/.test(x.remark ?? '')) j = x } } catch {}
+    if (!j) await sleep(3000 * 2 ** i)
+  }
+  if (!j) throw new Error('osmplaces: overpass unavailable')
+  const seen = new Set(), see = [], stay = []
+  for (const e of j.elements) {
+    const t = e.tags, key = t.tourism ?? t.natural ?? t.historic, name = t.name
+    if (!name || seen.has(name + key)) continue
+    seen.add(name + key)
+    const item = { name, category: OSMCAT[key] ?? key, url: `https://www.openstreetmap.org/${e.type}/${e.id}`, lat: e.lat ?? e.center?.lat ?? null, lon: e.lon ?? e.center?.lon ?? null }
+    ;(OSMSTAY.has(key) ? stay : see).push(item)
+  }
+  const by = (a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name, 'pt')
+  see.sort(by); stay.sort(by)
+  return { see, stay, source: 'OpenStreetMap', license: 'ODbL', license_url: 'https://opendatacommons.org/licenses/odbl/1-0/', note: 'Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.' }
+}
 async function ibge(c) {
   const g = (u) => get(u)
   const [cs, est] = await Promise.all([g(`https://apisidra.ibge.gov.br/values/t/4714/n6/${c.ibge}/v/all/p/last`), g(`https://apisidra.ibge.gov.br/values/t/6579/n6/${c.ibge}/v/9324/p/last`).catch(() => null)])
@@ -308,7 +333,7 @@ if (ctx.places.length) writeFileSync(OUT + '/_places.json', JSON.stringify(ctx.p
 if (existsSync('public/data/entities.json')) ctx.entities = JSON.parse(readFileSync('public/data/entities.json', 'utf8')).entities
 for (const f of ['public/data/news.json', 'public/data/noticias.json']) if (existsSync(f)) { const j = JSON.parse(readFileSync(f, 'utf8')); ctx.news = j.items ?? j.entities ?? (Array.isArray(j) ? j : []); break }
 
-const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['geopark', geopark], ['visit', visit], ['cnuc', cnuc], ['news', news]]
+const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['geopark', geopark], ['osmplaces', osmplaces], ['visit', visit], ['cnuc', cnuc], ['news', news]]
 const index = { generated_at: now, cities: [] }
 let failed = 0
 for (const c of CITIES) {

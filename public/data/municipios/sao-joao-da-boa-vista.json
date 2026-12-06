@@ -5,7 +5,7 @@
  "ibge": 3549102,
  "lat": -21.9697,
  "lon": -46.7939,
- "generated_at": "2026-12-06T19:24:09.622Z",
+ "generated_at": "2026-12-06T19:31:21.697Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -952,6 +952,52 @@
    ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
+  "osmplaces": {
+   "fetched_at": "2026-12-06T19:31:21.697Z",
+   "see": [
+    {
+     "name": "Espiral Amarela",
+     "category": "monumento",
+     "url": "https://www.openstreetmap.org/node/9708946651",
+     "lat": -21.9661372,
+     "lon": -46.7746014
+    },
+    {
+     "name": "UNIFEOB",
+     "category": "monumento",
+     "url": "https://www.openstreetmap.org/way/1056600057",
+     "lat": -21.9677649,
+     "lon": -46.7741062
+    },
+    {
+     "name": "Museu Histórico",
+     "category": "museu",
+     "url": "https://www.openstreetmap.org/way/298029684",
+     "lat": -21.9693014,
+     "lon": -46.7972078
+    }
+   ],
+   "stay": [
+    {
+     "name": "Gran Beto Hotel",
+     "category": "hostel",
+     "url": "https://www.openstreetmap.org/node/3018196874",
+     "lat": -21.9732859,
+     "lon": -46.7947433
+    },
+    {
+     "name": "Líbero Hotel",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/416729343",
+     "lat": -21.9698394,
+     "lon": -46.7977665
+    }
+   ],
+   "source": "OpenStreetMap",
+   "license": "ODbL",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+  },
   "visit": {
    "fetched_at": "2026-12-06T19:18:14.184Z",
    "items": [
@@ -1126,7 +1172,11 @@
   {
    "id": "geopark",
    "ok": true,
-   "skipped": true
+   "kept": true
+  },
+  {
+   "id": "osmplaces",
+   "ok": true
   },
   {
    "id": "visit",

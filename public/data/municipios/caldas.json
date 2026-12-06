@@ -5,7 +5,7 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-06T19:24:09.622Z",
+ "generated_at": "2026-12-06T19:28:17.657Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -694,6 +694,73 @@
     "note": "Texto traduzido e resumido do artigo. Cada item cita a página da revista."
    }
   },
+  "osmplaces": {
+   "fetched_at": "2026-12-06T19:28:17.657Z",
+   "see": [
+    {
+     "name": "Gruta",
+     "category": "mirante",
+     "url": "https://www.openstreetmap.org/node/7073031385",
+     "lat": -21.8945831,
+     "lon": -46.382933
+    },
+    {
+     "name": "Pico da Pedra Branca",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/558952998",
+     "lat": -21.9778247,
+     "lon": -46.3714812
+    }
+   ],
+   "stay": [
+    {
+     "name": "Balneário",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/4391766498",
+     "lat": -21.9331338,
+     "lon": -46.4215588
+    },
+    {
+     "name": "Grande Hotel",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/4391783984",
+     "lat": -21.9299357,
+     "lon": -46.4206755
+    },
+    {
+     "name": "Hotel Ipê",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/4391766494",
+     "lat": -21.933929,
+     "lon": -46.4205364
+    },
+    {
+     "name": "Hotel Rio Verde",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/4391766500",
+     "lat": -21.9351874,
+     "lon": -46.4243141
+    },
+    {
+     "name": "Hotel Santa Rita",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/4391766499",
+     "lat": -21.9329359,
+     "lon": -46.4228473
+    },
+    {
+     "name": "Pousada Recanto Raios de Sol",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/9990653518",
+     "lat": -21.9498388,
+     "lon": -46.4138755
+    }
+   ],
+   "source": "OpenStreetMap",
+   "license": "ODbL",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+  },
   "visit": {
    "fetched_at": "2026-12-06T19:18:14.184Z",
    "items": [
@@ -925,6 +992,11 @@
   },
   {
    "id": "geopark",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "osmplaces",
    "ok": true
   },
   {

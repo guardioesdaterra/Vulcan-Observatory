@@ -5,7 +5,7 @@
  "ibge": 3151800,
  "lat": -21.7878,
  "lon": -46.5619,
- "generated_at": "2026-12-06T19:24:09.622Z",
+ "generated_at": "2026-12-06T19:31:42.450Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -1915,6 +1915,549 @@
     "note": "Texto traduzido e resumido do artigo. Cada item cita a página da revista."
    }
   },
+  "osmplaces": {
+   "fetched_at": "2026-12-06T19:31:42.450Z",
+   "see": [
+    {
+     "name": "Balneário Doutor Mário Mourão",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/129462520",
+     "lat": -21.7899482,
+     "lon": -46.5644897
+    },
+    {
+     "name": "Bandeiras",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/837192907",
+     "lat": -21.7851524,
+     "lon": -46.5702375
+    },
+    {
+     "name": "Cabana de Meditação",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/7773114793",
+     "lat": -21.7753612,
+     "lon": -46.5565418
+    },
+    {
+     "name": "Cachoeira",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/4599708890",
+     "lat": -21.7501789,
+     "lon": -46.5445099
+    },
+    {
+     "name": "Cachoeira da Cascata das Antas",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/7678270025",
+     "lat": -21.7655096,
+     "lon": -46.6067079
+    },
+    {
+     "name": "Cachoeira do Véu da Noiva",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/7678270204",
+     "lat": -21.7759748,
+     "lon": -46.6122353
+    },
+    {
+     "name": "Calendário Floral",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/752972457",
+     "lat": -21.7874103,
+     "lon": -46.5691869
+    },
+    {
+     "name": "Casa de Chás Japonesa",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/832592576",
+     "lat": -21.7757974,
+     "lon": -46.5565557
+    },
+    {
+     "name": "Cobertura da plataforma da antiga estação ferroviária de Poços de Caldas",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/754868720",
+     "lat": -21.7866038,
+     "lon": -46.571768
+    },
+    {
+     "name": "Complexo do Véu da Noiva",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/822328773",
+     "lat": -21.777379,
+     "lon": -46.6113103
+    },
+    {
+     "name": "Complexo Turístico Cristo Redentor",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/821947065",
+     "lat": -21.7728295,
+     "lon": -46.5691475
+    },
+    {
+     "name": "Complexo Turistico da Cascata das Antas",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/822328758",
+     "lat": -21.7650432,
+     "lon": -46.6056
+    },
+    {
+     "name": "Coreto",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/661198793",
+     "lat": -21.7858939,
+     "lon": -46.5679833
+    },
+    {
+     "name": "Cristo Redentor",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/836841599",
+     "lat": -21.7732678,
+     "lon": -46.5698729
+    },
+    {
+     "name": "Estação ferroviária de Poços de Caldas (Secretaria Municipal de Turismo)",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/754868719",
+     "lat": -21.7865598,
+     "lon": -46.5720602
+    },
+    {
+     "name": "Fonte de Água Termal",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/1278853898",
+     "lat": -21.7901134,
+     "lon": -46.564696
+    },
+    {
+     "name": "Fonte dos Amores",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/1428293565",
+     "lat": -21.778854,
+     "lon": -46.570347
+    },
+    {
+     "name": "Fonte dos Desejos",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/7773114853",
+     "lat": -21.7754293,
+     "lon": -46.5563434
+    },
+    {
+     "name": "Fonte Luminosa",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/1428293947",
+     "lat": -21.7861032,
+     "lon": -46.5701611
+    },
+    {
+     "name": "Fonte Vereador Eduardo Paiva",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/827383903",
+     "lat": -21.7882951,
+     "lon": -46.5681129
+    },
+    {
+     "name": "Jardim Botânico de Poços de Caldas",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/822328765",
+     "lat": -21.7777012,
+     "lon": -46.6195076
+    },
+    {
+     "name": "Kartodromo de Poços de Caldas",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/822328772",
+     "lat": -21.7759768,
+     "lon": -46.6144287
+    },
+    {
+     "name": "Mirante",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/414502004",
+     "lat": -21.7729558,
+     "lon": -46.5698414
+    },
+    {
+     "name": "Monumento aos Imigrantes Italianos",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/7678269929",
+     "lat": -21.7867882,
+     "lon": -46.5714125
+    },
+    {
+     "name": "Monumento Minas ao Brasil",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/1428293901",
+     "lat": -21.7864289,
+     "lon": -46.5680676
+    },
+    {
+     "name": "Pedra Balão",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/4573196337",
+     "lat": -21.7609631,
+     "lon": -46.5562539
+    },
+    {
+     "name": "Quedas d'Água",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/7678270043",
+     "lat": -21.7636189,
+     "lon": -46.6041962
+    },
+    {
+     "name": "Rampa de Voo Livre",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/151700326",
+     "lat": -21.7709158,
+     "lon": -46.5749747
+    },
+    {
+     "name": "Recanto Japones",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/822328756",
+     "lat": -21.7754892,
+     "lon": -46.5564317
+    },
+    {
+     "name": "Relógio Floral",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/2612947532",
+     "lat": -21.7853518,
+     "lon": -46.5715757
+    },
+    {
+     "name": "Represa da Usina Antas II",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/4649321491",
+     "lat": -21.763933,
+     "lon": -46.6050544
+    },
+    {
+     "name": "Trator Compressor Antigo",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/7678269928",
+     "lat": -21.7866586,
+     "lon": -46.5711994
+    },
+    {
+     "name": "Trem do Monotrilho Poços de Caldas",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/13701441050",
+     "lat": -21.7856725,
+     "lon": -46.565225
+    },
+    {
+     "name": "Trenzinho do Véu da Noiva",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/7678270203",
+     "lat": -21.7766607,
+     "lon": -46.6115031
+    },
+    {
+     "name": "Virador de locomotivas da antiga estação ferroviária de Poços de Caldas",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/752972464",
+     "lat": -21.7869081,
+     "lon": -46.5711522
+    },
+    {
+     "name": "Thermas Antônio Carlos",
+     "category": "edifício histórico",
+     "url": "https://www.openstreetmap.org/relation/11551080",
+     "lat": -21.7877643,
+     "lon": -46.5685628
+    },
+    {
+     "name": "Árvore da Amizade",
+     "category": "memorial",
+     "url": "https://www.openstreetmap.org/node/7849803102",
+     "lat": -21.7863088,
+     "lon": -46.5706529
+    },
+    {
+     "name": "Busto do Dr. Nelson de Paiva",
+     "category": "memorial",
+     "url": "https://www.openstreetmap.org/node/7026557361",
+     "lat": -21.7857474,
+     "lon": -46.5686791
+    },
+    {
+     "name": "Monumento à Antônio Carlos Ribeiro de Andrada",
+     "category": "monumento",
+     "url": "https://www.openstreetmap.org/way/1164307799",
+     "lat": -21.7869861,
+     "lon": -46.5681665
+    },
+    {
+     "name": "Monumento ao Dr. Pedro Sanches de Lemos",
+     "category": "monumento",
+     "url": "https://www.openstreetmap.org/way/1164307798",
+     "lat": -21.7869147,
+     "lon": -46.5688867
+    },
+    {
+     "name": "Instituto Moreira Salles - IMS Poços",
+     "category": "museu",
+     "url": "https://www.openstreetmap.org/way/743341322",
+     "lat": -21.782513,
+     "lon": -46.5622446
+    },
+    {
+     "name": "Museu Histórico e Geográfico de Poços de Caldas",
+     "category": "museu",
+     "url": "https://www.openstreetmap.org/way/150783924",
+     "lat": -21.784911,
+     "lon": -46.5727108
+    },
+    {
+     "name": "Parque Temático Walter World",
+     "category": "parque temático",
+     "url": "https://www.openstreetmap.org/way/129559127",
+     "lat": -21.8127744,
+     "lon": -46.5535975
+    },
+    {
+     "name": "Vista do Cristo",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/11004526408",
+     "lat": -21.7733292,
+     "lon": -46.5699505
+    },
+    {
+     "name": "Ruínas da Primeira Usina Hidroelétrica de Poços de Caldas",
+     "category": "ruínas",
+     "url": "https://www.openstreetmap.org/node/7678270042",
+     "lat": -21.7654517,
+     "lon": -46.6060447
+    },
+    {
+     "name": "Cristo Redentor",
+     "category": "yes",
+     "url": "https://www.openstreetmap.org/node/7843663825",
+     "lat": -21.7732967,
+     "lon": -46.5698979
+    },
+    {
+     "name": "Zoo das Aves",
+     "category": "zoo",
+     "url": "https://www.openstreetmap.org/way/822328766",
+     "lat": -21.7836738,
+     "lon": -46.6234405
+    }
+   ],
+   "stay": [
+    {
+     "name": "Alvorada Palace Hotel",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/3980043817",
+     "lat": -21.7842911,
+     "lon": -46.5670692
+    },
+    {
+     "name": "Carlton Plaza Hotel",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/824600669",
+     "lat": -21.7892489,
+     "lon": -46.5668227
+    },
+    {
+     "name": "Estalagem do Café",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/824715747",
+     "lat": -21.7880019,
+     "lon": -46.5670528
+    },
+    {
+     "name": "Euro Inn",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/827371639",
+     "lat": -21.7859611,
+     "lon": -46.5670394
+    },
+    {
+     "name": "Hotel Balneário",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/4742377721",
+     "lat": -21.790682,
+     "lon": -46.565077
+    },
+    {
+     "name": "Hotel Dan Inn",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/838256848",
+     "lat": -21.7863879,
+     "lon": -46.5670234
+    },
+    {
+     "name": "Hotel dos Nobres",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/836215375",
+     "lat": -21.7898055,
+     "lon": -46.567295
+    },
+    {
+     "name": "HOTEL DOS NOBRES",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/3980043819",
+     "lat": -21.7897993,
+     "lon": -46.5673665
+    },
+    {
+     "name": "Hotel Estância",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/836803089",
+     "lat": -21.78476,
+     "lon": -46.5720422
+    },
+    {
+     "name": "Hotel Fazenda Poços de Caldas",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/4599899439",
+     "lat": -21.8332796,
+     "lon": -46.5294527
+    },
+    {
+     "name": "Hotel Floresta",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/129559133",
+     "lat": -21.79715,
+     "lon": -46.5619718
+    },
+    {
+     "name": "Hotel Golden Park",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/233029279",
+     "lat": -21.8136601,
+     "lon": -46.5553041
+    },
+    {
+     "name": "Hotel Lisboa",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/827371652",
+     "lat": -21.7896865,
+     "lon": -46.5677774
+    },
+    {
+     "name": "Hotel Minas Gerais",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/838266621",
+     "lat": -21.7840157,
+     "lon": -46.5676483
+    },
+    {
+     "name": "Hotel Nacional Inn",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/759842645",
+     "lat": -21.7891785,
+     "lon": -46.5658948
+    },
+    {
+     "name": "Hotel Nascentes da Serra",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/3979253200",
+     "lat": -21.7799947,
+     "lon": -46.6364122
+    },
+    {
+     "name": "Hotel Nossa Senhora Aparecida",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/760540980",
+     "lat": -21.7846236,
+     "lon": -46.5701282
+    },
+    {
+     "name": "Hotel São Paulo",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/753327188",
+     "lat": -21.788005,
+     "lon": -46.5692842
+    },
+    {
+     "name": "Hotel Sesc Poços de Caldas",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/1163648466",
+     "lat": -21.7898999,
+     "lon": -46.5707664
+    },
+    {
+     "name": "Hotel Villa Fiori",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/1025373783",
+     "lat": -21.7908781,
+     "lon": -46.5647563
+    },
+    {
+     "name": "Hotel Village Inn",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/1428293760",
+     "lat": -21.8115151,
+     "lon": -46.5568138
+    },
+    {
+     "name": "Ibis",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/754556592",
+     "lat": -21.7891633,
+     "lon": -46.5677072
+    },
+    {
+     "name": "Joia Hotel",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/838252895",
+     "lat": -21.7893246,
+     "lon": -46.5649406
+    },
+    {
+     "name": "Palace Hotel",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/129462494",
+     "lat": -21.7863383,
+     "lon": -46.5687891
+    },
+    {
+     "name": "Plaza Hotel",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/827371638",
+     "lat": -21.7859477,
+     "lon": -46.5668788
+    },
+    {
+     "name": "Pousada Central",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/node/1665859636",
+     "lat": -21.7853566,
+     "lon": -46.5643699
+    },
+    {
+     "name": "Rex Hotel",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/827371634",
+     "lat": -21.7858951,
+     "lon": -46.5673005
+    },
+    {
+     "name": "Thermas da Mantiqueira Hotel",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/824718118",
+     "lat": -21.7882621,
+     "lon": -46.5691581
+    },
+    {
+     "name": "Unidade de Lazer AFPESP Poços de Caldas",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/753327218",
+     "lat": -21.7843296,
+     "lon": -46.5704558
+    }
+   ],
+   "source": "OpenStreetMap",
+   "license": "ODbL",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+  },
   "visit": {
    "fetched_at": "2026-12-06T19:18:14.184Z",
    "items": [
@@ -2325,6 +2868,11 @@
   },
   {
    "id": "geopark",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "osmplaces",
    "ok": true
   },
   {

@@ -126,6 +126,23 @@
           </MoreList>
           <p class="mono mp-src">{{ t('coletado em') }} {{ d(B.heritage.fetched_at) }}</p>
         </template>
+        <template v-if="B.osmplaces?.see?.length || B.osmplaces?.stay?.length">
+          <h3 class="display mp-h3">{{ t('Atrações e hospedagem no mapa') }}</h3>
+          <template v-if="B.osmplaces.see.length">
+            <h4 class="display mp-h4">{{ t('O que ver') }}</h4>
+            <MoreList tag="ul" :n="6" class="mp-list">
+              <li v-for="i in B.osmplaces.see" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }}</span></li>
+            </MoreList>
+          </template>
+          <template v-if="B.osmplaces.stay.length">
+            <h4 class="display mp-h4">{{ t('Onde ficar') }}</h4>
+            <MoreList tag="ul" :n="6" class="mp-list">
+              <li v-for="i in B.osmplaces.stay" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }}</span></li>
+            </MoreList>
+          </template>
+          <p class="mono mp-src">{{ t('Fonte') }}: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a :href="B.osmplaces.license_url" target="_blank" rel="noopener">{{ B.osmplaces.license }}</a> · {{ t('dados colaborativos, podem estar incompletos') }} · {{ t('coletado em') }} {{ d(B.osmplaces.fetched_at) }}</p>
+          <ContributeBtn kind="agente_cultural" :city="cityKey" :note="'Atração ou hospedagem em ' + doc.name" :text="t('Contribuir')" sm />
+        </template>
         <template v-if="B.visit?.items?.length">
           <h3 class="display mp-h3">{{ t('Visitar e hospedar') }}</h3>
           <p class="mp-lede">{{ t('Atalhos para a fonte original. Não copiamos fotos, textos ou avaliações de sites comerciais.') }}</p>

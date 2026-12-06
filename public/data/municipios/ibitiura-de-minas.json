@@ -5,7 +5,7 @@
  "ibge": 3129905,
  "lat": -22.0514,
  "lon": -46.4586,
- "generated_at": "2026-12-06T19:24:09.622Z",
+ "generated_at": "2026-12-06T19:31:34.350Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -517,6 +517,23 @@
    ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
+  "osmplaces": {
+   "fetched_at": "2026-12-06T19:31:34.350Z",
+   "see": [],
+   "stay": [
+    {
+     "name": "Cantinho do Bato e batozinho",
+     "category": "chalé",
+     "url": "https://www.openstreetmap.org/way/418146955",
+     "lat": -22.1074929,
+     "lon": -46.4203662
+    }
+   ],
+   "source": "OpenStreetMap",
+   "license": "ODbL",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+  },
   "visit": {
    "fetched_at": "2026-12-06T19:18:14.184Z",
    "items": [
@@ -695,7 +712,11 @@
   {
    "id": "geopark",
    "ok": true,
-   "skipped": true
+   "kept": true
+  },
+  {
+   "id": "osmplaces",
+   "ok": true
   },
   {
    "id": "visit",

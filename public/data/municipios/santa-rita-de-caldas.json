@@ -5,7 +5,7 @@
  "ibge": 3159209,
  "lat": -22.0289,
  "lon": -46.3311,
- "generated_at": "2026-12-06T19:24:09.622Z",
+ "generated_at": "2026-12-06T19:33:06.898Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -650,6 +650,44 @@
    ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
+  "osmplaces": {
+   "fetched_at": "2026-12-06T19:33:06.898Z",
+   "see": [
+    {
+     "name": "Gruta Santa Rita",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/8245477217",
+     "lat": -22.0049313,
+     "lon": -46.3108676
+    },
+    {
+     "name": "Morro do Alberto",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/558952952",
+     "lat": -22.146,
+     "lon": -46.255
+    },
+    {
+     "name": "Pedra do Itacolomi",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/7262129339",
+     "lat": -21.9902101,
+     "lon": -46.1753075
+    },
+    {
+     "name": "Pico da Pedra Branca",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/558952998",
+     "lat": -21.9778247,
+     "lon": -46.3714812
+    }
+   ],
+   "stay": [],
+   "source": "OpenStreetMap",
+   "license": "ODbL",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+  },
   "visit": {
    "fetched_at": "2026-12-06T19:18:14.184Z",
    "items": [
@@ -792,7 +830,11 @@
   {
    "id": "geopark",
    "ok": true,
-   "skipped": true
+   "kept": true
+  },
+  {
+   "id": "osmplaces",
+   "ok": true
   },
   {
    "id": "visit",
