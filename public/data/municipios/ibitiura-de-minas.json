@@ -8,7 +8,7 @@
  "generated_at": "2026-12-06T19:01:41.556Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "title": "Ibitiúra de Minas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Ibitiúra de Minas é um município brasileiro do estado de Minas Gerais. Sua população em 2010, segundo o censo realizado pelo IBGE é de 3.406 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "qid": "Q642595",
    "url": "https://www.wikidata.org/wiki/Q642595",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "items": [
     {
      "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0514,-46.4586"
   },
   "inat": {
-   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "place_id": 21987,
    "place": "Ibitiúra de Minas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21987&quality_grade=research",
@@ -316,7 +316,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -324,7 +324,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -411,7 +411,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -564,28 +564,23 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "wikidata",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "photos",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "inat",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "camara",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "culture",
@@ -594,18 +589,17 @@
   },
   {
    "id": "munic",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "pnab",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "osm",
-   "ok": true,
-   "kept": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": false
   },
   {
    "id": "ibge",

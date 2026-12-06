@@ -8,7 +8,7 @@
  "generated_at": "2026-12-06T19:01:41.556Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "title": "Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Caldas é um município brasileiro do interior do estado de Minas Gerais, localizado na Região Geográfica Imediata de Poços de Caldas, no Sul de Minas. De acordo com o censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE) em 2022, sua população é de 14 217 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "qid": "-1",
    "url": "https://www.wikidata.org/wiki/-1",
    "population": null,
@@ -36,7 +36,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "items": [
     {
      "title": "Pocinhos do Rio Verde - MG - panoramio.jpg",
@@ -223,7 +223,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833"
   },
   "inat": {
-   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "place_id": 21758,
    "place": "Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research",
@@ -354,8 +354,16 @@
    ],
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
+  "camara": {
+   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "name": "Câmara Municipal de Caldas",
+   "site": "https://camaracaldas.mg.gov.br/",
+   "items": [],
+   "method": "link",
+   "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
+  },
   "culture": {
-   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "counts": {
     "agente_cultural": 4
    },
@@ -414,7 +422,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -501,7 +509,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T18:17:41.225Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "links": [
     {
      "status": "news: 33 projetos contemplados, termos assinados",
@@ -601,7 +609,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "fetched_at": "2026-12-06T19:06:36.019Z",
    "items": [
     {
      "title": "Projetos de valorização cultural recebem aporte para serem executados em Caldas",
@@ -700,28 +708,23 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "wikidata",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "photos",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "inat",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "camara",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "culture",
@@ -730,18 +733,17 @@
   },
   {
    "id": "munic",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "pnab",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "osm",
-   "ok": true,
-   "kept": true
+   "ok": false,
+   "error": "overpass: unavailable",
+   "kept_previous": false
   },
   {
    "id": "ibge",
