@@ -9,7 +9,9 @@
         <path v-for="b in microBasins" :key="b.code" :d="pathOf(b.geometry)" class="hm-micro" />
       </g>
       <!-- ottobacias nivel 6 -->
-      <path v-for="b in bigBasins" :key="b.code" :d="pathOf(b.geometry)" class="hm-basin" />
+      <g clip-path="url(#hm-clip)">
+        <path v-for="b in bigBasins" :key="b.code" :d="pathOf(b.geometry)" class="hm-basin" />
+      </g>
       <!-- rivers (ANA BHO) -->
       <g clip-path="url(#hm-clip)">
         <path v-for="(r, i) in d.rivers" :key="i" :d="pathOf(r.geometry)" class="hm-river" :class="{ named: r.name }" />
@@ -109,17 +111,18 @@ const labeledBasins = computed(() => {
   return out
 })
 const labeledRivers = computed(() => {
-  const out: any[] = []
+  const byName = new Map<string, any>()
   for (const [i, r] of (d.value?.rivers ?? []).entries()) {
     if (!r.name) continue
     const lines = r.geometry.type === 'LineString' ? [r.geometry.coordinates] : r.geometry.coordinates
     const longest = lines.reduce((a: number[][], b: number[][]) => (b.length > a.length ? b : a), [])
     if (longest.length < 6) continue
+    if ((byName.get(r.name)?.len ?? -1) >= longest.length) continue
     const m = longest[Math.floor(longest.length / 2)], m2 = longest[Math.floor(longest.length / 2) + 1] ?? m
     const a = Math.atan2(Y(m2[1]) - Y(m[1]), X(m2[0]) - X(m[0])) * 180 / Math.PI
-    out.push({ i, code: r.code, name: r.name, x: X(m[0]), y: Y(m[1]) - 3, a: Math.abs(a) > 90 ? a + 180 : a })
+    byName.set(r.name, { i, code: r.code, name: r.name, len: longest.length, x: X(m[0]), y: Y(m[1]) - 3, a: Math.abs(a) > 90 ? a + 180 : a })
   }
-  return out
+  return [...byName.values()]
 })
 const scaleKm = computed(() => {
   if (!d.value) return 0
