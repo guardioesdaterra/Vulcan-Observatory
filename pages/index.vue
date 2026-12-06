@@ -182,7 +182,7 @@
 
     <!-- OUTRO -->
     <section ref="outro" class="outro">
-      <div class="fx"><FxView><BitsLightRays v-if="isDark" rays-origin="bottom-center" rays-color="#ff3b30" :ray-length="1.8" :light-mode="!isDark" :opacity="0.85" /></FxView></div>
+      <div class="fx"><FxView><BitsPixelStars :light-mode="!isDark" /></FxView></div>
       <p class="display o-t">
         <span class="mask-line"><span class="ol">{{ t(`A gente vive`) }}</span></span><span class="mask-line"><span class="ol">{{ t(`de água,`) }}</span></span><span class="mask-line"><span class="ol o">{{ t(`não de minério`) }}</span></span>
       </p>
@@ -414,13 +414,14 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 @media (max-width:700px) { .tl li { grid-template-columns:1fr; gap:calc(var(--px)*2) } }
 /* outro */
 .outro { position:relative; min-height:100svh; display:grid; place-content:center; text-align:center; overflow:hidden; padding:6rem 1rem; gap:2rem }
-.o-t { position:relative; z-index:2; font-size:clamp(4rem,15vw,15rem); margin:0 } .o-b { position:relative; z-index:2; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap }
+.o-t { position:relative; z-index:2; font-size:clamp(3.4rem,11vw,11rem); margin:0 } .o-b { position:relative; z-index:2; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap }
 @media (max-width:899px) {
   .stratum { grid-template-columns:auto 1fr; margin-left:0 !important } .stratum .st-img { grid-column:1 / -1; order:-1; aspect-ratio:16/10 }
   .rush-grid { grid-template-columns:1fr } .rush-l { position:static } .n-list a { grid-template-columns:1fr } .hero-meta span:nth-child(2) { display:none } .c-hover { display:none }
 }
 .end-t{text-decoration:none;color:var(--ink)}
 .dir{position:relative;padding:8rem clamp(1rem,4vw,3.5rem)}
+.dir h2.big{font-size:clamp(2.6rem,7.5vw,7rem);overflow-wrap:break-word}
 .dir .fx { z-index:0 } .dir > *:not(.fx) { position:relative; z-index:1 }
 .dir-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0}
 .dir-q{flex:1 1 16rem;background:transparent;border:2px solid var(--ink);color:var(--ink);padding:.7rem 1rem;font:inherit;border-radius:999px}

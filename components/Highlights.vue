@@ -12,14 +12,13 @@
 
     <div ref="big" class="hl-big" tabindex="0" role="region" :aria-label="t('Destaques')" @keydown.left.prevent="go(idx - 1)" @keydown.right.prevent="go(idx + 1)">
       <article v-for="(h, i) in HIGHLIGHTS" :key="h.n + h.y" class="hl-slide" :class="{ on: i === idx }">
-        <img :src="img(h.img)" alt="" width="1200" height="800" :loading="i < 1 ? 'eager' : 'lazy'" decoding="async" draggable="false" />
-        <div class="hl-shade" />
         <div class="hl-body">
-          <div class="mono hl-y">{{ t(h.y) }}</div>
+          <span class="badge ok">{{ t(h.y) }}</span>
           <div class="display hl-n">{{ h.n }}<small>{{ t(h.u) }}</small></div>
           <p class="hl-t">{{ t(h.t) }}</p>
           <a :href="href(h.to)" class="btn lava" @click.prevent="open(h.to)">{{ t(h.cta) }} <span>→</span></a>
         </div>
+        <figure class="hl-media"><img :src="img(h.img)" alt="" width="1200" height="800" :loading="i < 1 ? 'eager' : 'lazy'" decoding="async" draggable="false" /></figure>
       </article>
     </div>
     <div class="hl-bar" aria-hidden="true"><i :style="{ width: ((idx + 1) / HIGHLIGHTS.length) * 100 + '%' }" /></div>
@@ -86,37 +85,33 @@ onMounted(() => {
 .hl-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem 2rem; margin-bottom: 1.6rem }
 .hl-head .chap { grid-column: 1 / -1; margin: 0 }
 .hl-h { font-size: clamp(2.4rem, 6vw, 5.2rem); line-height: .92; margin: 0 }
-.hl-h .o { color: transparent; -webkit-text-stroke: 2px var(--edge); text-shadow: 0 0 30px color-mix(in srgb, var(--edge) 45%, transparent) }
+.hl-h .o { color: transparent; -webkit-text-stroke: 2px var(--edge) }
 .hl-ctl { display: flex; align-items: center; gap: .6rem }
-.hl-count { margin-right: .8rem } .hl-count b { color: var(--acid); font-weight: 500 }
-.hl-btn { width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--edge) 55%, transparent); background-color: color-mix(in srgb, var(--panel) 55%, transparent); background-image: var(--geo); background-size: 340px 340px; color: var(--ink); font-size: 1.2rem; cursor: pointer; backdrop-filter: blur(8px); transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s, opacity .2s }
-.hl-btn:hover:not(:disabled) { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 28px color-mix(in srgb, var(--cyan) 35%, transparent) } .hl-btn:disabled { opacity: .3; cursor: default }
+.hl-count { margin-right: .8rem } .hl-count b { color: var(--accent-2); font-weight: 500 }
+.hl-btn { width: calc(var(--px)*10); height: calc(var(--px)*10); border: 2px solid var(--edge); background: var(--surface); color: var(--ink); font-family: var(--mono); font-size: 1.1rem; cursor: pointer; box-shadow: var(--px) var(--px) 0 var(--shadow); transition: transform .15s steps(2,end), box-shadow .15s steps(2,end), opacity .2s }
+.hl-btn:hover:not(:disabled) { transform: translate(calc(var(--px)*-1), calc(var(--px)*-1)); box-shadow: calc(var(--px)*2) calc(var(--px)*2) 0 var(--shadow) } .hl-btn:disabled { opacity: .3; cursor: default }
 .hl-big, .hl-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab }
 .hl-big::-webkit-scrollbar, .hl-strip::-webkit-scrollbar { display: none }
 .hl-big.drag, .hl-strip.drag { cursor: grabbing; scroll-snap-type: none; user-select: none }
-.hl-big:focus-visible { outline: 2px solid var(--acid); outline-offset: 4px }
-.hl-slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; height: clamp(26rem, 74vh, 44rem); overflow: hidden; border-radius: 22px; border: 1px solid color-mix(in srgb, var(--edge) 35%, transparent); box-shadow: 0 24px 70px rgba(0, 0, 0, .45), 0 0 46px color-mix(in srgb, var(--edge) 12%, transparent); isolation: isolate }
-.hl-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); z-index: -2 }
-.hl-slide.on img { transform: scale(1) }
-.hl-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(0, 0, 0, .88) 0%, rgba(0, 0, 0, .5) 45%, rgba(0, 0, 0, .08) 100%), linear-gradient(0deg, rgba(0, 0, 0, .62), transparent 40%) }
-.hl-body { position: absolute; left: clamp(1.2rem, 4vw, 3.5rem); bottom: clamp(1.2rem, 4vw, 3.2rem); max-width: min(34rem, 86%); color: #f7f2ff; display: grid; gap: .9rem; justify-items: start; z-index: 2 }
-.hl-y { display: inline-block; background-color: color-mix(in srgb, var(--acid) 92%, #fff); background-image: var(--geo); background-size: 340px 340px; color: #000; padding: .28em .7em; border-radius: 999px; letter-spacing: .1em; text-transform: uppercase }
-.hl-n { font-size: clamp(5rem, 16vw, 13rem); line-height: .85; display: flex; align-items: flex-end; gap: .9rem; flex-wrap: wrap; text-shadow: 0 0 44px color-mix(in srgb, var(--edge2) 55%, transparent) }
-.hl-n small { font-family: var(--mono); font-size: clamp(.9rem, 1.6vw, 1.3rem); font-weight: 400; letter-spacing: .08em; text-transform: uppercase; padding: 0 0 1.1rem .8rem; border-left: 2px solid var(--acid); max-width: 14ch; line-height: 1.2; text-shadow: none }
-.hl-t { margin: 0; line-height: 1.5; opacity: .92 }
-.hl-slide .btn.lava { margin-top: .4rem }
-.hl-bar { height: 3px; background: color-mix(in srgb, var(--panel) 70%, transparent); border-radius: 99px; margin-top: 1.2rem; overflow: hidden } .hl-bar i { display: block; height: 100%; border-radius: 0; background: var(--edge); transition: width .5s steps(8,end) }
+.hl-big:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px }
+.hl-slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--px)*8); align-items: center; background: var(--surface); border: 2px solid var(--edge); box-shadow: calc(var(--px)*3) calc(var(--px)*3) 0 var(--shadow); padding: calc(var(--px)*8) }
+.hl-body { display: grid; gap: calc(var(--px)*4); justify-items: start; color: var(--ink) }
+.hl-n { font-size: clamp(4rem, 9vw, 8.5rem); line-height: .85; display: flex; align-items: flex-end; gap: .9rem; flex-wrap: wrap; color: var(--ink) }
+.hl-n small { font-family: var(--mono); font-size: clamp(.9rem, 1.6vw, 1.3rem); font-weight: 400; letter-spacing: .08em; text-transform: uppercase; padding: 0 0 1.1rem .8rem; border-left: 2px solid var(--accent-2); max-width: 14ch; line-height: 1.2; color: var(--mut) }
+.hl-t { margin: 0; line-height: 1.5; color: var(--mut) }
+.hl-media { margin: 0; border: 2px solid var(--edge); box-shadow: calc(var(--px)*2) calc(var(--px)*2) 0 var(--shadow); overflow: hidden; aspect-ratio: 4/3; background: var(--bg) }
+.hl-media img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated }
+.hl-bar { height: calc(var(--px)*3); background: var(--surface); border: 2px solid var(--edge); margin-top: calc(var(--px)*5); overflow: hidden } .hl-bar i { display: block; height: 100%; background: var(--accent-2); transition: width .5s steps(8,end) }
 .hl-more { margin-top: clamp(2.5rem, 5vw, 4rem) }
 .hl-more-k { display: flex; justify-content: space-between; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .08em }
-.hl-strip { gap: 1rem; scroll-snap-type: x proximity; padding-bottom: .4rem }
-.hl-card { flex: 0 0 clamp(11rem, 20vw, 17rem); scroll-snap-align: start; color: var(--ink); text-decoration: none; display: grid; gap: .45rem; align-content: start; border: 1px solid color-mix(in srgb, var(--edge) 25%, transparent); background-color: color-mix(in srgb, var(--panel) 45%, transparent); background-image: var(--geo); background-size: 340px 340px; padding: .7rem; border-radius: 18px; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s }
-.hl-card:hover { border-color: color-mix(in srgb, var(--edge) 70%, transparent); transform: translateY(-4px); box-shadow: 0 18px 44px rgba(0, 0, 0, .4), 0 0 34px color-mix(in srgb, var(--edge) 18%, transparent) }
-.hl-card figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 12px; background: var(--panel) }
-.hl-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1) } .hl-card:hover img { transform: scale(1.06) }
-.hl-ck { display: inline-block; width: fit-content; background-color: color-mix(in srgb, var(--edge2) 88%, #fff); background-image: var(--geo); background-size: 340px 340px; color: #000; padding: .18em .6em; border-radius: 999px; text-transform: uppercase; letter-spacing: .08em; font-size: .68rem }
+.hl-strip { gap: calc(var(--px)*4); scroll-snap-type: x proximity; padding-bottom: calc(var(--px)*3) }
+.hl-card { flex: 0 0 clamp(11rem, 20vw, 17rem); scroll-snap-align: start; color: var(--ink); text-decoration: none; display: grid; gap: calc(var(--px)*2); align-content: start; border: 2px solid var(--edge); background: var(--surface); padding: calc(var(--px)*3); box-shadow: var(--px) var(--px) 0 var(--shadow); transition: transform .15s steps(2,end), box-shadow .15s steps(2,end) }
+.hl-card:hover { transform: translate(calc(var(--px)*-1), calc(var(--px)*-1)); box-shadow: calc(var(--px)*2) calc(var(--px)*2) 0 var(--shadow) }
+.hl-card figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; background: var(--bg); border: 2px solid var(--edge) }
+.hl-card img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated }
+.hl-ck { display: inline-block; width: fit-content; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; padding: calc(var(--px)/2) calc(var(--px)*2); border: 2px solid var(--accent); color: var(--accent); background: var(--surface) }
 .hl-cn { font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1 }
-.hl-line { position: relative; height: 3px; background: color-mix(in srgb, var(--panel) 70%, transparent); border-radius: 99px; margin-top: 1.4rem }
-.hl-line i { position: absolute; left: 0; top: -7px; height: 16px; background: var(--acid); border-radius: 0; cursor: grab; touch-action: none; min-width: 3rem }
-@media (max-width: 700px) { .hl-head { grid-template-columns: 1fr } .hl-slide { height: min(32rem, 78vh) } .hl-n small { padding-bottom: .6rem } }
-@media (prefers-reduced-motion: reduce) { .hl-slide img { transition: none; transform: none } }
+.hl-line { position: relative; height: calc(var(--px)*3); background: var(--surface); border: 2px solid var(--edge); margin-top: calc(var(--px)*5) }
+.hl-line i { position: absolute; left: 0; top: -2px; bottom: -2px; background: var(--accent-2); cursor: grab; touch-action: none; min-width: 3rem }
+@media (max-width: 700px) { .hl-head { grid-template-columns: 1fr } .hl-slide { grid-template-columns: 1fr; gap: calc(var(--px)*5); padding: calc(var(--px)*5) } .hl-media { aspect-ratio: 16/10 } .hl-n small { padding-bottom: .6rem } }
 </style>
