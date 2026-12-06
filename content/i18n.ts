@@ -566,7 +566,6 @@ export const EN: Record<string, string> = {
  "Artistas, espaços culturais e pontos": "Artists, cultural spaces and places",
  "lugares no banco do Vulcan para esta cidade": "places in the Vulcan database for this city",
  "Vêm do Mapa da Cultura, do OpenStreetMap e de contribuições aprovadas. Não são verificados um a um.": "They come from Mapa da Cultura, OpenStreetMap and approved contributions. They are not checked one by one.",
- "Agente cultural": "Cultural agent",
  "Nenhum agente ou espaço cultural cadastrado ainda. Ajude a cadastrar.": "No cultural agent or space registered yet. Help register one.",
  "banco de lugares do Vulcan": "Vulcan places database",
  "PNAB e instrumentos de cultura": "PNAB and culture instruments",

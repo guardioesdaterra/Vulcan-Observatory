@@ -98,7 +98,7 @@
         <ul class="mp-list mp-munic">
           <li v-for="m in B.munic?.items ?? []" :key="m.table"><b>{{ t(m.label) }}</b>
             <span v-if="m.error" class="mut">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</span>
-            <span v-else-if="m.answers?.length">{{ m.answers.flatMap((a) => a.cats).join('; ') }}</span>
+            <span v-else-if="m.answers?.length">{{ m.answers.flatMap((a: any) => a.cats).join('; ') }}</span>
             <span v-else class="mut">{{ t('Sem resposta registrada.') }}</span>
             <span class="mono mut"><a :href="m.url" target="_blank" rel="noopener">IBGE, MUNIC {{ m.year }}</a></span></li>
         </ul>
