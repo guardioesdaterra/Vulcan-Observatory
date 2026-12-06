@@ -119,6 +119,32 @@
         </div>
         <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <p v-if="climRaw" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="climRaw.source_url" target="_blank" rel="noopener">{{ climRaw.source }}</a> · {{ t(`mm por dia`) }}</p>
+        <h3 class="display xp-h3">{{ cl('annualH') }}</h3>
+        <p class="xp-lede">{{ cl('annualP') }}</p>
+        <div class="xp-yr" role="img" :aria-label="cl('annualH')">
+          <div v-for="r in CLIMA_ANNUAL" :key="r.y" class="xp-ycol" :class="{ wet: r.mm > CLIMA_MEAN * 1.3, dry: r.mm < CLIMA_MEAN * 0.7 }" :title="r.y + ': ' + n(r.mm) + ' mm'"><i :style="{ height: 'calc((100% - 3.7rem) * ' + r.mm / maxY + ')' }" /><b class="mono">{{ n(Math.round(r.mm)) }}</b><span class="mono">{{ String(r.y).slice(2) }}</span></div>
+          <u class="xp-mean" :style="{ bottom: 'calc(3.7rem + (100% - 3.7rem) * ' + CLIMA_MEAN / maxY + ')' }"><span class="mono">{{ n(CLIMA_MEAN) }}</span></u>
+        </div>
+        <p class="mono xp-src">{{ cl('annualSrc') }}: <a href="#ref-andrade">Andrade et al., 2021</a></p>
+        <h3 class="display xp-h3">{{ cl('factsH') }}</h3>
+        <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in CLIMA_FACTS" :key="f.big!.pt"><b class="display">{{ f.big![locale] }}</b><p>{{ pl(f) }} <CRefLinks :refs="f.ref" /></p></li></MoreList>
+        <h3 class="display xp-h3">{{ cl('nino') }}</h3>
+        <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in CLIMA_NINO" :key="f.pt.slice(0, 24)"><span>{{ pl(f) }} <CRefLinks :refs="f.ref" /></span></li></MoreList>
+        <h3 class="display xp-h3">{{ cl('flood') }}</h3>
+        <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in CLIMA_FLOOD" :key="f.pt.slice(0, 24)"><span>{{ pl(f) }} <CRefLinks :refs="f.ref" /></span></li></MoreList>
+        <h3 class="display xp-h3">{{ cl('prata') }}</h3>
+        <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in CLIMA_PRATA" :key="f.pt.slice(0, 24)"><span>{{ pl(f) }} <CRefLinks :refs="f.ref" /></span></li></MoreList>
+        <ContributeBtn kind="noticia" city="Águas da Prata" note="Registro de enchente em Águas da Prata" :text="t('Enviar um estudo ou registro')" sm />
+        <h3 class="display xp-h3">{{ cl('dry') }}</h3>
+        <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in CLIMA_DRY" :key="f.pt.slice(0, 24)"><span>{{ pl(f) }} <CRefLinks :refs="f.ref" /></span></li></MoreList>
+        <h3 class="display xp-h3">{{ cl('caldas') }}</h3>
+        <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in CLIMA_CALDAS" :key="f.pt.slice(0, 24)"><span>{{ pl(f) }} <CRefLinks :refs="f.ref" /></span></li></MoreList>
+        <ContributeBtn kind="noticia" city="Caldas" note="Estudo sobre água, solo e produção agrícola em Caldas" :text="t('Enviar um estudo ou registro')" sm />
+        <h3 class="display xp-h3">{{ cl('watch') }}</h3>
+        <p class="xp-note">{{ cl('watchP') }} <a href="https://painelalertas.cemaden.gov.br/" target="_blank" rel="noopener" class="mono">CEMADEN</a> <a href="https://www.gov.br/inpe/pt-br/assuntos/ultimas-noticias/painel-el-nino-2026-2027-sexto-boletim-sobre-o-monitoramento-do-fenomeno-no-brasil-e-publicado/" target="_blank" rel="noopener" class="mono">INPE</a></p>
+        <h3 class="display xp-h3">{{ cl('refsH') }}</h3>
+        <MoreList tag="ol" class="xp-refs" :n="5"><li v-for="r in CLIMA_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="r.url" target="_blank" rel="noopener" class="mono">{{ r.url.replace(/^https?:\/\//, '').slice(0, 48) }}</a></li></MoreList>
+        <ContributeBtn kind="noticia" note="Dado sobre clima e desastres" :text="cl('contrib')" sm />
       </template>
       <div class="fs-row" :class="order.indexOf(id) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="ANIM[order.indexOf(id) % ANIM.length]" /></div>
     </section>
@@ -128,6 +154,7 @@
 <script setup lang="ts">
 import { BIO_FACTS, BIO_NOTES, BIO_REFS } from '~/content/bio'
 import { MUN_BIOTA, MUN_MASSIF, MUN_REFS, MUN_ROWS } from '~/content/municipios'
+import { CLIMA_ANNUAL, CLIMA_CALDAS, CLIMA_DRY, CLIMA_FACTS, CLIMA_FLOOD, CLIMA_MEAN, CLIMA_NINO, CLIMA_PRATA, CLIMA_REFS, CLIMA_TXT } from '~/content/clima'
 import { PRATA_CONS, PRATA_CONS_NOTES, PRATA_GEO, PRATA_GEO_NOTES, PRATA_HYDRO, PRATA_REFS } from '~/content/prata'
 const en2 = (b: string) => (locale.value === 'en' ? b.replace(/(\d),(\d)/g, '$1.$2').replace(' e ', ' and ').replace('Maior', 'Largest').replace('Segundo', 'Second') : b)
 const SCI = ['Bokermannohyla vulcaniae', 'Scinax caldarum', 'Scinax ranki', 'Proceratophrys palustris', 'Tropicoporus drechsleri', 'Eucalyptus']
@@ -135,6 +162,9 @@ const ital = (x: string) => SCI.reduce((a, n) => a.split(n).join('<em>' + n + '<
 const pl = (f: { pt: string; en: string }) => (locale.value === 'en' ? f.en : f.pt)
 const en = (b: string) => (locale.value === 'en' ? b.replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\.(\d{3})/g, '$1,$2').replace(' e ', ' and ') : b)
 const RefLinks = defineComponent({ props: { refs: { type: [String, Array], required: true } }, setup: (p) => () => h('span', {}, ((Array.isArray(p.refs) ? p.refs : [p.refs]) as string[]).flatMap((id: string, i: number) => [i ? ' ' : '', h('a', { href: '#ref-' + id, class: 'mono' }, [...PRATA_REFS, ...MUN_REFS].find((r) => r.id === id)?.cite)])) })
+const cl = (k: string) => CLIMA_TXT[k][locale.value]
+const maxY = Math.max(...CLIMA_ANNUAL.map((r) => r.mm))
+const CRefLinks = defineComponent({ props: { refs: { type: [String, Array], required: true } }, setup: (p) => () => h("span", {}, ((Array.isArray(p.refs) ? p.refs : [p.refs]) as string[]).flatMap((id: string, i: number) => { const r = CLIMA_REFS.find((x) => x.id === id); return [i ? ' ' : '', h('a', { href: r?.url, target: '_blank', rel: 'noopener', class: 'mono', title: r?.title }, r?.cite)] })) })
 const refOf = (id: string) => BIO_REFS.find((r) => r.id === id)!
 const props = defineProps<{ order?: string[] }>()
 const hash = computed(() => useRoute().hash)
@@ -191,5 +221,9 @@ onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.va
 .xp-list { list-style:none; margin:1.2rem 0; padding:0 } .xp-list li { display:grid; gap:.2rem; padding:.9rem 0; border-top:1px solid var(--hair) } .xp-list span { color:var(--mut); font-size:.78rem }
 .xp-rain { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:.25rem; align-items:end; height:14rem; margin:1.6rem 0 1rem }
 .xp-col { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:.25rem } .xp-col i { display:block; width:100%; background:var(--acc); border-radius:4px 4px 0 0; min-height:2px } .xp-col b { font-size:.7rem; font-weight:500 } .xp-col span { font-size:.7rem; color:var(--mut) }
+.xp-yr { position:relative; display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:.2rem; align-items:end; height:15rem; margin:1.6rem 0 1rem }
+.xp-ycol { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:.25rem } .xp-ycol i { display:block; width:100%; background:var(--acc); border-radius:3px 3px 0 0; min-height:2px; opacity:.55 } .xp-ycol.wet i, .xp-ycol.dry i { opacity:1 } .xp-ycol.dry i { background:var(--ink) }
+.xp-ycol b { font-size:.58rem; font-weight:500; writing-mode:vertical-rl; transform:rotate(180deg); color:var(--mut); height:2.2rem } .xp-ycol span { font-size:.62rem; color:var(--mut); height:1rem }
+.xp-mean { position:absolute; left:0; right:0; border-top:1px dashed var(--mut); text-decoration:none; pointer-events:none } .xp-mean span { position:absolute; right:0; top:-1.1rem; font-size:.62rem; color:var(--mut); background:var(--bg); padding:0 .3rem }
 @media (max-width:600px) { .xp-bars li { grid-template-columns:1fr 5rem } .xp-bar { grid-column:1 / -1; order:3 } }
 </style>
