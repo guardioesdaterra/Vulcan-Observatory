@@ -9,6 +9,18 @@
 <script setup lang="ts">
 // Full-bleed background clip behind a section. Muted, looped over its first `limit` seconds so the download stays bounded,
 // started only when the section is near the viewport and paused when it leaves. Poster only for reduced motion / data saver / errors.
+// Network gate: no clip bytes before the page is idle (desktop) or the first touch/scroll/key (phones), so the hero and LCP get the bandwidth.
+let gate: Promise<void> | undefined
+const waitGate = () => gate ||= new Promise<void>((res) => {
+  const mobile = matchMedia('(max-width: 800px), (pointer: coarse)').matches
+  const idle = () => (window as any).requestIdleCallback ? (window as any).requestIdleCallback(() => res(), { timeout: 4000 }) : setTimeout(res, 2500)
+  const after = () => document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true })
+  if (!mobile) return after()
+  const evs = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel']
+  const go = () => { evs.forEach((e) => removeEventListener(e, go)); res() }
+  evs.forEach((e) => addEventListener(e, go, { passive: true, once: true }))
+  setTimeout(go, 12000)
+})
 const props = withDefaults(defineProps<{ clip: string; bg: string; poster?: string; limit?: number }>(), { limit: 45 })
 const { t } = useLocale()
 const img = useImg()
@@ -42,7 +54,7 @@ onMounted(() => {
   io = new IntersectionObserver(async (es) => {
     const on = es[0]?.isIntersecting
     inView = !!on
-    if (on && !enabled.value && !vid.value) { enabled.value = true; await nextTick(); if (vid.value) { vid.value.src = `/media/doc/${props.bg}.mp4`; vid.value.muted = true } }
+    if (on && !enabled.value && !vid.value) { await waitGate(); if (!inView || enabled.value) return; enabled.value = true; await nextTick(); if (vid.value) { vid.value.src = `/media/doc/${props.bg}.mp4`; vid.value.muted = true } }
     const v = vid.value
     if (!v) return
     if (on) v.play().catch(() => {}); else v.pause()
