@@ -237,4 +237,5 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-status { list-style:none; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; padding:0; font-size:.72rem } .mp-status .bad { color:var(--acc-t) }
 .mp-others { display:flex; flex-wrap:wrap; gap:.5rem; margin:clamp(3rem,7vw,6rem) 0 2rem }
 .mp-others a { display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none } .mp-others a:hover { border-color:var(--acc) }
+.mp-src a { overflow-wrap: anywhere; }
 </style>
