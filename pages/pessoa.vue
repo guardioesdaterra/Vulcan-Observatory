@@ -12,8 +12,8 @@
           <h1 class="display">{{ person.display_name }}</h1>
           <p class="mono ps-meta"><span v-for="r in person.roles" :key="r" class="role">{{ r }}</span><span v-if="person.city">{{ person.city }}</span></p>
           <p v-if="bio" class="ps-bio">{{ bio }}</p>
-          <p v-if="person.links?.length" class="ps-links">
-            <a v-for="l in person.links" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="mono">{{ l.label }} ↗</a>
+          <p v-if="linkList.length" class="ps-links">
+            <a v-for="l in linkList" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="mono">{{ l.label }} ↗</a>
           </p>
           <ul v-if="person.projects?.length" class="ps-projects">
             <li v-for="pr in person.projects" :key="pr.name">
@@ -72,6 +72,10 @@ const api = useApiBase()
 type Person = { id: string; slug: string; display_name: string; bio_pt?: string | null; bio_en?: string | null; photo?: string | null; roles: string[]; city?: string | null; links: { label: string; url: string }[]; sources: { system: string; url?: string; license?: string; collected_at?: string }[]; projects?: { name: string; role?: string | null; source?: string | null }[] }
 const state = ref<'loading' | 'missing' | 'error' | 'ok'>('loading')
 const person = ref<Person | null>(null)
+const HOSTS: Record<string, string> = { 'rede.florestaativista.org': 'Floresta Ativista', 'florestaativista.org': 'Floresta Ativista', 'earthguardians.org': 'Earth Guardians', 'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'youtube.com': 'YouTube', 'youtu.be': 'YouTube', 'linkedin.com': 'LinkedIn', 'twitter.com': 'X', 'x.com': 'X', 'tiktok.com': 'TikTok', 'wikipedia.org': 'Wikipedia' }
+function hostLabel(u: string): string { try { const h = new URL(u).hostname.replace(/^www\./, ''); return HOSTS[h] || HOSTS[h.split('.').slice(-2).join('.')] || h } catch { return '' } }
+// Links arrive as plain URLs or {label,url}; always show a readable label and drop anything without a usable URL
+const linkList = computed(() => ((person.value?.links || []) as unknown[]).map((l) => { const o = typeof l === 'string' ? { url: l, label: '' } : (l as { url?: string; label?: string }); return { url: String(o?.url || ''), label: String(o?.label || '').trim() || hostLabel(String(o?.url || '')) } }).filter((l) => /^https?:\/\//.test(l.url) && l.label))
 const layoutDoc = ref<LayoutDoc | null>(null)
 const editor = ref(false), pendingDoc = ref<LayoutDoc | null>(null), publishing = ref(false), pubMsg = ref('')
 const me = ref<VulcanMe | null>(null), meState = ref<'me' | 'out' | 'offline'>('offline')
@@ -114,7 +118,7 @@ useHead(() => ({ title: person.value ? `${person.value.display_name} · Vulcan O
 </script>
 
 <style scoped>
-main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(4rem, 8vw, 7rem); max-width: 900px; margin: 0 auto }
+main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem); max-width: 900px; margin: 0 auto }
 .ps-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.5rem }
 .ps-nav a:not(.apb) { color: inherit; text-decoration: none; opacity: .75 } .ps-nav a:hover { opacity: 1 }
 .ps-head { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.2rem, 4vw, 2.4rem); align-items: start; margin-bottom: 2.5rem }
