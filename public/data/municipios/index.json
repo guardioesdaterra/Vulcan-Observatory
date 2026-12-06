@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T19:21:49.151Z",
+ "generated_at": "2026-12-06T19:24:05.661Z",
  "cities": [
   {
    "slug": "caldas",
@@ -47,7 +47,9 @@
     "ucs": 1,
     "osm_areas": 1
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "andradas",
@@ -63,7 +65,9 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "santa-rita-de-caldas",
@@ -79,7 +83,9 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "sao-joao-da-boa-vista",
@@ -95,7 +101,9 @@
     "ucs": 2,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "ibitiura-de-minas",
@@ -111,7 +119,9 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   }
  ]
 }
