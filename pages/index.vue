@@ -2,27 +2,25 @@
   <main ref="root" class="home">
     <!-- 01 HERO -->
     <section ref="hero" class="hero">
-      
-      <svg class="caldera" viewBox="0 0 800 800" aria-hidden="true">
-        <g v-for="(l, i) in STRATA" :key="i" :class="`strata s${i}`">
-          <path :d="l.d" :fill="l.fill" :fill-opacity="l.fo" :stroke="l.stroke" :stroke-opacity="l.so" :stroke-width="l.sw" :stroke-dasharray="l.dash" />
-        </g>
-        <g class="faults" fill="none" stroke="#2bff88" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round">
-          <path v-for="(f, i) in FAULTS" :key="i" :d="f" />
-        </g>
-      </svg>
       <div class="hero-meta mono"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>{{ t(`ALT. 1300 M`) }}</span></div>
-      <div class="hero-side mono" aria-hidden="true">21°47′S 46°33′O · {{ t(`ALT. 1300 M`) }}</div>
-      <h1 class="display hero-h" aria-label="Vulcan Observatory">
-        <span class="mask-line"><span class="hl">VULCAN</span></span>
-        <span class="mask-line"><span class="hl o">OBSERVATORY</span></span>
-      </h1>
-      <div ref="photo" class="hero-photo"><img :src="img(HERO_LOOP_IMGS[0])" :alt="t(`Fotos reais do território e das pessoas do Planalto`)" width="1800" height="1200" fetchpriority="high" /><canvas ref="cvPhoto" /></div>
-      <div class="hero-foot">
-        <p class="hero-p">{{ t(`Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.`) }}</p>
-        <BitsClickSpark spark-color="#2bff88" :spark-count="10" shape="dot" :duration="450"><a href="#diretorio" class="btn lava" data-cursor="ver">{{ t(`Ver o diretório`) }} <span>↓</span></a></BitsClickSpark><BitsClickSpark spark-color="#2bff88" :spark-count="10" shape="dot" :duration="450"><a :href="legacyUrl" class="btn line" data-cursor="html">{{ t(`Página original`) }} <span>↗</span></a></BitsClickSpark>
-        <span class="mono scroll-cue">{{ t(`Role ↓`) }}</span>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1 class="display hero-h" aria-label="Vulcan Observatory">
+            <span class="mask-line"><span class="hl">VULCAN</span></span>
+            <span class="mask-line"><span class="hl o">OBSERVATORY</span></span>
+          </h1>
+          <p class="hero-p">{{ t(`Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.`) }}</p>
+          <div class="hero-cta">
+            <BitsClickSpark spark-color="#2bff88" :spark-count="10" shape="dot" :duration="450"><a href="#diretorio" class="btn lava" data-cursor="ver">{{ t(`Ver o diretório`) }} <span>↓</span></a></BitsClickSpark>
+            <BitsClickSpark spark-color="#2bff88" :spark-count="10" shape="dot" :duration="450"><a :href="legacyUrl" class="btn line" data-cursor="html">{{ t(`Página original`) }} <span>↗</span></a></BitsClickSpark>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <div ref="photo" class="hero-photo"><img :src="img(HERO_LOOP_IMGS[0])" :alt="t(`Fotos reais do território e das pessoas do Planalto`)" width="1800" height="1200" fetchpriority="high" /><canvas ref="cvPhoto" /></div>
+          <figcaption class="mono">21°47′S 46°33′O · {{ t(`ALT. 1300 M`) }} · {{ t(`O planalto em pixels, quadro a quadro`) }}</figcaption>
+        </figure>
       </div>
+      <span class="mono scroll-cue">{{ t(`Role ↓`) }}</span>
     </section>
 
     <Highlights />
@@ -285,19 +283,8 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
   mm.add(ok, () => {
     // Hero intro: big words rise out of masks, rings draw, photo circle appears.
     const intro = gsap.timeline({ delay: sessionStorage.getItem('vo-pre-done') ? 0.1 : 2.4 })
-    intro.from('.hero .strata', { scale: 0.5, opacity: 0, duration: 1.6, ease: 'expo.out', transformOrigin: '50% 50%', stagger: 0.12 }, 0)
-      .from('.hero-meta span, .hero-side, .hero-foot > *', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8 }, 0.6)
-    gsap.utils.toArray<SVGElement>('.hero .strata').forEach((g, i) => gsap.to(g, { rotation: (i % 2 ? -360 : 360), transformOrigin: '50% 50%', duration: 90 + i * 40, repeat: -1, ease: 'none' }))
-    gsap.to('.hero .faults', { rotation: 360, transformOrigin: '50% 50%', duration: 240, repeat: -1, ease: 'none' })
-
-    // Hero scroll: the photo circle opens until it fills the screen, the words drift apart.
-    const mob = window.innerWidth < 700
-    const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero.value, start: 'top top', end: '+=140%', scrub: 0.6, pin: true, anticipatePin: 1 } })
-    heroTl.fromTo(photo.value, { scale: 1, yPercent: 0 }, { scale: 1.12, yPercent: 6, ease: 'none' }, 0)
-      .to('.hero-h .mask-line:nth-child(1) .hl', { xPercent: -5, ease: 'none' }, 0)
-      .to('.hero-h .mask-line:nth-child(2) .hl', { xPercent: 7, ease: 'none' }, 0)
-      .to('.hero .caldera', { scale: 1.6, opacity: 0, ease: 'none' }, 0)
-      .to('.hero-foot', { opacity: 0, y: 60, ease: 'none' }, 0)
+    intro.from('.hero-meta span, .hero-p, .hero-cta > *', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'steps(4)' }, 0.6)
+      .from('.hero-media', { x: 40, opacity: 0, duration: 0.9, ease: 'steps(5)' }, 0.5)
 
     // Manifesto: each word lights up with the scroll.
     const sp = new SplitText(manifesto.value, { type: 'words' })
@@ -346,21 +333,29 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 
 <style scoped>
 .o { color:transparent; -webkit-text-stroke:2px var(--ink) } .big { font-size:clamp(3.2rem,11vw,10rem); margin:0 }
-/* hero */
-.hero { position:relative; height:100svh; min-height:640px; overflow:hidden; isolation:isolate }
-.caldera { position:absolute; width:min(120vh,100vw); left:auto; right:-24%; top:50%; translate:0 -50%; color:var(--ink); z-index:3; opacity:.42; pointer-events:none }
-.hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:5; text-shadow:0 1px 10px rgba(0,0,0,.55) } html.light .hero-meta { text-shadow:0 1px 10px rgba(255,255,255,.7) }
-.hero-side { position:absolute; right:clamp(.7rem,1.8vw,1.5rem); top:50%; translate:0 -50%; writing-mode:vertical-rl; z-index:5; letter-spacing:.22em; color:var(--ink); opacity:.75; text-shadow:0 1px 10px rgba(0,0,0,.55) } html.light .hero-side { text-shadow:0 1px 10px rgba(255,255,255,.7) } @media (max-width:700px) { .hero-side { display:none } }
-.hero-h { position:absolute; z-index:4; left:calc(var(--px)*4); bottom:24vh; font-size:clamp(2rem,8.5vw,11rem); text-align:left; line-height:1.1; letter-spacing:0; margin:0; color:var(--ink); pointer-events:none } .hero-h .mask-line:nth-child(2) { margin-left:.55em } @media (max-width:700px) { .hero-h { bottom:42vh; font-size:clamp(1.1rem,7.5vw,2.5rem) } .hero-meta { top:calc(var(--px)*28) } }
-
-.hero-h .mask-line { padding:.06em .14em .14em .04em } .hero-h .mask-line:nth-child(1) .hl { animation:hl-rise .96s steps(8,end) 2.35s backwards } .hero-h .mask-line:nth-child(2) .hl { animation:hl-rise .96s steps(8,end) 2.47s backwards } @keyframes hl-rise { from { transform:translateY(115%) } } @media (prefers-reduced-motion:reduce) { .hero-h .hl { animation:none !important } } .hero-h .o { font-family:var(--mono); font-weight:700; color:var(--edge); letter-spacing:.04em; font-size:.55em } @media (max-width:700px) { .hero-h .o { font-size:.62em; letter-spacing:.06em } }
-
-/* sprite removed in the modern pass */
-
-.hero-photo { position:absolute; inset:0; z-index:2; animation:ph-in 1.6s steps(6,end) 2.15s backwards } @keyframes ph-in { from { opacity:0; transform:scale(1.07) } } @media (prefers-reduced-motion:reduce) { .hero-photo { animation:none } } .hero-photo::after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(0,0,0,.72) 0 16%, rgba(0,0,0,.3) 16% 34%, rgba(0,0,0,0) 34% 55%, rgba(0,0,0,.34) 55% 72%, rgba(0,0,0,.82) 72% 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect x='0' y='0' width='2' height='2' fill='%23000'/><rect x='2' y='2' width='2' height='2' fill='%23000'/></svg>") ; background-size:auto, 4px 4px; opacity:1 } html.light .hero-photo::after { background:linear-gradient(180deg, rgba(255,255,255,.72) 0 16%, rgba(255,255,255,.3) 16% 34%, rgba(255,255,255,0) 34% 55%, rgba(255,255,255,.34) 55% 72%, rgba(255,255,255,.85) 72% 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect x='0' y='0' width='2' height='2' fill='%23fff'/><rect x='2' y='2' width='2' height='2' fill='%23fff'/></svg>"); background-size:auto, 4px 4px } @media (max-width:700px) { .caldera { right:-62% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.12) saturate(1.12) } .hero-photo canvas { position:absolute; inset:0; width:100%; height:100%; filter:contrast(1.12) saturate(1.12) }
-.hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
-.hero-p { max-width:32ch; margin:0; font-weight:500; color:var(--ink) }
-.scroll-cue { color:#fff; mix-blend-mode:difference }
+/* hero: flat editorial - solid bg, framed media window, no text over photo */
+.hero { position:relative; min-height:100svh; padding:calc(var(--px)*30) clamp(1rem,4vw,3.5rem) calc(var(--px)*18); display:flex; flex-direction:column; overflow:hidden }
+.hero-meta { display:flex; justify-content:space-between; color:var(--mut) }
+.hero-grid { flex:1; display:grid; grid-template-columns:7fr 5fr; gap:calc(var(--px)*12); align-items:center }
+.hero-h { font-size:clamp(2.6rem,7.5vw,9.5rem); line-height:1.05; letter-spacing:0; margin:0 0 calc(var(--px)*6); color:var(--ink) }
+.hero-h .mask-line { display:block; overflow:hidden; padding:.04em .1em .12em 0 } .hero-h .mask-line:nth-child(2) { margin-left:.55em }
+.hero-h .mask-line:nth-child(1) .hl { animation:hl-rise .96s steps(8,end) 2.35s backwards } .hero-h .mask-line:nth-child(2) .hl { animation:hl-rise .96s steps(8,end) 2.47s backwards } @keyframes hl-rise { from { transform:translateY(115%) } } @media (prefers-reduced-motion:reduce) { .hero-h .hl { animation:none !important } }
+.hero-h .o { font-family:var(--mono); font-weight:700; color:var(--edge); letter-spacing:.04em; font-size:.5em; -webkit-text-stroke:0 }
+.hero-p { max-width:44ch; margin:0 0 calc(var(--px)*8); font-size:1.15rem; color:var(--ink) }
+.hero-cta { display:flex; gap:calc(var(--px)*4); flex-wrap:wrap }
+.hero-media { margin:0 }
+.hero-photo { position:relative; aspect-ratio:4/3; border:2px solid var(--edge); box-shadow:calc(var(--px)*3) calc(var(--px)*3) 0 var(--shadow); overflow:hidden; background:var(--surface); animation:ph-in 1.6s steps(6,end) 2.15s backwards } @keyframes ph-in { from { opacity:0; transform:translateY(calc(var(--px)*6)) } } @media (prefers-reduced-motion:reduce) { .hero-photo { animation:none } }
+.hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; image-rendering:pixelated }
+.hero-photo canvas { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated }
+.hero-media figcaption { margin-top:calc(var(--px)*3); font-size:12px; color:var(--mut) }
+.scroll-cue { position:absolute; bottom:calc(var(--px)*6); right:clamp(1rem,4vw,3.5rem); color:var(--mut) }
+@media (max-width:1023px) {
+  .hero { padding-top:calc(var(--px)*36) }
+  .hero-grid { grid-template-columns:1fr; gap:calc(var(--px)*10); align-items:start }
+  .hero-h { font-size:clamp(1.6rem,9vw,3.5rem) }
+  .hero-photo { aspect-ratio:16/10 }
+  .hero-meta span:nth-child(2) { display:none }
+}
 .band { background-color:var(--lava); background-image:var(--geo); background-size:340px 340px; color:#000; font-size:clamp(2.5rem,7vw,6rem); padding:1rem 0 .7rem; border-block:2px solid #000 } .band i { font-style:normal }
 /* manifesto */
 .manifesto { padding-block:clamp(7rem,16vw,15rem) }
