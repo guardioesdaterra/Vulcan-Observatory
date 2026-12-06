@@ -1,31 +1,64 @@
 <script setup lang="ts">
 // Placeholder slot for a PRATA ATIVA scene clip. Once the video lands on R2,
 // this swaps the dither poster for an actual <video> with the scene range.
+// Until then the slot opens a modal with the scene's details.
 const props = defineProps<{ n: string; title: string; start: number; end: number }>()
 const { t } = useLocale()
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+const open = ref(false)
+const closeBtn = ref<HTMLButtonElement | null>(null)
+watch(open, async (v) => {
+  if (v) { await nextTick(); closeBtn.value?.focus() }
+})
+const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') open.value = false }
+onMounted(() => window.addEventListener('keydown', onKey))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
   <figure class="clip" :data-scene="n">
-    <div class="clip-frame">
+    <button class="clip-frame" type="button" :aria-haspopup="'dialog'" @click="open = true">
       <div class="clip-poster" aria-hidden="true"><span class="clip-play">▶</span></div>
-      <figcaption class="clip-cap mono">
+      <span class="clip-cap mono">
         <span class="clip-n">{{ n }}</span>
         <span class="clip-t">{{ t(title) }}</span>
         <span class="clip-ts">{{ fmt(start) }}–{{ fmt(end) }}</span>
-      </figcaption>
-    </div>
+      </span>
+    </button>
+    <Teleport to="body">
+      <div v-if="open" class="clip-modal" role="dialog" aria-modal="true" :aria-label="`${n} · ${t(title)}`" @click.self="open = false">
+        <div class="clip-box">
+          <div class="clip-box-head mono">
+            <span class="clip-n">{{ n }}</span><span class="clip-t">{{ t(title) }}</span>
+            <button ref="closeBtn" class="clip-x" type="button" :aria-label="t('Fechar')" @click="open = false">✕</button>
+          </div>
+          <div class="clip-poster big" aria-hidden="true"><span class="clip-play">▶</span></div>
+          <p class="clip-meta mono">{{ fmt(start) }}–{{ fmt(end) }} · PRATA ATIVA (2024)</p>
+          <p class="clip-note">{{ t('Cena do documentário. O clipe entra aqui assim que o arquivo chegar ao acervo.') }}</p>
+        </div>
+      </div>
+    </Teleport>
   </figure>
 </template>
 
 <style scoped>
 .clip { margin:0 }
-.clip-frame { border:2px solid var(--edge); box-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 var(--shadow); background:var(--surface) }
+.clip-frame { display:block; width:100%; text-align:left; padding:0; cursor:pointer; border:2px solid var(--edge); box-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 var(--shadow); background:var(--surface); color:var(--ink); font:inherit; transition:transform .15s steps(2,end), box-shadow .15s steps(2,end) }
+.clip-frame:hover { transform:translate(calc(var(--px)*-1),calc(var(--px)*-1)); box-shadow:calc(var(--px)*3) calc(var(--px)*3) 0 var(--shadow) }
 .clip-poster { aspect-ratio:16/9; display:grid; place-items:center; background-image:var(--dither); background-size:calc(var(--px)*2) calc(var(--px)*2); image-rendering:pixelated }
+.clip-poster.big { border:2px solid var(--edge) }
 .clip-play { font-family:var(--mono); font-size:24px; color:var(--ink); background:var(--bg); border:2px solid var(--edge); padding:calc(var(--px)*2) calc(var(--px)*3) }
 .clip-cap { display:flex; gap:calc(var(--px)*3); align-items:baseline; padding:calc(var(--px)*2) calc(var(--px)*3); font-size:12px; border-top:2px solid var(--edge) }
 .clip-n { color:var(--accent-2) }
 .clip-t { flex:1; text-transform:uppercase; letter-spacing:.06em }
 .clip-ts { color:var(--mut) }
+.clip-modal { position:fixed; inset:0; z-index:120; display:grid; place-items:center; padding:calc(var(--px)*4); background:color-mix(in srgb, var(--bg) 78%, transparent) }
+.clip-box { width:min(40rem,100%); background:var(--surface); border:2px solid var(--edge); box-shadow:calc(var(--px)*3) calc(var(--px)*3) 0 var(--shadow); padding:calc(var(--px)*4); display:grid; gap:calc(var(--px)*3) }
+.clip-box-head { display:flex; gap:calc(var(--px)*3); align-items:center; font-size:12px }
+.clip-box-head .clip-t { flex:1 }
+.clip-x { margin-left:auto; width:calc(var(--px)*8); height:calc(var(--px)*8); border:2px solid var(--edge); background:var(--bg); color:var(--ink); font-family:var(--mono); cursor:pointer; box-shadow:var(--px) var(--px) 0 var(--shadow) }
+.clip-x:hover { background:var(--accent); border-color:var(--accent); color:var(--bg) }
+.clip-meta { margin:0; font-size:12px; color:var(--mut) }
+.clip-note { margin:0; color:var(--mut) }
+@media (prefers-reduced-motion: no-preference) { .clip-modal { animation:clip-in .18s steps(3,end) } @keyframes clip-in { from { opacity:0 } } }
 </style>
