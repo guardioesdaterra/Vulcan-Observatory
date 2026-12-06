@@ -137,11 +137,9 @@ async function loadAdmin() {
 
 // The worker's own config is authoritative for the OAuth client ID (aud must match); env var is a fallback.
 async function fetchConfig() {
-  try {
-    const c = await api<{ clientId?: string }>('/auth/config')
-    if (c && typeof c.clientId === 'string' && c.clientId) { clientId.value = c.clientId; cfgState.value = 'ready' }
-    else cfgState.value = clientId.value ? 'ready' : 'missing'
-  } catch { cfgState.value = clientId.value ? 'ready' : 'missing' }
+  const id = await fetchVulcanConfig()
+  if (id) { clientId.value = id; cfgState.value = 'ready' }
+  else cfgState.value = clientId.value ? 'ready' : 'missing'
 }
 
 function onCredential(credential: string) {

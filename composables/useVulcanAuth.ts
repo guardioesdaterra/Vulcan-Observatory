@@ -30,3 +30,27 @@ export function fetchVulcanMe(force = false): Promise<VulcanMeResult> {
   })()
   return inflight
 }
+
+// Runtime Google client ID from the worker. Cached for 60s: it changes once
+// (when OAuth is configured), and the page remounts on locale switches.
+let cfgCached: { id: string; at: number } | null = null
+let cfgInflight: Promise<string> | null = null
+
+export function fetchVulcanConfig(): Promise<string> {
+  if (cfgCached && Date.now() - cfgCached.at < 60_000) return Promise.resolve(cfgCached.id)
+  if (cfgInflight) return cfgInflight
+  cfgInflight = (async () => {
+    try {
+      const c = await $fetch<{ clientId?: string }>('/api/auth/config', { credentials: 'include' })
+      const id = c && typeof c.clientId === 'string' && c.clientId ? c.clientId : ''
+      cfgCached = { id, at: Date.now() }
+      return id
+    } catch {
+      cfgCached = { id: '', at: Date.now() }
+      return ''
+    } finally {
+      cfgInflight = null
+    }
+  })()
+  return cfgInflight
+}
