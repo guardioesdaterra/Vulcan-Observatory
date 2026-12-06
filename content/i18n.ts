@@ -61,7 +61,7 @@ export const EN: Record<string, string> = {
  "Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.": "Old faults still move under the plateau. Every drill hole, pit and tailings pile sits on ground that remembers, and leaks.",
  "Sete cidades": "Seven cities",
  "Agora na região": "Now in the region",
- "Só título e link, com a fonte. Coleta diária.": "Title and link only, with the source. Collected daily.",
+ "Só título e link, com cidade, fonte e data de publicação. Filtrado por município e tema (água, mineração, terras raras, radioatividade, ambiente). Coleta a cada 6 horas.": "Title and link only, with city, source and publication date. Filtered by municipality and topic (water, mining, rare earths, radioactivity, environment). Collected every 6 hours.",
  "A gente vive": "We live",
  "de água,": "on water,",
  "não de minério": "not on ore",

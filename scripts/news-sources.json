@@ -1,0 +1,40 @@
+{
+  "cities": ["Caldas", "Poços de Caldas", "Águas da Prata", "Andradas", "Santa Rita de Caldas", "São João da Boa Vista", "Ibitiura de Minas"],
+  "feeds": [
+    { "id": "caldas-prefeitura", "name": "Prefeitura Municipal de Caldas", "url": "https://www.caldas.mg.gov.br/feed/", "city": "Caldas", "kind": "prefeitura" },
+    { "id": "santarita-camara", "name": "Câmara Municipal de Santa Rita de Caldas", "url": "https://www.santaritadecaldas.mg.gov.br/feed/", "city": "Santa Rita de Caldas", "kind": "câmara" },
+    { "id": "pocos-prefeitura", "name": "Prefeitura de Poços de Caldas", "url": "https://pocosdecaldas.mg.gov.br/feed/", "city": "Poços de Caldas", "kind": "prefeitura" },
+    { "id": "g1-sul-de-minas", "name": "g1 Sul de Minas", "url": "https://g1.globo.com/rss/g1/mg/sul-de-minas/", "kind": "jornal regional" },
+    { "id": "agencia-minas", "name": "Agência Minas", "url": "https://www.agenciaminas.mg.gov.br/rss", "kind": "governo de Minas" }
+  ],
+  "queries": {
+    "core": [
+      "\"Poços de Caldas\" água OR nascente OR barragem OR represa OR chuva OR abastecimento",
+      "\"Poços de Caldas\" mineração OR \"terras raras\" OR urânio OR radioativo OR bauxita OR INB OR Alcoa",
+      "\"Poços de Caldas\" \"meio ambiente\" OR desmatamento OR fauna OR geologia OR vulcão",
+      "\"Caldas\" MG água OR barragem OR INB OR urânio OR mineração OR \"terras raras\"",
+      "\"Caldas\" MG \"meio ambiente\" OR chuva OR rio OR nascente",
+      "\"Águas da Prata\" água OR fonte OR mineral OR ambiente OR mineração",
+      "\"Andradas\" MG água OR mineração OR \"meio ambiente\" OR chuva OR rio",
+      "\"Santa Rita de Caldas\" água OR usina OR mineração OR \"meio ambiente\" OR rio",
+      "\"São João da Boa Vista\" água OR rio OR \"meio ambiente\" OR mineração OR chuva",
+      "\"Ibitiúra de Minas\" água OR \"meio ambiente\" OR mineração OR rio",
+      "\"Planalto de Poços de Caldas\"",
+      "\"maciço alcalino\" Poços de Caldas",
+      "\"terras raras\" Caldas OR \"Poços de Caldas\" OR Minas",
+      "INB Caldas urânio OR barragem OR descomissionamento",
+      "radioatividade OR radioativo Caldas OR \"Poços de Caldas\"",
+      "Alcoa OR bauxita \"Poços de Caldas\" OR Andradas OR Caldas"
+    ],
+    "wide": {
+      "Águas da Prata": ["\"Águas da Prata\"", "\"Águas da Prata\" SP prefeitura OR turismo OR fonte"],
+      "Andradas": ["\"Andradas\" MG", "Andradas Minas Gerais prefeitura OR obra OR rio"],
+      "Santa Rita de Caldas": ["\"Santa Rita de Caldas\"", "\"Santa Rita de Caldas\" MG prefeitura OR usina OR hidrelétrica"],
+      "São João da Boa Vista": ["\"São João da Boa Vista\"", "\"São João da Boa Vista\" SP prefeitura OR SAEE OR rio"],
+      "Ibitiura de Minas": ["\"Ibitiúra de Minas\"", "Ibitiura de Minas MG"],
+      "Caldas": ["\"Caldas\" Minas Gerais município", "\"Caldas\" MG prefeitura"],
+      "Poços de Caldas": ["\"Poços de Caldas\" DME OR DMAE OR SAAE OR Copasa", "\"Poços de Caldas\" prefeitura"]
+    },
+    "wideAll": ["MG prefeitura obra OR saneamento OR meio ambiente", "turismo OR patrimônio OR cultura OR agricultura"]
+  }
+}

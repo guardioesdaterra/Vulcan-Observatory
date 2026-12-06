@@ -175,9 +175,9 @@
       <div class="chap mono"><b>10</b><i /><span>{{ t(`Agora na região`) }}</span></div>
       <h2 class="display big">{{ t(`Manchetes`) }}</h2>
       <ul class="n-list">
-        <li v-for="n in news" :key="n.id" class="n-item"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ n.source.collected_at.slice(0, 10) }}</span><span class="n-t display">{{ n.title }}</span><span class="mono mut">{{ n.source.name }}</span></a><ContributeBtn :city="n.city" kind="noticia" :note="n.title" :text="t('Sugerir fonte')" sm /></li>
+        <li v-for="n in news" :key="n.id" class="n-item"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ (n.published_at || n.source.collected_at).slice(0, 10) }}</span><span class="n-t display">{{ n.title }}</span><span class="mono mut">{{ n.city }} · {{ n.source.name }}</span></a><ContributeBtn :city="n.city" kind="noticia" :note="n.title" :text="t('Sugerir fonte')" sm /></li>
       </ul>
-      <p class="mono mut cap">{{ t(`Só título e link, com a fonte. Coleta diária.`) }}</p>
+      <p class="mono mut cap">{{ t(`Só título e link, com cidade, fonte e data de publicação. Filtrado por município e tema (água, mineração, terras raras, radioatividade, ambiente). Coleta a cada 6 horas.`) }}</p>
     </section>
 
     <!-- 11 DIRETORIO -->
@@ -278,7 +278,11 @@ const ents = (ty: string) => entities.value.entities.filter((e) => e.type === ty
 const espacos = computed(() => ents('espaco_cultural').slice(0, 15))
 const pontos = computed(() => ents('ponto_turistico').slice(0, 20))
 const cityCount = computed(() => entities.value.entities.reduce<Record<string, number>>((a, e) => ((a[e.city] = (a[e.city] ?? 0) + 1), a), {}))
-const news = computed(() => ents('noticia').slice(0, 8))
+// Newest first, at most two per city so one town does not fill the list.
+const news = computed(() => {
+  const per: Record<string, number> = {}
+  return [...ents('noticia')].sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? '')).filter((n) => (per[n.city] = (per[n.city] ?? 0) + 1) <= 2).slice(0, 8)
+})
 const slides = computed<HeroSlide[]>(() => {
   const n0: any = news.value[0], c = eg.value?.claims
   const out: HeroSlide[] = [

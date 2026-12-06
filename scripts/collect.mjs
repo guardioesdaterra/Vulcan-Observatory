@@ -1,7 +1,7 @@
 // Daily collector: runs every source, never fails the whole run because one source failed, writes static JSON.
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs'
 import { collectOsm } from './collect-osm.mjs'
-import { collectRss } from './collect-rss.mjs'
+import { collectNews } from './collect-news.mjs'
 import { collectEg } from './collect-eg.mjs'
 
 mkdirSync('public/data', { recursive: true })
@@ -10,7 +10,7 @@ const health = []
 let osm = [], rss = []
 try { osm = await collectOsm(); health.push({ id: 'osm', name: 'OpenStreetMap (Overpass)', url: 'https://www.openstreetmap.org', kind: 'mapa aberto', status: 'ok', items: osm.length }) }
 catch (e) { osm = prev.filter((x) => x.id.startsWith('osm-')); health.push({ id: 'osm', name: 'OpenStreetMap (Overpass)', url: 'https://www.openstreetmap.org', kind: 'mapa aberto', status: 'falhou, mantendo dados anteriores', items: osm.length, note: String(e.message ?? e) }) }
-const r = await collectRss(); rss = r.items; health.push(...r.health)
+const r = await collectNews(); rss = r.items; health.push(...r.health); writeFileSync('public/data/news-audit.json', JSON.stringify(r.audit))
 // EG-Maps datasets: on failure the previous files stay as they are.
 try {
   const eg = await collectEg()
