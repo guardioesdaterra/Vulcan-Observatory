@@ -1,6 +1,6 @@
 // Clima, desastres e água no planalto. Cada linha cita a fonte publicada de onde vem.
 // Nada aqui é inferido: quando uma fonte não sustenta uma relação, ela não entra como fato.
-export interface CRef { id: string; cite: string; title: string; url: string }
+export interface CRef { id: string; cite: string; title: string; url: string }  // url vazia: informação dada pela equipe, sem página pública
 export interface CItem { big?: { pt: string; en: string }; pt: string; en: string; ref: string | string[] }
 export interface L { pt: string; en: string }
 
@@ -29,6 +29,9 @@ export const CLIMA_REFS: CRef[] = [
   { id: 'pereira', cite: 'INB, estudos de dose em Caldas', title: 'Estudos reforçam qualidade das águas em Caldas (MG) e Santa Quitéria (CE). INB, a partir de trabalhos de doutorado na COPPE/UFRJ (Pereira, W. S.). Pontos de efluentes da Unidade em Descomissionamento de Caldas.', url: 'https://www.inb.gov.br/Detalhe/Conteudo/estudos-reforcam-qualidade-das-aguas-em-caldas-mg-e-santa-quiteria-ce/Origem/593' },
   { id: 'galhardi', cite: 'Galhardi et al., 2020', title: 'Galhardi, J. A., de Mello, J. W. V., & Wilkinson, K. J. Environmental and health risk assessment of agricultural areas adjacent to uranium ore fields in Brazil. 2020 (milho e soja, solos de Poços de Caldas e Figueira).', url: 'https://europepmc.org/article/MED/32653967' },
   { id: 'unifal-u', cite: 'UNIFAL-MG, 2025', title: 'Estudo da UNIFAL-MG investiga percepção social sobre mineração de urânio em Caldas. Jornal UNIFAL-MG, 13 nov. 2025 (365 moradores entrevistados em 2023).', url: 'https://jornal.unifal-mg.edu.br/estudo-da-unifal-mg-investiga-percepcao-social-sobre-mineracao-de-uranio-em-caldas-e-propoe-revisao-de-politicas-ambientais/' },
+  { id: 'eacc-pav', cite: 'Programa do Pavilhão de Uganda, COP31', title: 'Register for the Uganda Pavilion: programa por dia (sábado, 14 nov., 13:00 a 13:50, Digging Holes in Tomorrow: Book Launch). East African Carbon Company.', url: 'https://eacc.global/cop31/register/' },
+  { id: 'kamulegeya', cite: 'Kamulegeya, convite do lançamento', title: 'Book Launch of DIGGING HOLES IN TOMORROW in Antalya, Türkiye! Post de John Kamulegeya no LinkedIn, 13 nov. 2026 (data, horário, local e tema).', url: 'https://www.linkedin.com/posts/john-kamulegeya-71961b299_diggingholesintomorrow-cop31-activity-7527016191001976832-3rLo' },
+  { id: 'relato-tupa', cite: 'Relato de Tupã Levi', title: 'Informação dada por Tupã Levi, South America Regional Councilor da Earth Guardians e membro do Observatório do Vulcão (6 dez. 2026). Sem página pública própria.', url: '' },
   { id: 'cemaden', cite: 'CEMADEN, painel de alertas', title: 'Painel de Alertas. CEMADEN: níveis de alerta abertos por município.', url: 'https://painelalertas.cemaden.gov.br/' },
 ]
 
@@ -49,6 +52,7 @@ export const CLIMA_TXT: Record<string, L> = {
   prata: { pt: 'Águas da Prata', en: 'Águas da Prata' },
   dry: { pt: 'Seca e abastecimento de água', en: 'Drought and water supply' },
   caldas: { pt: 'Caldas: uva, água e radioatividade', en: 'Caldas: grapes, water and radioactivity' },
+  cop: { pt: 'COP31 em Antalya: o planalto na conversa', en: 'COP31 in Antalya: the plateau in the conversation' },
   refsH: { pt: 'Fontes desta seção', en: 'Sources for this section' },
   watch: { pt: 'Acompanhe os alertas oficiais', en: 'Follow the official alerts' },
   watchP: { pt: 'O CEMADEN publica os alertas abertos por município e o INPE publica o painel mensal do El Niño. Para ocorrências locais, a fonte é a Defesa Civil municipal.', en: 'CEMADEN publishes open alerts by municipality and INPE publishes the monthly El Niño panel. For local incidents, the source is the municipal Civil Defence.' },
@@ -104,3 +108,39 @@ export const CLIMA_CALDAS: CItem[] = [
   { pt: 'Em solos e grãos (milho e soja) perto da mina de urânio de Poços de Caldas, Galhardi e colegas (2020) acharam metais, terras raras e urânio acima das diretrizes ambientais brasileiras, com contaminação que cai com a distância da mina. A estimativa de ingestão de terras raras ficou abaixo do nível problemático. O estudo mede contaminação e risco à saúde, não perda de produtividade.', en: 'In soils and grains (corn and soybean) near the Poços de Caldas uranium mine, Galhardi and colleagues (2020) found metals, rare earths and uranium above Brazilian environmental guidelines, with contamination falling with distance from the mine. The estimated rare earth intake was below the problematic level. The study measures contamination and health risk, not yield loss.', ref: 'galhardi' },
   { pt: 'Uma pesquisa da UNIFAL-MG com 365 moradores de Caldas (2023) registrou medo de câncer e desconfiança sobre a qualidade da água. É um estudo de percepção, não de medição.', en: 'A UNIFAL-MG survey of 365 Caldas residents (2023) recorded fear of cancer and distrust of water quality. It is a perception study, not a measurement.', ref: 'unifal-u' },
 ]
+
+export const CLIMA_COP: CItem[] = [
+  { pt: 'Em 14 de novembro de 2026, das 13h às 13h50 (horário da Turquia, UTC+3), o Pavilhão de Uganda na COP31, em Antalya, recebeu o lançamento do livro Digging Holes in Tomorrow, de John Kamulegeya. A sessão consta no programa do pavilhão.', en: 'On 14 November 2026, from 1:00 PM to 1:50 PM (Türkiye time, UTC+3), the Uganda Pavilion at COP31 in Antalya hosted the launch of the book Digging Holes in Tomorrow, by John Kamulegeya. The session appears in the pavilion programme.', ref: ['eacc-pav', 'kamulegeya'] },
+  { pt: 'O tema geral foi "Make the Invisible Visible: The Role of Children and Youth Environmental Actors". A sessão perguntou o que a extração tira do planeta além dos minerais retirados, quem arca com os custos ocultos e o que fazer para mudar a história, por meio de narrativa, justiça ambiental e a voz de crianças e jovens.', en: 'The overarching theme was "Make the Invisible Visible: The Role of Children and Youth Environmental Actors". The session asked what extraction takes from the planet beyond the minerals removed, who bears the hidden costs and what can be done to change the story, through storytelling, environmental justice and the voice of children and young people.', ref: 'kamulegeya' },
+  { pt: 'Segundo Tupã Levi, South America Regional Councilor da Earth Guardians e membro do Observatório do Vulcão, a região do planalto foi comentada na COP31 por representantes do Observatório, que foi anfitrião do side event. Ele conduziu duas sessões: a cúpula online, realizada pela Earth Guardians, e a presencial, em Antalya, com parceiros.', en: 'According to Tupã Levi, South America Regional Councilor at Earth Guardians and member of the Vulcan Observatory, the plateau region was discussed at COP31 by Observatory representatives, and the Observatory was host of the side event. He ran two sessions: the online summit, held by Earth Guardians, and the in-person one in Antalya, with partners.', ref: 'relato-tupa' },
+]
+
+// Programa das duas sessões online (webinar A e B, 12 nov. 2026, 20:00 TRT), conforme os PDFs fornecidos por Tupã Levi.
+// Papéis na redação do programa. Link só quando uma página oficial ou institucional confirma nome e vínculo.
+export interface CPerson { name: string; pt: string; en: string; url?: string; src?: string }
+export const CLIMA_COP_SESSIONS: { id: string; title: L; people: CPerson[] }[] = [
+  { id: 'A', title: { pt: 'Sessão A: "The Invisible Ledger: What does extraction take that never appears on the invoice?"', en: 'Session A: "The Invisible Ledger: What does extraction take that never appears on the invoice?"' }, people: [
+    { name: 'Manar Atiyah Amer', pt: 'moderadora, Iraque, WFF Youth Representative, Global Network for Quality and Excellence', en: 'moderator, Iraq, WFF Youth Representative, Global Network for Quality and Excellence' },
+    { name: 'Marisa Boller', pt: 'Suíça, Global Youth Water Envoy, engenheira de água e meio ambiente, coordenadora da Swiss Water Partnership (SWP)', en: 'Switzerland, Global Youth Water Envoy, water and environmental engineer, coordinator for the Swiss Water Partnership (SWP)', url: 'https://blue-community.net/2026/11/global-youth-water-envoy/', src: 'Blue Community (Eawag)' },
+    { name: 'Frederique Seidel', pt: 'Suíça, assessora da parceria Conselho Mundial de Igrejas e UNICEF, liderança em direitos da criança, soluções climáticas e construção da paz', en: 'Switzerland, World Council of Churches and UNICEF Partnership Advisor, senior leader in child rights, climate solutions and peacebuilding', url: 'https://www.curiousfutureinsight.org/_speakers/frederique-seidel/', src: 'Curious2027' },
+    { name: 'Anaïs Salabert', pt: 'França, membro do Comitê Consultivo da Juventude 2024 a 2026 do Science Panel for the Amazon / UNSDSN', en: 'France, member of the Youth Advisory Committee 2024 to 2026 at the Science Panel for the Amazon / UNSDSN', url: 'https://www.sp-amazon.org/anais-salabert', src: 'Science Panel for the Amazon' },
+    { name: 'Louisa Hermelin Tamas', pt: 'Áustria, líder do grupo de trabalho Clima e Meio Ambiente no EPIS Thinktank', en: 'Austria, Working Group Leader: Climate Policy & Environment at EPIS Thinktank', url: 'https://epis-thinktank.com/fellow/louisa-hermelin-tamas', src: 'EPIS' },
+    { name: 'Nyama Mutondo', pt: 'Zâmbia, cofundadora da Planet Impact Makers', en: 'Zambia, co-founder of Planet Impact Makers' },
+    { name: 'Rami Brinsi', pt: 'Tunísia, fundador da Sidi Bou Climat, embaixador Youth4Sustainability do PNUD Tunísia', en: 'Tunisia, founder of Sidi Bou Climat, UNDP Tunisia Youth4Sustainability Ambassador' },
+    { name: 'Kaspa Bobga', pt: 'Camarões, pesquisador do clima, oficial de pesquisa no Instituto Nacional de Cartografia, Laboratório de Mudanças Climáticas', en: 'Cameroon, climate researcher, Research Officer at the National Institute of Cartography, Laboratory of Climate Change' },
+  ] },
+  { id: 'B', title: { pt: 'Sessão B: "What relationships do humans have with the living system that sustains them?"', en: 'Session B: "What relationships do humans have with the living system that sustains them?"' }, people: [
+    { name: 'Najet Ben Mabrouk', pt: 'moderadora, Tunísia, coordenadora de projetos de desenvolvimento e sustentabilidade', en: 'moderator, Tunisia, Development and Sustainability Project Coordinator' },
+    { name: 'Javahir Aghayeva', pt: 'Azerbaijão, doutoranda e professora', en: 'Azerbaijan, PhD student and lecturer' },
+    { name: 'Jingyi Wang', pt: 'China, estudante, Departamento de Relações Públicas da Global Climate Innovation Coalition', en: 'China, student, Department for Public Relations, Global Climate Innovation Coalition' },
+    { name: 'Aya Sardar Alnajar', pt: 'Iraque, fundadora do Grow Plant App, embaixadora jovem global da GAUC, engenheira civil e ambiental', en: 'Iraq, founder of Grow Plant App, GAUC Global Youth ambassador, civil and environmental engineer' },
+    { name: 'Anesu Emmanuel Chagadama', pt: 'Zimbábue, autor, contador de histórias, fundador da AECoValor, biotecnólogo', en: 'Zimbabwe, author, storyteller, founder of AECoValor, biotechnologist', url: 'https://bevisioneers.world/profile/anesu-emmanuel-chagadama', src: 'beVisioneers' },
+    { name: 'Shelot Masithi', pt: 'África do Sul, ativista de justiça climática, diretora executiva da She4Earth', en: 'South Africa, climate justice activist, Executive Director of She4Earth' },
+    { name: 'Adam Hussein', pt: 'Egito, fundador e CEO da Egyptian Youth Initiative, estudante de medicina', en: 'Egypt, founder and CEO of the Egyptian Youth Initiative, medical student' },
+    { name: 'Emmanuella Ikirezi', pt: 'Ruanda, entusiasta de arte e cultura, estudante de engenharia de software', en: 'Rwanda, art and culture enthusiast, software engineering student' },
+  ] },
+]
+export const CLIMA_COP_TXT: Record<string, L> = {
+  h: { pt: 'Quem esteve nas sessões online', en: 'Who took part in the online sessions' },
+  p: { pt: 'Programa das duas sessões online de 12 de novembro de 2026, 20h no horário da Turquia (UTC+3), conforme os PDFs fornecidos por Tupã Levi. Nomes e funções seguem o programa. O link só aparece onde uma página oficial ou institucional confirma o nome e o vínculo.', en: 'Programme of the two online sessions of 12 November 2026, 8 PM Türkiye time (UTC+3), according to the PDFs provided by Tupã Levi. Names and roles follow the programme. A link appears only where an official or institutional page confirms the name and affiliation.' },
+}
