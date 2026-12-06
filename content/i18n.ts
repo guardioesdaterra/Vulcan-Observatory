@@ -392,4 +392,13 @@ export const EN: Record<string, string> = {
  "Geologia e relevo": "Geology and relief",
  "As fontes minerais": "The mineral springs",
  "Mata Atlântica, mata ripária e geoconservação": "Atlantic Forest, riparian forest and geoconservation",
+ "Por município": "By municipality",
+ "O que se sabe, cidade por cidade": "What is known, city by city",
+ "Geologia, rios e vida de cada um dos sete municípios. \"Sem estudo municipal específico\" quer dizer que a revisão em que nos baseamos não achou um. Isso não prova que não exista.": "Geology, rivers and life in each of the seven municipalities. \"No municipal study\" means the review we rely on did not find one. That does not prove none exists.",
+ "Geologia": "Geology",
+ "Hidrografia": "Hydrography",
+ "Sem estudo municipal específico encontrado na revisão.": "No municipal study found in the review.",
+ "Enviar um estudo": "Send a study",
+ "Flora e fauna documentadas": "Documented flora and fauna",
+ "Conferimos nos resumos publicados as idades de Vlach et al. (2018) e a frase de Gomes et al. (2021).": "We checked the ages in Vlach et al. (2018) and the sentence in Gomes et al. (2021) against the published abstracts.",
 }

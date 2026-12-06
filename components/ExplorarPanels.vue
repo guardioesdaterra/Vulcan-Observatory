@@ -93,6 +93,25 @@
         <ContributeBtn kind="noticia" city="Águas da Prata" note="Estudo sobre Águas da Prata" :text="t('Enviar um estudo ou registro')" sm />
       </template>
 
+      <template v-else-if="id === 'municipios'">
+        <div class="chap mono"><b>{{ num('municipios') }}</b><i /><span>{{ t(`Por município`) }}</span></div>
+        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O que se sabe, cidade por cidade`) }}</h2>
+        <p class="xp-lede">{{ t(`Geologia, rios e vida de cada um dos sete municípios. "Sem estudo municipal específico" quer dizer que a revisão em que nos baseamos não achou um. Isso não prova que não exista.`) }}</p>
+        <ul class="xp-facts"><li v-for="f in MUN_MASSIF" :key="f.big"><b class="display">{{ en2(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></ul>
+        <div class="xp-mun">
+          <article v-for="r in MUN_ROWS" :key="r.city" :class="{ gap: !r.geo }">
+            <h3 class="display">{{ r.city }}</h3>
+            <template v-if="r.geo && r.hid"><p><b class="mono">{{ t('Geologia') }}</b> {{ pl(r.geo) }} <RefLinks :refs="r.geo.ref!" /></p><p><b class="mono">{{ t('Hidrografia') }}</b> {{ pl(r.hid) }} <RefLinks :refs="r.hid.ref!" /></p></template>
+            <p v-else class="mut">{{ t('Sem estudo municipal específico encontrado na revisão.') }}</p>
+            <ContributeBtn kind="noticia" :city="r.city === 'Ibitiúra de Minas' ? 'Ibitiura de Minas' : r.city" :note="'Estudo sobre ' + r.city" :text="t('Enviar um estudo')" sm />
+          </article>
+        </div>
+        <h3 class="display xp-h3">{{ t(`Flora e fauna documentadas`) }}</h3>
+        <ul class="xp-notes"><li v-for="f in MUN_BIOTA" :key="f.pt.slice(0, 20)"><span><span v-html="ital(pl(f))" /> <RefLinks :refs="f.ref" /></span></li></ul>
+        <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }} {{ t(`Conferimos nos resumos publicados as idades de Vlach et al. (2018) e a frase de Gomes et al. (2021).`) }}</p>
+        <ol class="xp-refs"><li v-for="r in MUN_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></ol>
+      </template>
+
       <template v-else-if="id === 'clima'">
         <div class="chap mono"><b>{{ num('clima') }}</b><i /><span>{{ t(`Clima`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Chuva média por mês no planalto`) }}</h2>
@@ -109,16 +128,18 @@
 
 <script setup lang="ts">
 import { BIO_FACTS, BIO_NOTES, BIO_REFS } from '~/content/bio'
+import { MUN_BIOTA, MUN_MASSIF, MUN_REFS, MUN_ROWS } from '~/content/municipios'
 import { PRATA_CONS, PRATA_CONS_NOTES, PRATA_GEO, PRATA_GEO_NOTES, PRATA_HYDRO, PRATA_REFS } from '~/content/prata'
+const en2 = (b: string) => (locale.value === 'en' ? b.replace(/(\d),(\d)/g, '$1.$2').replace(' e ', ' and ').replace('Maior', 'Largest').replace('Segundo', 'Second') : b)
 const SCI = ['Bokermannohyla vulcaniae', 'Scinax caldarum', 'Scinax ranki', 'Proceratophrys palustris', 'Tropicoporus drechsleri', 'Eucalyptus']
 const ital = (x: string) => SCI.reduce((a, n) => a.split(n).join('<em>' + n + '</em>'), x.replace(/&/g, '&amp;').replace(/</g, '&lt;'))
 const pl = (f: { pt: string; en: string }) => (locale.value === 'en' ? f.en : f.pt)
 const en = (b: string) => (locale.value === 'en' ? b.replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\.(\d{3})/g, '$1,$2').replace(' e ', ' and ') : b)
-const RefLinks = defineComponent({ props: { refs: { type: [String, Array], required: true } }, setup: (p) => () => h('span', {}, (Array.isArray(p.refs) ? p.refs : [p.refs]).flatMap((id: string, i: number) => [i ? ' ' : '', h('a', { href: '#ref-' + id, class: 'mono' }, PRATA_REFS.find((r) => r.id === id)?.cite)])) })
+const RefLinks = defineComponent({ props: { refs: { type: [String, Array], required: true } }, setup: (p) => () => h('span', {}, (Array.isArray(p.refs) ? p.refs : [p.refs]).flatMap((id: string, i: number) => [i ? ' ' : '', h('a', { href: '#ref-' + id, class: 'mono' }, [...PRATA_REFS, ...MUN_REFS].find((r) => r.id === id)?.cite)])) })
 const refOf = (id: string) => BIO_REFS.find((r) => r.id === id)!
 const props = defineProps<{ order?: string[] }>()
-const order = computed(() => props.order ?? ['regiao', 'minerio', 'agua', 'unidades', 'bio', 'prata', 'clima'])
-const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', prata: 'Águas da Prata', clima: 'Clima' }
+const order = computed(() => props.order ?? ['regiao', 'minerio', 'agua', 'unidades', 'bio', 'prata', 'municipios', 'clima'])
+const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', prata: 'Águas da Prata', municipios: 'Por município', clima: 'Clima' }
 const num = (id: string) => String(order.value.indexOf(id) + 1).padStart(2, '0')
 const proc = ref<any[]>([])
 const subs = computed(() => { const c: Record<string, number> = {}; for (const r of proc.value) for (const x of String(r[2]).split(/[;,]/)) { const k = x.trim(); if (k && k !== 'DADO NÃO CADASTRADO') c[k] = (c[k] || 0) + 1 } const it = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 10); const mx = it[0]?.[1] || 1; return it.map(([name, n]) => ({ name: name.charAt(0) + name.slice(1).toLowerCase(), n, w: Math.max(1.5, (n / mx) * 100) })) })
@@ -150,6 +171,7 @@ onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.va
 .xp-water { display:flex; gap:1.2rem; align-items:baseline; margin:1.2rem 0; flex-wrap:wrap } .xp-water b { font-size:3rem; font-weight:400 } .xp-water p { margin:0; max-width:50ch; color:var(--mut) }
 .xp-facts { list-style:none; margin:1.6rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1.6rem 2rem } .xp-facts li { border-top:1px solid var(--hair); padding-top:.8rem } .xp-facts b { font-size:clamp(2.6rem,5vw,4rem); font-weight:400; line-height:1; color:var(--acc-t); display:block } .xp-facts p { margin:.4rem 0 0; font-size:.95rem } .xp-facts a, .xp-notes a { color:var(--acc-t); font-size:.72rem; white-space:nowrap }
 .xp-h3 { font-size:clamp(1.4rem,2.6vw,2rem); font-weight:400; margin:2.4rem 0 .6rem } .xp-notes { margin:0; padding-left:1.1rem; display:grid; gap:.7rem; max-width:75ch } .xp-refs { margin:1.2rem 0; padding-left:1.4rem; font-size:.8rem; color:var(--mut); display:grid; gap:.6rem; max-width:90ch } .xp-refs a { color:var(--acc-t); word-break:break-all }
+.xp-mun { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:1px; background:var(--hair); border:1px solid var(--hair); margin:1.6rem 0 } .xp-mun article { background:var(--bg); padding:1.2rem 1.2rem 1rem } .xp-mun h3 { font-size:1.6rem; font-weight:400; margin:0 0 .6rem } .xp-mun p { margin:.4rem 0; font-size:.92rem } .xp-mun p b { display:block; font-size:.68rem; color:var(--mut); text-transform:uppercase; letter-spacing:.06em } .xp-mun .gap p { color:var(--mut) } .xp-mun a { color:var(--acc-t); font-size:.72rem }
 .xp-s { margin-top:clamp(3rem,7vw,6rem); padding-top:2rem; border-top:1px solid var(--hair) }
 .xp-h { font-size:clamp(2rem,5vw,4rem); line-height:1.02; margin:0 0 1rem; max-width:20ch }
 .xp-lede, .xp-note, .xp-src { color:var(--mut); max-width:70ch; margin:.4rem 0 }
