@@ -12,7 +12,8 @@
           <path v-for="(f, i) in FAULTS" :key="i" :d="f" />
         </g>
       </svg>
-      <div class="hero-meta mono"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>21°47′S 46°33′O</span><span>{{ t(`ALT. 1300 M`) }}</span></div>
+      <div class="hero-meta mono"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>{{ t(`ALT. 1300 M`) }}</span></div>
+      <div class="hero-side mono" aria-hidden="true">21°47′S 46°33′O · {{ t(`ALT. 1300 M`) }}</div>
       <h1 class="display hero-h" aria-label="Vulcan Observatory">
         <span class="mask-line"><span class="hl">VULCAN</span></span>
         <span class="mask-line"><span class="hl o">OBSERVATORY</span></span>
@@ -262,8 +263,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
     // Hero intro: big words rise out of masks, rings draw, photo circle appears.
     const intro = gsap.timeline({ delay: sessionStorage.getItem('vo-pre-done') ? 0.1 : 2.4 })
     intro.from('.hero .strata', { scale: 0.5, opacity: 0, duration: 1.6, ease: 'expo.out', transformOrigin: '50% 50%', stagger: 0.12 }, 0)
-      .from('.hero-photo', { scale: 0.6, opacity: 0, duration: 1.2 }, 0.3)
-      .from('.hero-meta span, .hero-foot > *', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8 }, 0.6)
+      .from('.hero-meta span, .hero-side, .hero-foot > *', { y: 24, opacity: 0, stagger: 0.08, duration: 0.8 }, 0.6)
     gsap.utils.toArray<SVGElement>('.hero .strata').forEach((g, i) => gsap.to(g, { rotation: (i % 2 ? -360 : 360), transformOrigin: '50% 50%', duration: 90 + i * 40, repeat: -1, ease: 'none' }))
     gsap.to('.hero .faults', { rotation: 360, transformOrigin: '50% 50%', duration: 240, repeat: -1, ease: 'none' })
 
@@ -271,8 +271,9 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
     const mob = window.innerWidth < 700
     const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero.value, start: 'top top', end: '+=140%', scrub: 0.6, pin: true, anticipatePin: 1 } })
     heroTl.to('.hero-halo', { opacity: 0, ease: 'none' }, 0)
-    heroTl.fromTo(photo.value, { clipPath: `circle(${mob ? HERO_CIRCLE_MOBILE : HERO_CIRCLE_START}% at 50% ${mob ? 40 : 62}%)` }, { clipPath: 'circle(95% at 50% 56%)', ease: 'none' }, 0)
-      .to('.hero .hl', { yPercent: (i: number) => (i === 1 ? -20 : 0), scale: 1.12, ease: 'none' }, 0)
+    heroTl.fromTo(photo.value, { scale: 1, yPercent: 0 }, { scale: 1.12, yPercent: 6, ease: 'none' }, 0)
+      .to('.hero-h .mask-line:nth-child(1) .hl', { xPercent: -5, ease: 'none' }, 0)
+      .to('.hero-h .mask-line:nth-child(2) .hl', { xPercent: 7, ease: 'none' }, 0)
       .to('.hero .caldera', { scale: 1.6, opacity: 0, ease: 'none' }, 0)
       .to('.hero-foot', { opacity: 0, y: 60, ease: 'none' }, 0)
 
@@ -324,18 +325,19 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 <style scoped>
 .o { color:transparent; -webkit-text-stroke:2px var(--ink) } .big { font-size:clamp(3.2rem,11vw,10rem); margin:0 }
 /* hero */
-.hero { position:relative; height:100svh; min-height:640px; overflow:hidden; display:grid; place-items:center; isolation:isolate }
-.caldera { position:absolute; width:min(130vh,112vw); left:50%; top:62%; translate:-50% -50%; color:var(--ink); z-index:0; opacity:.7 }
-.hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:3 }
-.hero-h { position:relative; z-index:3; font-size:clamp(4rem,min(17vw,33vh),30rem); text-align:center; margin:0; color:var(--ink); pointer-events:none }
-.hero-fx { z-index:0 }
+.hero { position:relative; height:100svh; min-height:640px; overflow:hidden; isolation:isolate }
+.caldera { position:absolute; width:min(120vh,100vw); left:auto; right:-24%; top:50%; translate:0 -50%; color:var(--ink); z-index:3; opacity:.42; pointer-events:none }
+.hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:5; text-shadow:0 1px 10px rgba(0,0,0,.55) } html.light .hero-meta { text-shadow:0 1px 10px rgba(255,255,255,.7) }
+.hero-side { position:absolute; right:clamp(.7rem,1.8vw,1.5rem); top:50%; translate:0 -50%; writing-mode:vertical-rl; z-index:5; letter-spacing:.22em; color:var(--ink); opacity:.75; text-shadow:0 1px 10px rgba(0,0,0,.55) } html.light .hero-side { text-shadow:0 1px 10px rgba(255,255,255,.7) } @media (max-width:700px) { .hero-side { display:none } }
+.hero-h { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); bottom:15vh; font-size:clamp(3.4rem,15.5vw,23rem); text-align:left; line-height:.78; letter-spacing:-.015em; margin:0; color:var(--ink); pointer-events:none } .hero-h .mask-line:nth-child(2) { margin-left:.55em } @media (max-width:700px) { .hero-h { bottom:42vh; font-size:clamp(2.9rem,15vw,6rem) } .hero-meta { top:7rem } }
+.hero-fx { z-index:3; mix-blend-mode:screen; opacity:.55 } html.light .hero-fx { mix-blend-mode:multiply; opacity:.4 }
 .hero-h .mask-line { padding:.06em .14em .14em .04em } .hero-h .mask-line:nth-child(1) .hl { animation:hl-rise 1.05s cubic-bezier(.16,.84,.24,1) 2.35s backwards } .hero-h .mask-line:nth-child(2) .hl { animation:hl-rise 1.05s cubic-bezier(.16,.84,.24,1) 2.47s backwards } @keyframes hl-rise { from { transform:translateY(115%) } } @media (prefers-reduced-motion:reduce) { .hero-h .hl { animation:none !important } } .hero-h .hl { text-shadow:0 0 42px color-mix(in srgb, var(--edge2) 65%, transparent), 0 0 120px color-mix(in srgb, var(--edge2) 35%, transparent) } .hero-h .o { -webkit-text-stroke:2.5px var(--edge); text-shadow:0 0 34px color-mix(in srgb, var(--edge) 55%, transparent) }
-.hero-halo { position:absolute; inset:0; z-index:1; clip-path:circle(37% at 50% 62%); opacity:.55; pointer-events:none } .hero-halo img, .hero-halo canvas { filter:saturate(1.35) contrast(1.12) brightness(.92) } .hero-halo::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 62%, rgba(255,77,31,0) 34%, rgba(255,59,48,.30) 72%, rgba(43,255,136,.30) 100%); mix-blend-mode:screen } html.light .hero-halo { opacity:.45 } html.light .hero-halo img, html.light .hero-halo canvas { filter:saturate(1.2) contrast(1.05) }
+.hero-halo { position:absolute; inset:-8%; z-index:1; opacity:.5; pointer-events:none } .hero-halo img, .hero-halo canvas { filter:blur(60px) saturate(1.7) brightness(.62) } html.light .hero-halo { opacity:.55 } html.light .hero-halo img, html.light .hero-halo canvas { filter:blur(60px) saturate(1.4) brightness(1.05) }
 /* sprite removed in the modern pass */
 .hero-halo img, .hero-halo canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
-.hero-photo { position:absolute; inset:0; z-index:2; clip-path:circle(21% at 50% 62%) } @media (max-width:700px) { .hero-photo { clip-path:circle(16% at 50% 40%) } .hero-halo { clip-path:circle(30% at 50% 40%) } .caldera { top:40% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.1) saturate(1.1) } .hero-photo canvas { position:absolute; inset:0; width:100%; height:100%; filter:contrast(1.1) saturate(1.1) }
+.hero-photo { position:absolute; inset:0; z-index:2; animation:ph-in 1.7s cubic-bezier(.2,.7,.2,1) 2.15s backwards } @keyframes ph-in { from { opacity:0; transform:scale(1.07) } } @media (prefers-reduced-motion:reduce) { .hero-photo { animation:none } } .hero-photo::after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.14) 38%, rgba(0,0,0,.84) 94%), linear-gradient(90deg, rgba(0,0,0,.55) 0%, transparent 58%) } html.light .hero-photo::after { background:linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.16) 38%, rgba(255,255,255,.88) 94%), linear-gradient(90deg, rgba(255,255,255,.55) 0%, transparent 58%) } @media (max-width:700px) { .caldera { right:-62% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.12) saturate(1.12) } .hero-photo canvas { position:absolute; inset:0; width:100%; height:100%; filter:contrast(1.12) saturate(1.12) }
 .hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
-.hero-p { max-width:34ch; margin:0; font-weight:500; color:var(--ink); padding:.7rem .9rem; border-radius:12px; background:color-mix(in srgb,var(--bg) 80%,transparent); backdrop-filter:blur(6px) }
+.hero-p { max-width:32ch; margin:0; font-weight:500; color:var(--ink) }
 .scroll-cue { color:#fff; mix-blend-mode:difference }
 .band { background-color:var(--lava); background-image:var(--geo); background-size:340px 340px; color:#000; font-size:clamp(2.5rem,7vw,6rem); padding:1rem 0 .7rem; border-block:2px solid #000 } .band i { font-style:normal }
 /* manifesto */
