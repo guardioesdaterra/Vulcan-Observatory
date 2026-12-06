@@ -15,15 +15,15 @@
       <template v-else-if="id === 'agua'">
         <div class="chap mono"><b>02</b><i /><span>{{ t(`Reservatórios do Rio Grande`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O nível da água, dia a dia`) }}</h2>
-        <p class="xp-lede">{{ t(`Furnas e Caconde ficam na bacia do Rio Grande. O Rio Pardo, que nasce no planalto, deságua nele. O gráfico mostra a energia armazenada em cada reservatório, em porcentagem da capacidade, nos últimos 120 dias.`) }}</p>
+        <p class="xp-lede">{{ t(`Furnas e Caconde ficam na bacia do Rio Grande. O Rio Pardo, que nasce no planalto, deságua nele. O gráfico mostra a energia armazenada em cada reservatório, em porcentagem da capacidade, nos últimos 120 dias. O eixo vertical mostra só a faixa dos dados, indicada embaixo.`) }}</p>
         <div v-if="res" class="xp-res">
           <figure v-for="r in res.items" :key="r.reservoir">
             <figcaption><b class="display">{{ r.reservoir }}</b><span class="mono">{{ r.latest[1].toLocaleString(locale === 'en' ? 'en-GB' : 'pt-BR') }}% · {{ d(r.latest[0]) }}</span></figcaption>
             <svg viewBox="0 0 300 90" role="img" :aria-label="r.reservoir + ' ' + r.latest[1] + '%'" preserveAspectRatio="none">
-              <path :d="line(r.series)" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke" />
+              <path :d="line(r.series, rng(r.series))" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke" />
               <line x1="0" y1="89" x2="300" y2="89" stroke="var(--hair)" /><line x1="0" y1="1" x2="300" y2="1" stroke="var(--hair)" stroke-dasharray="3 4" />
             </svg>
-            <div class="mono xp-ax"><span>0%</span><span>100%</span></div>
+            <div class="mono xp-ax"><span>{{ d(r.series[0][0]) }}</span><span>{{ rng(r.series)[0] }}% - {{ rng(r.series)[1] }}%</span><span>{{ d(r.series.at(-1)[0]) }}</span></div>
           </figure>
         </div>
         <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
@@ -68,7 +68,8 @@ const pop = ref<any>(null), res = ref<any>(null), uni = ref<any>(null), climRaw 
 const n = (x: number) => x.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')
 const d = (s: string) => new Date(s.length === 10 ? s + 'T12:00:00' : s).toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'pt-BR')
 const popRows = computed(() => { const it = [...(pop.value?.items ?? [])].sort((a, b) => b.population - a.population); const mx = it[0]?.population || 1; return it.map((r) => ({ ...r, w: Math.max(1.5, (r.population / mx) * 100) })) })
-const line = (s: [string, number][]) => s.map((p, i) => `${i ? 'L' : 'M'}${((i / (s.length - 1)) * 300).toFixed(1)} ${(89 - (p[1] / 100) * 88).toFixed(1)}`).join('')
+const rng = (s: [string, number][]) => { const v = s.map((p) => p[1]); return [Math.max(0, Math.floor(Math.min(...v) / 5) * 5 - 5), Math.min(100, Math.ceil(Math.max(...v) / 5) * 5 + 5)] }
+const line = (s: [string, number][], r: number[]) => s.map((p, i) => `${i ? 'L' : 'M'}${((i / (s.length - 1)) * 300).toFixed(1)} ${(89 - ((p[1] - r[0]) / (r[1] - r[0])) * 88).toFixed(1)}`).join('')
 const clim = computed(() => {
   if (!climRaw.value) return null
   const acc = Array.from({ length: 12 }, () => [0, 0])

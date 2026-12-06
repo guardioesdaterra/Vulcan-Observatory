@@ -357,7 +357,7 @@ export const EN: Record<string, string> = {
  "coleta em": "collected on",
  "Reservatórios do Rio Grande": "Rio Grande reservoirs",
  "O nível da água, dia a dia": "The water level, day by day",
- "Furnas e Caconde ficam na bacia do Rio Grande. O Rio Pardo, que nasce no planalto, deságua nele. O gráfico mostra a energia armazenada em cada reservatório, em porcentagem da capacidade, nos últimos 120 dias.": "Furnas and Caconde are in the Rio Grande basin. The Rio Pardo, which rises on the plateau, flows into it. The chart shows stored energy in each reservoir, as a percentage of capacity, over the last 120 days.",
+ "Furnas e Caconde ficam na bacia do Rio Grande. O Rio Pardo, que nasce no planalto, deságua nele. O gráfico mostra a energia armazenada em cada reservatório, em porcentagem da capacidade, nos últimos 120 dias. O eixo vertical mostra só a faixa dos dados, indicada embaixo.": "Furnas and Caconde are in the Rio Grande basin. The Rio Pardo, which rises on the plateau, flows into it. The chart shows stored energy in each reservoir, as a percentage of capacity, over the last 120 days. The vertical axis shows only the data range, given below the chart.",
  "Sem dado público legível por máquina sobre nascentes, outorgas de água, licenças ambientais da SEMAD e dados do DMAE. Se você tem um, use o botão.": "There is no public machine-readable data on springs, water permits, SEMAD environmental licences or DMAE. If you have a source, use the button.",
  "Enviar dado sobre nascentes": "Send data on springs",
  "Unidades de conservação registradas": "Registered conservation units",
