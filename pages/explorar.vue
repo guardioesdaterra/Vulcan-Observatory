@@ -1,6 +1,9 @@
 <template>
   <main>
-    <PageHead kicker="Diretório" title="Explorar" lede="Tudo o que a coleta diária junta de fontes públicas sobre o planalto: notícias, pesquisas, órgãos e registros. Cada item mostra a fonte, a licença e a data." />
+    <PageHead kicker="Diretório" title="Explorar" lede="Dados públicos do planalto em painéis, cada um com fonte e data. Abaixo, tudo o que a coleta diária junta de fontes públicas sobre o planalto: notícias, pesquisas, órgãos e registros. Cada item mostra a fonte, a licença e a data." />
+    <ExplorarPanels />
+    <AnmProcessos />
+    <h2 id="dir" class="display dir-h" style="font-size:clamp(2rem,5vw,4rem);line-height:1.02;margin:clamp(3rem,7vw,6rem) 0 1.5rem;max-width:20ch">{{ t('Diretório de notícias, pesquisas e órgãos') }}</h2>
     <div class="filters">
       <input v-model="raw" type="search" placeholder="Buscar por nome" />
       <select v-model="city"><option value="">Todas as cidades</option><option v-for="c in CITIES" :key="c">{{ c }}</option></select>
@@ -17,13 +20,12 @@
       </article>
     </div>
     <p v-if="visible.length < filtered.length" class="more"><button class="btn lava" @click="limit += 60">Mostrar mais</button></p>
-    <ExplorarPanels />
-    <AnmProcessos />
   </main>
 </template>
 
 <script setup lang="ts">
 const route = useRoute()
+const { t } = useLocale()
 const entities = await useEntities()
 const raw = ref('')
 const qRaw = refDebounced(raw, 150)

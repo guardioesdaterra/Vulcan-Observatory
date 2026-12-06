@@ -1,8 +1,9 @@
 <template>
   <div class="xp">
+    <nav class="xp-idx mono" :aria-label="t('Seções')"><a v-for="id in order" :key="id" :href="'#xp-' + id">{{ num(id) }} {{ NAME[id] ? t(NAME[id]) : id }}</a></nav>
     <section v-for="id in order" :id="'xp-' + id" :key="id" class="xp-s" :aria-labelledby="'xp-h-' + id">
       <template v-if="id === 'regiao'">
-        <div class="chap mono"><b>01</b><i /><span>{{ t(`A região`) }}</span></div>
+        <div class="chap mono"><b>{{ num('regiao') }}</b><i /><span>{{ t(`A região`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Sete cidades, quem vive em cada uma`) }}</h2>
         <ul v-if="pop" class="xp-bars">
           <li v-for="r in popRows" :key="r.city"><span>{{ r.city }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.population) }}</b></li>
@@ -12,8 +13,23 @@
         <ContributeBtn kind="noticia" :note="'Dado sobre a região'" :text="t('Sugerir fonte')" sm />
       </template>
 
+      <template v-else-if="id === 'minerio'">
+        <div class="chap mono"><b>{{ num('minerio') }}</b><i /><span>{{ t(`Direitos minerários`) }}</span></div>
+        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O que se quer tirar do planalto`) }}</h2>
+        <p class="xp-lede">{{ t(`Processos da ANM por substância. Um processo pode listar mais de uma substância. Um processo é um direito ou pedido, não uma licença ambiental.`) }}</p>
+        <ul v-if="subs.length" class="xp-bars">
+          <li v-for="r in subs" :key="r.name"><span>{{ r.name }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.n) }}</b></li>
+        </ul>
+        <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
+        <div v-if="water" class="xp-water">
+          <b class="display">{{ n(water.total) }}</b>
+          <p>{{ t(`processos com água mineral na lista. Por fase:`) }} <span v-for="(c, k) in water.phases" :key="k" class="mono">{{ k }} {{ n(c) }}; </span></p>
+        </div>
+        <p class="mono xp-src">{{ t(`Fonte`) }}: <a href="https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0" target="_blank" rel="noopener">ANM/SIGMINE</a> · {{ t(`mesmo registro da seção abaixo`) }}</p>
+      </template>
+
       <template v-else-if="id === 'agua'">
-        <div class="chap mono"><b>02</b><i /><span>{{ t(`Reservatórios do Rio Grande`) }}</span></div>
+        <div class="chap mono"><b>{{ num('agua') }}</b><i /><span>{{ t(`Reservatórios do Rio Grande`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O nível da água, dia a dia`) }}</h2>
         <p class="xp-lede">{{ t(`Furnas e Caconde ficam na bacia do Rio Grande. O Rio Pardo, que nasce no planalto, deságua nele. O gráfico mostra a energia armazenada em cada reservatório, em porcentagem da capacidade, nos últimos 120 dias. O eixo vertical mostra só a faixa dos dados, indicada embaixo.`) }}</p>
         <div v-if="res" class="xp-res">
@@ -33,7 +49,7 @@
       </template>
 
       <template v-else-if="id === 'unidades'">
-        <div class="chap mono"><b>03</b><i /><span>{{ t(`Áreas protegidas`) }}</span></div>
+        <div class="chap mono"><b>{{ num('unidades') }}</b><i /><span>{{ t(`Áreas protegidas`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Unidades de conservação registradas`) }}</h2>
         <ul v-if="uni" class="xp-list">
           <li v-for="u in uni.items" :key="u.name"><b>{{ u.name }}</b><span class="mono">{{ u.sphere }} · {{ u.category }} · {{ u.year }} · {{ u.municipalities }}</span></li>
@@ -45,7 +61,7 @@
       </template>
 
       <template v-else-if="id === 'clima'">
-        <div class="chap mono"><b>04</b><i /><span>{{ t(`Clima`) }}</span></div>
+        <div class="chap mono"><b>{{ num('clima') }}</b><i /><span>{{ t(`Clima`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Chuva média por mês no planalto`) }}</h2>
         <p class="xp-lede">{{ t(`Dado modelado por satélite e reanálise para um ponto no planalto, não de estação meteorológica. Média dos últimos dez anos completos.`) }}</p>
         <div v-if="clim" class="xp-rain" role="img" :aria-label="t('Chuva média por mês')">
@@ -60,7 +76,12 @@
 
 <script setup lang="ts">
 const props = defineProps<{ order?: string[] }>()
-const order = computed(() => props.order ?? ['regiao', 'agua', 'unidades', 'clima'])
+const order = computed(() => props.order ?? ['regiao', 'minerio', 'agua', 'unidades', 'clima'])
+const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', clima: 'Clima' }
+const num = (id: string) => String(order.value.indexOf(id) + 1).padStart(2, '0')
+const proc = ref<any[]>([])
+const subs = computed(() => { const c: Record<string, number> = {}; for (const r of proc.value) for (const x of String(r[2]).split(/[;,]/)) { const k = x.trim(); if (k && k !== 'DADO NÃO CADASTRADO') c[k] = (c[k] || 0) + 1 } const it = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 10); const mx = it[0]?.[1] || 1; return it.map(([name, n]) => ({ name: name.charAt(0) + name.slice(1).toLowerCase(), n, w: Math.max(1.5, (n / mx) * 100) })) })
+const water = computed(() => { const w = proc.value.filter((r) => String(r[2]).includes('ÁGUA MINERAL')); if (!w.length) return null; const phases: Record<string, number> = {}; for (const r of w) phases[r[3]] = (phases[r[3]] || 0) + 1; return { total: w.length, phases } })
 const { t, locale } = useLocale()
 const base = useRuntimeConfig().app.baseURL
 const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
@@ -77,11 +98,15 @@ const clim = computed(() => {
   return acc.map((a, m) => ({ m, r: a[1] ? a[0] / a[1] : 0 }))
 })
 const maxR = computed(() => Math.max(1, ...(clim.value ?? []).map((x) => x.r)))
+const getP = () => fetch(base + 'data/eg-processos.json').then((r) => r.json()).catch(() => [])
 const get = (f: string) => fetch(base + 'data/explorar/' + f + '.json').then((r) => r.json()).catch(() => null)
-onMounted(async () => { [pop.value, res.value, uni.value, climRaw.value] = await Promise.all([get('populacao'), get('reservatorios'), get('unidades'), get('clima')]) })
+onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.value, climRaw.value] = await Promise.all([get('populacao'), get('reservatorios'), get('unidades'), get('clima')]) })
 </script>
 
 <style scoped>
+.xp-idx { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0 0 } .xp-idx a { min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; text-decoration:none; color:var(--ink); font-size:.75rem }
+.xp-idx a:hover { border-color:var(--acc) }
+.xp-water { display:flex; gap:1.2rem; align-items:baseline; margin:1.2rem 0; flex-wrap:wrap } .xp-water b { font-size:3rem; font-weight:400 } .xp-water p { margin:0; max-width:50ch; color:var(--mut) }
 .xp-s { margin-top:clamp(3rem,7vw,6rem); padding-top:2rem; border-top:1px solid var(--hair) }
 .xp-h { font-size:clamp(2rem,5vw,4rem); line-height:1.02; margin:0 0 1rem; max-width:20ch }
 .xp-lede, .xp-note, .xp-src { color:var(--mut); max-width:70ch; margin:.4rem 0 }
