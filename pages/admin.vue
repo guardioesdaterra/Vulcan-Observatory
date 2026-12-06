@@ -51,7 +51,7 @@
 
       <div v-if="tab === 'dados'" class="panel wide"><PlacesAdmin /></div>
 
-      <div v-else-if="tab === 'destaques'" class="panel wide"><HeroAdmin /></div>
+      <div v-else-if="tab === 'destaques'" class="plain wide"><HeroAdmin /></div>
 
       <div v-else-if="tab === 'lista'" class="panel">
         <form class="addrow" @submit.prevent="addEmail">

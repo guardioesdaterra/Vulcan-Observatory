@@ -1,92 +1,293 @@
 <template>
-  <div class="ha">
-    <p class="mono small mut">{{ t('Destaques da Região no topo da home. Campo vazio mantém o texto padrão do site. Português e inglês são editados separadamente; se o inglês ficar vazio, o site usa o texto padrão em inglês.') }}</p>
-    <p v-if="offline" class="mono warn">{{ t('Painel indisponível no momento (API fora do ar). Tente de novo em instantes.') }}</p>
-    <ul class="hl">
-      <li v-for="e in entries" :key="e.id" :class="{ off: e.f.hidden }">
-        <div class="hl-h">
-          <b class="display">{{ e.def ? t(e.def.label) : (e.f.title_pt || t('Novo destaque')) }}</b>
-          <span class="mono small mut">{{ e.id }}<template v-if="e.def?.auto"> · {{ t('automático') }}</template><template v-if="e.saved"> · {{ t('editado') }}</template></span>
-          <label class="mono small chk"><input v-model="e.f.hidden" type="checkbox" /> {{ t('ocultar') }}</label>
+  <section class="ha" aria-labelledby="ha-t">
+    <header class="ha-top">
+      <div>
+        <h2 id="ha-t" class="display ha-h">{{ t('Destaques da Região') }}</h2>
+        <p class="ha-lede">{{ t('Os cartões que giram no topo da home. Arraste para mudar a ordem; campo vazio mantém o texto padrão do site.') }}</p>
+      </div>
+      <div class="ha-tools">
+        <div class="seg" role="group" :aria-label="t('Idioma da visualização')"><button v-for="L in LANGS" :key="L" type="button" :class="{ on: lang === L }" :aria-pressed="lang === L" @click="lang = L">{{ L.toUpperCase() }}</button></div>
+        <button class="btn line" type="button" @click="addCustom">{{ t('Adicionar destaque') }}</button>
+        <button class="btn" type="button" :disabled="!orderDirty || busy === '*'" @click="saveOrder">{{ busy === '*' ? t('Enviando…') : t('Salvar ordem') }}</button>
+      </div>
+    </header>
+    <p v-if="offline" class="note warn mono">{{ t('Painel indisponível no momento (API fora do ar). Tente de novo em instantes.') }}</p>
+    <p v-if="orderDirty" class="note mono">{{ t('A ordem mudou e ainda não foi salva.') }}</p>
+
+    <ol class="grid" @dragover.prevent>
+      <li v-for="(e, i) in entries" :key="e.id" class="hcard" :class="{ off: e.f.hidden, over: overId === e.id && dragId !== e.id }" draggable="true"
+        @dragstart="onDragStart($event, e.id)" @dragend="dragId = overId = ''" @dragenter.prevent="overId = e.id" @drop.prevent="onDrop(e.id)">
+        <div class="thumb" :style="{ backgroundImage: `url(${img(imgOf(e))})` }">
+          <span class="num mono">{{ String(i + 1).padStart(2, '0') }}</span>
+          <span class="mv"><span class="grip" :title="t('Arraste para reordenar')" aria-hidden="true">⠿</span>
+            <button type="button" class="ib" :aria-label="t('Mover para antes')" :disabled="i === 0" @click="move(i, -1)">←</button>
+            <button type="button" class="ib" :aria-label="t('Mover para depois')" :disabled="i === entries.length - 1" @click="move(i, 1)">→</button></span>
+          <span class="badges mono">
+            <i v-if="e.def?.auto">{{ t('automático') }}</i><i v-if="!e.def">{{ t('personalizado') }}</i><i v-if="e.saved && e.def">{{ t('editado') }}</i><i v-if="e.f.hidden" class="hid">{{ t('oculto') }}</i>
+          </span>
         </div>
-        <div class="grid">
-          <label class="fld"><span class="mono">{{ t('Ordem') }}</span><input v-model.number="e.f.position" type="number" min="0" max="999" inputmode="numeric" :placeholder="e.def ? String(e.idx * 10) : '1000'" /></label>
-          <label class="fld"><span class="mono">{{ t('Imagem') }}</span>
-            <select v-model="e.f.img"><option value="">{{ e.def ? e.def.img + ' (' + t('padrão') + ')' : t('escolher') }}</option><option v-for="i in IMGS" :key="i" :value="i">{{ i }}</option></select>
-          </label>
-          <label class="fld wide"><span class="mono">{{ t('Link') }}</span><input v-model.trim="e.f.to_url" :placeholder="e.def?.to || '/mapa, #cidades ou https://'" maxlength="500" /></label>
-          <label class="mono small chk"><input v-model="e.f.ext" type="checkbox" /> {{ t('abrir em nova aba') }}</label>
-        </div>
-        <div class="cols">
-          <div v-for="L in LANGS" :key="L" class="col">
-            <p class="mono small lang">{{ L === 'pt' ? 'Português' : 'English' }}</p>
-            <label class="fld"><span class="mono">{{ t('Rótulo') }}</span><input v-model.trim="e.f[`kicker_${L}`]" maxlength="80" :placeholder="ph(e, 'kicker', L)" /></label>
-            <label class="fld"><span class="mono">{{ t('Título') }}</span><input v-model.trim="e.f[`title_${L}`]" maxlength="160" :placeholder="ph(e, 'title', L)" /></label>
-            <label class="fld"><span class="mono">{{ t('Texto') }}</span><textarea v-model.trim="e.f[`text_${L}`]" rows="3" maxlength="320" :placeholder="ph(e, 'text', L)" /></label>
-            <label class="fld"><span class="mono">{{ t('Botão') }}</span><input v-model.trim="e.f[`cta_${L}`]" maxlength="40" :placeholder="ph(e, 'cta', L)" /></label>
-          </div>
+        <div class="body">
+          <p class="mono k">{{ eff(e, 'kicker', lang) || '—' }}</p>
+          <h3 class="display ti">{{ eff(e, 'title', lang) || t('Sem título') }}</h3>
+          <p class="tx">{{ eff(e, 'text', lang) }}</p>
         </div>
         <div class="acts">
-          <button class="btn" type="button" :disabled="busy === e.id" @click="save(e)">{{ t('Salvar') }}</button>
-          <button v-if="e.saved" class="btn line" type="button" :disabled="busy === e.id" @click="reset(e)">{{ e.def ? t('Restaurar padrão') : t('Remover') }}</button>
-          <span v-if="e.msg" class="mono small" :class="e.ok ? 'ok-t' : 'warn'">{{ e.msg }}</span>
+          <button type="button" class="btn sm" @click="openEdit(e)">{{ t('Editar') }}</button>
+          <button type="button" class="btn line sm" :disabled="busy === e.id" @click="toggleHide(e)">{{ e.f.hidden ? t('Mostrar') : t('Ocultar') }}</button>
+          <button type="button" class="btn line sm" @click="duplicate(e)">{{ t('Duplicar') }}</button>
         </div>
       </li>
-    </ul>
-    <button class="btn line" type="button" @click="addCustom">{{ t('Adicionar destaque') }}</button>
-  </div>
+    </ol>
+    <p v-if="toast" class="toast mono" role="status">{{ toast }}</p>
+
+    <Teleport to="body">
+      <div v-if="ed" class="dr-wrap" @mousedown.self="tryClose">
+        <div ref="drawer" class="dr" role="dialog" aria-modal="true" aria-labelledby="dr-t" tabindex="-1" @keydown="onKey">
+          <header class="dr-h">
+            <div><p class="mono k">{{ ed.def ? t('Destaque padrão') + ' · ' + ed.id : t('Destaque personalizado') }}</p><h3 id="dr-t" class="display">{{ eff2(ed, draft, 'title', lang) || t('Novo destaque') }}</h3></div>
+            <button ref="closeBtn" type="button" class="x" :aria-label="t('Fechar')" @click="tryClose">×</button>
+          </header>
+          <div class="dr-b">
+            <div class="pv-col">
+              <div class="pv-bar">
+                <div class="seg" role="group" :aria-label="t('Idioma da visualização')"><button v-for="L in LANGS" :key="L" type="button" :class="{ on: lang === L }" :aria-pressed="lang === L" @click="lang = L">{{ L.toUpperCase() }}</button></div>
+                <div class="seg" role="group" :aria-label="t('Tela')"><button type="button" :class="{ on: frame === 'd' }" @click="frame = 'd'">{{ t('Computador') }}</button><button type="button" :class="{ on: frame === 'm' }" @click="frame = 'm'">{{ t('Celular') }}</button></div>
+              </div>
+              <div class="pv" :class="frame">
+                <div class="pv-img" :style="{ backgroundImage: `url(${img(draft.img || ed.def?.img || 'sc-03')})` }" />
+                <div class="pv-shade" />
+                <div class="pv-card">
+                  <p class="mono pv-k">{{ t('Destaques da Região') }} · {{ String(Math.max(1, entries.findIndex((x) => x.id === ed!.id) + 1)).padStart(2, '0') }} / {{ String(entries.length).padStart(2, '0') }}</p>
+                  <p class="mono pv-t">{{ eff2(ed, draft, 'kicker', lang) }}</p>
+                  <h4 class="display pv-ti">{{ eff2(ed, draft, 'title', lang) || '…' }}</h4>
+                  <p class="pv-tx">{{ eff2(ed, draft, 'text', lang) }}</p>
+                  <p class="pv-act"><span class="pv-go mono">{{ eff2(ed, draft, 'cta', lang) || t('Abrir') }} →</span><span class="pv-c mono">+ {{ t('Contribuir') }}</span></p>
+                </div>
+              </div>
+              <p class="mono small mut">{{ t('O cartão do hero é igual em tema claro e escuro; só o cabeçalho muda.') }}</p>
+            </div>
+            <form class="form" @submit.prevent="save">
+              <div class="cols">
+                <fieldset v-for="L in LANGS" :key="L" class="col"><legend class="mono">{{ L === 'pt' ? 'Português' : 'English' }}</legend>
+                  <label class="fld"><span class="mono">{{ t('Rótulo') }} <em>{{ (draft[`kicker_${L}`] || '').length }}/80</em></span><input v-model="draft[`kicker_${L}`]" maxlength="80" :placeholder="ph(ed, 'kicker', L)" /></label>
+                  <label class="fld"><span class="mono">{{ t('Título') }} <em>{{ (draft[`title_${L}`] || '').length }}/160</em></span><input v-model="draft[`title_${L}`]" maxlength="160" :placeholder="ph(ed, 'title', L)" /></label>
+                  <label class="fld"><span class="mono">{{ t('Texto') }} <em>{{ (draft[`text_${L}`] || '').length }}/320</em></span><textarea v-model="draft[`text_${L}`]" rows="4" maxlength="320" :placeholder="ph(ed, 'text', L)" /></label>
+                  <label class="fld"><span class="mono">{{ t('Botão') }} <em>{{ (draft[`cta_${L}`] || '').length }}/40</em></span><input v-model="draft[`cta_${L}`]" maxlength="40" :placeholder="ph(ed, 'cta', L)" /></label>
+                </fieldset>
+              </div>
+              <label class="fld"><span class="mono">{{ t('Link do botão') }}</span><input v-model.trim="draft.to_url" maxlength="500" :placeholder="ed.def?.to || '/mapa, #cidades ou https://'" :aria-invalid="!linkOk" /></label>
+              <p v-if="!linkOk" class="mono small warn">{{ t('Link inválido: use /caminho, #âncora ou https://') }}</p>
+              <label class="chk"><input v-model="draft.ext" type="checkbox" /> <span>{{ t('Abrir em nova aba (para links externos)') }}</span></label>
+              <div class="fld"><span class="mono">{{ t('Imagem de fundo') }}</span>
+                <div class="pick" role="radiogroup" :aria-label="t('Imagem de fundo')">
+                  <button v-if="ed.def" type="button" role="radio" :aria-checked="!draft.img" class="pk" :class="{ on: !draft.img }" @click="draft.img = ''"><span class="pk-i" :style="{ backgroundImage: `url(${img(ed.def.img)})` }" /><span class="mono">{{ t('padrão') }}</span></button>
+                  <button v-for="n in IMGS" :key="n" type="button" role="radio" :aria-checked="draft.img === n" class="pk" :class="{ on: draft.img === n }" @click="draft.img = n"><span class="pk-i" :style="{ backgroundImage: `url(${img(n)})` }" /><span class="mono">{{ n }}</span></button>
+                </div>
+              </div>
+              <div class="two">
+                <label class="fld"><span class="mono">{{ t('Ordem (número)') }}</span><input v-model.number="draft.position" type="number" min="0" max="999" inputmode="numeric" :placeholder="ed.def ? String(entries.findIndex((x) => x.id === ed!.id) * 10) : '1000'" /></label>
+                <label class="chk"><input v-model="draft.hidden" type="checkbox" /> <span>{{ t('Ocultar da home') }}</span></label>
+              </div>
+              <p v-if="formMsg" class="mono small warn">{{ formMsg }}</p>
+            </form>
+          </div>
+          <footer class="dr-f">
+            <span v-if="dirty" class="mono small dirty">{{ t('Alterações não salvas') }}</span>
+            <button v-if="ed.saved" type="button" class="btn line danger" :disabled="busy === ed.id" @click="confirmReset = true">{{ ed.def ? t('Restaurar padrão') : t('Excluir') }}</button>
+            <span class="sp" />
+            <button type="button" class="btn line" @click="tryClose">{{ t('Cancelar') }}</button>
+            <button type="button" class="btn" :disabled="busy === ed.id || !dirty || !linkOk" @click="save">{{ busy === ed.id ? t('Enviando…') : t('Salvar') }}</button>
+          </footer>
+          <div v-if="confirmReset || confirmDiscard" class="cf" role="alertdialog" aria-live="assertive">
+            <p>{{ confirmReset ? (ed.def ? t('Restaurar o padrão apaga as edições deste destaque.') : t('Excluir este destaque personalizado?')) : t('Descartar as alterações não salvas?') }}</p>
+            <div><button class="btn line" type="button" @click="confirmReset = confirmDiscard = false">{{ t('Voltar') }}</button> <button class="btn danger-s" type="button" @click="confirmReset ? doReset() : closeNow()">{{ confirmReset ? (ed.def ? t('Restaurar padrão') : t('Excluir')) : t('Descartar') }}</button></div>
+          </div>
+        </div>
+      </div>
+    </Teleport>
+  </section>
 </template>
 
 <script setup lang="ts">
 import { HERO_DEFAULTS, HERO_IMAGES, heroEn, type HeroDef, type HeroRow } from '~/content/hero-defaults'
 const { t } = useLocale()
+const img = useImg()
 const IMGS = HERO_IMAGES, LANGS = ['pt', 'en'] as const
-type Form = { position: number | null; hidden: boolean; img: string; to_url: string; ext: boolean; [k: string]: any }
-type Entry = { id: string; idx: number; def?: HeroDef; f: Form; saved: boolean; msg: string; ok: boolean }
-const entries = ref<Entry[]>([]), busy = ref(''), offline = ref(false)
+type Form = { position: number | null | ''; hidden: boolean; img: string; to_url: string; ext: boolean; [k: string]: any }
+type Entry = { id: string; idx: number; def?: HeroDef; f: Form; saved: boolean }
+const entries = ref<Entry[]>([]), busy = ref(''), offline = ref(false), toast = ref('')
+const lang = ref<'pt' | 'en'>('pt'), frame = ref<'d' | 'm'>('d')
+const baseOrder = ref<string[]>([])
+const say = (m: string) => { toast.value = m; setTimeout(() => { if (toast.value === m) toast.value = '' }, 3500) }
 const blank = (): Form => ({ position: null, hidden: false, img: '', to_url: '', ext: false, kicker_pt: '', kicker_en: '', title_pt: '', title_en: '', text_pt: '', text_en: '', cta_pt: '', cta_en: '' })
-const fromRow = (r: HeroRow): Form => ({ ...blank(), ...Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v ?? (typeof blank()[k] === 'boolean' ? false : '')])), position: r.position ?? null, img: r.img || '' })
-function ph(e: Entry, k: string, L: 'pt' | 'en') { const d = e.def; if (!d) return ''; const pt = (d as any)[k] as string; return L === 'pt' ? pt : heroEn(pt) }
+const fromRow = (r: HeroRow): Form => { const b = blank(); for (const k of Object.keys(b)) { const v = (r as any)[k]; if (v !== undefined && v !== null) b[k] = v } return b }
+const pos = (e: Entry) => (e.f.position === '' || e.f.position == null ? (e.def ? e.idx * 10 : 1000) : Number(e.f.position))
+const sortEntries = () => entries.value.sort((a, b) => pos(a) - pos(b))
+const effOf = (e: Entry, f: Form, k: string, L: 'pt' | 'en') => {
+  const own = f[`${k}_${L}`] as string
+  if (own) return own
+  if (e.def) { const d = (e.def as any)[k] as string; return L === 'pt' ? d : heroEn(d) }
+  return (f[`${k}_pt`] as string) || ''
+}
+const eff = (e: Entry, k: string, L: 'pt' | 'en') => effOf(e, e.f, k, L)
+const eff2 = (e: Entry, f: Form, k: string, L: 'pt' | 'en') => effOf(e, f, k, L)
+const ph = (e: Entry, k: string, L: 'pt' | 'en') => (e.def ? effOf(e, blank(), k, L) : '')
+const imgOf = (e: Entry) => e.f.img || e.def?.img || 'sc-03'
+
 async function load() {
   try {
     const r = await vulcanApi<{ slides: HeroRow[] }>('/admin/hero'); const by = new Map(r.slides.map((x) => [x.id, x]))
-    const list: Entry[] = HERO_DEFAULTS.map((d, idx) => ({ id: d.id, idx, def: d, f: by.has(d.id) ? fromRow(by.get(d.id)!) : blank(), saved: by.has(d.id), msg: '', ok: false }))
-    for (const x of r.slides) if (!HERO_DEFAULTS.some((d) => d.id === x.id)) list.push({ id: x.id, idx: 100, f: fromRow(x), saved: true, msg: '', ok: false })
-    entries.value = list
+    const list: Entry[] = HERO_DEFAULTS.map((d, idx) => ({ id: d.id, idx, def: d, f: by.has(d.id) ? fromRow(by.get(d.id)!) : blank(), saved: by.has(d.id) }))
+    for (const x of r.slides) if (!HERO_DEFAULTS.some((d) => d.id === x.id)) list.push({ id: x.id, idx: 100, f: fromRow(x), saved: true })
+    entries.value = list; sortEntries(); baseOrder.value = entries.value.map((e) => e.id); offline.value = false
   } catch (e: any) { if (e?.response?.status === 503 || !e?.response) offline.value = true }
 }
-const addCustom = () => { const id = 'c-' + Date.now().toString(36); entries.value.push({ id, idx: 100, f: blank(), saved: false, msg: '', ok: false }) }
-async function save(e: Entry) {
-  e.msg = ''
-  if (!e.def && (!e.f.title_pt && !e.f.title_en || !e.f.to_url)) { e.msg = t('Um destaque novo precisa de título e link.'); e.ok = false; return }
-  busy.value = e.id
+const body = (f: Form) => ({ ...f, position: f.position === null || f.position === '' ? null : Number(f.position) })
+async function put(e: Entry, f: Form) { await vulcanApi('/admin/hero/' + e.id, { method: 'PUT', body: body(f) }); e.f = { ...f }; e.saved = true }
+
+// ---- order: drag, arrows, and the order number
+const dragId = ref(''), overId = ref('')
+const orderDirty = computed(() => entries.value.map((e) => e.id).join() !== baseOrder.value.join())
+function onDragStart(ev: DragEvent, id: string) { dragId.value = id; if (ev.dataTransfer) { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('text/plain', id) } }
+function onDrop(id: string) {
+  const from = entries.value.findIndex((e) => e.id === dragId.value), to = entries.value.findIndex((e) => e.id === id)
+  dragId.value = overId.value = ''
+  if (from < 0 || to < 0 || from === to) return
+  const [m] = entries.value.splice(from, 1); entries.value.splice(to, 0, m!)
+}
+function move(i: number, d: number) { const j = i + d; if (j < 0 || j >= entries.value.length) return; const a = entries.value; [a[i], a[j]] = [a[j]!, a[i]!] }
+async function saveOrder() {
+  busy.value = '*'
   try {
-    const body = { ...e.f, position: e.f.position === null || (e.f.position as any) === '' ? null : e.f.position }
-    await vulcanApi('/admin/hero/' + e.id, { method: 'PUT', body }); e.saved = true; e.ok = true; e.msg = t('Salvo. A home mostra a mudança em até um minuto.')
-  } catch (er: any) { e.ok = false; e.msg = er?.response?._data?.error === 'bad_link' ? t('Link inválido: use /caminho, #âncora ou https://') : t('Não foi possível salvar.') }
+    for (const [i, e] of entries.value.entries()) {
+      const p = i * 10
+      if (e.f.position !== p || !e.saved) await put(e, { ...e.f, position: p })
+    }
+    baseOrder.value = entries.value.map((e) => e.id); say(t('Ordem salva. A home mostra a mudança em até um minuto.'))
+  } catch { say(t('Não foi possível salvar.')) }
   busy.value = ''
 }
-async function reset(e: Entry) {
+async function toggleHide(e: Entry) {
+  busy.value = e.id
+  try { await put(e, { ...e.f, hidden: !e.f.hidden }); say(e.f.hidden ? t('Destaque oculto da home.') : t('Destaque visível na home.')) } catch { say(t('Não foi possível salvar.')) }
+  busy.value = ''
+}
+function addCustom() { const e: Entry = { id: 'c-' + Date.now().toString(36), idx: 100, f: { ...blank(), position: entries.value.length * 10 }, saved: false }; entries.value.push(e); openEdit(e) }
+function duplicate(src: Entry) {
+  const f = blank()
+  for (const k of ['kicker', 'title', 'text', 'cta']) for (const L of LANGS) f[`${k}_${L}`] = effOf(src, src.f, k, L)
+  f.img = imgOf(src); f.to_url = src.f.to_url || src.def?.to || ''; f.ext = src.f.ext; f.title_pt = (f.title_pt || '') + ' (cópia)'; f.position = pos(src) + 5
+  if (src.def?.auto) { f.title_pt = f.title_pt.replace(/^\(automático[^)]*\)\s*/, ''); f.text_pt = ''; f.text_en = ''; f.title_en = ''; f.to_url = '' }
+  const e: Entry = { id: 'c-' + Date.now().toString(36), idx: 100, f, saved: false }
+  entries.value.splice(entries.value.indexOf(src) + 1, 0, e); openEdit(e)
+}
+
+// ---- editor drawer
+const ed = ref<Entry | null>(null), draft = reactive<Form>(blank()), snap = ref(''), formMsg = ref('')
+const confirmReset = ref(false), confirmDiscard = ref(false)
+const drawer = ref<HTMLElement>(), closeBtn = ref<HTMLElement>()
+let opener: HTMLElement | null = null
+const linkOk = computed(() => !draft.to_url || /^(#|\/|https?:\/\/)/.test(draft.to_url))
+const dirty = computed(() => !!ed.value && JSON.stringify(draft) !== snap.value)
+async function openEdit(e: Entry) {
+  opener = document.activeElement as HTMLElement; ed.value = e; formMsg.value = ''; confirmReset.value = confirmDiscard.value = false
+  Object.assign(draft, blank(), e.f); snap.value = JSON.stringify(draft)
+  if (!e.saved && !e.def) snap.value = '' // a brand new entry always counts as unsaved
+  document.documentElement.classList.add('cm-lock'); await nextTick(); closeBtn.value?.focus()
+}
+function closeNow() { ed.value = null; confirmReset.value = confirmDiscard.value = false; document.documentElement.classList.remove('cm-lock'); opener?.focus?.(); if (entries.value.some((e) => !e.saved && !e.def && e.id !== ed.value?.id)) entries.value = entries.value.filter((e) => e.saved || e.def) }
+function tryClose() { if (dirty.value && !(ed.value && !ed.value.saved && !ed.value.def && !draft.title_pt && !draft.title_en)) confirmDiscard.value = true; else closeNow() }
+async function save() {
+  const e = ed.value; if (!e || !linkOk.value) return
+  formMsg.value = ''
+  if (!e.def && ((!draft.title_pt && !draft.title_en) || !draft.to_url)) { formMsg.value = t('Um destaque novo precisa de título e link.'); return }
+  busy.value = e.id
+  try { await put(e, { ...draft }); snap.value = JSON.stringify(draft); say(t('Salvo. A home mostra a mudança em até um minuto.')); sortEntries(); baseOrder.value = entries.value.map((x) => x.id); closeNow() }
+  catch (er: any) { formMsg.value = er?.response?._data?.error === 'bad_link' ? t('Link inválido: use /caminho, #âncora ou https://') : t('Não foi possível salvar.') }
+  busy.value = ''
+}
+async function doReset() {
+  const e = ed.value; if (!e) return
   busy.value = e.id
   try {
     await vulcanApi(`/admin/hero/${e.id}/reset`, { method: 'POST', body: {} })
-    if (e.def) { e.f = blank(); e.saved = false; e.ok = true; e.msg = t('Padrão restaurado.') } else entries.value = entries.value.filter((x) => x.id !== e.id)
-  } catch { e.ok = false; e.msg = t('Não foi possível salvar.') }
+    if (e.def) { e.f = blank(); e.saved = false } else entries.value = entries.value.filter((x) => x.id !== e.id)
+    say(e.def ? t('Padrão restaurado.') : t('Destaque excluído.')); sortEntries(); baseOrder.value = entries.value.map((x) => x.id); snap.value = JSON.stringify(draft); closeNow()
+  } catch { formMsg.value = t('Não foi possível salvar.'); confirmReset.value = false }
   busy.value = ''
 }
-onMounted(load)
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+function onKey(e: KeyboardEvent) {
+  if (e.key === 'Escape') { e.stopPropagation(); if (confirmReset.value || confirmDiscard.value) confirmReset.value = confirmDiscard.value = false; else tryClose(); return }
+  if (e.key !== 'Tab' || !drawer.value) return
+  const els = [...drawer.value.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((x) => x.offsetParent !== null)
+  if (!els.length) return
+  const first = els[0]!, last = els[els.length - 1]!
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+}
+const warnUnload = (ev: BeforeUnloadEvent) => { if (dirty.value || orderDirty.value) { ev.preventDefault(); ev.returnValue = '' } }
+onMounted(() => { load(); addEventListener('beforeunload', warnUnload) })
+onBeforeUnmount(() => { removeEventListener('beforeunload', warnUnload); document.documentElement.classList.remove('cm-lock') })
 </script>
 
 <style scoped>
-.hl { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1.2rem }
-.hl li { border: 2px solid var(--edge); padding: 1rem; background: var(--surface) } .hl li.off { opacity: .6 }
-.hl-h { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: baseline; margin-bottom: .8rem } .hl-h b { font-size: 1.3rem; font-weight: 400 }
-.grid { display: grid; grid-template-columns: 8rem minmax(10rem, 14rem) 1fr; gap: .7rem; align-items: end; margin-bottom: .8rem } .grid .wide { grid-column: span 1 }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem } .col { display: grid; gap: .6rem; align-content: start; min-width: 0 } .lang { margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: .08em }
-.fld { display: grid; gap: .3rem; min-width: 0 } .fld .mono { font-size: 11px; text-transform: uppercase; letter-spacing: .06em }
-.fld input, .fld select, .fld textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 2px solid var(--edge); padding: .5rem .6rem; border-radius: 0; min-height: 44px }
-.chk { display: inline-flex; gap: .4rem; align-items: center; min-height: 44px } .chk input { width: 18px; height: 18px }
-.acts { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .8rem }
-.warn { color: var(--lava) } .ok-t { color: var(--accent-2) }
-@media (max-width: 760px) { .grid, .cols { grid-template-columns: 1fr } }
+.ha { margin: 0 0 4rem; scroll-margin-top: 96px }
+.ha-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; align-items: flex-end; margin-bottom: 1.2rem }
+.ha-h { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 400; line-height: 1 }
+.ha-lede { margin: .5rem 0 0; max-width: 46ch; color: var(--mut); font-size: .95rem }
+.ha-tools { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center }
+.seg { display: inline-flex; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 99px; padding: 2px }
+.seg button { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; min-height: 36px; padding: 0 .85rem; border: 0; border-radius: 99px; background: none; color: var(--ink); cursor: pointer }
+.seg button.on { background: var(--ink); color: var(--bg) }
+.note { margin: 0 0 1rem; font-size: 12px; padding: .6rem .8rem; border-left: 3px solid var(--lava); background: color-mix(in srgb, var(--lava) 8%, transparent) } .warn { color: var(--lava) }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.1rem }
+.hcard { padding: 0; margin: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; overflow: hidden; transition: box-shadow .2s, transform .2s, border-color .2s }
+.hcard:hover { box-shadow: 0 10px 28px rgba(0,0,0,.14) } .hcard.off { opacity: .6 } .hcard.over { border-color: var(--acc); box-shadow: 0 0 0 2px var(--acc) }
+.thumb { position: relative; aspect-ratio: 16 / 9; background: #000 center / cover; display: flex; justify-content: space-between; align-items: flex-start; padding: .6rem }
+.thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.35), transparent 40%, rgba(0,0,0,.5)) }
+.num, .badges { position: relative; z-index: 1 } .num { color: #fff; font-size: 12px; letter-spacing: .1em }
+.badges { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end } .badges i { font-style: normal; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; background: rgba(8,7,5,.78); color: #fff; padding: .2rem .5rem; border-radius: 99px } .badges i.hid { background: var(--acc) }
+.body { padding: .9rem 1rem .4rem; display: grid; gap: .3rem; flex: 1; align-content: start }
+.k { margin: 0; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc-t) }
+.ti { margin: 0; font-size: 1.45rem; line-height: 1.05; font-weight: 400 }
+.tx { margin: .1rem 0 0; font-size: .85rem; color: var(--mut); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; padding: .6rem 1rem 1rem } .acts .btn { justify-content: center; padding: 0 .4rem }
+.mv { position: absolute; z-index: 2; left: .6rem; bottom: .6rem; display: flex; align-items: center; gap: .3rem; background: rgba(8,7,5,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 99px; padding: 3px 8px 3px 6px }
+.grip { cursor: grab; font-size: 1.3rem; line-height: 1; color: #fff; padding: 0 .3rem; user-select: none } .grip:active { cursor: grabbing }
+.ib { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: none; color: #fff; cursor: pointer } .ib:disabled { opacity: .35; cursor: default } .ib:hover:not(:disabled) { background: #fff; color: #0b0a08 }
+.btn.sm { min-height: 36px; padding: 0 .85rem; font-size: 11px }
+.toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 1100; background: var(--ink); color: var(--bg); padding: .75rem 1.1rem; border-radius: 99px; font-size: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.3); max-width: calc(100vw - 2rem) }
+.dr-wrap { position: fixed; inset: 0; z-index: 1000; background: rgba(8,7,6,.66); display: flex; justify-content: flex-end; overscroll-behavior: contain }
+.dr { position: relative; width: min(1100px, 100%); height: 100dvh; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; outline: none; box-shadow: -12px 0 40px rgba(0,0,0,.35) }
+.dr-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--hair) } .dr-h h3 { margin: .2rem 0 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 400; line-height: 1.05 }
+.x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); background: none; color: inherit; font-size: 1.5rem; cursor: pointer } .x:hover { background: var(--ink); color: var(--bg) }
+.dr-b { flex: 1; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.6rem; padding: 1.2rem 1.4rem; align-items: start }
+.pv-col { position: sticky; top: 0; display: grid; gap: .7rem }
+.pv-bar { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between }
+.pv { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #000; container-type: inline-size; margin-inline: auto; width: 100% } .pv.m { width: min(100%, 260px); aspect-ratio: 9 / 16 }
+.pv-img { position: absolute; inset: 0; background: center / cover } .pv-shade { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.08) 32%, rgba(0,0,0,.82)) }
+.pv-card { position: absolute; right: 4%; bottom: 5%; width: 74%; padding: 4% 5% 4%; background: rgba(8,7,5,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.18); border-top: 3px solid var(--acc); color: #fff }
+.pv.m .pv-card { left: 5%; right: 5%; width: auto; bottom: 4%; padding: 7% }
+.pv-k { margin: 0 0 .5em; font-size: clamp(6px, 2.2cqw, 9px); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.8) }
+.pv-t { margin: 0 0 .3em; font-size: clamp(6px, 2.4cqw, 10px); letter-spacing: .1em; text-transform: uppercase; color: #ff8a63 }
+.pv-ti { margin: 0; font-weight: 400; line-height: 1; font-size: clamp(14px, 5.6cqw, 26px) } .pv.m .pv-ti { font-size: clamp(14px, 8cqw, 24px) }
+.pv-tx { margin: .5em 0 .7em; font: 400 clamp(8px, 2.7cqw, 12px)/1.3 var(--sans); color: rgba(255,255,255,.9) } .pv.m .pv-tx { font-size: clamp(8px, 4.4cqw, 12px) }
+.pv-act { display: flex; flex-wrap: wrap; gap: .4em; margin: 0 } .pv-go, .pv-c { font-size: clamp(6px, 2.3cqw, 9px); letter-spacing: .1em; text-transform: uppercase; padding: .6em 1em; border-radius: 99px } .pv-go { border: 1px solid rgba(255,255,255,.7) } .pv-c { background: #d03608 }
+.form { display: grid; gap: 1rem; min-width: 0 }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem } .col { display: grid; gap: .7rem; align-content: start; border: 0; padding: 0; margin: 0; min-width: 0 } .col legend { padding: 0; margin-bottom: .4rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px }
+.fld { display: grid; gap: .3rem; min-width: 0 } .fld > .mono { display: flex; justify-content: space-between; font-size: 11px; text-transform: uppercase; letter-spacing: .06em } .fld em { font-style: normal; color: var(--mut) }
+.fld input, .fld textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 8px; padding: .6rem .7rem; min-height: 44px } .fld textarea { resize: vertical }
+.fld input:focus, .fld textarea:focus { outline: 2px solid var(--acc); outline-offset: 0 } .fld input[aria-invalid=true] { border-color: var(--lava) }
+.chk { display: flex; gap: .6rem; align-items: center; min-height: 44px; font-size: 14px } .chk input { width: 18px; height: 18px }
+.two { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: end }
+.pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .5rem; padding: 2px }
+.pk { display: grid; gap: .25rem; padding: 3px; border: 2px solid transparent; border-radius: 10px; background: none; color: var(--mut); cursor: pointer; font-size: 9px } .pk .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center }
+.pk-i { display: block; aspect-ratio: 4 / 3; border-radius: 7px; background: #222 center / cover } .pk.on { border-color: var(--acc); color: var(--ink) } .pk:focus-visible { outline: 2px solid var(--acc) }
+.dr-f { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .9rem 1.4rem; border-top: 1px solid var(--hair); background: var(--bg) } .sp { flex: 1 } .dirty { color: var(--lava) }
+.danger { color: var(--lava); border-color: var(--lava) }
+.cf { position: absolute; inset: auto 1.4rem 5rem 1.4rem; background: var(--ink); color: var(--bg); padding: 1rem 1.2rem; border-radius: 12px; display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,.4) } .cf p { margin: 0 } .cf .btn.line { color: var(--bg); border-color: var(--bg) } .danger-s { background: var(--acc); border-color: var(--acc); color: #fff }
+@media (max-width: 860px) {
+  .dr-b { grid-template-columns: 1fr; padding: 1rem } .pv-col { position: static } .cols { grid-template-columns: 1fr } .dr-h, .dr-f { padding-inline: 1rem } .cf { inset-inline: 1rem }
+  .two { grid-template-columns: 1fr } .dr { width: 100% }
+}
 </style>
