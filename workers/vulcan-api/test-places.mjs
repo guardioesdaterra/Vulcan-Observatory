@@ -9,6 +9,7 @@ const jwk = { ...(await crypto.subtle.exportKey('jwk', kp.publicKey)), kid: 'k1'
 const b64u = (b) => Buffer.from(b).toString('base64url');
 async function mk(email) { const h = b64u(JSON.stringify({ alg: 'RS256', kid: 'k1' })), pl = b64u(JSON.stringify({ iss: 'https://accounts.google.com', aud: 'cid', email, email_verified: true, exp: Math.floor(Date.now() / 1000) + 600 })); return h + '.' + pl + '.' + b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', kp.privateKey, new TextEncoder().encode(h + '.' + pl))); }
 const places = new Map(); const calls = []; let ts_ok = true;
+const hero = new Map();
 const rows = () => [...places.values()];
 globalThis.fetch = async (u, init = {}) => {
   u = String(u); const method = init.method || 'GET'; const body = init.body && typeof init.body === 'string' && init.body.startsWith('[') || init.body && init.body.startsWith?.('{') ? JSON.parse(init.body) : null;
@@ -17,6 +18,11 @@ globalThis.fetch = async (u, init = {}) => {
   calls.push(method + ' ' + u.replace('https://sb.test/rest/v1/', ''));
   const j = (x, s = 200, h = {}) => new Response(JSON.stringify(x), { status: s, headers: h });
   if (u.includes('/vulcan_places_public')) return j(rows().filter((r) => r.status === 'approved'));
+  if (u.includes('/vulcan_hero_slides')) {
+    if (method === 'POST') { hero.set(body[0].id, body[0]); return j([body[0]], 201); }
+    if (method === 'DELETE') { hero.delete((u.match(/id=eq\.([a-z0-9-]+)/) || [])[1]); return j([]); }
+    return j([...hero.values()]);
+  }
   if (u.includes('/vulcan_place_audit')) return j([], 201);
   if (u.includes('/vulcan_observatory')) { calls.push('MIRROR ' + JSON.stringify(body)); return j([], 201); }
   if (u.includes('/vulcan_place_candidates')) return j([]);
@@ -44,6 +50,11 @@ r = await call('/api/contribute', 'POST', form, undefined, 'https://evil.test');
 r = await call('/api/places'); const pub = await r.json(); t('public list excludes pending, open CORS', pub.count === 0 && !!r.headers.get('access-control-allow-origin'));
 t('anonymous cannot use admin places', (await call('/api/admin/places')).status === 401);
 const lg = await call('/api/auth/session', 'POST', { credential: await mk('boss@example.org') }); const cookie = lg.headers.get('set-cookie').split(';')[0];
+t('anonymous cannot edit hero', (await call('/api/admin/hero/agua', 'PUT', { title_pt: 'x' })).status === 401);
+r = await call('/api/admin/hero/agua', 'PUT', { title_pt: 'Novo titulo', title_en: 'New title', position: 5, to_url: 'javascript:alert(1)' }, cookie); t('hero rejects unsafe link', r.status === 400);
+r = await call('/api/admin/hero/agua', 'PUT', { title_pt: 'Novo titulo', title_en: 'New title', position: 5, to_url: '#cidades' }, cookie); t('admin saves hero override', r.status === 200 && hero.get('agua').title_en === 'New title' && hero.get('agua').updated_by === 'boss@example.org');
+r = await call('/api/hero'); t('public hero readable without login', r.status === 200 && (await r.json()).slides.length === 1);
+r = await call('/api/admin/hero/agua/reset', 'POST', {}, cookie); t('reset removes override', r.status === 200 && hero.size === 0);
 r = await call('/api/admin/places', 'GET', undefined, cookie); t('admin lists places with total', r.status === 200 && (await r.json()).total === 1);
 r = await call(`/api/admin/places/${id}/approve`, 'POST', {}, cookie); const ap = await r.json(); t('approve sets approved + reviewed + mirrors', ap.status === 'approved' && ap.audit === 'reviewed' && ap.mirror === 'mirrored' && calls.some((c) => c.startsWith('MIRROR') && c.includes('"source":"vulcan"') && c.includes('vulcan-' + id)));
 r = await call('/api/places'); t('public list shows approved', (await r.json()).count === 1);

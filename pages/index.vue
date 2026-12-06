@@ -271,6 +271,7 @@
 
 <script setup lang="ts">
 import type { HeroSlide } from '~/components/HeroSlider.vue'
+import { applyHero } from '~/content/hero-defaults'
 import { CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG, CITY_PHOTOS } from '~/content/home'
 const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
 const { t, locale } = useLocale()
@@ -305,7 +306,9 @@ const news = computed(() => {
   const per: Record<string, number> = {}
   return [...ents('noticia')].sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? '')).filter((n) => (per[n.city] = (per[n.city] ?? 0) + 1) <= 2).slice(0, 8)
 })
-const slides = computed<HeroSlide[]>(() => {
+const heroRows = useHeroRows()
+const slides = computed<HeroSlide[]>(() => applyHero(baseSlides.value, heroRows.value, locale.value === 'en'))
+const baseSlides = computed<HeroSlide[]>(() => {
   const n0: any = news.value[0], c = eg.value?.claims
   const out: HeroSlide[] = [
     { id: 'agua', img: 'sc-03', kicker: t('Água'), title: t('Sete cidades, uma caldera'), text: t('As nascentes do planalto e as cidades que dependem delas.'), to: '#cidades', cta: t('Ver as cidades'), kind: 'ponto_cultural' },
