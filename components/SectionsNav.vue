@@ -143,4 +143,5 @@ onMounted(() => { setTimeout(() => { scan(); measure() }, 1500); setTimeout(() =
   .rail .sn-dock { display:none }
 }
 @media (prefers-reduced-motion: reduce) { .sn, .sn-dock { transition:none } }
+@media (max-width:800px) { .sn-dock { bottom:calc(var(--dock-h) + 2px) } .sn-sheet { bottom:calc(var(--dock-h) + 62px); max-height:calc(100dvh - var(--dock-h) - 62px - 90px) } }
 </style>
