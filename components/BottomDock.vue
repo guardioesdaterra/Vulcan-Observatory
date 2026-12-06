@@ -80,4 +80,6 @@ html.menu-open .dock, html.cm-lock .dock, html.menu-open .dk-sub, html.cm-lock .
 .dk-si svg { flex:none; opacity:.8 }
 @media (prefers-reduced-motion:reduce) { .dk-sub { animation:none } }
 @media (min-width:801px) { .dock { display:none } }
+/* The dock is always dark glass, whatever the site theme. */
+.dock, .dk-sub { --g-bg:rgba(16,14,12,.78); --g-br:rgba(255,255,255,.14); --g-ink:#efeae2; --g-sh:0 10px 34px rgba(0,0,0,.5); --acc-t:var(--acc); --bg:#0b0a08; --ink:#efeae2; --mut:#9a9285; --hair:#3a3731 }
 </style>

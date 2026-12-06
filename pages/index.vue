@@ -392,7 +392,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .hero-in { position:relative; z-index:2; pointer-events:none; width:100%; padding:0 var(--pad) clamp(1.5rem,4vw,3rem); animation:up 1s var(--ease) .15s both }
 @keyframes up { from { opacity:0; transform:translateY(30px) } to { opacity:1; transform:none } }
 .hero-meta { display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:space-between; margin-bottom:1.2rem }
-.hero-in a { pointer-events:auto } .hero-h { font-size:clamp(3.4rem,9.5vw,9rem); line-height:.88; margin:0; max-width:8ch }
+.hero-in a { pointer-events:auto } @media (min-width:1101px) { .hero:has(.hs-card.has-reel) .hero-h { font-size:clamp(3.4rem,6vw,6.2rem) } .hero:has(.hs-card.has-reel) .hero-p { max-width:24ch } } .hero-h { font-size:clamp(3.4rem,9.5vw,9rem); line-height:.88; margin:0; max-width:8ch }
 .hero-p { font:400 clamp(1.1rem,1.8vw,1.5rem)/1.25 var(--serif); max-width:30ch; margin:1.2rem 0 1.5rem; opacity:.92 } @media (max-width:800px) { .hero-in { padding-top:84px; padding-bottom:23rem } }
 .hero-hl { list-style:none; margin:0; padding:0; border-top:1px solid rgba(255,255,255,.5) }
 .hero-hl a { display:grid; grid-template-columns:3rem 1fr auto; align-items:baseline; gap:1rem; padding:.9rem 0; border-bottom:1px solid rgba(255,255,255,.5); color:#fff; text-decoration:none; transition:padding .4s var(--ease), color .3s }

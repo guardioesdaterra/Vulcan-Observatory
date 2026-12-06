@@ -80,7 +80,8 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 .hs-shade { position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.08) 32%, rgba(0,0,0,.82)) }
 .hs-shade2 { position:absolute; inset:0; background:#000; pointer-events:none }
 .hs-lay { position:absolute; inset:0; z-index:2; pointer-events:none }
-.hs-card { position:absolute; z-index:3; right:var(--pad); bottom:clamp(1.5rem,4vw,3rem); width:min(430px, calc(100vw - 2 * var(--pad))); padding:1.2rem 1.3rem 1rem; background:rgba(8,7,5,.72); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.25); border-top:4px solid #ff4b1f }
+.hs-card { position:absolute; z-index:3; right:var(--pad); bottom:clamp(1.5rem,4vw,3rem); width:min(430px, calc(100vw - 2 * var(--pad))); padding:1.2rem 1.3rem .6rem; background:rgba(16,13,10,.5); -webkit-backdrop-filter:blur(22px) saturate(1.35); backdrop-filter:blur(22px) saturate(1.35); border:1px solid rgba(255,255,255,.22); border-radius:28px; box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 24px 60px rgba(0,0,0,.4); overflow:hidden }
+.hs-card::before { content:''; position:absolute; top:0; left:1.3rem; width:46px; height:4px; border-radius:0 0 4px 4px; background:#ff4b1f }
 .hs-k { margin:0 0 .9rem; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.8) }
 .hs-t { margin:0 0 .35rem; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#ff8a63 }
 .hs-h { margin:0; font-size:clamp(1.7rem,2.6vw,2.4rem); line-height:1; font-weight:400 }
@@ -93,6 +94,6 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 .hs-d { width:28px; height:44px; border:0; background:transparent; cursor:pointer; display:grid; place-items:center } .hs-d i { display:block; width:18px; height:3px; background:rgba(255,255,255,.4); transition:background .2s, width .2s } .hs-d.on i { background:#ff4b1f; width:26px }
 .hs-p2 { margin-left:auto; font-size:11px }
 @media (min-width:1101px) { .hs-card.has-reel { right:calc(max(0px, (100vw - 1440px) / 2) + var(--pad) + min(76svh, 780px) * .5625 + 24px); width:min(380px, calc(100vw - 2 * var(--pad))) } }
-@media (max-width:800px) { .hs-card.has-reel .hs-p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden } .hs-card { left:12px; right:12px; width:auto; bottom:12px; padding:1rem } .hs-p { min-height:0 } .hs-d { width:22px } }
+@media (max-width:800px) { .hs-card { background:rgba(14,11,8,.58); border-radius:24px } .hs-card.has-reel .hs-p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden } .hs-card { left:12px; right:12px; width:auto; bottom:12px; padding:1rem } .hs-p { min-height:0 } .hs-d { width:22px } }
 @media (prefers-reduced-motion: reduce) { .hs-bg img.on { animation:none } .hs-bg img { transition:none } }
 </style>

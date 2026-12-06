@@ -55,6 +55,6 @@ onMounted(() => {
 .reel-b { width:40px; height:40px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(10,9,7,.55); color:#fff; cursor:pointer; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) }
 .reel-b:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 @media (max-width:1100px) and (min-width:801px) { .reel { height:min(34svh, 300px); bottom:auto; top:96px } }
-@media (max-width:800px) { .reel { height:min(22svh, 180px); right:10px; bottom:auto; top:80px } .reel-ctl { flex-direction:column; left:6px; bottom:6px; gap:6px } .reel-b { width:34px; height:34px } }
+@media (max-width:800px) { .reel { inset:0; width:100%; height:100%; aspect-ratio:auto; z-index:1; border:0; border-radius:0; box-shadow:none; transform:none } .reel::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.12) 26%, rgba(0,0,0,.05) 45%, rgba(0,0,0,.72) 100%) } .reel-ctl { z-index:2; flex-direction:column; left:auto; right:12px; bottom:auto; top:84px; gap:8px } .reel-b { width:42px; height:42px } }
 @media (prefers-reduced-motion:reduce) { .reel { transition:none } }
 </style>

@@ -115,6 +115,7 @@ html.has-dock body { padding-bottom:var(--dock-h) }
 
 /* Velvet: a fine pile (layered noise) plus a soft inner light on every solid surface. Pure CSS, one tiny tiled SVG, no images to load. */
 :root { --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 -.28'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --pile:radial-gradient(130% 90% at 50% -10%, rgba(255,255,255,.07), transparent 60%), linear-gradient(rgba(0,0,0,0) 55%, rgba(0,0,0,.09)) }
+html.dark { --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .6 0 0 0 0 .6 0 0 0 .38 -.14'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") }
 body { background-image:var(--noise); background-size:160px 160px }
 .dark, .vbg.dark, .vbg.dam, .dm, .foot, .hs-card, .hs-bg.reelmode, .btn.lava, .cb.solid, .chip.on, .man-l.c1, .man-l.c2, .dm-board li { background-image:var(--noise), var(--pile); background-size:160px 160px, 100% 100% }
 .hs-card, .hs-bg.reelmode { background-blend-mode:normal }
