@@ -9,6 +9,7 @@ export const HERO_DEFAULTS: HeroDef[] = [
   { id: 'bio', label: 'Biodiversidade', img: 'field-sampling', kicker: 'Biodiversidade', title: '502 espécies de plantas na Serra da Pedra Branca', text: '6 endêmicas e 13 ameaçadas no estado, segundo De Rezende et al., 2013.', cta: 'Ver a biodiversidade', to: '/explorar#xp-bio' },
   { id: 'mapa', label: 'Mapa', img: 'sc-07', kicker: 'Mapa', title: 'Território em camadas', text: 'Processos da ANM, áreas protegidas e agentes culturais no mesmo mapa.', cta: 'Abrir o mapa', to: '/mapa' },
   { id: 'noticia', label: 'Manchete mais recente', img: 'sc-06', kicker: 'Agora na região', title: '(automático: manchete mais recente)', text: '(automático: fonte da manchete)', cta: 'Ler a matéria', to: '(automático: link da matéria)', auto: true },
+  { id: 'post', label: 'Post mais recente', img: 'sc-06', kicker: 'Do Observatório', title: '(automático: post mais recente)', text: '(automático: resumo do post)', cta: 'Ler o post', to: '(automático: link do post)', auto: true },
   { id: 'pessoas', label: 'Pessoas', img: 'cheer-circle', kicker: 'Pessoas', title: 'Coletivos, espaços e movimentos', text: 'Quem já está cuidando do planalto, com link público.', cta: 'Ver o diretório', to: '#diretorio' },
 ]
 export const heroEn = (pt: string) => EN[pt] ?? pt

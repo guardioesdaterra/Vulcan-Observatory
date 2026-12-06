@@ -1,0 +1,130 @@
+<template>
+  <main class="ps">
+    <nav class="ps-nav"><NuxtLink to="/explorar" class="mono">← {{ t('Explorar') }}</NuxtLink><AddPersonBtn sm :text="t('Adicionar Pessoa')" /></nav>
+    <p v-if="state === 'loading'" class="mono mut" role="status">{{ t('Carregando…') }}</p>
+    <p v-else-if="state === 'missing'" class="mono mut" role="status">{{ t('Este perfil não existe ou ainda não foi aprovado.') }}</p>
+    <p v-else-if="state === 'error'" class="mono mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
+
+    <template v-else-if="person">
+      <header class="ps-head">
+        <span v-if="photoSrc" class="ps-photo"><img :src="photoSrc" :alt="person.display_name" /></span>
+        <div class="ps-id">
+          <h1 class="display">{{ person.display_name }}</h1>
+          <p class="mono ps-meta"><span v-for="r in person.roles" :key="r" class="role">{{ r }}</span><span v-if="person.city">{{ person.city }}</span></p>
+          <p v-if="bio" class="ps-bio">{{ bio }}</p>
+          <p v-if="person.links?.length" class="ps-links">
+            <a v-for="l in person.links" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="mono">{{ l.label }} ↗</a>
+          </p>
+        </div>
+      </header>
+
+      <div v-if="layoutDoc" class="ps-stage"><LayoutStage :doc="layoutDoc" :lang="locale" /></div>
+
+      <section v-if="person.sources?.length" class="ps-src">
+        <h2 class="mono">{{ t('Fontes') }}</h2>
+        <ul>
+          <li v-for="(s, i) in person.sources" :key="i">
+            <a v-if="s.url" :href="s.url" target="_blank" rel="noopener">{{ s.system || s.url }}</a>
+            <span v-else>{{ s.system }}</span>
+            <span class="mono mut"> · {{ [s.license, s.collected_at ? t('coletado em') + ' ' + s.collected_at : ''].filter(Boolean).join(' · ') }}</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="ps-edit">
+        <template v-if="canEdit">
+          <p class="mono mut small">{{ t('Esta página é sua (ou você é admin). Monte-a no editor visual: textos, imagens, formas e blocos HTML/JS sempre isolados em sandbox.') }}</p>
+          <button type="button" class="btn" @click="editor = true">{{ t('Editar minha página') }}</button>
+        </template>
+        <p v-else-if="meState === 'out'" class="mono mut small">{{ t('É você? Entre pelo painel com sua conta Google; quando um administrador ligar seu e-mail a este perfil, você edita a página por aqui.') }} <NuxtLink to="/admin" class="mono">Admin →</NuxtLink></p>
+      </section>
+
+      <div v-if="editor" class="ed" role="dialog" aria-modal="true" :aria-label="t('Editor visual do perfil')">
+        <div class="ed-bar"><b class="display">{{ person.display_name }}</b><button type="button" class="btn sm line" @click="editor = false">{{ t('Voltar') }}</button></div>
+        <p v-if="pubMsg" class="mono ed-msg">{{ pubMsg }}</p>
+        <div class="ed-body">
+          <LayoutEditor :scope="'page:pessoa:' + person.id" :ctx="edCtx" mode="suggest" :base-doc="layoutDoc" @submit="onEditorSubmit" />
+        </div>
+        <div v-if="pendingDoc" class="ed-pub">
+          <p class="mono small">{{ t('Página montada. Publicar substitui a versão no ar e fica registrado no histórico.') }}</p>
+          <div><button type="button" class="btn line sm" @click="pendingDoc = null">{{ t('Descartar') }}</button> <button type="button" class="btn sm" :disabled="publishing" @click="publish">{{ publishing ? t('Enviando…') : t('Publicar minha página') }}</button></div>
+        </div>
+      </div>
+    </template>
+  </main>
+</template>
+
+<script setup lang="ts">
+import type { LayoutDoc } from '~/composables/layoutDoc'
+import { fetchVulcanMe, vulcanApi, type VulcanMe } from '~/composables/useVulcanAuth'
+const LayoutEditor = defineAsyncComponent(() => import('~/components/layout/LayoutEditor.vue'))
+const { t, locale } = useLocale()
+const route = useRoute()
+const api = useApiBase()
+
+type Person = { id: string; slug: string; display_name: string; bio_pt?: string | null; bio_en?: string | null; photo?: string | null; roles: string[]; city?: string | null; links: { label: string; url: string }[]; sources: { system: string; url?: string; license?: string; collected_at?: string }[] }
+const state = ref<'loading' | 'missing' | 'error' | 'ok'>('loading')
+const person = ref<Person | null>(null)
+const layoutDoc = ref<LayoutDoc | null>(null)
+const editor = ref(false), pendingDoc = ref<LayoutDoc | null>(null), publishing = ref(false), pubMsg = ref('')
+const me = ref<VulcanMe | null>(null), meState = ref<'me' | 'out' | 'offline'>('offline')
+
+const en = computed(() => locale.value === 'en')
+const bio = computed(() => (person.value ? (en.value ? person.value.bio_en || person.value.bio_pt : person.value.bio_pt) : ''))
+const coverFn = usePostCover()
+const photoSrc = computed(() => (person.value ? coverFn(person.value.photo) : ''))
+const canEdit = computed(() => !!me.value && !!person.value && ((person.value as any).mine === true || me.value.isAdmin))
+const edCtx = computed(() => ({ isShell: false, label: person.value?.display_name || '', img: '', kicker: '', title: person.value?.display_name || '', text: bio.value || '', cta: '' }))
+
+async function load() {
+  state.value = 'loading'
+  try {
+    const q = route.query.id ? `id=${encodeURIComponent(String(route.query.id))}` : `slug=${encodeURIComponent(String(route.query.slug || ''))}`
+    const r = await $fetch<{ person: Person & { claimed_by?: string }; layout: { doc: LayoutDoc } | null }>(`${api}/api/person?${q}`)
+    person.value = r.person; layoutDoc.value = r.layout?.doc || null; state.value = 'ok'
+  } catch (e: any) { state.value = e?.response?.status === 404 ? 'missing' : 'error' }
+}
+function onEditorSubmit(doc: LayoutDoc) { pendingDoc.value = doc }
+async function publish() {
+  if (!pendingDoc.value || !person.value) return
+  publishing.value = true; pubMsg.value = ''
+  try {
+    await vulcanApi('/profile/layout', { method: 'POST', body: { person_id: person.value.id, doc: pendingDoc.value } })
+    layoutDoc.value = pendingDoc.value; pendingDoc.value = null; editor.value = false
+    pubMsg.value = t('Publicado. Sua página já está no ar.')
+  } catch (e: any) {
+    const c = e?.response?._data?.error
+    pubMsg.value = c === 'not_owner' ? t('Este perfil ainda não está ligado ao seu e-mail.') : c === 'not_approved' ? t('O perfil ainda aguarda aprovação de um administrador.') : t('Não foi possível publicar agora.')
+  } finally { publishing.value = false }
+}
+onMounted(async () => {
+  await load()
+  const r = await fetchVulcanMe()
+  meState.value = r.kind; if (r.kind === 'me') me.value = r.me
+})
+useHead(() => ({ title: person.value ? `${person.value.display_name} · Vulcan Observatory` : `Perfil · Vulcan Observatory` }))
+</script>
+
+<style scoped>
+.ps { padding-top: clamp(7rem, 14vw, 10rem); max-width: 900px; margin: 0 auto }
+.ps-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.5rem }
+.ps-nav a:not(.apb) { color: inherit; text-decoration: none; opacity: .75 } .ps-nav a:hover { opacity: 1 }
+.ps-head { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.2rem, 4vw, 2.4rem); align-items: start; margin-bottom: 2.5rem }
+.ps-photo { width: clamp(120px, 24vw, 220px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--dk-hair); display: block }
+.ps-photo img { width: 100%; height: 100%; object-fit: cover; display: block }
+.ps-id h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: .95; margin: 0 0 .8rem }
+.ps-meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin: 0 0 1rem }
+.ps-meta .role { color: var(--acc-t) }
+.ps-bio { line-height: 1.6; max-width: 60ch }
+.ps-links { display: flex; flex-wrap: wrap; gap: 1rem } .ps-links a { color: inherit; font-size: 11px; letter-spacing: .08em; text-transform: uppercase }
+.ps-stage { position: relative; aspect-ratio: 16/9; border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; margin-bottom: 2rem; background: #0b0a08 }
+.ps-src h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 .6rem }
+.ps-src ul { margin: 0 0 2rem; padding-left: 1.1rem; line-height: 1.7 } .ps-src a { color: inherit }
+.ps-edit { border-top: 1px solid var(--hair); padding-top: 1.4rem; display: grid; gap: .8rem; justify-items: start; padding-bottom: 4rem }
+.ed { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column }
+.ed-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem 1.2rem; border-bottom: 1px solid var(--hair) }
+.ed-msg { margin: 0; padding: .4rem 1.2rem; color: var(--lava) }
+.ed-body { flex: 1; min-height: 0; overflow: auto }
+.ed-pub { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; padding: .9rem 1.2rem; border-top: 1px solid var(--hair) } .ed-pub p { margin: 0 }
+@media (max-width: 640px) { .ps-head { grid-template-columns: 1fr } }
+</style>

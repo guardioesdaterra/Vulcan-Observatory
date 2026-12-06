@@ -30,6 +30,6 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: { public: { googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '' } },
-  nitro: { devProxy: process.env.VO_DEV_API ? { '/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true }, '/Vulcan-Observatory/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true } } : undefined, prerender: { routes: ['/', '/mapa', '/explorar', '/sobre', '/fontes', '/admin', '/contribuir', '/lugar', ...['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas'].map((c) => '/municipio/' + c)], crawlLinks: false, ignore: ['/legacy'] } },
+  nitro: { devProxy: process.env.VO_DEV_API ? { '/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true }, '/Vulcan-Observatory/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true } } : undefined, prerender: { routes: ['/', '/mapa', '/explorar', '/sobre', '/fontes', '/admin', '/contribuir', '/lugar', '/posts', '/post', '/pessoa', '/adicionar-pessoa', ...['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas'].map((c) => '/municipio/' + c)], crawlLinks: false, ignore: ['/legacy'] } },
   typescript: { strict: true },
 })

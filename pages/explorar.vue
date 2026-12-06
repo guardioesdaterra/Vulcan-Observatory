@@ -15,6 +15,7 @@
       <span class="badge ok" aria-live="polite">{{ filtered.length }} {{ t('resultados') }}</span>
     </div>
     <p v-if="!filtered.length" class="dir-empty" role="status">{{ t('Nada encontrado com esses filtros. Tente outra cidade ou tipo, ou limpe os filtros.') }}</p>
+    <p class="dir-addperson"><AddPersonBtn :text="t('Adicionar Pessoa')" solid /></p>
     <div class="grid">
       <article v-for="e in visible" :key="e.id" class="card velvet">
         <div class="card-badges"><span class="badge ok">{{ t(TYPE_LABEL[e.type] ?? e.type) }}</span> <span class="badge">{{ e.city }}</span></div>

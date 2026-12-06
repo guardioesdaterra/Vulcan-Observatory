@@ -14,6 +14,20 @@
     <p v-if="offline" class="note warn mono">{{ t('Painel indisponível no momento (API fora do ar). Tente de novo em instantes.') }}</p>
     <p v-if="orderDirty" class="note mono">{{ t('A ordem mudou e ainda não foi salva.') }}</p>
 
+    <!-- Seleção dinâmica: turn a published post into a hero highlight. -->
+    <section class="dyn" aria-labelledby="dyn-t">
+      <h3 id="dyn-t" class="mono dyn-h">{{ t('Seleção dinâmica') }}</h3>
+      <p class="dyn-p">{{ t('Escolha um post publicado para virar destaque no topo da home. O cartão é criado já preenchido; revise e salve.') }}</p>
+      <div class="dyn-row">
+        <select v-model="pickPost" :aria-label="t('Post para destacar')">
+          <option value="" disabled>{{ t('Escolher post…') }}</option>
+          <option v-for="p in dynPosts" :key="p.slug" :value="p.slug">{{ p.title_pt }}</option>
+        </select>
+        <button class="btn line" type="button" :disabled="!pickPost" @click="addPostHighlight">{{ t('Adicionar como destaque') }}</button>
+      </div>
+      <p v-if="!dynPosts.length" class="mono small mut">{{ t('Nenhum post publicado ainda. Posts nascem em /posts.') }}</p>
+    </section>
+
     <ol class="grid" @dragover.prevent>
       <li v-for="(e, i) in entries" :key="e.id" class="hcard" :class="{ off: e.f.hidden, over: overId === e.id && dragId !== e.id }" draggable="true"
         @dragstart="onDragStart($event, e.id)" @dragend="dragId = overId = ''" @dragenter.prevent="overId = e.id" @drop.prevent="onDrop(e.id)">
@@ -137,6 +151,7 @@
 <script setup lang="ts">
 import type { HeroUp } from '~/composables/useImg'
 import { HERO_DEFAULTS, HERO_IMAGES, heroEn, type HeroDef, type HeroRow } from '~/content/hero-defaults'
+import { postExcerpt } from '~/composables/usePosts'
 const { t } = useLocale()
 const img = useImg()
 const IMGS = HERO_IMAGES, LANGS = ['pt', 'en'] as const
@@ -252,6 +267,22 @@ async function toggleHide(e: Entry) {
   busy.value = ''
 }
 function addCustom() { const e: Entry = { id: 'c-' + Date.now().toString(36), idx: 100, f: { ...blank(), position: entries.value.length * 10 }, saved: false }; entries.value.push(e); openEdit(e) }
+
+// ---- dynamic selection: a published post becomes a highlight, pre-filled and editable before saving
+const posts = await usePosts()
+const pickPost = ref('')
+const dynPosts = computed(() => posts.value.filter((p) => !entries.value.some((e) => e.id === 'post-' + p.slug.slice(0, 35))))
+function addPostHighlight() {
+  const p = posts.value.find((x) => x.slug === pickPost.value); if (!p) return
+  const f: Form = { ...blank(), position: entries.value.length * 10 }
+  f.kicker_pt = 'Do Observatório'; f.kicker_en = 'From the Observatory'
+  f.title_pt = p.title_pt; f.title_en = p.title_en || ''
+  f.text_pt = p.excerpt_pt || ''; f.text_en = p.excerpt_en || ''
+  f.cta_pt = 'Ler o post'; f.cta_en = 'Read the post'
+  f.to_url = '/post?id=' + p.slug
+  const e: Entry = { id: 'post-' + p.slug.slice(0, 35), idx: 100, f, saved: false }
+  entries.value.push(e); sortEntries(); pickPost.value = ''; openEdit(e)
+}
 function duplicate(src: Entry) {
   const f = blank()
   for (const k of ['kicker', 'title', 'text', 'cta']) for (const L of LANGS) f[`${k}_${L}`] = effOf(src, src.f, k, L)
@@ -387,4 +418,9 @@ onBeforeUnmount(() => { removeEventListener('beforeunload', warnUnload); documen
   .dr-b { grid-template-columns: 1fr; padding: 1rem } .pv-col { position: static } .cols { grid-template-columns: 1fr } .dr-h, .dr-f { padding-inline: 1rem } .cf { inset-inline: 1rem }
   .two { grid-template-columns: 1fr } .dr { width: 100%; border-radius: 22px 22px 0 0 } .sec { padding: .9rem; border-radius: 18px }
 }
+.dyn { margin: 0 0 1.4rem; padding: 1rem 1.2rem; border: 1px dashed color-mix(in srgb, var(--acc) 55%, transparent); border-radius: 16px; display: grid; gap: .5rem }
+.dyn-h { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t) }
+.dyn-p { margin: 0; font-size: 13px; color: var(--mut) }
+.dyn-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center }
+.dyn-row select { min-height: 40px; max-width: 100%; padding: 0 .8rem; border-radius: 10px; border: 1px solid var(--hair); background: var(--bg); color: var(--ink); font: inherit }
 </style>

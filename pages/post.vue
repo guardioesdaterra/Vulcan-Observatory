@@ -1,0 +1,60 @@
+<template>
+  <main class="post">
+    <nav class="pnav"><NuxtLink to="/posts" class="mono">← {{ t('Posts') }}</NuxtLink></nav>
+    <p v-if="!post" class="mono mut" role="status">{{ t('Post não encontrado ou ainda não publicado.') }}</p>
+    <article v-else class="particle">
+      <header class="phead">
+        <p class="mono pdate">{{ fmtDate(post.published_at) }}</p>
+        <h1 class="display">{{ postTitle(post, en) }}</h1>
+        <p v-if="postExcerpt(post, en)" class="lede">{{ postExcerpt(post, en) }}</p>
+      </header>
+      <figure v-if="coverSrc" class="pcover">
+        <img :src="coverSrc" :alt="postAlt(post, en)" />
+        <figcaption v-if="post.credit" class="mono">{{ post.credit }}</figcaption>
+      </figure>
+      <div class="ptext">
+        <p v-for="(para, i) in paras" :key="i">{{ para }}</p>
+      </div>
+      <section v-if="(post.sources || []).length" class="psrc">
+        <h2 class="mono">{{ t('Fontes') }}</h2>
+        <ul>
+          <li v-for="(s, i) in post.sources" :key="i">
+            <a v-if="s.url" :href="s.url" target="_blank" rel="noopener">{{ s.name }}</a>
+            <span v-else>{{ s.name }}</span>
+            <span class="mono mut"> · {{ [s.license, s.collected_at ? t('coletado em') + ' ' + s.collected_at : ''].filter(Boolean).join(' · ') }}</span>
+          </li>
+        </ul>
+      </section>
+      <p class="ptags mono"><span v-for="tg in (post.tags || [])" :key="tg">{{ tg }}</span></p>
+    </article>
+  </main>
+</template>
+
+<script setup lang="ts">
+import { postTitle, postExcerpt, postBody, postAlt } from '~/composables/usePosts'
+const { t, locale } = useLocale()
+const en = computed(() => locale.value === 'en')
+const route = useRoute()
+const posts = await usePosts()
+const post = computed(() => posts.value.find((p) => p.slug === route.query.id) || null)
+const coverFn = usePostCover()
+const coverSrc = computed(() => (post.value ? coverFn(post.value.cover) : ''))
+const paras = computed(() => (post.value ? postBody(post.value, en.value).split(/\n{2,}/).map((x) => x.trim()).filter(Boolean) : []))
+const fmtDate = (d?: string | null) => (d ? new Date(d).toLocaleDateString(en.value ? 'en-GB' : 'pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) : '')
+useHead(() => ({ title: post.value ? `${postTitle(post.value, en.value)} · Vulcan Observatory` : `Post · Vulcan Observatory` }))
+</script>
+
+<style scoped>
+.post { padding-top: clamp(7rem, 14vw, 10rem) }
+.pnav { margin-bottom: 2rem } .pnav a { color: inherit; text-decoration: none; opacity: .75 } .pnav a:hover { opacity: 1 }
+.particle { max-width: 760px; margin: 0 auto; display: grid; gap: clamp(1.4rem, 3.5vw, 2.4rem); padding-bottom: 4rem }
+.pdate { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t); margin: 0 0 .8rem }
+.phead h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.02; margin: 0 }
+.lede { opacity: .85; line-height: 1.5; font-size: 1.1rem }
+.pcover { margin: 0 } .pcover img { width: 100%; height: auto; border-radius: var(--r); display: block }
+.pcover figcaption { margin-top: .5rem; font-size: 11px; opacity: .65 }
+.ptext p { line-height: 1.65; font-size: 1.05rem; margin: 0 0 1.1rem }
+.psrc h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 .6rem }
+.psrc ul { margin: 0; padding-left: 1.1rem; line-height: 1.7 } .psrc a { color: inherit }
+.ptags { display: flex; flex-wrap: wrap; gap: .5rem; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin: 0 }
+</style>

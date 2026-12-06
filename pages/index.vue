@@ -202,7 +202,7 @@
       <div class="chap mono"><b>11</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
       <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><i class="o">{{ t(`e movimentos`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
-      <p class="dir-add"><ContributeBtn kind="agente_cultural" :text="t('Adicionar um coletivo ou espaço')" solid /></p>
+      <p class="dir-add"><ContributeBtn kind="agente_cultural" :text="t('Adicionar um coletivo ou espaço')" solid /> <AddPersonBtn solid /></p>
       <div class="dir-bar">
         <input v-model="q" class="dir-q" type="search" :placeholder="t(`Buscar por nome`)" :aria-label="t(`Buscar no diretório`)" />
         <button v-for="k in kinds" :key="k.k" class="chip" :class="{ on: kind === k.k }" @click="kind = kind === k.k ? '' : k.k">{{ t(k.label) }} <i>{{ k.n }}</i></button>
@@ -272,6 +272,7 @@
 <script setup lang="ts">
 import type { HeroSlide } from '~/components/HeroSlider.vue'
 import { applyHero } from '~/content/hero-defaults'
+import { postTitle, postExcerpt } from '~/composables/usePosts'
 import { CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG, CITY_PHOTOS } from '~/content/home'
 const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
 const { t, locale } = useLocale()
@@ -308,6 +309,7 @@ const news = computed(() => {
   return [...ents('noticia')].sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? '')).filter((n) => (per[n.city] = (per[n.city] ?? 0) + 1) <= 2).slice(0, 8)
 })
 const heroRows = useHeroRows()
+const posts = await usePosts()
 const slides = computed<HeroSlide[]>(() => applyHero(baseSlides.value, heroRows.value, locale.value === 'en'))
 const baseSlides = computed<HeroSlide[]>(() => {
   const n0: any = news.value[0], c = eg.value?.claims
@@ -319,6 +321,8 @@ const baseSlides = computed<HeroSlide[]>(() => {
   out.push({ id: 'bio', img: 'field-sampling', kicker: t('Biodiversidade'), title: t('502 espécies de plantas na Serra da Pedra Branca'), text: t('6 endêmicas e 13 ameaçadas no estado, segundo De Rezende et al., 2013.'), to: '/explorar#xp-bio', cta: t('Ver a biodiversidade'), kind: 'noticia' })
   out.push({ id: 'mapa', img: 'sc-07', kicker: t('Mapa'), title: t('Território em camadas'), text: t('Processos da ANM, áreas protegidas e agentes culturais no mesmo mapa.'), to: '/mapa', cta: t('Abrir o mapa'), kind: 'ponto_cultural' })
   if (n0) out.push({ id: 'noticia', img: 'sc-06', kicker: t('Agora na região'), title: n0.title, text: `${t('Fonte')}: ${n0.source?.name ?? ''}`, to: n0.url, ext: true, cta: t('Ler a matéria'), kind: 'noticia', city: n0.city })
+  const p0 = posts.value[0]
+  if (p0) out.push({ id: 'post', img: p0.cover || 'sc-06', kicker: t('Do Observatório'), title: postTitle(p0, locale.value === 'en'), text: postExcerpt(p0, locale.value === 'en'), to: '/post?id=' + p0.slug, cta: t('Ler o post'), kind: 'noticia' })
   out.push({ id: 'pessoas', img: 'cheer-circle', kicker: t('Pessoas'), title: t('Coletivos, espaços e movimentos'), text: t('Quem já está cuidando do planalto, com link público.'), to: '#diretorio', cta: t('Ver o diretório'), kind: 'agente_cultural' })
   return out
 })
@@ -329,6 +333,7 @@ const LIB = computed(() => [
   { l: 'Pontos de Cultura', to: '/explorar?tipo=ponto_turistico#dir', c: String(ents('ponto_turistico').length) },
   { l: 'Nascentes', to: '/explorar?tipo=nascente#dir', c: String(ents('nascente').length) },
   { l: 'Manchetes', to: '#news', c: String(ents('noticia').length) },
+  { l: 'Posts', to: '/posts', c: String(posts.value.length || '') },
   { l: 'Canais oficiais', to: '#canais', c: String(canais.value?.items?.length ?? '') },
 ])
 const hue = (s: string) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
