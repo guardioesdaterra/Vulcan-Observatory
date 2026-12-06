@@ -1,0 +1,35 @@
+{
+ "fetched_at": "2026-12-06T15:59:03.208Z",
+ "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
+ "source_url": "https://dados.mma.gov.br/dataset/cnuc",
+ "note": "Lista por município. Não inclui polígonos.",
+ "items": [
+  {
+   "name": "RESERVA PARTICULAR DO PATRIMÔNIO NATURAL PARAÍSO",
+   "sphere": "Estadual",
+   "category": "Reserva Particular do Patrimônio Natural",
+   "uf": "SP",
+   "year": 2021,
+   "act": "Resolução 12 de 10/02/2021",
+   "municipalities": "SANTO ANTÔNIO DO JARDIM (SP) - SÃO JOÃO DA BOA VISTA (SP)"
+  },
+  {
+   "name": "PARQUE NATURAL MUNICIPAL DA SERRA DE SÃO DOMINGOS",
+   "sphere": "Municipal",
+   "category": "Parque",
+   "uf": "MG",
+   "year": 1988,
+   "act": "Lei ordinária 4197 de 19/05/1988",
+   "municipalities": "POÇOS DE CALDAS (MG)"
+  },
+  {
+   "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
+   "sphere": "Estadual",
+   "category": "Parque",
+   "uf": "SP",
+   "year": 2018,
+   "act": "Decreto 63.454/2018 de 05/06/2018",
+   "municipalities": "ÁGUAS DA PRATA (SP)"
+  }
+ ]
+}

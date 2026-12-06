@@ -1,0 +1,101 @@
+<template>
+  <div class="xp">
+    <section v-for="id in order" :id="'xp-' + id" :key="id" class="xp-s" :aria-labelledby="'xp-h-' + id">
+      <template v-if="id === 'regiao'">
+        <div class="chap mono"><b>01</b><i /><span>{{ t(`A região`) }}</span></div>
+        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Sete cidades, quem vive em cada uma`) }}</h2>
+        <ul v-if="pop" class="xp-bars">
+          <li v-for="r in popRows" :key="r.city"><span>{{ r.city }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.population) }}</b></li>
+        </ul>
+        <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
+        <p v-if="pop" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="pop.source_url" target="_blank" rel="noopener">{{ pop.source }}</a> · {{ t(`coleta em`) }} {{ d(pop.fetched_at) }}</p>
+        <ContributeBtn kind="noticia" :note="'Dado sobre a região'" :text="t('Sugerir fonte')" sm />
+      </template>
+
+      <template v-else-if="id === 'agua'">
+        <div class="chap mono"><b>02</b><i /><span>{{ t(`Reservatórios do Rio Grande`) }}</span></div>
+        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O nível da água, dia a dia`) }}</h2>
+        <p class="xp-lede">{{ t(`Furnas e Caconde ficam na bacia do Rio Grande. O Rio Pardo, que nasce no planalto, deságua nele. O gráfico mostra a energia armazenada em cada reservatório, em porcentagem da capacidade, nos últimos 120 dias.`) }}</p>
+        <div v-if="res" class="xp-res">
+          <figure v-for="r in res.items" :key="r.reservoir">
+            <figcaption><b class="display">{{ r.reservoir }}</b><span class="mono">{{ r.latest[1].toLocaleString(locale === 'en' ? 'en-GB' : 'pt-BR') }}% · {{ d(r.latest[0]) }}</span></figcaption>
+            <svg viewBox="0 0 300 90" role="img" :aria-label="r.reservoir + ' ' + r.latest[1] + '%'" preserveAspectRatio="none">
+              <path :d="line(r.series)" fill="none" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke" />
+              <line x1="0" y1="89" x2="300" y2="89" stroke="var(--hair)" /><line x1="0" y1="1" x2="300" y2="1" stroke="var(--hair)" stroke-dasharray="3 4" />
+            </svg>
+            <div class="mono xp-ax"><span>0%</span><span>100%</span></div>
+          </figure>
+        </div>
+        <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
+        <p v-if="res" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="res.source_url" target="_blank" rel="noopener">{{ res.source }}</a> · {{ t(`coleta em`) }} {{ d(res.fetched_at) }}</p>
+        <p class="xp-note">{{ t(`Sem dado público legível por máquina sobre nascentes, outorgas de água, licenças ambientais da SEMAD e dados do DMAE. Se você tem um, use o botão.`) }}</p>
+        <ContributeBtn kind="noticia" note="Dado sobre água e nascentes" :text="t('Enviar dado sobre nascentes')" sm />
+      </template>
+
+      <template v-else-if="id === 'unidades'">
+        <div class="chap mono"><b>03</b><i /><span>{{ t(`Áreas protegidas`) }}</span></div>
+        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Unidades de conservação registradas`) }}</h2>
+        <ul v-if="uni" class="xp-list">
+          <li v-for="u in uni.items" :key="u.name"><b>{{ u.name }}</b><span class="mono">{{ u.sphere }} · {{ u.category }} · {{ u.year }} · {{ u.municipalities }}</span></li>
+        </ul>
+        <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
+        <p v-if="uni" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="uni.source_url" target="_blank" rel="noopener">{{ uni.source }}</a> · {{ uni.note }}</p>
+        <p class="xp-note">{{ t(`Lista do cadastro nacional, que pode não incluir áreas ainda não registradas nele.`) }}</p>
+        <ContributeBtn kind="noticia" note="Área protegida" :text="t('Sugerir fonte')" sm />
+      </template>
+
+      <template v-else-if="id === 'clima'">
+        <div class="chap mono"><b>04</b><i /><span>{{ t(`Clima`) }}</span></div>
+        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Chuva média por mês no planalto`) }}</h2>
+        <p class="xp-lede">{{ t(`Dado modelado por satélite e reanálise para um ponto no planalto, não de estação meteorológica. Média dos últimos dez anos completos.`) }}</p>
+        <div v-if="clim" class="xp-rain" role="img" :aria-label="t('Chuva média por mês')">
+          <div v-for="m in clim" :key="m.m" class="xp-col"><i :style="{ height: (m.r / maxR) * 100 + '%' }" /><b class="mono">{{ m.r.toFixed(1) }}</b><span class="mono">{{ MES[m.m] }}</span></div>
+        </div>
+        <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
+        <p v-if="climRaw" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="climRaw.source_url" target="_blank" rel="noopener">{{ climRaw.source }}</a> · {{ t(`mm por dia`) }}</p>
+      </template>
+    </section>
+  </div>
+</template>
+
+<script setup lang="ts">
+const props = defineProps<{ order?: string[] }>()
+const order = computed(() => props.order ?? ['regiao', 'agua', 'unidades', 'clima'])
+const { t, locale } = useLocale()
+const base = useRuntimeConfig().app.baseURL
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+const pop = ref<any>(null), res = ref<any>(null), uni = ref<any>(null), climRaw = ref<any>(null)
+const n = (x: number) => x.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')
+const d = (s: string) => new Date(s.length === 10 ? s + 'T12:00:00' : s).toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'pt-BR')
+const popRows = computed(() => { const it = [...(pop.value?.items ?? [])].sort((a, b) => b.population - a.population); const mx = it[0]?.population || 1; return it.map((r) => ({ ...r, w: Math.max(1.5, (r.population / mx) * 100) })) })
+const line = (s: [string, number][]) => s.map((p, i) => `${i ? 'L' : 'M'}${((i / (s.length - 1)) * 300).toFixed(1)} ${(89 - (p[1] / 100) * 88).toFixed(1)}`).join('')
+const clim = computed(() => {
+  if (!climRaw.value) return null
+  const acc = Array.from({ length: 12 }, () => [0, 0])
+  for (const r of climRaw.value.items) { const m = +r.ym.slice(4) - 1; if (r.rain_mm_day >= 0) { acc[m][0] += r.rain_mm_day; acc[m][1]++ } }
+  return acc.map((a, m) => ({ m, r: a[1] ? a[0] / a[1] : 0 }))
+})
+const maxR = computed(() => Math.max(1, ...(clim.value ?? []).map((x) => x.r)))
+const get = (f: string) => fetch(base + 'data/explorar/' + f + '.json').then((r) => r.json()).catch(() => null)
+onMounted(async () => { [pop.value, res.value, uni.value, climRaw.value] = await Promise.all([get('populacao'), get('reservatorios'), get('unidades'), get('clima')]) })
+</script>
+
+<style scoped>
+.xp-s { margin-top:clamp(3rem,7vw,6rem); padding-top:2rem; border-top:1px solid var(--hair) }
+.xp-h { font-size:clamp(2rem,5vw,4rem); line-height:1.02; margin:0 0 1rem; max-width:20ch }
+.xp-lede, .xp-note, .xp-src { color:var(--mut); max-width:70ch; margin:.4rem 0 }
+.xp-src a { color:var(--acc-t) }
+.xp-note { font-size:.9rem; margin-bottom:.9rem }
+.xp-bars { list-style:none; margin:1.2rem 0; padding:0; display:grid; gap:.5rem }
+.xp-bars li { display:grid; grid-template-columns:minmax(7rem,12rem) 1fr 6rem; gap:1rem; align-items:center; font-size:.95rem }
+.xp-bar { display:block; height:.7rem; background:var(--hair); border-radius:99px; overflow:hidden } .xp-bar i { display:block; height:100%; background:var(--acc); border-radius:99px }
+.xp-bars b { text-align:right; font-weight:600 }
+.xp-res { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:2rem; margin:1.4rem 0 }
+.xp-res figure { margin:0 } .xp-res figcaption { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; margin-bottom:.4rem } .xp-res figcaption b { font-size:1.8rem; font-weight:400 }
+.xp-res svg { width:100%; height:7rem; display:block }
+.xp-ax { display:flex; justify-content:space-between; color:var(--mut); font-size:.7rem }
+.xp-list { list-style:none; margin:1.2rem 0; padding:0 } .xp-list li { display:grid; gap:.2rem; padding:.9rem 0; border-top:1px solid var(--hair) } .xp-list span { color:var(--mut); font-size:.78rem }
+.xp-rain { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:.25rem; align-items:end; height:14rem; margin:1.6rem 0 1rem }
+.xp-col { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; height:100%; gap:.25rem } .xp-col i { display:block; width:100%; background:var(--acc); border-radius:4px 4px 0 0; min-height:2px } .xp-col b { font-size:.7rem; font-weight:500 } .xp-col span { font-size:.7rem; color:var(--mut) }
+@media (max-width:600px) { .xp-bars li { grid-template-columns:1fr 5rem } .xp-bar { grid-column:1 / -1; order:3 } }
+</style>
