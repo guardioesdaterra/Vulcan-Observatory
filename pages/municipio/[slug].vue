@@ -150,8 +150,27 @@
         <ContributeBtn kind="noticia" :city="cityKey" :note="'PNAB em ' + doc.name" :text="t('Sugerir fonte')" sm />
       </section>
 
+      <section id="mp-aguas" class="mp-s" aria-labelledby="mp-h-aguas">
+        <div class="chap mono"><b>07</b><i /><span>{{ t('Águas') }}</span></div>
+        <h2 id="mp-h-aguas" class="display mp-h">{{ t('Rios, nascentes e microbacias') }}</h2>
+        <p class="mp-lede">{{ t('Mapa montado a partir de bases oficiais abertas: limites do IBGE, cursos d’água e ottobacias da ANA (BHO 2017) e, em Minas Gerais, nascentes da base estadual (FBDS/IDE-Sisema). O que não tem fonte oficial aparece marcado como complemento.') }}</p>
+        <template v-if="hydro">
+          <p v-if="hydro.ugrh" class="mp-lede">{{ t('Pela divisão hidrográfica de Minas Gerais, o município está na') }} <b>{{ hydro.ugrh.sigla }} — {{ hydro.ugrh.nome }}</b><template v-if="hydro.ugrh.sede"> ({{ t('sede do comitê') }}: {{ hydro.ugrh.sede }})</template>.</p>
+          <HydroMap :slug="slug" />
+          <p v-if="hydro.rivers_named?.length" class="mp-lede">{{ t('Cursos d’água com nome na base oficial da ANA') }}: {{ hydro.rivers_named.join(', ') }}.</p>
+          <p v-if="hydro.springs_official" class="mp-lede">{{ n(hydro.springs_official.count) }} {{ t('nascentes registradas na base estadual (FBDS/IDE-Sisema, posições aproximadas)') }}.</p>
+          <p v-else-if="doc?.uf === 'SP' || hydro.otto_note" class="mp-lede mut">{{ t(hydro.otto_note ?? 'Sem base oficial de nascentes em pontos para este município nesta coleta.') }}</p>
+          <ul v-if="hydro.facts?.length" class="mp-list">
+            <li v-for="f in hydro.facts" :key="f.url + f.pt.slice(0, 12)"><span>{{ locale === 'en' && f.en ? f.en : f.pt }}</span><span class="mono mut"><a :href="f.url" target="_blank" rel="noopener">{{ f.source }}</a><template v-if="f.date"> · {{ f.date }}</template></span></li>
+          </ul>
+          <p class="mono mp-src">{{ t('Fontes do mapa') }}: <template v-for="(s, k) in hydro.sources" :key="s.id"><a :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a> ({{ s.license }})<template v-if="k < hydro.sources.length - 1"> · </template></template> · {{ t('montado em') }} {{ d(hydro.generated_at) }}</p>
+        </template>
+        <p v-else class="mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
+        <ContributeBtn kind="noticia" :city="cityKey" :note="'Hidrografia em ' + doc.name" :text="t('Sugerir fonte')" sm />
+      </section>
+
       <section id="mp-protegidas" class="mp-s" aria-labelledby="mp-h-protegidas">
-        <div class="chap mono"><b>07</b><i /><span>{{ t('Áreas protegidas') }}</span></div>
+        <div class="chap mono"><b>08</b><i /><span>{{ t('Áreas protegidas') }}</span></div>
         <h2 id="mp-h-protegidas" class="display mp-h">{{ t('Unidades de conservação, áreas mapeadas e APPs') }}</h2>
         <h3 class="display mp-h3">{{ t('Unidades de conservação (CNUC)') }}</h3>
         <MoreList v-if="B.cnuc?.items?.length" tag="ul" :n="6" class="mp-list">
@@ -182,7 +201,7 @@
       </section>
 
       <section id="mp-fontes" class="mp-s">
-        <div class="chap mono"><b>08</b><i /><span>{{ t('Coleta') }}</span></div>
+        <div class="chap mono"><b>09</b><i /><span>{{ t('Coleta') }}</span></div>
         <p class="mp-lede">{{ t('Esta página é montada por uma coleta automática diária (GitHub Actions) que lê fontes públicas e grava um arquivo por cidade. Fontes que falham mantêm o dado anterior, marcado.') }} {{ t('Última coleta') }}: {{ d(doc.generated_at) }}.</p>
         <ul class="mp-status mono"><li v-for="s in doc.status" :key="s.id" :class="{ bad: !s.ok }">{{ s.id }}: {{ s.ok ? 'ok' : (s.kept_previous ? t('falhou, dado anterior mantido') : t('falhou')) }}</li></ul>
       </section>
@@ -204,6 +223,7 @@ const slug = computed(() => String(route.params.slug))
 const base = useRuntimeConfig().app.baseURL
 const name = computed(() => MUN_SLUGS.find((c) => c.slug === slug.value)?.name ?? '')
 const { data: doc, pending } = await useFetch<any>(() => `${base}data/municipios/${slug.value}.json`, { server: false, default: () => null })
+const { data: hydro } = await useFetch<any>(() => `${base}data/municipios/hydro/${slug.value}.json`, { server: false, default: () => null })
 const B = computed<any>(() => doc.value?.blocks ?? {})
 const cityKey = computed(() => (doc.value?.name === 'Ibitiúra de Minas' ? 'Ibitiura de Minas' : doc.value?.name ?? name.value))
 const lede = computed(() => t('Notícias, Câmara, fotos, biodiversidade, cultura e áreas protegidas, cada item com fonte e data.'))
@@ -215,7 +235,7 @@ const GROUP: Record<string, string> = { Aves: 'aves', Mammalia: 'mamíferos', Re
 const KIND: Record<string, string> = { agente_cultural: 'Agente cultural', espaco_cultural: 'Espaço cultural', ponto_turistico: 'Ponto turístico', nascente: 'Nascente' }
 const sections = [
   { id: 'mp-resumo', l: 'Resumo' }, { id: 'mp-noticias', l: 'Notícias' }, { id: 'mp-camara', l: 'Câmara' }, { id: 'mp-fotos', l: 'Fotos' },
-  { id: 'mp-vida', l: 'Biodiversidade' }, { id: 'mp-cultura', l: 'Cultura' }, { id: 'mp-pnab', l: 'PNAB' }, { id: 'mp-protegidas', l: 'Áreas protegidas' },
+  { id: 'mp-vida', l: 'Biodiversidade' }, { id: 'mp-cultura', l: 'Cultura' }, { id: 'mp-pnab', l: 'PNAB' }, { id: 'mp-aguas', l: 'Águas' }, { id: 'mp-protegidas', l: 'Áreas protegidas' },
 ]
 const go = (id: string) => { history.replaceState(null, '', '#' + id); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
 const cityNames = computed(() => [doc.value?.name, cityKey.value])
