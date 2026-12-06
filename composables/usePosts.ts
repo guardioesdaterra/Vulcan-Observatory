@@ -5,7 +5,7 @@ export type Post = {
   slug: string; title_pt: string; title_en?: string | null
   excerpt_pt?: string | null; excerpt_en?: string | null
   body_pt: string; body_en?: string | null
-  cover?: string | null; cover_alt_pt?: string | null; cover_alt_en?: string | null
+  cover?: string | null; video?: string | null; poster?: string | null; cover_alt_pt?: string | null; cover_alt_en?: string | null
   credit?: string | null; tags?: string[]; sources?: PostSource[]
   highlight?: boolean; published_at?: string | null
 }
@@ -40,4 +40,10 @@ export function usePostCover() {
     if (cover.startsWith('/')) return base.replace(/\/$/, '') + cover
     return cover
   }
+}
+
+// Video URLs follow the same rules as covers (site path, up-id or https).
+export function usePostVideo() {
+  const coverFn = usePostCover()
+  return (video?: string | null): string => coverFn(video)
 }

@@ -166,7 +166,8 @@ async function route(req, env) {
     const g = await verifyGoogleToken(body.credential, env);
     if (!g) return err(401, 'invalid_token');
     const role = await roleOf(env, g.email);
-    if (!role.allowed) return err(403, 'not_allowed');
+    // Open sign-in (user decision, 2026-12-06): any verified Google account gets a session.
+    // The allow-list now only marks admins; admin routes stay gated by role.isAdmin below.
     // Cross-origin allowlisted front: no cookie (SameSite=Lax would not travel); return a shorter-lived bearer token instead.
     const origin = req.headers.get('origin');
     const cross = !!origin && origin !== new URL(req.url).origin;
@@ -191,8 +192,8 @@ async function route(req, env) {
   // everything below needs a valid session; roles come from storage on every call
   const sess = await readSession(req, env);
   if (!sess) return err(401, 'unauthenticated');
+  // Any signed-in session may use member routes (profile claim/layout, submissions); admin routes gate on isAdmin.
   const role = await roleOf(env, sess.email);
-  if (!role.allowed) return err(403, 'not_allowed');
 
   if (path === '/api/auth/me' && m === 'GET') return json({ email: sess.email, name: '', isAdmin: role.isAdmin });
 

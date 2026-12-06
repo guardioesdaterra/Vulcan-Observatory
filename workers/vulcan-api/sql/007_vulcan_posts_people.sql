@@ -17,6 +17,8 @@ create table if not exists public.vulcan_posts (
   body_pt       text not null,
   body_en       text,
   cover         text,                              -- site path (/img/...), up-id or https URL
+  video         text,                              -- optional reel/clip: site path (/videos/...), up-id or https URL
+  poster        text,                              -- video poster frame (site path, up-id or https URL)
   cover_alt_pt  text,
   cover_alt_en  text,
   credit        text,                              -- photo / author credit line
@@ -34,7 +36,7 @@ revoke all on public.vulcan_posts from anon, authenticated;
 
 create or replace view public.vulcan_posts_public as
   select slug, title_pt, title_en, excerpt_pt, excerpt_en, body_pt, body_en,
-         cover, cover_alt_pt, cover_alt_en, credit, tags, sources, highlight, published_at
+         cover, video, poster, cover_alt_pt, cover_alt_en, credit, tags, sources, highlight, published_at
   from public.vulcan_posts
   where status = 'published';
 grant select on public.vulcan_posts_public to anon, authenticated;
@@ -123,46 +125,49 @@ values
    'approved', 'reviewed', 'admin', false)
 on conflict (import_key) do nothing;
 
+
+
 -- =====================================================================================
--- First post: first anniversary of Casa Ninja Poços de Caldas (photo sent by the editor).
+-- Seed posts: Rara é a Vida reel (manifesto), Ato Regional (12.12.2026),
+-- Comitiva do Vulcão / Clímax, Casa Ninja first anniversary.
 -- =====================================================================================
 insert into public.vulcan_posts
   (slug, status, title_pt, title_en, excerpt_pt, excerpt_en, body_pt, body_en,
-   cover, cover_alt_pt, cover_alt_en, credit, tags, sources, highlight, published_at, updated_by)
+   cover, video, poster, cover_alt_pt, cover_alt_en, credit, tags, sources, highlight, published_at, updated_by)
 values
-  ('casa-ninja-1-ano', 'published',
-   'Festa de 1 ano da Casa Ninja Poços de Caldas',
-   'Casa Ninja Poços de Caldas turns one',
-   'Artistas e ativistas da região reunidos na celebração do primeiro ano da casa-sede da Minas NINJA no planalto.',
-   'Artists and activists from the region gathered to celebrate the first year of the Minas NINJA house on the plateau.',
-   'A Casa Ninja Poços de Caldas, espaço cultural da rede Minas NINJA no Jardim Planalto, completou um ano com uma festa que reuniu artistas e ativistas da região.
+  ('rara-e-a-vida-manifesto', 'published',
+   'Rara é a Vida: manifesto do coração vulcânico',
+   'Rara é a Vida: a manifesto from the volcanic heartland',
+   'Reel da Minas NINJA: do coração vulcânico do Sul de Minas nasce uma luta sobre território, soberania e justiça climática contra a mineração de terras raras.',
+   'Minas NINJA reel: from the volcanic heart of the south of Minas Gerais, a struggle over territory, sovereignty and climate justice against rare earth mining.',
+   '"Do coração vulcânico do Sul de Minas nasce uma luta sobre território, soberania e justiça climática. Um chamado contra a destruição mascarada de progresso." É assim que a Minas NINJA apresenta este reel, em parceria com o Clímax (@climax.now), Terra Viva Água Rara (@terraviva_aguarara) e Rara é a Vida (@rara_e_a_vida).
 
-A casa funciona como ponto de encontro da cena cultural de Poços de Caldas e do sul de Minas, com oficinas gratuitas, encontros e produção audiovisual ligados à rede Fora do Eixo / Mídia NINJA.
+A legenda do post lembra o Vale do Jequitinhonha, onde a mineração deixou marcas profundas: problemas respiratórios, distúrbios do sono, casas rachadas e famílias cercadas pela poeira. Em maio de 2026, a Justiça de Minas Gerais reconheceu, em ação civil pública do MPMG contra a Sigma Mineração (empreendimento Grota do Cirilo, em Araçuaí e Itinga), um "quadro de violação massiva da dignidade humana" nas comunidades atingidas, determinando medidas como a suspensão das operações noturnas e um depósito judicial de R$ 50 milhões.
 
-O registro desta página foi enviado pelo editor do Observatório, que participou da festa.',
-   'Casa Ninja Poços de Caldas, the Minas NINJA cultural space in Jardim Planalto, turned one with a party that brought together artists and activists from the region.
+"Minas Gerais não suporta mais o barulho, o pó, a lama e a violência da mineração. A verdadeira riqueza está na água, na vida, na cultura e nos povos que protegem os territórios. Rara é a vida."
 
-The house is a meeting point for the cultural scene of Poços de Caldas and the south of Minas Gerais, with free workshops, gatherings and audiovisual production connected to the Fora do Eixo / Mídia NINJA network.
+O reel convoca para o Ato Regional contra a Exploração de Terras Raras, neste sábado, 12 de dezembro de 2026, às 16h30, com saída da Alameda Poços e chegada na Cascatinha, em Poços de Caldas.',
+   '"From the volcanic heart of the south of Minas Gerais rises a struggle over territory, sovereignty and climate justice. A call against destruction disguised as progress." That is how Minas NINJA presents this reel, in partnership with Clímax (@climax.now), Terra Viva Água Rara (@terraviva_aguarara) and Rara é a Vida (@rara_e_a_vida).
 
-The photo on this page was sent by the Observatory editor, who attended the party.',
-   '/img/posts/casa-ninja-1ano.jpg',
-   'Grupo de artistas e ativistas reunido na festa de um ano da Casa Ninja',
-   'Group of artists and activists gathered at the Casa Ninja first anniversary party',
-   'Foto: Tupã Levi (arquivo pessoal, enviada pelo editor)',
-   '{cultura,casa-ninja,minas-ninja,poços-de-caldas}',
-   '[{"name":"Tupã Levi (envio próprio)","url":"","license":"arquivo pessoal","collected_at":"2026-12-06"},
-     {"name":"PoçosCom","url":"https://pocoscom.com/casa-ninja-recebe-oficina-de-producao-musical-neste-sabado/","license":"referência jornalística","collected_at":"2026-12-06"},
-     {"name":"Floresta Ativista","url":"https://florestaativista.org/minas-ninja-promove-encontros-culturais-no-sul-de-minas/","license":"referência jornalística","collected_at":"2026-12-06"}]'::jsonb,
-   true, '2026-12-06T20:00:00-03:00', 'instinct')
+The post''s caption recalls the Jequitinhonha Valley, where mining left deep scars: respiratory problems, sleep disorders, cracked houses and families surrounded by dust. In May 2026, the Minas Gerais state court recognized, in a public civil action by the state prosecutor''s office (MPMG) against Sigma Mineração (Grota do Cirilo project, in Araçuaí and Itinga), a "scenario of massive violation of human dignity" in the affected communities, ordering measures such as the suspension of nighttime operations and a R$ 50 million court deposit.
+
+"Minas Gerais can no longer take the noise, the dust, the mud and the violence of mining. True wealth lies in water, in life, in culture and in the peoples who protect the territories. Life is rare."
+
+The reel calls for the Regional Demonstration against Rare Earth Mining, this Saturday, December 12, 2026, at 4:30 PM, from Alameda Poços to Cascatinha, in Poços de Caldas.',
+   '',
+   '/videos/rara-e-a-vida-reel.mp4',
+   '/videos/rara-e-a-vida-reel.jpg',
+   'Reel da Minas NINJA sobre a luta contra a mineração de terras raras no Sul de Minas',
+   'Minas NINJA reel about the struggle against rare earth mining in the south of Minas Gerais',
+   'Vídeo e legenda: Minas NINJA (@minasninja), com @climax.now, @terraviva_aguarara e @rara_e_a_vida',
+   '{terras-raras,rara-e-a-vida,reel,jequitinhonha,poços-de-caldas}',
+   '[{"name":"Minas NINJA - reel e legenda (Instagram @minasninja)","url":"https://www.instagram.com/minasninja/","license":"post original, enviado pelo editor","collected_at":"2026-12-06"},{"name":"MPMG - Justiça determina medidas urgentes contra a Sigma Mineração","url":"https://www.mpmg.mp.br/portal/menu/comunicacao/noticias/justica-atende-pedido-do-mpmg-e-determina-medidas-urgentes-contra-a-sigma-mineracao-s-a-no-vale-do-jequitinhonha-2C9F8A9B9E2948DF019E3C0BD72923BE-00.shtml","license":"comunicação oficial","collected_at":"2026-12-06"},{"name":"G1 - Justiça manda Sigma depositar R$ 50 milhões","url":"https://g1.globo.com/mg/minas-gerais/noticia/2026/05/18/justica-manda-sigma-mineracao-depositar-r-50-milhoes-e-suspender-atividades-noturnas-apos-denuncias-no-vale-do-jequitinhonha.ghtml","license":"referência jornalística","collected_at":"2026-12-06"},{"name":"MAB - decisão TJMG (PDF)","url":"https://mab.org.br/wp-content/uploads/2026/05/Decisao-TJMG-ATI-Itinga-Sigma-Lithium-ACP-Jequitinhonha.pdf","license":"documento judicial público","collected_at":"2026-12-06"}]'::jsonb,
+   true, '2026-12-06T20:30:00-03:00', 'instinct')
 on conflict (slug) do nothing;
 
-
--- =====================================================================================
--- Event posts: Ato Regional (12.12.2026) and Comitiva do Vulcão / Clímax (June 2026).
--- =====================================================================================
 insert into public.vulcan_posts
   (slug, status, title_pt, title_en, excerpt_pt, excerpt_en, body_pt, body_en,
-   cover, cover_alt_pt, cover_alt_en, credit, tags, sources, highlight, published_at, updated_by)
+   cover, video, poster, cover_alt_pt, cover_alt_en, credit, tags, sources, highlight, published_at, updated_by)
 values
   ('ato-regional-terras-raras', 'published',
    'Ato Regional contra a Exploração de Terras Raras: Rara é a Vida!',
@@ -184,17 +189,19 @@ Ibama, the federal environmental agency, has pointed out gaps in the environment
 
 Info: Instagram @rara_e_a_vida and @terraviva_aguarara. Before leaving home, confirm date, time and place with the organizers.',
    '/img/posts/ato-terras-raras-amarelo.jpg',
+   '',
+   '',
    'Arte do ato: Ato Regional contra a Exploração de Terras Raras, sábado 12.12.26, 16h30, saída da Alameda Poços, chegada na Cascatinha, Rara é a Vida!',
    'Demonstration artwork: Regional demonstration against rare earth mining, Saturday 12.12.26, 4:30 PM, from Alameda Poços to Cascatinha, Rara é a Vida!',
    'Arte: Minas NINJA (@minasninja), em colaboração com Rara é a Vida Zona Sul PC, Terra Viva Água Rara e Clímax',
-   '{evento,ato,terras-raras,rara-e-a-vida,climax,minas-ninja,poços-de-caldas}',
+   '{evento,ato,terras-raras,rara-e-a-vida,poços-de-caldas}',
    '[{"name":"Minas NINJA (Instagram @minasninja)","url":"https://www.instagram.com/minasninja/","license":"post original da organização","collected_at":"2026-12-06"},{"name":"Brand-News","url":"https://brandnews.com.br/noticia/22140/em-defesa-do-futuro-movimentos-preparam-passeata-pedindo-anulacao-de-certidao-e-suspensao","license":"referência jornalística","collected_at":"2026-12-06"},{"name":"Portal MG News","url":"https://www.portalmgnews.com/coletivo-divulga-presencas-e-ausencias-em-encontro-sobre-terras-raras","license":"referência jornalística","collected_at":"2026-12-06"},{"name":"Esquerda nas Ruas","url":"https://esquerda-nas-ruas.com.br/atos/2026-12-12-pocos-de-caldas-mg-saida-da-alameda-pocos-chegada-na-cascat/","license":"agenda pública de atos","collected_at":"2026-12-06"}]'::jsonb,
-   true, '2026-12-06T20:25:00-03:00', 'instinct')
+   false, '2026-12-06T20:25:00-03:00', 'instinct')
 on conflict (slug) do nothing;
 
 insert into public.vulcan_posts
   (slug, status, title_pt, title_en, excerpt_pt, excerpt_en, body_pt, body_en,
-   cover, cover_alt_pt, cover_alt_en, credit, tags, sources, highlight, published_at, updated_by)
+   cover, video, poster, cover_alt_pt, cover_alt_en, credit, tags, sources, highlight, published_at, updated_by)
 values
   ('comitiva-do-vulcao', 'published',
    'Comitiva do Vulcão: governo federal no Sul de Minas',
@@ -218,8 +225,40 @@ The Vulcão Cultural festival and the Clímax listening reinforced the territory
    '',
    '',
    '',
+   '',
+   '',
    'Cobertura de referência: Clímax / Minas NINJA (Mídia NINJA)',
-   '{terras-raras,comitiva,climax,minas-ninja,vulcão-cultural,caldas,poços-de-caldas}',
+   '{terras-raras,comitiva,vulcão-cultural,caldas,poços-de-caldas}',
    '[{"name":"Mídia NINJA - Comitiva federal visita o Sul de Minas","url":"https://midianinja.org/comitiva-federal-visita-o-sul-de-minas-em-meio-a-expansao-da-mineracao-de-terras-raras/","license":"referência jornalística","collected_at":"2026-12-06"},{"name":"Mídia NINJA - Clímax abre espaço para ouvir comunidade afetada","url":"https://midianinja.org/climax-abre-espaco-para-ouvir-comunidade-afetada-por-mineracao-em-pocos-de-caldas/","license":"referência jornalística","collected_at":"2026-12-06"},{"name":"Floresta Ativista - Clímax abre espaço para ouvir comunidade","url":"https://florestaativista.org/climax-abre-espaco-para-ouvir-comunidade-afetada-por-mineracao-em-pocos-de-caldas/","license":"referência jornalística","collected_at":"2026-12-06"}]'::jsonb,
    false, '2026-12-06T20:25:00-03:00', 'instinct')
+on conflict (slug) do nothing;
+
+insert into public.vulcan_posts
+  (slug, status, title_pt, title_en, excerpt_pt, excerpt_en, body_pt, body_en,
+   cover, video, poster, cover_alt_pt, cover_alt_en, credit, tags, sources, highlight, published_at, updated_by)
+values
+  ('casa-ninja-1-ano', 'published',
+   'Festa de 1 ano da Casa Ninja Poços de Caldas',
+   'Casa Ninja Poços de Caldas turns one',
+   'Artistas e ativistas da região reunidos na celebração do primeiro ano da casa-sede da Minas NINJA no planalto.',
+   'Artists and activists from the region gathered to celebrate the first year of the Minas NINJA house on the plateau.',
+   'A Casa Ninja Poços de Caldas, espaço cultural da rede Minas NINJA no Jardim Planalto, completou um ano com uma festa que reuniu artistas e ativistas da região.
+
+A casa funciona como ponto de encontro da cena cultural de Poços de Caldas e do sul de Minas, com oficinas gratuitas, encontros e produção audiovisual ligados à rede Fora do Eixo / Mídia NINJA.
+
+O registro desta página foi enviado pelo editor do Observatório, que participou da festa.',
+   'Casa Ninja Poços de Caldas, the Minas NINJA cultural space in Jardim Planalto, turned one with a party that brought together artists and activists from the region.
+
+The house is a meeting point for the cultural scene of Poços de Caldas and the south of Minas Gerais, with free workshops, gatherings and audiovisual production connected to the Fora do Eixo / Mídia NINJA network.
+
+The photo on this page was sent by the Observatory editor, who attended the party.',
+   '/img/posts/casa-ninja-1ano.jpg',
+   '',
+   '',
+   'Grupo de artistas e ativistas reunido na festa de um ano da Casa Ninja',
+   'Group of artists and activists gathered at the Casa Ninja first anniversary party',
+   'Foto: Tupã Levi (arquivo pessoal, enviada pelo editor)',
+   '{cultura,casa-ninja,poços-de-caldas}',
+   '[{"name":"Tupã Levi (envio próprio)","url":"","license":"arquivo pessoal","collected_at":"2026-12-06"},{"name":"PoçosCom","url":"https://pocoscom.com/casa-ninja-recebe-oficina-de-producao-musical-neste-sabado/","license":"referência jornalística","collected_at":"2026-12-06"},{"name":"Floresta Ativista","url":"https://florestaativista.org/minas-ninja-promove-encontros-culturais-no-sul-de-minas/","license":"referência jornalística","collected_at":"2026-12-06"}]'::jsonb,
+   true, '2026-12-06T20:00:00-03:00', 'instinct')
 on conflict (slug) do nothing;

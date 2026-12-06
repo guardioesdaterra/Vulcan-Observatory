@@ -26,7 +26,9 @@ t('wrong aud rejected', (await call('/api/auth/session', 'POST', { credential: a
 t('expired rejected', (await call('/api/auth/session', 'POST', { credential: await mk({ email: 'boss@example.org', exp: 1 }) })).status === 401);
 t('unverified email rejected', (await call('/api/auth/session', 'POST', { credential: await mk({ email: 'boss@example.org', email_verified: false }) })).status === 401);
 t('alg none rejected', (await call('/api/auth/session', 'POST', { credential: await mk({ email: 'boss@example.org' }, { alg: 'none' }) })).status === 401);
-t('stranger not allowed', (await login('rando@example.org')).r.status === 403);
+{ const rando = await login('rando@example.org'); const rj = await rando.r.clone().json();
+t('stranger signs in (open login), not admin', rando.r.status === 200 && rj.isAdmin === false);
+t('stranger blocked from admin routes', (await call('/api/admin/allowlist', 'GET', null, rando.cookie)).status === 403); }
 const admin = await login('BOSS@example.org'); const ab = await admin.r.clone().json();
 t('seed admin session + isAdmin', admin.r.status === 200 && ab.isAdmin === true && ab.email === 'boss@example.org');
 t('cookie flags', /HttpOnly/.test(admin.r.headers.get('set-cookie')) && /Secure/.test(admin.r.headers.get('set-cookie')) && /SameSite=Lax/.test(admin.r.headers.get('set-cookie')));
@@ -48,7 +50,9 @@ await call('/api/admin/allowlist', 'POST', { email: 'ana@example.org', admin: tr
 t('flagged admin works at once', (await call('/api/admin/allowlist', 'GET', null, ana.cookie)).status === 200);
 t('delete seed admin 409', (await call('/api/admin/allowlist/boss%40example.org', 'DELETE', null, admin.cookie)).status === 409);
 t('delete ana 200', (await call('/api/admin/allowlist/ana%40example.org', 'DELETE', null, admin.cookie)).status === 200);
-t('removed user cookie dies at once', (await call('/api/auth/me', 'GET', null, ana.cookie)).status === 403);
+{ const me = await call('/api/auth/me', 'GET', null, ana.cookie); const mej = await me.json();
+t('removed user keeps session (open login), loses admin', me.status === 200 && mej.isAdmin === false);
+t('removed user blocked from admin routes', (await call('/api/admin/allowlist', 'GET', null, ana.cookie)).status === 403); }
 t('delete missing 404', (await call('/api/admin/allowlist/ghost%40example.org', 'DELETE', null, admin.cookie)).status === 404);
 await call('/api/admin/allowlist', 'POST', { email: 'bia@example.org' }, admin.cookie); const bia = await login('bia@example.org');
 const sub = await call('/api/submissions', 'POST', { kind: 'agente', name: 'Casa X', city: 'Caldas', url: 'https://x.org' }, bia.cookie);

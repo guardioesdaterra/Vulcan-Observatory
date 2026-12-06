@@ -79,7 +79,8 @@ const imp = (await (await call('/api/admin/places', 'POST', { kind: 'nascente', 
 const eg = { id: crypto.randomUUID(), kind: 'agente_cultural', name: 'Imp', status: 'approved', origin: 'import', lat: 1, lon: 1, sources: [{ system: 'mapa_cultura' }], tags: {}, merged_from: [] }; places.set(eg.id, eg);
 r = await call(`/api/admin/places/${eg.id}/review`, 'POST', {}, cookie); t('review of imported EG row does not mirror', (await r.json()).mirror === 'not_mirrored');
 r = await call('/api/admin/places/not-a-uuid/approve', 'POST', {}, cookie); t('bad id rejected', r.status === 404 || r.status === 400);
-const nonadmin = await call('/api/auth/session', 'POST', { credential: await mk('rando@example.org') }); t('stranger not allowed', nonadmin.status === 403);
+const nonadmin = await call('/api/auth/session', 'POST', { credential: await mk('rando@example.org') }); t('stranger signs in (open login)', nonadmin.status === 200);
+{ const ncookie = nonadmin.headers.get('set-cookie').split(';')[0]; t('stranger blocked from admin routes', (await call('/api/admin/places', 'GET', null, ncookie)).status === 403); }
 {
   const png = new Uint8Array(3000); png.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
   const up = (bytes, extra = {}) => { const f = new FormData(); f.set('file', new Blob([bytes], { type: 'image/png' }), 'a.png'); f.set('width', '1600'); f.set('height', '1000'); for (const [k, v] of Object.entries(extra)) f.set(k, v); return handleApi(new Request(O + '/api/admin/hero-images', { method: 'POST', headers: { origin: O, cookie }, body: f }), env); };

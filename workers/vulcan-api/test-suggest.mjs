@@ -80,7 +80,8 @@ t('stored suggestion has no ip in clear', ![...sugs.values()].some((s) => /2\.2\
 // ---- admin
 t('anonymous cannot list suggestions', (await call('/api/admin/suggestions')).status === 401);
 const lg = await call('/api/auth/session', 'POST', { credential: await mk('boss@example.org') }); const cookie = lg.headers.get('set-cookie').split(';')[0];
-const rnd = await call('/api/auth/session', 'POST', { credential: await mk('rando@example.org') }); t('stranger cannot sign in', rnd.status === 403);
+const rnd = await call('/api/auth/session', 'POST', { credential: await mk('rando@example.org') }); t('stranger signs in (open login)', rnd.status === 200);
+{ const ncookie = rnd.headers.get('set-cookie').split(';')[0]; t('stranger blocked from admin routes', (await call('/api/admin/suggestions', 'GET', undefined, ncookie)).status === 403); }
 r = await call('/api/admin/suggestions', 'GET', undefined, cookie); let lj = await r.json(); t('admin lists pending with counts', r.status === 200 && lj.rows.length >= 2 && lj.counts.pending >= 2);
 r = await call('/api/admin/suggestions/' + SID, 'GET', undefined, cookie); let dj = await r.json(); t('detail returns before/after material, hides ip hash', r.status === 200 && dj.place.name === 'Casa Velha' && dj.suggestion.payload.changes.name === 'Casa Nova' && !('ip_hash' in dj.suggestion) && dj.stale.length === 0);
 r = await call('/api/admin/suggestions/' + SID + '/approve', 'POST', {}, cookie); let aj = await r.json();

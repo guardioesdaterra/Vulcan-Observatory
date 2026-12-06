@@ -2,6 +2,56 @@
   "generated_at": "2026-12-06T20:25:00-03:00",
   "posts": [
     {
+      "slug": "rara-e-a-vida-manifesto",
+      "title_pt": "Rara é a Vida: manifesto do coração vulcânico",
+      "title_en": "Rara é a Vida: a manifesto from the volcanic heartland",
+      "excerpt_pt": "Reel da Minas NINJA: do coração vulcânico do Sul de Minas nasce uma luta sobre território, soberania e justiça climática contra a mineração de terras raras.",
+      "excerpt_en": "Minas NINJA reel: from the volcanic heart of the south of Minas Gerais, a struggle over territory, sovereignty and climate justice against rare earth mining.",
+      "body_pt": "\"Do coração vulcânico do Sul de Minas nasce uma luta sobre território, soberania e justiça climática. Um chamado contra a destruição mascarada de progresso.\" É assim que a Minas NINJA apresenta este reel, em parceria com o Clímax (@climax.now), Terra Viva Água Rara (@terraviva_aguarara) e Rara é a Vida (@rara_e_a_vida).\n\nA legenda do post lembra o Vale do Jequitinhonha, onde a mineração deixou marcas profundas: problemas respiratórios, distúrbios do sono, casas rachadas e famílias cercadas pela poeira. Em maio de 2026, a Justiça de Minas Gerais reconheceu, em ação civil pública do MPMG contra a Sigma Mineração (empreendimento Grota do Cirilo, em Araçuaí e Itinga), um \"quadro de violação massiva da dignidade humana\" nas comunidades atingidas, determinando medidas como a suspensão das operações noturnas e um depósito judicial de R$ 50 milhões.\n\n\"Minas Gerais não suporta mais o barulho, o pó, a lama e a violência da mineração. A verdadeira riqueza está na água, na vida, na cultura e nos povos que protegem os territórios. Rara é a vida.\"\n\nO reel convoca para o Ato Regional contra a Exploração de Terras Raras, neste sábado, 12 de dezembro de 2026, às 16h30, com saída da Alameda Poços e chegada na Cascatinha, em Poços de Caldas.",
+      "body_en": "\"From the volcanic heart of the south of Minas Gerais rises a struggle over territory, sovereignty and climate justice. A call against destruction disguised as progress.\" That is how Minas NINJA presents this reel, in partnership with Clímax (@climax.now), Terra Viva Água Rara (@terraviva_aguarara) and Rara é a Vida (@rara_e_a_vida).\n\nThe post's caption recalls the Jequitinhonha Valley, where mining left deep scars: respiratory problems, sleep disorders, cracked houses and families surrounded by dust. In May 2026, the Minas Gerais state court recognized, in a public civil action by the state prosecutor's office (MPMG) against Sigma Mineração (Grota do Cirilo project, in Araçuaí and Itinga), a \"scenario of massive violation of human dignity\" in the affected communities, ordering measures such as the suspension of nighttime operations and a R$ 50 million court deposit.\n\n\"Minas Gerais can no longer take the noise, the dust, the mud and the violence of mining. True wealth lies in water, in life, in culture and in the peoples who protect the territories. Life is rare.\"\n\nThe reel calls for the Regional Demonstration against Rare Earth Mining, this Saturday, December 12, 2026, at 4:30 PM, from Alameda Poços to Cascatinha, in Poços de Caldas.",
+      "cover": "",
+      "video": "/videos/rara-e-a-vida-reel.mp4",
+      "poster": "/videos/rara-e-a-vida-reel.jpg",
+      "cover_alt_pt": "Reel da Minas NINJA sobre a luta contra a mineração de terras raras no Sul de Minas",
+      "cover_alt_en": "Minas NINJA reel about the struggle against rare earth mining in the south of Minas Gerais",
+      "credit": "Vídeo e legenda: Minas NINJA (@minasninja), com @climax.now, @terraviva_aguarara e @rara_e_a_vida",
+      "tags": [
+        "terras-raras",
+        "rara-e-a-vida",
+        "reel",
+        "jequitinhonha",
+        "poços-de-caldas"
+      ],
+      "sources": [
+        {
+          "name": "Minas NINJA - reel e legenda (Instagram @minasninja)",
+          "url": "https://www.instagram.com/minasninja/",
+          "license": "post original, enviado pelo editor",
+          "collected_at": "2026-12-06"
+        },
+        {
+          "name": "MPMG - Justiça determina medidas urgentes contra a Sigma Mineração",
+          "url": "https://www.mpmg.mp.br/portal/menu/comunicacao/noticias/justica-atende-pedido-do-mpmg-e-determina-medidas-urgentes-contra-a-sigma-mineracao-s-a-no-vale-do-jequitinhonha-2C9F8A9B9E2948DF019E3C0BD72923BE-00.shtml",
+          "license": "comunicação oficial",
+          "collected_at": "2026-12-06"
+        },
+        {
+          "name": "G1 - Justiça manda Sigma depositar R$ 50 milhões",
+          "url": "https://g1.globo.com/mg/minas-gerais/noticia/2026/05/18/justica-manda-sigma-mineracao-depositar-r-50-milhoes-e-suspender-atividades-noturnas-apos-denuncias-no-vale-do-jequitinhonha.ghtml",
+          "license": "referência jornalística",
+          "collected_at": "2026-12-06"
+        },
+        {
+          "name": "MAB - decisão TJMG (PDF)",
+          "url": "https://mab.org.br/wp-content/uploads/2026/05/Decisao-TJMG-ATI-Itinga-Sigma-Lithium-ACP-Jequitinhonha.pdf",
+          "license": "documento judicial público",
+          "collected_at": "2026-12-06"
+        }
+      ],
+      "highlight": true,
+      "published_at": "2026-12-06T20:30:00-03:00"
+    },
+    {
       "slug": "ato-regional-terras-raras",
       "title_pt": "Ato Regional contra a Exploração de Terras Raras: Rara é a Vida!",
       "title_en": "Regional demonstration against rare earth mining: Rara é a Vida!",
@@ -13,14 +63,40 @@
       "cover_alt_pt": "Arte do ato: Ato Regional contra a Exploração de Terras Raras, sábado 12.12.26, 16h30, saída da Alameda Poços, chegada na Cascatinha, Rara é a Vida!",
       "cover_alt_en": "Demonstration artwork: Regional demonstration against rare earth mining, Saturday 12.12.26, 4:30 PM, from Alameda Poços to Cascatinha, Rara é a Vida!",
       "credit": "Arte: Minas NINJA (@minasninja), em colaboração com Rara é a Vida Zona Sul PC, Terra Viva Água Rara e Clímax",
-      "tags": ["evento", "ato", "terras-raras", "rara-e-a-vida", "climax", "minas-ninja", "poços-de-caldas"],
-      "sources": [
-        { "name": "Minas NINJA (Instagram @minasninja)", "url": "https://www.instagram.com/minasninja/", "license": "post original da organização", "collected_at": "2026-12-06" },
-        { "name": "Brand-News", "url": "https://brandnews.com.br/noticia/22140/em-defesa-do-futuro-movimentos-preparam-passeata-pedindo-anulacao-de-certidao-e-suspensao", "license": "referência jornalística", "collected_at": "2026-12-06" },
-        { "name": "Portal MG News", "url": "https://www.portalmgnews.com/coletivo-divulga-presencas-e-ausencias-em-encontro-sobre-terras-raras", "license": "referência jornalística", "collected_at": "2026-12-06" },
-        { "name": "Esquerda nas Ruas", "url": "https://esquerda-nas-ruas.com.br/atos/2026-12-12-pocos-de-caldas-mg-saida-da-alameda-pocos-chegada-na-cascat/", "license": "agenda pública de atos", "collected_at": "2026-12-06" }
+      "tags": [
+        "evento",
+        "ato",
+        "terras-raras",
+        "rara-e-a-vida",
+        "poços-de-caldas"
       ],
-      "highlight": true,
+      "sources": [
+        {
+          "name": "Minas NINJA (Instagram @minasninja)",
+          "url": "https://www.instagram.com/minasninja/",
+          "license": "post original da organização",
+          "collected_at": "2026-12-06"
+        },
+        {
+          "name": "Brand-News",
+          "url": "https://brandnews.com.br/noticia/22140/em-defesa-do-futuro-movimentos-preparam-passeata-pedindo-anulacao-de-certidao-e-suspensao",
+          "license": "referência jornalística",
+          "collected_at": "2026-12-06"
+        },
+        {
+          "name": "Portal MG News",
+          "url": "https://www.portalmgnews.com/coletivo-divulga-presencas-e-ausencias-em-encontro-sobre-terras-raras",
+          "license": "referência jornalística",
+          "collected_at": "2026-12-06"
+        },
+        {
+          "name": "Esquerda nas Ruas",
+          "url": "https://esquerda-nas-ruas.com.br/atos/2026-12-12-pocos-de-caldas-mg-saida-da-alameda-pocos-chegada-na-cascat/",
+          "license": "agenda pública de atos",
+          "collected_at": "2026-12-06"
+        }
+      ],
+      "highlight": false,
       "published_at": "2026-12-06T20:25:00-03:00"
     },
     {
@@ -35,11 +111,32 @@
       "cover_alt_pt": "",
       "cover_alt_en": "",
       "credit": "Cobertura de referência: Clímax / Minas NINJA (Mídia NINJA)",
-      "tags": ["terras-raras", "comitiva", "climax", "minas-ninja", "vulcão-cultural", "caldas", "poços-de-caldas"],
+      "tags": [
+        "terras-raras",
+        "comitiva",
+        "vulcão-cultural",
+        "caldas",
+        "poços-de-caldas"
+      ],
       "sources": [
-        { "name": "Mídia NINJA - Comitiva federal visita o Sul de Minas", "url": "https://midianinja.org/comitiva-federal-visita-o-sul-de-minas-em-meio-a-expansao-da-mineracao-de-terras-raras/", "license": "referência jornalística", "collected_at": "2026-12-06" },
-        { "name": "Mídia NINJA - Clímax abre espaço para ouvir comunidade afetada", "url": "https://midianinja.org/climax-abre-espaco-para-ouvir-comunidade-afetada-por-mineracao-em-pocos-de-caldas/", "license": "referência jornalística", "collected_at": "2026-12-06" },
-        { "name": "Floresta Ativista - Clímax abre espaço para ouvir comunidade", "url": "https://florestaativista.org/climax-abre-espaco-para-ouvir-comunidade-afetada-por-mineracao-em-pocos-de-caldas/", "license": "referência jornalística", "collected_at": "2026-12-06" }
+        {
+          "name": "Mídia NINJA - Comitiva federal visita o Sul de Minas",
+          "url": "https://midianinja.org/comitiva-federal-visita-o-sul-de-minas-em-meio-a-expansao-da-mineracao-de-terras-raras/",
+          "license": "referência jornalística",
+          "collected_at": "2026-12-06"
+        },
+        {
+          "name": "Mídia NINJA - Clímax abre espaço para ouvir comunidade afetada",
+          "url": "https://midianinja.org/climax-abre-espaco-para-ouvir-comunidade-afetada-por-mineracao-em-pocos-de-caldas/",
+          "license": "referência jornalística",
+          "collected_at": "2026-12-06"
+        },
+        {
+          "name": "Floresta Ativista - Clímax abre espaço para ouvir comunidade",
+          "url": "https://florestaativista.org/climax-abre-espaco-para-ouvir-comunidade-afetada-por-mineracao-em-pocos-de-caldas/",
+          "license": "referência jornalística",
+          "collected_at": "2026-12-06"
+        }
       ],
       "highlight": false,
       "published_at": "2026-12-06T20:25:00-03:00"
@@ -56,11 +153,30 @@
       "cover_alt_pt": "Grupo de artistas e ativistas reunido na festa de um ano da Casa Ninja",
       "cover_alt_en": "Group of artists and activists gathered at the Casa Ninja first anniversary party",
       "credit": "Foto: Tupã Levi (arquivo pessoal, enviada pelo editor)",
-      "tags": ["cultura", "casa-ninja", "minas-ninja", "poços-de-caldas"],
+      "tags": [
+        "cultura",
+        "casa-ninja",
+        "poços-de-caldas"
+      ],
       "sources": [
-        { "name": "Tupã Levi (envio próprio)", "url": "", "license": "arquivo pessoal", "collected_at": "2026-12-06" },
-        { "name": "PoçosCom", "url": "https://pocoscom.com/casa-ninja-recebe-oficina-de-producao-musical-neste-sabado/", "license": "referência jornalística", "collected_at": "2026-12-06" },
-        { "name": "Floresta Ativista", "url": "https://florestaativista.org/minas-ninja-promove-encontros-culturais-no-sul-de-minas/", "license": "referência jornalística", "collected_at": "2026-12-06" }
+        {
+          "name": "Tupã Levi (envio próprio)",
+          "url": "",
+          "license": "arquivo pessoal",
+          "collected_at": "2026-12-06"
+        },
+        {
+          "name": "PoçosCom",
+          "url": "https://pocoscom.com/casa-ninja-recebe-oficina-de-producao-musical-neste-sabado/",
+          "license": "referência jornalística",
+          "collected_at": "2026-12-06"
+        },
+        {
+          "name": "Floresta Ativista",
+          "url": "https://florestaativista.org/minas-ninja-promove-encontros-culturais-no-sul-de-minas/",
+          "license": "referência jornalística",
+          "collected_at": "2026-12-06"
+        }
       ],
       "highlight": true,
       "published_at": "2026-12-06T20:00:00-03:00"

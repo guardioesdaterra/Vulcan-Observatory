@@ -51,7 +51,8 @@ const doc = (txt) => ({ els: [{ id: 'e1', type: 'text', d: { x: 10, y: 10, w: 40
 t('anonymous cannot write draft', (await call(`/api/admin/layout/draft?scope=${SC}`, 'POST', { doc: doc('x') })).status === 401);
 t('public layouts empty at first', Object.keys((await (await call('/api/layouts')).json()).layouts).length === 0);
 const lg = await call('/api/auth/session', 'POST', { credential: await mk('boss@example.org') }); const cookie = lg.headers.get('set-cookie').split(';')[0];
-const nm = await call('/api/auth/session', 'POST', { credential: await mk('rando@example.org') }); t('stranger gets no session', nm.status === 403);
+const nm = await call('/api/auth/session', 'POST', { credential: await mk('rando@example.org') }); t('stranger signs in (open login)', nm.status === 200);
+{ const ncookie = nm.headers.get('set-cookie').split(';')[0]; t('stranger blocked from admin layout', (await call(`/api/admin/layout/draft?scope=${encodeURIComponent('hero:slide:x')}`, 'POST', { doc: doc('x') }, ncookie)).status === 403); }
 let r = await call(`/api/admin/layout/draft?scope=${encodeURIComponent('hero:slide:../x')}`, 'POST', { doc: doc('x') }, cookie); t('bad scope rejected', r.status === 400);
 r = await call(`/api/admin/layout/draft?scope=${SC}`, 'POST', { doc: doc('um') }, cookie, 'https://evil.test'); t('cross-site write blocked', r.status === 403);
 r = await call(`/api/admin/layout/draft?scope=${SC}`, 'POST', { doc: doc('um') }, cookie); t('admin saves draft', r.status === 200 && layouts.get('hero:slide:agua').draft.els.length === 1);
