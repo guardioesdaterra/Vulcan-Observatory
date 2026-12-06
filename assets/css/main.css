@@ -30,7 +30,7 @@ a { color:inherit } img { display:block; max-width:100% }
 .cur-ring { position:absolute; width:42px; height:42px; margin:-21px; border-radius:50%; border:1px solid #fff; display:grid; place-items:center; font:600 .6rem var(--sans); text-transform:uppercase; letter-spacing:.1em }
 @media (hover:none) { .cur { display:none } }
 /* Transition curtain */
-.curtain { position:fixed; inset:0; z-index:150; background:var(--acc); transform:translateY(100%); pointer-events:none; visibility:hidden } .curtain.on { visibility:visible }
+.curtain { position:fixed; inset:0; z-index:150; background:var(--acc); pointer-events:none; visibility:hidden } .curtain.on { visibility:visible }
 /* Layout */
 .sec { position:relative; padding:clamp(5rem,12vw,11rem) var(--pad) }
 .chap { display:flex; gap:1rem; align-items:center; margin-bottom:2rem } .chap b { color:var(--acc-t); font-weight:500 } .chap i { flex:0 0 clamp(2rem,8vw,6rem); height:1px; background:currentColor; opacity:.5 }
@@ -153,3 +153,7 @@ html .hdr, html.over-foot .hdr:not(.open), html .hdr.solid:not(.open) { mix-blen
   .hdr.open .orig { border-color:var(--ink) }
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .hdr .logo, .hdr .nav, .hdr .burger { background:color-mix(in srgb, var(--bg) 94%, transparent) } }
+
+/* header: current page keeps its underline */
+.hdr .nav a[aria-current=page]::after { transform:scaleX(1); transform-origin:left }
+.hdr .nav a[aria-current=page]:not(.orig) { color:var(--acc-t) }

@@ -89,6 +89,7 @@ export const EN: Record<string, string> = {
  "Cerimônia à beira da represa, com pessoas ao redor": "Ceremony at the edge of the reservoir, with people around",
  "Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte": "3D relief of the Poços de Caldas massif, seen from south to north",
  "Mapa de processos de terras raras ao redor do planalto, por titular": "Map of rare earth claims around the plateau, by holder",
+ "Início": "Home",
  "Mapa": "Map",
  "Explorar": "Explore",
  "Fontes": "Sources",
