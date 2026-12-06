@@ -35,6 +35,24 @@
           </MoreList>
           <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.wikisections.url" target="_blank" rel="noopener">Wikipédia</a> · <a :href="B.wikisections.license_url" target="_blank" rel="noopener">{{ B.wikisections.license }}</a> · {{ t('autoria: colaboradores da Wikipédia') }} · {{ t('coletado em') }} {{ d(B.wikisections.fetched_at) }}</p>
         </template>
+        <template v-if="B.geopark">
+          <h3 class="display mp-h3" id="mp-geopark">{{ t('Geologia e projeto de geoparque') }}</h3>
+          <p class="mp-lede">{{ locale === 'en' ? B.geopark.intro_en : B.geopark.intro_pt }}</p>
+          <MoreList tag="ul" :n="4" class="mp-list">
+            <li v-for="x in B.geopark.facts" :key="x.pt"><span class="mp-sub">{{ locale === 'en' ? x.en : x.pt }}</span><span class="mono mut">{{ t('p.') }} {{ x.page }}</span></li>
+          </MoreList>
+          <template v-if="B.geopark.sites?.length">
+            <h4 class="display mp-h4">{{ t('Geossítios') }}</h4>
+            <MoreList tag="ul" :n="3" class="mp-list">
+              <li v-for="x in B.geopark.sites" :key="x.name"><b>{{ x.name }}</b><span class="mp-sub">{{ locale === 'en' ? x.en : x.pt }}</span><span class="mono mut">{{ t('p.') }} {{ x.page }}</span></li>
+            </MoreList>
+          </template>
+          <figure v-for="f in B.geopark.figures" :key="f.src" class="mp-fig">
+            <img :src="f.src" :alt="locale === 'en' ? f.en : f.pt" loading="lazy" decoding="async" />
+            <figcaption class="mono mp-src">{{ locale === 'en' ? f.en : f.pt }} {{ B.geopark.paper.author }} ({{ B.geopark.paper.year }}), {{ t('p.') }} {{ f.page }}. <a :href="B.geopark.paper.license_url" target="_blank" rel="noopener">{{ B.geopark.paper.license }}</a></figcaption>
+          </figure>
+          <p class="mono mp-src">{{ t('Fonte') }}: {{ B.geopark.paper.author }}, {{ B.geopark.paper.year }}. <a :href="B.geopark.paper.url" target="_blank" rel="noopener">{{ B.geopark.paper.title }}</a>. {{ B.geopark.paper.journal }}. doi:{{ B.geopark.paper.doi }} · <a :href="B.geopark.paper.license_url" target="_blank" rel="noopener">{{ B.geopark.paper.license }}</a> · {{ t('traduzido e resumido do inglês') }} · {{ t('coletado em') }} {{ d(B.geopark.fetched_at) }}</p>
+        </template>
         <p v-if="B.wikidata?.website" class="mono mp-src">{{ t('Site da prefeitura') }}: <a :href="B.wikidata.website" target="_blank" rel="noopener">{{ B.wikidata.website }}</a> (Wikidata)</p>
         <ContributeBtn kind="noticia" :city="cityKey" :note="'Dado sobre ' + doc.name" :text="t('Sugerir correção')" sm />
       </section>
@@ -220,6 +238,8 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-h { font-size:clamp(1.9rem,4.5vw,3.4rem); font-weight:400; line-height:1.02; margin:0 0 1rem; max-width:22ch }
 .mp-h3 { font-size:clamp(1.4rem,2.6vw,2rem); font-weight:400; margin:2.4rem 0 .6rem; scroll-margin-top:130px }
 .mp-lede, .mp-src, .mp-note { color:var(--mut); max-width:70ch; margin:.4rem 0 }
+.mp-h4 { font-size:1.15rem; font-weight:400; margin:1.4rem 0 .4rem }
+.mp-fig { margin:1.4rem 0; max-width:100% } .mp-fig img { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line,#8884) } .mp-fig figcaption { margin-top:.4rem }
 .mp-extract { max-width:70ch; font-size:1.05rem; line-height:1.55 }
 .mp-src { font-size:.75rem } .mp-src a { color:var(--acc-t); display:inline-block; padding-block:6px }
 .mp-facts { list-style:none; margin:1.6rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1.6rem 2rem }

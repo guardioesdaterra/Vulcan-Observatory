@@ -5,7 +5,7 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-06T19:21:49.151Z",
+ "generated_at": "2026-12-06T19:24:09.622Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -640,6 +640,60 @@
    ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
+  "geopark": {
+   "fetched_at": "2026-12-06T19:24:09.622Z",
+   "intro_pt": "O artigo trata de um geossítio descrito com o nome Pedra Branca, e cita uma tese sobre a Pedra Branca em Caldas (MG).",
+   "intro_en": "The paper covers a geosite named Pedra Branca and cites a thesis on Pedra Branca in Caldas (MG).",
+   "facts": [
+    {
+     "pt": "O Maciço Alcalino de Poços de Caldas (MAPC) tem 800 km² e 33 km de diâmetro. Pela tabela comparativa de Ellert (1959), é a segunda maior estrutura desse tipo no mundo.",
+     "en": "The Poços de Caldas Alkaline Massif (MAPC) covers 800 km² and is 33 km across. In Ellert's (1959) comparative table it is the second largest structure of its kind in the world.",
+     "page": "23"
+    },
+    {
+     "pt": "É uma estrutura ígnea de origem alcalina, com depósitos vulcânicos e hipoabissais: brechas e tufos, rochas efusivas e hipoabissais e rochas plutônicas.",
+     "en": "It is an igneous structure of alkaline origin, with volcanic and hypabyssal deposits: breccias and tuffs, effusive and hypabyssal rocks, and plutonic rocks.",
+     "page": "23"
+    },
+    {
+     "pt": "Em algum momento de sua história, fluidos hidrotermais alteraram as rochas e as mineralizaram em Zr, Mo, Th, terras raras e U.",
+     "en": "At some point in its history, hydrothermal fluids altered the rocks and mineralised them in Zr, Mo, Th, rare earths and U.",
+     "page": "23"
+    },
+    {
+     "pt": "O maciço integra o Alinhamento de Rochas Alcalinas Poços de Caldas–Cabo Frio, com idades do Cretáceo Superior ao Eoceno.",
+     "en": "The massif belongs to the Poços de Caldas–Cabo Frio Alignment of Alkaline Rocks, with ages from the Late Cretaceous to the Eocene.",
+     "page": "23"
+    }
+   ],
+   "sites": [
+    {
+     "name": "Sienito Pedra Branca",
+     "pt": "Corpo de sienito alcalino de cerca de 90 km², com origem em torno de 610 Ma, que trunca o dique anelar alcalino. Há lavra de rocha ornamental no nordeste, o \"Sienito Café\". O artigo informa que uma Área de Proteção Ambiental está proposta para esse geossítio. A tese de Winters (1981) citada tem o título \"Geologia do maciço sienítico da Pedra Branca, Caldas-MG\".",
+     "en": "An alkali-feldspar syenite body of about 90 km², dated to around 610 Ma, that truncates the alkaline ring dike. Ornamental stone is quarried in the north-east, the \"Coffee Syenite\". The paper says an Environmental Protection Area is proposed for this geosite. The cited thesis by Winters (1981) is titled \"Geologia do maciço sienítico da Pedra Branca, Caldas-MG\".",
+     "page": "27, 30"
+    }
+   ],
+   "figures": [
+    {
+     "src": "/img/geopark/arcanjo-2021-fig1-mapc-mdt.webp",
+     "pt": "Figura 1. Mapa de localização do Maciço Alcalino de Poços de Caldas (modelo digital de terreno e articulação de folhas).",
+     "en": "Figure 1. Location map of the Poços de Caldas Alkaline Massif (digital terrain model and sheet index).",
+     "page": "24"
+    }
+   ],
+   "paper": {
+    "title": "Recognition of the Relevance of International Scientific Data: Poços de Caldas Geopark Project",
+    "author": "Monteiro Vinícius Arcanjo",
+    "journal": "International Journal on Data Science and Technology, 7(2), 23-31",
+    "year": 2021,
+    "doi": "10.11648/j.ijdst.20210702.11",
+    "url": "https://doi.org/10.11648/j.ijdst.20210702.11",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "Texto traduzido e resumido do artigo. Cada item cita a página da revista."
+   }
+  },
   "visit": {
    "fetched_at": "2026-12-06T19:18:14.184Z",
    "items": [
@@ -866,6 +920,11 @@
   },
   {
    "id": "heritage",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "geopark",
    "ok": true
   },
   {

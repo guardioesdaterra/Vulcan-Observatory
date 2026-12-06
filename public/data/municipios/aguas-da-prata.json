@@ -5,7 +5,7 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T19:21:49.151Z",
+ "generated_at": "2026-12-06T19:24:09.622Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -858,6 +858,38 @@
    ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
+  "geopark": {
+   "fetched_at": "2026-12-06T19:24:09.622Z",
+   "intro_pt": "O artigo situa o fim do Vale do Quartel um pouco a nordeste de Águas da Prata.",
+   "intro_en": "The paper places the end of the Vale do Quartel a little north-east of Águas da Prata.",
+   "facts": [
+    {
+     "pt": "O Maciço Alcalino de Poços de Caldas (MAPC) tem 800 km² e 33 km de diâmetro. Pela tabela comparativa de Ellert (1959), é a segunda maior estrutura desse tipo no mundo.",
+     "en": "The Poços de Caldas Alkaline Massif (MAPC) covers 800 km² and is 33 km across. In Ellert's (1959) comparative table it is the second largest structure of its kind in the world.",
+     "page": "23"
+    }
+   ],
+   "sites": [
+    {
+     "name": "Vale do Quartel",
+     "pt": "Faixa piroclástica em arco, com cerca de 20 km de comprimento e 1 a 4 km de largura, até perto do nordeste de Águas da Prata. Foi o marco de demarcação entre São Paulo e Minas Gerais (Marco Divisório, 1932). O artigo cita o trabalho de Derby como o primeiro trabalho geológico publicado da região.",
+     "en": "An arc-shaped pyroclastic band about 20 km long and 1 to 4 km wide, ending a little north-east of Águas da Prata. It marks the São Paulo and Minas Gerais border (Marco Divisório, 1932). The paper calls Derby's work the first published geological study of the region.",
+     "page": "28"
+    }
+   ],
+   "figures": [],
+   "paper": {
+    "title": "Recognition of the Relevance of International Scientific Data: Poços de Caldas Geopark Project",
+    "author": "Monteiro Vinícius Arcanjo",
+    "journal": "International Journal on Data Science and Technology, 7(2), 23-31",
+    "year": 2021,
+    "doi": "10.11648/j.ijdst.20210702.11",
+    "url": "https://doi.org/10.11648/j.ijdst.20210702.11",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "Texto traduzido e resumido do artigo. Cada item cita a página da revista."
+   }
+  },
   "visit": {
    "fetched_at": "2026-12-06T19:18:14.184Z",
    "items": [
@@ -1032,6 +1064,11 @@
   },
   {
    "id": "heritage",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "geopark",
    "ok": true
   },
   {

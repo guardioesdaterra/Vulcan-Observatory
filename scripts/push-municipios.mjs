@@ -24,6 +24,8 @@ function items(doc) {
   for (const w of B.wikisections?.items ?? []) add('summary', 'wikisec:' + h(w.url), w.title, w.url, null, { text: w.text, article: B.wikisections.article, license: B.wikisections.license }, 'wikipedia', 'CC BY-SA 4.0', w.url, at('wikisections'))
   for (const u of B.cnuc?.extra ?? []) add('protected', 'extra:' + h(u.name), u.name, u.url, day(u.date), u, u.source || 'lei municipal', null, u.url, at('cnuc'))
   for (const x of B.heritage?.items ?? []) add('culture_ref', 'heritage:' + h(x.url), x.title, x.url, day(x.date), { source: x.source, kind: x.kind }, 'heritage', null, x.url, at('heritage'))
+  for (const [i, x] of (B.geopark?.facts ?? []).entries()) add('summary', 'geopark:fact:' + i, x.pt.slice(0, 80), B.geopark.paper.url, null, { pt: x.pt, en: x.en, page: x.page }, 'arcanjo_2021', 'CC BY 4.0', B.geopark.paper.url, at('geopark'))
+  for (const x of B.geopark?.sites ?? []) add('summary', 'geopark:site:' + h(x.name), x.name, B.geopark.paper.url, null, { pt: x.pt, en: x.en, page: x.page }, 'arcanjo_2021', 'CC BY 4.0', B.geopark.paper.url, at('geopark'))
   for (const x of B.visit?.items ?? []) add('culture_ref', 'visit:' + h(x.url), x.label, x.url, null, { kind: x.kind, note: x.note }, (x.source || 'link').toLowerCase(), x.license ?? null, x.url, at('visit'))
   for (const a of B.osm?.areas ?? []) add('osm', h(a.url), a.name, a.url, null, a, 'openstreetmap', 'ODbL', a.url, at('osm'))
   return out

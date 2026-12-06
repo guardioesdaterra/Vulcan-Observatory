@@ -5,7 +5,7 @@
  "ibge": 3102605,
  "lat": -22.0711,
  "lon": -46.5703,
- "generated_at": "2026-12-06T19:21:49.151Z",
+ "generated_at": "2026-12-06T19:24:09.622Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -1084,7 +1084,13 @@
   },
   {
    "id": "heritage",
-   "ok": true
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "geopark",
+   "ok": true,
+   "skipped": true
   },
   {
    "id": "visit",

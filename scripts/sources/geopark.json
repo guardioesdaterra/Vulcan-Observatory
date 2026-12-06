@@ -1,0 +1,208 @@
+{
+ "paper": {
+  "title": "Recognition of the Relevance of International Scientific Data: Poços de Caldas Geopark Project",
+  "author": "Monteiro Vinícius Arcanjo",
+  "journal": "International Journal on Data Science and Technology, 7(2), 23-31",
+  "year": 2021,
+  "doi": "10.11648/j.ijdst.20210702.11",
+  "url": "https://doi.org/10.11648/j.ijdst.20210702.11",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "note": "Texto traduzido e resumido do artigo. Cada item cita a página da revista."
+ },
+ "cities": {
+  "pocos-de-caldas": {
+   "intro_pt": "O município fica sobre o Maciço Alcalino de Poços de Caldas. O artigo não atribui cada geossítio a um município; os abaixo estão no maciço.",
+   "intro_en": "The municipality sits on the Poços de Caldas Alkaline Massif. The paper does not assign each geosite to a municipality; those below are in the massif.",
+   "facts": [
+    {
+     "pt": "O Maciço Alcalino de Poços de Caldas (MAPC) tem 800 km² e 33 km de diâmetro. Pela tabela comparativa de Ellert (1959), é a segunda maior estrutura desse tipo no mundo.",
+     "en": "The Poços de Caldas Alkaline Massif (MAPC) covers 800 km² and is 33 km across. In Ellert's (1959) comparative table it is the second largest structure of its kind in the world.",
+     "page": "23"
+    },
+    {
+     "pt": "É uma estrutura ígnea de origem alcalina, com depósitos vulcânicos e hipoabissais: brechas e tufos, rochas efusivas e hipoabissais e rochas plutônicas.",
+     "en": "It is an igneous structure of alkaline origin, with volcanic and hypabyssal deposits: breccias and tuffs, effusive and hypabyssal rocks, and plutonic rocks.",
+     "page": "23"
+    },
+    {
+     "pt": "Em algum momento de sua história, fluidos hidrotermais alteraram as rochas e as mineralizaram em Zr, Mo, Th, terras raras e U.",
+     "en": "At some point in its history, hydrothermal fluids altered the rocks and mineralised them in Zr, Mo, Th, rare earths and U.",
+     "page": "23"
+    },
+    {
+     "pt": "O maciço integra o Alinhamento de Rochas Alcalinas Poços de Caldas–Cabo Frio, com idades do Cretáceo Superior ao Eoceno.",
+     "en": "The massif belongs to the Poços de Caldas–Cabo Frio Alignment of Alkaline Rocks, with ages from the Late Cretaceous to the Eocene.",
+     "page": "23"
+    },
+    {
+     "pt": "O estudo pioneiro dos afloramentos é de Orville Derby, \"On nepheline rocks in Brazil\" (1888). Os primeiros tipos petrográficos foram enviados ao petrólogo alemão Karl Rosenbusch, em Heidelberg, que descreveu o tinguaíto original.",
+     "en": "The pioneering study of the outcrops is Orville Derby's \"On nepheline rocks in Brazil\" (1888). The first petrographic types were sent to the German petrologist Karl Rosenbusch in Heidelberg, who described the original tinguaite.",
+     "page": "24"
+    },
+    {
+     "pt": "Reinhold Ellert (1959) publicou o primeiro mapa geológico do maciço, na escala 1:75.000, e um modelo de caldeira vulcânica com subsidência central.",
+     "en": "Reinhold Ellert (1959) published the massif's first geological map, at 1:75,000, and a volcanic caldera model with central subsidence.",
+     "page": "24"
+    },
+    {
+     "pt": "Entre 1960 e 1980, o mapeamento da Comissão Nacional de Energia Nuclear (CNEN) também ganhou destaque.",
+     "en": "Between 1960 and 1980, mapping by the National Nuclear Energy Commission (CNEN) also stands out.",
+     "page": "24"
+    },
+    {
+     "pt": "O inventário do projeto de geoparque identificou 19 locais de relevância geológica. Destes, 13 têm relevância científica internacional.",
+     "en": "The geopark project's inventory identified 19 sites of geological relevance. Of these, 13 have international scientific relevance.",
+     "page": "25"
+    },
+    {
+     "pt": "Os temas do inventário são geocronologia, interpretação geotectônica, mineralogia e petrografia, zircônio e caldasito, urânio e molibdênio, tório e ferro, alteração hidrotermal, bauxita e intemperismo, e hidrogeologia.",
+     "en": "The inventory's themes are geochronology, geotectonic interpretation, mineralogy and petrography, zircon and caldasite, uranium and molybdenum, thorium and iron, hydrothermal alteration, bauxite and weathering, and hydrogeology.",
+     "page": "25, 29"
+    },
+    {
+     "pt": "Uma busca no Scopus por \"Poços de Caldas\" e \"geology\" retornou 556 resultados, entre 1960 e 2016. Uma busca por geodiversidade, geoconservação ou geopatrimônio com o nome da cidade não retornou pesquisa desse tipo.",
+     "en": "A Scopus search for \"Poços de Caldas\" and \"geology\" returned 556 results between 1960 and 2016. A search for geodiversity, geoconservation or geoheritage with the city name returned no research of that kind.",
+     "page": "25"
+    },
+    {
+     "pt": "Em 2015, a Olimpíada Internacional de Ciências da Terra (IESO-2015) foi realizada no maciço, e geossítios serviram de prova prática aos estudantes.",
+     "en": "In 2015 the International Earth Science Olympiad (IESO-2015) took place at the massif, and geosites were used as practical tests by the students.",
+     "page": "29"
+    }
+   ],
+   "sites": [
+    {
+     "name": "Parque Municipal da Serra de São Domingos (Pedra Balão)",
+     "pt": "Corpo de khibinito-lujaurito conhecido como Pedra Balão, por seus grandes blocos esféricos. Protegido em 1996 como atração turística, perto da cidade. É a localidade-tipo da manganoeudialita.",
+     "en": "A khibinite-lujavrite body known as Pedra Balão (Balloon Stone) for its large spherical boulders. Protected in 1996 as a tourist attraction near the town. It is the type locality of manganoeudialyte.",
+     "page": "25-26"
+    },
+    {
+     "name": "Pedreira da Prefeitura",
+     "pt": "Pedreira desativada em 1992 na Serra do Selado, em corpo de nefelina sienito com enclaves de tinguaíto. Veios estreitos trazem minerais como gaidonnayita e hilairita.",
+     "en": "A quarry deactivated in 1992 in the Serra do Selado, in a nepheline syenite body with tinguaite enclaves. Narrow veins hold minerals such as gaidonnayite and hilairite.",
+     "page": "26"
+    },
+    {
+     "name": "Thermas Antônio Carlos",
+     "pt": "Geossítio de interesse hidrogeológico. A água sulfurosa quente, a 1.200 m de altitude na área urbana, vem de mais de 260 m de profundidade, a cerca de 45 °C e 30 mil litros por hora. O DNPM a classifica como hipertermal, alcalina, bicarbonatada sódica e sulfurosa, levemente radioativa.",
+     "en": "A geosite of hydrogeological interest. The hot sulphurous water, at 1,200 m altitude in the urban area, rises from more than 260 m depth at about 45 °C and 30,000 litres per hour. DNPM classifies it as hyperthermal, alkaline, sodium bicarbonate and sulphurous, slightly radioactive.",
+     "page": "26"
+    },
+    {
+     "name": "Museu Histórico e Geográfico de Poços de Caldas (Sala Resk Frayha)",
+     "pt": "Exposição permanente de 134 amostras de rochas, minerais e minérios do maciço, da coleção do engenheiro Resk Frayha (DNPM). A reserva técnica guarda outras 140 amostras. Em 1962, Frayha publicou o relatório \"Urânio e Tório no Planalto de Poços de Caldas\".",
+     "en": "A permanent display of 134 samples of rocks, minerals and ores from the massif, from the collection of DNPM engineer Resk Frayha. The technical reserve holds another 140 samples. In 1962 Frayha published the report \"Uranium and Thorium in the Poços de Caldas Plateau\".",
+     "page": "26-27"
+    },
+    {
+     "name": "Mina do Taquari",
+     "pt": "Uma das mais antigas minas de zircônio exploradas na região, no lado leste do maciço. A galeria aberta fica a 1.380 m de altitude, com cerca de 100 m de extensão.",
+     "en": "One of the oldest zirconium mines worked in the region, on the east side of the massif. The open gallery is at 1,380 m altitude and about 100 m long.",
+     "page": "27"
+    },
+    {
+     "name": "Morro do Ferro",
+     "pt": "Morro de 1.540 m perto do centro geográfico do maciço, explorado desde 1954. O minério tem alta concentração de terras raras, com predomínio de cério, lantânio, neodímio e praseodímio. O artigo diz não haver notícia de depósito semelhante no mundo.",
+     "en": "A 1,540 m hill near the geographic centre of the massif, worked since 1954. The ore is rich in rare earths, mainly cerium, lanthanum, neodymium and praseodymium. The paper says no similar deposit is known anywhere in the world.",
+     "page": "27"
+    },
+    {
+     "name": "Indício C-09 (Mina Osamu Utsumi)",
+     "pt": "Em 1952 o caldasito foi classificado como minério de urânio. Até 1962, 22 mil toneladas foram exploradas na mina Osamu Utsumi, em cooperação com o Serviço Geológico dos EUA. Poços de Caldas foi o primeiro distrito minerador de urânio do Brasil.",
+     "en": "In 1952 caldasite was classified as a uranium ore. Until 1962, 22,000 tonnes were mined at the Osamu Utsumi mine, in cooperation with the US Geological Survey. Poços de Caldas was the first uranium mining district in Brazil.",
+     "page": "27"
+    },
+    {
+     "name": "Vale do Quartel",
+     "pt": "Faixa piroclástica em arco, com cerca de 20 km de comprimento e 1 a 4 km de largura, até perto do nordeste de Águas da Prata. Foi o marco de demarcação entre São Paulo e Minas Gerais (Marco Divisório, 1932). O artigo cita o trabalho de Derby como o primeiro trabalho geológico publicado da região.",
+     "en": "An arc-shaped pyroclastic band about 20 km long and 1 to 4 km wide, ending a little north-east of Águas da Prata. It marks the São Paulo and Minas Gerais border (Marco Divisório, 1932). The paper calls Derby's work the first published geological study of the region.",
+     "page": "28"
+    },
+    {
+     "name": "Fonte Radioativa Vilela",
+     "pt": "Nascente no pé de um paredão de cerca de 10 m, perto do topo do arenito, sob a mata local chamada Mata da Prata. A água é fortemente radioativa, ligada a argila amarelada com zircônio e cerca de 0,2% de óxido de urânio na rocha.",
+     "en": "A spring at the foot of a wall about 10 m high, near the top of the sandstone cap, under the local forest called Mata da Prata. The water is strongly radioactive, tied to yellowish clay with zirconium and about 0.2% uranium oxide in the rock.",
+     "page": "28"
+    }
+   ],
+   "figures": [
+    {
+     "src": "/img/geopark/arcanjo-2021-fig1-mapc-mdt.webp",
+     "pt": "Figura 1. Mapa de localização do Maciço Alcalino de Poços de Caldas (modelo digital de terreno e articulação de folhas).",
+     "en": "Figure 1. Location map of the Poços de Caldas Alkaline Massif (digital terrain model and sheet index).",
+     "page": "24"
+    },
+    {
+     "src": "/img/geopark/arcanjo-2021-fig2-mapa-geologico.webp",
+     "pt": "Figura 2. Mapa geológico do Projeto Geoparque Poços de Caldas (inédito, 2020).",
+     "en": "Figure 2. Geological map of the Poços de Caldas Geopark Project (unpublished, 2020).",
+     "page": "26"
+    }
+   ]
+  },
+  "caldas": {
+   "intro_pt": "O artigo trata de um geossítio descrito com o nome Pedra Branca, e cita uma tese sobre a Pedra Branca em Caldas (MG).",
+   "intro_en": "The paper covers a geosite named Pedra Branca and cites a thesis on Pedra Branca in Caldas (MG).",
+   "facts": [
+    {
+     "pt": "O Maciço Alcalino de Poços de Caldas (MAPC) tem 800 km² e 33 km de diâmetro. Pela tabela comparativa de Ellert (1959), é a segunda maior estrutura desse tipo no mundo.",
+     "en": "The Poços de Caldas Alkaline Massif (MAPC) covers 800 km² and is 33 km across. In Ellert's (1959) comparative table it is the second largest structure of its kind in the world.",
+     "page": "23"
+    },
+    {
+     "pt": "É uma estrutura ígnea de origem alcalina, com depósitos vulcânicos e hipoabissais: brechas e tufos, rochas efusivas e hipoabissais e rochas plutônicas.",
+     "en": "It is an igneous structure of alkaline origin, with volcanic and hypabyssal deposits: breccias and tuffs, effusive and hypabyssal rocks, and plutonic rocks.",
+     "page": "23"
+    },
+    {
+     "pt": "Em algum momento de sua história, fluidos hidrotermais alteraram as rochas e as mineralizaram em Zr, Mo, Th, terras raras e U.",
+     "en": "At some point in its history, hydrothermal fluids altered the rocks and mineralised them in Zr, Mo, Th, rare earths and U.",
+     "page": "23"
+    },
+    {
+     "pt": "O maciço integra o Alinhamento de Rochas Alcalinas Poços de Caldas–Cabo Frio, com idades do Cretáceo Superior ao Eoceno.",
+     "en": "The massif belongs to the Poços de Caldas–Cabo Frio Alignment of Alkaline Rocks, with ages from the Late Cretaceous to the Eocene.",
+     "page": "23"
+    }
+   ],
+   "sites": [
+    {
+     "name": "Sienito Pedra Branca",
+     "pt": "Corpo de sienito alcalino de cerca de 90 km², com origem em torno de 610 Ma, que trunca o dique anelar alcalino. Há lavra de rocha ornamental no nordeste, o \"Sienito Café\". O artigo informa que uma Área de Proteção Ambiental está proposta para esse geossítio. A tese de Winters (1981) citada tem o título \"Geologia do maciço sienítico da Pedra Branca, Caldas-MG\".",
+     "en": "An alkali-feldspar syenite body of about 90 km², dated to around 610 Ma, that truncates the alkaline ring dike. Ornamental stone is quarried in the north-east, the \"Coffee Syenite\". The paper says an Environmental Protection Area is proposed for this geosite. The cited thesis by Winters (1981) is titled \"Geologia do maciço sienítico da Pedra Branca, Caldas-MG\".",
+     "page": "27, 30"
+    }
+   ],
+   "figures": [
+    {
+     "src": "/img/geopark/arcanjo-2021-fig1-mapc-mdt.webp",
+     "pt": "Figura 1. Mapa de localização do Maciço Alcalino de Poços de Caldas (modelo digital de terreno e articulação de folhas).",
+     "en": "Figure 1. Location map of the Poços de Caldas Alkaline Massif (digital terrain model and sheet index).",
+     "page": "24"
+    }
+   ]
+  },
+  "aguas-da-prata": {
+   "intro_pt": "O artigo situa o fim do Vale do Quartel um pouco a nordeste de Águas da Prata.",
+   "intro_en": "The paper places the end of the Vale do Quartel a little north-east of Águas da Prata.",
+   "facts": [
+    {
+     "pt": "O Maciço Alcalino de Poços de Caldas (MAPC) tem 800 km² e 33 km de diâmetro. Pela tabela comparativa de Ellert (1959), é a segunda maior estrutura desse tipo no mundo.",
+     "en": "The Poços de Caldas Alkaline Massif (MAPC) covers 800 km² and is 33 km across. In Ellert's (1959) comparative table it is the second largest structure of its kind in the world.",
+     "page": "23"
+    }
+   ],
+   "sites": [
+    {
+     "name": "Vale do Quartel",
+     "pt": "Faixa piroclástica em arco, com cerca de 20 km de comprimento e 1 a 4 km de largura, até perto do nordeste de Águas da Prata. Foi o marco de demarcação entre São Paulo e Minas Gerais (Marco Divisório, 1932). O artigo cita o trabalho de Derby como o primeiro trabalho geológico publicado da região.",
+     "en": "An arc-shaped pyroclastic band about 20 km long and 1 to 4 km wide, ending a little north-east of Águas da Prata. It marks the São Paulo and Minas Gerais border (Marco Divisório, 1932). The paper calls Derby's work the first published geological study of the region.",
+     "page": "28"
+    }
+   ],
+   "figures": []
+  }
+ }
+}

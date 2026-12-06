@@ -271,6 +271,12 @@ async function visit(c) {
   )
   return { items, note: 'Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original.' }
 }
+// Facts, geosites and two figures taken from an open-access paper (CC BY 4.0). Each item carries the journal page it comes from.
+function geopark(c) {
+  const j = JSON.parse(readFileSync('scripts/sources/geopark.json', 'utf8')), x = j.cities[c.slug]
+  if (!x) return null // the paper does not mention this city
+  return { ...x, paper: j.paper }
+}
 function heritage(c) {
   const items = JSON.parse(readFileSync('scripts/sources/heritage.json', 'utf8')).cities[c.slug] ?? []
   return { items, note: 'Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data.' }
@@ -302,7 +308,7 @@ if (ctx.places.length) writeFileSync(OUT + '/_places.json', JSON.stringify(ctx.p
 if (existsSync('public/data/entities.json')) ctx.entities = JSON.parse(readFileSync('public/data/entities.json', 'utf8')).entities
 for (const f of ['public/data/news.json', 'public/data/noticias.json']) if (existsSync(f)) { const j = JSON.parse(readFileSync(f, 'utf8')); ctx.news = j.items ?? j.entities ?? (Array.isArray(j) ? j : []); break }
 
-const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['visit', visit], ['cnuc', cnuc], ['news', news]]
+const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['geopark', geopark], ['visit', visit], ['cnuc', cnuc], ['news', news]]
 const index = { generated_at: now, cities: [] }
 let failed = 0
 for (const c of CITIES) {
@@ -312,7 +318,7 @@ for (const c of CITIES) {
   const doc = { slug: c.slug, name: c.name, uf: c.uf, ibge: c.ibge, lat: c.lat, lon: c.lon, generated_at: now, blocks: {}, status: [] }
   for (const [id, fn] of BLOCKS) {
     if (onlyBlocks.length && !onlyBlocks.includes(id)) { if (prev.blocks?.[id]) doc.blocks[id] = prev.blocks[id]; doc.status.push({ id, ok: true, kept: true }); continue }
-    try { doc.blocks[id] = { fetched_at: now, ...(await fn(c, ctx)) }; doc.status.push({ id, ok: true }) }
+    try { const r = await fn(c, ctx); if (r === null) { doc.status.push({ id, ok: true, skipped: true }); continue } doc.blocks[id] = { fetched_at: now, ...r }; doc.status.push({ id, ok: true }) }
     catch (e) { failed++; console.error(`FAIL ${c.slug}/${id}: ${e.message}`); if (prev.blocks?.[id]) doc.blocks[id] = { ...prev.blocks[id], stale: true }; doc.status.push({ id, ok: false, error: String(e.message).slice(0, 160), kept_previous: !!prev.blocks?.[id] }) }
     await sleep(250)
   }
