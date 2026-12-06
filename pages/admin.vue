@@ -4,6 +4,10 @@
 
     <!-- checking session / API down -->
     <section v-if="state === 'loading'" class="panel"><p class="mono mut">{{ t('Verificando sessão…') }}</p></section>
+    <section v-else-if="state === 'wronghost'" class="panel">
+      <p class="mono mut">{{ t('O painel de admin funciona só no endereço do servidor (a cópia no GitHub Pages é estática e não tem API).') }}</p>
+      <p><a class="btn lava" :href="workerAdminUrl">{{ t('Abrir o admin no servidor') }}</a></p>
+    </section>
     <section v-else-if="state === 'offline'" class="panel">
       <p class="mono mut">{{ t('Painel indisponível no momento (API fora do ar). Tente de novo em instantes.') }}</p>
     </section>
@@ -104,7 +108,7 @@ const clientId = ref(envClientId)
 const cfgState = ref<'pending' | 'ready' | 'missing'>(envClientId ? 'ready' : 'pending')
 useHead({ title: 'Admin · Vulcan Observatory' })
 
-const state = ref<'loading' | 'offline' | 'out' | 'notcfg' | 'denied' | 'member' | 'admin'>('loading')
+const state = ref<'loading' | 'wronghost' | 'offline' | 'out' | 'notcfg' | 'denied' | 'member' | 'admin'>('loading')
 const me = ref<Me | null>(null)
 const tab = ref<'dados' | 'lista' | 'envios' | 'auditoria'>('dados')
 const allow = ref<AllowRow[]>([])
@@ -122,7 +126,10 @@ const gis = ref<HTMLElement>()
 const api = async <T>(path: string, opts: any = {}): Promise<T> =>
   await $fetch<T>(`/api${path}`, { credentials: 'include', headers: { 'content-type': 'application/json', ...(opts.headers || {}) }, ...opts })
 
+const workerAdminUrl = 'https://vulcan-preview.earthguardians-host.workers.dev/admin'
 async function refresh(force = false) {
+  // GitHub Pages is static: there is no /api there and the session cookie is SameSite=Lax, so the admin only works on the Worker origin.
+  if (/github\.io$/.test(location.hostname)) { state.value = 'wronghost'; return }
   const r = await fetchVulcanMe(force)
   if (r.kind === 'me') {
     me.value = r.me
