@@ -175,6 +175,7 @@ async function route(req, env) {
 
   // ---- public places (approved only) and public contribution form ----
   if (path === '/api/places' && m === 'GET') return placesPublic(env, url);
+  if (path === '/api/hero' && m === 'GET') return heroPublic(env);
   if (path === '/api/contribute/config' && m === 'GET') return json({ siteKey: env.TURNSTILE_SITE_KEY || '', ready: !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET && sbReady(env)) }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   if (path === '/api/contribute' && m === 'POST') return contribute(req, env);
 
@@ -296,6 +297,45 @@ async function sbAll(env, path, max = 20000) {
 const num = (v) => (v === '' || v === null || v === undefined ? null : Number.isFinite(Number(v)) ? Number(v) : NaN);
 const esc = (s) => encodeURIComponent(String(s));
 
+// ---- hero highlights (home slider): overrides and custom slides, edited in the admin ----
+const HERO_COLS = 'id,position,hidden,img,kicker_pt,kicker_en,title_pt,title_en,text_pt,text_en,cta_pt,cta_en,to_url,ext,updated_at';
+async function heroPublic(env) {
+  if (!sbReady(env)) return json({ slides: [] }, 200, { 'cache-control': 'no-store' });
+  try { return json({ slides: await sbJson(env, `vulcan_hero_slides?select=${HERO_COLS}&order=position.asc.nullslast,id.asc`) || [] }, 200, { 'cache-control': 'public, max-age=60' }); } catch { return json({ slides: [] }, 200, { 'cache-control': 'no-store' }); }
+}
+async function adminHero(req, env, path, m, actor) {
+  if (!sbReady(env)) return err(503, 'not_configured');
+  if (path === '/api/admin/hero' && m === 'GET') return json({ slides: await sbJson(env, `vulcan_hero_slides?select=${HERO_COLS},updated_by&order=position.asc.nullslast,id.asc`) || [] });
+  const mm = /^\/api\/admin\/hero\/([a-z0-9-]{1,40})(\/reset)?$/.exec(path);
+  if (!mm) return err(404, 'not_found');
+  const id = mm[1];
+  if (mm[2] && m === 'POST') {
+    const before = await sbJson(env, `vulcan_hero_slides?id=eq.${esc(id)}&select=*`);
+    const r = await sb(env, `vulcan_hero_slides?id=eq.${esc(id)}`, { method: 'DELETE', headers: { prefer: 'return=minimal' } });
+    if (!r.ok) return err(502, 'upstream');
+    await placeAudit(env, null, actor, 'hero_reset:' + id, before && before[0], null);
+    return json({ ok: true });
+  }
+  if (!mm[2] && m === 'PUT') {
+    const b = await readJson(req, 12000);
+    if (!b) return err(400, 'bad_request');
+    const to = clean(b.to_url, 500);
+    if (to && !/^(#|\/|https?:\/\/)/.test(to)) return err(400, 'bad_link');
+    const img = clean(b.img, 60);
+    if (img && !/^[a-z0-9-]{1,60}$/.test(img)) return err(400, 'bad_image');
+    const pos = num(b.position);
+    if (Number.isNaN(pos)) return err(400, 'bad_position');
+    const t = (k, n) => clean(b[k], n) || null;
+    const row = { id, position: pos === null ? null : Math.round(pos), hidden: b.hidden === true, img: img || null, kicker_pt: t('kicker_pt', 80), kicker_en: t('kicker_en', 80), title_pt: t('title_pt', 160), title_en: t('title_en', 160),
+      text_pt: t('text_pt', 320), text_en: t('text_en', 320), cta_pt: t('cta_pt', 40), cta_en: t('cta_en', 40), to_url: to || null, ext: b.ext === true, updated_by: actor, updated_at: new Date().toISOString() };
+    const before = await sbJson(env, `vulcan_hero_slides?id=eq.${esc(id)}&select=*`);
+    const out = await sbJson(env, 'vulcan_hero_slides?on_conflict=id', { method: 'POST', headers: { prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([row]) });
+    await placeAudit(env, null, actor, 'hero_save:' + id, before && before[0], row);
+    return json({ slide: out[0] });
+  }
+  return err(405, 'method_not_allowed');
+}
+
 async function placeAudit(env, placeId, actor, action, before, after) {
   try { await sb(env, 'vulcan_place_audit', { method: 'POST', headers: { prefer: 'return=minimal' }, body: JSON.stringify([{ place_id: placeId, actor, action, before, after }]) }); } catch (e) { console.error('[audit]', e && e.message); }
 }
@@ -378,6 +418,7 @@ async function patchPlace(env, id, patch) {
 }
 
 async function adminPlaces(req, env, path, m, url, actor) {
+  if (path.startsWith('/api/admin/hero')) return adminHero(req, env, path, m, actor);
   const isPlaces = path.startsWith('/api/admin/places') || path.startsWith('/api/admin/candidates') || path === '/api/admin/place-audit';
   if (!isPlaces) return null;
   if (!sbReady(env)) return err(503, 'not_configured');
