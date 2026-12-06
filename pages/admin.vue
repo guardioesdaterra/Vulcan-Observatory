@@ -231,10 +231,10 @@ onMounted(() => {
 .form { display: grid; gap: calc(var(--px)*4); margin-top: calc(var(--px)*4) }
 .fld { display: grid; gap: calc(var(--px)*2) }
 .fld .mono { font-size: 12px; text-transform: uppercase; letter-spacing: .06em }
-.fld input, .fld select, .fld textarea { font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--edge); padding: calc(var(--px)*3); border-radius: 0 }
-.fld input:focus, .fld select:focus, .fld textarea:focus { outline: 2px solid var(--accent-2); outline-offset: 0 }
+.fld input, .fld select, .fld textarea { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); padding: .7rem .95rem; border-radius: 14px }
+.fld input:focus, .fld select:focus, .fld textarea:focus { outline: 0; border-color: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent) }
 .addrow { display: flex; gap: calc(var(--px)*3); align-items: center; flex-wrap: wrap; margin-bottom: calc(var(--px)*5) }
-.addrow input[type=email] { flex: 1; min-width: 220px; font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--edge); padding: calc(var(--px)*3); border-radius: 0 }
+.addrow input[type=email] { flex: 1; min-width: 220px; font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent); padding: .7rem .95rem; border-radius: 14px }
 .admchk { display: inline-flex; align-items: center; gap: calc(var(--px)*2); font-size: 12px; text-transform: uppercase }
 .tabs { display: flex; gap: calc(var(--px)*2); margin-bottom: calc(var(--px)*5); flex-wrap: wrap }
 .tabs button { font: inherit; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; background: var(--surface); color: var(--ink); border: 2px solid var(--edge); padding: calc(var(--px)*2) calc(var(--px)*4); cursor: pointer; border-radius: 0 }

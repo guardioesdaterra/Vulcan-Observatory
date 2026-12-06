@@ -67,27 +67,35 @@
               <p class="mono small mut">{{ t('O cartão do hero é igual em tema claro e escuro; só o cabeçalho muda.') }}</p>
             </div>
             <form class="form" @submit.prevent="save">
-              <div class="cols">
-                <fieldset v-for="L in LANGS" :key="L" class="col"><legend class="mono">{{ L === 'pt' ? 'Português' : 'English' }}</legend>
-                  <label class="fld"><span class="mono">{{ t('Rótulo') }} <em>{{ (draft[`kicker_${L}`] || '').length }}/80</em></span><input v-model="draft[`kicker_${L}`]" maxlength="80" :placeholder="ph(ed, 'kicker', L)" /></label>
-                  <label class="fld"><span class="mono">{{ t('Título') }} <em>{{ (draft[`title_${L}`] || '').length }}/160</em></span><input v-model="draft[`title_${L}`]" maxlength="160" :placeholder="ph(ed, 'title', L)" /></label>
-                  <label class="fld"><span class="mono">{{ t('Texto') }} <em>{{ (draft[`text_${L}`] || '').length }}/320</em></span><textarea v-model="draft[`text_${L}`]" rows="4" maxlength="320" :placeholder="ph(ed, 'text', L)" /></label>
-                  <label class="fld"><span class="mono">{{ t('Botão') }} <em>{{ (draft[`cta_${L}`] || '').length }}/40</em></span><input v-model="draft[`cta_${L}`]" maxlength="40" :placeholder="ph(ed, 'cta', L)" /></label>
-                </fieldset>
-              </div>
-              <label class="fld"><span class="mono">{{ t('Link do botão') }}</span><input v-model.trim="draft.to_url" maxlength="500" :placeholder="ed.def?.to || '/mapa, #cidades ou https://'" :aria-invalid="!linkOk" /></label>
-              <p v-if="!linkOk" class="mono small warn">{{ t('Link inválido: use /caminho, #âncora ou https://') }}</p>
-              <label class="chk"><input v-model="draft.ext" type="checkbox" /> <span>{{ t('Abrir em nova aba (para links externos)') }}</span></label>
-              <div class="fld"><span class="mono">{{ t('Imagem de fundo') }}</span>
+              <section class="sec"><h4 class="sh mono"><b>1</b>{{ t('Texto') }} · PT / EN</h4>
+                <div class="cols">
+                  <fieldset v-for="L in LANGS" :key="L" class="col"><legend class="lang mono">{{ L === 'pt' ? 'Português' : 'English' }}</legend>
+                    <label class="fld"><span class="lb">{{ t('Rótulo') }}<em class="pill" :class="{ hi: (draft[`kicker_${L}`] || '').length > 72 }">{{ (draft[`kicker_${L}`] || '').length }}/80</em></span><input v-model="draft[`kicker_${L}`]" maxlength="80" :placeholder="ph(ed, 'kicker', L)" /></label>
+                    <label class="fld"><span class="lb">{{ t('Título') }}<em class="pill" :class="{ hi: (draft[`title_${L}`] || '').length > 144 }">{{ (draft[`title_${L}`] || '').length }}/160</em></span><input v-model="draft[`title_${L}`]" maxlength="160" :placeholder="ph(ed, 'title', L)" /></label>
+                    <label class="fld"><span class="lb">{{ t('Texto') }}<em class="pill" :class="{ hi: (draft[`text_${L}`] || '').length > 288 }">{{ (draft[`text_${L}`] || '').length }}/320</em></span><textarea v-model="draft[`text_${L}`]" rows="4" maxlength="320" :placeholder="ph(ed, 'text', L)" /></label>
+                  </fieldset>
+                </div>
+              </section>
+              <section class="sec"><h4 class="sh mono"><b>2</b>{{ t('Botão') }}</h4>
+                <div class="cols">
+                  <label v-for="L in LANGS" :key="L" class="fld"><span class="lb">{{ t('Texto do botão') }} · {{ L.toUpperCase() }}<em class="pill">{{ (draft[`cta_${L}`] || '').length }}/40</em></span><input v-model="draft[`cta_${L}`]" maxlength="40" :placeholder="ph(ed, 'cta', L)" /></label>
+                </div>
+                <label class="fld"><span class="lb">{{ t('Link do botão') }}</span><input v-model.trim="draft.to_url" maxlength="500" :placeholder="ed.def?.to || '/mapa, #cidades ou https://'" :aria-invalid="!linkOk" /></label>
+                <p v-if="!linkOk" class="mono small warn">{{ t('Link inválido: use /caminho, #âncora ou https://') }}</p>
+                <label class="sw"><input v-model="draft.ext" type="checkbox" role="switch" /><i class="trk" /><span>{{ t('Abrir em nova aba (para links externos)') }}</span></label>
+              </section>
+              <section class="sec"><h4 class="sh mono"><b>3</b>{{ t('Imagem de fundo') }}</h4>
                 <div class="pick" role="radiogroup" :aria-label="t('Imagem de fundo')">
                   <button v-if="ed.def" type="button" role="radio" :aria-checked="!draft.img" class="pk" :class="{ on: !draft.img }" @click="draft.img = ''"><span class="pk-i" :style="{ backgroundImage: `url(${img(ed.def.img)})` }" /><span class="mono">{{ t('padrão') }}</span></button>
                   <button v-for="n in IMGS" :key="n" type="button" role="radio" :aria-checked="draft.img === n" class="pk" :class="{ on: draft.img === n }" @click="draft.img = n"><span class="pk-i" :style="{ backgroundImage: `url(${img(n)})` }" /><span class="mono">{{ n }}</span></button>
                 </div>
-              </div>
-              <div class="two">
-                <label class="fld"><span class="mono">{{ t('Ordem (número)') }}</span><input v-model.number="draft.position" type="number" min="0" max="999" inputmode="numeric" :placeholder="ed.def ? String(entries.findIndex((x) => x.id === ed!.id) * 10) : '1000'" /></label>
-                <label class="chk"><input v-model="draft.hidden" type="checkbox" /> <span>{{ t('Ocultar da home') }}</span></label>
-              </div>
+              </section>
+              <section class="sec"><h4 class="sh mono"><b>4</b>{{ t('Publicação') }}</h4>
+                <div class="two">
+                  <label class="fld"><span class="lb">{{ t('Ordem (número)') }}</span><input v-model.number="draft.position" type="number" min="0" max="999" inputmode="numeric" :placeholder="ed.def ? String(entries.findIndex((x) => x.id === ed!.id) * 10) : '1000'" /></label>
+                  <label class="sw"><input v-model="draft.hidden" type="checkbox" role="switch" /><i class="trk" /><span>{{ t('Ocultar da home') }}</span></label>
+                </div>
+              </section>
               <p v-if="formMsg" class="mono small warn">{{ formMsg }}</p>
             </form>
           </div>
@@ -236,7 +244,7 @@ onBeforeUnmount(() => { removeEventListener('beforeunload', warnUnload); documen
 .ha-h { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 400; line-height: 1 }
 .ha-lede { margin: .5rem 0 0; max-width: 46ch; color: var(--mut); font-size: .95rem }
 .ha-tools { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center }
-.seg { display: inline-flex; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 99px; padding: 2px }
+.seg { display: inline-flex; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); background: color-mix(in srgb, var(--ink) 6%, transparent); border-radius: 99px; padding: 3px }
 .seg button { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; min-height: 36px; padding: 0 .85rem; border: 0; border-radius: 99px; background: none; color: var(--ink); cursor: pointer }
 .seg button.on { background: var(--ink); color: var(--bg) }
 .note { margin: 0 0 1rem; font-size: 12px; padding: .6rem .8rem; border-left: 3px solid var(--lava); background: color-mix(in srgb, var(--lava) 8%, transparent) } .warn { color: var(--lava) }
@@ -258,15 +266,15 @@ onBeforeUnmount(() => { removeEventListener('beforeunload', warnUnload); documen
 .btn.sm { min-height: 36px; padding: 0 .85rem; font-size: 11px }
 .toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 1100; background: var(--ink); color: var(--bg); padding: .75rem 1.1rem; border-radius: 99px; font-size: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.3); max-width: calc(100vw - 2rem) }
 .dr-wrap { position: fixed; inset: 0; z-index: 1000; background: rgba(8,7,6,.66); display: flex; justify-content: flex-end; overscroll-behavior: contain }
-.dr { position: relative; width: min(1100px, 100%); height: 100dvh; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; outline: none; box-shadow: -12px 0 40px rgba(0,0,0,.35) }
+.dr { position: relative; width: min(1100px, 100%); height: 100dvh; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; outline: none; box-shadow: -12px 0 40px rgba(0,0,0,.35); border-radius: 24px 0 0 24px }
 .dr-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--hair) } .dr-h h3 { margin: .2rem 0 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 400; line-height: 1.05 }
 .x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); background: none; color: inherit; font-size: 1.5rem; cursor: pointer } .x:hover { background: var(--ink); color: var(--bg) }
 .dr-b { flex: 1; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.6rem; padding: 1.2rem 1.4rem; align-items: start }
 .pv-col { position: sticky; top: 0; display: grid; gap: .7rem }
 .pv-bar { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between }
-.pv { position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: #000; container-type: inline-size; margin-inline: auto; width: 100% } .pv.m { width: min(100%, 260px); aspect-ratio: 9 / 16 }
+.pv { position: relative; aspect-ratio: 4 / 3; border-radius: 20px; overflow: hidden; background: #000; container-type: inline-size; margin-inline: auto; width: 100% } .pv.m { width: min(100%, 260px); aspect-ratio: 9 / 16 }
 .pv-img { position: absolute; inset: 0; background: center / cover } .pv-shade { position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.08) 32%, rgba(0,0,0,.82)) }
-.pv-card { position: absolute; right: 4%; bottom: 5%; width: 74%; padding: 4% 5% 4%; background: rgba(8,7,5,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.18); border-top: 3px solid var(--acc); color: #fff }
+.pv-card { position: absolute; right: 4%; bottom: 5%; width: 74%; padding: 4% 5% 4%; border-radius: 14px; background: rgba(8,7,5,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.18); border-top: 3px solid var(--acc); color: #fff }
 .pv.m .pv-card { left: 5%; right: 5%; width: auto; bottom: 4%; padding: 7% }
 .pv-k { margin: 0 0 .5em; font-size: clamp(6px, 2.2cqw, 9px); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.8) }
 .pv-t { margin: 0 0 .3em; font-size: clamp(6px, 2.4cqw, 10px); letter-spacing: .1em; text-transform: uppercase; color: #ff8a63 }
@@ -274,20 +282,29 @@ onBeforeUnmount(() => { removeEventListener('beforeunload', warnUnload); documen
 .pv-tx { margin: .5em 0 .7em; font: 400 clamp(8px, 2.7cqw, 12px)/1.3 var(--sans); color: rgba(255,255,255,.9) } .pv.m .pv-tx { font-size: clamp(8px, 4.4cqw, 12px) }
 .pv-act { display: flex; flex-wrap: wrap; gap: .4em; margin: 0 } .pv-go, .pv-c { font-size: clamp(6px, 2.3cqw, 9px); letter-spacing: .1em; text-transform: uppercase; padding: .6em 1em; border-radius: 99px } .pv-go { border: 1px solid rgba(255,255,255,.7) } .pv-c { background: #d03608 }
 .form { display: grid; gap: 1rem; min-width: 0 }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem } .col { display: grid; gap: .7rem; align-content: start; border: 0; padding: 0; margin: 0; min-width: 0 } .col legend { padding: 0; margin-bottom: .4rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12px }
-.fld { display: grid; gap: .3rem; min-width: 0 } .fld > .mono { display: flex; justify-content: space-between; font-size: 11px; text-transform: uppercase; letter-spacing: .06em } .fld em { font-style: normal; color: var(--mut) }
-.fld input, .fld textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 8px; padding: .6rem .7rem; min-height: 44px } .fld textarea { resize: vertical }
-.fld input:focus, .fld textarea:focus { outline: 2px solid var(--acc); outline-offset: 0 } .fld input[aria-invalid=true] { border-color: var(--lava) }
-.chk { display: flex; gap: .6rem; align-items: center; min-height: 44px; font-size: 14px } .chk input { width: 18px; height: 18px }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem } .col { display: grid; gap: .8rem; align-content: start; border: 0; padding: 0; margin: 0; min-width: 0 } 
+.fld { display: grid; gap: .4rem; min-width: 0 }
+.lb { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font: 600 12px var(--sans); letter-spacing: .02em; color: var(--ink) }
+.pill { font: 500 11px/1 var(--sans); font-style: normal; color: var(--mut); background: color-mix(in srgb, var(--ink) 8%, transparent); padding: .3rem .55rem; border-radius: 99px; font-variant-numeric: tabular-nums } .pill.hi { color: #fff; background: var(--acc) }
+.fld input, .fld textarea { width: 100%; box-sizing: border-box; font: 400 15px/1.4 var(--sans); color: var(--ink); background: color-mix(in srgb, var(--ink) 4%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 14px; padding: .75rem .95rem; min-height: 48px; transition: border-color .15s, box-shadow .15s, background .15s } .fld textarea { resize: vertical; min-height: 110px }
+.fld input::placeholder, .fld textarea::placeholder { color: color-mix(in srgb, var(--ink) 38%, transparent) }
+.fld input:hover, .fld textarea:hover { border-color: color-mix(in srgb, var(--ink) 32%, transparent) }
+.fld input:focus, .fld textarea:focus { outline: 0; border-color: var(--acc); background: var(--surface); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent) } .fld input[aria-invalid=true] { border-color: var(--lava) }
+.sec { display: grid; gap: 1rem; padding: 1.1rem; border: 1px solid var(--hair); border-radius: 20px; background: color-mix(in srgb, var(--surface) 70%, transparent); min-width: 0 }
+.sh { margin: 0; display: flex; align-items: center; gap: .6rem; font: 700 12px var(--sans); letter-spacing: .1em; text-transform: uppercase } .sh b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--acc); color: #fff; font-size: 11px }
+.lang { padding: 0; margin: 0 0 .1rem; font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--acc-t) }
+.sw { position: relative; display: flex; gap: .8rem; align-items: center; min-height: 48px; font-size: 14px; cursor: pointer } .sw input { position: absolute; opacity: 0; width: 44px; height: 26px; margin: 0; cursor: pointer }
+.trk { flex: none; width: 44px; height: 26px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 22%, transparent); position: relative; transition: background .2s } .trk::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); transition: transform .2s }
+.sw input:checked + .trk { background: var(--acc) } .sw input:checked + .trk::after { transform: translateX(18px) } .sw input:focus-visible + .trk { box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 30%, transparent) }
 .two { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: end }
-.pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .5rem; padding: 2px }
-.pk { display: grid; gap: .25rem; padding: 3px; border: 2px solid transparent; border-radius: 10px; background: none; color: var(--mut); cursor: pointer; font-size: 9px } .pk .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center }
-.pk-i { display: block; aspect-ratio: 4 / 3; border-radius: 7px; background: #222 center / cover } .pk.on { border-color: var(--acc); color: var(--ink) } .pk:focus-visible { outline: 2px solid var(--acc) }
+.pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); gap: .6rem }
+.pk { position: relative; display: grid; gap: .3rem; padding: 4px; border: 2px solid transparent; border-radius: 16px; background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--mut); cursor: pointer; font-size: 10px; transition: border-color .15s, transform .15s } .pk:hover { transform: translateY(-2px) } .pk .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; padding-bottom: 2px }
+.pk-i { display: block; aspect-ratio: 4 / 3; border-radius: 12px; background: #222 center / cover } .pk.on { border-color: var(--acc); color: var(--ink); background: color-mix(in srgb, var(--acc) 14%, transparent) } .pk.on::after { content: '✓'; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--acc); color: #fff; font-size: 12px } .pk:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px }
 .dr-f { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .9rem 1.4rem; border-top: 1px solid var(--hair); background: var(--bg) } .sp { flex: 1 } .dirty { color: var(--lava) }
 .danger { color: var(--lava); border-color: var(--lava) }
 .cf { position: absolute; inset: auto 1.4rem 5rem 1.4rem; background: var(--ink); color: var(--bg); padding: 1rem 1.2rem; border-radius: 12px; display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,.4) } .cf p { margin: 0 } .cf .btn.line { color: var(--bg); border-color: var(--bg) } .danger-s { background: var(--acc); border-color: var(--acc); color: #fff }
 @media (max-width: 860px) {
   .dr-b { grid-template-columns: 1fr; padding: 1rem } .pv-col { position: static } .cols { grid-template-columns: 1fr } .dr-h, .dr-f { padding-inline: 1rem } .cf { inset-inline: 1rem }
-  .two { grid-template-columns: 1fr } .dr { width: 100% }
+  .two { grid-template-columns: 1fr } .dr { width: 100%; border-radius: 22px 22px 0 0 } .sec { padding: .9rem; border-radius: 18px }
 }
 </style>

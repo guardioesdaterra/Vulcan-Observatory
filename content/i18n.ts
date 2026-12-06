@@ -620,6 +620,8 @@ export const EN: Record<string, string> = {
  "escolher": "choose",
  "abrir em nova aba": "open in a new tab",
  "Rótulo": "Label",
+ "Publicação": "Publishing",
+ "Texto do botão": "Button text",
  "Título": "Title",
  "Texto": "Text",
  "Botão": "Button",
