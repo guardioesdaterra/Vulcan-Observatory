@@ -1,6 +1,6 @@
 <template>
   <header class="hdr">
-    <NuxtLink to="/" class="logo" data-cursor="início">{{ t('Vulcão') }}<sup style="font-size:.5em">®</sup></NuxtLink>
+    <NuxtLink to="/" class="logo" data-cursor="início">{{ t('Vulcão') }}®</NuxtLink>
     <nav class="nav mono">
       <NuxtLink to="/mapa">{{ t('Mapa') }}</NuxtLink><NuxtLink to="/explorar">{{ t('Explorar') }}</NuxtLink><NuxtLink to="/fontes">{{ t('Fontes') }}</NuxtLink><NuxtLink to="/sobre">{{ t('Sobre') }}</NuxtLink>
       <a :href="legacy" class="orig" data-cursor="html">{{ t('Original') }} ↗</a>
@@ -19,12 +19,13 @@
 import type { ThemeChoice } from '~/composables/useTheme'
 const { choice } = useTheme()
 const { t, locale, setLocale } = useLocale()
-// The original single-page site, kept intact in /legacy.
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
-const opts: { v: ThemeChoice; l: string }[] = [{ v: 'light', l: 'Claro' }, { v: 'dark', l: 'Escuro' }, { v: 'auto', l: 'Auto' }]
+const opts: { v: ThemeChoice; l: string }[] = [{ v: 'light', l: 'Claro' }, { v: 'dark', l: 'Escuro' }]
 </script>
 
 <style scoped>
-.orig { border:1.5px solid currentColor; border-radius:999px; padding:.25rem .8rem; text-decoration:none; pointer-events:auto }
+.orig { border:1px solid currentColor; border-radius:999px; padding:.3rem .8rem; text-decoration:none }
 .orig:hover { background:#fff; color:#000 }
+.orig::after { display:none }
+@media (max-width:700px) { .orig { display:none } }
 </style>

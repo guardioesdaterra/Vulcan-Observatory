@@ -2,22 +2,22 @@
 const base = process.env.NUXT_APP_BASE_URL || '/Vulcan-Observatory/'
 
 // Applied before first paint: theme class (dark by default) and the "js" flag.
-const boot = `(function(){try{var t=localStorage.getItem('vo-theme');var d=t==='dark'||t===null||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);var c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d);c.add('js')}catch(e){}})()`
+const boot = `(function(){try{var t=localStorage.getItem('vo-theme');var d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);var c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d);c.add('js')}catch(e){}})()`
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-01',
   ssr: true,
   modules: ['@vueuse/nuxt'],
-  css: ['@fontsource-variable/space-grotesk', '@fontsource/anton', '@fontsource/silkscreen', '@fontsource/press-start-2p', '~/assets/css/main.css'],
+  css: ['@fontsource/instrument-serif/400.css', '@fontsource/instrument-serif/400-italic.css', '@fontsource-variable/inter-tight', '~/assets/css/main.css'],
   app: {
     baseURL: base,
     head: {
-      htmlAttrs: { lang: 'pt-BR', class: 'dark' },
+      htmlAttrs: { lang: 'pt-BR', class: 'light' },
       title: 'Observatório Vulcão · Planalto Alcalino',
       meta: [
         { name: 'description', content: 'O vulcão que ainda fala: mapa vivo, território, pessoas e água do Planalto Alcalino (Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiura de Minas).' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#0a0a0a' },
+        { name: 'theme-color', content: '#efeae2' },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }],
       script: [{ innerHTML: boot, tagPriority: 'critical' }],

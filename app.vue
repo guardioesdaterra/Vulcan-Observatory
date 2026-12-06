@@ -1,6 +1,5 @@
 <template>
   <div class="app">
-    <Preloader />
     <div ref="curtain" class="curtain" />
     <Cursor />
     <SiteHeader />
