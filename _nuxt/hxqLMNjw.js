@@ -1,0 +1,1 @@
+import{_ as o}from"./DQBkYu9j.js";import{f as t,g as s,u as _,o as c,c as n,b as p,_ as r}from"./DaaUy7YE.js";const m={class:"mapa"},f=t({__name:"mapa",setup(u){const{t:a}=s();return _({title:()=>a("Mapa")+" · Vulcan Observatory"}),(l,d)=>{const e=o;return c(),n("main",m,[p(e,{eager:""})])}}}),g=r(f,[["__scopeId","data-v-e4af420f"]]);export{g as default};
