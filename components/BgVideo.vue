@@ -4,6 +4,11 @@
     <video v-if="enabled" ref="vid" class="bgv-v" :class="{ on: ready }" muted loop playsinline preload="none" :poster="poster" @playing="ready = true" @error="enabled = false" @timeupdate="clamp" @ended="restart" @pause="onPause" />
     <div class="bgv-scrim" />
   </div>
+  <div v-if="bubble" class="bgv-rail" aria-hidden="true">
+    <div class="bgv-bub" :class="['sh-' + shape, side]" :style="{ '--bd': (idx % 5) * -3 + 'rem' }">
+      <canvas ref="cv" width="560" height="560" />
+    </div>
+  </div>
 </template>
 
 <script lang="ts">
@@ -24,7 +29,7 @@ export const waitGate = () => gate ||= new Promise<void>((res) => {
 <script setup lang="ts">
 // Full-bleed background clip behind a section. Muted, looped over its first `limit` seconds so the download stays bounded,
 // started only when the section is near the viewport and paused when it leaves. Poster only for reduced motion / data saver / errors.
-const props = withDefaults(defineProps<{ clip: string; bg: string; poster?: string; limit?: number }>(), { limit: 45 })
+const props = withDefaults(defineProps<{ clip: string; bg: string; poster?: string; limit?: number; bubble?: boolean }>(), { limit: 45, bubble: true })
 const { t } = useLocale()
 // Clips are not in the repo: the Cloudflare mirror serves them at /media/doc. GitHub Pages (a sub-path) has no copy, so it points at the mirror.
 const clipUrl = (name: string) => (location.pathname.startsWith('/Vulcan-Observatory/') ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '') + `/media/doc/${name}.mp4`
@@ -32,6 +37,14 @@ const img = useImg()
 const poster = computed(() => img(props.poster || 'sc-' + props.clip.replace('scene-', '')))
 const box = ref<HTMLElement>(), vid = ref<HTMLVideoElement | null>(null)
 const enabled = ref(false), ready = ref(false)
+// Floating "bubble": the same clip drawn on a canvas in a soft shape, so the film can be watched clearly while the section background stays blurred.
+// No extra download (it paints frames of the background video). Shape and side follow the clip number.
+const cv = ref<HTMLCanvasElement | null>(null)
+const idx = computed(() => parseInt(props.clip.replace(/\D/g, '') || '0', 10))
+const SHAPES = ['blob', 'circle', 'arch', 'leaf', 'pill']
+const shape = computed(() => SHAPES[idx.value % SHAPES.length])
+const side = computed(() => (idx.value % 2 ? 'sd-r' : 'sd-l'))
+
 const { on: soundOn, ratios, report, forget, target, register } = useBgAudio()
 let inView = false, withAudio = false, cur = 0, raf = 0
 // Sound: after the user turns it on, every visible clip gets its own volume (crossfade by how much of it is on screen).
@@ -68,7 +81,29 @@ const restart = () => { const v = vid.value; if (v) { v.currentTime = 0; if (inV
 const clamp = () => { const v = vid.value; if (v && v.currentTime >= props.limit - 0.05) v.currentTime = 0 }
 let io: IntersectionObserver | undefined, io2: IntersectionObserver | undefined
 onMounted(() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const paint = (src: CanvasImageSource, w: number, h: number) => {
+    const c = cv.value, g = c?.getContext('2d'); if (!c || !g || !w || !h) return
+    const r = Math.max(c.width / w, c.height / h), dw = w * r, dh = h * r
+    g.drawImage(src, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh)
+  }
+  const pimg = new Image(); pimg.crossOrigin = 'anonymous'
+  pimg.onload = () => { if (!ready.value) paint(pimg, pimg.naturalWidth, pimg.naturalHeight) }
+  pimg.src = poster.value
+  let last = 0, vis = false, rid = 0
+  const draw = (): void => {
+    rid = 0
+    const v = vid.value
+    if (!vis) return
+    if (v && ready.value && !v.paused && v.readyState >= 2) { const n = performance.now(); if (n - last > 40) { last = n; try { paint(v, v.videoWidth, v.videoHeight) } catch {} } }
+    rid = requestAnimationFrame(draw)
+  }
+  if (cv.value && !reduce) {
+    const bio = new IntersectionObserver((es) => { vis = !!es[0]?.isIntersecting; if (vis && !rid) rid = requestAnimationFrame(draw) }, { rootMargin: '10% 0px' })
+    bio.observe(cv.value)
+    onBeforeUnmount(() => { bio.disconnect(); cancelAnimationFrame(rid) })
+  }
+  if (reduce) return
   const c = (navigator as any).connection
   if (c?.saveData) return
   io = new IntersectionObserver(async (es) => {
@@ -92,4 +127,20 @@ onBeforeUnmount(() => { cancelAnimationFrame(raf); io?.disconnect(); io2?.discon
 .bgv { position:absolute; inset:0; z-index:0; overflow:hidden; background:#000; pointer-events:none }
 .bgv-p, .bgv-v { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
 .bgv-v { opacity:0; transition:opacity 1s } .bgv-v.on { opacity:1 }
+.bgv-rail { position:absolute; inset:0; z-index:0; overflow:clip; pointer-events:none }
+.bgv-bub { position:sticky; top:calc(50vh - var(--bs) / 2); --bs:clamp(190px, 26vw, 400px); width:var(--bs); height:var(--bs); margin-top:12vh; overflow:hidden; border:1px solid rgba(239,234,226,.35); box-shadow:0 24px 70px rgba(0,0,0,.45), 0 0 0 6px rgba(255,255,255,.06); background:#000; animation:bubF 9s ease-in-out infinite alternate, bubM 14s ease-in-out infinite alternate }
+.bgv-bub canvas { display:block; width:100%; height:100%; filter:saturate(1.08) }
+.bgv-bub::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 50% 40%, transparent 55%, rgba(0,0,0,.28)); pointer-events:none }
+.sd-l { margin-left:max(1.2rem, 3vw) } .sd-r { margin-left:auto; margin-right:max(1.2rem, 3vw) }
+.sh-blob { border-radius:58% 42% 37% 63% / 52% 38% 62% 48% }
+.sh-circle { border-radius:50% }
+.sh-arch { border-radius:50% 50% 14% 14% / 62% 62% 14% 14% }
+.sh-leaf { border-radius:0 72% 0 72% }
+.sh-pill { border-radius:999px; width:calc(var(--bs) * .72); height:calc(var(--bs) * 1.15) }
+@keyframes bubF { from { translate:0 -10px } to { translate:0 12px } }
+@keyframes bubM { from { rotate:-2deg } to { rotate:2.5deg } }
+.sh-blob { animation:bubF 9s ease-in-out infinite alternate, bubB 12s ease-in-out infinite alternate }
+@keyframes bubB { 50% { border-radius:40% 60% 55% 45% / 45% 55% 45% 55% } to { border-radius:62% 38% 44% 56% / 38% 60% 40% 62% } }
+@media (max-width:800px) { .bgv-rail { z-index:2 } .bgv-bub { --bs:128px; top:calc(100svh - 300px); margin-top:0; opacity:.96; box-shadow:0 10px 30px rgba(0,0,0,.5) } .sd-l, .sd-r { margin-left:12px; margin-right:0 } .sh-pill { width:92px; height:140px } }
+@media (prefers-reduced-motion:reduce) { .bgv-bub { animation:none } }
 </style>
