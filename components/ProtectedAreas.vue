@@ -4,11 +4,11 @@ const { locale } = useLocale()
 const base = useRuntimeConfig().app.baseURL
 const en = computed(() => locale.value === 'en')
 const doc = ref<any>(null)
-const st = ref<'all' | 'registered' | 'process' | 'proposed'>('all')
+const st = ref<'all' | 'registered' | 'process' | 'proposed' | 'related'>('all')
 const city = ref('')
 onMounted(async () => { doc.value = await fetch(base + 'data/explorar/unidades-status.json').then((r) => r.json()).catch(() => null) })
 const L: Record<string, [string, string]> = {
-  all: ['Todas', 'All'], registered: ['Registradas', 'Registered'], process: ['Em processo', 'In process'], proposed: ['Propostas ou recomendadas', 'Proposed or recommended'],
+  all: ['Todas', 'All'], registered: ['Registradas', 'Registered'], process: ['Em processo', 'In process'], proposed: ['Propostas ou recomendadas', 'Proposed or recommended'], related: ['Relacionadas (não são UC)', 'Related (not conservation units)'],
   city: ['Município', 'Municipality'], allc: ['Todos', 'All'], legal: ['Base legal', 'Legal basis'], date: ['Data', 'Date'], src: ['Fontes', 'Sources'], none: ['Nada com este filtro.', 'Nothing matches this filter.'],
   area: ['Área', 'Area'], loading: ['Carregando…', 'Loading…'], err: ['Dado indisponível no momento. Tente recarregar a página.', 'Data unavailable right now. Try reloading the page.'], undated: ['sem data', 'no date'], attr: ['Origem', 'Origin'], sug: ['Sugerir área ou fonte', 'Suggest an area or source'],
 }
@@ -25,7 +25,7 @@ const ha = (n: number) => n.toLocaleString(en.value ? 'en-GB' : 'pt-BR') + ' ha'
 <template>
   <div class="pa" v-if="doc">
     <div class="pa-bar" role="group" :aria-label="l('all')">
-      <button v-for="s in ['all', 'registered', 'process', 'proposed']" :key="s" type="button" class="pa-chip mono" :class="[s, { on: st === s }]" :aria-pressed="st === s" @click="st = s as any">{{ l(s) }} <b>{{ count(s) }}</b></button>
+      <button v-for="s in ['all', 'registered', 'process', 'proposed', 'related']" :key="s" type="button" class="pa-chip mono" :class="[s, { on: st === s }]" :aria-pressed="st === s" @click="st = s as any">{{ l(s) }} <b>{{ count(s) }}</b></button>
       <label class="pa-sel mono">{{ l('city') }}
         <select v-model="city"><option value="">{{ l('allc') }}</option><option v-for="c in cities" :key="c" :value="c">{{ c }}</option></select>
       </label>
@@ -56,7 +56,7 @@ const ha = (n: number) => n.toLocaleString(en.value ? 'en-GB' : 'pt-BR') + ' ha'
 .pa-list li { padding:1.2rem 0; border-top:1px solid var(--hair); display:grid; gap:.45rem; max-width:80ch } .pa-list li p { margin:0 } .pa-list h3 { font-size:clamp(1.3rem,2.6vw,1.9rem); font-weight:400; margin:0; line-height:1.15 }
 .pa-head { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; font-size:.72rem }
 .pa-badge { padding:.15rem .6rem; border-radius:99px; border:1px solid var(--hair); font-size:.68rem; letter-spacing:.05em; text-transform:uppercase }
-.pa-badge.registered { border-color:var(--acc); color:var(--acc-t) } .pa-badge.process { border-style:dashed; border-color:var(--acc) } .pa-badge.proposed { border-style:dotted; border-color:var(--mut); color:var(--mut) }
+.pa-badge.registered { border-color:var(--acc); color:var(--acc-t) } .pa-badge.process { border-style:dashed; border-color:var(--acc) } .pa-badge.related { border-color:var(--hair); color:var(--mut) } .pa-badge.proposed { border-style:dotted; border-color:var(--mut); color:var(--mut) }
 .pa-meta, .pa-attr, .pa-src { font-size:.78rem } .pa-attr { color:var(--mut) }
 .pa-src a { display:inline-flex; align-items:center; min-height:44px; margin-right:.9rem; color:var(--acc-t); overflow-wrap:anywhere }
 .pa-note { font-size:.75rem; max-width:70ch }

@@ -1,8 +1,8 @@
 {
  "generated_at": "2026-12-06",
  "note": {
-  "pt": "Curadoria manual com fontes lidas em 06/12/2026. Faltam ainda consultas ao IEF-MG e a atos municipais de Andradas, Santa Rita de Caldas e Ibitiúra de Minas, onde não achamos unidade registrada.",
-  "en": "Manual curation from sources read on 6 Dec 2026. Still to check: IEF-MG and municipal acts in Andradas, Santa Rita de Caldas and Ibitiúra de Minas, where we found no registered unit."
+  "pt": "Curadoria manual com fontes lidas em 06/12/2026. Em Santa Rita de Caldas e Ibitiúra de Minas não achamos unidade de conservação registrada nas fontes consultadas, e as buscas nos sites das prefeituras e câmaras não trouxeram lei de criação. Isso não prova que não exista. IEF-MG e CNUC: o CNUC está listado abaixo, o acervo do IDE-Sisema não foi consultado por camada.",
+  "en": "Manual curation from sources read on 6 Dec 2026. In Santa Rita de Caldas and Ibitiúra de Minas we found no registered conservation unit in the sources consulted, and searches of city hall and council sites returned no creating law. That does not prove none exists. IEF-MG and CNUC: CNUC is listed below, the IDE-Sisema layers were not queried."
  },
  "items": [
   {
@@ -59,8 +59,8 @@
     "en": "Municipal law no. 4,197, 19 May 1988"
    },
    "text": {
-    "pt": "253 ha segundo a Prefeitura. A Prefeitura (Of. 146/2025 da SEMMAS) informa que o Plano de Manejo foi aprovado por portaria de 2012. Em ofício de 09/05/2025, a Fundação Jardim Botânico diz não ter registro de ações do plano implementadas nem de verba alocada em 2024 e 2025. A zona de amortecimento foi criada pelo Decreto municipal nº 9.586 (a data não consta no trecho que lemos).",
-    "en": "253 ha according to the City Hall. The City (SEMMAS letter 146/2025) says the Management Plan was approved by a 2012 ordinance. In a letter dated 9 May 2025 the Botanical Garden Foundation says it has no record of plan actions carried out and no budget allotted in 2024 and 2025. The buffer zone was created by municipal decree no. 9,586 (the date is not in the excerpt we read)."
+    "pt": "253 ha segundo a Prefeitura. A Prefeitura (Of. 146/2025 da SEMMAS) informa que o Plano de Manejo foi aprovado por portaria de 2012. Em ofício de 09/05/2025, a Fundação Jardim Botânico diz não ter registro de ações do plano implementadas nem de verba alocada em 2024 e 2025. A zona de amortecimento foi criada pelo Decreto municipal nº 9.586 (a data não consta no trecho que lemos). Em 20/02/2026 a Prefeitura pediu ao IEF o cadastro do parque no IDE-Sisema, e em 13/05/2026 verificou que o cadastro estava efetivado (Of. 227/2026 da SEMMAS).",
+    "en": "253 ha according to the City Hall. The City (SEMMAS letter 146/2025) says the Management Plan was approved by a 2012 ordinance. In a letter dated 9 May 2025 the Botanical Garden Foundation says it has no record of plan actions carried out and no budget allotted in 2024 and 2025. The buffer zone was created by municipal decree no. 9,586 (the date is not in the excerpt we read). On 20 Feb 2026 the City asked IEF to register the park in IDE-Sisema, and on 13 May 2026 it confirmed the registration was done (SEMMAS letter 227/2026)."
    },
    "sources": [
     {
@@ -78,6 +78,10 @@
     {
      "label": "Decreto 9.586 (zona de amortecimento)",
      "url": "http://siave.pocosdecaldas.mg.leg.br/Documentos/Arquivo/197531"
+    },
+    {
+     "label": "Of. 227/2026 SEMMAS (cadastro IDE-Sisema)",
+     "url": "http://siave.pocosdecaldas.mg.leg.br/arquivo?Id=318872"
     }
    ]
   },
@@ -266,6 +270,171 @@
     {
      "label": "Fundação Florestal: Parque Estadual Águas da Prata",
      "url": "https://fflorestal.sp.gov.br/criacao-e-ampliacao-de-unidades-de-conservacao/criacao-do-parque-estadual-aguas-da-prata/"
+    }
+   ]
+  },
+  {
+   "id": "serra-do-caracol",
+   "status": "related",
+   "name": "Conjunto Paisagístico da Serra do Caracol",
+   "sphere": "Municipal (Andradas)",
+   "category": "Tombamento municipal (patrimônio, não é unidade de conservação)",
+   "cities": [
+    "Andradas"
+   ],
+   "date": "2020-11-30",
+   "legal": {
+    "pt": "Decreto municipal nº 2.319, de 30/11/2020",
+    "en": "Municipal decree no. 2,319, 30 Nov 2020"
+   },
+   "text": {
+    "pt": "Bem tombado como conjunto paisagístico natural. A página Loci Andradas informa que o dossiê foi enviado ao IEPHA/MG em 2020. É proteção de patrimônio, não cria uma unidade de conservação.",
+    "en": "Listed as a natural landscape ensemble. The Loci Andradas page says the dossier was sent to IEPHA/MG in 2020. It is heritage protection and does not create a conservation unit."
+   },
+   "sources": [
+    {
+     "label": "Loci Andradas: bens tombados",
+     "url": "https://andradas.loci.net.br/bens-tombados/"
+    }
+   ]
+  },
+  {
+   "id": "cachoeirinha-ibitiura",
+   "status": "related",
+   "name": "Cachoeirinha e Complexo de Cachoeiras (Ibitiúra de Minas)",
+   "sphere": "Municipal",
+   "category": "Inventário do patrimônio cultural (não é proteção legal de área)",
+   "cities": [
+    "Ibitiúra de Minas"
+   ],
+   "date": "2025-12-12",
+   "legal": {
+    "pt": "Inventário do Patrimônio Cultural 2025, divulgado em 12/12/2025",
+    "en": "2025 Cultural Heritage Inventory, announced 12 Dec 2025"
+   },
+   "text": {
+    "pt": "A Prefeitura informa que o local foi incluído no inventário, junto com a Paisagem Cultural Cafeeira. Inventariar um bem é um registro. Não criamos aqui a ideia de que a área seja protegida por unidade de conservação.",
+    "en": "The City says the site was added to the inventory, along with the Coffee Cultural Landscape. Inventorying is a record, not a conservation unit. We do not imply the area has unit-level protection."
+   },
+   "sources": [
+    {
+     "label": "Prefeitura de Ibitiúra de Minas, 12/12/2025",
+     "url": "https://www.ibitiurademinas.mg.gov.br/public/noticia/2897/ibitiura-de-minas-conclui-inventario-do-patrimonio-cultural-e-destaca-bens-historicos-naturais-e-religiosos-do-municipio/"
+    }
+   ]
+  },
+  {
+   "id": "nascentes-pocos",
+   "status": "process",
+   "name": "Plano de proteção de nascentes e novo Código Ambiental (Poços de Caldas)",
+   "sphere": "Municipal",
+   "category": "Nascentes e APPs",
+   "cities": [
+    "Poços de Caldas"
+   ],
+   "date": "2026-06-08",
+   "legal": {
+    "pt": "Of. 204/2026 da SEMMAS, 08/06/2026, e Edital de Convocação para Termo de Cooperação nº 001/2025, 10/11/2025",
+    "en": "SEMMAS letter 204/2026, 8 Jun 2026, and Call for Cooperation Agreement no. 001/2025, 10 Nov 2025"
+   },
+   "text": {
+    "pt": "Segundo a Prefeitura, em jun/2026: o plano estratégico de proteção e recuperação de nascentes estava em elaboração, a proteção de nascentes estava prevista no Novo Código Ambiental Municipal em revisão final (previsão de envio à Câmara até set/2026) e o levantamento oficial de nascentes avançava aos poucos com a Fundação Jardim Botânico, começando pelas áreas verdes. Não confirmamos se o código foi enviado depois disso.",
+    "en": "According to the City, in June 2026: the strategic plan to protect and restore springs was being drafted, spring protection was part of the New Municipal Environmental Code in final review (expected to reach the council by Sept 2026), and the official spring survey was advancing gradually with the Botanical Garden Foundation, starting with green areas. We did not confirm whether the code was sent afterwards."
+   },
+   "sources": [
+    {
+     "label": "Of. 204/2026 SEMMAS",
+     "url": "https://siave.pocosdecaldas.mg.leg.br/arquivo?Id=317045"
+    }
+   ]
+  },
+  {
+   "id": "minas-com-vida-caldas",
+   "status": "related",
+   "name": "Minas com Vida: pagamento por serviços ambientais (Caldas)",
+   "sphere": "Municipal",
+   "category": "Programa de nascentes e mananciais",
+   "cities": [
+    "Caldas"
+   ],
+   "date": "2018-03-20",
+   "legal": {
+    "pt": "Projeto sancionado pela Prefeitura de Caldas, março de 2018",
+    "en": "Bill signed by Caldas City Hall, March 2018"
+   },
+   "text": {
+    "pt": "Programa de pagamento por serviços ambientais a produtores que conservam mananciais, parte do Plano Conservador da Mantiqueira. A Prefeitura informou em 07/03/2025 que 19 produtores recebiam o pagamento e que a equipe mapeia mananciais e cerca nascentes.",
+    "en": "Payment-for-environmental-services programme for farmers who protect water sources, part of the Conservador da Mantiqueira plan. The City said on 7 Mar 2025 that 19 farmers were being paid and that its team maps water sources and fences springs."
+   },
+   "sources": [
+    {
+     "label": "Prefeitura de Caldas, 07/03/2025",
+     "url": "https://caldas.mg.gov.br/caldas-se-destaca-pela-preservacao-dos-mananciais-e-incentiva-produtores-rurais-com-pagamento-por-servicos-ambientais-psa/"
+    },
+    {
+     "label": "Poços Já, 20/03/2018",
+     "url": "https://pocosja.com.br/noticia/cidade/2018/03/20/caldas-sanciona-projeto-minas-com-vida/"
+    }
+   ]
+  },
+  {
+   "id": "conservador-mantiqueira",
+   "status": "related",
+   "name": "Conservador da Mantiqueira: Andradas Amiga das Águas e Santa Rita de Caldas",
+   "sphere": "Municipal, consórcio regional",
+   "category": "Programa de nascentes e mananciais",
+   "cities": [
+    "Andradas",
+    "Santa Rita de Caldas"
+   ],
+   "date": "2021-02-03",
+   "legal": {
+    "pt": "Plano Conservador da Mantiqueira. Reunião em Santa Rita de Caldas em 03/02/2021",
+    "en": "Conservador da Mantiqueira plan. Meeting in Santa Rita de Caldas on 3 Feb 2021"
+   },
+   "text": {
+    "pt": "Em 03/02/2021 a Prefeitura de Andradas participou da reunião do projeto em Santa Rita de Caldas. Em out/2021 o projeto local Andradas Amiga das Águas já visitava propriedades cadastradas, segundo a ANTV. Não achamos aqui números atuais de nascentes protegidas.",
+    "en": "On 3 Feb 2021 Andradas City Hall took part in the project meeting in Santa Rita de Caldas. In Oct 2021 the local project Andradas Amiga das Águas was already visiting registered properties, according to ANTV. We found no current counts of protected springs."
+   },
+   "sources": [
+    {
+     "label": "Prefeitura de Andradas",
+     "url": "https://www.andradas.mg.gov.br/noticia/2/prefeita-margot-pioli-participa-de-reuniao-do-projeto-conservador-de-aguas-da-mantiqueira/"
+    },
+    {
+     "label": "ANTV, 05/10/2021",
+     "url": "https://www.tvandradas.com.br/2021/10/05/produtores-rurais-participam-do-projeto-de-preservacao-das-nascentes-e-da-agua/"
+    }
+   ]
+  },
+  {
+   "id": "app-codigo-florestal",
+   "status": "related",
+   "name": "APPs de nascentes e rios (regra geral)",
+   "sphere": "Federal",
+   "category": "Área de Preservação Permanente",
+   "cities": [
+    "Águas da Prata",
+    "Andradas",
+    "Caldas",
+    "Ibitiúra de Minas",
+    "Poços de Caldas",
+    "Santa Rita de Caldas",
+    "São João da Boa Vista"
+   ],
+   "date": "2012-05-25",
+   "legal": {
+    "pt": "Lei federal nº 12.651/2012, art. 4º",
+    "en": "Federal law no. 12,651/2012, art. 4"
+   },
+   "text": {
+    "pt": "A lei define como APP, em zona rural ou urbana, o entorno de nascentes e olhos d'água perenes, com raio mínimo de 50 m, além de margens de rios. As APPs de cada propriedade são registradas no CAR. Não mostramos área em hectares porque não há polígono municipal aberto que possamos coletar com segurança.",
+    "en": "The law defines as APP, in rural or urban areas, the surroundings of perennial springs with a minimum radius of 50 m, plus river banks. Each property's APPs are recorded in the CAR. We show no hectares because there is no open municipal polygon we can collect safely."
+   },
+   "sources": [
+    {
+     "label": "Planalto: Lei 12.651/2012",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
     }
    ]
   }
