@@ -282,8 +282,8 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-facts { list-style:none; margin:1.6rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1.6rem 2rem }
 .mp-facts li { border-top:1px solid var(--hair); padding-top:.8rem } .mp-facts b { font-size:clamp(2.2rem,4.5vw,3.4rem); font-weight:400; line-height:1; color:var(--acc-t); display:block } .mp-facts p { margin:.4rem 0 0; font-size:.92rem } .mp-facts a { color:var(--acc-t); font-size:.7rem }
 .mp-list { list-style:none; margin:1rem 0; padding:0; display:grid; gap:0; max-width:80ch }
-.mp-list li { display:grid; gap:.2rem; padding:.8rem 0; border-top:1px solid var(--hair) }
-.mp-list a { color:var(--ink); text-underline-offset:3px; min-height:24px } .mp-list a:hover { color:var(--acc-t) }
+.mp-list li { display:grid; gap:.1rem; padding:.35rem 0; border-top:1px solid var(--hair) }
+.mp-list a { color:var(--ink); text-underline-offset:3px; display:inline-block; padding:.5rem 0; justify-self:start } .mp-list a:hover { color:var(--acc-t) }
 .mp-sub { font-size:.85rem; color:var(--mut) } .mut { color:var(--mut) } .mp-list .mono, .mp-photos .mono { font-size:.7rem }
 .mp-photos { list-style:none; margin:1rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr)); gap:1rem }
 .mp-photos li { display:grid; gap:.4rem; align-content:start } .mp-photos img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); display:block; background:var(--surface) }

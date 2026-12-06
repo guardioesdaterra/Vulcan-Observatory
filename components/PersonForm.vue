@@ -87,6 +87,6 @@ onMounted(async () => {
 .fld input:focus, .fld select:focus, .fld textarea:focus { outline: 2px solid var(--accent-2); outline-offset: 0 }
 .chk { display: flex; gap: .6rem; align-items: flex-start; font-size: 14px } .chk input { margin-top: .25rem; width: 18px; height: 18px }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0 }
-.warn { color: var(--lava) } .ok-t { color: var(--accent-2) }
+.warn { color: var(--acc-t) } .ok-t { color: var(--accent-2) }
 .okbox { display: grid; gap: 1rem; justify-items: start }
 </style>

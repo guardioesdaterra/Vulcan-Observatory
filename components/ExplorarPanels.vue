@@ -270,7 +270,7 @@ onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.va
 .xp-water { flex-direction:column; align-items:center; text-align:center; gap:.4rem } .xp-water b { font-size:2.6rem } .xp-water p { max-width:32ch }
 .xp-notes { padding-left:1rem; gap:1.1rem } .xp-notes li { line-height:1.55 } .xp-notes a { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; font-size:.7rem; letter-spacing:.04em; text-transform:uppercase }
 .xp-bars li { grid-template-columns:1fr auto; gap:.3rem .8rem } .xp-bars li .xp-bar { grid-column:1 / -1; grid-row:2 } .xp-bars li > b { grid-row:1; grid-column:2 }
-.xp-src, .xp-note { font-size:.8rem; line-height:1.5 } .xp-src a { display:inline-block; padding:.5rem 0 }
+.xp-src, .xp-note { font-size:.8rem; line-height:1.5 } .xp-src a { display:inline-block; padding:.8rem 0; line-height:1.4 }
 .xp-res figcaption { flex-direction:column; align-items:center; text-align:center; gap:.1rem }
 .xp-ax { font-size:.62rem }
 .xp-yr { gap:.12rem } .xp-ycol b { font-size:.52rem } .xp-ycol span { font-size:.55rem }
