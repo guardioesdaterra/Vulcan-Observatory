@@ -5,7 +5,7 @@ import { fetchText } from './lib.mjs'
 
 const BASE = 'https://guardioesdaterra.github.io/EG-Maps/data'
 // Full ANM register (all active processes in the bbox, REE flag) written daily by the EG-Maps anm-sync action. ANM_BASE overrides the location.
-const ANM_BASE = process.env.ANM_BASE || 'https://raw.githubusercontent.com/guardioesdaterra/EG-Maps/feat/anm-region-register/public/data/rare-earth/pococaldas'
+const ANM_BASE = process.env.ANM_BASE || 'https://guardioesdaterra.github.io/EG-Maps/data/rare-earth/pococaldas'
 const BBOX = { w: -47.1, e: -46.1, s: -22.4, n: -21.6 }
 const inBox = (lon, lat) => lon >= BBOX.w && lon <= BBOX.e && lat >= BBOX.s && lat <= BBOX.n
 const r4 = (x) => Math.round(x * 1e4) / 1e4
