@@ -6,11 +6,12 @@
       <template v-else><path d="M16 9.5l5 5M21 9.5l-5 5" /></template>
     </svg>
   </button>
+  <button v-if="show && on" class="snd cc" :class="{ on: cc }" type="button" :aria-pressed="cc" :aria-label="cc ? t(`Ocultar legendas`) : t(`Mostrar legendas`)" @click="cc = !cc"><span aria-hidden="true">CC</span></button>
 </template>
 
 <script setup lang="ts">
 const { t } = useLocale()
-const { on, active } = useBgAudio()
+const { on, cc, active } = useBgAudio()
 const show = computed(() => !!active.value)
 </script>
 
@@ -21,5 +22,7 @@ const show = computed(() => !!active.value)
 .snd:hover { transform:scale(1.06) }
 .snd.on { background:var(--acc); border-color:var(--acc) }
 .snd:focus-visible { outline:2px solid #fff; outline-offset:3px }
+.snd.cc { left:72px; font:700 13px var(--sans); letter-spacing:.04em } .snd.cc:not(.on) { background:rgba(12,10,8,.62) }
+@media (max-width:800px) { .snd.cc { left:68px } }
 @media (max-width:800px) { .snd { left:12px; bottom:12px } }
 </style>

@@ -6,12 +6,10 @@
   </div>
 </template>
 
-<script setup lang="ts">
-// Full-bleed background clip behind a section. Muted, looped over its first `limit` seconds so the download stays bounded,
-// started only when the section is near the viewport and paused when it leaves. Poster only for reduced motion / data saver / errors.
+<script lang="ts">
 // Network gate: no clip bytes before the page is idle (desktop) or the first touch/scroll/key (phones), so the hero and LCP get the bandwidth.
 let gate: Promise<void> | undefined
-const waitGate = () => gate ||= new Promise<void>((res) => {
+export const waitGate = () => gate ||= new Promise<void>((res) => {
   const mobile = matchMedia('(max-width: 800px), (pointer: coarse)').matches
   const idle = () => (window as any).requestIdleCallback ? (window as any).requestIdleCallback(() => res(), { timeout: 4000 }) : setTimeout(res, 2500)
   const after = () => document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true })
@@ -21,29 +19,44 @@ const waitGate = () => gate ||= new Promise<void>((res) => {
   evs.forEach((e) => addEventListener(e, go, { passive: true, once: true }))
   setTimeout(go, 12000)
 })
+</script>
+
+<script setup lang="ts">
+// Full-bleed background clip behind a section. Muted, looped over its first `limit` seconds so the download stays bounded,
+// started only when the section is near the viewport and paused when it leaves. Poster only for reduced motion / data saver / errors.
 const props = withDefaults(defineProps<{ clip: string; bg: string; poster?: string; limit?: number }>(), { limit: 45 })
 const { t } = useLocale()
 const img = useImg()
 const poster = computed(() => img(props.poster || 'sc-' + props.clip.replace('scene-', '')))
 const box = ref<HTMLElement>(), vid = ref<HTMLVideoElement>()
 const enabled = ref(false), ready = ref(false)
-const { on: soundOn, active, report, forget } = useBgAudio()
-let inView = false, withAudio = false
-// Sound: only the most visible clip, only after the user turned it on. First time, swap to the -a file (same clip with AAC audio) at the same position.
-const applySound = () => {
+const { on: soundOn, ratios, report, forget, target, register } = useBgAudio()
+let inView = false, withAudio = false, cur = 0, raf = 0
+// Sound: after the user turns it on, every visible clip gets its own volume (crossfade by how much of it is on screen).
+// First time a clip needs sound it swaps to the -a file (same clip with AAC audio) at the same position.
+const ensureAudio = () => {
   const v = vid.value
-  if (!v) return
-  const want = soundOn.value && active.value === props.bg
-  if (!want) { v.muted = true; return }
-  const go = () => { v.muted = false; v.volume = 1; if (inView) v.play().catch(() => { v.muted = true; soundOn.value = false }) }
-  if (withAudio) return go()
+  if (!v || withAudio) return
   withAudio = true
   const t0 = v.currentTime
   v.src = `/media/doc/${props.bg}-a.mp4`
-  v.addEventListener('loadedmetadata', () => { try { v.currentTime = t0 } catch {} go() }, { once: true })
+  v.addEventListener('loadedmetadata', () => { try { v.currentTime = t0 } catch {} if (inView) v.play().catch(() => {}) }, { once: true })
   v.load()
 }
-watch([soundOn, active], applySound)
+const step = () => {
+  raf = 0
+  const v = vid.value
+  if (!v) return
+  const tgt = soundOn.value ? target(props.bg) : 0
+  if (tgt > 0.02) { ensureAudio(); if (v.muted && withAudio) v.muted = false }
+  cur += (tgt - cur) * 0.14
+  if (Math.abs(tgt - cur) < 0.01) cur = tgt
+  try { v.volume = Math.max(0, Math.min(1, cur)) } catch {}
+  if (cur === 0 && !v.muted) v.muted = true
+  if (cur !== tgt) raf = requestAnimationFrame(step)
+}
+const kick = () => { if (!raf) raf = requestAnimationFrame(step) }
+watch([soundOn, ratios], () => { if (!soundOn.value) { const v = vid.value; if (v) { v.muted = true; try { v.volume = 0 } catch {} } cur = 0 } else kick() }, { deep: false })
 const onPause = () => {}
 const clamp = () => { const v = vid.value; if (v && v.currentTime > props.limit) v.currentTime = 0 }
 let io: IntersectionObserver | undefined, io2: IntersectionObserver | undefined
@@ -54,18 +67,18 @@ onMounted(() => {
   io = new IntersectionObserver(async (es) => {
     const on = es[0]?.isIntersecting
     inView = !!on
-    if (on && !enabled.value && !vid.value) { await waitGate(); if (!inView || enabled.value) return; enabled.value = true; await nextTick(); if (vid.value) { vid.value.src = `/media/doc/${props.bg}.mp4`; vid.value.muted = true } }
+    if (on && !enabled.value && !vid.value) { await waitGate(); if (!inView || enabled.value) return; enabled.value = true; await nextTick(); if (vid.value) { vid.value.src = `/media/doc/${props.bg}.mp4`; vid.value.muted = true; register(props.bg, vid.value) } }
     const v = vid.value
     if (!v) return
     if (on) v.play().catch(() => {}); else v.pause()
-    applySound()
+    kick()
   }, { rootMargin: '25% 0px' })
   io.observe(box.value!)
   // visibility ratio decides which clip owns the sound
   io2 = new IntersectionObserver((es) => report(props.bg, es[0]?.intersectionRatio ?? 0), { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] })
   io2.observe(box.value!)
 })
-onBeforeUnmount(() => { io?.disconnect(); io2?.disconnect(); forget(props.bg); vid.value?.pause() })
+onBeforeUnmount(() => { cancelAnimationFrame(raf); io?.disconnect(); io2?.disconnect(); forget(props.bg); vid.value?.pause() })
 </script>
 
 <style scoped>
