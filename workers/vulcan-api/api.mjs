@@ -334,7 +334,7 @@ async function mirror(env, p) {
     return r.ok ? 'mirrored' : 'mirror_failed_' + r.status;
   }
   if (p.status !== 'approved') {
-    const r = await sb(env, 'vulcan_observatory?id=eq.' + esc(id), { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ status: 'hidden' }) });
+    const r = await sb(env, 'vulcan_observatory?id=eq.' + esc(id), { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ status: 'inactive' }) });
     return r.ok ? 'mirror_hidden' : 'mirror_failed_' + r.status;
   }
   return 'not_mirrored';
