@@ -5,7 +5,7 @@
  "ibge": 3129905,
  "lat": -22.0514,
  "lon": -46.4586,
- "generated_at": "2026-12-06T19:10:42.235Z",
+ "generated_at": "2026-12-06T19:21:49.151Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -434,6 +434,40 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
    "stale": true
   },
+  "wikisections": {
+   "fetched_at": "2026-12-06T19:11:18.734Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "Uma das poucas cidades com o começo tão bem registrado, há documentos de até 100 anos antes da povoação do município. É uma pequena e pacata cidade que repousa entre as montanhas do Sul de Minas Gerais. No princípio, era Planalto da Pedra Branca onde os caiapós ocuparam até meados do século XVIII. As matas que rodeavam o Jaguari-Mirim, rio que nasce na cidade e desagua no Rio Moji-Guaçu, eram proibidas e o território do município não podia ser povoado para que fosse dificultado o contrabando de ouro nesta região. Todo o vale do Jaguari-Mirim, abrangia as cidades de Ibitiúra de Minas, passando por Andradas até chegar a São João da Boa Vista/SP, um território quase impossível de se transpor.",
+     "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas#Hist%C3%B3ria"
+    },
+    {
+     "title": "Fundadores",
+     "level": 3,
+     "text": "O primeiro a povoar o Planalto foi, em 1759, Veríssimo João de Carvalho, o fundador, da cidade de Cabo Verde, se assentou na região de Santa Rita de Caldas. Em 1776 Antônio Gomes da Freitas, fundador de Caldas, começou a avançar em direção ao Jaguari-Mirim. Em 1785 o português de Braga Alferes Manuel Antônio Marques veio da Conceição do Rio Verde, se apossou de terras na Serra da Bocaina. Estes personagens são os primeiros desbravadores do futuro arraial de São Benedito. Em 1789 o Alferes Manuel Marques, obteve licença para violar a área proibida da região do Jaguari-Mirim. Então dobrou a serra e se estendeu montanha abaixo até o Jaguari.",
+     "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas#Fundadores"
+    },
+    {
+     "title": "Economia",
+     "level": 2,
+     "text": "A economia do município está alicerçada na agropecuária. A Produção Agrícola Municipal (pesquisa do IBGE, relativa a 2006, divulgada em outubro de 2007) aponta Ibitiúra de Minas como um dos maiores produtores de café beneficiado de Minas Gerais (26º em quilogramas por hectare). Há também a extração do granito café nas pedreiras nos arredores da cidade. A fabricação de iogurtes, também explorada, uma alternativa para agregar valor ao leite, também abundante na região. A fabricação de Lingeries está começando com grande potencial e qualidade.",
+     "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas#Economia"
+    },
+    {
+     "title": "Turismo",
+     "level": 3,
+     "text": "As montanhas favorecem a prática de esportes de aventura, como rapel e trekker a pé. Um rally com jeeps, gaiolas e motos faz parte do calendário anual de eventos. As pousadas são refúgios para aqueles procuram por sossego, paisagens marcantes e o ar puro da região. Festas religiosas também constituem uma atração, como a festa de São Benedito e de Nossa Senhora Aparecida, que contam com novenas, missas, procissões, barraquinhas, cavalhadas e desfile de carros de boi.",
+     "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas#Turismo"
+    }
+   ],
+   "article": "Ibitiúra de Minas",
+   "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
   "ibge": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
    "population": {
@@ -457,7 +491,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:21:49.151Z",
    "items": [
     {
      "title": "Inventário do Patrimônio Cultural 2025 concluído: Paisagem Cultural Cafeeira (Áreas 01 e 02), Cachoeirinha (complexo de cachoeiras) e Capelinha Branca (Capelinha de Santa Cruz, Sertãozinho)",
@@ -482,6 +516,41 @@
     }
    ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "visit": {
+   "fetched_at": "2026-12-06T19:18:14.184Z",
+   "items": [
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=Ibiti%C3%BAra%20de%20Minas%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=Ibiti%C3%BAra%20de%20Minas%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/Ibiti%C3%BAra%20de%20Minas--MG--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=Ibiti%C3%BAra%20de%20Minas%20MG",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -565,57 +634,77 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true,
+   "kept": true
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
    "ok": true
   },
   {
+   "id": "visit",
+   "ok": true,
+   "kept": true
+  },
+  {
    "id": "cnuc",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

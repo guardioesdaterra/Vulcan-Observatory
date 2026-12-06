@@ -28,6 +28,13 @@
           <p class="mp-extract">{{ locale === 'en' && B.wikipedia.en ? B.wikipedia.en.extract : B.wikipedia.extract }}</p>
           <p class="mono mp-src">{{ t('Fonte') }}: <a :href="locale === 'en' && B.wikipedia.en ? B.wikipedia.en.url : B.wikipedia.url" target="_blank" rel="noopener">Wikipédia</a> · {{ B.wikipedia.license }} · {{ t('última edição do artigo') }} {{ d(B.wikipedia.revised) }} · {{ t('coletado em') }} {{ d(B.wikipedia.fetched_at) }}</p>
         </template>
+        <template v-if="B.wikisections?.items?.length">
+          <h3 class="display mp-h3">{{ t('Do artigo da Wikipédia') }}</h3>
+          <MoreList tag="ul" :n="4" class="mp-list">
+            <li v-for="x in B.wikisections.items" :key="x.url"><b>{{ x.title }}</b><span class="mp-sub">{{ x.text }}</span><a class="mono" :href="x.url" target="_blank" rel="noopener">{{ t('ver mais na Wikipédia') }}</a></li>
+          </MoreList>
+          <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.wikisections.url" target="_blank" rel="noopener">Wikipédia</a> · <a :href="B.wikisections.license_url" target="_blank" rel="noopener">{{ B.wikisections.license }}</a> · {{ t('autoria: colaboradores da Wikipédia') }} · {{ t('coletado em') }} {{ d(B.wikisections.fetched_at) }}</p>
+        </template>
         <p v-if="B.wikidata?.website" class="mono mp-src">{{ t('Site da prefeitura') }}: <a :href="B.wikidata.website" target="_blank" rel="noopener">{{ B.wikidata.website }}</a> (Wikidata)</p>
         <ContributeBtn kind="noticia" :city="cityKey" :note="'Dado sobre ' + doc.name" :text="t('Sugerir correção')" sm />
       </section>
@@ -100,6 +107,13 @@
             <li v-for="i in B.heritage.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.title }}</a><span class="mono mut">{{ i.source }}<template v-if="i.date"> · {{ d(i.date) }}</template></span></li>
           </MoreList>
           <p class="mono mp-src">{{ t('coletado em') }} {{ d(B.heritage.fetched_at) }}</p>
+        </template>
+        <template v-if="B.visit?.items?.length">
+          <h3 class="display mp-h3">{{ t('Visitar e hospedar') }}</h3>
+          <p class="mp-lede">{{ t('Atalhos para a fonte original. Não copiamos fotos, textos ou avaliações de sites comerciais.') }}</p>
+          <MoreList tag="ul" :n="6" class="mp-list">
+            <li v-for="i in B.visit.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.label }}</a><span class="mono mut">{{ i.source }}<template v-if="i.license"> · {{ i.license }}</template></span><span class="mp-sub">{{ i.note }}</span></li>
+          </MoreList>
         </template>
         <h3 class="display mp-h3" id="mp-pnab">{{ t('PNAB e instrumentos de cultura') }}</h3>
         <p class="mp-lede">{{ t('A PNAB (Política Nacional Aldir Blanc) repassa recursos federais à cultura local. Abaixo, os links oficiais e de imprensa levantados para a cidade e o que o IBGE registrou em 2021 sobre plano, fundo e conferência de cultura.') }}</p>
@@ -223,4 +237,5 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-status { list-style:none; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; padding:0; font-size:.72rem } .mp-status .bad { color:var(--acc-t) }
 .mp-others { display:flex; flex-wrap:wrap; gap:.5rem; margin:clamp(3rem,7vw,6rem) 0 2rem }
 .mp-others a { display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none } .mp-others a:hover { border-color:var(--acc) }
+.mp-src a { overflow-wrap: anywhere; }
 </style>

@@ -5,7 +5,7 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-06T19:10:42.235Z",
+ "generated_at": "2026-12-06T19:21:49.151Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -553,6 +553,58 @@
    "url": "https://www.openstreetmap.org/relation/314816",
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
+  "wikisections": {
+   "fetched_at": "2026-12-06T19:11:18.734Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "Os primeiros habitantes de Caldas de que se tem registro eram os indígenas cataguases. No final do século XVIII e início do século XIX, a região de Caldas foi povoada por habitantes das vilas mineradoras de Minas Gerais, como Vila Rica, São João del-Rei, Tijuco e Aiuruoca, desiludidos com a decadência e o fim da mineração de ouro. Esses colonizadores passaram a se dedicar à agropecuária, com condições favoráveis na região, que passou a ficar conhecida como \"Campos de Caldas\". Um dos primeiros a colonizar os Campos de Caldas foi o português Antônio Gomes de Freitas e sua esposa Maria Rodrigues Machado, residentes em Aiuruoca.",
+     "url": "https://pt.wikipedia.org/wiki/Caldas#Hist%C3%B3ria"
+    },
+    {
+     "title": "Economia",
+     "level": 2,
+     "text": "Segundo a pesquisa Produção Agrícola Municipal do IBGE, a cidade está entre as 20 maiores produtores de batata-inglesa (em área plantada) de Minas Gerais. A cidade é a segunda maior produtora de uvas do Sul de Minas e quarta maior de Minas Gerais, com 151 hectares e produção de 955 toneladas de uvas. A produção de uvas, que rareou durante um tempo, foi retomada com o Núcleo Tecnológico EPAMIG Uva e Vinho, onde é desenvolvida tecnologia para o plantio de vinhas e desenvolvimento do vinho em todo o Estado. A cidade possui grande rebanho bovino. Cerca de 22 mil litros de leite, fornecido por famílias de 300 pequenos produtores do próprio município, abastecem as fábricas produtoras de doces.",
+     "url": "https://pt.wikipedia.org/wiki/Caldas#Economia"
+    },
+    {
+     "title": "Turismo",
+     "level": 2,
+     "text": "Destaca-se a Festa do Biscoito, e do ecoturismo, em áreas como a Pedra Branca, cuja altitude é de cerca de 1 760 m. No distrito de Pocinhos do Rio Verde encontram-se hotéis, balneário, chalés, pousadas, vinhedos, prédios de antigas vinícolas (alguns transformados em bistrôs). Na igreja matriz, encontra-se o quadro Anunciação a Virgem Maria do pintor sueco Frederico Westin, considerado o Rafael da Escandinávia. A cidade de Caldas também é procurada pelos doces caseiros em pasta, em calda e cristalizados, além de manteigas e outros derivados do leite e vinhos. É possível encontrar diversos hotéis na cidade por conta do turismo. Artesanatos é também um dos destaques.",
+     "url": "https://pt.wikipedia.org/wiki/Caldas#Turismo"
+    },
+    {
+     "title": "Geologia e geomorfologia",
+     "level": 3,
+     "text": "O território do município é assim descrito conforme as características de relevo: ondulado (67%), montanhoso (30%) e plano (3%). A mineração em Caldas é caracterizada pela extração de minerais metálicos, como a bauxita, potássio, manganês e zircônio, e não-metálicos, como argila, brita, granito, sienito nefelínico, leucita, zircão e rochas ornamentais.",
+     "url": "https://pt.wikipedia.org/wiki/Caldas#Geologia_e_geomorfologia"
+    },
+    {
+     "title": "Clima",
+     "level": 3,
+     "text": "Segundo dados do Instituto Nacional de Meteorologia (INMET), desde 1961 a menor temperatura registrada em Caldas foi de −5 °C em 10 de julho de 1994 e a maior atingiu 35,2 °C em 15 de outubro de 2014. O maior acumulado de precipitação em 24 horas foi de 166,6 milímetros (mm) em 1 de janeiro de 2007. Outros acumulados iguais ou superiores a 100 mm foram: 118,1 mm em 30 de novembro de 2003, 117 mm em 4 de fevereiro de 1995, 113,4 mm em 22 de dezembro de 1966, 113,2 mm em 22 de fevereiro de 1970, 113,4 mm em 31 de dezembro de 1982, 113 mm em 23 de dezembro de 1984, 108 mm em 12 de janeiro de 1986, 106 mm em 1 de janeiro de 1970 e 104,8 mm em 14 de dezembro de 1983.",
+     "url": "https://pt.wikipedia.org/wiki/Caldas#Clima"
+    },
+    {
+     "title": "Hidrografia",
+     "level": 3,
+     "text": "O município está inserido dentro da bacia hidrográfica do Rio Grande, tendo como principais cursos d'água que passam em seu território os rios Pardo, Verde, Capivari e Soberbo e os ribeirões dos Bugres, da Pedra Branca e das Campinas.",
+     "url": "https://pt.wikipedia.org/wiki/Caldas#Hidrografia"
+    },
+    {
+     "title": "Distritos",
+     "level": 3,
+     "text": "Além da sede, o município conta com quatro distritos: Laranjeiras de Caldas, Santana de Caldas, São Pedro de Caldas e Pocinhos do Rio Verde.",
+     "url": "https://pt.wikipedia.org/wiki/Caldas#Distritos"
+    }
+   ],
+   "article": "Caldas",
+   "url": "https://pt.wikipedia.org/wiki/Caldas",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
   "ibge": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
    "population": {
@@ -576,9 +628,60 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
-   "items": [],
+   "fetched_at": "2026-12-06T19:21:49.151Z",
+   "items": [
+    {
+     "title": "Descubra Caldas: pontos de visita do município",
+     "source": "Prefeitura Municipal de Caldas",
+     "date": null,
+     "url": "https://caldas.mg.gov.br/visite-caldas/",
+     "kind": "turismo"
+    }
+   ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "visit": {
+   "fetched_at": "2026-12-06T19:18:14.184Z",
+   "items": [
+    {
+     "kind": "guia",
+     "label": "Wikivoyage: guia de viagem",
+     "url": "https://pt.wikivoyage.org/wiki/Caldas_(Minas_Gerais)",
+     "note": "Texto colaborativo, CC BY-SA 4.0.",
+     "source": "Wikivoyage",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=Caldas%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=Caldas%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/Caldas--MG--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=Caldas%20MG",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -708,55 +811,77 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": true
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true,
+   "kept": true
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
    "ok": true
   },
   {
+   "id": "visit",
+   "ok": true,
+   "kept": true
+  },
+  {
    "id": "cnuc",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

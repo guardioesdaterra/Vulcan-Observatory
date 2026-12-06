@@ -1,4 +1,5 @@
 import { handleMunicipios } from './municipios.mjs';
+import { heroImages } from './hero-images.mjs';
 // Vulcan platform API: Google sign-in session, admin allow-list, submissions.
 // Places (Supabase, EG-Maps project): SUPABASE_URL (text), SUPABASE_SERVICE_KEY (secret), TURNSTILE_SECRET (secret) and TURNSTILE_SITE_KEY (text) for the public form.
 // Bindings: ALLOW (KV), GOOGLE_CLIENT_ID (text), SESSION_SECRET (secret), ADMIN_EMAILS (secret, comma list), ALLOWED_ORIGIN (text, optional).
@@ -301,7 +302,7 @@ const esc = (s) => encodeURIComponent(String(s));
 const HERO_COLS = 'id,position,hidden,img,kicker_pt,kicker_en,title_pt,title_en,text_pt,text_en,cta_pt,cta_en,to_url,ext,updated_at';
 async function heroPublic(env) {
   if (!sbReady(env)) return json({ slides: [] }, 200, { 'cache-control': 'no-store' });
-  try { return json({ slides: await sbJson(env, `vulcan_hero_slides?select=${HERO_COLS}&order=position.asc.nullslast,id.asc`) || [] }, 200, { 'cache-control': 'public, max-age=60' }); } catch { return json({ slides: [] }, 200, { 'cache-control': 'no-store' }); }
+  try { const [slides, images] = await Promise.all([sbJson(env, `vulcan_hero_slides?select=${HERO_COLS}&order=position.asc.nullslast,id.asc`), sbJson(env, 'vulcan_hero_images?select=id,url,alt_pt,alt_en,credit')]); return json({ slides: slides || [], images: images || [] }, 200, { 'cache-control': 'public, max-age=60' }); } catch { return json({ slides: [] }, 200, { 'cache-control': 'no-store' }); }
 }
 async function adminHero(req, env, path, m, actor) {
   if (!sbReady(env)) return err(503, 'not_configured');
@@ -323,6 +324,7 @@ async function adminHero(req, env, path, m, actor) {
     if (to && !/^(#|\/|https?:\/\/)/.test(to)) return err(400, 'bad_link');
     const img = clean(b.img, 60);
     if (img && !/^[a-z0-9-]{1,60}$/.test(img)) return err(400, 'bad_image');
+    if (/^up-/.test(img) && !((await sbJson(env, `vulcan_hero_images?id=eq.${esc(img)}&select=id`)) || []).length) return err(400, 'bad_image');
     const pos = num(b.position);
     if (Number.isNaN(pos)) return err(400, 'bad_position');
     const t = (k, n) => clean(b[k], n) || null;
@@ -418,6 +420,7 @@ async function patchPlace(env, id, patch) {
 }
 
 async function adminPlaces(req, env, path, m, url, actor) {
+  if (path.startsWith('/api/admin/hero-images')) return sbReady(env) ? heroImages(req, env, path, m, actor, { sb, sbJson, placeAudit, json, err, clean, esc }) : err(503, 'not_configured');
   if (path.startsWith('/api/admin/hero')) return adminHero(req, env, path, m, actor);
   const isPlaces = path.startsWith('/api/admin/places') || path.startsWith('/api/admin/candidates') || path === '/api/admin/place-audit';
   if (!isPlaces) return null;

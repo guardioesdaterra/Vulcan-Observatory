@@ -5,7 +5,7 @@
  "ibge": 3151800,
  "lat": -21.7878,
  "lon": -46.5619,
- "generated_at": "2026-12-06T19:10:42.235Z",
+ "generated_at": "2026-12-06T19:21:49.151Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -1648,6 +1648,88 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
    "stale": true
   },
+  "wikisections": {
+   "fetched_at": "2026-12-06T19:11:18.734Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "A região onde hoje está o município de Poços de Caldas era originalmente habitada pelos indígenas cataguases. O primeiro registro mencionando a região é datado de 1765, quando lá alcançaram Manuel Velho e Pedro Franco Quaresma, conforme foi relatado pelo sargento Jerônimo Dias Ribeiro ao então Governador da Capitania de São Paulo, o Morgado de Mateus. Na década de 1780, uma carta do Capitão João de Almeida da Fonseca para o então governador da Capitania de Minas Gerais, Luís da Cunha Meneses, relata a descoberta de águas termais na região, com cheiro de ovo podre, mas com propriedades terapêuticas para tratar doenças de pele.",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Hist%C3%B3ria"
+    },
+    {
+     "title": "Bandeira",
+     "level": 2,
+     "text": "A bandeira municipal de Poços de Caldas foi criada por José Raphael Santos Netto, que também é o autor do hino oficial do município e idealizador do Cristo Redentor da cidade. A bandeira tem a forma retangular, oitavada de verde, com retângulo branco central, onde é aplicado o Brasão de Armas do município e de onde partem oito faixas iguais nas cores branco, amarelo e azul que servem de separação das oitavas dispostas duas a duas no sentido horizontal, vertical, em banda e em barra.",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Bandeira"
+    },
+    {
+     "title": "Geografia",
+     "level": 2,
+     "text": "Sua população em julho de 2017 foi estimada em 166 085 habitantes. O município fica situado em uma região vulcânica já extinta, no sopé da Serra de São Domingos. Os municípios limítrofes são os mineiros Botelhos e Bandeira do Sul a nordeste, Campestre a leste, Caldas a sudeste e Andradas a sul e os paulistas Águas da Prata a sudoeste, São Sebastião da Grama e Divinolândia a oeste e Caconde a norte. O município localiza-se numa área de transição entre dois biomas: o Cerrado e a Mata Atlântica, entretanto, predomina o bioma Mata Atlântica.[carece de fontes]?",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Geografia"
+    },
+    {
+     "title": "Relevo",
+     "level": 3,
+     "text": "Poços de Caldas está às bordas uma caldeira vulcânica extinta há 90 milhões de anos. O município situa-se num planalto elíptico, com área aproximada de 750 km², altitude média de 1300 m e campos suavemente ondulados. É rodeado de montanhas com altitudes entre 1600 m e 1800 m. Os solos têm características geológicas diversas. São formados por extensa intrusão de rochas alcalinas (sienitos nefelínicos), circundados por formações arqueanas. Em geral são argilosos, com pequenas ocorrências de arenito e a presença de jazidas de bauxita e argila refratárias. Há grandes reservas de minérios ferrosos, não ferrosos e radioativos.",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Relevo"
+    },
+    {
+     "title": "Clima",
+     "level": 3,
+     "text": "Poços de Caldas apresenta um clima temperado oceânico (Cfb), com temperatura média anual de 17 °C. O verão é morno, com precipitação, e o inverno é fresco, com pouca precipitação. Ao longo do ano, normalmente, a temperatura mínima nos meses mais frios é de 6 °C e a temperatura máxima nos meses mais quentes é de 25 °C e raramente são inferiores a 1 °C ou superiores a 29 °C.",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Clima"
+    },
+    {
+     "title": "Aéreo",
+     "level": 3,
+     "text": "O município é servido pelo Aeroporto Embaixador Walther Moreira Salles, inaugurado em 1937. Está localizado a 8 km do centro da cidade, sendo o segundo terminal mais alto entre os de médio e grande porte do país. O aeroporto funciona como um terminal regional, atendendo a região sul de Minas e o leste paulista, e operando voos de aviação geral com aeronaves de pequeno e médio porte. Em 2022, a gestão do aeroporto passou a ser compartilhada entre a prefeitura local e a Infraero, que ficou responsável pelos serviços de auxílio à navegação aérea. Em 2016, o aeroporto foi classificado na Categoria I.",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#A%C3%A9reo"
+    },
+    {
+     "title": "Ferrovias",
+     "level": 3,
+     "text": "A antiga estação ferroviária deixou de funcionar em 1998. Hoje a ferrovia se encontra concedida apenas para trens cargueiros na cidade, que fazem o transporte de bauxita de alumínio entre os estados de MG e SP. É cortada pelo Ramal de Caldas da antiga Companhia Mogiana de Estradas de Ferro. Está em planejamento o retorno do trem turístico entre a cidade de Poços de Caldas e Águas da Prata. No passado, Poços de Caldas se tornou a primeira cidade do Brasil a contar com um sistema de monotrilho. Inaugurado no ano 2000, o ramal que ligava o terminal rodoviário até o centro da cidade contava com 11 estações e apenas uma composição.",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Ferrovias"
+    },
+    {
+     "title": "Teleférico",
+     "level": 3,
+     "text": "A cidade conta com um teleférico com 1,5km de extensão aberto ao público em 1974,, fechado após um acidente em 2019 e reaberto em 2023, ano em que a iniciativa privada assumiu o controle do ponto turístico, a partir de um contrato de concessão com a Prefeitura de Poços de Caldas. No dia 21 de setembro de 2024, Dia da Luta da Pessoa com Deficiência, foi inaugurada pela CITUR a primeira cabine adaptada para cadeirantes.",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Telef%C3%A9rico"
+    },
+    {
+     "title": "Educação",
+     "level": 2,
+     "text": "O índice de alfabetização é de 94.8% Segundo pesquisa realizada pela Câmara Mineira do Livro (CML) entre 2013 e 2014 e publicada no livro \"O livro em Minas Gerais - uma pesquisa por regiões sobre o comportamento do leitor: o que se lê, o que se produz\", junto à população de Belo Horizonte e de mais oito municípios-polo de Minas, Poços de Caldas era o terceiro município com o maior número de pessoas que afirmaram gostar muito de ler: 57,47% dos entrevistados (atrás de Belo Horizonte com 63,14% e de Juiz de Fora com 58,59%).",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Educa%C3%A7%C3%A3o"
+    },
+    {
+     "title": "Universidades",
+     "level": 3,
+     "text": "Públicas Instituto Federal do Sul de Minas Gerais - IFSULDEMINAS Universidade do Estado de Minas Gerais - UEMG, por meio da Autarquia Municipal de Ensino de Poços de Caldas Universidade Federal de Alfenas - UNIFAL-MG Privadas Centro Universitário Uninter Faculdade Pitágoras Pontifícia Universidade Católica de Minas Gerais - PUC-MG",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Universidades"
+    },
+    {
+     "title": "Centros tecnológicos",
+     "level": 3,
+     "text": "Instituto Federal de Educação, Ciência e Tecnologia do Sul de Minas. Senac Senai Sesi Sesc Sest e Senat",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Centros_tecnol%C3%B3gicos"
+    },
+    {
+     "title": "Turismo e cultura",
+     "level": 2,
+     "text": "O município de Poços de Caldas foi tema do samba-enredo 2006 da Escola de Samba Beija-flor do Rio de Janeiro. O município já foi cenário para a novela Rosa dos Ventos em 1973, as novelas das seis Livre para Voar e Além da Ilusão, e em 2014 foi usada para gravação da novela das sete Alto Astral, todas da Rede Globo de Televisão. Esta última, se passava na cidade fictícia de Nova Alvorada, mas as imagens foram gravadas em Poços de Caldas, Pedra Azul (ES) e no Projac. Em 2018, a cidade foi palco do filme Turma da Mônica: Laços (filme) e em 2020 do Turma da Mônica: Lições (filme). Poços voltou a ser cenário de filme em janeiro de 2024, agora do live-action Turma da Mônica - Origens.",
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Turismo_e_cultura"
+    }
+   ],
+   "article": "Poços de Caldas",
+   "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
   "ibge": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
    "population": {
@@ -1671,9 +1753,67 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
-   "items": [],
+   "fetched_at": "2026-12-06T19:21:49.151Z",
+   "items": [
+    {
+     "title": "Tombamentos: bens tombados no município",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": null,
+     "url": "https://pocosdecaldas.mg.gov.br/noticias/tombamentos/",
+     "kind": "tombamento"
+    },
+    {
+     "title": "Inventário de Proteção do Patrimônio Cultural (IPAC), atualizado em agosto de 2016",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": null,
+     "url": "https://pocosdecaldas.mg.gov.br/wp-content/uploads/2018/08/IPAC-PC-atualizado-em-ago-2016.pdf",
+     "kind": "inventário"
+    }
+   ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "visit": {
+   "fetched_at": "2026-12-06T19:18:14.184Z",
+   "items": [
+    {
+     "kind": "guia",
+     "label": "Wikivoyage: guia de viagem",
+     "url": "https://pt.wikivoyage.org/wiki/Po%C3%A7os_de_Caldas",
+     "note": "Texto colaborativo, CC BY-SA 4.0.",
+     "source": "Wikivoyage",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=Po%C3%A7os%20de%20Caldas%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=Po%C3%A7os%20de%20Caldas%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/Po%C3%A7os%20de%20Caldas--MG--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=Po%C3%A7os%20de%20Caldas%20MG",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -1982,57 +2122,77 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (all attempts failed)",
-   "kept_previous": true
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true,
+   "kept": true
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
    "ok": true
   },
   {
+   "id": "visit",
+   "ok": true,
+   "kept": true
+  },
+  {
    "id": "cnuc",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

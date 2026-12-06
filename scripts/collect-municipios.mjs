@@ -234,6 +234,43 @@ async function cnuc(c, ctx) {
     extra, source: `MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo ${ctx.cnuc.file} (CC BY)`, source_url: ctx.cnuc.url, list_url: 'https://dados.mma.gov.br/dataset/unidadesdeconservacao', total_in_cnuc: ctx.cnuc.items.length,
   }
 }
+// Sections of the full pt.wikipedia article. Each excerpt is the section's opening text, cut at a sentence end, with a link to the section.
+async function wikisections(c) {
+  const j = await get(`https://pt.wikipedia.org/w/api.php?action=query&prop=extracts|info&inprop=url&explaintext=1&exsectionformat=wiki&redirects=1&titles=${encodeURIComponent(c.wiki)}&format=json&formatversion=2`)
+  const page = j.query?.pages?.[0]
+  if (!page?.extract) throw new Error('wikipedia sections: empty article')
+  const skip = /^(refer[êe]ncias|liga[çc][õo]es externas|ver tamb[ée]m|notas|bibliografia|ligações|galeria|ícones)/i
+  const parts = page.extract.split(/^(={2,3}) (.+?) ={2,3}\s*$/m)
+  const items = []
+  for (let i = 1; i < parts.length; i += 3) {
+    const level = parts[i].length, title = parts[i + 1].trim(), body = (parts[i + 2] ?? '').replace(/\n{2,}/g, '\n').trim()
+    if (skip.test(title) || body.length < 80) continue
+    let text = body.replace(/\s+/g, ' ')
+    if (text.length > 700) { const cut = text.slice(0, 700); const k = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('.\u00a0')); text = k > 250 ? cut.slice(0, k + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…' }
+    items.push({ title, level, text, url: `${page.fullurl}#${encodeURIComponent(title.replace(/ /g, '_'))}` })
+  }
+  if (!items.length) throw new Error('wikipedia sections: none usable')
+  return { items: items.slice(0, 12), article: page.title, url: page.fullurl, license: 'CC BY-SA 4.0', license_url: 'https://creativecommons.org/licenses/by-sa/4.0/', note: 'Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link).' }
+}
+// Where to look for places to visit and stay. Only links out: nothing is copied from commercial sites (no reviews, photos or descriptions).
+// Wikivoyage (CC BY-SA) is checked live; the search pages of Booking.com, Airbnb and Tripadvisor are plain deep links built from the city name.
+async function visit(c) {
+  const place = `${c.name}, ${c.uf === 'MG' ? 'Minas Gerais' : 'São Paulo'}, Brasil`
+  const q = encodeURIComponent(place)
+  const items = []
+  try {
+    const j = await get(`https://pt.wikivoyage.org/w/api.php?action=query&titles=${encodeURIComponent(c.name)}&redirects=1&prop=info&inprop=url&format=json&formatversion=2`)
+    const pg = j.query?.pages?.[0]
+    if (pg && !pg.missing) items.push({ kind: 'guia', label: 'Wikivoyage: guia de viagem', url: pg.fullurl, note: 'Texto colaborativo, CC BY-SA 4.0.', source: 'Wikivoyage', license: 'CC BY-SA 4.0' })
+  } catch (e) { console.error(`wikivoyage ${c.slug}: ${e.message}`) }
+  items.push(
+    { kind: 'mapa', label: 'Mapa e lugares no OpenStreetMap', url: `https://www.openstreetmap.org/search?query=${q}`, note: 'Mapa colaborativo, ODbL.', source: 'OpenStreetMap', license: 'ODbL' },
+    { kind: 'hospedagem', label: 'Hospedagem no Booking.com', url: `https://www.booking.com/searchresults.pt-br.html?ss=${q}`, note: 'Link para a busca do site. Preços e avaliações são do site.', source: 'Booking.com' },
+    { kind: 'hospedagem', label: 'Hospedagem no Airbnb', url: `https://www.airbnb.com.br/s/${encodeURIComponent(c.name)}--${c.uf}--Brasil/homes`, note: 'Link para a busca do site. Preços e avaliações são do site.', source: 'Airbnb' },
+    { kind: 'atrações', label: 'Atrações e roteiros no Tripadvisor', url: `https://www.tripadvisor.com.br/Search?q=${encodeURIComponent(c.name + ' ' + c.uf)}`, note: 'Link para a busca do site. Avaliações são do site.', source: 'Tripadvisor' },
+  )
+  return { items, note: 'Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original.' }
+}
 function heritage(c) {
   const items = JSON.parse(readFileSync('scripts/sources/heritage.json', 'utf8')).cities[c.slug] ?? []
   return { items, note: 'Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data.' }
@@ -265,7 +302,7 @@ if (ctx.places.length) writeFileSync(OUT + '/_places.json', JSON.stringify(ctx.p
 if (existsSync('public/data/entities.json')) ctx.entities = JSON.parse(readFileSync('public/data/entities.json', 'utf8')).entities
 for (const f of ['public/data/news.json', 'public/data/noticias.json']) if (existsSync(f)) { const j = JSON.parse(readFileSync(f, 'utf8')); ctx.news = j.items ?? j.entities ?? (Array.isArray(j) ? j : []); break }
 
-const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['ibge', ibge], ['heritage', heritage], ['cnuc', cnuc], ['news', news]]
+const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['visit', visit], ['cnuc', cnuc], ['news', news]]
 const index = { generated_at: now, cities: [] }
 let failed = 0
 for (const c of CITIES) {

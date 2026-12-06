@@ -5,7 +5,7 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T19:10:42.235Z",
+ "generated_at": "2026-12-06T19:21:49.151Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -727,6 +727,88 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
    "stale": true
   },
+  "wikisections": {
+   "fetched_at": "2026-12-06T19:11:18.734Z",
+   "items": [
+    {
+     "title": "Estância hidromineral",
+     "level": 2,
+     "text": "Águas da Prata é um dos 11 municípios paulistas considerados estâncias hidrominerais pelo Estado de São Paulo, por cumprirem determinados pré-requisitos definidos por Lei Estadual. Tal status garante a esses municípios uma verba maior por parte do Estado para a promoção do turismo regional. Também, o município adquire o direito de agregar junto a seu nome o título de Estância Hidromineral, termo pelo qual passa a ser designado tanto pelo expediente municipal oficial quanto pelas referências estaduais.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Est%C3%A2ncia_hidromineral"
+    },
+    {
+     "title": "Toponímia",
+     "level": 2,
+     "text": "\"Águas\" é porque a cidade possui muitas águas termais. A origem do nome \"Prata\" vem de uma corruptela do tupi-guarani “Pay tâ”, que ao ser pronunciada pelos portugueses tornou-se “Prata”. Em tupi-guarani, “Pay tâ” significa “água dependurada” em virtude da alta mineralização das águas que ao escorrerem próximas as minas, formando estalactites.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Topon%C3%ADmia"
+    },
+    {
+     "title": "História",
+     "level": 2,
+     "text": "A formação natural, geológica, mineral e social da cidade é resultado de fatos históricos de grande relevância nacional, como: o extinto ciclo do ouro, a proximidade física com antiga atividade vulcânica, a evolução do ciclo do café e a Revolução de 1932.Tudo isso conduziu ao surgimento de estradas de ferro e ferrovias, e ao comércio e terapias das águas minero medicinais. A descoberta da primeira fonte de “Águas da Prata” é atribuída ao acaso.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Hist%C3%B3ria"
+    },
+    {
+     "title": "Formação territorial-administrativa",
+     "level": 3,
+     "text": "Histórico da formação do município: Distrito criado com a denominação de Estância Hidromineral de Águas da Prata (ex-povoado de Prata) pela Lei Estadual nº 2.093, de 23/12/1925, no município de São João da Boa Vista. Elevado à categoria de município com a denominação Águas da Prata pelo Decreto-lei Estadual nº 7.277, de 03/07/1935, desmembrado de São João da Boa Vista. Instalado em 16/12/1935. Pela Lei Estadual nº 233, de 24/12/1948, é criado o distrito de São Roque da Fartura.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Forma%C3%A7%C3%A3o_territorial-administrativa"
+    },
+    {
+     "title": "Clima",
+     "level": 3,
+     "text": "O clima do município é do tipo Cwb na classificação climática de Köppen.[carece de fontes]? Apresenta verões quentes e chuvosos e invernos secos e frios. A temperatura média anual é de 19,3 °C, sendo 23,8 °C a média das temperaturas máximas e 14,7 °C a das mínimas. Janeiro, fevereiro, março e dezembro são os meses mais chuvosos, e maio, junho, julho e agosto os mais secos. Outono e primavera são estações de transição.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Clima"
+    },
+    {
+     "title": "Topografia",
+     "level": 3,
+     "text": "Em sua topografia conta com dois picos: O Mirante da Lajinha tem em seu topo várias torres de retransmissores de televisão, bem como atendimento de suporte da Cesp, Telesp, Polícia Militar, entre outros O Pico do Gavião é utilizado para a prática de esportes como asa delta e paraglider. A sede do município está situada no sopé da Serra da Mantiqueira, a uma altitude de 840 m.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Topografia"
+    },
+    {
+     "title": "Hidrografia",
+     "level": 3,
+     "text": "O Rio Quartel e o Rio da Prata são enriquecidos por nascente de água mineral, destacando-se as radioativas, bicarbonatadas e magnesianas. Entre as radioativas destaca-se a Vilela, que pode ser utilizada nas dependências do Bosque, constatando em análise a existência de 186 machês de radioatividade na fonte. Conta com um balneário de propriedade da Secretaria de Esportes e Turismo construído na década de 70, sendo o autor do projeto João Walter Toscano Rio Jaguari Mirim",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Hidrografia"
+    },
+    {
+     "title": "Dados demográficos",
+     "level": 3,
+     "text": "Dados do Censo - 2010 População total: 7.584 Urbana: 6.771 Rural: 813 Homens: 3.747 Mulheres: 3.837 Densidade demográfica: 50,01 hab./km² Mortalidade infantil até um ano: 12,52 por mil Expectativa de vida: 73,11 anos Taxa de fecundidade: 2,11 filhos por mulher Taxa de alfabetização: 91,41% Índice de Desenvolvimento Humano (IDH-M): 0,810 IDH-M Renda: 0,745 IDH-M Longevidade: 0,802 IDH-M Educação: 0,884 (Fonte: IPEADATA)",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Dados_demogr%C3%A1ficos"
+    },
+    {
+     "title": "Política e administração",
+     "level": 2,
+     "text": "Prefeita: Regina Helena Janizelo Moraes (PSC) (2021/2024) Vice-prefeito: Ângelo (PTB) (2021/2024) Presidente da câmara: Fábio Ferraz de Campos (PV) (2017/2018)",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Pol%C3%ADtica_e_administra%C3%A7%C3%A3o"
+    },
+    {
+     "title": "Águas minerais",
+     "level": 3,
+     "text": "A Águas Prata é uma tradicional empresa de águas minerais e bebidas instalada na cidade desde 1876, tendo assim mais de 140 anos de tradição no envase de água mineral.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#%C3%81guas_minerais"
+    },
+    {
+     "title": "Ferrovias",
+     "level": 3,
+     "text": "A cidade foi servida por ferrovia a partir de 1886 quando foi aberto o Ramal de Caldas da Companhia Mogiana de Estradas de Ferro que tinha Caldas, atual Poços de Caldas, como estação final da linha. A cidade teve a sua origem a partir da estação ferroviária, que também era conhecida como Raiz da Serra, por ser a última antes de uma subida de serra. Os trens de passageiros regulares circularam até 1976. Pelo ramal, também circularam os trens turísticos interestaduais da antiga Fepasa até 1998 e em 2016 ainda passavam pelo local trens cargueiros com minério de bauxita destinados para a fábrica da Companhia Brasileira de Alumínio.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Ferrovias"
+    },
+    {
+     "title": "Comunicações",
+     "level": 3,
+     "text": "O sistema de telefones automáticos foi inaugurado na cidade em 1973 pela Telecomunicações de São Paulo (TELESP), que também implantou o sistema de discagem direta à distância (DDD) em 1976 com o código de área (0196). Anteriormente a cidade era atendida pela Companhia Telefônica Brasileira (CTB). Na década de 90 o código DDD da cidade foi alterado para (019), para padronização do sistema telefônico com a telefonia celular que estava sendo implantada em todo o estado.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Comunica%C3%A7%C3%B5es"
+    }
+   ],
+   "article": "Águas da Prata",
+   "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
   "ibge": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
    "population": {
@@ -750,9 +832,74 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
-   "items": [],
+   "fetched_at": "2026-12-06T19:21:49.151Z",
+   "items": [
+    {
+     "title": "A cidade: história e estância hidromineral",
+     "source": "Prefeitura Municipal de Águas da Prata",
+     "date": null,
+     "url": "https://www.aguasdaprata.sp.gov.br/cidade",
+     "kind": "história"
+    },
+    {
+     "title": "Conheça o município turístico de Águas da Prata",
+     "source": "Governo do Estado de São Paulo, Turismo",
+     "date": null,
+     "url": "https://plataforma.turismo.sp.gov.br/conheca-o-municipio-turistico-de-aguas-da-prata",
+     "kind": "turismo"
+    },
+    {
+     "title": "Reforma do São Paulo Hotel e da Farmácia Santana, resgate do patrimônio histórico",
+     "source": "Prefeitura Municipal de Águas da Prata",
+     "date": null,
+     "url": "https://www.aguasdaprata.sp.gov.br/noticia/6478/aguas-da-prata-se-prepara-para-resgatar-seu-passado-com-reforma-do-sao-paulo-hotel-e-farmacia-santana/",
+     "kind": "patrimônio"
+    }
+   ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "visit": {
+   "fetched_at": "2026-12-06T19:18:14.184Z",
+   "items": [
+    {
+     "kind": "guia",
+     "label": "Wikivoyage: guia de viagem",
+     "url": "https://pt.wikivoyage.org/wiki/%C3%81guas_da_Prata",
+     "note": "Texto colaborativo, CC BY-SA 4.0.",
+     "source": "Wikivoyage",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=%C3%81guas%20da%20Prata%2C%20S%C3%A3o%20Paulo%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=%C3%81guas%20da%20Prata%2C%20S%C3%A3o%20Paulo%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/%C3%81guas%20da%20Prata--SP--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=%C3%81guas%20da%20Prata%20SP",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -830,57 +977,77 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true,
+   "kept": true
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
    "ok": true
   },
   {
+   "id": "visit",
+   "ok": true,
+   "kept": true
+  },
+  {
    "id": "cnuc",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }
