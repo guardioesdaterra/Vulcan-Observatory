@@ -1,19 +1,27 @@
 <template>
-  <span ref="root" class="fs" :class="[{ open, below, big, frog }]" :style="{ '--hd': hopDelay }" @pointerenter="hover($event, true)" @pointerleave="hover($event, false)" @keydown.esc="close">
-    <button type="button" class="fs-b" :aria-label="label" :aria-expanded="open" :aria-controls="uid" @click.stop="toggle" @focus="show">
+  <span ref="root" class="fs" :class="[{ open, big, frog }]" :style="{ '--hd': hopDelay }">
+    <button ref="btn" type="button" class="fs-b" :aria-label="label" :aria-expanded="open" :aria-controls="uid" aria-haspopup="dialog" @click.stop="toggle">
       <span class="fs-i" :style="mask" aria-hidden="true" />
     </button>
-    <span v-if="a" :id="uid" ref="card" class="fs-c" role="group" :aria-label="label" :style="{ '--sx': shift + 'px', '--fz': fz + 'px' }">
-      <FaunaSize />
-      <span v-if="mascot" class="fs-k mono">{{ t('Mascote do Vulcão') }}</span>
-      <b class="fs-n display">{{ en ? a.nameEn : a.namePt }}</b>
-      <i class="fs-s">{{ a.sci }}</i>
-      <span class="fs-t"><u>{{ t('Onde') }}</u> {{ en ? a.whereEn : a.wherePt }}</span>
-      <span v-if="a.statusPt" class="fs-t">{{ en ? a.statusEn : a.statusPt }}</span>
-      <span class="fs-t fs-m">{{ en ? (a.artEn || '') : (a.artPt || '') }}</span>
-      <span v-if="a.more" class="fs-t fs-m">{{ t('Outras fontes') }}: <template v-for="(m, i) in a.more" :key="m.url"><a :href="m.url" target="_blank" rel="noopener">{{ m.label }}</a><template v-if="i < a.more.length - 1"> · </template></template></span>
-      <span class="fs-t fs-m"><a :href="'https://doi.org/' + a.doi" target="_blank" rel="noopener">{{ a.cite }}</a> · {{ t('Silhueta') }}: {{ a.artist }}, {{ a.license }}, <a href="https://www.phylopic.org" target="_blank" rel="noopener">PhyloPic</a></span>
-    </span>
+    <Teleport to="body">
+      <div v-if="open && a" :id="uid" ref="card" class="fs-c" role="dialog" :aria-label="label" :style="[pos, { '--fz': fz + 'px' }]" @click.stop @keydown.esc="close(true)">
+        <div class="fs-side">
+          <span class="fs-pic" :style="mask" aria-hidden="true" />
+          <span v-if="mascot" class="fs-k mono">{{ t('Mascote do Vulcão') }}</span>
+          <b class="fs-n display">{{ en ? a.nameEn : a.namePt }}</b>
+          <i class="fs-s">{{ a.sci }}</i>
+          <FaunaSize />
+        </div>
+        <div class="fs-body">
+          <span class="fs-t"><u>{{ t('Onde') }}</u> {{ en ? a.whereEn : a.wherePt }}</span>
+          <span v-if="a.statusPt" class="fs-t">{{ en ? a.statusEn : a.statusPt }}</span>
+          <span class="fs-t fs-m">{{ en ? (a.artEn || '') : (a.artPt || '') }}</span>
+          <span v-if="a.more" class="fs-t fs-m">{{ t('Outras fontes') }}: <template v-for="(m, i) in a.more" :key="m.url"><a :href="m.url" target="_blank" rel="noopener">{{ m.label }}</a><template v-if="i < a.more.length - 1"> · </template></template></span>
+          <span class="fs-t fs-m"><a :href="'https://doi.org/' + a.doi" target="_blank" rel="noopener">{{ a.cite }}</a> · {{ t('Silhueta') }}: {{ a.artist }}, {{ a.license }}, <a href="https://www.phylopic.org" target="_blank" rel="noopener">PhyloPic</a></span>
+          <button type="button" class="fs-x mono" @click="close(true)">{{ en ? 'Close' : 'Fechar' }}</button>
+        </div>
+      </div>
+    </Teleport>
   </span>
 </template>
 
@@ -23,8 +31,6 @@ const props = defineProps<{ id: string; big?: boolean }>()
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const a = computed(() => FAUNA[props.id])
-const { fz } = useFaunaSize()
-watch(fz, () => { if (open.value) place() })
 const mascot = computed(() => props.id === 'lobo')
 const frog = props.id === 'perereca' || props.id === 'scinax'
 // Stagger: each frog silhouette gets its own start offset and period, from its id and its place on the page.
@@ -33,27 +39,44 @@ const base = useRuntimeConfig().app.baseURL
 const uid = 'fs-' + props.id + '-' + useId()
 const mask = computed(() => { const u = `url(${base}fauna/${a.value?.file})`; return { maskImage: u, WebkitMaskImage: u } })
 const label = computed(() => a.value ? (en.value ? a.value.nameEn : a.value.namePt) + ', ' + a.value.sci : '')
-const open = ref(false), below = ref(false), shift = ref(0)
-const root = ref<HTMLElement>(), card = ref<HTMLElement>()
-let pinned = false
+const { fz } = useFaunaSize()
+const open = ref(false)
+const root = ref<HTMLElement>(), btn = ref<HTMLElement>(), card = ref<HTMLElement>()
+const pos = ref<Record<string, string>>({ left: '0px', top: '0px', visibility: 'hidden' })
+// Card is teleported to body and fixed: it sits above every section and is clamped inside the viewport.
 function place() {
-  nextTick(() => {
-    const c = card.value, r = root.value
-    if (!c || !r) return
-    const rr = r.getBoundingClientRect(), w = c.offsetWidth, h = c.offsetHeight
-    below.value = rr.top < h + 90
-    const cx = rr.left + rr.width / 2, vw = document.documentElement.clientWidth, m = 12
-    shift.value = Math.round(Math.max(m - (cx - w / 2), 0) - Math.max(cx + w / 2 - (vw - m), 0))
-  })
+  const c = card.value, b = btn.value
+  if (!c || !b) return
+  const m = 12, vw = document.documentElement.clientWidth, vh = window.innerHeight
+  const r = b.getBoundingClientRect()
+  const w = Math.min(vw - 2 * m, Math.round(fz.value * 44))
+  c.style.width = w + 'px'; c.style.maxHeight = vh - 2 * m + 'px'
+  const h = Math.min(c.offsetHeight, vh - 2 * m)
+  const cx = r.left + r.width / 2
+  const left = Math.round(Math.min(Math.max(cx - w / 2, m), vw - w - m))
+  const below = vh - r.bottom - m - 8, above = r.top - m - 8
+  let top: number
+  if (h <= below) top = r.bottom + 8
+  else if (h <= above) top = r.top - 8 - h
+  else top = Math.round(Math.min(Math.max(below >= above ? r.bottom + 8 : r.top - 8 - h, m), vh - h - m))
+  pos.value = { left: left + 'px', top: Math.round(top) + 'px', width: w + 'px', maxHeight: vh - 2 * m + 'px', visibility: 'visible' }
 }
-function show() { open.value = true; place() }
-function close() { open.value = false; pinned = false }
-function toggle() { if (open.value && pinned) close(); else { pinned = true; show(); setTimeout(() => card.value?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60) } }
-function hover(e: PointerEvent, on: boolean) { if (e.pointerType !== 'mouse') return; if (on) show(); else if (!pinned) open.value = false }
-function outside(e: Event) { if (open.value && !root.value?.contains(e.target as Node)) close() }
-function focusout(e: FocusEvent) { if (!root.value?.contains(e.relatedTarget as Node) && !pinned) open.value = false }
-onMounted(() => { document.addEventListener('click', outside); root.value?.addEventListener('focusout', focusout) })
-onBeforeUnmount(() => document.removeEventListener('click', outside))
+function show() { open.value = true; pos.value = { ...pos.value, visibility: 'hidden' }; nextTick(() => { place(); requestAnimationFrame(place) }) }
+function close(refocus = false) { open.value = false; if (refocus) btn.value?.focus() }
+function toggle() { if (open.value) close(); else show() }
+function outside(e: Event) { if (open.value && !card.value?.contains(e.target as Node) && !root.value?.contains(e.target as Node)) close() }
+function key(e: KeyboardEvent) { if (open.value && e.key === 'Escape') close(true) }
+function re() { if (open.value) place() }
+watch(fz, () => nextTick(re))
+watch(locale, () => nextTick(re))
+onMounted(() => {
+  document.addEventListener('click', outside); document.addEventListener('keydown', key)
+  window.addEventListener('scroll', re, { passive: true, capture: true }); window.addEventListener('resize', re)
+})
+onBeforeUnmount(() => {
+  document.removeEventListener('click', outside); document.removeEventListener('keydown', key)
+  window.removeEventListener('scroll', re, { capture: true } as any); window.removeEventListener('resize', re)
+})
 </script>
 
 <style scoped>
@@ -63,14 +86,17 @@ onBeforeUnmount(() => document.removeEventListener('click', outside))
 .fs-b:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .fs-i { display:block; width:100%; height:100%; background:currentColor; opacity:.5; mask-repeat:no-repeat; mask-position:center; mask-size:contain; -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain; transition:opacity .25s, transform .25s, background-color .25s }
 .fs.open .fs-i, .fs-b:hover .fs-i { opacity:1; background:var(--acc); transform:translateY(-2px) }
-.fs-c { position:absolute; z-index:40; left:50%; bottom:calc(100% + 8px); width:min(calc(var(--fz, 17px) * 21),calc(100vw - 24px)); max-height:calc(100vh - 24px); overflow:auto; overscroll-behavior:contain; transform:translateX(calc(-50% + var(--sx))); display:none; flex-direction:column; gap:.35rem; padding:14px 16px; border:1px solid var(--hair); border-radius:14px; background:var(--surface); color:var(--ink); line-height:1.5; font-size:var(--fz, 17px); text-align:left; text-transform:none; letter-spacing:0; box-shadow:0 10px 30px var(--shadow) }
-.fs.below .fs-c { bottom:auto; top:calc(100% + 8px) }
-.fs.open .fs-c { display:flex }
-.fs-k { font-size:calc(var(--fz, 17px) * .75); letter-spacing:.14em; text-transform:uppercase; color:var(--acc-t) }
-.fs-n { font-size:calc(var(--fz, 17px) * 1.7); line-height:1.1; font-weight:400 }
-.fs-s { font-size:calc(var(--fz, 17px) * .95); color:var(--mut) }
+.fs-c { position:fixed; z-index:2147483000; box-sizing:border-box; overflow:auto; overscroll-behavior:contain; display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr); gap:1.2rem 1.6rem; padding:16px 20px; border:1px solid var(--hair); border-radius:14px; background:var(--surface); color:var(--ink); line-height:1.5; font-size:var(--fz, 17px); text-align:left; text-transform:none; letter-spacing:0; box-shadow:0 14px 40px var(--shadow) }
+.fs-side, .fs-body { display:flex; flex-direction:column; gap:.4rem; min-width:0 }
+.fs-pic { display:block; width:clamp(64px,30%,110px); aspect-ratio:1.25; background:var(--acc); mask-repeat:no-repeat; mask-position:left center; mask-size:contain; -webkit-mask-repeat:no-repeat; -webkit-mask-position:left center; -webkit-mask-size:contain }
+.fs-k { font-size:calc(var(--fz) * .75); letter-spacing:.14em; text-transform:uppercase; color:var(--acc-t) }
+.fs-n { font-size:calc(var(--fz) * 1.5); line-height:1.1; font-weight:400 }
+.fs-s { font-size:calc(var(--fz) * .95); color:var(--mut) }
 .fs-t { display:block } .fs-t u { text-decoration:none; font-weight:600; margin-right:.3rem }
-.fs-m { font-size:calc(var(--fz, 17px) * .82); color:var(--mut) } .fs-m a { color:inherit; text-decoration:underline }
+.fs-m { font-size:calc(var(--fz) * .82); color:var(--mut) } .fs-m a { color:inherit; text-decoration:underline }
+.fs-x { all:unset; cursor:pointer; align-self:flex-start; box-sizing:border-box; min-height:36px; padding:0 14px; display:inline-flex; align-items:center; border:1px solid var(--hair); border-radius:999px; font-size:12px; letter-spacing:.08em; text-transform:uppercase }
+.fs-x:hover, .fs-x:focus-visible { background:var(--acc); color:#0e0e0c; outline:none }
+@media (max-width:640px) { .fs-c { grid-template-columns:1fr; gap:.7rem; padding:14px 16px } .fs-side { display:grid; grid-template-columns:auto 1fr; column-gap:.8rem; align-items:center } .fs-side > * { grid-column:2 } .fs-pic { grid-column:1; grid-row:1 / span 3; width:64px } .fs-side :deep(.fz) { grid-column:1 / -1 } }
 /* Frogs hop in place: crouch, spring up stretched, land squashed, settle, then rest. Transform only, always back to the same spot. */
 .fs.frog .fs-i { transform-origin:50% 100%; animation:fs-hop 5s cubic-bezier(.3,.1,.3,1) var(--hd, 0s) infinite; will-change:transform }
 .fs.frog.open .fs-i, .fs.frog .fs-b:hover .fs-i { animation:none; transform:none }
