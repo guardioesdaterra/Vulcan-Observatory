@@ -1,7 +1,7 @@
 <template>
   <div v-if="line" class="bcap" role="status" aria-live="off">
     <p class="bcap-t">{{ line }}</p>
-    <p class="bcap-s mono">{{ id === 'bg-11' ? t(`Legenda corrigida a partir da automática do documentário. As falas não foram verificadas. Pode conter erros.`) : t(`Legenda corrigida a partir da automática do documentário PRATA ATIVA (2024). Pode conter erros.`) }}</p>
+    <p class="bcap-s mono">{{ id === 'bg-11' ? t(`Legenda corrigida a partir da automática do documentário. Pode conter erros.`) : t(`Legenda corrigida a partir da automática do documentário PRATA ATIVA (2024). Pode conter erros.`) }}</p>
   </div>
 </template>
 

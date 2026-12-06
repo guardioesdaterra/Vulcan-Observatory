@@ -1,7 +1,7 @@
 <template>
   <section id="filme" class="film" aria-labelledby="film-h">
     <h2 id="film-h" class="display film-h">{{ t('O que foi dito no documentário') }}</h2>
-    <p class="film-lede">{{ en ? 'Everything substantive said in the documentary, as speaker statements. They are not verified facts. Each one has the film time and a link to that point in the video. Where a statement differs from a line the site sources elsewhere, a dated note sits beside it. Words the automatic captions made doubtful are flagged, not guessed.' : 'Tudo o que foi dito de substancial no documentário, como falas dos palestrantes. Não são fatos verificados. Cada fala traz o minuto do filme e o link para aquele ponto do vídeo. Onde ela destoa de uma linha que o site mostra com fonte, há uma nota datada ao lado. Palavras que a legenda automática deixou duvidosas aparecem marcadas, não adivinhadas.' }}</p>
+    <p class="film-lede">{{ en ? 'Everything substantive said in the documentary, as speaker statements. Each one has the film time and a link to that point in the video. Where a statement differs from a line the site sources elsewhere, a dated note sits beside it. Words the automatic captions made doubtful are flagged, not guessed.' : 'Tudo o que foi dito de substancial no documentário, como falas dos palestrantes. Cada fala traz o minuto do filme e o link para aquele ponto do vídeo. Onde ela destoa de uma linha que o site mostra com fonte, há uma nota datada ao lado. Palavras que a legenda automática deixou duvidosas aparecem marcadas, não adivinhadas.' }}</p>
     <p class="film-src mono">{{ FILM_TITLE }} · <a :href="FILM_URL" target="_blank" rel="noopener">{{ en ? 'Watch on YouTube' : 'Ver no YouTube' }}</a></p>
     <nav class="film-nav" :aria-label="en ? 'Groups' : 'Grupos'">
       <a v-for="g in FILM_GROUPS" :key="g.id" class="chip" :href="'#film-' + g.id">{{ en ? g.titleEn : g.title }}</a>
@@ -12,7 +12,7 @@
         <li v-for="(i, k) in g.items" :key="k" class="film-i">
           <a class="film-t mono" :href="link(i.t)" target="_blank" rel="noopener" :aria-label="(en ? 'Open the video at ' : 'Abrir o vídeo em ') + i.t">{{ i.t }}</a>
           <div class="film-b">
-            <p class="film-tag mono">{{ en ? 'Statement in the documentary Prata Ativa (2024), not verified' : 'Fala no documentário Prata Ativa (2024), não verificado' }}<span v-if="i.who"> · {{ en ? i.whoEn : i.who }}</span></p>
+            <p class="film-tag mono">{{ en ? 'Statement in the documentary Prata Ativa (2024)' : 'Fala no documentário Prata Ativa (2024)' }}<span v-if="i.who"> · {{ en ? i.whoEn : i.who }}</span></p>
             <p class="film-x">{{ en ? i.en : i.pt }}</p>
             <p v-if="i.flag" class="film-f"><b>{{ en ? 'Doubt in the captions:' : 'Dúvida na legenda:' }}</b> {{ en ? i.flagEn : i.flag }}</p>
             <p v-if="i.note" class="film-n">{{ en ? i.noteEn : i.note }}</p>

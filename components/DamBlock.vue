@@ -49,7 +49,7 @@
     <section class="sec dm-sec dm-alt">
       <div class="chap mono"><b>09.{{ DAM_GROUPS.length + 1 }}</b><i /><span>{{ t(`No documentário`) }}</span></div>
       <h3 class="display dm-h">{{ t(`O que as pessoas dizem no filme`) }}</h3>
-      <p class="mono dm-note">{{ t(`Falas de participantes do PRATA ATIVA (2024), por transcrição automática. São afirmações deles, não verificadas aqui por fonte oficial.`) }}</p>
+      <p class="mono dm-note">{{ t(`Falas de participantes do PRATA ATIVA (2024), por transcrição automática. São afirmações deles.`) }}</p>
       <div class="dm-q">
         <blockquote v-for="q in DAM_QUOTES" :key="q.t"><p class="display">“{{ en ? q.en : q.pt }}”</p><footer class="mono">PRATA ATIVA · {{ q.t }}</footer></blockquote>
       </div>
