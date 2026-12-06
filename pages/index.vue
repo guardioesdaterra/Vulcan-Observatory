@@ -54,10 +54,15 @@
       <CatRail :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar#xp-regiao">
         <div v-for="(c, i) in CITY_ORDER" :key="c" class="city-w">
         <NuxtLink :to="{ path: '/explorar', query: { cidade: c }, hash: '#dir' }" class="city" data-cursor="ver">
-          <img :src="img(CITY_IMG[c]!)" alt="" loading="lazy" decoding="async" width="900" height="1100" />
+          <img :src="img(CITY_PHOTOS[c]?.file || CITY_IMG[c]!)" :alt="t('Foto de') + ' ' + c" :class="{ diagram: CITY_PHOTOS[c]?.diagram }" loading="lazy" decoding="async" width="900" height="1100" draggable="false" />
           <span class="mono city-n">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="city-b"><b class="display">{{ c }}</b><span class="mono">{{ cityCount[c] ?? 0 }} {{ t('itens') }}</span></span>
         </NuxtLink>
+        <p v-if="CITY_PHOTOS[c]" class="city-cr mono">
+          {{ t('Foto') }}: {{ CITY_PHOTOS[c]!.author }} · <a :href="CITY_PHOTOS[c]!.licenseUrl || CITY_PHOTOS[c]!.commons" target="_blank" rel="noopener license">{{ CITY_PHOTOS[c]!.license }}</a> ·
+          <a :href="CITY_PHOTOS[c]!.commons" target="_blank" rel="noopener">Wikimedia Commons</a> · <a :href="CITY_PHOTOS[c]!.wikipedia" target="_blank" rel="noopener">Wikipedia</a>
+          <template v-if="CITY_PHOTOS[c]!.diagram"> · {{ t('mapa de localização: o artigo não tem foto') }}</template>
+        </p>
         <ContributeBtn class="city-c" :city="c" kind="agente_cultural" :text="t('Contribuir em') + ' ' + c" sm />
         </div>
       </CatRail>
@@ -242,7 +247,7 @@
 
 <script setup lang="ts">
 import type { HeroSlide } from '~/components/HeroSlider.vue'
-import { CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
+import { CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG, CITY_PHOTOS } from '~/content/home'
 const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
 const { t, locale } = useLocale()
 const img = useImg()
@@ -388,6 +393,8 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .cc-k { color:var(--acc-t) } .cc-t { font-size:1.5rem; line-height:1.05 }
 .city-w { flex:0 0 auto; display:flex; flex-direction:column; gap:.6rem; align-items:flex-start } .city-w .city { width:clamp(240px,28vw,380px) } .city { position:relative; width:clamp(240px,28vw,380px); aspect-ratio:4/5; border-radius:var(--r); overflow:hidden; color:#fff; text-decoration:none }
 .city img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease) } .city:hover img { transform:scale(1.07) }
+.city img.diagram { object-fit:contain; background:#e8e4da; padding:8% }
+.city-cr { max-width:clamp(240px,28vw,380px); font-size:10.5px; line-height:1.45; letter-spacing:.02em; opacity:.8; margin:0 } .city-cr a { color:inherit; text-decoration:underline; text-underline-offset:2px }
 .city::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 50%, rgba(0,0,0,.75)) }
 .city-n { position:absolute; top:16px; left:18px; z-index:2 } .city-b { position:absolute; left:18px; right:18px; bottom:16px; z-index:2; display:flex; flex-direction:column; gap:.4rem } .city-b b { font-weight:400; font-size:2.2rem; line-height:1 }
 .mapsec { padding-block:0 }

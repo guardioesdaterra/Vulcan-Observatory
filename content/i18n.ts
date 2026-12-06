@@ -493,4 +493,6 @@ export const EN: Record<string, string> = {
  "Dados": "Data",
  "O painel de admin funciona só no endereço do servidor (a cópia no GitHub Pages é estática e não tem API).": "The admin panel only works on the server address (the GitHub Pages copy is static and has no API).",
  "Abrir o admin no servidor": "Open the admin on the server",
+ "Foto de": "Photo of",
+ "mapa de localização: o artigo não tem foto": "locator map: the article has no photo",
 }

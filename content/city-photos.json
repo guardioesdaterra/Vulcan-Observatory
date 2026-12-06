@@ -1,0 +1,88 @@
+{
+ "Caldas": {
+  "leadFallback": true,
+  "file": "cities/caldas",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Caldas",
+  "lang": "pt",
+  "width": 1100,
+  "height": 274,
+  "commons": "https://commons.wikimedia.org/wiki/File:CaldasPan.jpg",
+  "author": "Renandias85",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "title": "CaldasPan"
+ },
+ "Poços de Caldas": {
+  "file": "cities/pocos-de-caldas",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas",
+  "lang": "pt",
+  "width": 1100,
+  "height": 620,
+  "commons": "https://commons.wikimedia.org/wiki/File:Po%C3%A7os_de_Caldas_(8342713496).jpg",
+  "author": "Andreia Reis from São Paulo, Brasil",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "title": "Poços de Caldas (8342713496)"
+ },
+ "Águas da Prata": {
+  "file": "cities/aguas-da-prata",
+  "wikipedia": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata",
+  "lang": "pt",
+  "width": 1100,
+  "height": 825,
+  "commons": "https://commons.wikimedia.org/wiki/File:Aguas_da_Prata_-_Brazil.JPG",
+  "author": "Yon10",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "title": "Aguas da Prata - Brazil"
+ },
+ "Andradas": {
+  "file": "cities/andradas",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Andradas",
+  "lang": "pt",
+  "width": 1100,
+  "height": 825,
+  "commons": "https://commons.wikimedia.org/wiki/File:Vistaparcialdeandradas.jpg",
+  "author": "Alexandrepastre",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "title": "Vistaparcialdeandradas"
+ },
+ "Santa Rita de Caldas": {
+  "diagram": true,
+  "file": "cities/santa-rita-de-caldas",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas",
+  "lang": "pt",
+  "width": 1100,
+  "height": 883,
+  "commons": "https://commons.wikimedia.org/wiki/File:MinasGerais_Municip_SantaRitadeCaldas.svg",
+  "author": "Raphael Lorenzeto de Abreu",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "title": "MinasGerais Municip SantaRitadeCaldas"
+ },
+ "São João da Boa Vista": {
+  "file": "cities/sao-joao-da-boa-vista",
+  "wikipedia": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista",
+  "lang": "pt",
+  "width": 1100,
+  "height": 730,
+  "commons": "https://commons.wikimedia.org/wiki/File:Sao_joao_da_boa_vista.jpg",
+  "author": "Leonardo Beraldo",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "title": "Sao joao da boa vista"
+ },
+ "Ibitiura de Minas": {
+  "file": "cities/ibitiura-de-minas",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas",
+  "lang": "pt",
+  "width": 1100,
+  "height": 825,
+  "commons": "https://commons.wikimedia.org/wiki/File:Jardim_ibitiura.jpg",
+  "author": "Autor não informado",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "title": "Jardim ibitiura"
+ }
+}
