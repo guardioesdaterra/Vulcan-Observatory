@@ -405,6 +405,7 @@ export const EN: Record<string, string> = {
  "Mascote do Vulcão": "Vulcan mascot",
  "Onde": "Where",
  "Silhueta": "Silhouette",
+ "Outras fontes": "Other sources",
  "Fonte das medidas": "Sources for the figures",
  "Um mapa só com processos minerários da ANM, áreas protegidas e agentes culturais do planalto.": "One map with ANM mining processes, protected areas and cultural agents of the plateau.",
  "Explore as camadas e aproxime a sua cidade.": "Explore the layers and zoom in on your city.",

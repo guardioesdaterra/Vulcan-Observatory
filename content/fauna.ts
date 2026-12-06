@@ -1,4 +1,4 @@
-// Animals of the plateau shown as silhouettes. Every "where" line comes from the cited paper.
+// Animals of the plateau shown as silhouettes. Every "where" line comes from the cited paper or from the listed further sources; local observer reports are labelled as reports.
 // Silhouettes: PhyloPic (phylopic.org), public-domain or CC0 files, kept in public/fauna/.
 export interface Fauna {
   id: string; file: string
@@ -7,6 +7,8 @@ export interface Fauna {
   statusPt?: string; statusEn?: string
   artPt?: string; artEn?: string
   cite: string; doi: string; artist: string; license: string
+  // Further sources for the same "where" line: label, link and kind (record, press, report).
+  more?: { label: string; url: string }[]
 }
 
 const MACHADO = { cite: 'Machado et al., 2016', doi: '10.15560/12.5.1962' }
@@ -15,10 +17,18 @@ const NEVES = { cite: 'Neves et al., 2018', doi: '10.1590/0001-3765201820170203'
 export const FAUNA: Record<string, Fauna> = {
   lobo: {
     id: 'lobo', file: 'lobo.svg', namePt: 'Lobo-guará', nameEn: 'Maned wolf', sci: 'Chrysocyon brachyurus',
-    wherePt: 'Registrado em fragmentos de mata do Planalto de Poços de Caldas, em um levantamento de 12 áreas feito entre dezembro de 2002 e fevereiro de 2004. Os autores lembram que a espécie é restrita a áreas abertas de Cerrado.',
-    whereEn: 'Recorded in forest fragments of the Poços de Caldas Plateau, in a survey of 12 areas between December 2002 and February 2004. The authors note the species is restricted to open Cerrado areas.',
+    wherePt: 'Registrado em fragmentos de mata do Planalto de Poços de Caldas, em um levantamento de 12 áreas feito entre dezembro de 2002 e fevereiro de 2004. Os autores lembram que a espécie é restrita a áreas abertas de Cerrado. Há também registros no GBIF/iNaturalist na região do planalto (2014, 2019 e 2025), com coordenadas ocultadas em cerca de 30 km por ser espécie ameaçada, então não valem para um município só. A imprensa local noticiou o lobo-guará em Poços de Caldas (jul/2024) e em Andradas (mai/2021). Relato de observadores locais: o lobo-guará é visto em Águas da Prata, Caldas e Machado segundo moradores e observadores da região. Ainda sem registro científico publicado para esses municípios.',
+    whereEn: 'Recorded in forest fragments of the Poços de Caldas Plateau, in a survey of 12 areas between December 2002 and February 2004. The authors note the species is restricted to open Cerrado areas. There are also GBIF/iNaturalist records in the plateau region (2014, 2019 and 2025), with coordinates hidden by about 30 km because the species is threatened, so they do not belong to a single municipality. Local press reported the maned wolf in Poços de Caldas (Jul 2024) and in Andradas (May 2021). Report from local observers: the maned wolf is seen in Águas da Prata, Caldas and Machado according to residents and observers in the region. No published scientific record yet for these municipalities.',
     statusPt: 'Quase ameaçado na Lista Vermelha da IUCN (avaliação de 2015).', statusEn: 'Near Threatened on the IUCN Red List (2015 assessment).',
     ...MACHADO, artist: 'PhyloPic', license: 'Public Domain Mark 1.0',
+    more: [
+      { label: 'GBIF 6251997705 (2025, CC BY-NC)', url: 'https://www.gbif.org/occurrence/6251997705' },
+      { label: 'GBIF 2518016577 (2019, CC BY)', url: 'https://www.gbif.org/occurrence/2518016577' },
+      { label: 'GBIF 4519116718 (2014, CC BY-NC)', url: 'https://www.gbif.org/occurrence/4519116718' },
+      { label: 'PoçosCom, 09/07/2024', url: 'https://pocoscom.com/lobo-guara-e-visto-pelas-ruas-do-dom-bosco/' },
+      { label: 'PoçosCom, 15/07/2024', url: 'https://pocoscom.com/reporter-fotografico-captura-lobo-guara-na-zona-sul/' },
+      { label: 'ANTV Andradas, 06/05/2021', url: 'https://www.tvandradas.com.br/2021/05/06/bombeiros-capturam-lobo-guara-em-andradas/' },
+    ],
   },
   puma: {
     id: 'puma', file: 'puma.svg', namePt: 'Onça-parda', nameEn: 'Cougar', sci: 'Puma concolor',

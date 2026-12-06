@@ -10,6 +10,7 @@
       <span class="fs-t"><u>{{ t('Onde') }}</u> {{ en ? a.whereEn : a.wherePt }}</span>
       <span v-if="a.statusPt" class="fs-t">{{ en ? a.statusEn : a.statusPt }}</span>
       <span class="fs-t fs-m">{{ en ? (a.artEn || '') : (a.artPt || '') }}</span>
+      <span v-if="a.more" class="fs-t fs-m">{{ t('Outras fontes') }}: <template v-for="(m, i) in a.more" :key="m.url"><a :href="m.url" target="_blank" rel="noopener">{{ m.label }}</a><template v-if="i < a.more.length - 1"> · </template></template></span>
       <span class="fs-t fs-m"><a :href="'https://doi.org/' + a.doi" target="_blank" rel="noopener">{{ a.cite }}</a> · {{ t('Silhueta') }}: {{ a.artist }}, {{ a.license }}, <a href="https://www.phylopic.org" target="_blank" rel="noopener">PhyloPic</a></span>
     </span>
   </span>
