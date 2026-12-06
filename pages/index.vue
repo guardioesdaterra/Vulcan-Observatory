@@ -35,13 +35,13 @@
         <li v-for="(r, i) in LIB" :key="r.l"><NuxtLink :to="r.to" class="lib-row" data-cursor="ver"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display lib-n">{{ t(r.l) }}</span><span class="mono lib-c">{{ r.c }}</span></NuxtLink></li>
       </ul>
 
-      <CatRail :kicker="t('Catálogo')" :title="t('Espaços culturais')" to="/explorar">
+      <CatRail :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar">
         <NuxtLink v-for="e in espacos" :key="e.id" to="/explorar" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
       </CatRail>
-      <CatRail :kicker="t('Catálogo')" :title="t('Pontos de cultura e turismo')" to="/explorar">
+      <CatRail :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar">
         <NuxtLink v-for="e in pontos" :key="e.id" to="/explorar" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
       </CatRail>
-      <CatRail :kicker="t('Catálogo')" :title="t('Agentes culturais')" to="#diretorio">
+      <CatRail :kicker="t('Acervo')" :title="t('Agentes culturais')" to="#diretorio">
         <a v-for="a in agentsRail" :key="a[4] + a[2]" :href="a[4]" target="_blank" rel="noopener" class="cc"><span class="cc-ph" :style="{ '--h': hue(a[2]) }"><b class="display">{{ initials(a[2]) }}</b></span><span class="mono cc-k">{{ t(labelOf(a[5])) }}</span><span class="cc-t display">{{ a[2] }}</span></a>
       </CatRail>
     </section>

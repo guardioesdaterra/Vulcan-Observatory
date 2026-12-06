@@ -242,7 +242,7 @@ export const EN: Record<string, string> = {
  "As nascentes de Águas da Prata são arrendadas para a iniciativa privada.": "The springs of Águas da Prata are leased to private enterprise.",
  "Bandeirantes paulistas descobrem ouro no território. Para escoar a riqueza nascem os caminhos do ouro, com postos militares e de controle fiscal — um deles entre o atual Bairro do Marco e o centro de Águas da Prata, com uma tranqueira de troncos documentada em registros da época.": "Bandeirantes from São Paulo find gold in the territory. To carry the wealth out, the gold roads are born, with military and tax-control posts, one of them between today's Bairro do Marco and downtown Águas da Prata, with a log barricade documented in records of the time.",
  "Biblioteca viva": "Living library",
- "Catálogo": "Catalog",
+ "Acervo": "Collection",
  "Caçando na fazenda do coronel Gabriel Ferreira, Rufino nota um veio d'água às beiras do Ribeirão da Prata, procurado pelos animais. Ao beber, suas frequentes indisposições estomacais desaparecem — e ele espalha a notícia com a comunidade da Estrada de Ferro Mogiana.": "Hunting on Colonel Gabriel Ferreira's farm, Rufino notices a water vein by the Ribeirão da Prata, sought out by animals. After drinking, his frequent stomach troubles disappear, and he spreads the news among the Mogiana Railroad community.",
  "Contribuir": "Contribute",
  "Copam aprova, em 19 de dezembro, as licenças prévias Colossus (Viridis, Poços de Caldas) e Caldeira (Meteoric, Caldas).": "On December 19, Copam approves the preliminary licenses for Colossus (Viridis, Poços de Caldas) and Caldeira (Meteoric, Caldas).",
