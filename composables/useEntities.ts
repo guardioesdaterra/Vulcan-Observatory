@@ -17,7 +17,7 @@ export async function useEntities() {
   return data
 }
 
-export type EgSummary = { generated_at: string; agents: number; agents_floresta_ativista: number; agents_mapa_cultura: number; claims: number; protected_areas: number; claims_by_category: Record<string, number> }
+export type EgSummary = { generated_at: string; agents: number; agents_floresta_ativista: number; agents_mapa_cultura: number; claims: number; claims_ree?: number; anm?: { fetched_at: string; source_url: string; official: { polygons: number; unique_processes: number } }; protected_areas: number; claims_by_category: Record<string, number> }
 
 export async function useEgSummary() {
   const base = useRuntimeConfig().app.baseURL

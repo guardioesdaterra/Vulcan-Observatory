@@ -20,6 +20,7 @@ const base = useRuntimeConfig().app.baseURL
 const entities = await useEntities()
 const layers = reactive([
   { id: 'claims', label: 'Processos minerários (ANM)', color: '#ff3b1d', on: true, count: 0, ids: ['claims-fill', 'claims-line'] },
+  { id: 'ree', label: 'Só terras raras', color: '#ffd23f', on: false, count: 0, ids: [] },
   { id: 'prot', label: 'Áreas protegidas', color: '#d4ff00', on: true, count: 0, ids: ['prot-fill', 'prot-line'] },
   { id: 'agents', label: 'Agentes culturais', color: '#00e5ff', on: true, count: 0, ids: ['agents', 'agents-count', 'agents-pt'] },
   { id: 'ents', label: 'Nascentes, espaços e pontos', color: '#ff3b30', on: true, count: 0, ids: ['ents'] },
@@ -39,16 +40,16 @@ onMounted(async () => {
     }, layers: [{ id: 'dark', type: 'raster', source: 'dark' }, { id: 'light', type: 'raster', source: 'light', layout: { visibility: 'none' } }] },
   })
   const [claims, prot, agents] = await Promise.all([fetchJson('eg-claims.geojson'), fetchJson('eg-protected.geojson'), fetchJson('eg-agents.json')])
-  layers[0]!.count = claims.features.length; layers[1]!.count = prot.features.length; layers[2]!.count = agents.length
+  layers[0]!.count = claims.features.length; layers[1]!.count = claims.features.filter((f: any) => f.properties.ree).length; layers[2]!.count = prot.features.length; layers[3]!.count = agents.length
   const pts = entities.value.entities.filter((e) => e.lat != null)
-  layers[3]!.count = pts.length
+  layers[4]!.count = pts.length
   map.on('load', () => {
     const m = map!
     m.addSource('claims', { type: 'geojson', data: claims }); m.addSource('prot', { type: 'geojson', data: prot })
     m.addSource('agents', { type: 'geojson', cluster: true, clusterRadius: 38, data: { type: 'FeatureCollection', features: agents.map((a: any[]) => ({ type: 'Feature', properties: { name: a[2], src: a[3], url: a[4] }, geometry: { type: 'Point', coordinates: [a[0], a[1]] } })) } })
     m.addSource('ents', { type: 'geojson', data: { type: 'FeatureCollection', features: pts.map((e) => ({ type: 'Feature', properties: { name: e.name, city: e.city, color: ENT_COLOR[e.type] ?? '#fff', url: e.source.url }, geometry: { type: 'Point', coordinates: [e.lon!, e.lat!] } })) } })
-    m.addLayer({ id: 'claims-fill', type: 'fill', source: 'claims', paint: { 'fill-color': '#ff3b1d', 'fill-opacity': 0.28 } })
-    m.addLayer({ id: 'claims-line', type: 'line', source: 'claims', paint: { 'line-color': '#ff3b1d', 'line-width': 0.9 } })
+    m.addLayer({ id: 'claims-fill', type: 'fill', source: 'claims', paint: { 'fill-color': ['case', ['get', 'ree'], '#ff3b1d', '#c98b4a'], 'fill-opacity': ['case', ['get', 'ree'], 0.4, 0.2] } })
+    m.addLayer({ id: 'claims-line', type: 'line', source: 'claims', paint: { 'line-color': ['case', ['get', 'ree'], '#ff3b1d', '#c98b4a'], 'line-width': 0.9 } })
     m.addLayer({ id: 'prot-fill', type: 'fill', source: 'prot', paint: { 'fill-color': '#d4ff00', 'fill-opacity': 0.14 } })
     m.addLayer({ id: 'prot-line', type: 'line', source: 'prot', paint: { 'line-color': '#d4ff00', 'line-width': 1.6, 'line-dasharray': [2, 2] } })
     m.addLayer({ id: 'agents', type: 'circle', source: 'agents', filter: ['has', 'point_count'], paint: { 'circle-color': '#00e5ff', 'circle-opacity': 0.85, 'circle-radius': ['step', ['get', 'point_count'], 11, 10, 15, 50, 20], 'circle-stroke-width': 4, 'circle-stroke-color': 'rgba(0,229,255,.25)' } })
@@ -67,7 +68,7 @@ onMounted(async () => {
   })
 })
 const applyTheme = () => { if (!map?.getLayer('dark')) return; map.setLayoutProperty('dark', 'visibility', isDark.value ? 'visible' : 'none'); map.setLayoutProperty('light', 'visibility', isDark.value ? 'none' : 'visible') }
-const applyVis = () => { if (!map?.getLayer('ents')) return; for (const l of layers) for (const id of l.ids) map.setLayoutProperty(id, 'visibility', l.on ? 'visible' : 'none') }
+const applyVis = () => { if (!map?.getLayer('ents')) return; const only = layers.find((l) => l.id === 'ree')!.on; for (const id of ['claims-fill', 'claims-line']) map.setFilter(id, only ? ['==', ['get', 'ree'], true] : null); for (const l of layers) for (const id of l.ids) map.setLayoutProperty(id, 'visibility', l.on ? 'visible' : 'none') }
 watch(isDark, applyTheme)
 watch(layers, applyVis, { deep: true })
 onBeforeUnmount(() => map?.remove())

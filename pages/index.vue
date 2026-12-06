@@ -72,7 +72,7 @@
       <div class="chap mono"><b>05</b><i /><span>{{ t(`Em números`) }}</span></div>
       <div class="st-grid">
         <div><b class="display" ref="cAgents">0</b><span class="mono">{{ t(`agentes culturais no mapa`) }}</span></div>
-        <div><b class="display" ref="cClaims">0</b><span class="mono">{{ t(`processos minerários registrados na ANM`) }}</span></div>
+        <div><b class="display" ref="cClaims">0</b><span class="mono">{{ t(`processos minerários ativos na ANM`) }}</span></div>
         <div><b class="display" ref="cCan">0</b><span class="mono">{{ t(`canais oficiais`) }}</span></div>
         <div><b class="display" ref="cProt">0</b><span class="mono">{{ t(`áreas protegidas`) }}</span></div>
       </div>
@@ -109,8 +109,9 @@
       <div class="chap mono"><b>08</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
       <div class="rush-grid">
         <div class="rush-l">
-          <div class="rush-num display"><span>{{ eg?.claims ?? 238 }}</span></div>
-          <p class="mono">{{ t(`processos minerários registrados na ANM no recorte do planalto. Um polígono é um direito ou pedido, não uma licença.`) }}</p>
+          <div class="rush-num display"><span>{{ eg?.claims ?? 2047 }}</span></div>
+          <p class="mono">{{ t(`processos minerários ativos na ANM no recorte do planalto. Um processo é um direito ou pedido, não uma licença.`) }}</p>
+          <p v-if="eg?.anm" class="mono rush-src">{{ eg.claims_ree }} {{ t(`com substâncias de terras raras ou associadas`) }} · {{ t(`Fonte`) }}: <a :href="eg.anm.source_url" target="_blank" rel="noopener">ANM/SIGMINE ↗</a> · {{ t(`consulta em`) }} {{ new Date(eg.anm.fetched_at).toLocaleDateString(locale === 'en' ? 'en-GB' : 'pt-BR') }}</p>
         </div>
         <div class="rush-r">
           <div class="r-blk rv"><div class="mono">{{ t(`Poços de Caldas · Viridis`) }}</div><h3 class="display">Colossus</h3><p>{{ t(`Licença prévia aprovada pelo Copam em 19 de dezembro de 2025, depois de duas votações adiadas. Preocupações: mineração na zona de recarga do Aquífero Alcalino e 93 nascentes na área do projeto, segundo o movimento (98 segundo o MPF).`) }}</p></div>
@@ -210,7 +211,7 @@
 <script setup lang="ts">
 import { HERO_IMG, CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
 const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
-const { t } = useLocale()
+const { t, locale } = useLocale()
 const img = useImg()
 const igData = await useInstagramPosts()
 const hasIg = computed(() => (igData.value?.posts?.length ?? 0) > 0)
@@ -310,7 +311,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .ly-b { display:flex; flex-direction:column; gap:.8rem } .ly-h { font-size:clamp(2.2rem,4.5vw,4rem); line-height:.95 } .ly-t { font:400 1.2rem/1.3 var(--serif); max-width:40ch }
 @media (max-width:800px) { .layer { grid-template-columns:2.5rem 1fr } .ly-b { grid-column:1 / -1 } .ly-img { grid-column:2 } }
 .rush-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:clamp(1.5rem,4vw,4rem); margin-top:1rem; align-items:start }
-.rush-num { font-size:clamp(7rem,20vw,18rem); line-height:.8; color:var(--acc) } .rush-l p { max-width:30ch; color:var(--dk-mut) }
+.rush-num { font-size:clamp(7rem,20vw,18rem); line-height:.8; color:var(--acc) } .rush-l p { max-width:30ch; color:var(--dk-mut) } .rush-src a { color:var(--acc-t) }
 .r-blk { border-top:1px solid var(--dk-hair); padding:1.2rem 0 1.6rem } .r-blk h3 { font-size:clamp(2.5rem,5vw,4.5rem); margin:.3rem 0 .6rem } .r-blk p { font:400 1.15rem/1.35 var(--serif); max-width:46ch; color:var(--dk-ink) }
 .r-fig { margin:1rem 0 0 } .r-fig img { width:100%; height:auto; border-radius:var(--r); display:block }
 @media (max-width:800px) { .rush-grid { grid-template-columns:1fr } }

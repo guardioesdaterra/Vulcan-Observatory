@@ -16,6 +16,7 @@
       </article>
     </div>
     <p v-if="visible.length < filtered.length" class="more"><button class="btn lava" @click="limit += 60">Mostrar mais</button></p>
+    <AnmProcessos />
   </main>
 </template>
 
