@@ -19,7 +19,19 @@
 <script setup lang="ts">
 import type { ThemeChoice } from '~/composables/useTheme'
 const open = ref(false), solid = ref(false)
-onMounted(() => { const f = () => (solid.value = scrollY > 60); f(); addEventListener('scroll', f, { passive: true }); onBeforeUnmount(() => removeEventListener('scroll', f)) })
+onMounted(() => {
+  // Over the orange footer the difference blend turns the header and cursor cyan. There they switch to plain dark ink.
+  const root = document.documentElement
+  const f = () => {
+    solid.value = scrollY > 60
+    const ft = document.querySelector('footer.foot')
+    const hh = (document.querySelector('.hdr') as HTMLElement | null)?.offsetHeight ?? 74
+    root.classList.toggle('over-foot', !!ft && ft.getBoundingClientRect().top < hh && ft.getBoundingClientRect().bottom > hh)
+  }
+  const mv = (e: PointerEvent) => root.classList.toggle('cur-foot', !!(e.target as Element | null)?.closest?.('footer.foot'))
+  f(); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); addEventListener('pointermove', mv, { passive: true })
+  onBeforeUnmount(() => { removeEventListener('scroll', f); removeEventListener('resize', f); removeEventListener('pointermove', mv); root.classList.remove('over-foot', 'cur-foot') })
+})
 const onNav = (e: Event) => { if ((e.target as HTMLElement).closest('a')) open.value = false }
 watch(() => useRoute().fullPath, () => (open.value = false))
 const { choice } = useTheme()

@@ -122,3 +122,9 @@ a[target="_blank"]:not(.fab):not(.hs-go):not(.cb):not(.btn):not(.dhc-i)::after {
 @media (max-width:700px) { .ml-b { width:100%; justify-content:center } }
 .fdata { margin-top:6vh; padding-top:1.4rem; border-top:1px solid #0e0e0c; display:grid; gap:1rem; justify-items:start } .fdata p { margin:0; max-width:70ch; font-size:12px; line-height:1.6; letter-spacing:.02em }
 .fdata { padding-bottom:3.5rem }
+/* header and cursor over the orange footer: dark ink instead of the difference blend (which renders cyan on orange) */
+html.over-foot .hdr:not(.open) { mix-blend-mode:normal; color:#0e0e0c }
+html.over-foot .hdr:not(.open) .tsw button.on { background:#0e0e0c; color:#ff4b1f }
+html.cur-foot .cur { mix-blend-mode:normal; color:#0e0e0c } html.cur-foot .cur-dot { background:#0e0e0c } html.cur-foot .cur-ring { border-color:#0e0e0c }
+.fdata p { font-size:15px; line-height:1.65; letter-spacing:0; text-transform:none; max-width:64ch; font-weight:500 }
+@media (max-width:800px) { html.over-foot .hdr.solid:not(.open) { color:var(--ink) } html.over-foot .hdr.solid:not(.open) .tsw button.on { background:var(--ink); color:var(--bg) } }
