@@ -55,7 +55,7 @@ for (const f of JSON.parse(readFileSync(egPath, 'utf8')).features) {
   const p = f.properties, [lon, lat] = f.geometry.coordinates
   const sys = p.source
   add({
-    import_key: `${sys}:${p.source_id}`, kind: 'agente_cultural', name: String(p.name || '').trim(), city: null, lat, lon,
+    import_key: `${sys}:${p.source_id}`, kind: 'agente_cultural', name: String(p.name || '').trim() || `(sem nome) Mapa Cultura #${p.source_id}`, city: null, lat, lon,
     url: p.single_url || null, description: null, tags: { subtype: p.subtype || null },
     sources: [{ system: sys, external_id: String(p.source_id), url: p.single_url || null, license: LICENSE[sys] || null, collected_at: null }],
   })
@@ -76,7 +76,7 @@ if (USE_DB) {
       const sys = SRC_MAP[d.source] || d.source
       const k = `${sys}:${d.external_id}`
       if (byKey.has(k)) continue
-      add({ import_key: k, kind: 'agente_cultural', name: String(d.name || '').trim(), city: null, lat: d.latitude, lon: d.longitude, url: d.single_url || null, description: null, tags: { only_in: 'egmaps_db' },
+      add({ import_key: k, kind: 'agente_cultural', name: String(d.name || '').trim() || `(sem nome) ${d.external_id || d.id}`, city: null, lat: d.latitude, lon: d.longitude, url: d.single_url || null, description: null, tags: { only_in: 'egmaps_db' },
         sources: [{ system: sys, external_id: String(d.external_id), url: d.single_url || null, license: LICENSE[sys] || null, collected_at: d.synced_at || null }] })
       log.db_only_added++
     }

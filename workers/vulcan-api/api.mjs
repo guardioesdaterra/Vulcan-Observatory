@@ -273,6 +273,16 @@ async function sbJson(env, path, init) {
   const t = await r.text();
   return t ? JSON.parse(t) : null;
 }
+// PostgREST caps a response at 1000 rows: page through with limit/offset until a short page.
+async function sbAll(env, path, max = 20000) {
+  const out = [];
+  for (let off = 0; off < max; off += 1000) {
+    const page = await sbJson(env, path + (path.includes('?') ? '&' : '?') + 'limit=1000&offset=' + off);
+    out.push(...page);
+    if (page.length < 1000) break;
+  }
+  return out;
+}
 const num = (v) => (v === '' || v === null || v === undefined ? null : Number.isFinite(Number(v)) ? Number(v) : NaN);
 const esc = (s) => encodeURIComponent(String(s));
 
@@ -282,10 +292,10 @@ async function placeAudit(env, placeId, actor, action, before, after) {
 
 async function placesPublic(env, url) {
   if (!sbReady(env)) return err(503, 'not_configured');
-  const q = ['select=id,kind,name,city,scope,lat,lon,url,description,tags,sources,verified,audit,updated_at', 'order=name.asc', 'limit=5000'];
+  const q = ['select=id,kind,name,city,scope,lat,lon,url,description,tags,sources,verified,audit,updated_at', 'order=name.asc,id.asc'];
   const kind = url.searchParams.get('kind'); if (kind && KINDS.includes(kind)) q.push('kind=eq.' + kind);
   const city = url.searchParams.get('city'); if (city) q.push('city=eq.' + esc(city.slice(0, 80)));
-  const rows = await sbJson(env, 'vulcan_places_public?' + q.join('&'));
+  const rows = await sbAll(env, 'vulcan_places_public?' + q.join('&'));
   return json({ generated_at: new Date().toISOString(), count: rows.length, places: rows }, 200, { 'cache-control': 'public, max-age=120', 'access-control-allow-origin': '*' });
 }
 
@@ -370,7 +380,7 @@ async function adminPlaces(req, env, path, m, url, actor) {
     return json({ total, limit, offset, rows: await r.json() });
   }
   if (path === '/api/admin/places/stats' && m === 'GET') {
-    const rows = await sbJson(env, 'vulcan_places?select=status,audit,kind,scope,origin,city&limit=10000');
+    const rows = await sbAll(env, 'vulcan_places?select=status,audit,kind,scope,origin,city&order=id.asc');
     const by = (k) => rows.reduce((a, r) => { const v = r[k] || '_none'; a[v] = (a[v] || 0) + 1; return a; }, {});
     const cand = await sbJson(env, 'vulcan_place_candidates?select=id&state=eq.open&limit=10000');
     return json({ total: rows.length, status: by('status'), audit: by('audit'), kind: by('kind'), scope: by('scope'), origin: by('origin'), city: by('city'), open_candidates: cand.length });
