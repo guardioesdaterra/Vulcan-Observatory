@@ -1,0 +1,69 @@
+<template>
+  <div class="hs" role="region" aria-roledescription="carousel" :aria-label="t('Destaques da Região')" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false" @touchstart.passive="onTs" @touchend.passive="onTe">
+    <div class="hs-bg" aria-hidden="true">
+      <img v-for="(s, i) in slides" :key="s.id" :src="img(s.img)" alt="" :class="{ on: i === cur }" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" width="1800" height="1200" />
+    </div>
+    <div class="hs-shade" aria-hidden="true" />
+    <slot />
+    <div class="hs-card" aria-live="off">
+      <p class="mono hs-k">{{ t('Destaques da Região') }} · {{ String(cur + 1).padStart(2, '0') }} / {{ String(slides.length).padStart(2, '0') }}</p>
+      <div v-for="(s, i) in slides" v-show="i === cur" :key="s.id" class="hs-s" :aria-hidden="i !== cur" :role="'group'" :aria-roledescription="'slide'" :aria-label="`${i + 1} / ${slides.length}`">
+        <p class="mono hs-t">{{ s.kicker }}</p>
+        <h2 class="display hs-h">{{ s.title }}</h2>
+        <p class="hs-p">{{ s.text }}</p>
+        <p class="hs-act">
+          <component :is="s.ext ? 'a' : NuxtLink" v-bind="s.ext ? { href: s.to, target: '_blank', rel: 'noopener' } : { to: s.to }" class="hs-go mono" :tabindex="i === cur ? 0 : -1">{{ s.cta || t('Abrir') }} <span aria-hidden="true">→</span></component>
+          <ContributeBtn :kind="s.kind" :city="s.city" :note="s.title" :tabindex="i === cur ? 0 : -1" solid />
+        </p>
+      </div>
+      <div class="hs-ctl">
+        <button type="button" class="hs-b" :aria-label="t('Anterior')" @click="go(cur - 1)"><span aria-hidden="true">←</span></button>
+        <button v-for="(s, i) in slides" :key="s.id" type="button" class="hs-d" :class="{ on: i === cur }" :aria-label="`${t('Destaque')} ${i + 1}: ${s.title}`" :aria-current="i === cur" @click="go(i)"><i /></button>
+        <button type="button" class="hs-b" :aria-label="t('Próximo')" @click="go(cur + 1)"><span aria-hidden="true">→</span></button>
+        <button v-if="auto" type="button" class="hs-b hs-p2" :aria-label="paused ? t('Retomar') : t('Pausar')" :aria-pressed="paused" @click="paused = !paused"><svg v-if="paused" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg><svg v-else viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" /></svg></button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { NuxtLink } from '#components'
+export interface HeroSlide { id: string; img: string; kicker: string; title: string; text: string; to: string; ext?: boolean; cta?: string; kind?: string; city?: string }
+const props = defineProps<{ slides: HeroSlide[] }>()
+const { t } = useLocale()
+const img = useImg()
+const cur = ref(0), hold = ref(false), paused = ref(false), auto = ref(false)
+const go = (i: number) => { const n = props.slides.length; cur.value = ((i % n) + n) % n }
+let timer: ReturnType<typeof setInterval> | undefined, x0 = 0
+const onTs = (e: TouchEvent) => { x0 = e.touches[0]!.clientX; hold.value = true }
+const onTe = (e: TouchEvent) => { const dx = (e.changedTouches[0]?.clientX ?? x0) - x0; if (Math.abs(dx) > 50) go(cur.value + (dx < 0 ? 1 : -1)); setTimeout(() => (hold.value = false), 4000) }
+onMounted(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  auto.value = true
+  timer = setInterval(() => { if (!hold.value && !paused.value && !document.hidden) go(cur.value + 1) }, 7000)
+})
+onBeforeUnmount(() => timer && clearInterval(timer))
+</script>
+
+<style scoped>
+.hs { position:absolute; inset:0; color:#fff }
+.hs-bg { position:absolute; inset:0; background:#000 }
+.hs-bg img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.1s ease }
+.hs-bg img.on { opacity:1; animation:hsk 14s ease-out both }
+@keyframes hsk { from { transform:scale(1.07) } to { transform:scale(1) } }
+.hs-shade { position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.08) 32%, rgba(0,0,0,.82)) }
+.hs-card { position:absolute; z-index:3; right:var(--pad); bottom:clamp(1.5rem,4vw,3rem); width:min(430px, calc(100vw - 2 * var(--pad))); padding:1.2rem 1.3rem 1rem; background:rgba(8,7,5,.72); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.25); border-top:4px solid #ff4b1f }
+.hs-k { margin:0 0 .9rem; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.8) }
+.hs-t { margin:0 0 .35rem; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#ff8a63 }
+.hs-h { margin:0; font-size:clamp(1.7rem,2.6vw,2.4rem); line-height:1; font-weight:400 }
+.hs-p { margin:.7rem 0 1rem; font:400 15px/1.35 var(--sans); color:rgba(255,255,255,.9); min-height:2.7em }
+.hs-act { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:0 0 .9rem }
+.hs-go { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; padding:0 1rem; border:1px solid rgba(255,255,255,.7); border-radius:99px; color:#fff; font-size:11px; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; transition:background .2s, color .2s }
+.hs-go:hover { background:#fff; color:#0b0a08 }
+.hs-ctl { display:flex; align-items:center; gap:.2rem; border-top:1px solid rgba(255,255,255,.2); padding-top:.5rem }
+.hs-b { width:44px; height:44px; border-radius:50%; border:0; background:transparent; color:#fff; cursor:pointer; font:600 15px var(--sans) } .hs-b:hover { background:rgba(255,255,255,.15) }
+.hs-d { width:28px; height:44px; border:0; background:transparent; cursor:pointer; display:grid; place-items:center } .hs-d i { display:block; width:18px; height:3px; background:rgba(255,255,255,.4); transition:background .2s, width .2s } .hs-d.on i { background:#ff4b1f; width:26px }
+.hs-p2 { margin-left:auto; font-size:11px }
+@media (max-width:800px) { .hs-card { left:12px; right:12px; width:auto; bottom:12px; padding:1rem } .hs-p { min-height:0 } .hs-d { width:22px } }
+@media (prefers-reduced-motion: reduce) { .hs-bg img.on { animation:none } .hs-bg img { transition:none } }
+</style>

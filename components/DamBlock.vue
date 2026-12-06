@@ -8,7 +8,7 @@
           <span class="dm-chip mono"><i />{{ en ? b.stEn : b.st }}</span>
           <b class="display">{{ en ? b.nameEn : b.name }}</b>
           <span class="mono dm-where">{{ en ? b.whereEn : b.where }}</span>
-          <a class="mono" :href="b.url" target="_blank" rel="noopener">{{ b.src }} · {{ fmt(b.d) }} ↗</a>
+          <a class="mono" :href="b.url" target="_blank" rel="noopener">{{ b.src }} · {{ fmt(b.d) }}</a>
         </li>
       </ul>
       <div class="dm-split">
@@ -16,13 +16,13 @@
         <div class="dm-bar" role="img" :aria-label="`${DAM_SPLIT.total}: ` + DAM_SPLIT.parts.map((x) => x.k + ' ' + x.n).join(', ')">
           <span v-for="(x, i) in DAM_SPLIT.parts" :key="x.k" :class="'p' + i" :style="{ flex: x.n }"><b class="display">{{ x.n }}</b><em class="mono">{{ x.k }}</em></span>
         </div>
-        <a class="mono" :href="DAM_SPLIT.url" target="_blank" rel="noopener">{{ DAM_SPLIT.src }} ↗</a>
+        <a class="mono" :href="DAM_SPLIT.url" target="_blank" rel="noopener">{{ DAM_SPLIT.src }}</a>
       </div>
       <ul class="dm-big">
         <li v-for="s in DAM_STATS.slice(2)" :key="s.l">
           <b class="display">{{ en ? s.kEn : s.k }}</b>
           <span>{{ en ? s.lEn : s.l }}</span>
-          <a class="mono" :href="s.url" target="_blank" rel="noopener">{{ s.src }} · {{ fmt(s.d) }} ↗</a>
+          <a class="mono" :href="s.url" target="_blank" rel="noopener">{{ s.src }} · {{ fmt(s.d) }}</a>
         </li>
       </ul>
       <nav class="dm-nav mono" :aria-label="t(`Ir para`)">
@@ -30,7 +30,7 @@
       </nav>
       <h4 class="mono dm-tl-h">{{ t(`Linha do tempo, só com datas das fontes`) }}</h4>
       <ol class="dm-tl">
-        <li v-for="e in DAM_TIMELINE" :key="e.d + e.src"><span class="mono">{{ fmt(e.d) }}</span><p>{{ en ? e.en : e.pt }}</p><a class="mono" :href="e.url" target="_blank" rel="noopener">{{ e.src }} ↗</a></li>
+        <li v-for="e in DAM_TIMELINE" :key="e.d + e.src"><span class="mono">{{ fmt(e.d) }}</span><p>{{ en ? e.en : e.pt }}</p><a class="mono" :href="e.url" target="_blank" rel="noopener">{{ e.src }}</a></li>
       </ol>
     </section>
 
@@ -41,7 +41,7 @@
         <li v-for="(it, i) in g.items" :key="i" class="dm-row">
           <span class="mono dm-d">{{ fmt(it.d) }}</span>
           <p class="dm-t">{{ en ? it.en : it.pt }}</p>
-          <a class="mono dm-s" :href="it.url" target="_blank" rel="noopener">{{ it.src }} ↗<small v-if="it.note"> ({{ t(it.note) }})</small></a>
+          <a class="mono dm-s" :href="it.url" target="_blank" rel="noopener">{{ it.src }}<small v-if="it.note"> ({{ t(it.note) }})</small></a>
         </li>
       </ol>
     </section>
@@ -60,7 +60,7 @@
       <h3 class="display dm-h">{{ t(`O que ainda não dá para afirmar`) }}</h3>
       <ul class="dm-gaps"><li v-for="g in DAM_GAPS" :key="g.pt">{{ en ? g.en : g.pt }}</li></ul>
       <p class="mono dm-note">{{ t(`Para o dado ao vivo, use o SIGBM Público da ANM e os avisos da Defesa Civil (199).`) }}</p>
-      <p class="dm-links"><a class="btn" href="https://app.anm.gov.br/SIGBM/Publico" target="_blank" rel="noopener">SIGBM Público ↗</a><a class="btn" href="https://www.dme-pc.com.br/noticias/dados-reservatorios/" target="_blank" rel="noopener">{{ t(`Níveis das represas`) }} ↗</a></p>
+      <p class="dm-links"><a class="btn" href="https://app.anm.gov.br/SIGBM/Publico" target="_blank" rel="noopener">SIGBM Público</a><a class="btn" href="https://www.dme-pc.com.br/noticias/dados-reservatorios/" target="_blank" rel="noopener">{{ t(`Níveis das represas`) }}</a></p>
     </section>
   </div>
 </template>

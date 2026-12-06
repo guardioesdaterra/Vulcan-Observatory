@@ -94,3 +94,6 @@ html.dark .bgv-scrim, .sec.dark .bgv-scrim, .dam .bgv-scrim { background:linear-
   .chip, main a[target=_blank], .egm a { min-height:44px; display:inline-flex; align-items:center }
 }
 @media (max-width:800px), (pointer:coarse) { .fs-link { display:inline-flex; align-items:center; min-height:44px; padding-inline:.3rem } }
+
+/* External-link marker drawn with CSS (no glyph, so no emoji rendering on any platform) */
+a[target="_blank"]:not(.fab):not(.hs-go):not(.cb):not(.btn):not(.dhc-i)::after { content:''; display:inline-block; width:.62em; height:.62em; margin-left:.35em; background:currentColor; vertical-align:baseline; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M3 9l6-6M4 3h5v5'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M3 9l6-6M4 3h5v5'/%3E%3C/svg%3E") center/contain no-repeat }

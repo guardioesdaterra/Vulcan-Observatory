@@ -4,7 +4,7 @@
     <button type="button" class="burger" :aria-expanded="open" aria-controls="site-nav" @click="open = !open">{{ open ? t('Fechar') : t('Menu') }}</button>
     <nav id="site-nav" class="nav mono" @click="onNav">
       <NuxtLink to="/mapa">{{ t('Mapa') }}</NuxtLink><NuxtLink to="/explorar">{{ t('Explorar') }}</NuxtLink><NuxtLink to="/fontes">{{ t('Fontes') }}</NuxtLink><NuxtLink to="/sobre">{{ t('Sobre') }}</NuxtLink>
-      <a :href="legacy" class="orig" data-cursor="html">{{ t('Original') }} ↗</a>
+      <a :href="legacy" class="orig" data-cursor="html">More Info</a>
       <div class="tsw" role="group" aria-label="Idioma / Language">
         <button :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
         <button :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>

@@ -204,7 +204,14 @@ async function submitIntake() {
   } finally { sending.value = false }
 }
 
-onMounted(() => { void refresh(); void fetchConfig() })
+onMounted(() => {
+  void refresh(); void fetchConfig()
+  // Prefill from a "contribute" button: ?tipo=&cidade=&nota=
+  const q = useRoute().query, kinds = ['agente_cultural', 'ponto_cultural', 'espaco_cultural', 'noticia']
+  if (typeof q.tipo === 'string' && kinds.includes(q.tipo)) form.kind = q.tipo
+  if (typeof q.cidade === 'string' && (CITIES as readonly string[]).includes(q.cidade)) form.city = q.cidade
+  if (typeof q.nota === 'string') form.notes = q.nota.slice(0, 200)
+})
 </script>
 
 <style scoped>

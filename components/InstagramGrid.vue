@@ -28,7 +28,7 @@
         >
           <a :href="p.url" target="_blank" rel="noopener">{{ t(`Ver post`) }}{{ p.author ? ` ${t(`de`)} @${p.author.replace(/^@/, '')}` : '' }} {{ t(`no Instagram`) }}</a>
         </blockquote>
-        <a v-else class="ig-link" :href="p.url" target="_blank" rel="noopener">{{ t(`Ver post`) }}{{ p.author ? ` ${t(`de`)} @${p.author.replace(/^@/, '')}` : '' }} {{ t(`no Instagram`) }} ↗</a>
+        <a v-else class="ig-link" :href="p.url" target="_blank" rel="noopener">{{ t(`Ver post`) }}{{ p.author ? ` ${t(`de`)} @${p.author.replace(/^@/, '')}` : '' }} {{ t(`no Instagram`) }}</a>
         <footer v-if="p.source" class="ig-src mono mut">
           {{ t(`Fonte`) }}: <a :href="p.source.url" target="_blank" rel="noopener">{{ p.source.name }}</a><span v-if="p.source.license"> · {{ p.source.license }}</span>
         </footer>

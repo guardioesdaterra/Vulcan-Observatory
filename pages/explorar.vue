@@ -11,7 +11,8 @@
       <article v-for="e in visible" :key="e.id" class="card velvet">
         <div class="card-badges"><span class="badge ok">{{ TYPE_LABEL[e.type] ?? e.type }}</span> <span class="badge">{{ e.city }}</span></div>
         <h3>{{ e.name }}</h3>
-        <a v-if="e.url" :href="e.url" target="_blank" rel="noopener">Abrir a matéria ↗</a>
+        <ContributeBtn :city="e.city" :kind="e.type === 'noticia' ? 'noticia' : 'agente_cultural'" :note="e.name" text="Sugerir correção" sm />
+        <a v-if="e.url" :href="e.url" target="_blank" rel="noopener">Abrir a matéria</a>
         <p class="muted" style="font-size:.85rem">Fonte: <a :href="e.source.url" target="_blank" rel="noopener">{{ e.source.name }}</a><span v-if="e.source.license"> · {{ e.source.license }}</span> · coletado em {{ e.source.collected_at.slice(0, 10) }}</p>
       </article>
     </div>

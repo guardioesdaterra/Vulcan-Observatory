@@ -3,7 +3,7 @@
     <div class="chap mono"><b>ANM</b><i /><span>{{ t(`Processos minerários`) }}</span></div>
     <h2 id="anm-h" class="display anm-h">{{ n(all.length || eg?.claims || 0) }} {{ t(`processos ativos no recorte do planalto`) }}</h2>
     <p v-if="eg?.anm" class="mono anm-src">
-      {{ t(`Fonte`) }}: <a :href="eg.anm.source_url" target="_blank" rel="noopener">ANM/SIGMINE ↗</a> · {{ t(`consulta em`) }} {{ date }} ·
+      {{ t(`Fonte`) }}: <a :href="eg.anm.source_url" target="_blank" rel="noopener">ANM/SIGMINE</a> · {{ t(`consulta em`) }} {{ date }} ·
       {{ t(`contagem oficial`) }}: {{ n(eg.anm.official.unique_processes) }} {{ t(`processos`) }} ({{ n(eg.anm.official.polygons) }} {{ t(`polígonos`) }})
     </p>
     <p class="anm-note">{{ t(`Um processo é um direito ou pedido de pesquisa ou lavra, não uma licença ambiental. Estar na lista não indica irregularidade.`) }} {{ t(`O filtro Terras raras inclui substâncias associadas, como zircônio e minério de urânio, pela classificação do EG-Maps.`) }}</p>

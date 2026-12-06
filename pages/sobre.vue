@@ -8,7 +8,7 @@
       <li>Em breve: cadastro colaborativo com entrada por Google e lista de e-mails autorizados, gerida por administradores.</li>
     </ul>
     <div class="divider-pixel" aria-hidden="true" />
-    <p><a class="btn line" :href="base + 'legacy/'">Ver o site anterior ↗</a> <span class="muted"> Explicação original do projeto, em inglês, preservada como estava.</span></p>
+    <p><a class="btn line" :href="base + 'legacy/'">Ver o site anterior</a> <span class="muted"> Explicação original do projeto, em inglês, preservada como estava.</span></p>
   </main>
 </template>
 

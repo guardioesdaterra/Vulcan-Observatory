@@ -2,21 +2,15 @@
   <main ref="root" class="home">
     <!-- HERO -->
     <section class="hero">
-      <img class="hero-img" :src="img(HERO_IMG)" :alt="t(`Fotos reais do território e das pessoas do Planalto`)" width="1800" height="1200" fetchpriority="high" />
-      <div class="hero-shade" />
+      <HeroSlider :slides="slides" />
       <div class="hero-in">
         <p class="mono hero-meta"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>21°47′S 46°33′O · {{ t(`ALT. 1300 M`) }}</span></p>
-        <h1 class="display hero-h">{{ t(`O vulcão que`) }} <i class="o">{{ t(`ainda`) }}</i> {{ t(`fala`) }}</h1>
+        <h1 class="display hero-h">{{ t(`Observatório do Vulcão`) }}</h1>
         <p class="hero-p">{{ t(`Uma caldera, sete cidades e a água que sai dela. Evidência pública para defender as nascentes.`) }}</p>
-        <ul class="hero-hl">
-          <li><NuxtLink to="/explorar" data-cursor="ver"><span class="mono">01</span><b class="display">{{ t(`Fotos`) }}</b><span class="mono">{{ t(`Pessoas e lugares do planalto`) }} →</span></NuxtLink></li>
-          <li><NuxtLink to="/mapa" data-cursor="ver"><span class="mono">02</span><b class="display">{{ t(`Mapa`) }}</b><span class="mono">{{ t(`Território em camadas`) }} →</span></NuxtLink></li>
-          <li><a href="#news" data-cursor="ver"><span class="mono">03</span><b class="display">{{ t(`Manchetes`) }}</b><span class="mono">{{ t(`Agora na região`) }} →</span></a></li>
-        </ul>
       </div>
     </section>
 
-    <Marquee class="band display" :speed="90"><span>{{ t(`Água é bem comum`) }}</span><i>✦</i><span>{{ t(`Evidência da comunidade`) }}</span><i>✦</i><span>{{ t(`Planalto Vulcânico`) }}</span><i>✦</i></Marquee>
+    <Marquee class="band display" :speed="90"><span>{{ t(`Água é bem comum`) }}</span><i class="dot" aria-hidden="true" /><span>{{ t(`Evidência da comunidade`) }}</span><i class="dot" aria-hidden="true" /><span>{{ t(`Planalto Vulcânico`) }}</span><i class="dot" aria-hidden="true" /></Marquee>
 
     <!-- 01 MANIFESTO -->
     <section class="vbg sec manifesto">
@@ -50,11 +44,14 @@
       <div class="chap mono"><b>03</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
       <h2 class="display big">{{ t(`Sete cidades,`) }}<br /><i class="o">{{ t(`uma caldera`) }}</i></h2>
       <CatRail :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar">
-        <NuxtLink v-for="(c, i) in CITY_ORDER" :key="c" :to="{ path: '/explorar', query: { cidade: c } }" class="city" data-cursor="ver">
+        <div v-for="(c, i) in CITY_ORDER" :key="c" class="city-w">
+        <NuxtLink :to="{ path: '/explorar', query: { cidade: c } }" class="city" data-cursor="ver">
           <img :src="img(CITY_IMG[c]!)" alt="" loading="lazy" decoding="async" width="900" height="1100" />
           <span class="mono city-n">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="city-b"><b class="display">{{ c }}</b><span class="mono">{{ cityCount[c] ?? 0 }} {{ t('itens') }}</span></span>
         </NuxtLink>
+        <ContributeBtn class="city-c" :city="c" kind="agente_cultural" :text="t('Contribuir em') + ' ' + c" sm />
+        </div>
       </CatRail>
     </section>
 
@@ -111,7 +108,7 @@
         <div class="rush-l">
           <div class="rush-num display"><span>{{ eg?.claims ?? 2047 }}</span></div>
           <p class="mono">{{ t(`processos minerários ativos na ANM no recorte do planalto. Um processo é um direito ou pedido, não uma licença.`) }}</p>
-          <p v-if="eg?.anm" class="mono rush-src">{{ eg.claims_ree }} {{ t(`com substâncias de terras raras ou associadas`) }} · {{ t(`Fonte`) }}: <a :href="eg.anm.source_url" target="_blank" rel="noopener">ANM/SIGMINE ↗</a> · {{ t(`consulta em`) }} {{ new Date(eg.anm.fetched_at).toLocaleDateString(locale === 'en' ? 'en-GB' : 'pt-BR') }}</p>
+          <p v-if="eg?.anm" class="mono rush-src">{{ eg.claims_ree }} {{ t(`com substâncias de terras raras ou associadas`) }} · {{ t(`Fonte`) }}: <a :href="eg.anm.source_url" target="_blank" rel="noopener">ANM/SIGMINE</a> · {{ t(`consulta em`) }} {{ new Date(eg.anm.fetched_at).toLocaleDateString(locale === 'en' ? 'en-GB' : 'pt-BR') }}</p>
         </div>
         <div class="rush-r">
           <div class="r-blk rv"><div class="mono">{{ t(`Poços de Caldas · Viridis`) }}</div><h3 class="display">Colossus</h3><p>{{ t(`Licença prévia aprovada pelo Copam em 19 de dezembro de 2025, depois de duas votações adiadas. Preocupações: mineração na zona de recarga do Aquífero Alcalino e 93 nascentes na área do projeto, segundo o movimento (98 segundo o MPF).`) }}</p></div>
@@ -140,7 +137,7 @@
       <div class="chap mono"><b>10</b><i /><span>{{ t(`Agora na região`) }}</span></div>
       <h2 class="display big">{{ t(`Manchetes`) }}</h2>
       <ul class="n-list">
-        <li v-for="n in news" :key="n.id" class="n-item"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ n.source.collected_at.slice(0, 10) }}</span><span class="n-t display">{{ n.title }}</span><span class="mono mut">{{ n.source.name }}</span></a></li>
+        <li v-for="n in news" :key="n.id" class="n-item"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ n.source.collected_at.slice(0, 10) }}</span><span class="n-t display">{{ n.title }}</span><span class="mono mut">{{ n.source.name }}</span></a><ContributeBtn :city="n.city" kind="noticia" :note="n.title" :text="t('Sugerir fonte')" sm /></li>
       </ul>
       <p class="mono mut cap">{{ t(`Só título e link, com a fonte. Coleta diária.`) }}</p>
     </section>
@@ -150,12 +147,13 @@
       <BgVideo clip="scene-07" bg="bg-07" />
       <div class="chap mono"><b>11</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
       <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><i class="o">{{ t(`e movimentos`) }}</i></h2>
+      <p class="dir-add"><ContributeBtn kind="agente_cultural" :text="t('Adicionar um coletivo ou espaço')" solid /></p>
       <div class="dir-bar">
         <input v-model="q" class="dir-q" type="search" :placeholder="t(`Buscar por nome`)" :aria-label="t(`Buscar no diretório`)" />
         <button v-for="k in kinds" :key="k.k" class="chip" :class="{ on: kind === k.k }" @click="kind = kind === k.k ? '' : k.k">{{ t(k.label) }} <i>{{ k.n }}</i></button>
       </div>
       <ul class="dir-list">
-        <li v-for="a in shown" :key="a[4] + a[2]"><a :href="a[4]" target="_blank" rel="noopener"><span class="mono">{{ labelOf(a[5]) }}</span><span class="dir-n">{{ a[2] }}</span><span class="mono">{{ a[3] === 'f' ? 'Floresta Ativista' : 'Mapa Cultura Viva' }} ↗</span></a></li>
+        <li v-for="a in shown" :key="a[4] + a[2]"><a :href="a[4]" target="_blank" rel="noopener"><span class="mono">{{ labelOf(a[5]) }}</span><span class="dir-n">{{ a[2] }}</span><span class="mono">{{ a[3] === 'f' ? 'Floresta Ativista' : 'Mapa Cultura Viva' }}</span></a></li>
       </ul>
       <p class="mono dir-c">{{ filtered.length }} {{ t('de') }} {{ agents.length }} {{ t('registros públicos. Fonte: Mapa Cultura Viva e Floresta Ativista, atualizados pela coleta diária.') }}</p>
       <button v-if="filtered.length > limit" class="btn line" @click="limit += 40">{{ t(`Ver mais`) }}</button>
@@ -202,7 +200,7 @@
       <h2 class="display big">{{ t(`Canais de`) }}<br /><i class="o">{{ t(`denúncia e acesso`) }}</i></h2>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
       <ul class="dir-list">
-        <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial ↗' : 'Site oficial ↗ (confirmar)') }}</span></a></li>
+        <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial' : 'Site oficial (confirmar)') }}</span></a></li>
       </ul>
       <p class="mono dir-c">{{ t('Só canais institucionais públicos, sem telefones pessoais. Verificado em') }} {{ canais?.checked_at }}. {{ t('Números só quando publicados na página oficial.') }}</p>
     </section>
@@ -210,7 +208,8 @@
 </template>
 
 <script setup lang="ts">
-import { HERO_IMG, CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
+import type { HeroSlide } from '~/components/HeroSlider.vue'
+import { CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG } from '~/content/home'
 const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
 const { t, locale } = useLocale()
 const img = useImg()
@@ -236,6 +235,18 @@ const espacos = computed(() => ents('espaco_cultural').slice(0, 15))
 const pontos = computed(() => ents('ponto_turistico').slice(0, 20))
 const cityCount = computed(() => entities.value.entities.reduce<Record<string, number>>((a, e) => ((a[e.city] = (a[e.city] ?? 0) + 1), a), {}))
 const news = computed(() => ents('noticia').slice(0, 8))
+const slides = computed<HeroSlide[]>(() => {
+  const n0: any = news.value[0], c = eg.value?.claims
+  const out: HeroSlide[] = [
+    { id: 'agua', img: 'sc-03', kicker: t('Água'), title: t('Sete cidades, uma caldera'), text: t('As nascentes do planalto e as cidades que dependem delas.'), to: '#cidades', cta: t('Ver as cidades'), kind: 'ponto_cultural' },
+    { id: 'barragem', img: 'sc-13', kicker: t('Barragem em nível alto'), title: t('Barragens em Caldas: alerta e emergência 1'), text: t('Boletim da ANM, dados até 02/12/2026: BAR em Alerta, D4 e BNF em Emergência 1.'), to: '#barragem', cta: t('Ver fontes'), kind: 'noticia', city: 'Caldas' },
+  ]
+  if (c) out.push({ id: 'anm', img: 'sc-05', kicker: t('Terras raras'), title: `${c.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')} ${t('processos minerários ativos')}`, text: `${eg.value?.claims_ree ?? ''} ${t('com substâncias de terras raras ou associadas. Fonte: ANM.')}`, to: '/explorar', cta: t('Ver os processos'), kind: 'noticia' })
+  out.push({ id: 'mapa', img: 'sc-07', kicker: t('Mapa'), title: t('Território em camadas'), text: t('Processos da ANM, áreas protegidas e agentes culturais no mesmo mapa.'), to: '/mapa', cta: t('Abrir o mapa'), kind: 'ponto_cultural' })
+  if (n0) out.push({ id: 'noticia', img: 'sc-06', kicker: t('Agora na região'), title: n0.title, text: `${t('Fonte')}: ${n0.source?.name ?? ''}`, to: n0.url, ext: true, cta: t('Ler a matéria'), kind: 'noticia', city: n0.city })
+  out.push({ id: 'pessoas', img: 'cheer-circle', kicker: t('Pessoas'), title: t('Coletivos, espaços e movimentos'), text: t('Quem já está cuidando do planalto, com link público.'), to: '#diretorio', cta: t('Ver o diretório'), kind: 'agente_cultural' })
+  return out
+})
 const figs = ['fig-geology', 'fig-isobase-3d', 'fig-radial', 'fig-charts', 'fig-processos-map', 'fig-dem-3d']
 const LIB = computed(() => [
   { l: 'Espaços Culturais', to: '/explorar', c: String(ents('espaco_cultural').length) },
@@ -267,18 +278,19 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 22s ease-out both }
 @keyframes kb { from { transform:scale(1.08) } to { transform:scale(1) } }
 .hero-shade { position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.05) 35%, rgba(0,0,0,.7)) }
-.hero-in { position:relative; width:100%; padding:0 var(--pad) clamp(1.5rem,4vw,3rem); animation:up 1s var(--ease) .15s both }
+.hero-in { position:relative; z-index:2; pointer-events:none; width:100%; padding:0 var(--pad) clamp(1.5rem,4vw,3rem); animation:up 1s var(--ease) .15s both }
 @keyframes up { from { opacity:0; transform:translateY(30px) } to { opacity:1; transform:none } }
 .hero-meta { display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:space-between; margin-bottom:1.2rem }
-.hero-h { font-size:clamp(3.6rem,13vw,12.5rem); line-height:.86; margin:0; max-width:14ch }
-.hero-p { font:400 clamp(1.1rem,1.8vw,1.5rem)/1.25 var(--serif); max-width:38ch; margin:1.2rem 0 2rem; opacity:.92 }
+.hero-in a { pointer-events:auto } .hero-h { font-size:clamp(3.4rem,9.5vw,9rem); line-height:.88; margin:0; max-width:8ch }
+.hero-p { font:400 clamp(1.1rem,1.8vw,1.5rem)/1.25 var(--serif); max-width:30ch; margin:1.2rem 0 1.5rem; opacity:.92 } @media (max-width:800px) { .hero-in { padding-bottom:23rem } }
 .hero-hl { list-style:none; margin:0; padding:0; border-top:1px solid rgba(255,255,255,.5) }
 .hero-hl a { display:grid; grid-template-columns:3rem 1fr auto; align-items:baseline; gap:1rem; padding:.9rem 0; border-bottom:1px solid rgba(255,255,255,.5); color:#fff; text-decoration:none; transition:padding .4s var(--ease), color .3s }
 .hero-hl a:hover { padding-left:1rem; color:var(--acc) }
 .hero-hl b { font-weight:400; font-size:clamp(1.8rem,4vw,3.2rem); line-height:1 }
 @media (max-width:700px) { .hero-hl a { grid-template-columns:2rem 1fr } .hero-hl a > span:last-child { display:none } }
+.dir-add { margin:1.2rem 0 0 }
 .band { padding:1.4rem 0; font-size:clamp(2.2rem,6vw,5rem); border-block:1px solid var(--hair); line-height:1 }
-.band i { color:var(--acc); font-style:normal }
+.band i { color:var(--acc); font-style:normal } .band .dot { display:inline-block; width:.3em; height:.3em; background:var(--acc); transform:rotate(45deg); margin:0 .7em; vertical-align:middle }
 .manifesto .man-t { font-size:clamp(2rem,5vw,4.6rem); line-height:1.02; max-width:24ch; margin:0 }
 .dark { background:var(--dk); color:var(--dk-ink) }
 .dark .mut, .dark .cap { color:var(--dk-mut) }
@@ -294,7 +306,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .cc-ph b { font-weight:400; font-size:clamp(3rem,6vw,5rem) }
 .cc:hover .cc-ph { transform:translateY(-6px) }
 .cc-k { color:var(--acc-t) } .cc-t { font-size:1.5rem; line-height:1.05 }
-.city { position:relative; width:clamp(240px,28vw,380px); aspect-ratio:4/5; border-radius:var(--r); overflow:hidden; color:#fff; text-decoration:none }
+.city-w { flex:0 0 auto; display:flex; flex-direction:column; gap:.6rem; align-items:flex-start } .city-w .city { width:clamp(240px,28vw,380px) } .city { position:relative; width:clamp(240px,28vw,380px); aspect-ratio:4/5; border-radius:var(--r); overflow:hidden; color:#fff; text-decoration:none }
 .city img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease) } .city:hover img { transform:scale(1.07) }
 .city::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 50%, rgba(0,0,0,.75)) }
 .city-n { position:absolute; top:16px; left:18px; z-index:2 } .city-b { position:absolute; left:18px; right:18px; bottom:16px; z-index:2; display:flex; flex-direction:column; gap:.4rem } .city-b b { font-weight:400; font-size:2.2rem; line-height:1 }
@@ -321,7 +333,8 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .demands li { display:grid; grid-template-columns:3rem 1fr; gap:1rem; padding:1.1rem 0; border-bottom:1px solid var(--dk-hair) } .demands p { margin:0; font:400 clamp(1.2rem,2vw,1.7rem)/1.2 var(--serif); max-width:50ch }
 .sc { all:unset; box-sizing:border-box; cursor:pointer; width:clamp(220px,26vw,340px); display:flex; flex-direction:column; gap:.5rem } .sc img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:16px; border:2px solid transparent; transition:transform .4s var(--ease) } .sc:hover img { transform:scale(1.03) } .sc.on img { border-color:var(--acc) } .sc b { font-weight:400; font-size:1.5rem; line-height:1.05 } .sc:focus-visible img { outline:2px solid var(--acc) }
 .n-list { list-style:none; padding:0; margin:2rem 0 0; border-top:1px solid var(--ink) } .n-item a { display:grid; grid-template-columns:7rem 1fr 12rem; gap:1rem; align-items:baseline; padding:1.1rem 0; border-bottom:1px solid var(--hair); color:inherit; text-decoration:none; transition:padding .4s var(--ease), color .3s } .n-item a:hover { padding-left:1rem; color:var(--acc) } .n-t { font-size:clamp(1.4rem,2.6vw,2.3rem); line-height:1.05 }
-@media (max-width:800px) { .n-item a { grid-template-columns:1fr } }
+.n-item { display:flex; align-items:center; gap:1rem; border-bottom:1px solid var(--hair) } .n-item a { flex:1; border-bottom:0 !important }
+@media (max-width:800px) { .n-item a { grid-template-columns:1fr } .n-item { flex-wrap:wrap; padding-bottom:.6rem } }
 .dir-bar { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0 }
 .dir-q { flex:1 1 16rem; background:transparent; border:1px solid var(--ink); color:var(--ink); padding:.8rem 1.2rem; font:inherit; border-radius:99px; outline:none } .dir-q:focus-visible { border-color:var(--acc) }
 .dir-list { list-style:none; padding:0; margin:0; border-top:1px solid var(--ink) } .dir-list a { display:grid; grid-template-columns:12rem 1fr 14rem; gap:1rem; padding:.9rem 0; border-bottom:1px solid var(--hair); color:inherit; text-decoration:none; align-items:baseline; transition:padding .4s var(--ease), color .3s } .dir-list a:hover { padding-left:1rem; color:var(--acc) }
@@ -339,5 +352,5 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .dam .big { font-size:clamp(3.5rem,11vw,10rem) }
 .tl .badge { align-self:start; justify-self:start; white-space:nowrap }
 .dam :deep(.bgv-scrim) { background:rgba(0,0,0,.74) }
-@media (max-width:700px) { .hero-in { padding-bottom:5.2rem } }
+@media (max-width:700px) { .hero-in { padding-bottom:23rem } }
 </style>
