@@ -47,7 +47,7 @@
       <span v-if="d.springs_official"><i class="hm-dot" /> {{ n(d.springs_official.count) }} {{ t('nascentes (FBDS/IDE-Sisema)') }} · </span>
       <span v-if="d.springs_osm?.length"><i class="hm-dia" /> {{ d.springs_osm.length }} {{ t('nascentes mapeadas no OpenStreetMap (complemento)') }} · </span>
       <span><i class="hm-line" /> {{ t('cursos d’água (ANA, BHO 2017)') }} · </span>
-      <span><i class="hm-box" /> {{ t('microbacias ottocodificadas (ANA via IDE-Sisema)') }}</span>
+      <span v-if="d.basins?.length"><i class="hm-box" /> {{ t('microbacias ottocodificadas (ANA via IDE-Sisema)') }}</span>
     </figcaption>
   </figure>
 </template>
