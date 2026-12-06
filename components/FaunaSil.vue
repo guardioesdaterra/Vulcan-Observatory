@@ -3,7 +3,8 @@
     <button type="button" class="fs-b" :aria-label="label" :aria-expanded="open" :aria-controls="uid" @click.stop="toggle" @focus="show">
       <span class="fs-i" :style="mask" aria-hidden="true" />
     </button>
-    <span v-if="a" :id="uid" ref="card" class="fs-c" role="group" :aria-label="label" :style="{ '--sx': shift + 'px' }">
+    <span v-if="a" :id="uid" ref="card" class="fs-c" role="group" :aria-label="label" :style="{ '--sx': shift + 'px', '--fz': fz + 'px' }">
+      <FaunaSize />
       <span v-if="mascot" class="fs-k mono">{{ t('Mascote do Vulcão') }}</span>
       <b class="fs-n display">{{ en ? a.nameEn : a.namePt }}</b>
       <i class="fs-s">{{ a.sci }}</i>
@@ -22,6 +23,8 @@ const props = defineProps<{ id: string; big?: boolean }>()
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const a = computed(() => FAUNA[props.id])
+const { fz } = useFaunaSize()
+watch(fz, () => { if (open.value) place() })
 const mascot = computed(() => props.id === 'lobo')
 const frog = props.id === 'perereca' || props.id === 'scinax'
 // Stagger: each frog silhouette gets its own start offset and period, from its id and its place on the page.
@@ -45,7 +48,7 @@ function place() {
 }
 function show() { open.value = true; place() }
 function close() { open.value = false; pinned = false }
-function toggle() { if (open.value && pinned) close(); else { pinned = true; show() } }
+function toggle() { if (open.value && pinned) close(); else { pinned = true; show(); setTimeout(() => card.value?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60) } }
 function hover(e: PointerEvent, on: boolean) { if (e.pointerType !== 'mouse') return; if (on) show(); else if (!pinned) open.value = false }
 function outside(e: Event) { if (open.value && !root.value?.contains(e.target as Node)) close() }
 function focusout(e: FocusEvent) { if (!root.value?.contains(e.relatedTarget as Node) && !pinned) open.value = false }
@@ -60,14 +63,14 @@ onBeforeUnmount(() => document.removeEventListener('click', outside))
 .fs-b:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .fs-i { display:block; width:100%; height:100%; background:currentColor; opacity:.5; mask-repeat:no-repeat; mask-position:center; mask-size:contain; -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain; transition:opacity .25s, transform .25s, background-color .25s }
 .fs.open .fs-i, .fs-b:hover .fs-i { opacity:1; background:var(--acc); transform:translateY(-2px) }
-.fs-c { position:absolute; z-index:40; left:50%; bottom:calc(100% + 8px); width:min(300px,calc(100vw - 24px)); transform:translateX(calc(-50% + var(--sx))); display:none; flex-direction:column; gap:.35rem; padding:14px 16px; border:1px solid var(--hair); border-radius:14px; background:var(--surface); color:var(--ink); line-height:1.4; font-size:13px; text-align:left; text-transform:none; letter-spacing:0; box-shadow:0 10px 30px var(--shadow) }
+.fs-c { position:absolute; z-index:40; left:50%; bottom:calc(100% + 8px); width:min(calc(var(--fz, 17px) * 21),calc(100vw - 24px)); max-height:calc(100vh - 24px); overflow:auto; overscroll-behavior:contain; transform:translateX(calc(-50% + var(--sx))); display:none; flex-direction:column; gap:.35rem; padding:14px 16px; border:1px solid var(--hair); border-radius:14px; background:var(--surface); color:var(--ink); line-height:1.5; font-size:var(--fz, 17px); text-align:left; text-transform:none; letter-spacing:0; box-shadow:0 10px 30px var(--shadow) }
 .fs.below .fs-c { bottom:auto; top:calc(100% + 8px) }
 .fs.open .fs-c { display:flex }
-.fs-k { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-t) }
-.fs-n { font-size:22px; line-height:1.1; font-weight:400 }
-.fs-s { font-size:13px; color:var(--mut) }
+.fs-k { font-size:calc(var(--fz, 17px) * .75); letter-spacing:.14em; text-transform:uppercase; color:var(--acc-t) }
+.fs-n { font-size:calc(var(--fz, 17px) * 1.7); line-height:1.1; font-weight:400 }
+.fs-s { font-size:calc(var(--fz, 17px) * .95); color:var(--mut) }
 .fs-t { display:block } .fs-t u { text-decoration:none; font-weight:600; margin-right:.3rem }
-.fs-m { font-size:11.5px; color:var(--mut) } .fs-m a { color:inherit; text-decoration:underline }
+.fs-m { font-size:calc(var(--fz, 17px) * .82); color:var(--mut) } .fs-m a { color:inherit; text-decoration:underline }
 /* Frogs hop in place: crouch, spring up stretched, land squashed, settle, then rest. Transform only, always back to the same spot. */
 .fs.frog .fs-i { transform-origin:50% 100%; animation:fs-hop 5s cubic-bezier(.3,.1,.3,1) var(--hd, 0s) infinite; will-change:transform }
 .fs.frog.open .fs-i, .fs.frog .fs-b:hover .fs-i { animation:none; transform:none }
