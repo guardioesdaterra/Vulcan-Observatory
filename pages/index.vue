@@ -252,7 +252,11 @@ const CHIP: Record<string, string> = { ambiental: 'ambiental', social: 'social',
 const labelOf = (k: string) => KIND_LABEL[k] ?? k
 const base0 = useRuntimeConfig().app.baseURL
 const { data: agentsData } = await useFetch<any[]>(`${base0}data/eg-agents.json`, { server: false, default: () => [] })
-const agents = computed(() => agentsData.value ?? [])
+const { places: apiPlaces, loaded: placesLoaded } = usePlaces()
+// Cultural agents on the plateau: the published places when the API answers, otherwise the static list. Tuple: [lon, lat, name, source, url, subtype].
+const agents = computed<any[]>(() => placesLoaded.value
+  ? apiPlaces.value.filter((p) => p.kind === 'agente_cultural' && p.scope === 'plateau' && p.lat != null && p.lon != null).map((p) => [p.lon, p.lat, p.name, p.sources?.some((s) => s.system === 'floresta_ativista') ? 'f' : 'm', p.url || '', p.tags?.subtype || 'cultural_center'])
+  : (agentsData.value ?? []))
 const { data: canais } = await useFetch<any>(`${base0}data/canais.json`, { server: false, default: () => ({ items: [] }) })
 const ctipo = ref('')
 const canaisShown = computed(() => (canais.value?.items ?? []).filter((c: any) => !ctipo.value || c.tipo === ctipo.value))

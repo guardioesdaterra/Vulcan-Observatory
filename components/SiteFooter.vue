@@ -7,7 +7,7 @@
       <span><NuxtLink to="/fontes">{{ t('Fontes') }}</NuxtLink> · <a href="https://guardioesdaterra.github.io/EG-Maps/vulcan-observatory/">EG-Maps</a> · <a href="https://github.com/guardioesdaterra/Vulcan-Observatory">GitHub</a> · <a :href="legacy">{{ t('Página original') }}</a></span>
     </div>
   </footer>
-  <NuxtLink v-if="useRoute().name !== 'index'" to="/admin" class="fab" data-cursor="">+ {{ t('Contribuir') }}</NuxtLink>
+  <NuxtLink v-if="useRoute().name !== 'index'" to="/contribuir" class="fab" data-cursor="">+ {{ t('Contribuir') }}</NuxtLink>
 </template>
 
 <script setup lang="ts">

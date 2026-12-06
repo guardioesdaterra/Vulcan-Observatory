@@ -1,5 +1,5 @@
 <template>
-  <NuxtLink class="cb mono" :class="{ solid, sm }" :to="{ path: '/admin', query: q }" :aria-label="label">
+  <NuxtLink class="cb mono" :class="{ solid, sm }" :to="{ path: '/contribuir', query: q }" :aria-label="label">
     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
     <span>{{ text || t('Contribuir') }}</span>
   </NuxtLink>

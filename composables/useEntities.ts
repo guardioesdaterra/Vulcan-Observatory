@@ -10,11 +10,21 @@ export const TYPE_LABEL: Record<string, string> = {
 
 export const CITIES = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiura de Minas'] as const
 
-// Static JSON in public/data, rewritten by the daily Action. Fetched in the browser so the build does not depend on it.
+// Static JSON in public/data (daily Action) is the fallback. When the Vulcan API answers, the places it publishes
+// (approved rows in Supabase) replace the non-news entities, so edits in the admin show on the site.
 export async function useEntities() {
   const base = useRuntimeConfig().app.baseURL
+  const { places, loaded } = usePlaces()
   const { data } = await useFetch<{ generated_at: string; entities: Entity[] }>(`${base}data/entities.json`, { server: false, default: () => ({ generated_at: '', entities: [] }) })
-  return data
+  return computed(() => {
+    if (!loaded.value) return data.value
+    const KIND: Record<string, string> = { espaco_cultural: 'espaco_cultural', ponto_turistico: 'ponto_turistico', nascente: 'nascente' }
+    const mapped: Entity[] = places.value.filter((p) => KIND[p.kind]).map((p) => ({
+      id: p.id, type: KIND[p.kind]!, name: p.name, city: p.city || 'Região', lat: p.lat ?? undefined, lon: p.lon ?? undefined, verified: p.verified, tags: p.tags as any, url: p.url ?? undefined,
+      source: { name: p.sources?.[0]?.system || 'Vulcan', url: p.sources?.[0]?.url || p.url || '', license: p.sources?.[0]?.license || undefined, collected_at: p.sources?.[0]?.collected_at || p.updated_at },
+    }))
+    return { generated_at: data.value.generated_at, entities: [...data.value.entities.filter((e) => e.type === 'noticia'), ...mapped] }
+  })
 }
 
 export type EgSummary = { generated_at: string; agents: number; agents_floresta_ativista: number; agents_mapa_cultura: number; claims: number; claims_ree?: number; anm?: { fetched_at: string; source_url: string; official: { polygons: number; unique_processes: number } }; protected_areas: number; claims_by_category: Record<string, number> }

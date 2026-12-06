@@ -46,10 +46,12 @@
     <section v-else class="adm-body">
       <div class="who"><span class="badge ok">{{ me?.name || me?.email }} · admin</span><button class="btn line" type="button" @click="logout">{{ t('Sair') }}</button></div>
       <nav class="tabs mono">
-        <button v-for="tb in (['lista', 'envios', 'auditoria'] as const)" :key="tb" :class="{ on: tab === tb }" type="button" @click="tab = tb">{{ t(tb === 'lista' ? 'Lista de acesso' : tb === 'envios' ? 'Envios' : 'Auditoria') }}</button>
+        <button v-for="tb in (['dados', 'lista', 'envios', 'auditoria'] as const)" :key="tb" :class="{ on: tab === tb }" type="button" @click="tab = tb">{{ t(tb === 'dados' ? 'Dados' : tb === 'lista' ? 'Lista de acesso' : tb === 'envios' ? 'Envios' : 'Auditoria') }}</button>
       </nav>
 
-      <div v-if="tab === 'lista'" class="panel">
+      <div v-if="tab === 'dados'" class="panel wide"><PlacesAdmin /></div>
+
+      <div v-else-if="tab === 'lista'" class="panel">
         <form class="addrow" @submit.prevent="addEmail">
           <input v-model.trim="newEmail" type="email" required placeholder="email@exemplo.org" />
           <label class="mono admchk"><input v-model="newAdmin" type="checkbox" /> admin</label>
@@ -104,7 +106,7 @@ useHead({ title: 'Admin · Vulcan Observatory' })
 
 const state = ref<'loading' | 'offline' | 'out' | 'notcfg' | 'denied' | 'member' | 'admin'>('loading')
 const me = ref<Me | null>(null)
-const tab = ref<'lista' | 'envios' | 'auditoria'>('lista')
+const tab = ref<'dados' | 'lista' | 'envios' | 'auditoria'>('dados')
 const allow = ref<AllowRow[]>([])
 const subs = ref<Sub[]>([])
 const audit = ref<AuditRow[]>([])
@@ -215,7 +217,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.adm { max-width: 860px }
+.adm { max-width: 860px } .adm:has(.wide) { max-width: 1240px }
 .panel { background: var(--surface); border: 2px solid var(--edge); box-shadow: calc(var(--px)*3) calc(var(--px)*3) 0 var(--shadow); padding: calc(var(--px)*6); margin-bottom: calc(var(--px)*8) }
 .sub { margin: calc(var(--px)*6) 0 calc(var(--px)*2); font-size: 1.4rem }
 .small { font-size: 12px }

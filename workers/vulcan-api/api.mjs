@@ -1,5 +1,5 @@
 // Vulcan platform API: Google sign-in session, admin allow-list, submissions.
-// Places (Supabase, EG-Maps project): SUPABASE_URL (text), SUPABASE_SERVICE_KEY (secret), TURNSTILE_SECRET (secret, public form).
+// Places (Supabase, EG-Maps project): SUPABASE_URL (text), SUPABASE_SERVICE_KEY (secret), TURNSTILE_SECRET (secret) and TURNSTILE_SITE_KEY (text) for the public form.
 // Bindings: ALLOW (KV), GOOGLE_CLIENT_ID (text), SESSION_SECRET (secret), ADMIN_EMAILS (secret, comma list), ALLOWED_ORIGIN (text, optional).
 const enc = new TextEncoder();
 const COOKIE = 'vo_session';
@@ -165,6 +165,7 @@ async function route(req, env) {
 
   // ---- public places (approved only) and public contribution form ----
   if (path === '/api/places' && m === 'GET') return placesPublic(env, url);
+  if (path === '/api/contribute/config' && m === 'GET') return json({ siteKey: env.TURNSTILE_SITE_KEY || '', ready: !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET && sbReady(env)) }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   if (path === '/api/contribute' && m === 'POST') return contribute(req, env);
 
   // everything below needs a valid session; roles come from storage on every call
