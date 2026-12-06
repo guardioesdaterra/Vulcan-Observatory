@@ -104,3 +104,10 @@ a[target="_blank"]:not(.fab):not(.hs-go):not(.cb):not(.btn):not(.dhc-i)::after {
 .xp-s .fs-row { padding-left:0; padding-right:0 }
 .hero-in:has(.fs.open), .fs-row:has(.fs.open) { z-index:60 }
 @media (max-width:700px) { .fs-row.fs-r { justify-content:flex-start } }
+
+/* Anchor targets sit below the fixed header and flash briefly when reached by a link. */
+.xp-s, .film, .anm, .ff, #dir, #xp-municipios-biota, [id^="film-"], [id^="xp-h-"] { scroll-margin-top: 96px }
+.anchor-hit { outline: 2px solid var(--acc); outline-offset: 10px; border-radius: 6px; animation: anchor-hit 2.4s ease-out forwards }
+.anchor-hit:focus { outline: 2px solid var(--acc) }
+@keyframes anchor-hit { 0%, 70% { outline-color: var(--acc) } 100% { outline-color: transparent } }
+@media (prefers-reduced-motion: reduce) { .anchor-hit { animation: none } }

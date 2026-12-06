@@ -1,6 +1,6 @@
 <template>
   <div class="xp">
-    <nav class="xp-idx mono" :aria-label="t('Seções')"><a v-for="id in order" :key="id" :href="'#xp-' + id">{{ num(id) }} {{ NAME[id] ? t(NAME[id]) : id }}</a></nav>
+    <nav class="xp-idx mono" :aria-label="t('Seções')"><NuxtLink v-for="id in order" :key="id" :to="{ hash: '#xp-' + id }" :aria-current="hash === '#xp-' + id ? 'location' : undefined">{{ num(id) }} {{ NAME[id] ? t(NAME[id]) : id }}</NuxtLink><NuxtLink v-if="!props.order" to="#fauna" :aria-current="hash === '#fauna' ? 'location' : undefined">{{ t('Fotos dos animais') }}</NuxtLink><template v-if="!props.order"><NuxtLink v-for="x in EXTRA" :key="x.id" :to="{ hash: '#' + x.id }" :aria-current="hash === '#' + x.id ? 'location' : undefined">{{ t(x.l) }}</NuxtLink></template></nav>
     <section v-for="id in order" :id="'xp-' + id" :key="id" class="xp-s" :aria-labelledby="'xp-h-' + id">
       <template v-if="id === 'regiao'">
         <div class="chap mono"><b>{{ num('regiao') }}</b><i /><span>{{ t(`A região`) }}</span></div>
@@ -107,7 +107,7 @@
             <ContributeBtn kind="noticia" :city="r.city === 'Ibitiúra de Minas' ? 'Ibitiura de Minas' : r.city" :note="'Estudo sobre ' + r.city" :text="t('Enviar um estudo')" sm />
           </article>
         </div>
-        <h3 class="display xp-h3">{{ t(`Flora e fauna documentadas`) }}</h3>
+        <h3 id="xp-municipios-biota" class="display xp-h3">{{ t(`Flora e fauna documentadas`) }}</h3>
         <ul class="xp-notes"><li v-for="f in MUN_BIOTA" :key="f.pt.slice(0, 20)"><span><span v-html="ital(pl(f))" /> <RefLinks :refs="f.ref" /></span></li></ul>
         <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }} {{ t(`Conferimos nos resumos publicados as idades de Vlach et al. (2018) e a frase de Gomes et al. (2021).`) }}</p>
         <ol class="xp-refs"><li v-for="r in MUN_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></ol>
@@ -140,6 +140,8 @@ const en = (b: string) => (locale.value === 'en' ? b.replace(/(\d),(\d)/g, '$1.$
 const RefLinks = defineComponent({ props: { refs: { type: [String, Array], required: true } }, setup: (p) => () => h('span', {}, (Array.isArray(p.refs) ? p.refs : [p.refs]).flatMap((id: string, i: number) => [i ? ' ' : '', h('a', { href: '#ref-' + id, class: 'mono' }, [...PRATA_REFS, ...MUN_REFS].find((r) => r.id === id)?.cite)])) })
 const refOf = (id: string) => BIO_REFS.find((r) => r.id === id)!
 const props = defineProps<{ order?: string[] }>()
+const hash = computed(() => useRoute().hash)
+const EXTRA = [{ id: 'processos', l: 'Processos minerários' }, { id: 'filme', l: 'O filme' }, { id: 'dir', l: 'Diretório' }]
 const ANIM = ['scinax', 'libelula', 'perereca', 'puma', 'vespa', 'sagui', 'graxaim', 'scinax']
 const order = computed(() => props.order ?? ['regiao', 'minerio', 'agua', 'unidades', 'bio', 'prata', 'municipios', 'clima'])
 const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', prata: 'Águas da Prata', municipios: 'Por município', clima: 'Clima' }
@@ -170,7 +172,7 @@ onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.va
 
 <style scoped>
 .xp-idx { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0 0 } .xp-idx a { min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; text-decoration:none; color:var(--ink); font-size:.75rem }
-.xp-idx a:hover { border-color:var(--acc) }
+.xp-idx a:hover, .xp-idx a[aria-current] { border-color:var(--acc) }
 .xp-water { display:flex; gap:1.2rem; align-items:baseline; margin:1.2rem 0; flex-wrap:wrap } .xp-water b { font-size:3rem; font-weight:400 } .xp-water p { margin:0; max-width:50ch; color:var(--mut) }
 .xp-facts { list-style:none; margin:1.6rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1.6rem 2rem } .xp-facts li { border-top:1px solid var(--hair); padding-top:.8rem } .xp-facts b { font-size:clamp(2.6rem,5vw,4rem); font-weight:400; line-height:1; color:var(--acc-t); display:block } .xp-facts p { margin:.4rem 0 0; font-size:.95rem } .xp-facts a, .xp-notes a { color:var(--acc-t); font-size:.72rem; white-space:nowrap }
 .xp-h3 { font-size:clamp(1.4rem,2.6vw,2rem); font-weight:400; margin:2.4rem 0 .6rem } .xp-notes { margin:0; padding-left:1.1rem; display:grid; gap:.7rem; max-width:75ch } .xp-refs { margin:1.2rem 0; padding-left:1.4rem; font-size:.8rem; color:var(--mut); display:grid; gap:.6rem; max-width:90ch } .xp-refs a { color:var(--acc-t); word-break:break-all }

@@ -34,6 +34,7 @@ const city = ref('')
 const type = ref('')
 // Query string is only known in the browser (static build), so read it after mount.
 onMounted(() => { city.value = String(route.query.cidade ?? ''); type.value = String(route.query.tipo ?? '') })
+watch(() => route.query, (q) => { city.value = String(q.cidade ?? ''); type.value = String(q.tipo ?? '') })
 const limit = ref(60)
 const filtered = computed(() => {
   const s = qRaw.value.trim().toLowerCase()

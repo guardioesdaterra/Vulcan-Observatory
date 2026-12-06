@@ -35,11 +35,11 @@
         <li v-for="(r, i) in LIB" :key="r.l"><NuxtLink :to="r.to" class="lib-row" data-cursor="ver"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display lib-n">{{ t(r.l) }}</span><span class="mono lib-c">{{ r.c }}</span></NuxtLink></li>
       </ul>
 
-      <CatRail :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar">
-        <NuxtLink v-for="e in espacos" :key="e.id" to="/explorar" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
+      <CatRail :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar?tipo=espaco_cultural#dir">
+        <NuxtLink v-for="e in espacos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
       </CatRail>
-      <CatRail :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar">
-        <NuxtLink v-for="e in pontos" :key="e.id" to="/explorar" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
+      <CatRail :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar?tipo=ponto_turistico#dir">
+        <NuxtLink v-for="e in pontos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
       </CatRail>
       <CatRail :kicker="t('Acervo')" :title="t('Agentes culturais')" to="#diretorio">
         <a v-for="a in agentsRail" :key="a[4] + a[2]" :href="a[4]" target="_blank" rel="noopener" class="cc"><span class="cc-ph" :style="{ '--h': hue(a[2]) }"><b class="display">{{ initials(a[2]) }}</b></span><span class="mono cc-k">{{ t(labelOf(a[5])) }}</span><span class="cc-t display">{{ a[2] }}</span></a>
@@ -51,9 +51,9 @@
       <BgVideo clip="scene-03" bg="bg-03" />
       <div class="chap mono"><b>03</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
       <h2 class="display big">{{ t(`Sete cidades,`) }}<br /><i class="o">{{ t(`uma caldera`) }}</i></h2>
-      <CatRail :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar">
+      <CatRail :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar#xp-regiao">
         <div v-for="(c, i) in CITY_ORDER" :key="c" class="city-w">
-        <NuxtLink :to="{ path: '/explorar', query: { cidade: c } }" class="city" data-cursor="ver">
+        <NuxtLink :to="{ path: '/explorar', query: { cidade: c }, hash: '#dir' }" class="city" data-cursor="ver">
           <img :src="img(CITY_IMG[c]!)" alt="" loading="lazy" decoding="async" width="900" height="1100" />
           <span class="mono city-n">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="city-b"><b class="display">{{ c }}</b><span class="mono">{{ cityCount[c] ?? 0 }} {{ t('itens') }}</span></span>
@@ -278,7 +278,7 @@ const slides = computed<HeroSlide[]>(() => {
     { id: 'agua', img: 'sc-03', kicker: t('Água'), title: t('Sete cidades, uma caldera'), text: t('As nascentes do planalto e as cidades que dependem delas.'), to: '#cidades', cta: t('Ver as cidades'), kind: 'ponto_cultural' },
     { id: 'barragem', img: 'sc-13', kicker: t('Barragem em nível alto'), title: t('Barragens em Caldas: alerta e emergência 1'), text: t('Boletim da ANM, dados até 02/12/2026: BAR em Alerta, D4 e BNF em Emergência 1.'), to: '#barragem', cta: t('Ver fontes'), kind: 'noticia', city: 'Caldas' },
   ]
-  if (c) out.push({ id: 'anm', img: 'sc-05', kicker: t('Terras raras'), title: `${c.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')} ${t('processos minerários ativos')}`, text: `${eg.value?.claims_ree ?? ''} ${t('com substâncias de terras raras ou associadas. Fonte: ANM.')}`, to: '/explorar', cta: t('Ver os processos'), kind: 'noticia' })
+  if (c) out.push({ id: 'anm', img: 'sc-05', kicker: t('Terras raras'), title: `${c.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')} ${t('processos minerários ativos')}`, text: `${eg.value?.claims_ree ?? ''} ${t('com substâncias de terras raras ou associadas. Fonte: ANM.')}`, to: '/explorar#processos', cta: t('Ver os processos'), kind: 'noticia' })
   out.push({ id: 'bio', img: 'field-sampling', kicker: t('Biodiversidade'), title: t('502 espécies de plantas na Serra da Pedra Branca'), text: t('6 endêmicas e 13 ameaçadas no estado, segundo De Rezende et al., 2013.'), to: '/explorar#xp-bio', cta: t('Ver a biodiversidade'), kind: 'noticia' })
   out.push({ id: 'mapa', img: 'sc-07', kicker: t('Mapa'), title: t('Território em camadas'), text: t('Processos da ANM, áreas protegidas e agentes culturais no mesmo mapa.'), to: '/mapa', cta: t('Abrir o mapa'), kind: 'ponto_cultural' })
   if (n0) out.push({ id: 'noticia', img: 'sc-06', kicker: t('Agora na região'), title: n0.title, text: `${t('Fonte')}: ${n0.source?.name ?? ''}`, to: n0.url, ext: true, cta: t('Ler a matéria'), kind: 'noticia', city: n0.city })
@@ -287,10 +287,10 @@ const slides = computed<HeroSlide[]>(() => {
 })
 const figs = ['fig-geology', 'fig-isobase-3d', 'fig-radial', 'fig-charts', 'fig-processos-map', 'fig-dem-3d']
 const LIB = computed(() => [
-  { l: 'Espaços Culturais', to: '/explorar', c: String(ents('espaco_cultural').length) },
+  { l: 'Espaços Culturais', to: '/explorar?tipo=espaco_cultural#dir', c: String(ents('espaco_cultural').length) },
   { l: 'Agentes', to: '#diretorio', c: String(agents.value.length || eg.value?.agents || '') },
-  { l: 'Pontos de Cultura', to: '/explorar', c: String(ents('ponto_turistico').length) },
-  { l: 'Nascentes', to: '/explorar', c: String(ents('nascente').length) },
+  { l: 'Pontos de Cultura', to: '/explorar?tipo=ponto_turistico#dir', c: String(ents('ponto_turistico').length) },
+  { l: 'Nascentes', to: '/explorar?tipo=nascente#dir', c: String(ents('nascente').length) },
   { l: 'Manchetes', to: '#news', c: String(ents('noticia').length) },
   { l: 'Canais oficiais', to: '#canais', c: String(canais.value?.items?.length ?? '') },
 ])

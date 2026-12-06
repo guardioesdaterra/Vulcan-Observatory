@@ -31,9 +31,9 @@ export const CITY_IMG: Record<string, string> = { 'Caldas': 'crew-group', 'Poço
 // Layers of the volcano: the platform modules, shown as the horizontal chapter on the home.
 export const LAYERS = [
   { n: '01', y: 'Território', t: 'Processos minerários da ANM, áreas protegidas e sobreposições sobre o maciço alcalino.', img: 'fig-processos-map', to: '/mapa' },
-  { n: '02', y: 'Água', t: 'Nascentes, rios e águas minerais entre as mais radioativas das Américas, sob o planalto.', img: 'agua-nao-de-minerio', to: '/explorar' },
-  { n: '03', y: 'Cultura', t: 'Agentes culturais do Mapa Cultura Viva e da Floresta Ativista nas sete cidades.', img: 'smoke-ceremony', to: '/explorar' },
-  { n: '04', y: 'Fauna e flora', t: 'Registros públicos de espécies da região, de fontes abertas de biodiversidade.', img: 'tree-climb', to: '/explorar' },
+  { n: '02', y: 'Água', t: 'Nascentes, rios e águas minerais entre as mais radioativas das Américas, sob o planalto.', img: 'agua-nao-de-minerio', to: '/explorar#xp-agua' },
+  { n: '03', y: 'Cultura', t: 'Agentes culturais do Mapa Cultura Viva e da Floresta Ativista nas sete cidades.', img: 'smoke-ceremony', to: '/explorar#dir' },
+  { n: '04', y: 'Fauna e flora', t: 'Registros públicos de espécies da região, de fontes abertas de biodiversidade.', img: 'tree-climb', to: '/explorar#fauna' },
   { n: '05', y: 'Ciência', t: 'Geologia, relevo 3D, isóbasas e terras raras: as figuras que explicam a caldeira.', img: 'fig-dem-3d', to: '/fontes' }
 ]
 export const HERO_IMG = 'rara-e-a-nossa'

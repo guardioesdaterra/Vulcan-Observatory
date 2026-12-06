@@ -1,5 +1,5 @@
 <template>
-  <div class="ff">
+  <div id="fauna" class="ff">
     <h3 class="display xp-h3">{{ en ? 'Animals recorded on the plateau, in photos' : 'Animais registrados no planalto, em fotos' }}</h3>
     <p class="xp-note">{{ en
       ? 'Photos are from Wikimedia Commons under reuse licences, with author and licence on each one. The species text comes from the cited papers. Most photos were not taken on the plateau, and each caption says what the file page tells us about the place.'

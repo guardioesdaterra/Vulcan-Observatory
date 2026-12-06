@@ -1,5 +1,5 @@
 <template>
-  <section class="anm" aria-labelledby="anm-h">
+  <section id="processos" class="anm" aria-labelledby="anm-h">
     <div class="chap mono"><b>ANM</b><i /><span>{{ t(`Processos minerários`) }}</span></div>
     <h2 id="anm-h" class="display anm-h">{{ n(all.length || eg?.claims || 0) }} {{ t(`processos ativos no recorte do planalto`) }}</h2>
     <p v-if="eg?.anm" class="mono anm-src">
