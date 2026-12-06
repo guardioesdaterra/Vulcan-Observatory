@@ -5,15 +5,19 @@ alter table public.vulcan_places add column if not exists cover_credit text;
 alter table public.vulcan_places add column if not exists featured_rank integer;
 alter table public.vulcan_people add column if not exists featured_rank integer;
 
-create or replace view public.vulcan_places_public as
+drop view if exists public.vulcan_places_public;
+create view public.vulcan_places_public as
   select id, kind, name, city, scope, lat, lon, url, description, tags, sources, verified, audit, cover, cover_credit, featured_rank, updated_at
   from public.vulcan_places
   where status = 'approved';
+grant select on public.vulcan_places_public to anon, authenticated;
 
-create or replace view public.vulcan_people_public as
+drop view if exists public.vulcan_people_public;
+create view public.vulcan_people_public as
   select id, slug, display_name, bio_pt, bio_en, photo, roles, city, links, sources, featured_rank, updated_at
   from public.vulcan_people
   where status = 'approved';
+grant select on public.vulcan_people_public to anon, authenticated;
 
 -- Backfill covers from public profile avatars (Mapa Cultura BR / Rede Floresta Ativista).
 -- Photos are the same public avatars shown on each agent's profile page; source URL + credit kept per place.
@@ -1060,12 +1064,12 @@ values (
   'Artivista de Águas da Prata (SP). Conselheiro Regional de Crews (América do Sul) da rede Earth Guardians; cofundou o Earth Guardians Brasil em janeiro de 2014. Editor do Observatório do Vulcão.',
   null,
   '/media/perfis/floresta_ativista-9326.jpg',
-  '["artivista","conselheiro regional Earth Guardians","editor"]'::jsonb,
+  array['artivista','conselheiro regional Earth Guardians','editor']::text[],
   'Águas da Prata',
   '["https://rede.florestaativista.org/agente/9326/","https://earthguardians.org/regional-directors/tupa-levi"]'::jsonb,
   '[{"system":"floresta_ativista","external_id":"9326","url":"https://rede.florestaativista.org/agente/9326/","license":"perfil público"},{"system":"web","url":"https://earthguardians.org/regional-directors/tupa-levi","license":"site oficial Earth Guardians"},{"system":"editor","license":"informado pelo editor"}]'::jsonb,
   'approved',
-  'editor',
+  'admin',
   now()
 )
 on conflict (slug) do update
