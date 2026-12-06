@@ -5,10 +5,10 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T21:26:24.106Z",
+ "generated_at": "2026-12-06T21:31:15.055Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "title": "Águas da Prata",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Águas da Prata é um município brasileiro do estado de São Paulo, localizado a 238 km da capital, na encosta do planalto do vulcão de Poços de Caldas. Suas atrações naturais atraem turistas de todo país. O município é formado pela sede e pelo distrito de São Roque da Fartura.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "qid": "Q1647805",
    "url": "https://www.wikidata.org/wiki/Q1647805",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "title": "ParqueestadualAguasdaPrataPessoabsurda 12.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9319,-46.7178"
   },
   "inat": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "place_id": 24751,
    "place": "Águas da Prata, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "name": "Câmara Municipal de Águas da Prata",
    "site": "https://www.cmaguasdaprata.sp.gov.br/",
    "items": [
@@ -397,7 +397,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "counts": {
     "espaco_cultural": 2,
     "ponto_turistico": 5,
@@ -555,7 +555,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -642,7 +642,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "links": [
     {
      "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)",
@@ -661,7 +661,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-06T18:48:22.217Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "areas": [
     {
      "name": "Reserva Estadual de Águas da Prata",
@@ -724,11 +724,10 @@
    "springs_total": 3,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298075",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
-   "stale": true
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "title": "Estância hidromineral",
@@ -810,7 +809,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "population": {
     "value": 7369,
     "year": 2022
@@ -832,7 +831,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "title": "A cidade: história e estância hidromineral",
@@ -859,7 +858,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "intro_pt": "O artigo situa o fim do Vale do Quartel um pouco a nordeste de Águas da Prata.",
    "intro_en": "The paper places the end of the Vale do Quartel a little north-east of Águas da Prata.",
    "facts": [
@@ -1074,10 +1073,11 @@
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
+   "stale": true
   },
   "visit": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "kind": "guia",
@@ -1120,7 +1120,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
@@ -1138,7 +1138,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T19:32:53.043Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
@@ -1169,13 +1169,6 @@
      "collected": false
     },
     {
-     "title": "Deslizamento de terra atinge trecho da SP-342 em Águas da Prata",
-     "url": "https://pocosja.com.br/noticia/cidade/2026/11/16/deslizamento-terra-sp-342-aguas-prata/",
-     "source": "pocosja",
-     "date": "2026-11-16",
-     "collected": false
-    },
-    {
      "title": "Águas da Prata reúne 10 fontes minerais e mais de 90 cachoeiras: rota virou roteiro disputado e impulsiona turismo em 2026",
      "url": "https://www.correio24horas.com.br/em-alta/aguas-da-prata-reune-10-fontes-minerais-e-mais-de-90-cachoeiras-rota-virou-roteiro-disputado-e-impulsiona-turismo-em-2026-0926",
      "source": "Correio da Bahia",
@@ -1195,58 +1188,47 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "wikidata",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "photos",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "inat",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "camara",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "culture",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "munic",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "pnab",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "osm",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "wikisections",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "ibge",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "heritage",
@@ -1254,27 +1236,25 @@
   },
   {
    "id": "geopark",
-   "ok": true,
-   "kept": true
-  },
-  {
-   "id": "osmplaces",
    "ok": true
   },
   {
+   "id": "osmplaces",
+   "ok": false,
+   "error": "osmplaces: overpass unavailable",
+   "kept_previous": true
+  },
+  {
    "id": "visit",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "cnuc",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "news",
-   "ok": true,
-   "kept": true
+   "ok": true
   }
  ]
 }
