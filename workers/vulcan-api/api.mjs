@@ -142,6 +142,11 @@ async function route(req, env) {
   const mutating = m === 'POST' || m === 'DELETE';
   if (mutating && !originOk(req, env)) return err(403, 'bad_origin');
 
+  if (path === '/api/auth/config' && m === 'GET') {
+    if (!env.GOOGLE_CLIENT_ID) return err(503, 'not_configured');
+    return json({ clientId: env.GOOGLE_CLIENT_ID });
+  }
+
   if (path === '/api/auth/session' && m === 'POST') {
     if (!env.GOOGLE_CLIENT_ID || !env.SESSION_SECRET) return err(503, 'not_configured');
     if (await rateLimited(req, env, 'auth', 10)) return err(429, 'rate_limited');
