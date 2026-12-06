@@ -1,6 +1,8 @@
 <template>
   <main>
     <PageHead kicker="Diretório" title="Explorar" lede="Dados públicos do planalto em painéis, cada um com fonte e data. Abaixo, tudo o que a coleta diária junta de fontes públicas sobre o planalto: notícias, pesquisas, órgãos e registros. Cada item mostra a fonte, a licença e a data." />
+    <ExplorarSideNav />
+    <div class="xp-body">
     <ExplorarPanels />
     <AnmProcessos />
     <FilmStatements />
@@ -21,6 +23,7 @@
       </article>
     </div>
     <p v-if="visible.length < filtered.length" class="more"><button class="btn lava" @click="limit += 60">Mostrar mais</button></p>
+    </div>
   </main>
 </template>
 
@@ -46,6 +49,7 @@ useHead({ title: 'Explorar · Vulcan Observatory' })
 </script>
 
 <style scoped>
+@media (min-width:1280px) { .xp-body { margin-left:250px } }
 .card-badges { display: flex; gap: calc(var(--px)*2); flex-wrap: wrap }
 .more { margin-top: calc(var(--px)*10) }
 </style>

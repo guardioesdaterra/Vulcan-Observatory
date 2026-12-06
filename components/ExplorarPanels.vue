@@ -1,6 +1,6 @@
 <template>
   <div class="xp">
-    <nav class="xp-idx mono" :aria-label="t('Seções')"><NuxtLink v-for="id in order" :key="id" :to="{ hash: '#xp-' + id }" :aria-current="hash === '#xp-' + id ? 'location' : undefined">{{ num(id) }} {{ NAME[id] ? t(NAME[id]) : id }}</NuxtLink><NuxtLink v-if="!props.order" to="#fauna" :aria-current="hash === '#fauna' ? 'location' : undefined">{{ t('Fotos dos animais') }}</NuxtLink><template v-if="!props.order"><NuxtLink v-for="x in EXTRA" :key="x.id" :to="{ hash: '#' + x.id }" :aria-current="hash === '#' + x.id ? 'location' : undefined">{{ t(x.l) }}</NuxtLink></template></nav>
+    
     <section v-for="id in order" :id="'xp-' + id" :key="id" class="xp-s" :aria-labelledby="'xp-h-' + id">
       <template v-if="id === 'regiao'">
         <div class="chap mono"><b>{{ num('regiao') }}</b><i /><span>{{ t(`A região`) }}</span></div>
@@ -143,7 +143,7 @@ const props = defineProps<{ order?: string[] }>()
 const hash = computed(() => useRoute().hash)
 const EXTRA = [{ id: 'processos', l: 'Processos minerários' }, { id: 'filme', l: 'O filme' }, { id: 'dir', l: 'Diretório' }]
 const ANIM = ['scinax', 'libelula', 'perereca', 'puma', 'vespa', 'sagui', 'graxaim', 'scinax']
-const order = computed(() => props.order ?? ['regiao', 'minerio', 'agua', 'unidades', 'bio', 'prata', 'municipios', 'clima'])
+const order = computed(() => props.order ?? ['regiao', 'municipios', 'unidades', 'bio', 'agua', 'prata', 'clima', 'minerio'])
 const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', prata: 'Águas da Prata', municipios: 'Por município', clima: 'Clima' }
 const num = (id: string) => String(order.value.indexOf(id) + 1).padStart(2, '0')
 const proc = ref<any[]>([])
