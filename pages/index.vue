@@ -20,7 +20,7 @@
 
     <!-- 01 MANIFESTO -->
     <section class="vbg sec manifesto">
-      <BgVideo clip="scene-01" />
+      <BgVideo clip="scene-01" bg="bg-01" />
       <div class="chap mono"><b>01</b><i /><span>{{ t(`Manifesto`) }}</span></div>
       <p ref="manifesto" class="man-t display">{{ t(`Sob 1.300 metros de altitude, uma caldera colapsada de 33 km guarda as nascentes de sete cidades. Hoje a pergunta é grande: terras raras. Este observatório junta o que é público, com fonte e data, para a água ser defendida com evidência.`) }}</p>
     </section>
@@ -46,7 +46,7 @@
 
     <!-- 03 CIDADES -->
     <section id="cidades" class="vbg sec cities">
-      <BgVideo clip="scene-03" />
+      <BgVideo clip="scene-03" bg="bg-03" />
       <div class="chap mono"><b>03</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
       <h2 class="display big">{{ t(`Sete cidades,`) }}<br /><i class="o">{{ t(`uma caldera`) }}</i></h2>
       <CatRail :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar">
@@ -60,7 +60,7 @@
 
     <!-- 04 MAPA -->
     <section ref="mapSec" class="vbg sec mapsec">
-      <BgVideo clip="scene-02" />
+      <BgVideo clip="scene-02" bg="bg-02" />
       <div class="chap mono"><b>04</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
       <h2 class="display big ms-h">{{ t(`O território`) }}<br /><i class="o">{{ t(`em camadas`) }}</i></h2>
       <div class="ms-map"><EgMapFrame /></div>
@@ -91,7 +91,7 @@
 
     <!-- 07 CAMADAS -->
     <section class="vbg sec gcol">
-      <BgVideo clip="scene-04" />
+      <BgVideo clip="scene-04" bg="bg-04" />
       <div class="chap mono"><b>07</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div>
       <h2 class="display big">{{ t(`Um vulcão,`) }}<br /><i class="o">{{ t(`cinco camadas`) }}</i></h2>
       <div class="layers">
@@ -105,7 +105,7 @@
 
     <!-- 08 TERRAS RARAS -->
     <section class="vbg sec dark rush">
-      <BgVideo clip="scene-05" />
+      <BgVideo clip="scene-05" bg="bg-05" />
       <div class="chap mono"><b>08</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
       <div class="rush-grid">
         <div class="rush-l">
@@ -125,7 +125,7 @@
 
     <!-- 09 BARRAGEM -->
     <section class="sec vbg dam">
-      <BgVideo clip="scene-13" :limit="60" />
+      <BgVideo clip="scene-13" bg="bg-11" :limit="60" />
       <div class="chap mono"><b>09</b><i /><span>{{ t(`Barragem`) }}</span></div>
       <h2 class="display big">{{ t(`Barragem em nível alto`) }}</h2>
       <p class="mono cap">{{ t(`Trecho do documentário PRATA ATIVA (2024), 14:00 a 15:50.`) }}</p>
@@ -133,7 +133,7 @@
 
     <!-- 10 NEWS -->
     <section id="news" class="vbg sec news">
-      <BgVideo clip="scene-06" />
+      <BgVideo clip="scene-06" bg="bg-06" />
       <div class="chap mono"><b>10</b><i /><span>{{ t(`Agora na região`) }}</span></div>
       <h2 class="display big">{{ t(`Manchetes`) }}</h2>
       <ul class="n-list">
@@ -144,7 +144,7 @@
 
     <!-- 11 DIRETORIO -->
     <section id="diretorio" class="vbg sec dir">
-      <BgVideo clip="scene-07" />
+      <BgVideo clip="scene-07" bg="bg-07" />
       <div class="chap mono"><b>11</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
       <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><i class="o">{{ t(`e movimentos`) }}</i></h2>
       <div class="dir-bar">
@@ -165,7 +165,7 @@
 
     <!-- 12 CIENCIA -->
     <section class="vbg sec sci">
-      <BgVideo clip="scene-08" />
+      <BgVideo clip="scene-08" bg="bg-08" />
       <div class="chap mono"><b>12</b><i /><span>{{ t(`Ciência`) }}</span></div>
       <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
       <p class="lede">{{ t(`Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.`) }}</p>
@@ -176,7 +176,7 @@
 
     <!-- 13 HISTORIA -->
     <section class="vbg sec hist">
-      <BgVideo clip="scene-11" />
+      <BgVideo clip="scene-11" bg="bg-10" />
       <div class="chap mono"><b>13</b><i /><span>{{ t(`História das águas`) }}</span></div>
       <h2 class="display big">{{ t(`Um fio d'água,`) }}<br /><i class="o">{{ t(`cinco séculos`) }}</i></h2>
       <ol class="tl">
@@ -194,7 +194,7 @@
 
     <!-- 14 CANAIS -->
     <section id="canais" class="vbg sec dir canais">
-      <BgVideo clip="scene-09" />
+      <BgVideo clip="scene-09" bg="bg-09" />
       <div class="chap mono"><b>14</b><i /><span>{{ t(`Quem pode resolver`) }}</span></div>
       <h2 class="display big">{{ t(`Canais de`) }}<br /><i class="o">{{ t(`denúncia e acesso`) }}</i></h2>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
@@ -328,11 +328,13 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .fig { margin:0 } .fig img { height:clamp(220px,34vw,420px); width:auto; border-radius:var(--r); display:block; background:#fff }
 .tl { list-style:none; padding:0; margin:2rem 0 0; border-top:1px solid var(--ink) } .tl li { display:grid; grid-template-columns:12rem 1fr; gap:1.5rem; padding:1.3rem 0; border-bottom:1px solid var(--hair) } .tl p { margin:0; font:400 clamp(1.15rem,1.8vw,1.55rem)/1.3 var(--serif); max-width:60ch }
 @media (max-width:800px) { .tl li { grid-template-columns:1fr; gap:.6rem } }
-.vbg { position:relative; overflow:hidden; color:#efeae2; --ink:#efeae2; --bg:#0b0a08; --hair:rgba(239,234,226,.35); --mut:#d4cdc0; --surface:rgba(0,0,0,.35); --dk-hair:rgba(239,234,226,.3); --dk-mut:#d4cdc0 }
+.vbg { position:relative; overflow:hidden }
+.vbg.dark, .vbg.dam { color:#efeae2; --ink:#efeae2; --bg:#0b0a08; --hair:rgba(239,234,226,.35); --mut:#d4cdc0; --surface:rgba(0,0,0,.35); --dk-hair:rgba(239,234,226,.3); --dk-mut:#d4cdc0 }
 .vbg > :not(.bgv) { position:relative; z-index:1 }
-.vbg .btn:hover, .vbg .chip:hover { color:#0b0a08; background:#efeae2 }
+.vbg.dark .btn:hover, .vbg.dark .chip:hover, .vbg.dam .btn:hover { color:#0b0a08; background:#efeae2 }
 .dam { min-height:90vh; display:flex; flex-direction:column; justify-content:flex-end }
 .dam .big { font-size:clamp(3.5rem,11vw,10rem) }
 .tl .badge { align-self:start; justify-self:start; white-space:nowrap }
 .dam :deep(.bgv-scrim) { background:rgba(0,0,0,.74) }
+@media (max-width:700px) { .hero-in { padding-bottom:5.2rem } }
 </style>

@@ -18,10 +18,11 @@ a { color:inherit } img { display:block; max-width:100% }
 /* Shell */
 .hdr { position:fixed; inset:0 0 auto 0; z-index:80; display:flex; justify-content:space-between; align-items:center; padding:22px var(--pad); mix-blend-mode:difference; color:#fff; pointer-events:none }
 .hdr > * { pointer-events:auto }
+.burger { all:unset; pointer-events:auto; display:none; cursor:pointer; font:500 12px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; border:1px solid currentColor; border-radius:99px; padding:9px 14px }
 .logo { font:500 12px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; text-decoration:none }
 .nav { display:flex; gap:clamp(.8rem,2vw,1.8rem); align-items:center }
 .nav a { text-decoration:none; position:relative } .nav a::after { content:''; position:absolute; left:0; bottom:-3px; height:1px; width:100%; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .4s var(--ease) } .nav a:hover::after, .nav a.router-link-exact-active::after { transform:scaleX(1); transform-origin:left }
-.tsw { display:flex; border:1px solid currentColor; border-radius:99px; padding:2px } .tsw button { all:unset; cursor:pointer; padding:.3rem .65rem; border-radius:99px; font:inherit } .tsw button.on { background:#fff; color:#000 }
+.tsw { display:flex; border:1px solid currentColor; border-radius:99px; padding:2px } .tsw button { all:unset; pointer-events:auto; cursor:pointer; padding:.3rem .65rem; border-radius:99px; font:inherit } .tsw button.on { background:#fff; color:#000 }
 .glass { background:color-mix(in srgb,var(--bg) 80%,transparent); border:1px solid var(--hair); backdrop-filter:blur(10px) }
 /* Cursor */
 .cur { position:fixed; left:0; top:0; z-index:100; pointer-events:none; mix-blend-mode:difference; color:#fff }
@@ -47,10 +48,16 @@ main { min-height:100vh }
 .foot a { text-underline-offset:3px }
 .fab { position:fixed; right:20px; bottom:20px; z-index:70; background:var(--acc); color:#fff; border-radius:99px; padding:16px 24px; text-decoration:none; font:600 13px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; box-shadow:0 8px 30px rgba(0,0,0,.3) }
 @media (prefers-reduced-motion:reduce) { .gsap-ready .rv { opacity:1 } }
-@media (max-width:700px) {
-  .hdr { flex-wrap:wrap; gap:10px 14px; padding:16px var(--pad); align-items:center }
-  .nav { flex-basis:100%; flex-wrap:wrap; gap:8px 14px; font-size:11px }
-  .nav .orig { display:none }
+@media (max-width:800px) {
+  .hdr { flex-wrap:nowrap; padding:14px var(--pad) }
+  .burger { display:block }
+  .nav { display:none }
+  .hdr.open { mix-blend-mode:normal; color:var(--ink) }
+  .hdr.open .logo, .hdr.open .burger { position:relative; z-index:2 }
+  .hdr.open .nav { display:flex; position:fixed; inset:0; z-index:1; background:var(--bg); flex-direction:column; align-items:flex-start; justify-content:center; gap:1.4rem; padding:90px var(--pad) var(--pad); font-size:15px }
+  .hdr.open .nav a:not(.orig) { font:400 clamp(2.6rem,12vw,4rem)/1 var(--serif); letter-spacing:-.01em; text-transform:none }
+  .hdr.open .tsw button.on { background:var(--ink); color:var(--bg) }
+  .hdr.open .nav .orig { display:inline-flex }
 }
 /* Inner pages */
 main:not(.home):not(.mapa) { padding:0 var(--pad) clamp(4rem,10vw,8rem); max-width:1440px; margin:0 auto }

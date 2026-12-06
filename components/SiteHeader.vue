@@ -1,7 +1,8 @@
 <template>
-  <header class="hdr">
+  <header class="hdr" :class="{ open }">
     <NuxtLink to="/" class="logo" data-cursor="início">{{ t('Vulcão') }}®</NuxtLink>
-    <nav class="nav mono">
+    <button type="button" class="burger" :aria-expanded="open" aria-controls="site-nav" @click="open = !open">{{ open ? t('Fechar') : t('Menu') }}</button>
+    <nav id="site-nav" class="nav mono" @click="onNav">
       <NuxtLink to="/mapa">{{ t('Mapa') }}</NuxtLink><NuxtLink to="/explorar">{{ t('Explorar') }}</NuxtLink><NuxtLink to="/fontes">{{ t('Fontes') }}</NuxtLink><NuxtLink to="/sobre">{{ t('Sobre') }}</NuxtLink>
       <a :href="legacy" class="orig" data-cursor="html">{{ t('Original') }} ↗</a>
       <div class="tsw" role="group" aria-label="Idioma / Language">
@@ -17,6 +18,9 @@
 
 <script setup lang="ts">
 import type { ThemeChoice } from '~/composables/useTheme'
+const open = ref(false)
+const onNav = (e: Event) => { if ((e.target as HTMLElement).closest('a')) open.value = false }
+watch(() => useRoute().fullPath, () => (open.value = false))
 const { choice } = useTheme()
 const { t, locale, setLocale } = useLocale()
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
@@ -27,5 +31,4 @@ const opts: { v: ThemeChoice; l: string }[] = [{ v: 'light', l: 'Claro' }, { v: 
 .orig { border:1px solid currentColor; border-radius:999px; padding:.3rem .8rem; text-decoration:none }
 .orig:hover { background:#fff; color:#000 }
 .orig::after { display:none }
-@media (max-width:700px) { .orig { display:none } }
 </style>
