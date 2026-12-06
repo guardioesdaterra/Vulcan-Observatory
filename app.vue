@@ -19,19 +19,35 @@ const quiet = ref(false) // a language switch remounts the page without the curt
 watch(locale, () => { quiet.value = true; setTimeout(() => { quiet.value = false }, 200) }, { flush: 'sync' })
 const swapping = ref(false) // footer hidden while the route is swapped, so it never jumps to the top
 // Page transition: the lava curtain rises, the route swaps behind it, the curtain leaves.
+// The curtain is visibility:hidden at rest and only gets .on during a transition, so a
+// stuck or interrupted tween can never leave it covering the page. Animation uses
+// yPercent only (never y), and every exit path runs cleanupCurtain.
+const cleanupCurtain = () => {
+  const c = curtain.value
+  if (!c) return
+  const { $gsap: gsap } = useNuxtApp() as any
+  gsap.killTweensOf(c)
+  c.classList.remove('on')
+  gsap.set(c, { yPercent: 100 })
+}
+onMounted(cleanupCurtain)
 const transition = {
   name: 'vo', mode: 'out-in' as const, css: false,
   onBeforeLeave() { swapping.value = true },
-  onAfterEnter() { swapping.value = false },
+  onAfterEnter() { swapping.value = false; cleanupCurtain() },
   onLeave(_el: Element, done: () => void) {
     const { $gsap: gsap } = useNuxtApp() as any
-    gsap.fromTo(curtain.value, { yPercent: 0, y: 0 }, { y: 0, yPercent: -100, duration: 0.7, ease: 'power4.inOut', startAt: { yPercent: 0 }, onComplete: done })
+    const c = curtain.value!
+    c.classList.add('on')
+    gsap.fromTo(c, { yPercent: 100 }, { yPercent: 0, duration: 0.6, ease: 'power4.inOut', onComplete: done })
   },
   onEnter(_el: Element, done: () => void) {
     const { $gsap: gsap, $lenis: lenis } = useNuxtApp() as any
     lenis?.scrollTo(0, { immediate: true }); window.scrollTo(0, 0)
-    gsap.to(curtain.value, { yPercent: -200, duration: 0.7, ease: 'power4.inOut', delay: 0.05, onComplete: () => { gsap.set(curtain.value, { yPercent: 0 }); done() } })
+    gsap.to(curtain.value, { yPercent: -100, duration: 0.6, ease: 'power4.inOut', delay: 0.05, onComplete: () => { cleanupCurtain(); done() } })
   },
+  onLeaveCancelled() { cleanupCurtain() },
+  onEnterCancelled() { cleanupCurtain() },
 }
 </script>
 

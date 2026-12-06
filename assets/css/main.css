@@ -32,7 +32,7 @@ html.light .noise-layer { mix-blend-mode:multiply; opacity:.35 }
 @keyframes pre-out { to { opacity:0; visibility:hidden } }
 .pre-n { font-family:var(--display); font-size:clamp(6rem,24vw,22rem); line-height:.8 } .pre-t { position:absolute; left:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem) }
 /* Transition curtain */
-.curtain { position:fixed; inset:0; z-index:150; background:var(--lava); transform:translateY(100%); pointer-events:none }
+.curtain { position:fixed; inset:0; z-index:150; background:var(--lava); transform:translateY(100%); pointer-events:none; visibility:hidden } .curtain.on { visibility:visible }
 /* Sections */
 .sec { position:relative; padding:clamp(5rem,12vw,11rem) clamp(1rem,4vw,3.5rem) }
 .chap { display:flex; gap:1rem; align-items:center; margin-bottom:2rem } .chap b { color:var(--lava); font-weight:500 } .chap i { flex:0 0 clamp(2rem,8vw,6rem); height:1px; background:currentColor; opacity:.5 }
