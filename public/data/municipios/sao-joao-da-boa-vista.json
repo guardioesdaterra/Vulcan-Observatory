@@ -5,7 +5,7 @@
  "ibge": 3549102,
  "lat": -21.9697,
  "lon": -46.7939,
- "generated_at": "2026-12-06T19:18:14.184Z",
+ "generated_at": "2026-12-06T19:21:49.151Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -933,8 +933,23 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
-   "items": [],
+   "fetched_at": "2026-12-06T19:21:49.151Z",
+   "items": [
+    {
+     "title": "História dos bens tombados",
+     "source": "Prefeitura de São João da Boa Vista",
+     "date": null,
+     "url": "https://saojoao.sp.gov.br/a-cidade/historia-dos-bens-tombados",
+     "kind": "tombamento"
+    },
+    {
+     "title": "Atrativos turísticos",
+     "source": "Prefeitura de São João da Boa Vista",
+     "date": null,
+     "url": "https://saojoao.sp.gov.br/atrativos",
+     "kind": "turismo"
+    }
+   ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "visit": {
@@ -1105,12 +1120,12 @@
   },
   {
    "id": "heritage",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",

@@ -5,7 +5,7 @@
  "ibge": 3102605,
  "lat": -22.0711,
  "lon": -46.5703,
- "generated_at": "2026-12-06T19:18:14.184Z",
+ "generated_at": "2026-12-06T19:21:49.151Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -809,8 +809,23 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
-   "items": [],
+   "fetched_at": "2026-12-06T19:21:49.151Z",
+   "items": [
+    {
+     "title": "Patrimônio histórico de Andradas",
+     "source": "Prefeitura de Andradas",
+     "date": null,
+     "url": "https://www.andradas.mg.gov.br/pagina/10/patrimonio-historico",
+     "kind": "patrimônio"
+    },
+    {
+     "title": "A cidade: Turismo de Andradas",
+     "source": "Descubra Andradas (turismo)",
+     "date": null,
+     "url": "https://www.descubraandradas.com.br/cidade/",
+     "kind": "turismo"
+    }
+   ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "visit": {
@@ -1069,12 +1084,12 @@
   },
   {
    "id": "heritage",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",

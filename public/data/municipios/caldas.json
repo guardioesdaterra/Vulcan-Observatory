@@ -5,7 +5,7 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-06T19:18:14.184Z",
+ "generated_at": "2026-12-06T19:21:49.151Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -628,8 +628,16 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
-   "items": [],
+   "fetched_at": "2026-12-06T19:21:49.151Z",
+   "items": [
+    {
+     "title": "Descubra Caldas: pontos de visita do município",
+     "source": "Prefeitura Municipal de Caldas",
+     "date": null,
+     "url": "https://caldas.mg.gov.br/visite-caldas/",
+     "kind": "turismo"
+    }
+   ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "visit": {
@@ -858,12 +866,12 @@
   },
   {
    "id": "heritage",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",

@@ -5,7 +5,7 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T19:18:14.184Z",
+ "generated_at": "2026-12-06T19:21:49.151Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -832,8 +832,30 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
-   "items": [],
+   "fetched_at": "2026-12-06T19:21:49.151Z",
+   "items": [
+    {
+     "title": "A cidade: história e estância hidromineral",
+     "source": "Prefeitura Municipal de Águas da Prata",
+     "date": null,
+     "url": "https://www.aguasdaprata.sp.gov.br/cidade",
+     "kind": "história"
+    },
+    {
+     "title": "Conheça o município turístico de Águas da Prata",
+     "source": "Governo do Estado de São Paulo, Turismo",
+     "date": null,
+     "url": "https://plataforma.turismo.sp.gov.br/conheca-o-municipio-turistico-de-aguas-da-prata",
+     "kind": "turismo"
+    },
+    {
+     "title": "Reforma do São Paulo Hotel e da Farmácia Santana, resgate do patrimônio histórico",
+     "source": "Prefeitura Municipal de Águas da Prata",
+     "date": null,
+     "url": "https://www.aguasdaprata.sp.gov.br/noticia/6478/aguas-da-prata-se-prepara-para-resgatar-seu-passado-com-reforma-do-sao-paulo-hotel-e-farmacia-santana/",
+     "kind": "patrimônio"
+    }
+   ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "visit": {
@@ -1010,12 +1032,12 @@
   },
   {
    "id": "heritage",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",

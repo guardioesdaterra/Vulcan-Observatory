@@ -5,7 +5,7 @@
  "ibge": 3151800,
  "lat": -21.7878,
  "lon": -46.5619,
- "generated_at": "2026-12-06T19:18:14.184Z",
+ "generated_at": "2026-12-06T19:21:49.151Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -1753,8 +1753,23 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
-   "items": [],
+   "fetched_at": "2026-12-06T19:21:49.151Z",
+   "items": [
+    {
+     "title": "Tombamentos: bens tombados no município",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": null,
+     "url": "https://pocosdecaldas.mg.gov.br/noticias/tombamentos/",
+     "kind": "tombamento"
+    },
+    {
+     "title": "Inventário de Proteção do Patrimônio Cultural (IPAC), atualizado em agosto de 2016",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": null,
+     "url": "https://pocosdecaldas.mg.gov.br/wp-content/uploads/2018/08/IPAC-PC-atualizado-em-ago-2016.pdf",
+     "kind": "inventário"
+    }
+   ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "visit": {
@@ -2162,12 +2177,12 @@
   },
   {
    "id": "heritage",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",

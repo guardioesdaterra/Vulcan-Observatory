@@ -1,10 +1,117 @@
 {
-  "note": "Heritage and tourism items read from primary pages (prefeitura, technical dossier) and checked on 2026-12-06. Each item keeps its source and date.",
+  "note": "Heritage and tourism pages read from primary sources (prefeituras, state tourism portals, technical dossiers), checked on 2026-12-06. Pages have no single publication date, so the card shows the source and the collection date; dated items keep their own date.",
   "cities": {
     "ibitiura-de-minas": [
-      { "title": "Inventário do Patrimônio Cultural 2025 concluído: Paisagem Cultural Cafeeira (Áreas 01 e 02), Cachoeirinha (complexo de cachoeiras) e Capelinha Branca (Capelinha de Santa Cruz, Sertãozinho)", "source": "Prefeitura Municipal de Ibitiúra de Minas, Secretaria de Cultura", "date": "2025-12-12", "url": "https://www.ibitiurademinas.mg.gov.br/noticia/2897/ibitiura-de-minas-conclui-inventario-do-patrimonio-cultural-e-destaca-bens-historicos-naturais-e-religiosos-do-municipio/", "kind": "inventário" },
-      { "title": "Divulgação da execução do Inventário do Patrimônio Cultural de Ibitiúra de Minas, 2023", "source": "Prefeitura Municipal de Ibitiúra de Minas", "date": "2023-06-30", "url": "https://www.ibitiurademinas.mg.gov.br/noticia/2374/divulgacao-da-execucao-do-inventario-do-patrimonio-cultural-de-ibitiura-de-minas-2023/", "kind": "inventário" },
-      { "title": "Quadro IIA: Inventário de Proteção do Patrimônio Cultural de Ibitiúra de Minas (dossiê técnico)", "source": "AME Cultura (assessoria técnica do inventário)", "date": null, "url": "https://cafe.amecultura.com.br/docs/ibitiura-dossie.pdf", "kind": "dossiê" }
+      {
+        "title": "Inventário do Patrimônio Cultural 2025 concluído: Paisagem Cultural Cafeeira (Áreas 01 e 02), Cachoeirinha (complexo de cachoeiras) e Capelinha Branca (Capelinha de Santa Cruz, Sertãozinho)",
+        "source": "Prefeitura Municipal de Ibitiúra de Minas, Secretaria de Cultura",
+        "date": "2025-12-12",
+        "url": "https://www.ibitiurademinas.mg.gov.br/noticia/2897/ibitiura-de-minas-conclui-inventario-do-patrimonio-cultural-e-destaca-bens-historicos-naturais-e-religiosos-do-municipio/",
+        "kind": "inventário"
+      },
+      {
+        "title": "Divulgação da execução do Inventário do Patrimônio Cultural de Ibitiúra de Minas, 2023",
+        "source": "Prefeitura Municipal de Ibitiúra de Minas",
+        "date": "2023-06-30",
+        "url": "https://www.ibitiurademinas.mg.gov.br/noticia/2374/divulgacao-da-execucao-do-inventario-do-patrimonio-cultural-de-ibitiura-de-minas-2023/",
+        "kind": "inventário"
+      },
+      {
+        "title": "Quadro IIA: Inventário de Proteção do Patrimônio Cultural de Ibitiúra de Minas (dossiê técnico)",
+        "source": "AME Cultura (assessoria técnica do inventário)",
+        "date": null,
+        "url": "https://cafe.amecultura.com.br/docs/ibitiura-dossie.pdf",
+        "kind": "dossiê"
+      }
+    ],
+    "caldas": [
+      {
+        "title": "Descubra Caldas: pontos de visita do município",
+        "source": "Prefeitura Municipal de Caldas",
+        "date": null,
+        "url": "https://caldas.mg.gov.br/visite-caldas/",
+        "kind": "turismo"
+      }
+    ],
+    "pocos-de-caldas": [
+      {
+        "title": "Tombamentos: bens tombados no município",
+        "source": "Prefeitura de Poços de Caldas",
+        "date": null,
+        "url": "https://pocosdecaldas.mg.gov.br/noticias/tombamentos/",
+        "kind": "tombamento"
+      },
+      {
+        "title": "Inventário de Proteção do Patrimônio Cultural (IPAC), atualizado em agosto de 2016",
+        "source": "Prefeitura de Poços de Caldas",
+        "date": null,
+        "url": "https://pocosdecaldas.mg.gov.br/wp-content/uploads/2018/08/IPAC-PC-atualizado-em-ago-2016.pdf",
+        "kind": "inventário"
+      }
+    ],
+    "aguas-da-prata": [
+      {
+        "title": "A cidade: história e estância hidromineral",
+        "source": "Prefeitura Municipal de Águas da Prata",
+        "date": null,
+        "url": "https://www.aguasdaprata.sp.gov.br/cidade",
+        "kind": "história"
+      },
+      {
+        "title": "Conheça o município turístico de Águas da Prata",
+        "source": "Governo do Estado de São Paulo, Turismo",
+        "date": null,
+        "url": "https://plataforma.turismo.sp.gov.br/conheca-o-municipio-turistico-de-aguas-da-prata",
+        "kind": "turismo"
+      },
+      {
+        "title": "Reforma do São Paulo Hotel e da Farmácia Santana, resgate do patrimônio histórico",
+        "source": "Prefeitura Municipal de Águas da Prata",
+        "date": null,
+        "url": "https://www.aguasdaprata.sp.gov.br/noticia/6478/aguas-da-prata-se-prepara-para-resgatar-seu-passado-com-reforma-do-sao-paulo-hotel-e-farmacia-santana/",
+        "kind": "patrimônio"
+      }
+    ],
+    "andradas": [
+      {
+        "title": "Patrimônio histórico de Andradas",
+        "source": "Prefeitura de Andradas",
+        "date": null,
+        "url": "https://www.andradas.mg.gov.br/pagina/10/patrimonio-historico",
+        "kind": "patrimônio"
+      },
+      {
+        "title": "A cidade: Turismo de Andradas",
+        "source": "Descubra Andradas (turismo)",
+        "date": null,
+        "url": "https://www.descubraandradas.com.br/cidade/",
+        "kind": "turismo"
+      }
+    ],
+    "santa-rita-de-caldas": [
+      {
+        "title": "A cidade: história e informações do município",
+        "source": "Prefeitura Municipal de Santa Rita de Caldas",
+        "date": null,
+        "url": "https://www.prefeiturasrc.mg.gov.br/cidade",
+        "kind": "história"
+      }
+    ],
+    "sao-joao-da-boa-vista": [
+      {
+        "title": "História dos bens tombados",
+        "source": "Prefeitura de São João da Boa Vista",
+        "date": null,
+        "url": "https://saojoao.sp.gov.br/a-cidade/historia-dos-bens-tombados",
+        "kind": "tombamento"
+      },
+      {
+        "title": "Atrativos turísticos",
+        "source": "Prefeitura de São João da Boa Vista",
+        "date": null,
+        "url": "https://saojoao.sp.gov.br/atrativos",
+        "kind": "turismo"
+      }
     ]
   }
 }
