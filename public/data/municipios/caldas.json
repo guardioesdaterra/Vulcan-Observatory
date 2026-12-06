@@ -5,10 +5,10 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-06T19:01:41.556Z",
+ "generated_at": "2026-12-06T19:10:42.235Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "title": "Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Caldas é um município brasileiro do interior do estado de Minas Gerais, localizado na Região Geográfica Imediata de Poços de Caldas, no Sul de Minas. De acordo com o censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE) em 2022, sua população é de 14 217 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "qid": "-1",
    "url": "https://www.wikidata.org/wiki/-1",
    "population": null,
@@ -36,7 +36,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [
     {
      "title": "Pocinhos do Rio Verde - MG - panoramio.jpg",
@@ -223,7 +223,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833"
   },
   "inat": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "place_id": 21758,
    "place": "Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research",
@@ -355,7 +355,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "name": "Câmara Municipal de Caldas",
    "site": "https://camaracaldas.mg.gov.br/",
    "items": [],
@@ -363,7 +363,7 @@
    "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
   },
   "culture": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "counts": {
     "agente_cultural": 4
    },
@@ -422,7 +422,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -509,7 +509,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "links": [
     {
      "status": "news: 33 projetos contemplados, termos assinados",
@@ -524,7 +524,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-06T18:46:32.572Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "areas": [],
    "rivers": [
     {
@@ -554,7 +554,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "ibge": {
-   "fetched_at": "2026-12-06T18:56:02.985Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "population": {
     "value": 14217,
     "year": 2022
@@ -576,12 +576,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:01:41.556Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T18:46:06.528Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [],
    "extra": [
     {
@@ -609,7 +609,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [
     {
      "title": "Projetos de valorização cultural recebem aporte para serem executados em Caldas",
@@ -728,8 +728,7 @@
   },
   {
    "id": "culture",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "munic",
@@ -741,14 +740,11 @@
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable",
-   "kept_previous": false
+   "ok": true
   },
   {
    "id": "ibge",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "heritage",
@@ -756,13 +752,11 @@
   },
   {
    "id": "cnuc",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "news",
-   "ok": true,
-   "kept": true
+   "ok": true
   }
  ]
 }

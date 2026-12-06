@@ -5,10 +5,10 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T19:01:41.556Z",
+ "generated_at": "2026-12-06T19:10:42.235Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "title": "Águas da Prata",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Águas da Prata é um município brasileiro do estado de São Paulo, localizado a 238 km da capital, na encosta do planalto do vulcão de Poços de Caldas. Suas atrações naturais atraem turistas de todo país. O município é formado pela sede e pelo distrito de São Roque da Fartura.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "qid": "Q1647805",
    "url": "https://www.wikidata.org/wiki/Q1647805",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [
     {
      "title": "ParqueestadualAguasdaPrataPessoabsurda 12.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9319,-46.7178"
   },
   "inat": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "place_id": 24751,
    "place": "Águas da Prata, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research",
@@ -358,38 +358,38 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "name": "Câmara Municipal de Águas da Prata",
    "site": "https://www.cmaguasdaprata.sp.gov.br/",
    "items": [
     {
-     "title": "Câmara realiza audiência pública da LOA 2027 e 26ª Sessão Extraordi...",
+     "title": "Câmara realiza audiência pública da LOA 2027 e 26ª Sessão Extraordinária na próxima segunda-feira (7)",
      "date": "2026-12-04",
      "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/684/camara-realiza-audiencia-publica-da-loa-2027-e-26-sessao-extraordinaria-na-proxima-segunda-feira-7/"
     },
     {
-     "title": "Câmara Municipal promove audiência pública para debater os impactos...",
-     "date": "2026-12-04",
+     "title": "Câmara Municipal promove audiência pública para debater os impactos da estrada municipal entre Águas da Prata e São Roque da Fartura",
+     "date": "2026-12-02",
      "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/683/camara-municipal-promove-audiencia-publica-para-debater-os-impactos-da-estrada-municipal-entre-aguas-da-prata-e-sao-roque-da-fartura/"
     },
     {
      "title": "AVISO À POPULAÇÃO",
-     "date": "2026-12-04",
+     "date": "2026-11-30",
      "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/682/aviso-a-populacao/"
     },
     {
-     "title": "11ª sessão extraordinária será na próxima segunda-feira, dia 23 de ...",
-     "date": "2026-12-04",
+     "title": "11ª sessão extraordinária será na próxima segunda-feira, dia 23 de novembro",
+     "date": "2026-11-19",
      "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/681/11-sessao-extraordinaria-sera-na-proxima-segunda-feira-dia-23-de-novembro/"
     },
     {
-     "title": "25ª sessão ordinária será na próxima segunda-feira, dia 16 de novem...",
-     "date": "2026-12-04",
+     "title": "25ª sessão ordinária será na próxima segunda-feira, dia 16 de novembro",
+     "date": "2026-11-13",
      "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/680/25-sessao-ordinaria-sera-na-proxima-segunda-feira-dia-16-de-novembro/"
     },
     {
      "title": "Câmara Municipal realiza sessões solenes nesta sexta-feira",
-     "date": "2026-12-04",
+     "date": "2026-11-12",
      "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/679/camara-municipal-realiza-sessoes-solenes-nesta-sexta-feira/"
     }
    ],
@@ -397,7 +397,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "counts": {
     "espaco_cultural": 2,
     "ponto_turistico": 5,
@@ -555,7 +555,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -642,7 +642,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "links": [
     {
      "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)",
@@ -724,10 +724,11 @@
    "springs_total": 3,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298075",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "ibge": {
-   "fetched_at": "2026-12-06T18:56:02.985Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "population": {
     "value": 7369,
     "year": 2022
@@ -749,12 +750,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:01:41.556Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T18:46:06.528Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [
     {
      "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
@@ -772,7 +773,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [
     {
      "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
@@ -849,8 +850,7 @@
   },
   {
    "id": "culture",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "munic",
@@ -864,12 +864,11 @@
    "id": "osm",
    "ok": false,
    "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": false
+   "kept_previous": true
   },
   {
    "id": "ibge",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "heritage",
@@ -877,13 +876,11 @@
   },
   {
    "id": "cnuc",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "news",
-   "ok": true,
-   "kept": true
+   "ok": true
   }
  ]
 }

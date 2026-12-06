@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T19:01:41.556Z",
+ "generated_at": "2026-12-06T19:10:42.235Z",
  "cities": [
   {
    "slug": "caldas",
@@ -15,9 +15,7 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": [
-    "osm"
-   ]
+   "failed": []
   },
   {
    "slug": "pocos-de-caldas",

@@ -5,10 +5,10 @@
  "ibge": 3549102,
  "lat": -21.9697,
  "lon": -46.7939,
- "generated_at": "2026-12-06T19:01:41.556Z",
+ "generated_at": "2026-12-06T19:10:42.235Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "title": "São João da Boa Vista",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "São João da Boa Vista é um município brasileiro do estado de São Paulo. Localiza-se na região Centro-Leste do estado a uma latitude 21º58'09\" sul e a uma longitude 46º47'53\" oeste, estando a uma altitude de 767 metros. Segundo a estimativa do IBGE de 2024 sua população era de 95.762 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "qid": "Q925419",
    "url": "https://www.wikidata.org/wiki/Q925419",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [
     {
      "title": "São João da Boa Vista (23525944).jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9697,-46.7939"
   },
   "inat": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "place_id": 25297,
    "place": "São João da Boa Vista, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=25297&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "name": "Câmara Municipal de São João da Boa Vista",
    "site": "https://www.saojoaodaboavista.sp.leg.br/",
    "items": [
@@ -472,7 +472,7 @@
    "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "counts": {
     "espaco_cultural": 6,
     "agente_cultural": 10,
@@ -689,7 +689,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -783,7 +783,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "links": [
     {
      "status": "official: chamada pública 001/26",
@@ -825,10 +825,11 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298438",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "ibge": {
-   "fetched_at": "2026-12-06T18:56:02.985Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "population": {
     "value": 92547,
     "year": 2022
@@ -850,12 +851,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:01:41.556Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T18:46:06.528Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [
     {
      "name": "RESERVA PARTICULAR DO PATRIMÔNIO NATURAL FAZENDA ALEGRE",
@@ -881,7 +882,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T19:06:36.019Z",
+   "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [
     {
      "title": "Boletim da Defesa Civil de São João da Boa Vista nesta quarta-feira (02/12)",
@@ -944,8 +945,7 @@
   },
   {
    "id": "culture",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "munic",
@@ -959,12 +959,11 @@
    "id": "osm",
    "ok": false,
    "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": false
+   "kept_previous": true
   },
   {
    "id": "ibge",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "heritage",
@@ -972,13 +971,11 @@
   },
   {
    "id": "cnuc",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "news",
-   "ok": true,
-   "kept": true
+   "ok": true
   }
  ]
 }
