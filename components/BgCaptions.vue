@@ -1,12 +1,12 @@
 <template>
   <div v-if="line" class="bcap" role="status" aria-live="off">
     <p class="bcap-t">{{ line }}</p>
-    <p class="bcap-s mono">{{ id === 'bg-11' ? t(`Legenda automática do documentário. As falas não foram verificadas.`) : t(`Legenda automática do documentário PRATA ATIVA (2024). Pode conter erros.`) }}</p>
+    <p class="bcap-s mono">{{ id === 'bg-11' ? t(`Legenda corrigida a partir da automática do documentário. As falas não foram verificadas. Pode conter erros.`) : t(`Legenda corrigida a partir da automática do documentário PRATA ATIVA (2024). Pode conter erros.`) }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
-// Subtitles for the background clips, from the documentary's own YouTube auto-captions (Portuguese ASR). They follow the clip that owns most of the sound.
+// Subtitles for the background clips, from the documentary's YouTube auto-captions, corrected against the audio (scripts/build-captions.py). They follow the clip that owns most of the sound.
 const { t } = useLocale()
 const { on, cc, active, videos, target, ratios } = useBgAudio()
 const base = useRuntimeConfig().app.baseURL
