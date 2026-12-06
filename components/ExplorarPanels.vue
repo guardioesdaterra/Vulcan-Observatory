@@ -56,8 +56,24 @@
         </ul>
         <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
         <p v-if="uni" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="uni.source_url" target="_blank" rel="noopener">{{ uni.source }}</a> · {{ uni.note }}</p>
-        <p class="xp-note">{{ t(`Lista do cadastro nacional, que pode não incluir áreas ainda não registradas nele.`) }}</p>
+        <p class="xp-note">{{ t(`Lista do cadastro nacional, que pode não incluir áreas ainda não registradas nele.`) }} {{ t(`Segundo Neves et al. (2018), apenas uma pequena área do planalto é protegida pelo Jardim Botânico de Poços de Caldas, com espécies criticamente ameaçadas.`) }} <a href="#xp-bio" class="mono">{{ t(`Ver biodiversidade`) }}</a></p>
         <ContributeBtn kind="noticia" note="Área protegida" :text="t('Sugerir fonte')" sm />
+      </template>
+
+      <template v-else-if="id === 'bio'">
+        <div class="chap mono"><b>{{ num('bio') }}</b><i /><span>{{ t(`Biodiversidade`) }}</span></div>
+        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Espécies endêmicas e riqueza do planalto`) }}</h2>
+        <p class="xp-lede">{{ t(`Os números abaixo vêm de artigos científicos sobre o planalto, citados em cada item. Endêmica quer dizer que só foi registrada na área indicada.`) }}</p>
+        <ul class="xp-facts">
+          <li v-for="f in BIO_FACTS" :key="f.big + f.ref"><b class="display">{{ locale === 'en' ? f.big.replace('.', ',') : f.big }}</b><p>{{ locale === 'en' ? f.en : f.pt }} <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></p></li>
+        </ul>
+        <h3 class="display xp-h3">{{ t(`O que os autores dizem sobre pressão e proteção`) }}</h3>
+        <ul class="xp-notes">
+          <li v-for="f in BIO_NOTES" :key="f.ref + f.pt.slice(0, 12)"><span>{{ locale === 'en' ? f.en : f.pt }} <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></span></li>
+        </ul>
+        <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }}</p>
+        <ol class="xp-refs"><li v-for="r in BIO_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></ol>
+        <ContributeBtn kind="noticia" note="Estudo ou registro de biodiversidade" :text="t('Enviar um estudo ou registro')" sm />
       </template>
 
       <template v-else-if="id === 'clima'">
@@ -75,9 +91,11 @@
 </template>
 
 <script setup lang="ts">
+import { BIO_FACTS, BIO_NOTES, BIO_REFS } from '~/content/bio'
+const refOf = (id: string) => BIO_REFS.find((r) => r.id === id)!
 const props = defineProps<{ order?: string[] }>()
-const order = computed(() => props.order ?? ['regiao', 'minerio', 'agua', 'unidades', 'clima'])
-const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', clima: 'Clima' }
+const order = computed(() => props.order ?? ['regiao', 'minerio', 'agua', 'unidades', 'bio', 'clima'])
+const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', clima: 'Clima' }
 const num = (id: string) => String(order.value.indexOf(id) + 1).padStart(2, '0')
 const proc = ref<any[]>([])
 const subs = computed(() => { const c: Record<string, number> = {}; for (const r of proc.value) for (const x of String(r[2]).split(/[;,]/)) { const k = x.trim(); if (k && k !== 'DADO NÃO CADASTRADO') c[k] = (c[k] || 0) + 1 } const it = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 10); const mx = it[0]?.[1] || 1; return it.map(([name, n]) => ({ name: name.charAt(0) + name.slice(1).toLowerCase(), n, w: Math.max(1.5, (n / mx) * 100) })) })
@@ -107,6 +125,8 @@ onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.va
 .xp-idx { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0 0 } .xp-idx a { min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; text-decoration:none; color:var(--ink); font-size:.75rem }
 .xp-idx a:hover { border-color:var(--acc) }
 .xp-water { display:flex; gap:1.2rem; align-items:baseline; margin:1.2rem 0; flex-wrap:wrap } .xp-water b { font-size:3rem; font-weight:400 } .xp-water p { margin:0; max-width:50ch; color:var(--mut) }
+.xp-facts { list-style:none; margin:1.6rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1.6rem 2rem } .xp-facts li { border-top:1px solid var(--hair); padding-top:.8rem } .xp-facts b { font-size:clamp(2.6rem,5vw,4rem); font-weight:400; line-height:1; color:var(--acc-t); display:block } .xp-facts p { margin:.4rem 0 0; font-size:.95rem } .xp-facts a, .xp-notes a { color:var(--acc-t); font-size:.72rem; white-space:nowrap }
+.xp-h3 { font-size:clamp(1.4rem,2.6vw,2rem); font-weight:400; margin:2.4rem 0 .6rem } .xp-notes { margin:0; padding-left:1.1rem; display:grid; gap:.7rem; max-width:75ch } .xp-refs { margin:1.2rem 0; padding-left:1.4rem; font-size:.8rem; color:var(--mut); display:grid; gap:.6rem; max-width:90ch } .xp-refs a { color:var(--acc-t); word-break:break-all }
 .xp-s { margin-top:clamp(3rem,7vw,6rem); padding-top:2rem; border-top:1px solid var(--hair) }
 .xp-h { font-size:clamp(2rem,5vw,4rem); line-height:1.02; margin:0 0 1rem; max-width:20ch }
 .xp-lede, .xp-note, .xp-src { color:var(--mut); max-width:70ch; margin:.4rem 0 }
