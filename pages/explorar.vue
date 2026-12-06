@@ -18,6 +18,7 @@
     <p class="dir-addperson"><AddPersonBtn :text="t('Adicionar Pessoa')" solid /></p>
     <div class="grid">
       <article v-for="e in visible" :key="e.id" class="card velvet">
+        <img v-if="e.cover" :src="e.cover" :alt="t('Foto de') + ' ' + e.name" class="card-cover" loading="lazy" />
         <div class="card-badges"><span class="badge ok">{{ t(TYPE_LABEL[e.type] ?? e.type) }}</span> <span class="badge">{{ e.city }}</span></div>
         <h3><NuxtLink v-if="isPlaceId(e.id)" class="dir-page" :to="{ path: '/lugar', query: { id: e.id } }">{{ e.name }}</NuxtLink><template v-else>{{ e.name }}</template></h3>
         <NuxtLink v-if="isPlaceId(e.id)" class="dir-open" :to="{ path: '/lugar', query: { id: e.id } }">{{ t('Ver página completa') }}</NuxtLink>
@@ -64,4 +65,7 @@ useHead({ title: 'Explorar · Vulcan Observatory' })
 .dir-open { display:inline-flex; align-items:center; min-height:44px }
 .dir-page { color:inherit; text-decoration:none } .dir-page:hover { color:var(--acc-t) }
 .dir-chap { margin-top:clamp(3rem,7vw,6rem) }
+</style>
+<style scoped>
+.card-cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; display: block; margin-bottom: .6rem; }
 </style>

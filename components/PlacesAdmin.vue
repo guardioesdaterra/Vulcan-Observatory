@@ -89,6 +89,9 @@
               <label class="wide">{{ t('Descrição') }}<textarea v-model.trim="ed.description" rows="2" maxlength="1000" /></label>
               <label class="wide">{{ t('Nota da auditoria') }}<input v-model.trim="ed.review_note" /></label>
               <label class="mono small"><input v-model="ed.verified" type="checkbox" /> {{ t('verificado') }}</label>
+              <label>{{ t('Destaque (ordem)') }}<input v-model="ed.featured_rank" type="number" min="0" step="1" :placeholder="t('vazio = ordem padrão')" /></label>
+              <label class="wide">{{ t('Foto de capa (caminho ou URL)') }}<input v-model.trim="ed.cover" :placeholder="'/media/perfis/…'" /></label>
+              <label class="wide">{{ t('Crédito da foto') }}<input v-model.trim="ed.cover_credit" /></label>
               <button class="btn" type="submit">{{ t('Salvar e marcar como auditado') }}</button>
               <p v-if="msg" class="mono small warn wide">{{ msg }}</p>
             </form>
@@ -157,7 +160,7 @@ async function act(r: any, a: string) {
 function startEdit(r: any) {
   if (editing.value === r.id) { editing.value = ''; return }
   editing.value = r.id; msg.value = ''
-  Object.assign(ed, { name: r.name, kind: r.kind, city: r.city || '', url: r.url || '', lat: r.lat ?? '', lon: r.lon ?? '', description: r.description || '', review_note: r.review_note || '', verified: !!r.verified })
+  Object.assign(ed, { name: r.name, kind: r.kind, city: r.city || '', url: r.url || '', lat: r.lat ?? '', lon: r.lon ?? '', description: r.description || '', review_note: r.review_note || '', verified: !!r.verified, featured_rank: r.featured_rank ?? '', cover: r.cover || '', cover_credit: (r.cover_credit || '').split('\n')[0] || '' })
 }
 async function saveEdit(r: any) {
   msg.value = ''

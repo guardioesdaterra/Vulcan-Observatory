@@ -9,7 +9,7 @@ import { cleanDoc } from './layout-core.mjs';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const esc = (s) => encodeURIComponent(String(s));
-const PUB_COLS = 'id,kind,name,city,scope,lat,lon,url,description,tags,sources,verified,audit,updated_at';
+const PUB_COLS = 'id,kind,name,city,scope,lat,lon,url,description,tags,sources,verified,audit,cover,cover_credit,featured_rank,updated_at';
 const GEO_COLS = 'address_source,endereco,logradouro,numero,bairro,municipio,uf,cep,note';
 const MAX_PENDING_PLACE = 15, MAX_PENDING_ALL = 600;
 

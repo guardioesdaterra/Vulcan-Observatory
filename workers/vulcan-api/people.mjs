@@ -12,7 +12,7 @@ import { plain } from './suggest-core.mjs';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const SLUG = /^[a-z0-9-]{1,80}$/;
 const esc = (s) => encodeURIComponent(String(s));
-const PUB_COLS = 'id,slug,display_name,bio_pt,bio_en,photo,roles,city,links,sources,updated_at';
+const PUB_COLS = 'id,slug,display_name,bio_pt,bio_en,photo,roles,city,links,sources,featured_rank,updated_at';
 const MAX_PENDING = 100;
 
 export const cleanText = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : '');
@@ -39,7 +39,7 @@ export async function peoplePublic(c) {
   const { req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, sbAll } = c;
   if (path === '/api/people' && m === 'GET') {
     if (!sbReady(env)) return err(503, 'not_configured');
-    const rows = await sbAll(env, 'vulcan_people_public?select=' + PUB_COLS + '&order=display_name.asc');
+    const rows = await sbAll(env, 'vulcan_people_public?select=' + PUB_COLS + '&order=featured_rank.asc.nullslast,display_name.asc');
     return json({ generated_at: new Date().toISOString(), count: rows.length, people: rows }, 200, { 'cache-control': 'public, max-age=120', 'access-control-allow-origin': '*' });
   }
   if (path === '/api/person' && m === 'GET') {
@@ -152,6 +152,7 @@ export async function peopleAdmin(c) {
       status: st, origin: before ? before.origin : 'admin',
       claimed_by: b.claimed_by !== undefined ? (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(b.claimed_by)) ? String(b.claimed_by).toLowerCase().slice(0, 200) : null) : before?.claimed_by ?? null,
       review_note: b.review_note !== undefined ? cleanText(b.review_note, 500) || null : before?.review_note ?? null,
+      featured_rank: b.featured_rank !== undefined ? ((b.featured_rank === null || b.featured_rank === '') ? null : (Number.isInteger(Number(b.featured_rank)) && Number(b.featured_rank) >= 0 && Number(b.featured_rank) < 100000 ? Number(b.featured_rank) : null)) : before?.featured_rank ?? null,
       updated_at: new Date().toISOString(),
     };
     if (st !== (before && before.status)) { row.reviewed_by = actor; row.reviewed_at = new Date().toISOString(); }

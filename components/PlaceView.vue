@@ -8,6 +8,13 @@
       </div>
     </header>
 
+    <figure v-if="coverSrc" class="pv-cover">
+      <img :src="coverSrc" :alt="t('Foto de') + ' ' + place.name" loading="lazy" />
+      <figcaption v-if="coverCredit.text" class="mono small mut">
+        {{ coverCredit.text }}<template v-if="coverCredit.url"> · <a :href="coverCredit.url" target="_blank" rel="noopener noreferrer">{{ t('perfil de origem') }}</a></template>
+      </figcaption>
+    </figure>
+
     <div v-if="doc" class="pv-canvas"><LayoutPreview :doc="doc" :bp="bp" :label="t('Página montada no editor visual')" /></div>
 
     <section v-if="place.description || has('description')" class="pv-s">
@@ -67,6 +74,14 @@
 </template>
 
 <script setup lang="ts">
+const coverSrc = computed(() => { const c = (props.place as any).cover; return typeof c === 'string' && c ? c : null })
+const coverCredit = computed(() => {
+  const raw = String((props.place as any).cover_credit || '')
+  const parts = raw.split('\n').map((x) => x.trim()).filter(Boolean)
+  const url = parts.find((x) => /^https?:\/\//.test(x)) || ''
+  const text = parts.filter((x) => x !== url).join(' · ')
+  return { text, url }
+})
 import type { Place } from '~/composables/usePlaces'
 import { KIND_LABEL, SYSTEM_LABEL, communityOf, safeHttp, igUrl, telDigits, osmEmbed, osmLink, flatTags, type PlaceGeo } from '~/composables/placePage'
 import { isEmptyDoc, type LayoutDoc } from '~/composables/layoutDoc'
@@ -112,4 +127,9 @@ const day = (s?: string) => { try { return new Date(String(s)).toLocaleDateStrin
 .mut { color:var(--mut) } .small { font-size:12px }
 .chg { background:color-mix(in srgb,var(--acc) 20%,transparent); outline:2px solid color-mix(in srgb,var(--acc) 55%,transparent); outline-offset:2px; border-radius:6px }
 .pv-dl > div.chg { border-radius:18px; outline-offset:-2px; background:color-mix(in srgb,var(--acc) 14%,var(--surface)) }
+</style>
+<style scoped>
+.pv-cover { margin: 14px 0 4px; }
+.pv-cover img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; display: block; }
+.pv-cover figcaption { margin-top: 6px; }
 </style>

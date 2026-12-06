@@ -279,7 +279,7 @@ async function route(req, env) {
 // =====================================================================================
 const KINDS = ['agente_cultural', 'espaco_cultural', 'ponto_turistico', 'nascente', 'outro'];
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-const EDITABLE = ['name', 'kind', 'city', 'scope', 'lat', 'lon', 'url', 'description', 'verified', 'review_note'];
+const EDITABLE = ['name', 'kind', 'city', 'scope', 'lat', 'lon', 'url', 'description', 'verified', 'review_note', 'cover', 'cover_credit', 'featured_rank'];
 const MIRROR_KINDS = new Set(['agente_cultural', 'espaco_cultural']);
 const EG_SYSTEMS = new Set(['mapa_cultura', 'floresta_ativista', 'egmaps_db']);
 
@@ -363,7 +363,7 @@ async function placeAudit(env, placeId, actor, action, before, after) {
 
 async function placesPublic(env, url) {
   if (!sbReady(env)) return err(503, 'not_configured');
-  const q = ['select=id,kind,name,city,scope,lat,lon,url,description,tags,sources,verified,audit,updated_at', 'order=name.asc,id.asc'];
+  const q = ['select=id,kind,name,city,scope,lat,lon,url,description,tags,sources,verified,audit,cover,cover_credit,featured_rank,updated_at', 'order=featured_rank.asc.nullslast,name.asc,id.asc'];
   const kind = url.searchParams.get('kind'); if (kind && KINDS.includes(kind)) q.push('kind=eq.' + kind);
   const city = url.searchParams.get('city'); if (city) q.push('city=eq.' + esc(city.slice(0, 80)));
   const rows = await sbAll(env, 'vulcan_places_public?' + q.join('&'));
@@ -453,7 +453,7 @@ async function adminPlaces(req, env, path, m, url, actor) {
     const sp = url.searchParams;
     const geosrc = sp.get('geosrc');
     const geoSel = (geosrc ? 'geo:vulcan_place_geo!inner' : 'geo:vulcan_place_geo') + '(address_source,endereco,logradouro,numero,bairro,municipio,uf,cep,note)';
-    const q = ['select=id,kind,name,city,scope,lat,lon,url,description,tags,sources,status,audit,origin,verified,merged_from,contact,review_note,reviewed_by,reviewed_at,created_at,updated_at,' + geoSel, 'order=updated_at.desc,name.asc'];
+    const q = ['select=id,kind,name,city,scope,lat,lon,url,description,tags,sources,status,audit,origin,verified,merged_from,contact,review_note,reviewed_by,reviewed_at,created_at,updated_at,cover,cover_credit,featured_rank,' + geoSel, 'order=updated_at.desc,name.asc'];
     if (geosrc && ['mapa_cultura_address', 'osm_reverse', 'polygon', 'none'].includes(geosrc)) q.push('vulcan_place_geo.address_source=eq.' + geosrc);
     if (sp.get('doubt') === '1') q.push('tags->osm->>doubt=not.is.null');
     for (const k of ['status', 'audit', 'kind', 'scope', 'origin']) { const v = sp.get(k); if (v) q.push(`${k}=eq.${esc(v.slice(0, 40))}`); }
@@ -529,6 +529,7 @@ async function adminPlaces(req, env, path, m, url, actor) {
         else if (k === 'scope') { if (!['plateau', 'outside'].includes(b.scope)) return err(400, 'bad_scope'); patch.scope = b.scope; }
         else if (k === 'lat' || k === 'lon') { const v = num(b[k]); if (Number.isNaN(v)) return err(400, 'bad_coords'); patch[k] = v; }
         else if (k === 'verified') patch.verified = b.verified === true;
+        else if (k === 'featured_rank') { const v = b.featured_rank; patch.featured_rank = (v === null || v === '' || v === undefined) ? null : (Number.isInteger(Number(v)) && Number(v) >= 0 && Number(v) < 100000 ? Number(v) : null); }
         else { const v = clean(b[k], k === 'description' || k === 'review_note' ? 1000 : 500); if (k === 'name' && v.length < 2) return err(400, 'bad_name'); patch[k] = v || null; }
       }
     } else return err(405, 'method_not_allowed');
