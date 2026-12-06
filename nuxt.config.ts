@@ -8,7 +8,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-05-01',
   ssr: true,
   modules: ['@vueuse/nuxt'],
-  css: ['@fontsource-variable/space-grotesk', '@fontsource/anton', '@fontsource/silkscreen', '~/assets/css/main.css'],
+  css: ['@fontsource-variable/space-grotesk', '@fontsource/anton', '@fontsource/silkscreen', '@fontsource/press-start-2p', '~/assets/css/main.css'],
   app: {
     baseURL: base,
     head: {
