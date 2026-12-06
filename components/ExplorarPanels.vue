@@ -56,8 +56,11 @@
 
       <template v-else-if="id === 'unidades'">
         <div class="chap mono"><b>{{ num('unidades') }}</b><i /><span>{{ t(`Áreas protegidas`) }}</span></div>
-        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Unidades de conservação registradas`) }}</h2>
+        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Unidades de conservação: registradas, em processo e propostas`) }}</h2>
         <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
+        <p class="xp-lede">{{ t(`Cada área mostra se está registrada, em processo ou só proposta, com a base legal e a fonte. Propostas e recomendações são identificadas como tal e não valem como proteção.`) }}</p>
+        <ProtectedAreas />
+        <h3 class="display xp-h3">{{ t(`Cadastro nacional (CNUC)`) }}</h3>
         <MoreList tag="ul" v-if="uni" class="xp-list" :n="6">
           <li v-for="u in uni.items" :key="u.name"><b>{{ u.name }}</b><span class="mono">{{ u.sphere }} · {{ u.category }} · {{ u.year }} · {{ u.municipalities }}</span></li>
         </MoreList>

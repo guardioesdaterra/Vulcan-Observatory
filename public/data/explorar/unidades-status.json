@@ -1,0 +1,273 @@
+{
+ "generated_at": "2026-12-06",
+ "note": {
+  "pt": "Curadoria manual com fontes lidas em 06/12/2026. Faltam ainda consultas ao IEF-MG e a atos municipais de Andradas, Santa Rita de Caldas e Ibitiúra de Minas, onde não achamos unidade registrada.",
+  "en": "Manual curation from sources read on 6 Dec 2026. Still to check: IEF-MG and municipal acts in Andradas, Santa Rita de Caldas and Ibitiúra de Minas, where we found no registered unit."
+ },
+ "items": [
+  {
+   "id": "pe-aguas-da-prata",
+   "status": "registered",
+   "name": "Parque Estadual Águas da Prata",
+   "sphere": "Estadual (SP)",
+   "category": "Parque",
+   "cities": [
+    "Águas da Prata"
+   ],
+   "date": "2018-06-05",
+   "area_ha": 50.43,
+   "legal": {
+    "pt": "Decreto estadual SP nº 63.454, de 05/06/2018",
+    "en": "São Paulo state decree no. 63,454, 5 June 2018"
+   },
+   "text": {
+    "pt": "Criado a partir da antiga Reserva Estadual de Águas da Prata (Decreto nº 21.610/1952), recategorizada pela Fundação Florestal após audiência pública em 18/11/2015 e a Resolução SMA nº 41/2016. Área de 50,43 ha segundo o Guia de Áreas Protegidas de SP.",
+    "en": "Created from the former Águas da Prata State Reserve (decree no. 21,610/1952), recategorised by Fundação Florestal after a public hearing on 18 Nov 2015 and SMA resolution no. 41/2016. Area of 50.43 ha according to the São Paulo Protected Areas Guide."
+   },
+   "sources": [
+    {
+     "label": "Alesp: Decreto 63.454/2018",
+     "url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2018/decreto-63454-05.06.2018.html"
+    },
+    {
+     "label": "Guia de Áreas Protegidas SP",
+     "url": "https://guiadeareasprotegidas.sp.gov.br/ap/parque-estadual-aguas-da-prata/"
+    },
+    {
+     "label": "Fundação Florestal: criação do parque",
+     "url": "https://fflorestal.sp.gov.br/criacao-e-ampliacao-de-unidades-de-conservacao/criacao-do-parque-estadual-aguas-da-prata/"
+    },
+    {
+     "label": "Resolução SMA 41/2016",
+     "url": "https://smastr16.blob.core.windows.net/legislacao/sites/262/2022/07/2016resolucao_sma_041_2016.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pnm-serra-sao-domingos",
+   "status": "registered",
+   "name": "Parque Natural Municipal da Serra de São Domingos",
+   "sphere": "Municipal",
+   "category": "Parque (proteção integral)",
+   "cities": [
+    "Poços de Caldas"
+   ],
+   "date": "1988-05-19",
+   "area_ha": 253,
+   "legal": {
+    "pt": "Lei municipal nº 4.197, de 19/05/1988",
+    "en": "Municipal law no. 4,197, 19 May 1988"
+   },
+   "text": {
+    "pt": "253 ha segundo a Prefeitura. A Prefeitura (Of. 146/2025 da SEMMAS) informa que o Plano de Manejo foi aprovado por portaria de 2012. Em ofício de 09/05/2025, a Fundação Jardim Botânico diz não ter registro de ações do plano implementadas nem de verba alocada em 2024 e 2025. A zona de amortecimento foi criada pelo Decreto municipal nº 9.586 (a data não consta no trecho que lemos).",
+    "en": "253 ha according to the City Hall. The City (SEMMAS letter 146/2025) says the Management Plan was approved by a 2012 ordinance. In a letter dated 9 May 2025 the Botanical Garden Foundation says it has no record of plan actions carried out and no budget allotted in 2024 and 2025. The buffer zone was created by municipal decree no. 9,586 (the date is not in the excerpt we read)."
+   },
+   "sources": [
+    {
+     "label": "Prefeitura de Poços de Caldas: Parque da Serra de São Domingos",
+     "url": "https://pocosdecaldas.mg.gov.br/noticias/relevo-montanhoso/"
+    },
+    {
+     "label": "Of. 146/2025 SEMMAS",
+     "url": "https://pocosdecaldas.siscam.com.br/arquivo?Id=257679"
+    },
+    {
+     "label": "Of. 069/2025 Jardim Botânico",
+     "url": "https://siave.pocosdecaldas.mg.leg.br/arquivo?Id=257678"
+    },
+    {
+     "label": "Decreto 9.586 (zona de amortecimento)",
+     "url": "http://siave.pocosdecaldas.mg.leg.br/Documentos/Arquivo/197531"
+    }
+   ]
+  },
+  {
+   "id": "tombamento-serra-sao-domingos",
+   "status": "registered",
+   "name": "Serra de São Domingos: tombamento estadual e monumento natural",
+   "sphere": "Estadual (MG)",
+   "category": "Bem tombado / monumento natural declarado (não é categoria do SNUC)",
+   "cities": [
+    "Poços de Caldas"
+   ],
+   "date": null,
+   "legal": {
+    "pt": "Art. 84 do ADCT da Constituição de Minas Gerais, 1989",
+    "en": "Art. 84 of the transitional provisions of the Minas Gerais Constitution, 1989"
+   },
+   "text": {
+    "pt": "O Iepha-MG informa que o tombamento estadual e a declaração como monumento natural foram instituídos em 1989 pela Constituição estadual. Altitude de 1.686 m na serra.",
+    "en": "Iepha-MG states that state heritage listing and the declaration as a natural monument were set by the state constitution in 1989. The ridge reaches 1,686 m."
+   },
+   "sources": [
+    {
+     "label": "Iepha-MG: Serra de São Domingos",
+     "url": "https://www.mg.gov.br/iepha/bem/bem-tombado/serra-de-sao-domingos-pocos-de-caldas"
+    }
+   ],
+   "year": 1989
+  },
+  {
+   "id": "apa-pedra-branca-municipal",
+   "status": "registered",
+   "name": "APA Municipal Santuário Ecológico da Pedra Branca",
+   "sphere": "Municipal",
+   "category": "Área de Proteção Ambiental",
+   "cities": [
+    "Caldas"
+   ],
+   "date": "2006-12-29",
+   "area_ha": 12000,
+   "legal": {
+    "pt": "Lei municipal de Caldas nº 1.973, de 29/12/2006",
+    "en": "Caldas municipal law no. 1,973, 29 Dec 2006"
+   },
+   "text": {
+    "pt": "Cerca de 12 mil ha, segundo a Unisol Brasil. O projeto original incluía também áreas da serra em Santa Rita de Caldas e Ibitiúra de Minas. Em 04/2026 o Ministério Público arquivou o procedimento sobre o PL 013/2025 de Caldas, que alteraria a proteção da APA e foi rejeitado pela Câmara, segundo o Poços Já. O CNUC não lista esta APA.",
+    "en": "About 12,000 ha, according to Unisol Brasil. The original project also covered parts of the ridge in Santa Rita de Caldas and Ibitiúra de Minas. In April 2026 the state prosecutor closed the procedure on Caldas bill 013/2025, which would have changed the APA's protection and was rejected by the council, according to Poços Já. The national registry (CNUC) does not list this APA."
+   },
+   "sources": [
+    {
+     "label": "Lei 1.973/2006 (texto)",
+     "url": "https://app.sogi.com.br/Manager/texto/arquivo/exibir/arquivo?eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9AFFIjAvNTY1NTcvU0dfUmVxdWlzaXRvX0xlZ2FsX1RleHRvLzAvMC9MRUkgTsK6IDEuOTczLCBERSAyOS0xMi0yMDA2LmRvYy8wLzAiAFF1I1bDEjQpi5CGaNbEwzV806jz_bcjTzTWuyZVZLSwfE="
+    },
+    {
+     "label": "Unisol Brasil",
+     "url": "https://unisolbrasil.org.br/unisol-apoia-lancamento-da-alianca-em-prol-da-apa-da-pedra-branca/"
+    },
+    {
+     "label": "Poços Já, 20/04/2026",
+     "url": "https://pocosja.com.br/noticia/meio-ambiente/2026/04/20/mp-determina-e-camara-de-caldas-arquiva-projeto-que-alteraria-regras-de-protecao-ambiental/"
+    }
+   ]
+  },
+  {
+   "id": "rppn-paraiso",
+   "status": "registered",
+   "name": "RPPN Paraíso",
+   "sphere": "Estadual (SP)",
+   "category": "Reserva Particular do Patrimônio Natural",
+   "cities": [
+    "São João da Boa Vista"
+   ],
+   "date": "2021-02-10",
+   "legal": {
+    "pt": "Resolução SIMA nº 12, de 10/02/2021",
+    "en": "SIMA resolution no. 12, 10 Feb 2021"
+   },
+   "text": {
+    "pt": "Fica nos municípios de São João da Boa Vista e Santo Antônio do Jardim (SP).",
+    "en": "Located in São João da Boa Vista and Santo Antônio do Jardim (SP)."
+   },
+   "sources": [
+    {
+     "label": "SEMIL: Resolução SIMA 012/21",
+     "url": "https://semil.sp.gov.br/legislacao/2022/07/resolucao-sima-012-21/"
+    }
+   ]
+  },
+  {
+   "id": "rppn-fazenda-alegre",
+   "status": "registered",
+   "name": "RPPN Fazenda Alegre",
+   "sphere": "Federal (ICMBio)",
+   "category": "Reserva Particular do Patrimônio Natural",
+   "cities": [
+    "São João da Boa Vista"
+   ],
+   "date": "2025-12-15",
+   "area_ha": 321.64,
+   "legal": {
+    "pt": "Portaria ICMBio nº 5.623, de 15/12/2025",
+    "en": "ICMBio ordinance no. 5,623, 15 Dec 2025"
+   },
+   "text": {
+    "pt": "Criada em parte da Fazenda Alegre e da Fazenda Califórnia, com 321,64 ha.",
+    "en": "Created on part of Fazenda Alegre and Fazenda Califórnia, 321.64 ha."
+   },
+   "sources": [
+    {
+     "label": "Portaria ICMBio 5.623/2025 (SIMRPPN)",
+     "url": "https://simrppn.sisicmbio.icmbio.gov.br/uploads/ato-criacao/2025_12_16/pdf24_merged_75.pdf"
+    }
+   ]
+  },
+  {
+   "id": "apa-pedra-branca-estadual",
+   "status": "process",
+   "name": "APA da Pedra Branca (proposta de APA estadual)",
+   "sphere": "Estadual (MG), projeto de lei",
+   "category": "Área de Proteção Ambiental",
+   "cities": [
+    "Andradas",
+    "Ibitiúra de Minas",
+    "Santa Rita de Caldas",
+    "Caldas"
+   ],
+   "date": "2020-08-15",
+   "legal": {
+    "pt": "PL 1.609/2020 (Assembleia Legislativa de MG), autoria da dep. Beatriz Cerqueira (PT)",
+    "en": "Bill 1,609/2020 (Minas Gerais Legislative Assembly), authored by state deputy Beatriz Cerqueira (PT)"
+   },
+   "text": {
+    "pt": "O projeto cria a APA nos municípios de Andradas, Ibitiúra de Minas e Santa Rita de Caldas e proíbe a atividade minerária. Situação na página da ALMG: aguardando parecer em comissão (CCJ). Já foram aprovados requerimentos de audiência pública (RQC 9897/2021, e RQC 17853/2025 para uma audiência em Caldas). Em 2017, a RQC 9654 pediu estudos do IEF para criar uma unidade de conservação na região do Santuário da Pedra Branca. Ainda não é lei.",
+    "en": "The bill creates the APA in Andradas, Ibitiúra de Minas and Santa Rita de Caldas and bans mining. Status on the ALMG page: awaiting committee opinion (CCJ). Public hearing requests have been approved (RQC 9897/2021, and RQC 17853/2025 for a hearing in Caldas). In 2017, RQC 9654 asked for IEF studies to create a conservation unit around the Pedra Branca sanctuary. It is not law yet."
+   },
+   "attribution": {
+    "pt": "Proposta parlamentar. A defesa vem também da Aliança em prol da APA da Pedra Branca.",
+    "en": "A parliamentary proposal. The Aliança em prol da APA da Pedra Branca also advocates it."
+   },
+   "sources": [
+    {
+     "label": "ALMG: PL 1609/2020",
+     "url": "https://www.almg.gov.br/projetos-de-lei/PL/1609/2020"
+    },
+    {
+     "label": "ALMG: RQC 9897/2021",
+     "url": "https://www.almg.gov.br/projetos-de-lei/RQC/9897/2021"
+    },
+    {
+     "label": "ALMG: RQC 17853/2025",
+     "url": "https://www.almg.gov.br/projetos-de-lei/RQC/17853/2025"
+    },
+    {
+     "label": "ALMG: RQC 9654/2017",
+     "url": "https://www.almg.gov.br/projetos-de-lei/RQC/9654/2017"
+    }
+   ]
+  },
+  {
+   "id": "capao-da-onca",
+   "status": "proposed",
+   "name": "Capão da Onça (Águas da Prata)",
+   "sphere": "Sem ato oficial encontrado",
+   "category": "Área recomendada para proteção",
+   "cities": [
+    "Águas da Prata"
+   ],
+   "date": null,
+   "legal": {
+    "pt": "Nenhum projeto, decreto ou consulta pública encontrado",
+    "en": "No bill, decree or public consultation found"
+   },
+   "text": {
+    "pt": "Indicada pelo editor deste site como área que deveria ser protegida. Nas buscas que fizemos (Fundação Florestal, Alesp, Câmara e Prefeitura de Águas da Prata) não achamos processo oficial para proteger um local com este nome. Os resultados que aparecem são de uma fazenda de hospedagem chamada Capão da Onça, no bairro Cascata, sentido Pico do Gavião. Limites, dono e valor ecológico ainda precisam ser confirmados.",
+    "en": "Suggested by this site's editor as an area that should be protected. In our searches (Fundação Florestal, Alesp, the council and City Hall of Águas da Prata) we found no official process to protect a place with this name. The results that appear are for a guest farm called Capão da Onça, in the Cascata district, toward Pico do Gavião. Boundaries, ownership and ecological value still need confirming."
+   },
+   "attribution": {
+    "pt": "Recomendação do editor do Vulcan, não um ato público.",
+    "en": "A recommendation by the Vulcan editor, not a public act."
+   },
+   "sources": [
+    {
+     "label": "Listagem da fazenda (Travelmyth)",
+     "url": "https://www.travelmyth.com.br/%C3%81guas-da-Prata/Pousadas/Fazenda-Capao-da-Onca_tmid8536620"
+    },
+    {
+     "label": "Fundação Florestal: Parque Estadual Águas da Prata",
+     "url": "https://fflorestal.sp.gov.br/criacao-e-ampliacao-de-unidades-de-conservacao/criacao-do-parque-estadual-aguas-da-prata/"
+    }
+   ]
+  }
+ ]
+}
