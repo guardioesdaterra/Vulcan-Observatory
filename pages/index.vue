@@ -112,7 +112,7 @@
     <section class="sec news">
       <div class="chap mono"><b>07</b><i /><span>{{ t(`Agora na região`) }}</span></div>
       <ul class="n-list">
-        <li v-for="n in news" :key="n.id" class="rv"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ n.published_at?.slice(0, 10) }}</span><span class="n-t">{{ n.title }}</span><span class="mono mut">{{ n.source.name }}</span></a></li>
+        <li v-for="(n, i) in news" :key="n.id" class="n-item" :style="{ '--i': i }"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ n.source.collected_at.slice(0, 10) }}</span><span class="n-t">{{ n.title }}</span><span class="mono mut">{{ n.source.name }}</span></a></li>
       </ul>
       <div class="clip-slot rv"><SceneClip n="06" title="Monitorar para sempre" :start="950" :end="1230" /></div>
       <div class="clip-slot rv"><SceneClip n="09" title="Fonte Vilela e propostas" :start="1980" :end="2266" /></div>
@@ -268,7 +268,7 @@ const { isDark } = useTheme()
 const entities = await useEntities()
 const eg = await useEgSummary()
 const cityCount = computed(() => entities.value.entities.reduce<Record<string, number>>((a, e) => ((a[e.city] = (a[e.city] ?? 0) + 1), a), {}))
-const news = computed(() => entities.value.entities.filter((e) => e.type === 'noticia' && e.published_at).sort((a, b) => b.published_at!.localeCompare(a.published_at!)).slice(0, 8))
+const news = computed(() => entities.value.entities.filter((e) => e.type === 'noticia').slice(0, 8))
 const figs = ['fig-geology', 'fig-isobase-3d', 'fig-radial', 'fig-charts', 'fig-processos-map', 'fig-dem-3d']
 
 const root = ref<HTMLElement>(), hero = ref<HTMLElement>(), photo = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), descent = ref<HTMLElement>()
@@ -369,7 +369,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .d-rings { position:absolute; height:min(92vh,92vw); aspect-ratio:1; z-index:1;  } .dr { stroke-dasharray:1; stroke-dashoffset:0 }
 .d-steps { position:relative; z-index:2; width:min(90%,60rem); height:60vh } .d-step { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; text-align:center; gap:1.5rem }
 .d-step:not(:first-child) { opacity:0 } .d-n { font-size:clamp(7rem,28vw,28rem); display:flex; align-items:baseline; gap:.1em; color:#ff3b1d } .d-n small { font-size:.28em; color:#f4f1ea; text-shadow:none }
-.d-step p { max-width:30ch; font-size:clamp(1.1rem,2.2vw,1.8rem); margin:0; font-weight:500; backdrop-filter:blur(10px); padding:.4rem .8rem; background:rgba(0,0,0,.35) }
+.d-step p { max-width:30ch; font-size:clamp(1.1rem,2.2vw,1.8rem); margin:0; font-weight:500; padding:calc(var(--px)*3) calc(var(--px)*4); background:var(--surface); color:var(--ink); border:2px solid var(--edge); box-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 var(--shadow) }
 .d-cap { position:absolute; bottom:1.4rem; left:clamp(1rem,4vw,3.5rem); z-index:3; opacity:.7 }
 /* layers: geological column */
 .crew-head { padding:0 clamp(1rem,4vw,3.5rem); margin-bottom:1rem } .crew-head .big { font-size:clamp(2.6rem,7vw,6.5rem) }
@@ -385,8 +385,8 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 /* rush */
 .rush { background:#000; background-image:var(--geo); background-size:340px 340px; color:#f4f1ea; overflow:hidden } html.light .rush { background:#fff; background-image:var(--geo); background-size:340px 340px; color:#0a0a0a }
 .rush-grid { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(2rem,6vw,6rem); align-items:start }
-.rush-l { position:sticky; top:6rem } .rush-num { font-size:clamp(8rem,30vw,30rem); color:var(--lava);  } .rush-mini { display:flex; gap:2.5rem; margin-top:2rem } .rush-mini b { display:block; font:400 3.4rem/1 var(--display); color:var(--ink) }
-.r-blk { padding-block:2.2rem; border-top:1px solid var(--line) } .r-blk h3 { font-size:clamp(3.5rem,9vw,8rem); margin:.3rem 0 .8rem } .r-blk p { max-width:46ch; margin:0 }
+.rush-l { position:sticky; top:6rem } .rush-num { font-size:clamp(6rem,13vw,12rem); color:var(--lava); line-height:.85 } .rush-mini { display:flex; gap:2.5rem; margin-top:2rem } .rush-mini b { display:block; font:400 3.4rem/1 var(--display); color:var(--ink) }
+.r-blk { padding-block:2.2rem; border-top:1px solid var(--line); container-type:inline-size } .r-blk h3 { font-size:clamp(2.5rem,10.2cqw,11rem); margin:.3rem 0 .8rem; overflow-wrap:break-word } .r-blk p { max-width:46ch; margin:0 }
 .r-fig { margin:2rem 0 0; overflow:hidden; aspect-ratio:4/3 } .r-fig img { width:100%; height:120%; object-fit:cover }
 .demands-h { margin-top:clamp(5rem,10vw,9rem) !important }
 .grad-anim { -webkit-text-stroke:0 !important; color:var(--edge) !important }
@@ -394,8 +394,8 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .demands { list-style:none; padding:0; margin:2rem 0 0; counter-reset:d } .demands li { display:grid; grid-template-columns:4rem 1fr; gap:1rem; padding:1.4rem 0; border-top:1px solid var(--line); font-size:clamp(1.2rem,2.4vw,2.2rem); font-weight:500; line-height:1.15 } .demands p { margin:0; max-width:34em }
 /* map */
 .mapsec { position:relative; height:120svh; padding:6rem clamp(1rem,4vw,3.5rem) 3rem; display:flex; flex-direction:column }
-.ms-h { position:absolute; z-index:3; left:clamp(1rem,4vw,3.5rem); top:8rem; pointer-events:none; mix-blend-mode:difference; color:#fff; font-size:clamp(3rem,9vw,8.5rem) } .ms-h .o { -webkit-text-stroke-color:#fff }
-.ms-chap { position:relative; z-index:3; mix-blend-mode:normal } .ms-map { position:relative; flex:1; border-radius:28px; overflow:hidden; border:1px solid var(--line) } .ms-cta { align-self:flex-end; margin-top:1.2rem }
+.ms-h { margin:0 0 calc(var(--px)*6); color:var(--ink); font-size:clamp(2.6rem,7vw,6.5rem) }
+.ms-chap { position:relative; z-index:3; mix-blend-mode:normal } .ms-map { position:relative; flex:1; overflow:hidden; border:2px solid var(--edge); box-shadow:calc(var(--px)*3) calc(var(--px)*3) 0 var(--shadow) } .ms-cta { align-self:flex-end; margin-top:1.2rem }
 /* sci */
 .sci-p { max-width:36ch; font-size:clamp(1.2rem,2.4vw,2rem); margin:1.5rem 0 3rem } .figs { margin-inline:calc(-1 * clamp(1rem,4vw,3.5rem)) } .figs figure { margin:0 1rem } .figs img { height:min(52vh,520px); width:auto; max-width:none; filter:grayscale(1) contrast(1.15); transition:filter .4s } .figs figure:hover img { filter:none }
 /* cities */
@@ -404,6 +404,9 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .c-hover { position:absolute; left:0; top:0; width:min(32vw,420px); aspect-ratio:4/5; pointer-events:none; z-index:5; overflow:hidden; border-radius:12px } .c-hover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0 }
 /* news */
 .n-list { list-style:none; padding:0; margin:0 0 2rem } .n-list a { display:grid; grid-template-columns:8rem 1fr auto; gap:1rem; padding:1.2rem 0; border-top:1px solid var(--line); text-decoration:none; align-items:baseline; transition:color .25s, padding .35s } .n-list a:hover { color:var(--lava); padding-left:1rem }
+.n-item { animation:n-in .45s steps(5) both; animation-delay:calc(var(--i, 0) * 70ms) }
+@keyframes n-in { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:none } }
+@media (prefers-reduced-motion:reduce) { .n-item { animation:none } }
 .n-t { font-size:clamp(1.1rem,2.2vw,1.9rem); font-weight:600; line-height:1.15 }
 /* clip slot */
 .clip-slot { max-width:560px; margin:calc(var(--px)*8) 0 }
@@ -414,7 +417,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 @media (max-width:700px) { .tl li { grid-template-columns:1fr; gap:calc(var(--px)*2) } }
 /* outro */
 .outro { position:relative; min-height:100svh; display:grid; place-content:center; text-align:center; overflow:hidden; padding:6rem 1rem; gap:2rem }
-.o-t { position:relative; z-index:2; font-size:clamp(3.4rem,11vw,11rem); margin:0 } .o-b { position:relative; z-index:2; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap }
+.o-t { position:relative; z-index:2; font-size:clamp(3.4rem,11vw,11rem); margin:0 } .outro .clip-slot { position:relative; z-index:2; width:min(36rem,100%); margin:0 auto } .o-b { position:relative; z-index:2; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap }
 @media (max-width:899px) {
   .stratum { grid-template-columns:auto 1fr; margin-left:0 !important } .stratum .st-img { grid-column:1 / -1; order:-1; aspect-ratio:16/10 }
   .rush-grid { grid-template-columns:1fr } .rush-l { position:static } .n-list a { grid-template-columns:1fr } .hero-meta span:nth-child(2) { display:none } .c-hover { display:none }
