@@ -5,10 +5,10 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T18:24:52.805Z",
+ "generated_at": "2026-12-06T18:35:31.876Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "fetched_at": "2026-12-06T18:35:31.876Z",
    "title": "Águas da Prata",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Águas da Prata é um município brasileiro do estado de São Paulo, localizado a 238 km da capital, na encosta do planalto do vulcão de Poços de Caldas. Suas atrações naturais atraem turistas de todo país. O município é formado pela sede e pelo distrito de São Roque da Fartura.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "fetched_at": "2026-12-06T18:35:31.876Z",
    "qid": "Q1647805",
    "url": "https://www.wikidata.org/wiki/Q1647805",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "fetched_at": "2026-12-06T18:35:31.876Z",
    "items": [
     {
      "title": "ParqueestadualAguasdaPrataPessoabsurda 12.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9319,-46.7178"
   },
   "inat": {
-   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "fetched_at": "2026-12-06T18:35:31.876Z",
    "place_id": 24751,
    "place": "Águas da Prata, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "fetched_at": "2026-12-06T18:35:31.876Z",
    "name": "Câmara Municipal de Águas da Prata",
    "site": "https://www.cmaguasdaprata.sp.gov.br/",
    "items": [
@@ -397,14 +397,14 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "fetched_at": "2026-12-06T18:35:31.876Z",
    "counts": {
     "espaco_cultural": 2,
-    "ponto_turistico": 4,
+    "ponto_turistico": 5,
     "nascente": 3,
     "agente_cultural": 2
    },
-   "total": 11,
+   "total": 12,
    "items": [
     {
      "name": "Biblioteca Municipal",
@@ -527,6 +527,18 @@
      "updated": "2026-12-06"
     },
     {
+     "name": "Ponte de Pedra",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/14064657162",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": true,
+     "lat": -21.996806,
+     "lon": -46.635656,
+     "updated": "2026-12-06"
+    },
+    {
      "name": "TUPÃ LEVI",
      "kind": "agente_cultural",
      "subtype": "cultural_center",
@@ -543,7 +555,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "fetched_at": "2026-12-06T18:35:31.876Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -630,7 +642,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T18:21:34.730Z",
+   "fetched_at": "2026-12-06T18:35:31.876Z",
    "links": [
     {
      "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)",
@@ -663,19 +675,12 @@
    "source_url": "https://dados.mma.gov.br/dataset/cnuc"
   },
   "news": {
-   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "fetched_at": "2026-12-06T18:35:31.876Z",
    "items": [
     {
      "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
      "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/contorno-viario-aguas-da-prata/",
      "source": "Poços Já",
-     "date": "2026-12-01",
-     "collected": false
-    },
-    {
-     "title": "Tambaú, Águas da Prata e Divinolândia lideram acumulados de chuva em São Paulo",
-     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNbFBLV25CME1adTZrbk9nQnNhQmNHY1JhMnJEUTFhMjU4VEFYRVg4cDNQOC02eUhtSEhPeWdIWk1qR2VXcWF3bm5pcHp3eERPaEVZMUpRa0lIUnRadG02WGhCQWxMSkVpbzJhM3FKYXhnR2JVSjJVUWlCS0dES21naDdVcWdRRDlVckdMRWpIQ3BqY3ctVEFFQlNtRm03MTRFRVFJOGtuRzV3Z0N5a0JYTjA2U2dPTkVGaEkzTzlpaHY4NFhnaGQ4VDZvS0NacE8yVW9RazRrX2xfRFE?oc=5",
-     "source": "Portal da Cidade - Casa Branca / SP",
      "date": "2026-12-01",
      "collected": false
     },
@@ -701,6 +706,13 @@
      "collected": false
     },
     {
+     "title": "Deslizamento de terra atinge trecho da SP-342 em Águas da Prata",
+     "url": "https://pocosja.com.br/noticia/cidade/2026/11/16/deslizamento-terra-sp-342-aguas-prata/",
+     "source": "pocosja",
+     "date": "2026-11-16",
+     "collected": false
+    },
+    {
      "title": "Águas da Prata reúne 10 fontes minerais e mais de 90 cachoeiras: rota virou roteiro disputado e impulsiona turismo em 2026",
      "url": "https://www.correio24horas.com.br/em-alta/aguas-da-prata-reune-10-fontes-minerais-e-mais-de-90-cachoeiras-rota-virou-roteiro-disputado-e-impulsiona-turismo-em-2026-0926",
      "source": "Correio da Bahia",
@@ -713,13 +725,6 @@
      "source": "Portal da Cidade - Casa Branca / SP",
      "date": "2026-09-28",
      "collected": false
-    },
-    {
-     "title": "Temporal derruba seis árvores e interdita ruas em Águas da Prata",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZm44b2ZHdW1rNV95YUZDZ2pUMFRiZ1ZuSFk5S3ZtU2MzZ1ZLTUVTT3hpekpTQ1BfTENzTmZ1OFNyZGhTd042aWxZdjg0QXFSdVJJUnhrMEtjYXZheGtrZkN6Y0hHeW80TV9KcmhuYk9lLVRUYmZicV96d09DbVZRS0Y2bVRoYUhHc1UyQW1uVG5EbHc5Nmd2S0lrclVZRTBsRFhZLW5EbXpvZ0J5bXlLeVJQdWpnbHNFUTNKMlYxZVYzU1U?oc=5",
-     "source": "Poços Já",
-     "date": "2026-09-11",
-     "collected": false
     }
    ]
   }
@@ -727,28 +732,23 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "wikidata",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "photos",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "inat",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "camara",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "culture",
@@ -756,18 +756,17 @@
   },
   {
    "id": "munic",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "pnab",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "osm",
-   "ok": true,
-   "kept": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": false
   },
   {
    "id": "cnuc",
