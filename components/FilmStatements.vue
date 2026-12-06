@@ -8,7 +8,7 @@
     </nav>
     <div v-for="g in FILM_GROUPS" :id="'film-' + g.id" :key="g.id" class="film-g">
       <h3 class="film-gt">{{ en ? g.titleEn : g.title }}</h3>
-      <ol class="film-l">
+      <MoreList tag="ol" class="film-l" :n="4">
         <li v-for="(i, k) in g.items" :key="k" class="film-i">
           <a class="film-t mono" :href="link(i.t)" target="_blank" rel="noopener" :aria-label="(en ? 'Open the video at ' : 'Abrir o vídeo em ') + i.t">{{ i.t }}</a>
           <div class="film-b">
@@ -18,7 +18,7 @@
             <p v-if="i.note" class="film-n">{{ en ? i.noteEn : i.note }}</p>
           </div>
         </li>
-      </ol>
+      </MoreList>
     </div>
   </section>
 </template>

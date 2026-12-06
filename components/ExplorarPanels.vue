@@ -17,9 +17,9 @@
         <div class="chap mono"><b>{{ num('minerio') }}</b><i /><span>{{ t(`Direitos minerários`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O que se quer tirar do planalto`) }}</h2>
         <p class="xp-lede">{{ t(`Processos da ANM por substância. Um processo pode listar mais de uma substância. Um processo é um direito ou pedido, não uma licença ambiental.`) }}</p>
-        <ul v-if="subs.length" class="xp-bars">
+        <MoreList v-if="subs.length" tag="ul" class="xp-bars" :n="6">
           <li v-for="r in subs" :key="r.name"><span>{{ r.name }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.n) }}</b></li>
-        </ul>
+        </MoreList>
         <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <div v-if="water" class="xp-water">
           <b class="display">{{ n(water.total) }}</b>
@@ -51,9 +51,9 @@
       <template v-else-if="id === 'unidades'">
         <div class="chap mono"><b>{{ num('unidades') }}</b><i /><span>{{ t(`Áreas protegidas`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Unidades de conservação registradas`) }}</h2>
-        <ul v-if="uni" class="xp-list">
+        <MoreList tag="ul" v-if="uni" class="xp-list" :n="6">
           <li v-for="u in uni.items" :key="u.name"><b>{{ u.name }}</b><span class="mono">{{ u.sphere }} · {{ u.category }} · {{ u.year }} · {{ u.municipalities }}</span></li>
-        </ul>
+        </MoreList>
         <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <p v-if="uni" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="uni.source_url" target="_blank" rel="noopener">{{ uni.source }}</a> · {{ uni.note }}</p>
         <p class="xp-note">{{ t(`Lista do cadastro nacional, que pode não incluir áreas ainda não registradas nele.`) }} {{ t(`Segundo Neves et al. (2018), apenas uma pequena área do planalto é protegida pelo Jardim Botânico de Poços de Caldas, com espécies criticamente ameaçadas.`) }} <a href="#xp-bio" class="mono">{{ t(`Ver biodiversidade`) }}</a></p>
@@ -64,16 +64,16 @@
         <div class="chap mono"><b>{{ num('bio') }}</b><i /><span>{{ t(`Biodiversidade`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Espécies endêmicas e riqueza do planalto`) }}</h2>
         <p class="xp-lede">{{ t(`Os números abaixo vêm de artigos científicos sobre o planalto, citados em cada item. Endêmica quer dizer que só foi registrada na área indicada.`) }}</p>
-        <ul class="xp-facts">
+        <MoreList tag="ul" class="xp-facts" :n="6">
           <li v-for="f in BIO_FACTS" :key="f.big + f.ref"><b class="display">{{ locale === 'en' ? f.big.replace('.', ',') : f.big }}</b><p><span v-html="ital(locale === 'en' ? f.en : f.pt)" /> <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></p></li>
-        </ul>
+        </MoreList>
         <h3 class="display xp-h3">{{ t(`O que os autores dizem sobre pressão e proteção`) }}</h3>
-        <ul class="xp-notes">
+        <MoreList tag="ul" class="xp-notes" :n="4">
           <li v-for="f in BIO_NOTES" :key="f.ref + f.pt.slice(0, 12)"><span><span v-html="ital(locale === 'en' ? f.en : f.pt)" /> <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></span></li>
-        </ul>
+        </MoreList>
         <FaunaFotos />
         <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }}</p>
-        <ol class="xp-refs"><li v-for="r in BIO_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></ol>
+        <MoreList tag="ol" class="xp-refs" :n="5"><li v-for="r in BIO_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></MoreList>
         <ContributeBtn kind="noticia" note="Estudo ou registro de biodiversidade" :text="t('Enviar um estudo ou registro')" sm />
       </template>
 
@@ -82,15 +82,15 @@
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Águas da Prata: perfil para estudo da região`) }}</h2>
         <p class="xp-lede">{{ t(`Águas da Prata (SP) fica na borda do Maciço Alcalino de Poços de Caldas. Este perfil reúne o que artigos científicos dizem sobre geologia, relevo, as fontes minerais e a conservação da Mata Atlântica. Este resumo não traz inventário biológico específico de Águas da Prata.`) }}</p>
         <h3 class="display xp-h3">{{ t(`Geologia e relevo`) }}</h3>
-        <ul class="xp-facts"><li v-for="f in PRATA_GEO" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></ul>
-        <ul class="xp-notes"><li v-for="f in PRATA_GEO_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></ul>
+        <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in PRATA_GEO" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
+        <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in PRATA_GEO_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></MoreList>
         <h3 class="display xp-h3">{{ t(`As fontes minerais`) }}</h3>
-        <ul class="xp-notes"><li v-for="f in PRATA_HYDRO" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></ul>
+        <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in PRATA_HYDRO" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></MoreList>
         <h3 class="display xp-h3">{{ t(`Mata Atlântica, mata ripária e geoconservação`) }}</h3>
-        <ul class="xp-facts"><li v-for="f in PRATA_CONS" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></ul>
-        <ul class="xp-notes"><li v-for="f in PRATA_CONS_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></ul>
+        <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in PRATA_CONS" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
+        <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in PRATA_CONS_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></MoreList>
         <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }}</p>
-        <ol class="xp-refs"><li v-for="r in PRATA_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></ol>
+        <MoreList tag="ol" class="xp-refs" :n="5"><li v-for="r in PRATA_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></MoreList>
         <ContributeBtn kind="noticia" city="Águas da Prata" note="Estudo sobre Águas da Prata" :text="t('Enviar um estudo ou registro')" sm />
       </template>
 
@@ -98,19 +98,19 @@
         <div class="chap mono"><b>{{ num('municipios') }}</b><i /><span>{{ t(`Por município`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O que se sabe, cidade por cidade`) }}</h2>
         <p class="xp-lede">{{ t(`Geologia, rios e vida de cada um dos sete municípios. "Sem estudo municipal específico" quer dizer que a revisão em que nos baseamos não achou um. Isso não prova que não exista.`) }}</p>
-        <ul class="xp-facts"><li v-for="f in MUN_MASSIF" :key="f.big"><b class="display">{{ en2(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></ul>
-        <div class="xp-mun">
+        <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in MUN_MASSIF" :key="f.big"><b class="display">{{ en2(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
+        <MoreList tag="div" class="xp-mun" :n="4">
           <article v-for="r in MUN_ROWS" :key="r.city" :class="{ gap: !r.geo }">
             <h3 class="display">{{ r.city }}</h3>
             <template v-if="r.geo && r.hid"><p><b class="mono">{{ t('Geologia') }}</b> {{ pl(r.geo) }} <RefLinks :refs="r.geo.ref!" /></p><p><b class="mono">{{ t('Hidrografia') }}</b> {{ pl(r.hid) }} <RefLinks :refs="r.hid.ref!" /></p></template>
             <p v-else class="mut">{{ t('Sem estudo municipal específico encontrado na revisão.') }}</p>
             <ContributeBtn kind="noticia" :city="r.city === 'Ibitiúra de Minas' ? 'Ibitiura de Minas' : r.city" :note="'Estudo sobre ' + r.city" :text="t('Enviar um estudo')" sm />
           </article>
-        </div>
+        </MoreList>
         <h3 id="xp-municipios-biota" class="display xp-h3">{{ t(`Flora e fauna documentadas`) }}</h3>
-        <ul class="xp-notes"><li v-for="f in MUN_BIOTA" :key="f.pt.slice(0, 20)"><span><span v-html="ital(pl(f))" /> <RefLinks :refs="f.ref" /></span></li></ul>
+        <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in MUN_BIOTA" :key="f.pt.slice(0, 20)"><span><span v-html="ital(pl(f))" /> <RefLinks :refs="f.ref" /></span></li></MoreList>
         <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }} {{ t(`Conferimos nos resumos publicados as idades de Vlach et al. (2018) e a frase de Gomes et al. (2021).`) }}</p>
-        <ol class="xp-refs"><li v-for="r in MUN_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></ol>
+        <MoreList tag="ol" class="xp-refs" :n="5"><li v-for="r in MUN_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></MoreList>
       </template>
 
       <template v-else-if="id === 'clima'">

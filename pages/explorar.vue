@@ -25,7 +25,7 @@
         <p class="muted" style="font-size:.85rem">{{ t('Fonte') }}: <a :href="e.source.url" target="_blank" rel="noopener">{{ e.source.name }}</a><span v-if="e.source.license"> · {{ e.source.license }}</span> · {{ t('coletado em') }} {{ e.source.collected_at.slice(0, 10) }}</p>
       </article>
     </div>
-    <p v-if="visible.length < filtered.length" class="more"><button class="btn lava" @click="limit += 60">{{ t('Mostrar mais') }}</button> <span class="mono muted">{{ visible.length }} / {{ filtered.length }}</span></p>
+    <p v-if="visible.length < filtered.length" class="more"><button class="btn lava" @click="limit += 24">{{ t('Ver mais') }}</button> <span class="mono muted">{{ visible.length }} / {{ filtered.length }}</span></p>
     </div>
   </main>
 </template>
@@ -41,13 +41,13 @@ const type = ref('')
 // Query string is only known in the browser (static build), so read it after mount.
 onMounted(() => { city.value = String(route.query.cidade ?? ''); type.value = String(route.query.tipo ?? '') })
 watch(() => route.query, (q) => { city.value = String(q.cidade ?? ''); type.value = String(q.tipo ?? '') })
-const limit = ref(60)
+const limit = ref(24)
 const filtered = computed(() => {
   const s = qRaw.value.trim().toLowerCase()
   return entities.value.entities.filter((e) => (!city.value || e.city === city.value) && (!type.value || e.type === type.value) && (!s || e.name.toLowerCase().includes(s)))
 })
 const visible = computed(() => filtered.value.slice(0, limit.value))
-watch([city, type, qRaw], () => (limit.value = 60))
+watch([city, type, qRaw], () => (limit.value = 24))
 useHead({ title: 'Explorar · Vulcan Observatory' })
 </script>
 
