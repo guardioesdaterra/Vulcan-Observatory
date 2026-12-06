@@ -5,10 +5,10 @@
  "ibge": 3159209,
  "lat": -22.0289,
  "lon": -46.3311,
- "generated_at": "2026-12-06T19:33:06.898Z",
+ "generated_at": "2026-12-06T21:31:15.055Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "title": "Santa Rita de Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Santa Rita de Caldas é um município brasileiro do estado de Minas Gerais. Sua população recenseada pelo IBGE em 2022 era de 8 460 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "qid": "Q1755160",
    "url": "https://www.wikidata.org/wiki/Q1755160",
    "population": {
@@ -223,10 +223,11 @@
     }
    ],
    "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
-   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0289,-46.3311"
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0289,-46.3311",
+   "stale": true
   },
   "inat": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "place_id": 22330,
    "place": "Santa Rita de Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=22330&quality_grade=research",
@@ -358,7 +359,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "name": "Câmara Municipal de Santa Rita de Caldas",
    "site": "https://santaritadecaldas.mg.gov.br/",
    "items": [
@@ -417,7 +418,7 @@
    "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "counts": {
     "agente_cultural": 1,
     "ponto_turistico": 1
@@ -453,7 +454,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -540,7 +541,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "links": [
     {
      "status": "official: escuta pública Lei Aldir Blanc",
@@ -559,7 +560,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-06T18:50:59.872Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "areas": [],
    "rivers": [
     {
@@ -578,11 +579,10 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/315222",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
-   "stale": true
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "title": "História",
@@ -616,7 +616,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "population": {
     "value": 8460,
     "year": 2022
@@ -638,7 +638,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "title": "A cidade: história e informações do município",
@@ -651,7 +651,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-06T19:33:06.898Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "see": [
     {
      "name": "Gruta Santa Rita",
@@ -689,7 +689,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "kind": "mapa",
@@ -724,7 +724,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -733,20 +733,13 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "title": "Vídeo: Imagens mostram possível tornado em Santa Rita de Caldas; veja.",
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQQ3h0TlpEMnB6dmxPb2N5ZUt4ZTE0bVY5dHRsSDVyZGUtdmpzUGZZaVh5TUV5MmtDOVlNS2d0N1NESnpxRHUzbk5yY3lCRHJtR0EyM2VJODExUmJHMVZSTWVRaWNNQTNQS0R4VnM4ZUVBRWVJRlRBc0hKRXRsVVBWbk9JZkwtLXNLMXdRNjlETjlMWUtYTk5CaGVYMmh5c2ptdGREVXZRdkRtOWpxQlJJazRzSQ?oc=5",
      "source": "www.pousoalegre24horas.com.br",
      "date": "2026-12-02",
-     "collected": false
-    },
-    {
-     "title": "Defesa Civil de Santa Rita de Caldas monitora áreas após granizo",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQalpkZ2VqNEx1ak9TTy1YT3lMZXExZzNvNFRmNWRTQlNNeFBrM2dOQWd6Z3lWVjk2SEl3ZVVNVE5sTU9oSjlPSEVsaEJlLW43b3hBckdCaHpyNVF3YjNGRmdaZUIyek5FS2V6Nnl5MFRHM0NXMGpXLW5mSmpsZ01tQ3BqNUdpd0dUd29QQTZuNEFQMVhmN0ZoZnNHbWdSS2lhMUE?oc=5",
-     "source": "Jornal Panorama Minas",
-     "date": "2026-11-16",
      "collected": false
     },
     {
@@ -777,7 +770,9 @@
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": false,
+   "error": "commons: no licensed images with author near the city",
+   "kept_previous": true
   },
   {
    "id": "inat",
@@ -801,9 +796,7 @@
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "wikisections",
@@ -815,13 +808,12 @@
   },
   {
    "id": "heritage",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "geopark",
    "ok": true,
-   "kept": true
+   "skipped": true
   },
   {
    "id": "osmplaces",
