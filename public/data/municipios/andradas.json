@@ -8,7 +8,7 @@
  "generated_at": "2026-12-06T19:30:11.866Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "title": "Andradas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Andradas é um município brasileiro do estado de Minas Gerais, situado na microrregião de Poços de Caldas. Sua população recenseada em 2022 era de 40 553 habitantes. A área municipal é de 469,396 km² e a densidade demográfica, 86,39 habitantes por quilômetro quadrado. É a Capital Mineira do Vinho desde setembro de 2025.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "qid": "Q1754887",
    "url": "https://www.wikidata.org/wiki/Q1754887",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "items": [
     {
      "title": "Andradas - MG - panoramio.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0711,-46.5703"
   },
   "inat": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "place_id": 21674,
    "place": "Andradas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21674&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "name": "Câmara Municipal de Andradas",
    "site": "https://www.andradas.mg.leg.br/",
    "items": [
@@ -472,7 +472,7 @@
    "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "counts": {
     "agente_cultural": 6,
     "ponto_turistico": 2
@@ -580,7 +580,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -667,7 +667,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "links": [
     {
      "status": "official: editais PNAB Andradas, resultado preliminar",
@@ -705,7 +705,7 @@
    "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-06T19:11:18.734Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "items": [
     {
      "title": "História",
@@ -787,7 +787,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "population": {
     "value": 40553,
     "year": 2022
@@ -809,7 +809,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:21:49.151Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "items": [
     {
      "title": "Patrimônio histórico de Andradas",
@@ -959,7 +959,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-06T19:18:14.184Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "items": [
     {
      "kind": "guia",
@@ -1002,7 +1002,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -1011,7 +1011,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T19:10:42.235Z",
+   "fetched_at": "2026-12-06T19:24:05.661Z",
    "items": [
     {
      "title": "Jiboia é capturada escondida em armário de casinha de madeira em Andradas",
@@ -1159,58 +1159,49 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "wikidata",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "photos",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "inat",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "camara",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "culture",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "munic",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "pnab",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "osm",
-   "ok": true,
-   "kept": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "ibge",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "heritage",
@@ -1228,18 +1219,15 @@
   },
   {
    "id": "visit",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "cnuc",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "news",
-   "ok": true,
-   "kept": true
+   "ok": true
   }
  ]
 }
