@@ -108,7 +108,7 @@ useHead(() => ({ title: person.value ? `${person.value.display_name} · Vulcan O
 </script>
 
 <style scoped>
-.ps { padding-top: clamp(7rem, 14vw, 10rem); max-width: 900px; margin: 0 auto }
+main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(4rem, 8vw, 7rem); max-width: 900px; margin: 0 auto }
 .ps-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.5rem }
 .ps-nav a:not(.apb) { color: inherit; text-decoration: none; opacity: .75 } .ps-nav a:hover { opacity: 1 }
 .ps-head { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.2rem, 4vw, 2.4rem); align-items: start; margin-bottom: 2.5rem }
