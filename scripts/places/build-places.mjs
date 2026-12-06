@@ -45,6 +45,8 @@ const inBox = (lat, lon) => lat > BOX.s && lat < BOX.n && lon > BOX.w && lon < B
 // ---------- load sources
 const rows = [] // working records
 const byKey = new Map()
+// NOTE: OSM-only points are tagged tags.osm.osm_only; doubtful ones (v1 without evidence tags, fixme, streets) are held as pending by sql/002 + the audit step.
+// Municipality/address for Mapa Cultura agents comes from its own API into vulcan_place_geo (address_source mapa_cultura_address | osm_reverse | none).
 const log = { egmaps_static: 0, db_rows: 0, db_only_added: 0, site_agents_unmatched: 0, osm_places: 0, news_skipped: 0 }
 
 function add(r) { rows.push(r); byKey.set(r.import_key, r); return r }
@@ -102,7 +104,7 @@ for (const e of ent.entities) {
   if (e.type === 'noticia') { log.news_skipped++; continue }
   const kind = KIND[e.type] || 'outro'
   add({ import_key: e.id, kind, name: String(e.name || '').trim(), city: e.city && e.city !== 'Região' ? e.city : null, lat: e.lat ?? null, lon: e.lon ?? null, url: e.url || null, description: null,
-    tags: { ...(e.tags || {}), ...(e.city === 'Região' ? { city_was: 'Região' } : {}) },
+    tags: { ...(e.tags || {}), osm: { osm_only: true, doubt: null }, ...(e.city === 'Região' ? { city_was: 'Região' } : {}) },
     sources: [{ system: e.source?.name || 'site', external_id: e.id, url: e.source?.url || null, license: e.source?.license || LICENSE[e.source?.name] || null, collected_at: e.source?.collected_at || null }] })
   log.osm_places++
 }

@@ -59,11 +59,15 @@
               <span v-if="r.audit === 'reviewed'" class="badge ok">{{ t('auditado') }}</span>
               <span v-if="r.tags?.coord_conflict_m" class="badge warnb">{{ t('coordenadas divergem') }} {{ r.tags.coord_conflict_m }} m</span>
               <span v-if="r.tags?.city_conflict" class="badge warnb">{{ t('cidade diverge') }}</span>
+              <span v-if="r.tags?.osm?.doubt" class="badge warnb" :title="r.tags.osm.doubt">{{ t('OSM duvidoso') }}: {{ r.tags.osm.doubt }}</span>
+              <span v-else-if="r.tags?.osm?.osm_only" class="badge">{{ t('só OSM') }}</span>
+              <span v-if="r.geo" class="badge" :class="{ warnb: r.geo.address_source === 'none' }">{{ r.geo.address_source === 'none' ? t('sem endereço (real)') : r.geo.address_source === 'osm_reverse' ? t('endereço pelo mapa (OSM)') : t('endereço da fonte') }}</span>
               <span class="mono small mut">{{ r.city || t('sem município') }} · {{ r.scope === 'plateau' ? t('planalto') : t('fora') }} · {{ r.origin }}</span>
             </div>
             <div class="meta mono small mut">
               <span v-for="(s, i) in r.sources || []" :key="i"><a v-if="s.url" :href="s.url" target="_blank" rel="noopener">{{ s.system }}</a><template v-else>{{ s.system }}</template><template v-if="s.license"> ({{ s.license }})</template></span>
               <span v-if="r.lat != null">{{ r.lat.toFixed(4) }}, {{ r.lon.toFixed(4) }}</span>
+              <span v-if="r.geo?.endereco">{{ r.geo.endereco }}</span>
               <span v-if="r.contact">{{ t('contato') }}: {{ r.contact }}</span>
               <span v-if="r.reviewed_by">{{ r.reviewed_by }} · {{ (r.reviewed_at || '').slice(0, 10) }}</span>
             </div>
@@ -111,7 +115,7 @@ const KIND: Record<string, string> = { agente_cultural: 'Agente cultural', espac
 const STATUS = ['pending', 'approved', 'rejected', 'hidden']
 const SOURCES = ['mapa_cultura', 'floresta_ativista', 'OpenStreetMap', 'egmaps_db', 'formulario_publico', 'admin']
 const VIEWS = [
-  { k: 'pend', l: 'Fila de envios' }, { k: 'aud', l: 'Dados a auditar' }, { k: 'all', l: 'Todos' }, { k: 'dup', l: 'Duplicados' }, { k: 'hist', l: 'Histórico' },
+  { k: 'pend', l: 'Fila de envios' }, { k: 'aud', l: 'Dados a auditar' }, { k: 'geo', l: 'Sem endereço (real)' }, { k: 'osm', l: 'OSM duvidosos' }, { k: 'all', l: 'Todos' }, { k: 'dup', l: 'Duplicados' }, { k: 'hist', l: 'Histórico' },
 ]
 const LIMIT = 50
 const view = ref('aud')
@@ -119,7 +123,7 @@ const offline = ref(false)
 const stats = ref<any>(null)
 const rows = ref<any[]>([]), total = ref(0), offset = ref(0)
 const cands = ref<any[]>([]), hist = ref<any[]>([])
-const f = reactive({ q: '', kind: '', city: '', scope: 'plateau', source: '', status: '', audit: 'unreviewed', conflict: false })
+const f = reactive({ q: '', kind: '', city: '', scope: 'plateau', source: '', status: '', audit: 'unreviewed', conflict: false, geosrc: '', doubt: false })
 const editing = ref(''), msg = ref(''), toast = ref('')
 const ed = reactive<any>({})
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
@@ -134,9 +138,11 @@ async function load(off = 0) {
 }
 async function setView(v: string) {
   view.value = v; editing.value = ''
-  if (v === 'pend') Object.assign(f, { status: 'pending', audit: '', scope: '', conflict: false })
-  else if (v === 'aud') Object.assign(f, { status: '', audit: 'unreviewed', scope: 'plateau', conflict: false })
-  else if (v === 'all') Object.assign(f, { status: '', audit: '', scope: '', conflict: false })
+  if (v === 'pend') Object.assign(f, { status: 'pending', audit: '', scope: '', conflict: false, geosrc: '', doubt: false })
+  else if (v === 'aud') Object.assign(f, { status: '', audit: 'unreviewed', scope: 'plateau', conflict: false, geosrc: '', doubt: false })
+  else if (v === 'geo') Object.assign(f, { status: '', audit: '', scope: '', conflict: false, geosrc: 'none', doubt: false })
+  else if (v === 'osm') Object.assign(f, { status: '', audit: '', scope: '', conflict: false, geosrc: '', doubt: true })
+  else if (v === 'all') Object.assign(f, { status: '', audit: '', scope: '', conflict: false, geosrc: '', doubt: false })
   if (v === 'dup') { try { cands.value = (await api<any>('/admin/candidates')).rows } catch { cands.value = [] } }
   else if (v === 'hist') { try { hist.value = (await api<any>('/admin/place-audit')).rows } catch { hist.value = [] } }
   else await load(0)

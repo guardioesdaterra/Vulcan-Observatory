@@ -374,7 +374,11 @@ async function adminPlaces(req, env, path, m, url, actor) {
 
   if (path === '/api/admin/places' && m === 'GET') {
     const sp = url.searchParams;
-    const q = ['select=id,kind,name,city,scope,lat,lon,url,description,tags,sources,status,audit,origin,verified,merged_from,contact,review_note,reviewed_by,reviewed_at,created_at,updated_at', 'order=updated_at.desc,name.asc'];
+    const geosrc = sp.get('geosrc');
+    const geoSel = (geosrc ? 'geo:vulcan_place_geo!inner' : 'geo:vulcan_place_geo') + '(address_source,endereco,logradouro,numero,bairro,municipio,uf,cep,note)';
+    const q = ['select=id,kind,name,city,scope,lat,lon,url,description,tags,sources,status,audit,origin,verified,merged_from,contact,review_note,reviewed_by,reviewed_at,created_at,updated_at,' + geoSel, 'order=updated_at.desc,name.asc'];
+    if (geosrc && ['mapa_cultura_address', 'osm_reverse', 'polygon', 'none'].includes(geosrc)) q.push('vulcan_place_geo.address_source=eq.' + geosrc);
+    if (sp.get('doubt') === '1') q.push('tags->osm->>doubt=not.is.null');
     for (const k of ['status', 'audit', 'kind', 'scope', 'origin']) { const v = sp.get(k); if (v) q.push(`${k}=eq.${esc(v.slice(0, 40))}`); }
     const city = sp.get('city'); if (city === '_none') q.push('city=is.null'); else if (city) q.push('city=eq.' + esc(city.slice(0, 80)));
     const text = clean(sp.get('q') || '', 80); if (text) q.push('name=ilike.' + esc('*' + text.replace(/[*,()]/g, ' ') + '*'));
@@ -389,9 +393,11 @@ async function adminPlaces(req, env, path, m, url, actor) {
   }
   if (path === '/api/admin/places/stats' && m === 'GET') {
     const rows = await sbAll(env, 'vulcan_places?select=status,audit,kind,scope,origin,city&order=id.asc');
+    const geoRows = await sbAll(env, 'vulcan_place_geo?select=address_source&order=place_id.asc');
+    const doubt = await sbAll(env, 'vulcan_places?select=id&tags->osm->>doubt=not.is.null&order=id.asc');
     const by = (k) => rows.reduce((a, r) => { const v = r[k] || '_none'; a[v] = (a[v] || 0) + 1; return a; }, {});
     const cand = await sbJson(env, 'vulcan_place_candidates?select=id&state=eq.open&limit=10000');
-    return json({ total: rows.length, status: by('status'), audit: by('audit'), kind: by('kind'), scope: by('scope'), origin: by('origin'), city: by('city'), open_candidates: cand.length });
+    return json({ geo: geoRows.reduce((a, r) => ((a[r.address_source] = (a[r.address_source] || 0) + 1), a), {}), osm_doubtful: doubt.length, total: rows.length, status: by('status'), audit: by('audit'), kind: by('kind'), scope: by('scope'), origin: by('origin'), city: by('city'), open_candidates: cand.length });
   }
   if (path === '/api/admin/places' && m === 'POST') {
     const b = await readJson(req, 6000);
