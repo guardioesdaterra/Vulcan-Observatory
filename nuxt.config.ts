@@ -23,6 +23,7 @@ export default defineNuxtConfig({
       script: [{ innerHTML: boot, tagPriority: 'critical' }],
     },
   },
-  nitro: { prerender: { routes: ['/', '/mapa', '/explorar', '/sobre', '/fontes'], crawlLinks: false, ignore: ['/legacy'] } },
+  runtimeConfig: { public: { googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '' } },
+  nitro: { prerender: { routes: ['/', '/mapa', '/explorar', '/sobre', '/fontes', '/admin'], crawlLinks: false, ignore: ['/legacy'] } },
   typescript: { strict: true },
 })
