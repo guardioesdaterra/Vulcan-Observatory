@@ -43,6 +43,10 @@ const ensureAudio = () => {
   const t0 = v.currentTime
   v.src = clipUrl(`${props.bg}-a`)
   v.addEventListener('loadedmetadata', () => { try { v.currentTime = t0 } catch {} if (inView) v.play().catch(() => {}) }, { once: true })
+  // If the browser refused play() after the swap (user activation expired while the file loaded), retry on the next tap or key.
+  const retry = () => { if (inView && v.paused) v.play().catch(() => {}) }
+  ;['pointerdown', 'keydown', 'touchend'].forEach((e) => addEventListener(e, retry, { passive: true, once: true }))
+  v.addEventListener('canplay', retry, { once: true })
   v.load()
 }
 const step = () => {
@@ -50,7 +54,7 @@ const step = () => {
   const v = vid.value
   if (!v) return
   const tgt = soundOn.value ? target(props.bg) : 0
-  if (tgt > 0.02) { ensureAudio(); if (v.muted && withAudio) v.muted = false }
+  if (tgt > 0.02) { ensureAudio(); if (v.muted && withAudio) v.muted = false; if (withAudio && inView && v.paused && v.readyState >= 2) v.play().catch(() => {}) }
   cur += (tgt - cur) * 0.14
   if (Math.abs(tgt - cur) < 0.01) cur = tgt
   try { v.volume = Math.max(0, Math.min(1, cur)) } catch {}
