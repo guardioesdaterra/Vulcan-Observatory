@@ -64,7 +64,7 @@
       <div class="chap mono"><b>04</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
       <h2 class="display big ms-h">{{ t(`O território`) }}<br /><i class="o">{{ t(`em camadas`) }}</i></h2>
       <div class="ms-map"><EgMapFrame /></div>
-      <p class="mono cap">{{ t(`Mapa do EG-Maps incorporado. Processos da ANM, áreas protegidas e agentes culturais.`) }} <NuxtLink to="/mapa">{{ t(`Tela cheia →`) }}</NuxtLink></p>
+      <p class="mono cap">{{ t(`Mapa do EG-Maps incorporado. Processos da ANM, áreas protegidas e agentes culturais.`) }} <NuxtLink to="/mapa" class="fs-link">{{ t(`Tela cheia →`) }}</NuxtLink></p>
     </section>
 
     <!-- 05 STATS -->
@@ -124,12 +124,13 @@
     </section>
 
     <!-- 09 BARRAGEM -->
-    <section class="sec vbg dam">
+    <section id="barragem" class="sec vbg dam">
       <BgVideo clip="scene-13" bg="bg-11" :limit="60" />
       <div class="chap mono"><b>09</b><i /><span>{{ t(`Barragem`) }}</span></div>
       <h2 class="display big">{{ t(`Barragem em nível alto`) }}</h2>
-      <p class="mono cap">{{ t(`Trecho do documentário PRATA ATIVA (2024), 14:00 a 15:50.`) }}</p>
+      <p class="mono cap">{{ t(`Trecho do documentário PRATA ATIVA (2024), 14:00 a 15:50. Abaixo, o que as fontes públicas confirmam.`) }}</p>
     </section>
+    <DamBlock />
 
     <!-- 10 NEWS -->
     <section id="news" class="vbg sec news">
@@ -290,7 +291,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .cc-ph { aspect-ratio:4/5; border-radius:var(--r); display:grid; place-items:center; background:hsl(var(--h) 28% 24%); color:hsl(var(--h) 60% 80%); transition:transform .5s var(--ease) }
 .cc-ph b { font-weight:400; font-size:clamp(3rem,6vw,5rem) }
 .cc:hover .cc-ph { transform:translateY(-6px) }
-.cc-k { color:var(--acc) } .cc-t { font-size:1.5rem; line-height:1.05 }
+.cc-k { color:var(--acc-t) } .cc-t { font-size:1.5rem; line-height:1.05 }
 .city { position:relative; width:clamp(240px,28vw,380px); aspect-ratio:4/5; border-radius:var(--r); overflow:hidden; color:#fff; text-decoration:none }
 .city img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease) } .city:hover img { transform:scale(1.07) }
 .city::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 50%, rgba(0,0,0,.75)) }
@@ -301,7 +302,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .d-wrap { display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(1.5rem,4vw,4rem); align-items:start }
 .d-fig { margin:0 } .d-fig img { width:100%; height:auto; border-radius:var(--r); display:block }
 .d-steps { list-style:none; padding:0; margin:0; display:grid; gap:1.6rem } .d-steps li { border-top:1px solid var(--hair); padding-top:1rem }
-.d-n { font-size:clamp(3.5rem,7vw,6rem); line-height:.9 } .d-n small { font:500 14px var(--sans); margin-left:.4rem; color:var(--acc) } .d-steps p { font:400 1.25rem/1.25 var(--serif); margin:.5rem 0 0; max-width:34ch }
+.d-n { font-size:clamp(3.5rem,7vw,6rem); line-height:.9 } .d-n small { font:500 14px var(--sans); margin-left:.4rem; color:var(--acc-t) } .d-steps p { font:400 1.25rem/1.25 var(--serif); margin:.5rem 0 0; max-width:34ch }
 @media (max-width:800px) { .d-wrap { grid-template-columns:1fr } }
 .layers { border-top:1px solid var(--ink); margin-top:2rem }
 .layer { display:grid; grid-template-columns:5rem minmax(0,1fr) minmax(0,1.3fr); gap:clamp(1rem,3vw,3rem); align-items:center; padding:1.4rem 0; border-bottom:1px solid var(--hair); color:inherit; text-decoration:none }

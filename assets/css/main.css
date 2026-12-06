@@ -1,7 +1,7 @@
 /* Editorial magazine system, following the reference page: warm paper, ink, one orange accent, big serif display. */
 :root { --px:4px; --pad:clamp(20px,4vw,56px); --serif:'Instrument Serif',Georgia,'Times New Roman',serif; --sans:'Inter Tight Variable','Inter Tight',system-ui,sans-serif; --display:var(--serif); --body:var(--sans); --mono:var(--sans); --acc:#ff4b1f; --lava:var(--acc); --accent:var(--acc); --step:6px; --geo:none; --r:28px; --ease:cubic-bezier(.2,.8,.2,1) }
-html.light, html:not(.dark) { --bg:#efeae2; --paper:#e6e0d5; --ink:#0e0e0c; --mut:#6d675d; --hair:#c9c2b4; --dk:#0e0e0c; --dk-ink:#efeae2; --dk-mut:#b9b2a5; --dk-hair:#3a3731; --accent-2:#1f7a4d; --surface:#f6f2ea; color-scheme:light }
-html.dark { --bg:#0b0a08; --paper:#14120f; --ink:#efeae2; --mut:#9a9285; --hair:#3a3731; --dk:#14120f; --dk-ink:#efeae2; --dk-mut:#b9b2a5; --dk-hair:#3a3731; --accent-2:#5fd08f; --surface:#161411; color-scheme:dark }
+html.light, html:not(.dark) { --acc-t:#b33000; --bg:#efeae2; --paper:#e6e0d5; --ink:#0e0e0c; --mut:#6d675d; --hair:#c9c2b4; --dk:#0e0e0c; --dk-ink:#efeae2; --dk-mut:#b9b2a5; --dk-hair:#3a3731; --accent-2:#1f7a4d; --surface:#f6f2ea; color-scheme:light }
+html.dark { --acc-t:var(--acc); --bg:#0b0a08; --paper:#14120f; --ink:#efeae2; --mut:#9a9285; --hair:#3a3731; --dk:#14120f; --dk-ink:#efeae2; --dk-mut:#b9b2a5; --dk-hair:#3a3731; --accent-2:#5fd08f; --surface:#161411; color-scheme:dark }
 html { --shadow:color-mix(in srgb,var(--ink) 14%,transparent); --line:var(--hair); --edge:var(--ink); --edge2:var(--acc); --panel:var(--surface); --highlight:color-mix(in srgb,var(--acc) 18%,var(--bg)) }
 *,*::before,*::after { box-sizing:border-box }
 html { background:var(--bg); -webkit-text-size-adjust:100%; text-size-adjust:100% } html.lenis, html.lenis body { height:auto } .lenis.lenis-smooth { scroll-behavior:auto !important }
@@ -33,7 +33,7 @@ a { color:inherit } img { display:block; max-width:100% }
 .curtain { position:fixed; inset:0; z-index:150; background:var(--acc); transform:translateY(100%); pointer-events:none; visibility:hidden } .curtain.on { visibility:visible }
 /* Layout */
 .sec { position:relative; padding:clamp(5rem,12vw,11rem) var(--pad) }
-.chap { display:flex; gap:1rem; align-items:center; margin-bottom:2rem } .chap b { color:var(--acc); font-weight:500 } .chap i { flex:0 0 clamp(2rem,8vw,6rem); height:1px; background:currentColor; opacity:.5 }
+.chap { display:flex; gap:1rem; align-items:center; margin-bottom:2rem } .chap b { color:var(--acc-t); font-weight:500 } .chap i { flex:0 0 clamp(2rem,8vw,6rem); height:1px; background:currentColor; opacity:.5 }
 .fx { position:absolute; inset:0; overflow:hidden; pointer-events:none } .fx > * { position:absolute; inset:0; width:100%; height:100% }
 .btn { display:inline-flex; align-items:center; gap:.7rem; padding:14px 26px; border-radius:99px; background:transparent; color:var(--ink); text-decoration:none; font:500 14px/1 var(--sans); letter-spacing:.04em; border:1px solid currentColor; cursor:pointer; transition:background .3s,color .3s,border-color .3s }
 .btn:hover { background:var(--ink); color:var(--bg); border-color:var(--ink) } .btn[disabled] { opacity:.45; pointer-events:none }
@@ -41,7 +41,7 @@ a { color:inherit } img { display:block; max-width:100% }
 .pill, .chip { display:inline-block; padding:10px 16px; border:1px solid currentColor; border-radius:99px; font:500 12px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; background:none; color:inherit; cursor:pointer; transition:background .25s,color .25s }
 .chip:hover, .chip.on { background:var(--ink); color:var(--bg); border-color:var(--ink) } .chip.on { background:var(--acc); border-color:var(--acc); color:#fff } .chip i { font-style:normal; opacity:.6; margin-left:.3rem }
 .badge { display:inline-block; font:500 11px/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; padding:6px 10px; border:1px solid var(--hair); border-radius:99px; color:var(--ink) }
-.badge.ok { background:var(--acc); border-color:var(--acc); color:#fff } .badge.warn { border-color:var(--acc); color:var(--acc) }
+.badge.ok { background:var(--acc); border-color:var(--acc); color:#fff } .badge.warn { border-color:var(--acc-t); color:var(--acc-t) }
 main { min-height:100vh }
 .foot { background:var(--acc); color:#0e0e0c; padding:14vh var(--pad) 28px; overflow:hidden }
 .foot .big { font:400 clamp(60px,14vw,240px)/.85 var(--serif); letter-spacing:-.03em }
@@ -84,3 +84,13 @@ html.dark .bgv-scrim, .sec.dark .bgv-scrim, .dam .bgv-scrim { background:linear-
   .hdr.solid:not(.open) { mix-blend-mode:normal; color:var(--ink); background:color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid var(--hair) }
   .hdr.solid:not(.open) .tsw button.on { background:var(--ink); color:var(--bg) }
 }
+
+/* second review: small accent text on dark blocks keeps the bright accent; touch targets >= 44px on touch screens */
+.sec.dark, .vbg.dark, .vbg.dam, .foot { --acc-t:var(--acc) }
+@media (max-width:800px), (pointer:coarse) {
+  .logo, .burger, .rail-all, .foot a, .dm-s, .dm-big a, .egm-open, .ph-kick a, .hdr .nav a, .mono[href] { min-height:44px; display:inline-flex; align-items:center }
+  .logo { padding-inline:.4rem } .burger { min-width:56px; justify-content:center }
+  .foot a { padding-block:.5rem }
+  .chip, main a[target=_blank], .egm a { min-height:44px; display:inline-flex; align-items:center }
+}
+@media (max-width:800px), (pointer:coarse) { .fs-link { display:inline-flex; align-items:center; min-height:44px; padding-inline:.3rem } }

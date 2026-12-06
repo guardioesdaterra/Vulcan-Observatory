@@ -4,6 +4,7 @@
     <Cursor />
     <SiteHeader />
     <div class="page-wrap"><NuxtPage :key="locale" :transition="quiet ? false : transition" /></div>
+    <SoundToggle />
     <SiteFooter v-show="!swapping" />
   </div>
 </template>

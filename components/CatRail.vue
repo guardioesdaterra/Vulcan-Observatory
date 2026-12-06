@@ -23,7 +23,7 @@ const step = (d: number) => row.value?.scrollBy({ left: d * row.value.clientWidt
 <style scoped>
 .rail { margin-top:clamp(2.5rem,5vw,4.5rem) }
 .rail-h { display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:1.2rem }
-.rail-k { color:var(--acc) } .rail-h h3 { font-size:clamp(2.2rem,4.5vw,4rem); margin:.4rem 0 0 }
+.rail-k { color:var(--acc-t) } .rail-h h3 { font-size:clamp(2.2rem,4.5vw,4rem); margin:.4rem 0 0 }
 .rail-ctl { display:flex; gap:.6rem; align-items:center } .rail-all { margin-right:.8rem; text-decoration:none }
 .rail-b { width:46px; height:46px; border-radius:50%; border:1px solid currentColor; background:none; color:inherit; font:inherit; font-size:1.1rem; cursor:pointer; transition:background .25s,color .25s } .rail-b:hover { background:var(--ink); color:var(--bg) }
 .rail-row { display:flex; gap:clamp(12px,1.6vw,22px); overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; padding:4px var(--pad) 10px; margin:0 calc(var(--pad) * -1); scroll-padding-left:var(--pad) }
