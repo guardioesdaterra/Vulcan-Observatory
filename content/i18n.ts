@@ -1,5 +1,7 @@
 // English dictionary, keyed by the Portuguese source text. Missing keys fall back to Portuguese.
 export const EN: Record<string, string> = {
+ "Barragem em nível alto": "Dam at high level",
+ "Clipe indisponível no momento.": "Clip unavailable right now.",
  "PLANALTO VULCÂNICO": "VOLCANIC PLATEAU",
  "ALT. 1300 M": "ALT. 1300 M",
  "Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.": "Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista and Ibitiura de Minas. One caldera, seven cities and the water that comes out of it.",

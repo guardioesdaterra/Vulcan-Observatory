@@ -1,14 +1,18 @@
 <script setup lang="ts">
-// Placeholder slot for a PRATA ATIVA scene clip. Once the video lands on R2,
-// this swaps the dither poster for an actual <video> with the scene range.
-// Until then the slot opens a modal with the scene's details.
-const props = defineProps<{ n: string; title: string; start: number; end: number }>()
+// PRATA ATIVA scene clip. The face stays the pixel dither frame; opening the
+// modal plays the cut from the archive (same-origin /media/doc on the worker).
+const props = defineProps<{ n: string; title: string; start: number; end: number; clip?: string }>()
 const { t } = useLocale()
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+const src = computed(() => `/media/doc/${props.clip || `scene-${props.n}`}.mp4`)
+const poster = '/media/doc/poster.jpg'
 const open = ref(false)
+const failed = ref(false)
 const closeBtn = ref<HTMLButtonElement | null>(null)
+const vid = ref<HTMLVideoElement | null>(null)
 watch(open, async (v) => {
-  if (v) { await nextTick(); closeBtn.value?.focus() }
+  if (v) { failed.value = false; await nextTick(); closeBtn.value?.focus() }
+  else vid.value?.pause()
 })
 const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') open.value = false }
 onMounted(() => window.addEventListener('keydown', onKey))
@@ -32,9 +36,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             <span class="clip-n">{{ n }}</span><span class="clip-t">{{ t(title) }}</span>
             <button ref="closeBtn" class="clip-x" type="button" :aria-label="t('Fechar')" @click="open = false">✕</button>
           </div>
-          <div class="clip-poster big" aria-hidden="true"><span class="clip-play">▶</span></div>
+          <video v-if="!failed" ref="vid" class="clip-video" :src="src" :poster="poster" controls playsinline preload="metadata" @error="failed = true" />
+          <div v-else class="clip-poster big" aria-hidden="true"><span class="clip-play">▶</span></div>
           <p class="clip-meta mono">{{ fmt(start) }}–{{ fmt(end) }} · PRATA ATIVA (2024)</p>
-          <p class="clip-note">{{ t('Cena do documentário. O clipe entra aqui assim que o arquivo chegar ao acervo.') }}</p>
+          <p v-if="failed" class="clip-note">{{ t('Clipe indisponível no momento.') }}</p>
         </div>
       </div>
     </Teleport>
@@ -48,6 +53,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 .clip-poster { aspect-ratio:16/9; display:grid; place-items:center; background-image:var(--dither); background-size:calc(var(--px)*2) calc(var(--px)*2); image-rendering:pixelated }
 .clip-poster.big { border:2px solid var(--edge) }
 .clip-play { font-family:var(--mono); font-size:24px; color:var(--ink); background:var(--bg); border:2px solid var(--edge); padding:calc(var(--px)*2) calc(var(--px)*3) }
+.clip-video { width:100%; aspect-ratio:16/9; background:#000; border:2px solid var(--edge) }
 .clip-cap { display:flex; gap:calc(var(--px)*3); align-items:baseline; padding:calc(var(--px)*2) calc(var(--px)*3); font-size:12px; border-top:2px solid var(--edge) }
 .clip-n { color:var(--accent-2) }
 .clip-t { flex:1; text-transform:uppercase; letter-spacing:.06em }

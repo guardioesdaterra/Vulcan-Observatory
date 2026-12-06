@@ -103,6 +103,7 @@
         </div>
       </div>
       <div class="clip-slot rv"><SceneClip n="05" title="Caldas e a INB" :start="660" :end="950" /></div>
+      <div class="clip-slot rv"><SceneClip n="05+" clip="scene-13" title="Barragem em nível alto" :start="840" :end="950" /></div>
       <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<span class="o grad-anim">{{ t(`6 delas aqui`) }}</span></h3>
       <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i" class="rv"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ t(d) }}</p></li></ol>
       <p class="mono mut" style="margin-top:2rem">{{ t(`Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.`) }}</p>
