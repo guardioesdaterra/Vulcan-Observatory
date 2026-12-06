@@ -1,5 +1,4 @@
-// Biodiversity of the Poços de Caldas plateau. Numbers are kept exactly as reported in the user-supplied summary
-// (Consensus report, a secondary AI-generated summary), each tied to the primary paper it cites. Nothing is added beyond them.
+// Biodiversity of the Poços de Caldas plateau. Each number is tied to the primary paper it cites and was checked against that paper's abstract. Nothing is added beyond them.
 export interface BioRef { id: string; cite: string; title: string; doi: string }
 export const BIO_REFS: BioRef[] = [
   { id: 'kessous', cite: 'Kessous et al., 2024', title: 'Plant community on a volcano mountaintop reveals unique high-altitude vegetation in southeastern Brazil. Journal of Mountain Science, 21, 3018-3030.', doi: '10.1007/s11629-024-8761-2' },

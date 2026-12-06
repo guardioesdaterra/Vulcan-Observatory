@@ -6,6 +6,7 @@
     <div class="page-wrap"><NuxtPage :key="locale" :transition="quiet ? false : transition" /></div>
     <SoundToggle />
     <BgCaptions />
+    <ContributeModal />
     <SiteFooter v-show="!swapping" />
   </div>
 </template>

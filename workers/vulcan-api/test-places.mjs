@@ -36,6 +36,8 @@ const form = { kind: 'espaco_cultural', name: 'Casa Teste', city: 'Poços de Cal
 let r = await call('/api/contribute', 'POST', form); t('public form creates pending', r.status === 201 && rows()[0].status === 'pending' && rows()[0].origin === 'public_form');
 const id = rows()[0].id;
 ts_ok = false; r = await call('/api/contribute', 'POST', form); t('bad captcha rejected', r.status === 400 && rows().length === 1); ts_ok = true;
+r = await call('/api/contribute', 'POST', { kind: 'foto_especie', name: 'Scinax ranki', url: 'https://example.org/p.jpg', author: 'Ana', license: 'CC BY', consent: true, turnstile: 'x' }); t('species photo accepted as pending tagged row', r.status === 201 && rows().at(-1).tags.contribution === 'species_photo' && rows().at(-1).name === 'Foto: Scinax ranki'); places.delete(rows().at(-1).id);
+r = await call('/api/contribute', 'POST', { kind: 'foto_especie', name: 'Scinax ranki', author: 'Ana', license: 'CC BY', consent: true, turnstile: 'x' }); t('species photo needs a link', r.status === 400);
 r = await call('/api/contribute', 'POST', { ...form, consent: false }); t('consent required', r.status === 400);
 r = await call('/api/contribute', 'POST', { ...form, website: 'spam' }); t('honeypot fake success, nothing stored', r.status === 201 && rows().length === 1);
 r = await call('/api/contribute', 'POST', form, undefined, 'https://evil.test'); t('cross-site origin blocked', r.status === 403);

@@ -6,6 +6,10 @@
       <span>{{ t('Dados públicos, com fonte e data em cada item. Sem Facebook, Instagram ou Google Maps.') }}</span>
       <span><NuxtLink to="/fontes">{{ t('Fontes') }}</NuxtLink> · <a href="https://guardioesdaterra.github.io/EG-Maps/vulcan-observatory/">EG-Maps</a> · <a href="https://github.com/guardioesdaterra/Vulcan-Observatory">GitHub</a> · <a :href="legacy">{{ t('Página original') }}</a></span>
     </div>
+    <div class="fdata">
+      <p class="mono">{{ t('Sobre os dados: os números e as informações deste site vêm de artigos científicos e de bases públicas, citados em cada item (por exemplo ANM/SIGMINE, OpenStreetMap e Mapa da Cultura). Os valores são os das publicações citadas e podem mudar com novas pesquisas. Viu um erro ou tem uma fonte melhor? Use o botão abaixo.') }}</p>
+      <ContributeBtn kind="noticia" note="Correção de dado" :text="t('Sugerir correção')" sm />
+    </div>
   </footer>
   <NuxtLink v-if="useRoute().name !== 'index'" to="/contribuir" class="fab" data-cursor="">+ {{ t('Contribuir') }}</NuxtLink>
 </template>

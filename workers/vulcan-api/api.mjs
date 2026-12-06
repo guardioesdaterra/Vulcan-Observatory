@@ -325,17 +325,25 @@ async function contribute(req, env) {
   if (await rateLimited(req, env, 'contrib', 5, 3600)) return err(429, 'rate_limited');
   if (!(await turnstileOk(req, env, b.turnstile))) return err(400, 'captcha_failed');
   if (b.consent !== true) return err(400, 'consent_required');
-  const kind = clean(b.kind, 40), name = clean(b.name, 160), city = clean(b.city, 120);
-  if (!KINDS.includes(kind) || name.length < 2 || !city) return err(400, 'missing_fields');
+  const photo = b.kind === 'foto_especie'; // photo of a species: stored as a pending 'outro' row tagged species_photo, never mirrored (no coordinates)
+  const kind = photo ? 'outro' : clean(b.kind, 40), name = clean(b.name, 160), city = photo ? clean(b.city, 120) || null : clean(b.city, 120);
+  if (!KINDS.includes(kind) || name.length < 2 || (!photo && !city)) return err(400, 'missing_fields');
+  if (photo && !b.url) return err(400, 'photo_url_required');
+  const LICENSES = ['CC0', 'CC BY', 'CC BY-SA', 'author_cc_by'];
+  const pAuthor = photo ? clean(b.author, 120) : '', pLicense = photo ? clean(b.license, 40) : '';
+  if (photo && (!pAuthor || !LICENSES.includes(pLicense))) return err(400, 'photo_fields_required');
   let link = null;
   if (b.url) { try { const u = new URL(String(b.url)); if (u.protocol !== 'https:' && u.protocol !== 'http:') throw 0; link = u.toString().slice(0, 500); } catch { return err(400, 'bad_url'); } }
   const lat = num(b.lat), lon = num(b.lon);
   if (Number.isNaN(lat) || Number.isNaN(lon) || (lat !== null && (lat < -90 || lat > 90)) || (lon !== null && (lon < -180 || lon > 180))) return err(400, 'bad_coords');
   const contact = clean(b.contact, 200);
-  const row = { kind, name, city, scope: 'plateau', lat, lon, url: link, description: clean(b.description, 1000) || null, contact: contact || null, status: 'pending', audit: 'unreviewed', origin: 'public_form', verified: false,
-    sources: [{ system: 'formulario_publico', external_id: null, url: link, license: null, collected_at: new Date().toISOString() }] };
+  const desc = clean(b.description, 1000);
+  const licLabel = pLicense === 'author_cc_by' ? 'CC BY (o autor da foto autoriza)' : pLicense;
+  const row = { kind, name: photo ? 'Foto: ' + name : name, city, scope: 'plateau', lat, lon, url: link, description: (photo ? `Foto da espécie ${name}. Autor: ${pAuthor}. Licença: ${licLabel}.${desc ? ' ' + desc : ''}` : desc) || null, contact: contact || null, status: 'pending', audit: 'unreviewed', origin: 'public_form', verified: false,
+    tags: photo ? { contribution: 'species_photo', species: name, photo_author: pAuthor, photo_license: pLicense } : {},
+    sources: [{ system: 'formulario_publico', external_id: null, url: link, license: photo ? licLabel : null, collected_at: new Date().toISOString() }] };
   const out = await sbJson(env, 'vulcan_places', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
-  await placeAudit(env, out[0].id, 'public', 'submit', null, { kind, name, city });
+  await placeAudit(env, out[0].id, 'public', 'submit', null, { kind: photo ? 'foto_especie' : kind, name, city });
   return json({ id: out[0].id, status: 'pending' }, 201);
 }
 

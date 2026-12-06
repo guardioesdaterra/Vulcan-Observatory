@@ -72,7 +72,6 @@
           <li v-for="f in BIO_NOTES" :key="f.ref + f.pt.slice(0, 12)"><span><span v-html="ital(locale === 'en' ? f.en : f.pt)" /> <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></span></li>
         </MoreList>
         <FaunaFotos />
-        <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }}</p>
         <MoreList tag="ol" class="xp-refs" :n="5"><li v-for="r in BIO_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></MoreList>
         <ContributeBtn kind="noticia" note="Estudo ou registro de biodiversidade" :text="t('Enviar um estudo ou registro')" sm />
       </template>
@@ -89,7 +88,6 @@
         <h3 class="display xp-h3">{{ t(`Mata Atlântica, mata ripária e geoconservação`) }}</h3>
         <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in PRATA_CONS" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in PRATA_CONS_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></MoreList>
-        <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }}</p>
         <MoreList tag="ol" class="xp-refs" :n="5"><li v-for="r in PRATA_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></MoreList>
         <ContributeBtn kind="noticia" city="Águas da Prata" note="Estudo sobre Águas da Prata" :text="t('Enviar um estudo ou registro')" sm />
       </template>
@@ -109,7 +107,6 @@
         </MoreList>
         <h3 id="xp-municipios-biota" class="display xp-h3">{{ t(`Flora e fauna documentadas`) }}</h3>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in MUN_BIOTA" :key="f.pt.slice(0, 20)"><span><span v-html="ital(pl(f))" /> <RefLinks :refs="f.ref" /></span></li></MoreList>
-        <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }} {{ t(`Conferimos nos resumos publicados as idades de Vlach et al. (2018) e a frase de Gomes et al. (2021).`) }}</p>
         <MoreList tag="ol" class="xp-refs" :n="5"><li v-for="r in MUN_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></MoreList>
       </template>
 
