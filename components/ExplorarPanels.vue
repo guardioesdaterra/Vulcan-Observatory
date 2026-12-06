@@ -65,15 +65,32 @@
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Espécies endêmicas e riqueza do planalto`) }}</h2>
         <p class="xp-lede">{{ t(`Os números abaixo vêm de artigos científicos sobre o planalto, citados em cada item. Endêmica quer dizer que só foi registrada na área indicada.`) }}</p>
         <ul class="xp-facts">
-          <li v-for="f in BIO_FACTS" :key="f.big + f.ref"><b class="display">{{ locale === 'en' ? f.big.replace('.', ',') : f.big }}</b><p>{{ locale === 'en' ? f.en : f.pt }} <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></p></li>
+          <li v-for="f in BIO_FACTS" :key="f.big + f.ref"><b class="display">{{ locale === 'en' ? f.big.replace('.', ',') : f.big }}</b><p><span v-html="ital(locale === 'en' ? f.en : f.pt)" /> <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></p></li>
         </ul>
         <h3 class="display xp-h3">{{ t(`O que os autores dizem sobre pressão e proteção`) }}</h3>
         <ul class="xp-notes">
-          <li v-for="f in BIO_NOTES" :key="f.ref + f.pt.slice(0, 12)"><span>{{ locale === 'en' ? f.en : f.pt }} <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></span></li>
+          <li v-for="f in BIO_NOTES" :key="f.ref + f.pt.slice(0, 12)"><span><span v-html="ital(locale === 'en' ? f.en : f.pt)" /> <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></span></li>
         </ul>
         <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }}</p>
         <ol class="xp-refs"><li v-for="r in BIO_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></ol>
         <ContributeBtn kind="noticia" note="Estudo ou registro de biodiversidade" :text="t('Enviar um estudo ou registro')" sm />
+      </template>
+
+      <template v-else-if="id === 'prata'">
+        <div class="chap mono"><b>{{ num('prata') }}</b><i /><span>{{ t(`Águas da Prata`) }}</span></div>
+        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Águas da Prata: perfil para estudo da região`) }}</h2>
+        <p class="xp-lede">{{ t(`Águas da Prata (SP) fica na borda do Maciço Alcalino de Poços de Caldas. Este perfil reúne o que artigos científicos dizem sobre geologia, relevo, as fontes minerais e a conservação da Mata Atlântica. Este resumo não traz inventário biológico específico de Águas da Prata.`) }}</p>
+        <h3 class="display xp-h3">{{ t(`Geologia e relevo`) }}</h3>
+        <ul class="xp-facts"><li v-for="f in PRATA_GEO" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></ul>
+        <ul class="xp-notes"><li v-for="f in PRATA_GEO_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></ul>
+        <h3 class="display xp-h3">{{ t(`As fontes minerais`) }}</h3>
+        <ul class="xp-notes"><li v-for="f in PRATA_HYDRO" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></ul>
+        <h3 class="display xp-h3">{{ t(`Mata Atlântica, mata ripária e geoconservação`) }}</h3>
+        <ul class="xp-facts"><li v-for="f in PRATA_CONS" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></ul>
+        <ul class="xp-notes"><li v-for="f in PRATA_CONS_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></ul>
+        <p class="xp-note">{{ t(`Os números seguem o resumo de um relatório gerado por IA (Consensus), que cita estes artigos. Não conferimos cada número no texto integral. A fonte é o artigo, não o resumo.`) }}</p>
+        <ol class="xp-refs"><li v-for="r in PRATA_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></ol>
+        <ContributeBtn kind="noticia" city="Águas da Prata" note="Estudo sobre Águas da Prata" :text="t('Enviar um estudo ou registro')" sm />
       </template>
 
       <template v-else-if="id === 'clima'">
@@ -92,10 +109,16 @@
 
 <script setup lang="ts">
 import { BIO_FACTS, BIO_NOTES, BIO_REFS } from '~/content/bio'
+import { PRATA_CONS, PRATA_CONS_NOTES, PRATA_GEO, PRATA_GEO_NOTES, PRATA_HYDRO, PRATA_REFS } from '~/content/prata'
+const SCI = ['Bokermannohyla vulcaniae', 'Scinax caldarum', 'Scinax ranki', 'Proceratophrys palustris', 'Tropicoporus drechsleri', 'Eucalyptus']
+const ital = (x: string) => SCI.reduce((a, n) => a.split(n).join('<em>' + n + '</em>'), x.replace(/&/g, '&amp;').replace(/</g, '&lt;'))
+const pl = (f: { pt: string; en: string }) => (locale.value === 'en' ? f.en : f.pt)
+const en = (b: string) => (locale.value === 'en' ? b.replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\.(\d{3})/g, '$1,$2').replace(' e ', ' and ') : b)
+const RefLinks = defineComponent({ props: { refs: { type: [String, Array], required: true } }, setup: (p) => () => h('span', {}, (Array.isArray(p.refs) ? p.refs : [p.refs]).flatMap((id: string, i: number) => [i ? ' ' : '', h('a', { href: '#ref-' + id, class: 'mono' }, PRATA_REFS.find((r) => r.id === id)?.cite)])) })
 const refOf = (id: string) => BIO_REFS.find((r) => r.id === id)!
 const props = defineProps<{ order?: string[] }>()
-const order = computed(() => props.order ?? ['regiao', 'minerio', 'agua', 'unidades', 'bio', 'clima'])
-const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', clima: 'Clima' }
+const order = computed(() => props.order ?? ['regiao', 'minerio', 'agua', 'unidades', 'bio', 'prata', 'clima'])
+const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', prata: 'Águas da Prata', clima: 'Clima' }
 const num = (id: string) => String(order.value.indexOf(id) + 1).padStart(2, '0')
 const proc = ref<any[]>([])
 const subs = computed(() => { const c: Record<string, number> = {}; for (const r of proc.value) for (const x of String(r[2]).split(/[;,]/)) { const k = x.trim(); if (k && k !== 'DADO NÃO CADASTRADO') c[k] = (c[k] || 0) + 1 } const it = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 10); const mx = it[0]?.[1] || 1; return it.map(([name, n]) => ({ name: name.charAt(0) + name.slice(1).toLowerCase(), n, w: Math.max(1.5, (n / mx) * 100) })) })

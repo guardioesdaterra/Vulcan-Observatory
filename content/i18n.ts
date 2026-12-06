@@ -386,4 +386,10 @@ export const EN: Record<string, string> = {
  "502 espécies de plantas na Serra da Pedra Branca": "502 plant species in the Serra da Pedra Branca",
  "6 endêmicas e 13 ameaçadas no estado, segundo De Rezende et al., 2013.": "6 endemic and 13 threatened in the state, according to De Rezende et al., 2013.",
  "Ver a biodiversidade": "See the biodiversity",
+ "Águas da Prata": "Águas da Prata",
+ "Águas da Prata: perfil para estudo da região": "Águas da Prata: a profile for studying the region",
+ "Águas da Prata (SP) fica na borda do Maciço Alcalino de Poços de Caldas. Este perfil reúne o que artigos científicos dizem sobre geologia, relevo, as fontes minerais e a conservação da Mata Atlântica. Este resumo não traz inventário biológico específico de Águas da Prata.": "Águas da Prata (SP) lies on the edge of the Poços de Caldas Alkaline Massif. This profile gathers what scientific papers say about geology, relief, the mineral springs and Atlantic Forest conservation. This summary has no biological inventory specific to Águas da Prata.",
+ "Geologia e relevo": "Geology and relief",
+ "As fontes minerais": "The mineral springs",
+ "Mata Atlântica, mata ripária e geoconservação": "Atlantic Forest, riparian forest and geoconservation",
 }
