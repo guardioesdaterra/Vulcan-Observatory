@@ -31,7 +31,7 @@
       <!-- locator -->
       <g v-if="region" :transform="`translate(${W - 128}, 10)`" class="hm-loc">
         <rect x="-6" y="-6" width="124" height="124" class="hm-loc-bg" />
-        <path v-for="(g, s) in region.bounds" :key="s" :d="locPath(g)" class="hm-loc-city" :class="{ me: s === slug }" />
+        <path v-for="(g, s) in region.bounds" :key="s" :d="locPath(g)" class="hm-loc-city" :class="{ me: String(s) === slug }" />
         <text x="56" y="130" text-anchor="middle" class="hm-lbl">{{ t('região') }}</text>
       </g>
       <!-- scale -->
