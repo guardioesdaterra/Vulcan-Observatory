@@ -211,7 +211,7 @@
         <li v-for="a in shown" :key="a[4] + a[2]"><a :href="a[4]" target="_blank" rel="noopener"><span class="mono">{{ labelOf(a[5]) }}</span><span class="dir-n">{{ a[2] }}</span><span class="mono">{{ a[3] === 'f' ? 'Floresta Ativista' : 'Mapa Cultura Viva' }}</span></a></li>
       </ul>
       <p class="mono dir-c">{{ filtered.length }} {{ t('de') }} {{ agents.length }} {{ t('registros públicos. Fonte: Mapa Cultura Viva e Floresta Ativista, atualizados pela coleta diária.') }}</p>
-      <button v-if="filtered.length > limit" class="btn line" @click="limit += 40">{{ t(`Ver mais`) }}</button>
+      <button v-if="filtered.length > limit" class="btn line" @click="limit += 24">{{ t(`Ver mais`) }} <span class="mono" style="opacity:.7">+{{ Math.min(24, filtered.length - limit) }}</span></button>
       <div v-if="hasIg" class="ig-sec">
         <h3 class="display ig-h">{{ t(`Posts de coletivos`) }}</h3>
         <p class="mono mut">{{ t(`Posts públicos do Instagram, incorporados pelo player oficial a partir de links curados. Sem raspagem.`) }}</p>
@@ -290,7 +290,7 @@ const agents = computed<any[]>(() => placesLoaded.value
 const { data: canais } = await useFetch<any>(`${base0}data/canais.json`, { server: false, default: () => ({ items: [] }) })
 const ctipo = ref('')
 const canaisShown = computed(() => (canais.value?.items ?? []).filter((c: any) => !ctipo.value || c.tipo === ctipo.value))
-const q = ref(''); const kind = ref(''); const limit = ref(40)
+const q = ref(''); const kind = ref(''); const limit = ref(12)
 const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
 const filtered = computed(() => agents.value.filter((a) => (!kind.value || a[5] === kind.value) && (!q.value || a[2].toLowerCase().includes(q.value.toLowerCase()))))
 const shown = computed(() => filtered.value.slice(0, limit.value))
@@ -456,8 +456,11 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .ms-map.fsx { position:fixed; inset:0; z-index:200; height:100svh !important; border-radius:0; border:0 }
 .ms-map:fullscreen { height:100svh !important; border-radius:0; border:0; background:var(--bg) }
 @media (max-width:900px) { .ms-split { grid-template-columns:1fr; min-height:0; align-items:start } .mapsec .ms-map { height:72svh } .ms-text { max-width:none } }
-.st-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:2rem; border-top:1px solid var(--ink); padding-top:1.5rem }
-.st-grid b { display:block; font-weight:400; font-size:clamp(4.5rem,11vw,10rem); line-height:.85; color:var(--acc) } .st-grid span { display:block; margin-top:.8rem; max-width:20ch }
+.st-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:clamp(.8rem,2vw,1.4rem); padding-top:1rem }
+.st-grid > div { position:relative; overflow:hidden; padding:clamp(1.2rem,2.4vw,2rem); border-radius:28px; border:1px solid color-mix(in srgb, var(--ink) 16%, transparent); background:color-mix(in srgb, var(--surface) 78%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 10px 30px color-mix(in srgb, var(--ink) 8%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 40%, transparent); transition:transform .3s, border-color .3s }
+.st-grid > div::before { content:''; position:absolute; left:clamp(1.2rem,2.4vw,2rem); top:0; width:44px; height:4px; border-radius:0 0 4px 4px; background:var(--acc) }
+.st-grid > div:hover { transform:translateY(-3px); border-color:var(--acc) }
+.st-grid b { display:block; font-weight:400; font-size:clamp(3.6rem,7.5vw,6.6rem); line-height:.9; color:var(--acc); font-variant-numeric:tabular-nums; margin-top:.5rem } .st-grid span { display:block; margin-top:.8rem; max-width:20ch }
 .d-wrap { display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(1.5rem,4vw,4rem); align-items:start }
 .d-fig { margin:0; position:sticky; top:calc(var(--hdr, 72px) + 1.5rem) } .d-frame { overflow:hidden; border-radius:var(--r); border:1px solid var(--hair) } .d-fig img { width:100%; height:auto; display:block; transform:scale(calc(1 + var(--di,0) * .05)); transform-origin:50% 60%; transition:transform 1.1s var(--ease) }
 .d-prog { display:flex; align-items:center; gap:.7rem; margin:.9rem 0 0; font-size:11px; letter-spacing:.1em } .d-prog b { font-weight:500; color:var(--acc-t) } .d-bar { flex:1; height:2px; background:var(--hair); overflow:hidden } .d-bar i { display:block; height:100%; background:var(--acc); transform-origin:left; transition:transform .6s var(--ease) }

@@ -16,7 +16,7 @@ const en = computed(() => locale.value === 'en')
 
 <style scoped>
 .dhc { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.6rem; max-width:62rem }
-.dhc-i { display:flex; flex-direction:column; gap:.3rem; padding:.9rem 1.1rem; min-width:14rem; background:rgba(8,7,5,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.28); border-left:4px solid #e0a526; color:#fff; text-decoration:none; transition:transform .2s, background .2s }
+.dhc-i { display:flex; flex-direction:column; gap:.3rem; padding:.9rem 1.2rem; min-width:14rem; border-radius:20px; background:rgba(8,7,5,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.28); border-left:4px solid #e0a526; color:#fff; text-decoration:none; transition:transform .2s, background .2s }
 .dhc-i.l2 { border-left-color:#ff4b1f }
 .dhc-i:hover { transform:translateY(-2px); background:rgba(8,7,5,.88) }
 .dhc-s { display:inline-flex; align-items:center; gap:.45rem; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#f3c158 }

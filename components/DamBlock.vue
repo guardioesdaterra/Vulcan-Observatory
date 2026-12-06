@@ -54,19 +54,11 @@
         <blockquote v-for="q in DAM_QUOTES" :key="q.t"><p class="display">“{{ en ? q.en : q.pt }}”</p><footer class="mono">PRATA ATIVA · {{ q.t }}</footer></blockquote>
       </div>
     </section>
-
-    <section class="sec dm-sec dm-gap">
-      <div class="chap mono"><b>09.{{ DAM_GROUPS.length + 2 }}</b><i /><span>{{ t(`Limites desta página`) }}</span></div>
-      <h3 class="display dm-h">{{ t(`O que ainda não dá para afirmar`) }}</h3>
-      <ul class="dm-gaps"><li v-for="g in DAM_GAPS" :key="g.pt">{{ en ? g.en : g.pt }}</li></ul>
-      <p class="mono dm-note">{{ t(`Para o dado ao vivo, use o SIGBM Público da ANM e os avisos da Defesa Civil (199).`) }}</p>
-      <p class="dm-links"><a class="btn" href="https://app.anm.gov.br/SIGBM/Publico" target="_blank" rel="noopener">SIGBM Público</a><a class="btn" href="https://www.dme-pc.com.br/noticias/dados-reservatorios/" target="_blank" rel="noopener">{{ t(`Níveis das represas`) }}</a></p>
-    </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { DAM_STATS, DAM_GROUPS, DAM_QUOTES, DAM_GAPS, DAM_BOARD, DAM_SPLIT, DAM_TIMELINE } from '~/content/dam'
+import { DAM_STATS, DAM_GROUPS, DAM_QUOTES, DAM_BOARD, DAM_SPLIT, DAM_TIMELINE } from '~/content/dam'
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const M = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
@@ -102,8 +94,6 @@ const fmt = (d: string) => {
 .dm-q blockquote { margin:0; border-left:2px solid var(--acc); padding-left:1.5rem }
 .dm-q p { font-size:clamp(1.6rem,3vw,2.6rem); line-height:1.05; margin:0 0 1rem }
 .dm-q footer { color:var(--mut) }
-.dm-gaps { list-style:none; margin:0 0 2rem; padding:0; border-top:1px solid var(--hair); max-width:70ch }
-.dm-gaps li { padding:1rem 0; border-bottom:1px solid var(--hair); line-height:1.5; font-size:1.05rem }
 .dm-links { display:flex; flex-wrap:wrap; gap:.8rem; margin:1.5rem 0 0 }
 .dm .btn { color:#efeae2; border-color:rgba(239,234,226,.5); min-height:44px }
 .dm .btn:hover { background:#efeae2; color:#0b0a08 }
@@ -114,8 +104,8 @@ const fmt = (d: string) => {
 }
 
 .dm-h-top { margin-bottom:1.6rem }
-.dm-board { list-style:none; margin:0 0 2rem; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--hair); border:1px solid var(--hair) }
-.dm-board li { background:#0b0a08; padding:1.4rem 1.3rem; display:flex; flex-direction:column; gap:.55rem; position:relative }
+.dm-board { list-style:none; margin:0 0 2rem; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem }
+.dm-board li { background:#14120f; border:1px solid var(--hair); border-radius:22px; overflow:hidden; padding:1.5rem 1.4rem; display:flex; flex-direction:column; gap:.55rem; position:relative }
 .dm-board li::before { content:''; position:absolute; left:0; top:0; right:0; height:4px; background:#e0a526 }
 .dm-board li.l2::before { background:#ff4b1f }
 .dm-chip { display:inline-flex; align-items:center; gap:.5rem; align-self:flex-start; padding:.3rem .7rem; border:1px solid #e0a526; border-radius:99px; color:#f3c158; font-size:11px; letter-spacing:.1em; text-transform:uppercase }

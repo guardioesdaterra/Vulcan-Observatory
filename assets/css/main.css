@@ -157,3 +157,20 @@ html .hdr, html.over-foot .hdr:not(.open), html .hdr.solid:not(.open) { mix-blen
 /* header: current page keeps its underline */
 .hdr .nav a[aria-current=page]::after { transform:scaleX(1); transform-origin:left }
 .hdr .nav a[aria-current=page]:not(.orig) { color:var(--acc-t) }
+
+/* header logo: volcano mark left of the label */
+.hdr .logo { gap:.55rem }
+.logo-v { flex:none; display:block } .logo-v .lava { stroke:var(--acc) }
+.hdr .logo:hover .logo-v { transform:translateY(-1px) } .logo-v { transition:transform .3s }
+
+/* Light mode header: real glass. Translucent warm tint, strong blur and saturation, bright inner edge, soft shadow. Dark mode unchanged. */
+html.light .hdr, html:not(.dark) .hdr { --gl-bg:rgba(255,251,244,.38); --gl-br:rgba(255,255,255,.62) }
+html.light .hdr .logo, html.light .hdr .nav, html.light .hdr .burger, html:not(.dark) .hdr .logo, html:not(.dark) .hdr .nav, html:not(.dark) .hdr .burger {
+  background:linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,250,240,.46)); border-color:rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(22px) saturate(1.9) brightness(1.04); backdrop-filter:blur(22px) saturate(1.9) brightness(1.04);
+  box-shadow:0 8px 30px rgba(20,14,6,.22), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.25) }
+html.light .hdr .tsw, html:not(.dark) .hdr .tsw { background:rgba(255,255,255,.34); border-color:rgba(14,14,12,.22) }
+html.light .hdr .orig, html:not(.dark) .hdr .orig { background:rgba(255,255,255,.3) }
+
+.hdr .logo span { white-space:nowrap }
+@media (max-width:430px) { .hdr .logo { padding-inline:.8rem; gap:.45rem; font-size:11px; letter-spacing:.07em } .logo-v { width:20px; height:20px } }

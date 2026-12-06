@@ -1,6 +1,6 @@
 <template>
   <header class="hdr" :class="{ open, solid }">
-    <NuxtLink to="/" class="logo" data-cursor="início">{{ t('Observatório do Vulcão') }}</NuxtLink>
+    <NuxtLink to="/" class="logo" data-cursor="início"><svg class="logo-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 21h19" /><path d="M4.6 21 9.4 9.2h5.2L19.4 21" /><path d="M9.4 9.2c1.1 1 4.1 1 5.2 0" /><path class="lava" d="M12 11.6v3.1m-1.9 1.2 1.9 1.6 1.9-1.6" /><path d="M11 6.6c-1.3-.9-1.2-2.4.1-3 .2 1.2 1.5 1.1 1.9 2.3.3 1-.4 1.5-.9 1.8" /></svg><span>{{ t('Observatório do Vulcão') }}</span></NuxtLink>
     <button type="button" class="burger" :aria-expanded="open" aria-controls="site-nav" @click="open = !open">{{ open ? t('Fechar') : t('Menu') }}</button>
     <nav id="site-nav" class="nav mono" @click="onNav">
       <NuxtLink to="/">{{ t('Início') }}</NuxtLink><NuxtLink to="/mapa">{{ t('Mapa') }}</NuxtLink><NuxtLink to="/explorar">{{ t('Explorar') }}</NuxtLink><NuxtLink to="/fontes">{{ t('Fontes') }}</NuxtLink><NuxtLink to="/sobre">{{ t('Sobre') }}</NuxtLink>

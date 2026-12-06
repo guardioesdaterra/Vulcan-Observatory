@@ -63,12 +63,6 @@ export const DAM_QUOTES = [
   { pt: 'a zona de autossalvamento requer uma atenção principalmente em caso de rompimento dessa barragem', en: 'the self-rescue zone requires attention, mainly if this dam fails', t: '15:23' },
 ]
 
-export const DAM_GAPS = [
-  { pt: 'Nível d\'água atual da Barragem de Rejeitos da INB: não encontramos dado público.', en: 'Current water level of the INB tailings dam: no public data found.' },
-  { pt: 'Qual sub-bacia recebe a drenagem da Barragem de Rejeitos: as fontes acima não dizem.', en: 'Which sub-basin receives the tailings dam drainage: the sources above do not say.' },
-  { pt: 'Alcance fora da bacia do Rio Pardo e do Rio Grande: nenhuma fonte consultada afirma.', en: 'Reach beyond the Rio Pardo and Rio Grande basins: no consulted source states it.' },
-]
-
 // Quick read at the top of the section: structure, status, who says so. Only what the ANM bulletin and the Prefeitura letter state.
 export const DAM_BOARD = [
   { name: 'Barragem de Rejeitos (BAR)', nameEn: 'Tailings dam (BAR)', where: 'INB Caldas', whereEn: 'INB Caldas', st: 'Alerta', stEn: 'Alert', lvl: 1, src: 'ANM, boletim nov/2026', url: BOL('novembro'), d: '2026-12-02' },
