@@ -9,7 +9,7 @@ const jwk = { ...(await crypto.subtle.exportKey('jwk', kp.publicKey)), kid: 'k1'
 const b64u = (b) => Buffer.from(b).toString('base64url');
 async function mk(email) { const h = b64u(JSON.stringify({ alg: 'RS256', kid: 'k1' })), pl = b64u(JSON.stringify({ iss: 'https://accounts.google.com', aud: 'cid', email, email_verified: true, exp: Math.floor(Date.now() / 1000) + 600 })); return h + '.' + pl + '.' + b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', kp.privateKey, new TextEncoder().encode(h + '.' + pl))); }
 const places = new Map(); const calls = []; let ts_ok = true;
-const hero = new Map();
+const hero = new Map(); const heroImgs = new Map(); const stored = new Set();
 const rows = () => [...places.values()];
 globalThis.fetch = async (u, init = {}) => {
   u = String(u); const method = init.method || 'GET'; const body = init.body && typeof init.body === 'string' && init.body.startsWith('[') || init.body && init.body.startsWith?.('{') ? JSON.parse(init.body) : null;
@@ -18,7 +18,17 @@ globalThis.fetch = async (u, init = {}) => {
   calls.push(method + ' ' + u.replace('https://sb.test/rest/v1/', ''));
   const j = (x, s = 200, h = {}) => new Response(JSON.stringify(x), { status: s, headers: h });
   if (u.includes('/vulcan_places_public')) return j(rows().filter((r) => r.status === 'approved'));
+  if (u.includes('/storage/v1/object/vulcan-hero/')) { if (method === 'POST') stored.add(u); if (method === 'DELETE') stored.delete(u); return j({ Key: 'k' }); }
+  if (u.includes('/vulcan_hero_images')) {
+    const iid = (u.match(/id=eq\.(up-[a-z0-9]+)/) || [])[1];
+    if (method === 'POST') { heroImgs.set(body[0].id, body[0]); return j([body[0]], 201); }
+    if (method === 'DELETE') { heroImgs.delete(iid); return j([]); }
+    if (method === 'PATCH') { Object.assign(heroImgs.get(iid), body); return j([heroImgs.get(iid)]); }
+    return j(iid ? [heroImgs.get(iid)].filter(Boolean) : [...heroImgs.values()]);
+  }
   if (u.includes('/vulcan_hero_slides')) {
+    if (method === 'GET' && u.includes('img=eq.')) { const im = (u.match(/img=eq\.(up-[a-z0-9]+)/) || [])[1]; return j([...hero.values()].filter((x) => x.img === im)); }
+    if (method === 'GET' && u.includes('img=like')) return j([...hero.values()].filter((x) => /^up-/.test(x.img || '')));
     if (method === 'POST') { hero.set(body[0].id, body[0]); return j([body[0]], 201); }
     if (method === 'DELETE') { hero.delete((u.match(/id=eq\.([a-z0-9-]+)/) || [])[1]); return j([]); }
     return j([...hero.values()]);
@@ -66,6 +76,21 @@ const eg = { id: crypto.randomUUID(), kind: 'agente_cultural', name: 'Imp', stat
 r = await call(`/api/admin/places/${eg.id}/review`, 'POST', {}, cookie); t('review of imported EG row does not mirror', (await r.json()).mirror === 'not_mirrored');
 r = await call('/api/admin/places/not-a-uuid/approve', 'POST', {}, cookie); t('bad id rejected', r.status === 404 || r.status === 400);
 const nonadmin = await call('/api/auth/session', 'POST', { credential: await mk('rando@example.org') }); t('stranger not allowed', nonadmin.status === 403);
+{
+  const png = new Uint8Array(3000); png.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const up = (bytes, extra = {}) => { const f = new FormData(); f.set('file', new Blob([bytes], { type: 'image/png' }), 'a.png'); f.set('width', '1600'); f.set('height', '1000'); for (const [k, v] of Object.entries(extra)) f.set(k, v); return handleApi(new Request(O + '/api/admin/hero-images', { method: 'POST', headers: { origin: O, cookie }, body: f }), env); };
+  t('anonymous cannot upload hero image', (await handleApi(new Request(O + '/api/admin/hero-images', { method: 'POST', headers: { origin: O }, body: new FormData() }), env)).status === 401);
+  t('non-image bytes rejected', (await up(new Uint8Array(3000).fill(65))).status === 415);
+  t('oversize rejected', (await up(new Uint8Array(1600000))).status === 413);
+  r = await up(png, { credit: 'Foto: Ana', alt_pt: 'Nascente' }); const ui = (await r.json()).image;
+  t('admin uploads image: stored + row + audited', r.status === 201 && /^up-/.test(ui.id) && stored.size === 1 && heroImgs.size === 1 && heroImgs.get(ui.id).credit === 'Foto: Ana');
+  r = await call('/api/admin/hero/agua', 'PUT', { img: 'up-zzzzzzzz', to_url: '#x' }, cookie); t('slide cannot point to unknown upload', r.status === 400);
+  r = await call('/api/admin/hero/agua', 'PUT', { img: ui.id, to_url: '#x' }, cookie); t('slide can use upload', r.status === 200);
+  r = await call('/api/hero'); t('public hero lists upload urls', (await r.json()).images.length === 1);
+  r = await call('/api/admin/hero-images/' + ui.id, 'DELETE', undefined, cookie); t('delete blocked while in use', r.status === 409 && heroImgs.size === 1 && stored.size === 1);
+  await call('/api/admin/hero/agua/reset', 'POST', {}, cookie);
+  r = await call('/api/admin/hero-images/' + ui.id, 'DELETE', undefined, cookie); t('delete unused removes file and row', r.status === 200 && heroImgs.size === 0 && stored.size === 0);
+}
 delete env.SUPABASE_SERVICE_KEY; t('503 when supabase not configured', (await call('/api/places')).status === 503);
 // Cross-origin front (GitHub Pages): bearer token instead of cookie, strict origin allowlist.
 const X = (path, method = 'GET', body, headers = {}, origin = 'https://site.test') => handleApi(new Request('https://api.test' + path, { method, headers: { origin, 'content-type': 'application/json', 'cf-connecting-ip': '2.2.2.2', ...headers }, body: body ? JSON.stringify(body) : undefined }), env);
@@ -77,4 +102,5 @@ r = await X('/api/admin/allowlist'); t('no token, no admin', r.status === 401);
 r = await X('/api/admin/allowlist', 'GET', undefined, { authorization: 'Bearer ' + xj.token.slice(0, -2) + 'xx' }); t('tampered token rejected', r.status === 401);
 r = await X('/api/admin/allowlist', 'GET', undefined, { authorization: 'Bearer ' + xj.token }, 'https://evil.test'); t('evil origin gets no CORS headers', !r.headers.get('access-control-allow-origin'));
 r = await X('/api/auth/session', 'POST', { credential: await mk('boss@example.org') }, {}, 'https://evil.test'); t('login from non-allowlisted origin refused', r.status === 403);
+
 console.log(fails ? `${fails} FAILED` : 'ALL PASS'); process.exit(fails ? 1 : 0);

@@ -15,7 +15,7 @@ export async function vulcanApi<T>(path: string, opts: any = {}): Promise<T> {
   const base = vulcanBase()
   let tok: string | null = null
   try { tok = base ? sessionStorage.getItem(TOK) : null } catch { /* private mode */ }
-  const r = await $fetch<T>(`${base}/api${path}`, { credentials: base ? 'omit' : 'include', ...opts, headers: { 'content-type': 'application/json', ...(tok ? { authorization: `Bearer ${tok}` } : {}), ...(opts.headers || {}) } })
+  const r = await $fetch<T>(`${base}/api${path}`, { credentials: base ? 'omit' : 'include', ...opts, headers: { ...(opts.body instanceof FormData ? {} : { 'content-type': 'application/json' }), ...(tok ? { authorization: `Bearer ${tok}` } : {}), ...(opts.headers || {}) } })
   return r
 }
 

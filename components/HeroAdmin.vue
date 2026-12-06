@@ -86,8 +86,26 @@
               </section>
               <section class="sec"><h4 class="sh mono"><b>3</b>{{ t('Imagem de fundo') }}</h4>
                 <div class="pick" role="radiogroup" :aria-label="t('Imagem de fundo')">
+                  <button type="button" class="pk add" :class="{ on: upOpen }" :aria-expanded="upOpen" @click="upOpen = !upOpen"><span class="pk-i plus">+</span><span class="mono">{{ t('Nova imagem') }}</span></button>
                   <button v-if="ed.def" type="button" role="radio" :aria-checked="!draft.img" class="pk" :class="{ on: !draft.img }" @click="draft.img = ''"><span class="pk-i" :style="{ backgroundImage: `url(${img(ed.def.img)})` }" /><span class="mono">{{ t('padrão') }}</span></button>
+                  <div v-for="u in uploads" :key="u.id" class="pkw">
+                    <button type="button" role="radio" :aria-checked="draft.img === u.id" class="pk" :class="{ on: draft.img === u.id }" :title="u.credit || ''" @click="draft.img = u.id"><span class="pk-i" :style="{ backgroundImage: `url(${u.url})` }" /><span class="mono">{{ t('enviada') }}</span></button>
+                    <button type="button" class="pk-x" :aria-label="t('Remover imagem')" :title="u.used_by?.length ? t('Em uso por um destaque') : t('Remover imagem')" @click="askDel(u)">×</button>
+                  </div>
                   <button v-for="n in IMGS" :key="n" type="button" role="radio" :aria-checked="draft.img === n" class="pk" :class="{ on: draft.img === n }" @click="draft.img = n"><span class="pk-i" :style="{ backgroundImage: `url(${img(n)})` }" /><span class="mono">{{ n }}</span></button>
+                </div>
+                <div v-if="delUp" class="updel" role="alertdialog"><p>{{ delUp.used_by?.length ? t('Esta imagem está em uso por um destaque. Troque a imagem dele antes de remover.') : t('Remover esta imagem enviada? O arquivo é apagado e a ação fica no registro.') }}</p>
+                  <div><button class="btn line sm" type="button" @click="delUp = null">{{ t('Voltar') }}</button> <button v-if="!delUp.used_by?.length" class="btn sm danger" type="button" :disabled="upBusy" @click="doDelUp">{{ t('Remover') }}</button></div></div>
+                <div v-if="upOpen" class="upbox">
+                  <label class="drop" :class="{ has: upPrev }"><input ref="upFile" type="file" accept="image/jpeg,image/png,image/webp" @change="onFile" /><img v-if="upPrev" :src="upPrev" alt="" /><span v-else class="mono">{{ t('Escolher arquivo (JPG, PNG ou WebP)') }}</span></label>
+                  <p v-if="upInfo" class="mono small mut">{{ upInfo }}</p>
+                  <label class="fld"><span class="lb">{{ t('Crédito (fotógrafo / fonte)') }}<em class="pill">{{ upCredit.length }}/160</em></span><input v-model="upCredit" maxlength="160" :placeholder="t('Ex.: Foto: Nome, CC BY')" /></label>
+                  <div class="cols">
+                    <label class="fld"><span class="lb">{{ t('Texto alternativo') }} · PT</span><input v-model="upAltPt" maxlength="200" /></label>
+                    <label class="fld"><span class="lb">{{ t('Texto alternativo') }} · EN</span><input v-model="upAltEn" maxlength="200" /></label>
+                  </div>
+                  <p v-if="upErr" class="mono small warn">{{ upErr }}</p>
+                  <div class="upact"><button class="btn line sm" type="button" @click="upReset(true)">{{ t('Cancelar') }}</button> <button class="btn sm" type="button" :disabled="!upBlob || upBusy" @click="doUpload">{{ upBusy ? t('Enviando…') : t('Enviar e usar') }}</button></div>
                 </div>
               </section>
               <section class="sec"><h4 class="sh mono"><b>4</b>{{ t('Publicação') }}</h4>
@@ -117,6 +135,7 @@
 </template>
 
 <script setup lang="ts">
+import type { HeroUp } from '~/composables/useImg'
 import { HERO_DEFAULTS, HERO_IMAGES, heroEn, type HeroDef, type HeroRow } from '~/content/hero-defaults'
 const { t } = useLocale()
 const img = useImg()
@@ -143,6 +162,7 @@ const ph = (e: Entry, k: string, L: 'pt' | 'en') => (e.def ? effOf(e, blank(), k
 const imgOf = (e: Entry) => e.f.img || e.def?.img || 'sc-03'
 
 async function load() {
+  loadUploads()
   try {
     const r = await vulcanApi<{ slides: HeroRow[] }>('/admin/hero'); const by = new Map(r.slides.map((x) => [x.id, x]))
     const list: Entry[] = HERO_DEFAULTS.map((d, idx) => ({ id: d.id, idx, def: d, f: by.has(d.id) ? fromRow(by.get(d.id)!) : blank(), saved: by.has(d.id) }))
@@ -152,6 +172,57 @@ async function load() {
 }
 const body = (f: Form) => ({ ...f, position: f.position === null || f.position === '' ? null : Number(f.position) })
 async function put(e: Entry, f: Form) { await vulcanApi('/admin/hero/' + e.id, { method: 'PUT', body: body(f) }); e.f = { ...f }; e.saved = true }
+
+// ---- uploaded images (Supabase Storage via the Worker): list, upload (resized in the browser), remove
+type Up = HeroUp & { bytes?: number; used_by?: string[] }
+const uploads = ref<Up[]>([]), upOpen = ref(false), upBusy = ref(false), upErr = ref(''), upInfo = ref(''), upPrev = ref('')
+const upCredit = ref(''), upAltPt = ref(''), upAltEn = ref(''), upFile = ref<HTMLInputElement>(), delUp = ref<Up | null>(null)
+const upShared = useHeroUploads()
+let upBlob: Blob | null = null, upW = 0, upH = 0
+const syncShared = () => { upShared.value = Object.fromEntries(uploads.value.map((u) => [u.id, u])) }
+async function loadUploads() { try { uploads.value = (await vulcanApi<{ images: Up[] }>('/admin/hero-images')).images || []; syncShared() } catch { /* offline or older Worker: built-ins only */ } }
+function upReset(close = false) { upBlob = null; upW = upH = 0; if (upPrev.value) URL.revokeObjectURL(upPrev.value); upPrev.value = ''; upInfo.value = upErr.value = ''; upCredit.value = upAltPt.value = upAltEn.value = ''; if (upFile.value) upFile.value.value = ''; if (close) upOpen.value = false }
+async function shrink(file: File): Promise<{ blob: Blob; w: number; h: number }> {
+  const bmp = await createImageBitmap(file); const k = Math.min(1, 1920 / Math.max(bmp.width, bmp.height))
+  const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k), c = document.createElement('canvas'); c.width = w; c.height = h
+  c.getContext('2d')!.drawImage(bmp, 0, 0, w, h)
+  for (const q of [0.85, 0.78, 0.7, 0.6, 0.5]) {
+    const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/webp', q))
+    if (blob && blob.type === 'image/webp' && blob.size <= 1400000) return { blob, w, h }
+  }
+  throw new Error('too_big')
+}
+async function onFile(ev: Event) {
+  const f = (ev.target as HTMLInputElement).files?.[0]; upErr.value = upInfo.value = ''; upBlob = null
+  if (!f) return
+  if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { upErr.value = t('Use JPG, PNG ou WebP.'); return }
+  if (f.size > 20_000_000) { upErr.value = t('Arquivo grande demais (máx. 20 MB).'); return }
+  try {
+    const r = await shrink(f); upBlob = r.blob; upW = r.w; upH = r.h
+    if (upPrev.value) URL.revokeObjectURL(upPrev.value); upPrev.value = URL.createObjectURL(r.blob)
+    upInfo.value = `${r.w}×${r.h} · ${Math.round(r.blob.size / 1024)} KB · WebP` + (r.w < 1200 ? ' · ' + t('resolução baixa para o hero') : '')
+    if (r.w < 400 || r.h < 300) { upErr.value = t('Imagem pequena demais (mín. 400×300).'); upBlob = null }
+  } catch { upErr.value = t('Não foi possível ler ou reduzir esta imagem.') }
+}
+async function doUpload() {
+  if (!upBlob) return
+  upBusy.value = true; upErr.value = ''
+  const f = new FormData(); f.set('file', new File([upBlob], 'hero.webp', { type: 'image/webp' })); f.set('width', String(upW)); f.set('height', String(upH))
+  f.set('credit', upCredit.value); f.set('alt_pt', upAltPt.value); f.set('alt_en', upAltEn.value)
+  try {
+    const r = await vulcanApi<{ image: Up }>('/admin/hero-images', { method: 'POST', body: f })
+    uploads.value = [r.image, ...uploads.value]; syncShared(); draft.img = r.image.id; upReset(true); say(t('Imagem enviada e selecionada. Salve o destaque para publicar.'))
+  } catch (e: any) { const c = e?.response?._data?.error; upErr.value = c === 'bad_type' ? t('Use JPG, PNG ou WebP.') : c === 'too_large' ? t('Imagem grande demais depois de reduzida.') : t('Não foi possível enviar a imagem.') }
+  upBusy.value = false
+}
+const askDel = (u: Up) => { delUp.value = u }
+async function doDelUp() {
+  const u = delUp.value; if (!u) return
+  upBusy.value = true
+  try { await vulcanApi('/admin/hero-images/' + u.id, { method: 'DELETE' }); uploads.value = uploads.value.filter((x) => x.id !== u.id); syncShared(); if (draft.img === u.id) draft.img = ''; delUp.value = null; say(t('Imagem removida.')) }
+  catch (e: any) { if (e?.response?.status === 409) { u.used_by = e.response._data?.used_by || ['?']; say(t('Imagem em uso por um destaque.')) } else say(t('Não foi possível remover.')) }
+  upBusy.value = false
+}
 
 // ---- order: drag, arrows, and the order number
 const dragId = ref(''), overId = ref('')
@@ -300,6 +371,15 @@ onBeforeUnmount(() => { removeEventListener('beforeunload', warnUnload); documen
 .pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr)); gap: .6rem }
 .pk { position: relative; display: grid; gap: .3rem; padding: 4px; border: 2px solid transparent; border-radius: 16px; background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--mut); cursor: pointer; font-size: 10px; transition: border-color .15s, transform .15s } .pk:hover { transform: translateY(-2px) } .pk .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; padding-bottom: 2px }
 .pk-i { display: block; aspect-ratio: 4 / 3; border-radius: 12px; background: #222 center / cover } .pk.on { border-color: var(--acc); color: var(--ink); background: color-mix(in srgb, var(--acc) 14%, transparent) } .pk.on::after { content: '✓'; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--acc); color: #fff; font-size: 12px } .pk:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px }
+.pkw { position: relative } .pkw .pk { width: 100% }
+.pk-x { position: absolute; top: 8px; left: 8px; z-index: 2; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(8,7,5,.78); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; opacity: .92 } .pk-x:hover { background: var(--acc) } .pk-x:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px }
+.pk.add { border: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent); background: none } .pk.add.on, .pk.add:hover { border-color: var(--acc); color: var(--ink) }
+.pk-i.plus { display: grid; place-items: center; font: 300 2rem var(--sans); color: var(--acc-t); background: color-mix(in srgb, var(--acc) 10%, transparent) }
+.upbox { display: grid; gap: .9rem; padding: 1rem; border-radius: 16px; background: color-mix(in srgb, var(--ink) 5%, transparent); border: 1px dashed color-mix(in srgb, var(--acc) 55%, transparent) }
+.drop { display: grid; place-items: center; min-height: 120px; border-radius: 14px; border: 1.5px dashed color-mix(in srgb, var(--ink) 30%, transparent); cursor: pointer; overflow: hidden; text-align: center; padding: .6rem; font-size: 12px; color: var(--mut) } .drop:hover { border-color: var(--acc) } .drop input { position: absolute; width: 1px; height: 1px; opacity: 0 } .drop:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 22%, transparent) }
+.drop img { display: block; max-width: 100%; max-height: 220px; border-radius: 10px } .drop.has { padding: 0; border-style: solid }
+.upact { display: flex; gap: .5rem; justify-content: flex-end }
+.updel { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; padding: .8rem 1rem; border-radius: 14px; background: color-mix(in srgb, var(--acc) 12%, transparent); font-size: 13px } .updel p { margin: 0; flex: 1 1 14rem }
 .dr-f { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .9rem 1.4rem; border-top: 1px solid var(--hair); background: var(--bg) } .sp { flex: 1 } .dirty { color: var(--lava) }
 .danger { color: var(--lava); border-color: var(--lava) }
 .cf { position: absolute; inset: auto 1.4rem 5rem 1.4rem; background: var(--ink); color: var(--bg); padding: 1rem 1.2rem; border-radius: 12px; display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,.4) } .cf p { margin: 0 } .cf .btn.line { color: var(--bg); border-color: var(--bg) } .danger-s { background: var(--acc); border-color: var(--acc); color: #fff }
