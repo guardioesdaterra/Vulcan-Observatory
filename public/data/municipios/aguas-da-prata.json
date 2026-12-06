@@ -5,7 +5,7 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T19:32:18.562Z",
+ "generated_at": "2026-12-06T21:26:24.106Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:24:05.661Z",
@@ -890,6 +890,192 @@
     "note": "Texto traduzido e resumido do artigo. Cada item cita a página da revista."
    }
   },
+  "osmplaces": {
+   "fetched_at": "2026-12-06T21:26:24.106Z",
+   "see": [
+    {
+     "name": "Carro do seriado \"O Vigilante Rodoviário\"",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/4719734960",
+     "lat": -21.94893,
+     "lon": -46.7207054
+    },
+    {
+     "name": "Cristo Redentor de Águas da Prata",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/3980755524",
+     "lat": -21.9395093,
+     "lon": -46.7216007
+    },
+    {
+     "name": "Fontanário Prata",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/3980755525",
+     "lat": -21.9396173,
+     "lon": -46.7154913
+    },
+    {
+     "name": "Fonte Vilela",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/4156378416",
+     "lat": -21.9334788,
+     "lon": -46.7153654
+    },
+    {
+     "name": "Gruta",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/4709071193",
+     "lat": -21.9371859,
+     "lon": -46.7163336
+    },
+    {
+     "name": "Gruta Nossa Senhora das Lourdes",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/477582696",
+     "lat": -21.9372841,
+     "lon": -46.716429
+    },
+    {
+     "name": "Pico do Gavião",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/9470833031",
+     "lat": -22.0022015,
+     "lon": -46.6297882
+    },
+    {
+     "name": "Ponte de Pedra",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/14064657162",
+     "lat": -21.9968062,
+     "lon": -46.6356562
+    },
+    {
+     "name": "Placa do Camiho da fé",
+     "category": "memorial",
+     "url": "https://www.openstreetmap.org/node/9601419673",
+     "lat": -21.9374167,
+     "lon": -46.7155473
+    },
+    {
+     "name": "Placa do Caminho da Fè",
+     "category": "memorial",
+     "url": "https://www.openstreetmap.org/node/9561887691",
+     "lat": -21.9373714,
+     "lon": -46.7160929
+    },
+    {
+     "name": "Museu Boca do Leão",
+     "category": "museu",
+     "url": "https://www.openstreetmap.org/way/545374007",
+     "lat": -21.9464784,
+     "lon": -46.6830405
+    },
+    {
+     "name": "Museu da Revolução de 1932",
+     "category": "museu",
+     "url": "https://www.openstreetmap.org/node/9249266536",
+     "lat": -21.8941579,
+     "lon": -46.6981052
+    },
+    {
+     "name": "Pico do Gavião",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/536151078",
+     "lat": -22.0155101,
+     "lon": -46.6263065
+    },
+    {
+     "name": "Sobradinho",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/4890553997",
+     "lat": -21.9086686,
+     "lon": -46.6831827
+    }
+   ],
+   "stay": [
+    {
+     "name": "Camping e Pousada Paiol",
+     "category": "camping",
+     "url": "https://www.openstreetmap.org/way/1317731262",
+     "lat": -21.9303866,
+     "lon": -46.6975621
+    },
+    {
+     "name": "Hostel Gaia",
+     "category": "hostel",
+     "url": "https://www.openstreetmap.org/node/14070512407",
+     "lat": -21.9390988,
+     "lon": -46.7146722
+    },
+    {
+     "name": "Pousada Anjos do Caminho",
+     "category": "hostel",
+     "url": "https://www.openstreetmap.org/way/477584614",
+     "lat": -21.9365885,
+     "lon": -46.7164682
+    },
+    {
+     "name": "Grande Hotel Prata",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/477582711",
+     "lat": -21.9384815,
+     "lon": -46.7166252
+    },
+    {
+     "name": "Hotel Panorama",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/1546382907",
+     "lat": -21.9401507,
+     "lon": -46.7181499
+    },
+    {
+     "name": "Pousada casa do Fundador",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/13176313090",
+     "lat": -21.9347846,
+     "lon": -46.7180507
+    },
+    {
+     "name": "Pousada Casarão",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/9375457323",
+     "lat": -21.9404187,
+     "lon": -46.7146787
+    },
+    {
+     "name": "Pousada do Orlando",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/13176313091",
+     "lat": -21.9415204,
+     "lon": -46.7147464
+    },
+    {
+     "name": "Pousada Moreira Lima",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/11121587516",
+     "lat": -21.9364521,
+     "lon": -46.7165682
+    },
+    {
+     "name": "Pousada Refúgio do Peregrino",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/9375457322",
+     "lat": -21.9365972,
+     "lon": -46.7164544
+    },
+    {
+     "name": "Pousada Rural Águas da Prata",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/14070536426",
+     "lat": -21.9389262,
+     "lon": -46.6947464
+    }
+   ],
+   "source": "OpenStreetMap",
+   "license": "ODbL",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+  },
   "visit": {
    "fetched_at": "2026-12-06T19:24:05.661Z",
    "items": [
@@ -1009,49 +1195,58 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (all attempts failed)",
-   "kept_previous": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikisections",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
@@ -1065,21 +1260,22 @@
   },
   {
    "id": "osmplaces",
-   "ok": false,
-   "error": "osmplaces: overpass unavailable",
-   "kept_previous": false
+   "ok": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }
