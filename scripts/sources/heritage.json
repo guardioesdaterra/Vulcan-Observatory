@@ -1,0 +1,10 @@
+{
+  "note": "Heritage and tourism items read from primary pages (prefeitura, technical dossier) and checked on 2026-12-06. Each item keeps its source and date.",
+  "cities": {
+    "ibitiura-de-minas": [
+      { "title": "Inventário do Patrimônio Cultural 2025 concluído: Paisagem Cultural Cafeeira (Áreas 01 e 02), Cachoeirinha (complexo de cachoeiras) e Capelinha Branca (Capelinha de Santa Cruz, Sertãozinho)", "source": "Prefeitura Municipal de Ibitiúra de Minas, Secretaria de Cultura", "date": "2025-12-12", "url": "https://www.ibitiurademinas.mg.gov.br/noticia/2897/ibitiura-de-minas-conclui-inventario-do-patrimonio-cultural-e-destaca-bens-historicos-naturais-e-religiosos-do-municipio/", "kind": "inventário" },
+      { "title": "Divulgação da execução do Inventário do Patrimônio Cultural de Ibitiúra de Minas, 2023", "source": "Prefeitura Municipal de Ibitiúra de Minas", "date": "2023-06-30", "url": "https://www.ibitiurademinas.mg.gov.br/noticia/2374/divulgacao-da-execucao-do-inventario-do-patrimonio-cultural-de-ibitiura-de-minas-2023/", "kind": "inventário" },
+      { "title": "Quadro IIA: Inventário de Proteção do Patrimônio Cultural de Ibitiúra de Minas (dossiê técnico)", "source": "AME Cultura (assessoria técnica do inventário)", "date": null, "url": "https://cafe.amecultura.com.br/docs/ibitiura-dossie.pdf", "kind": "dossiê" }
+    ]
+  }
+}

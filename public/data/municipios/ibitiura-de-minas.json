@@ -5,7 +5,7 @@
  "ibge": 3129905,
  "lat": -22.0514,
  "lon": -46.4586,
- "generated_at": "2026-12-06T18:56:02.985Z",
+ "generated_at": "2026-12-06T19:01:41.556Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:23:16.188Z",
@@ -455,6 +455,33 @@
    "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
+  "heritage": {
+   "fetched_at": "2026-12-06T19:01:41.556Z",
+   "items": [
+    {
+     "title": "Inventário do Patrimônio Cultural 2025 concluído: Paisagem Cultural Cafeeira (Áreas 01 e 02), Cachoeirinha (complexo de cachoeiras) e Capelinha Branca (Capelinha de Santa Cruz, Sertãozinho)",
+     "source": "Prefeitura Municipal de Ibitiúra de Minas, Secretaria de Cultura",
+     "date": "2025-12-12",
+     "url": "https://www.ibitiurademinas.mg.gov.br/noticia/2897/ibitiura-de-minas-conclui-inventario-do-patrimonio-cultural-e-destaca-bens-historicos-naturais-e-religiosos-do-municipio/",
+     "kind": "inventário"
+    },
+    {
+     "title": "Divulgação da execução do Inventário do Patrimônio Cultural de Ibitiúra de Minas, 2023",
+     "source": "Prefeitura Municipal de Ibitiúra de Minas",
+     "date": "2023-06-30",
+     "url": "https://www.ibitiurademinas.mg.gov.br/noticia/2374/divulgacao-da-execucao-do-inventario-do-patrimonio-cultural-de-ibitiura-de-minas-2023/",
+     "kind": "inventário"
+    },
+    {
+     "title": "Quadro IIA: Inventário de Proteção do Patrimônio Cultural de Ibitiúra de Minas (dossiê técnico)",
+     "source": "AME Cultura (assessoria técnica do inventário)",
+     "date": null,
+     "url": "https://cafe.amecultura.com.br/docs/ibitiura-dossie.pdf",
+     "kind": "dossiê"
+    }
+   ],
+   "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
   "cnuc": {
    "fetched_at": "2026-12-06T18:46:06.528Z",
    "items": [],
@@ -582,6 +609,11 @@
   },
   {
    "id": "ibge",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "heritage",
    "ok": true
   },
   {

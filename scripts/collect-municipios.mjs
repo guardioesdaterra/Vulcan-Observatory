@@ -234,6 +234,10 @@ async function cnuc(c, ctx) {
     extra, source: `MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo ${ctx.cnuc.file} (CC BY)`, source_url: ctx.cnuc.url, list_url: 'https://dados.mma.gov.br/dataset/unidadesdeconservacao', total_in_cnuc: ctx.cnuc.items.length,
   }
 }
+function heritage(c) {
+  const items = JSON.parse(readFileSync('scripts/sources/heritage.json', 'utf8')).cities[c.slug] ?? []
+  return { items, note: 'Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data.' }
+}
 async function ibge(c) {
   const g = (u) => get(u)
   const [cs, est] = await Promise.all([g(`https://apisidra.ibge.gov.br/values/t/4714/n6/${c.ibge}/v/all/p/last`), g(`https://apisidra.ibge.gov.br/values/t/6579/n6/${c.ibge}/v/9324/p/last`).catch(() => null)])
@@ -261,7 +265,7 @@ if (ctx.places.length) writeFileSync(OUT + '/_places.json', JSON.stringify(ctx.p
 if (existsSync('public/data/entities.json')) ctx.entities = JSON.parse(readFileSync('public/data/entities.json', 'utf8')).entities
 for (const f of ['public/data/news.json', 'public/data/noticias.json']) if (existsSync(f)) { const j = JSON.parse(readFileSync(f, 'utf8')); ctx.news = j.items ?? j.entities ?? (Array.isArray(j) ? j : []); break }
 
-const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['ibge', ibge], ['cnuc', cnuc], ['news', news]]
+const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['ibge', ibge], ['heritage', heritage], ['cnuc', cnuc], ['news', news]]
 const index = { generated_at: now, cities: [] }
 let failed = 0
 for (const c of CITIES) {

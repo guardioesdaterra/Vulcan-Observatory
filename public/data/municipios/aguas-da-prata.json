@@ -5,7 +5,7 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T18:56:02.985Z",
+ "generated_at": "2026-12-06T19:01:41.556Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T18:21:34.730Z",
@@ -736,6 +736,11 @@
    "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
+  "heritage": {
+   "fetched_at": "2026-12-06T19:01:41.556Z",
+   "items": [],
+   "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
   "cnuc": {
    "fetched_at": "2026-12-06T18:46:06.528Z",
    "items": [
@@ -864,6 +869,11 @@
   },
   {
    "id": "ibge",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "heritage",
    "ok": true
   },
   {

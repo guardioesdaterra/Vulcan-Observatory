@@ -552,6 +552,7 @@ export const EN: Record<string, string> = {
  "nascentes mapeadas (posição aproximada)": "springs mapped (approximate position)",
  "Nenhuma nascente está mapeada no OpenStreetMap para este município.": "No spring is mapped in OpenStreetMap for this municipality.",
  "nascente": "spring",
+ "Patrimônio e lugares": "Heritage and places",
  "Sem coleta automática para esta Câmara. Use o site oficial.": "No automatic collection for this council. Use the official site.",
  "sem coleta automática: o site da Câmara não oferece feed nem API aberta": "no automatic collection: the council website offers no feed or open API",
  "matérias legislativas mais recentes (SAPL, API aberta da Câmara)": "most recent legislative items (SAPL, the council's open API)",

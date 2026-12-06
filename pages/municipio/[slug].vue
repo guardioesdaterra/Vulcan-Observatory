@@ -94,6 +94,13 @@
         <p class="mono mp-src">{{ t('Fonte') }}: {{ t('banco de lugares do Vulcan') }} · {{ t('coletado em') }} {{ d(B.culture?.fetched_at) }}</p>
         <ContributeBtn :city="cityKey" kind="agente_cultural" :note="'Agente ou espaço em ' + doc.name" :text="t('Contribuir')" sm />
 
+        <template v-if="B.heritage?.items?.length">
+          <h3 class="display mp-h3">{{ t('Patrimônio e lugares') }}</h3>
+          <MoreList tag="ul" :n="6" class="mp-list">
+            <li v-for="i in B.heritage.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.title }}</a><span class="mono mut">{{ i.source }}<template v-if="i.date"> · {{ d(i.date) }}</template></span></li>
+          </MoreList>
+          <p class="mono mp-src">{{ t('coletado em') }} {{ d(B.heritage.fetched_at) }}</p>
+        </template>
         <h3 class="display mp-h3" id="mp-pnab">{{ t('PNAB e instrumentos de cultura') }}</h3>
         <p class="mp-lede">{{ t('A PNAB (Política Nacional Aldir Blanc) repassa recursos federais à cultura local. Abaixo, os links oficiais e de imprensa levantados para a cidade e o que o IBGE registrou em 2021 sobre plano, fundo e conferência de cultura.') }}</p>
         <MoreList v-if="B.pnab?.links?.length" tag="ul" :n="6" class="mp-list">
