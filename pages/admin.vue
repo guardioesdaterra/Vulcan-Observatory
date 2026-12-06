@@ -1,6 +1,6 @@
 <template>
   <main class="adm">
-    <PageHead :kicker="t('Área restrita')" title="Admin" :lede="t('Entrada por Google, restrita a e-mails da lista de acesso gerida pelos administradores.')" />
+    <PageHead :kicker="t('Área restrita')" title="Admin" :lede="t('Entrada por Google aberta a qualquer conta; o painel é restrito a administradores e editores de perfis aprovados.')" />
 
     <!-- checking session / API down -->
     <section v-if="state === 'loading'" class="panel"><p class="mono mut">{{ t('Verificando sessão…') }}</p></section>
