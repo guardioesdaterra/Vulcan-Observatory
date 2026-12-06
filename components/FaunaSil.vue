@@ -1,5 +1,5 @@
 <template>
-  <span ref="root" class="fs" :class="[{ open, below, big }]" @pointerenter="hover($event, true)" @pointerleave="hover($event, false)" @keydown.esc="close">
+  <span ref="root" class="fs" :class="[{ open, below, big, frog }]" :style="{ '--hd': hopDelay }" @pointerenter="hover($event, true)" @pointerleave="hover($event, false)" @keydown.esc="close">
     <button type="button" class="fs-b" :aria-label="label" :aria-expanded="open" :aria-controls="uid" @click.stop="toggle" @focus="show">
       <span class="fs-i" :style="mask" aria-hidden="true" />
     </button>
@@ -23,6 +23,9 @@ const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const a = computed(() => FAUNA[props.id])
 const mascot = computed(() => props.id === 'lobo')
+const frog = props.id === 'perereca' || props.id === 'scinax'
+// Stagger: each frog silhouette gets its own start offset and period, from its id and its place on the page.
+const hopDelay = (-((props.id.length * 1.7 + (useId().length % 7) * 0.9) % 5)).toFixed(2) + 's'
 const base = useRuntimeConfig().app.baseURL
 const uid = 'fs-' + props.id + '-' + useId()
 const mask = computed(() => { const u = `url(${base}fauna/${a.value?.file})`; return { maskImage: u, WebkitMaskImage: u } })
@@ -65,5 +68,18 @@ onBeforeUnmount(() => document.removeEventListener('click', outside))
 .fs-s { font-size:13px; color:var(--mut) }
 .fs-t { display:block } .fs-t u { text-decoration:none; font-weight:600; margin-right:.3rem }
 .fs-m { font-size:11.5px; color:var(--mut) } .fs-m a { color:inherit; text-decoration:underline }
-@media (prefers-reduced-motion: reduce) { .fs-i { transition:none } .fs.open .fs-i, .fs-b:hover .fs-i { transform:none } }
+/* Frogs hop in place: crouch, spring up stretched, land squashed, settle, then rest. Transform only, always back to the same spot. */
+.fs.frog .fs-i { transform-origin:50% 100%; animation:fs-hop 5s cubic-bezier(.3,.1,.3,1) var(--hd, 0s) infinite; will-change:transform }
+.fs.frog.open .fs-i, .fs.frog .fs-b:hover .fs-i { animation:none; transform:none }
+@keyframes fs-hop {
+  0%, 62%, 100% { transform:translateY(0) scale(1, 1) }
+  66% { transform:translateY(0) scale(1.14, .8) }
+  72% { transform:translateY(-22px) scale(.88, 1.2) }
+  78% { transform:translateY(-30px) scale(.92, 1.08) }
+  84% { transform:translateY(0) scale(1.16, .78) }
+  88% { transform:translateY(-7px) scale(.96, 1.06) }
+  92% { transform:translateY(0) scale(1.05, .94) }
+  96% { transform:translateY(0) scale(.99, 1.01) }
+}
+@media (prefers-reduced-motion: reduce) { .fs.frog .fs-i { animation:none } .fs-i { transition:none } .fs.open .fs-i, .fs-b:hover .fs-i { transform:none } }
 </style>
