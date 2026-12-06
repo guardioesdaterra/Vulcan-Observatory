@@ -12,7 +12,7 @@ import { plain } from './suggest-core.mjs';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const SLUG = /^[a-z0-9-]{1,80}$/;
 const esc = (s) => encodeURIComponent(String(s));
-const PUB_COLS = 'id,slug,display_name,bio_pt,bio_en,photo,roles,city,links,sources,featured_rank,updated_at';
+const PUB_COLS = 'id,slug,display_name,bio_pt,bio_en,photo,roles,city,links,sources,projects,featured_rank,updated_at';
 const MAX_PENDING = 100;
 
 export const cleanText = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : '');
@@ -21,6 +21,11 @@ export const slugify = (v) => String(v || '').normalize('NFD').replace(/[\u0300-
 const cleanRoles = (v) => (Array.isArray(v) ? v.map((x) => cleanText(x, 40)).filter(Boolean).slice(0, 12) : []);
 export const cleanLinks = (v) => (Array.isArray(v) ? v.slice(0, 12).map((l) => ({ label: cleanText(l && l.label, 80), url: String((l && l.url) || '') }))
   .filter((l) => /^https:\/\//.test(l.url)).map((l) => ({ label: l.label || l.url.replace(/^https:\/\//, '').slice(0, 60), url: l.url.slice(0, 500) })) : []);
+const cleanProjects = (v) => (Array.isArray(v) ? v.slice(0, 30).map((pr) => ({
+  name: cleanText(pr && pr.name, 160),
+  role: cleanText(pr && pr.role, 80) || null,
+  source: (() => { const u = String((pr && pr.source) || ''); return /^https:\/\//.test(u) ? u.slice(0, 400) : (cleanText(pr && pr.source, 160) || null); })(),
+})).filter((pr) => pr.name) : []);
 const cleanSources = (v) => (Array.isArray(v) ? v.slice(0, 20).map((s) => ({
   system: cleanText(s && (s.system || s.name), 80), external_id: cleanText(s && s.external_id, 120),
   url: /^https:\/\//.test(String((s && s.url) || '')) ? String(s.url).slice(0, 500) : '',
@@ -149,6 +154,7 @@ export async function peopleAdmin(c) {
       city: b.city !== undefined ? cleanText(b.city, 120) || null : before?.city ?? null,
       links: b.links !== undefined ? cleanLinks(b.links) : before?.links ?? [],
       sources: b.sources !== undefined ? cleanSources(b.sources) : before?.sources ?? [],
+      projects: b.projects !== undefined ? cleanProjects(b.projects) : before?.projects ?? [],
       status: st, origin: before ? before.origin : 'admin',
       claimed_by: b.claimed_by !== undefined ? (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(b.claimed_by)) ? String(b.claimed_by).toLowerCase().slice(0, 200) : null) : before?.claimed_by ?? null,
       review_note: b.review_note !== undefined ? cleanText(b.review_note, 500) || null : before?.review_note ?? null,

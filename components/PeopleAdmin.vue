@@ -19,12 +19,13 @@
           <p v-if="p.contact" class="mono small">{{ t('Contato (privado)') }}: {{ p.contact }}</p>
           <label class="claim mono"><span>{{ t('E-mail do dono (Google)') }}</span><input v-model.trim="claim[p.id]" type="email" placeholder="nome@gmail.com" /></label>
           <label class="claim mono"><span>{{ t('Destaque (ordem)') }}</span><input v-model="rank[p.id]" type="number" min="0" step="1" placeholder="—" /></label>
+          <label class="claim mono proj"><span>{{ t('Projetos (JSON: [{name, role, source}])') }}</span><textarea v-model="proj[p.id]" rows="2" spellcheck="false"></textarea></label>
         </div>
         <div class="acts">
           <button v-if="st !== 'approved'" type="button" class="btn sm" :disabled="busy === p.id" @click="save(p, 'approved')">{{ t('Aprovar') }}</button>
           <button v-if="st === 'pending'" type="button" class="btn line sm" :disabled="busy === p.id" @click="save(p, 'rejected')">{{ t('Rejeitar') }}</button>
           <button v-if="st === 'approved'" type="button" class="btn line sm" :disabled="busy === p.id" @click="save(p, 'hidden')">{{ t('Ocultar') }}</button>
-          <button type="button" class="btn line sm" :disabled="busy === p.id || !(claim[p.id] || '').includes('@')" @click="save(p, undefined)">{{ t('Salvar responsável') }}</button>
+          <button type="button" class="btn line sm" :disabled="busy === p.id" @click="save(p, undefined)">{{ t('Salvar dados') }}</button>
           <NuxtLink :to="{ path: '/pessoa', query: { id: p.id } }" class="btn line sm" target="_blank">{{ t('Ver página') }}</NuxtLink>
         </div>
       </li>
@@ -55,6 +56,14 @@ const st = ref<(typeof ST)[number]>('pending')
 const rows = ref<any[]>([]), cands = ref<any[]>([]), busy = ref(''), err = ref(''), toast = ref('')
 const claim = reactive<Record<string, string>>({})
 const rank = reactive<Record<string, string | number>>({})
+const proj = reactive<Record<string, string>>({})
+function projectsPayload(p: any): { projects?: any[] } {
+  const raw = (proj[p.id] ?? '').trim()
+  const before = JSON.stringify(p.projects || [])
+  if (!raw) return before === '[]' ? {} : { projects: [] }
+  if (raw === before) return {}
+  try { const v = JSON.parse(raw); return Array.isArray(v) ? { projects: v } : {} } catch { return {} }
+}
 const say = (m: string) => { toast.value = m; setTimeout(() => { if (toast.value === m) toast.value = '' }, 3500) }
 
 async function load() {
@@ -62,7 +71,7 @@ async function load() {
   try {
     const r = await vulcanApi<{ people: any[] }>('/admin/people?status=' + st.value)
     rows.value = r.people || []
-    for (const p of rows.value) rank[p.id] = p.featured_rank ?? ''
+    for (const p of rows.value) { rank[p.id] = p.featured_rank ?? ''; proj[p.id] = JSON.stringify(p.projects || []) }
     for (const p of rows.value) claim[p.id] = p.claimed_by || ''
   } catch (e: any) { err.value = e?.response?.status === 503 ? t('Painel indisponível no momento (API fora do ar). Tente de novo em instantes.') : t('Não foi possível carregar.') }
   try { cands.value = (await vulcanApi<{ candidates: any[] }>('/admin/people-candidates')).candidates || [] } catch { cands.value = [] }
@@ -70,7 +79,7 @@ async function load() {
 async function save(p: any, status?: string) {
   busy.value = p.id
   try {
-    await vulcanApi('/admin/people', { method: 'POST', body: { id: p.id, ...(status ? { status } : {}), ...(claim[p.id] !== (p.claimed_by || '') ? { claimed_by: claim[p.id] || null } : {}), ...(rank[p.id] !== undefined && String(rank[p.id]) !== String(p.featured_rank ?? '') ? { featured_rank: rank[p.id] === '' || rank[p.id] === undefined ? null : Number(rank[p.id]) } : {}) } })
+    await vulcanApi('/admin/people', { method: 'POST', body: { id: p.id, ...(status ? { status } : {}), ...(claim[p.id] !== (p.claimed_by || '') ? { claimed_by: claim[p.id] || null } : {}), ...(rank[p.id] !== undefined && String(rank[p.id]) !== String(p.featured_rank ?? '') ? { featured_rank: rank[p.id] === '' || rank[p.id] === undefined ? null : Number(rank[p.id]) } : {}), ...projectsPayload(p) } })
     say(t('Salvo.')); await load()
   } catch { say(t('Não foi possível salvar.')) }
   busy.value = ''

@@ -15,6 +15,12 @@
           <p v-if="person.links?.length" class="ps-links">
             <a v-for="l in person.links" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="mono">{{ l.label }} ↗</a>
           </p>
+          <ul v-if="person.projects?.length" class="ps-projects">
+            <li v-for="pr in person.projects" :key="pr.name">
+              <b>{{ pr.name }}</b><span v-if="pr.role" class="mono mut"> · {{ pr.role }}</span>
+              <a v-if="pr.source && pr.source.startsWith('https://')" :href="pr.source" target="_blank" rel="noopener" class="mono small">{{ t('fonte') }} ↗</a>
+            </li>
+          </ul>
           <p v-if="igPost" class="ps-credit mono">{{ t('Card') }}: @minasninja · <a :href="igPost" target="_blank" rel="noopener">{{ t('Ver post original') }} ↗</a></p>
         </div>
       </header>
@@ -63,7 +69,7 @@ const { t, locale } = useLocale()
 const route = useRoute()
 const api = useApiBase()
 
-type Person = { id: string; slug: string; display_name: string; bio_pt?: string | null; bio_en?: string | null; photo?: string | null; roles: string[]; city?: string | null; links: { label: string; url: string }[]; sources: { system: string; url?: string; license?: string; collected_at?: string }[] }
+type Person = { id: string; slug: string; display_name: string; bio_pt?: string | null; bio_en?: string | null; photo?: string | null; roles: string[]; city?: string | null; links: { label: string; url: string }[]; sources: { system: string; url?: string; license?: string; collected_at?: string }[]; projects?: { name: string; role?: string | null; source?: string | null }[] }
 const state = ref<'loading' | 'missing' | 'error' | 'ok'>('loading')
 const person = ref<Person | null>(null)
 const layoutDoc = ref<LayoutDoc | null>(null)
@@ -118,7 +124,8 @@ main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(4rem, 8vw, 7rem); m
 .ps-meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin: 0 0 1rem }
 .ps-meta .role { color: var(--acc-t) }
 .ps-bio { line-height: 1.6; max-width: 60ch }
-.ps-links { display: flex; flex-wrap: wrap; gap: 1rem } .ps-links a { color: inherit; font-size: 11px; letter-spacing: .08em; text-transform: uppercase }
+.ps-links { display: flex; flex-wrap: wrap; gap: 1rem }
+.ps-projects { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .45rem; max-width: 60ch } .ps-projects b { font-weight: 500 } .ps-projects a { margin-left: .5rem } .ps-links a { color: inherit; font-size: 11px; letter-spacing: .08em; text-transform: uppercase }
 .ps-stage { position: relative; aspect-ratio: 16/9; border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; margin-bottom: 2rem; background: #0b0a08 }
 .ps-src h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 .6rem }
 .ps-src ul { margin: 0 0 2rem; padding-left: 1.1rem; line-height: 1.7 } .ps-src a { color: inherit }
