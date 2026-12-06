@@ -1,13 +1,17 @@
 <template>
   <div class="hs" role="region" aria-roledescription="carousel" :aria-label="t('Destaques da Região')" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false" @touchstart.passive="onTs" @touchend.passive="onTe">
     <div class="hs-bg" aria-hidden="true">
-      <img v-for="(s, i) in slides" :key="s.id" :src="img(s.img)" alt="" :class="{ on: i === cur }" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" width="1800" height="1200" />
+      <img v-for="(s, i) in slides" :key="s.id" :src="bgSrc(s)" alt="" :class="{ on: i === cur }" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" width="1800" height="1200" />
     </div>
     <div class="hs-shade" aria-hidden="true" />
+    <div v-if="shadeA(cur) > 0" class="hs-shade2" aria-hidden="true" :style="{ opacity: shadeA(cur) }" />
+    <!-- Visual layouts: one layer for the hero shell and one per highlight, each saved and published on its own. Empty or missing = the hero stays as it was. -->
+    <div v-if="shell" class="hs-lay hs-lay-shell" aria-hidden="false"><LayoutStage :doc="shell" :lang="locale" /></div>
+    <div v-for="(s, i) in slides" v-show="i === cur" :key="'L' + s.id" class="hs-lay"><LayoutStage v-if="slideDoc(s.id)" :doc="slideDoc(s.id)" :lang="locale" /></div>
     <slot />
     <div class="hs-card" aria-live="off">
       <p class="mono hs-k">{{ t('Destaques da Região') }} · {{ String(cur + 1).padStart(2, '0') }} / {{ String(slides.length).padStart(2, '0') }}</p>
-      <div v-for="(s, i) in slides" v-show="i === cur" :key="s.id" class="hs-s" :aria-hidden="i !== cur" :role="'group'" :aria-roledescription="'slide'" :aria-label="`${i + 1} / ${slides.length}`">
+      <div v-for="(s, i) in slides" v-show="i === cur && !slideDoc(s.id)?.bg.hideCard" :key="s.id" class="hs-s" :aria-hidden="i !== cur" :role="'group'" :aria-roledescription="'slide'" :aria-label="`${i + 1} / ${slides.length}`">
         <p class="mono hs-t">{{ s.kicker }}</p>
         <h2 class="display hs-h">{{ s.title }}</h2>
         <p class="hs-p">{{ s.text }}</p>
@@ -28,10 +32,18 @@
 
 <script setup lang="ts">
 import { NuxtLink } from '#components'
+import { resolveSrc } from '~/composables/layoutDoc'
 export interface HeroSlide { id: string; img: string; kicker: string; title: string; text: string; to: string; ext?: boolean; cta?: string; kind?: string; city?: string }
 const props = defineProps<{ slides: HeroSlide[] }>()
-const { t } = useLocale()
+const { t, locale } = useLocale()
 const img = useImg()
+const cfg = useRuntimeConfig(); const apiBase = useApiBase()
+const layouts = useLayouts()
+const shell = computed(() => layouts.value['hero:shell']?.doc || null)
+const slideDoc = (id: string) => layouts.value['hero:slide:' + id]?.doc || null
+const res = (v: string) => resolveSrc(v, { img, api: apiBase, site: cfg.app.baseURL })
+const bgSrc = (s: HeroSlide) => { const own = slideDoc(s.id)?.bg, sh = shell.value?.bg; const pick = own?.replace && own.img ? own.img : sh?.replace && sh.img ? sh.img : ''; return pick ? res(pick) : img(s.img) }
+const shadeA = (i: number) => { const s = props.slides[i]; return s ? Math.min(0.9, (slideDoc(s.id)?.bg.shade || 0) + (shell.value?.bg.shade || 0)) : 0 }
 const cur = ref(0), hold = ref(false), paused = ref(false), auto = ref(false)
 const go = (i: number) => { const n = props.slides.length; cur.value = ((i % n) + n) % n }
 let timer: ReturnType<typeof setInterval> | undefined, x0 = 0
@@ -52,6 +64,8 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 .hs-bg img.on { opacity:1; animation:hsk 14s ease-out both }
 @keyframes hsk { from { transform:scale(1.07) } to { transform:scale(1) } }
 .hs-shade { position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.08) 32%, rgba(0,0,0,.82)) }
+.hs-shade2 { position:absolute; inset:0; background:#000; pointer-events:none }
+.hs-lay { position:absolute; inset:0; z-index:2; pointer-events:none }
 .hs-card { position:absolute; z-index:3; right:var(--pad); bottom:clamp(1.5rem,4vw,3rem); width:min(430px, calc(100vw - 2 * var(--pad))); padding:1.2rem 1.3rem 1rem; background:rgba(8,7,5,.72); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.25); border-top:4px solid #ff4b1f }
 .hs-k { margin:0 0 .9rem; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.8) }
 .hs-t { margin:0 0 .35rem; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#ff8a63 }

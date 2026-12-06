@@ -1,5 +1,6 @@
 import { handleMunicipios } from './municipios.mjs';
 import { heroImages } from './hero-images.mjs';
+import { layoutsPublic, layoutsAdmin } from './layouts.mjs';
 // Vulcan platform API: Google sign-in session, admin allow-list, submissions.
 // Places (Supabase, EG-Maps project): SUPABASE_URL (text), SUPABASE_SERVICE_KEY (secret), TURNSTILE_SECRET (secret) and TURNSTILE_SITE_KEY (text) for the public form.
 // Bindings: ALLOW (KV), GOOGLE_CLIENT_ID (text), SESSION_SECRET (secret), ADMIN_EMAILS (secret, comma list), ALLOWED_ORIGIN (text, optional).
@@ -177,6 +178,7 @@ async function route(req, env) {
   // ---- public places (approved only) and public contribution form ----
   if (path === '/api/places' && m === 'GET') return placesPublic(env, url);
   if (path === '/api/hero' && m === 'GET') return heroPublic(env);
+  if (path === '/api/layouts' && m === 'GET') return layoutsPublic(layoutCtx(req, env, path, m, url, null));
   if (path === '/api/contribute/config' && m === 'GET') return json({ siteKey: env.TURNSTILE_SITE_KEY || '', ready: !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET && sbReady(env)) }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   if (path === '/api/contribute' && m === 'POST') return contribute(req, env);
 
@@ -338,6 +340,9 @@ async function adminHero(req, env, path, m, actor) {
   return err(405, 'method_not_allowed');
 }
 
+// Context handed to the layout routes (layouts.mjs): the helpers they need, so the module stays free of circular imports.
+function layoutCtx(req, env, path, m, url, actor) { return { req, env, path, m, url, actor, json, err, readJson, sb, sbJson, sbReady, placeAudit }; }
+
 async function placeAudit(env, placeId, actor, action, before, after) {
   try { await sb(env, 'vulcan_place_audit', { method: 'POST', headers: { prefer: 'return=minimal' }, body: JSON.stringify([{ place_id: placeId, actor, action, before, after }]) }); } catch (e) { console.error('[audit]', e && e.message); }
 }
@@ -422,6 +427,7 @@ async function patchPlace(env, id, patch) {
 async function adminPlaces(req, env, path, m, url, actor) {
   if (path.startsWith('/api/admin/hero-images')) return sbReady(env) ? heroImages(req, env, path, m, actor, { sb, sbJson, placeAudit, json, err, clean, esc }) : err(503, 'not_configured');
   if (path.startsWith('/api/admin/hero')) return adminHero(req, env, path, m, actor);
+  if (path === '/api/admin/layout' || path.startsWith('/api/admin/layout/')) return layoutsAdmin(layoutCtx(req, env, path, m, url, actor));
   const isPlaces = path.startsWith('/api/admin/places') || path.startsWith('/api/admin/candidates') || path === '/api/admin/place-audit';
   if (!isPlaces) return null;
   if (!sbReady(env)) return err(503, 'not_configured');

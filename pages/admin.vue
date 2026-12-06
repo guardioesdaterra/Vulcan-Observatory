@@ -46,12 +46,14 @@
     <section v-else class="adm-body">
       <div class="who"><span class="badge ok">{{ me?.name || me?.email }} · admin</span><button class="btn line" type="button" @click="logout">{{ t('Sair') }}</button></div>
       <nav class="tabs mono">
-        <button v-for="tb in (['dados', 'destaques', 'lista', 'envios', 'auditoria'] as const)" :key="tb" :class="{ on: tab === tb }" type="button" @click="tab = tb">{{ t(tb === 'dados' ? 'Dados' : tb === 'destaques' ? 'Destaques' : tb === 'lista' ? 'Lista de acesso' : tb === 'envios' ? 'Envios' : 'Auditoria') }}</button>
+        <button v-for="tb in (['dados', 'destaques', 'editor', 'lista', 'envios', 'auditoria'] as const)" :key="tb" :class="{ on: tab === tb }" type="button" @click="tab = tb">{{ t(tb === 'dados' ? 'Dados' : tb === 'destaques' ? 'Destaques' : tb === 'editor' ? 'Editor visual' : tb === 'lista' ? 'Lista de acesso' : tb === 'envios' ? 'Envios' : 'Auditoria') }}</button>
       </nav>
 
       <div v-if="tab === 'dados'" class="panel wide"><PlacesAdmin /></div>
 
       <div v-else-if="tab === 'destaques'" class="plain wide"><HeroAdmin /></div>
+
+      <div v-else-if="tab === 'editor'" class="plain wide"><LayoutAdmin /></div>
 
       <div v-else-if="tab === 'lista'" class="panel">
         <form class="addrow" @submit.prevent="addEmail">
@@ -108,7 +110,7 @@ useHead({ title: 'Admin · Vulcan Observatory' })
 
 const state = ref<'loading' | 'offline' | 'out' | 'notcfg' | 'denied' | 'member' | 'admin'>('loading')
 const me = ref<Me | null>(null)
-const tab = ref<'dados' | 'destaques' | 'lista' | 'envios' | 'auditoria'>('dados')
+const tab = ref<'dados' | 'destaques' | 'editor' | 'lista' | 'envios' | 'auditoria'>('dados')
 const allow = ref<AllowRow[]>([])
 const subs = ref<Sub[]>([])
 const audit = ref<AuditRow[]>([])

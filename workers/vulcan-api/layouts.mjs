@@ -1,0 +1,92 @@
+// Layout routes. Public: published documents only. Admin (checked by the caller): draft autosave, publish, history, restore, discard.
+// Every write is validated and rebuilt by cleanDoc, audited with the editor's email, and keeps a numbered version.
+import { cleanDoc, SCOPE_RE } from './layout-core.mjs';
+
+const esc = (s) => encodeURIComponent(String(s));
+
+export async function layoutsPublic(c) {
+  const { env, json, sbReady, sbJson } = c;
+  if (!sbReady(env)) return json({ layouts: {} }, 200, { 'cache-control': 'no-store' });
+  try {
+    const rows = (await sbJson(env, 'vulcan_layouts?select=scope,published,version,published_at&published=not.is.null&limit=200')) || [];
+    const layouts = {};
+    for (const r of rows) layouts[r.scope] = { doc: r.published, version: r.version, at: r.published_at };
+    return json({ layouts }, 200, { 'cache-control': 'public, max-age=30', 'access-control-allow-origin': '*' });
+  } catch { return json({ layouts: {} }, 200, { 'cache-control': 'no-store' }); }
+}
+
+// path: /api/admin/layout, /api/admin/layout/<scope>[/draft|publish|unpublish|discard|versions|restore/<n>] with the scope in ?scope= (scopes contain ':').
+export async function layoutsAdmin(c) {
+  const { req, env, path, m, url, actor, json, err, readJson, sb, sbJson, sbReady, placeAudit } = c;
+  if (!sbReady(env)) return err(503, 'not_configured');
+  const sub = path.replace(/^\/api\/admin\/layout\/?/, '');
+  if (!sub && m === 'GET') {
+    const rows = (await sbJson(env, 'vulcan_layouts?select=scope,version,published_at,published_by,draft_at,draft_by,base_version&limit=500')) || [];
+    return json({ scopes: rows.map((r) => ({ scope: r.scope, version: r.version, published_at: r.published_at, published_by: r.published_by, draft_at: r.draft_at, draft_by: r.draft_by, has_draft: !!r.draft_at && r.base_version !== undefined })) });
+  }
+  const scope = url.searchParams.get('scope') || '';
+  if (!SCOPE_RE.test(scope)) return err(400, 'bad_scope');
+  const getRow = async () => ((await sbJson(env, `vulcan_layouts?scope=eq.${esc(scope)}&select=*`)) || [])[0] || null;
+  const upsert = async (patch) => ((await sbJson(env, 'vulcan_layouts?on_conflict=scope', { method: 'POST', headers: { prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([{ scope, ...patch }]) })) || [])[0];
+  const now = () => new Date().toISOString();
+
+  if (sub === 'get' && m === 'GET') {
+    const r = await getRow();
+    return json({ scope, version: r ? r.version : 0, published: r ? r.published : null, published_at: r ? r.published_at : null, published_by: r ? r.published_by : null, draft: r ? r.draft : null, draft_at: r ? r.draft_at : null, draft_by: r ? r.draft_by : null, base_version: r ? r.base_version : 0 });
+  }
+  if (sub === 'versions' && m === 'GET') {
+    const rows = (await sbJson(env, `vulcan_layout_versions?scope=eq.${esc(scope)}&select=version,action,by,at&order=version.desc&limit=100`)) || [];
+    return json({ scope, versions: rows });
+  }
+  if (sub === 'version' && m === 'GET') {
+    const n = Number(url.searchParams.get('n'));
+    if (!Number.isInteger(n) || n < 1) return err(400, 'bad_version');
+    const rows = (await sbJson(env, `vulcan_layout_versions?scope=eq.${esc(scope)}&version=eq.${n}&select=version,doc,action,by,at`)) || [];
+    return rows[0] ? json(rows[0]) : err(404, 'not_found');
+  }
+  if (m !== 'POST') return err(405, 'method_not_allowed');
+
+  if (sub === 'draft') {
+    const b = await readJson(c.req, 300_000);
+    if (!b) return err(400, 'bad_request');
+    const v = cleanDoc(b.doc);
+    if (v.error) return err(400, v.error);
+    const cur = await getRow();
+    // Optimistic check: two admins editing the same scope must not overwrite each other silently.
+    if (cur && cur.draft_at && b.since && cur.draft_at !== b.since && cur.draft_by !== actor) return err(409, 'draft_changed');
+    const row = await upsert({ draft: v.doc, draft_by: actor, draft_at: now(), base_version: cur ? cur.version : 0 });
+    return json({ ok: true, draft_at: row.draft_at, doc: v.doc });
+  }
+  if (sub === 'discard') {
+    const cur = await getRow();
+    if (!cur) return json({ ok: true });
+    await upsert({ draft: null, draft_by: actor, draft_at: null });
+    await placeAudit(env, null, actor, 'layout_discard:' + scope, { draft: cur.draft }, null);
+    return json({ ok: true });
+  }
+  if (sub === 'publish' || sub === 'unpublish' || sub.startsWith('restore')) {
+    const cur = await getRow();
+    let doc, action = sub;
+    if (sub === 'publish') { if (!cur || !cur.draft) return err(409, 'no_draft'); doc = cur.draft; }
+    else if (sub === 'unpublish') { doc = { v: 1, els: [], bg: { color: 'none', img: '', shade: 0, replace: false, hideCard: false } }; }
+    else {
+      const n = Number(url.searchParams.get('n'));
+      if (!Number.isInteger(n) || n < 1) return err(400, 'bad_version');
+      const rows = (await sbJson(env, `vulcan_layout_versions?scope=eq.${esc(scope)}&version=eq.${n}&select=doc`)) || [];
+      if (!rows[0]) return err(404, 'not_found');
+      const v = cleanDoc(rows[0].doc);
+      if (v.error) return err(409, 'stored_doc_invalid');
+      doc = v.doc; action = 'restore';
+    }
+    const v = cleanDoc(doc);
+    if (v.error) return err(400, v.error);
+    const version = (cur ? cur.version : 0) + 1;
+    if (!cur) await upsert({ draft: null });
+    const ins = await sb(env, 'vulcan_layout_versions', { method: 'POST', headers: { prefer: 'return=minimal' }, body: JSON.stringify([{ scope, version, doc: v.doc, action, by: actor }]) });
+    if (!ins.ok) return err(409, 'version_conflict');
+    const row = await upsert({ published: v.doc, published_by: actor, published_at: now(), version, draft: action === 'restore' || action === 'unpublish' ? v.doc : (cur && cur.draft) || v.doc, draft_by: actor, draft_at: now(), base_version: version });
+    await placeAudit(env, null, actor, `layout_${action}:${scope}`, cur ? { version: cur.version, published: cur.published } : null, { version, doc: v.doc });
+    return json({ ok: true, version, published_at: row.published_at });
+  }
+  return err(404, 'not_found');
+}
