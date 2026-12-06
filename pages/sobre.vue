@@ -1,6 +1,7 @@
 <template>
   <main>
     <PageHead kicker="O projeto" title="Sobre" lede="O Vulcan Observatory reúne informação pública do Planalto Alcalino: Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiúra de Minas." />
+    <div class="fs-row fs-pg fs-r"><FaunaSil id="sagui" /></div>
     <ul class="rules">
       <li>Só fontes públicas e permitidas. Não coletamos Facebook, Instagram nem Google Maps.</li>
       <li>Cada item mostra a fonte, a licença quando existe e a data da coleta.</li>
@@ -10,6 +11,7 @@
     <div class="divider-pixel" aria-hidden="true" />
     <p><a class="btn line" :href="base + 'legacy/'">Ver o site anterior</a> <span class="muted"> Explicação original do projeto, em inglês, preservada como estava.</span></p>
   </main>
+    <div class="fs-row fs-pg fs-l"><FaunaSil id="graxaim" /></div>
 </template>
 
 <script setup lang="ts">

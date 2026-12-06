@@ -1,6 +1,7 @@
 <template>
   <main class="mp">
     <PageHead :kicker="t('Município')" :title="doc?.name ?? name" :lede="lede" />
+    <div class="fs-row fs-pg fs-r"><FaunaSil id="scinax" /></div>
     <nav class="mp-nav" :aria-label="t('Seções desta cidade')">
       <NuxtLink to="/explorar#xp-municipios" class="mono mp-back">← {{ t('Por município') }}</NuxtLink>
       <a v-for="s in sections" :key="s.id" :href="'#' + s.id" class="mono" @click.prevent="go(s.id)">{{ t(s.l) }}</a>
@@ -139,6 +140,7 @@
       <NuxtLink v-for="c in MUN_SLUGS.filter((x) => x.slug !== slug)" :key="c.slug" :to="'/municipio/' + c.slug" class="mono">{{ c.name }}</NuxtLink>
     </nav>
   </main>
+    <div class="fs-row fs-pg fs-l"><FaunaSil id="sagui" /></div>
 </template>
 
 <script setup lang="ts">

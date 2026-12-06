@@ -128,3 +128,4 @@ html.over-foot .hdr:not(.open) .tsw button.on { background:#0e0e0c; color:#ff4b1
 html.cur-foot .cur { mix-blend-mode:normal; color:#0e0e0c } html.cur-foot .cur-dot { background:#0e0e0c } html.cur-foot .cur-ring { border-color:#0e0e0c }
 .fdata p { font-size:15px; line-height:1.65; letter-spacing:0; text-transform:none; max-width:64ch; font-weight:500 }
 @media (max-width:800px) { html.over-foot .hdr.solid:not(.open) { color:var(--ink) } html.over-foot .hdr.solid:not(.open) .tsw button.on { background:var(--ink); color:var(--bg) } }
+.fs-row.fs-pg { padding-left:0; padding-right:0 }
