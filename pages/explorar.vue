@@ -1,7 +1,6 @@
 <template>
   <main>
     <PageHead kicker="Diretório" title="Explorar" lede="Dados públicos do planalto em painéis, cada um com fonte e data. Abaixo, tudo o que a coleta diária junta de fontes públicas sobre o planalto: notícias, pesquisas, órgãos e registros. Cada item mostra a fonte, a licença e a data." />
-    <ExplorarSideNav />
     <div class="xp-body">
     <ExplorarPanels />
     <AnmProcessos />

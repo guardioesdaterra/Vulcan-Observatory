@@ -14,7 +14,7 @@
     <Marquee class="band display" :speed="90"><span>{{ t(`Água é bem comum`) }}</span><i class="dot" aria-hidden="true" /><span>{{ t(`Evidência da comunidade`) }}</span><i class="dot" aria-hidden="true" /><span>{{ t(`Planalto Vulcânico`) }}</span><i class="dot" aria-hidden="true" /></Marquee>
 
     <!-- 01 MANIFESTO -->
-    <section class="vbg sec manifesto">
+    <section id="manifesto" class="vbg sec manifesto">
       <BgVideo clip="scene-01" bg="bg-01" />
       <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
       <div class="chap mono"><b>01</b><i /><span>{{ t(`Manifesto`) }}</span></div>
@@ -78,7 +78,7 @@
     </section>
 
     <!-- 04 MAPA -->
-    <section ref="mapSec" class="vbg sec mapsec">
+    <section ref="mapSec" id="mapa-vivo" class="vbg sec mapsec">
       <BgVideo clip="scene-02" bg="bg-02" />
       <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
       <div class="ms-split">
@@ -105,7 +105,7 @@
     </section>
 
     <!-- 05 STATS -->
-    <section class="sec stats">
+    <section id="numeros" class="sec stats">
       <div class="chap mono"><b>05</b><i /><span>{{ t(`Em números`) }}</span></div>
       <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
       <div class="st-grid">
@@ -118,7 +118,7 @@
     </section>
 
     <!-- 06 CALDERA -->
-    <section class="sec descent">
+    <section id="caldera" class="sec descent">
       <div class="chap mono"><b>06</b><i /><span>{{ t(`A caldera`) }}</span></div>
       <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
       <div ref="dWrap" class="d-wrap" :style="{ '--di': dActive }">
@@ -133,7 +133,7 @@
     </section>
 
     <!-- 07 CAMADAS -->
-    <section class="vbg sec gcol">
+    <section id="camadas" class="vbg sec gcol">
       <BgVideo clip="scene-04" bg="bg-04" />
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
       <div class="chap mono"><b>07</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div>
@@ -150,7 +150,7 @@
     </section>
 
     <!-- 08 TERRAS RARAS -->
-    <section class="vbg sec dark rush">
+    <section id="terras-raras" class="vbg sec dark rush">
       <BgVideo clip="scene-05" bg="bg-05" />
       <div class="chap mono"><b>08</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
       <div class="rush-grid">
@@ -221,7 +221,7 @@
     </section>
 
     <!-- 12 CIENCIA -->
-    <section class="vbg sec sci">
+    <section id="ciencia" class="vbg sec sci">
       <BgVideo clip="scene-08" bg="bg-08" />
       <div class="chap mono"><b>12</b><i /><span>{{ t(`Ciência`) }}</span></div>
       <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
@@ -234,7 +234,7 @@
     </section>
 
     <!-- 13 HISTORIA -->
-    <section class="vbg sec hist">
+    <section id="historia" class="vbg sec hist">
       <BgVideo clip="scene-11" bg="bg-10" />
       <div class="chap mono"><b>13</b><i /><span>{{ t(`História das águas`) }}</span></div>
       <h2 class="display big">{{ t(`Um fio d'água,`) }}<br /><i class="o">{{ t(`cinco séculos`) }}</i></h2>
