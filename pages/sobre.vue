@@ -11,7 +11,7 @@
     <div class="divider-pixel" aria-hidden="true" />
     <p><a class="btn line" :href="base + 'legacy/'">Ver o site anterior</a> <span class="muted"> Explicação original do projeto, em inglês, preservada como estava.</span></p>
   </main>
-    <div class="fs-row fs-pg fs-l"><FaunaSil id="graxaim" /></div>
+    <div class="fs-row fs-pg fs-r"><FaunaSil id="libelula" /></div>
 </template>
 
 <script setup lang="ts">

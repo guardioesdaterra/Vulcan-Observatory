@@ -1,10 +1,10 @@
 <template>
   <main class="ctb">
     <PageHead :kicker="t('Contribuir')" :title="photo ? t('Enviar uma foto de espécie') : t('Sugerir um lugar, coletivo ou ponto')" :lede="t('Qualquer pessoa pode enviar. Um administrador revisa antes de aparecer no site e no mapa.')" />
-    <div class="fs-row fs-pg fs-r"><FaunaSil id="vespa" /></div>
+    <div class="fs-row fs-pg fs-r"><FaunaSil id="graxaim" /></div>
     <ContributeForm :preset="route.query" class="ctb-f" />
   </main>
-    <div class="fs-row fs-pg fs-l"><FaunaSil id="puma" /></div>
+    <div class="fs-row fs-pg fs-r"><FaunaSil id="scinax" /></div>
 </template>
 
 <script setup lang="ts">

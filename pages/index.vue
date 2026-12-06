@@ -16,7 +16,7 @@
     <!-- 01 MANIFESTO -->
     <section class="vbg sec manifesto">
       <BgVideo clip="scene-01" bg="bg-01" />
-      <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
       <div class="chap mono"><b>01</b><i /><span>{{ t(`Manifesto`) }}</span></div>
       <div ref="manifesto" class="man-beats">
         <div v-for="(b, i) in MAN" :key="i" class="man-b">
@@ -27,14 +27,14 @@
           <NuxtLink v-if="b.src" class="mono man-src" to="/explorar#xp-prata">{{ t(`Fonte das medidas`) }}</NuxtLink>
         </div>
       </div>
-      <div class="fs-row fs-r"><FaunaSil id="sagui" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
     </section>
 
     <!-- 02 BIBLIOTECA / CATALOGO -->
     <section id="biblioteca" class="sec dark lib">
       <div class="chap mono"><b>02</b><i /><span>{{ t(`Biblioteca viva`) }}</span></div>
       <h2 class="display big">{{ t(`Tudo o que a gente`) }}<br /><i class="o">{{ t(`já mapeou`) }}</i></h2>
-      <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
       <ul class="lib-rows">
         <li v-for="(r, i) in LIB" :key="r.l"><NuxtLink :to="r.to" class="lib-row" data-cursor="ver"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display lib-n">{{ t(r.l) }}</span><span class="mono lib-c">{{ r.c }}</span></NuxtLink></li>
       </ul>
@@ -42,23 +42,23 @@
       <CatRail :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar?tipo=espaco_cultural#dir">
         <NuxtLink v-for="e in espacos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
       </CatRail>
-      <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
       <CatRail :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar?tipo=ponto_turistico#dir">
         <NuxtLink v-for="e in pontos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
       </CatRail>
       <CatRail :kicker="t('Acervo')" :title="t('Agentes culturais')" to="#diretorio">
         <a v-for="a in agentsRail" :key="a[4] + a[2]" :href="a[4]" target="_blank" rel="noopener" class="cc"><span class="cc-ph" :style="{ '--h': hue(a[2]) }"><b class="display">{{ initials(a[2]) }}</b></span><span class="mono cc-k">{{ t(labelOf(a[5])) }}</span><span class="cc-t display">{{ a[2] }}</span></a>
       </CatRail>
-      <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
     </section>
 
     <!-- 03 CIDADES -->
     <section id="cidades" class="vbg sec cities">
       <BgVideo clip="scene-03" bg="bg-03" />
-      <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="graxaim" /></div>
       <div class="chap mono"><b>03</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
       <h2 class="display big">{{ t(`Sete cidades,`) }}<br /><i class="o">{{ t(`uma caldera`) }}</i></h2>
-      <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
       <CatRail :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar#xp-regiao">
         <div v-for="(c, i) in CITY_ORDER" :key="c" class="city-w">
         <NuxtLink :to="{ path: '/explorar', query: { cidade: c }, hash: '#dir' }" class="city" data-cursor="ver">
@@ -74,18 +74,18 @@
         <ContributeBtn class="city-c" :city="c" kind="agente_cultural" :text="t('Contribuir em') + ' ' + c" sm />
         </div>
       </CatRail>
-      <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
     </section>
 
     <!-- 04 MAPA -->
     <section ref="mapSec" class="vbg sec mapsec">
       <BgVideo clip="scene-02" bg="bg-02" />
-      <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
       <div class="ms-split">
         <div class="ms-text">
           <div class="chap mono"><b>04</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
           <h2 class="display big ms-h">{{ t(`O território`) }}<br /><i class="o">{{ t(`em camadas`) }}</i></h2>
-      <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
           <p class="ms-lede">{{ t(`Um mapa só com processos minerários da ANM, áreas protegidas e agentes culturais do planalto.`) }}</p>
           <ol class="ms-steps">
             <li><b class="mono">01</b><span>{{ t(`Explore as camadas e aproxime a sua cidade.`) }}</span></li>
@@ -101,26 +101,26 @@
           <button type="button" class="ms-x mono" :aria-label="mapFs ? t('Sair da tela cheia') : t('Ver em tela cheia')" @click="toggleMapFs">{{ mapFs ? t(`Sair`) : t(`Tela cheia`) }}</button>
         </div>
       </div>
-      <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="sagui" /></div>
     </section>
 
     <!-- 05 STATS -->
     <section class="sec stats">
       <div class="chap mono"><b>05</b><i /><span>{{ t(`Em números`) }}</span></div>
-      <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
       <div class="st-grid">
         <div><b class="display" ref="cAgents">0</b><span class="mono">{{ t(`agentes culturais no mapa`) }}</span></div>
         <div><b class="display" ref="cClaims">0</b><span class="mono">{{ t(`processos minerários ativos na ANM`) }}</span></div>
         <div><b class="display" ref="cCan">0</b><span class="mono">{{ t(`canais oficiais`) }}</span></div>
         <div><b class="display" ref="cProt">0</b><span class="mono">{{ t(`áreas protegidas`) }}</span></div>
       </div>
-      <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
     </section>
 
     <!-- 06 CALDERA -->
     <section class="sec descent">
       <div class="chap mono"><b>06</b><i /><span>{{ t(`A caldera`) }}</span></div>
-      <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
       <div ref="dWrap" class="d-wrap" :style="{ '--di': dActive }">
         <figure class="d-fig"><div class="d-frame"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" loading="lazy" decoding="async" width="1600" height="1100" /></div><figcaption class="mono cap">{{ t(`Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)`) }}</figcaption>
           <p class="mono d-prog" aria-hidden="true"><b>{{ String(dActive + 1).padStart(2, '0') }}</b> / {{ String(CALDERA_STEPS.length).padStart(2, '0') }}<span class="d-bar"><i :style="{ transform: `scaleX(${(dActive + 1) / CALDERA_STEPS.length})` }" /></span></p>
@@ -129,7 +129,7 @@
           <li v-for="(s, i) in CALDERA_STEPS" :key="s.n" class="d-step" :class="{ on: i === dActive }" :data-i="i"><div class="display d-n">{{ s.n }}<small>{{ s.u }}</small></div><p>{{ t(s.t) }}</p></li>
         </ol>
       </div>
-      <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
     </section>
 
     <!-- 07 CAMADAS -->
@@ -138,7 +138,7 @@
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
       <div class="chap mono"><b>07</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div>
       <h2 class="display big">{{ t(`Um vulcão,`) }}<br /><i class="o">{{ t(`cinco camadas`) }}</i></h2>
-      <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
       <div class="layers" @mouseleave="lActive = lActive">
         <NuxtLink v-for="(p, i) in LAYERS" :key="p.n" :to="p.to" class="layer" :class="{ on: i === lActive }" data-cursor="ver" @mouseenter="lActive = i" @focus="lActive = i">
           <span class="display ly-n">{{ p.n }}</span>
@@ -146,7 +146,7 @@
           <span class="ly-b"><span class="display ly-h">{{ t(p.y) }}</span><span class="ly-t">{{ t(p.t) }}</span><span class="mono ly-go">{{ t(`Abrir camada`) }} →</span></span>
         </NuxtLink>
       </div>
-      <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
     </section>
 
     <!-- 08 TERRAS RARAS -->
@@ -168,7 +168,7 @@
       <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<i class="o">{{ t(`6 delas aqui`) }}</i></h3>
       <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ t(d) }}</p></li></ol>
       <p class="mono mut cap">{{ t(`Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.`) }}</p>
-      <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
     </section>
 
     <!-- 09 BARRAGEM -->
@@ -176,10 +176,10 @@
       <BgVideo clip="scene-13" bg="bg-11" :limit="60" />
       <div class="chap mono"><b>09</b><i /><span>{{ t(`Barragem`) }}</span></div>
       <h2 class="display big">{{ t(`Barragem em nível alto`) }}</h2>
-      <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="graxaim" /></div>
       <p class="mono cap">{{ t(`Trecho do documentário PRATA ATIVA (2024), 14:00 a 15:50. Abaixo, o que as fontes públicas confirmam.`) }}</p>
       <DamHeroChips />
-      <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
     </section>
     <DamBlock />
 
@@ -188,12 +188,12 @@
       <BgVideo clip="scene-06" bg="bg-06" />
       <div class="chap mono"><b>10</b><i /><span>{{ t(`Agora na região`) }}</span></div>
       <h2 class="display big">{{ t(`Manchetes`) }}</h2>
-      <div class="fs-row fs-l"><FaunaSil id="graxaim" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
       <ul class="n-list">
         <li v-for="n in news" :key="n.id" class="n-item"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ (n.published_at || n.source.collected_at).slice(0, 10) }}</span><span class="n-t display">{{ n.title }}</span><span class="mono mut">{{ n.city }} · {{ n.source.name }}</span></a><ContributeBtn :city="n.city" kind="noticia" :note="n.title" :text="t('Sugerir fonte')" sm /></li>
       </ul>
       <p class="mono mut cap">{{ t(`Só título e link, com cidade, fonte e data de publicação. Filtrado por município e tema (água, mineração, terras raras, radioatividade, ambiente). Coleta a cada 6 horas.`) }}</p>
-      <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
     </section>
 
     <!-- 11 DIRETORIO -->
@@ -201,7 +201,7 @@
       <BgVideo clip="scene-07" bg="bg-07" />
       <div class="chap mono"><b>11</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
       <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><i class="o">{{ t(`e movimentos`) }}</i></h2>
-      <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
       <p class="dir-add"><ContributeBtn kind="agente_cultural" :text="t('Adicionar um coletivo ou espaço')" solid /></p>
       <div class="dir-bar">
         <input v-model="q" class="dir-q" type="search" :placeholder="t(`Buscar por nome`)" :aria-label="t(`Buscar no diretório`)" />
@@ -217,7 +217,7 @@
         <p class="mono mut">{{ t(`Posts públicos do Instagram, incorporados pelo player oficial a partir de links curados. Sem raspagem.`) }}</p>
         <LazyInstagramGrid />
       </div>
-      <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="sagui" /></div>
     </section>
 
     <!-- 12 CIENCIA -->
@@ -225,12 +225,12 @@
       <BgVideo clip="scene-08" bg="bg-08" />
       <div class="chap mono"><b>12</b><i /><span>{{ t(`Ciência`) }}</span></div>
       <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
-      <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
       <p class="lede">{{ t(`Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.`) }}</p>
       <CatRail :kicker="t('Figuras')" :title="t('Figuras científicas')" to="/fontes">
         <figure v-for="f in figs" :key="f" class="fig"><img :src="img(f)" :alt="'Figura científica ' + f" loading="lazy" height="520" width="780" /></figure>
       </CatRail>
-      <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
     </section>
 
     <!-- 13 HISTORIA -->
@@ -238,7 +238,7 @@
       <BgVideo clip="scene-11" bg="bg-10" />
       <div class="chap mono"><b>13</b><i /><span>{{ t(`História das águas`) }}</span></div>
       <h2 class="display big">{{ t(`Um fio d'água,`) }}<br /><i class="o">{{ t(`cinco séculos`) }}</i></h2>
-      <div class="fs-row fs-r"><FaunaSil id="sagui" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
       <ol class="tl">
         <li class="rv"><span class="badge">{{ t(`Antes de Minas`) }}</span><p>{{ t(`Povos indígenas, como os Caiapó em Poços de Caldas, viviam neste território com outras ocupações e outras visões de mundo, muito antes do ouro e da mineração.`) }}</p></li>
         <li class="rv"><span class="badge">{{ t(`Séc. XV em diante`) }}</span><p>{{ t(`Bandeirantes paulistas descobrem ouro no território. Para escoar a riqueza nascem os caminhos do ouro, com postos militares e de controle fiscal — um deles entre o atual Bairro do Marco e o centro de Águas da Prata, com uma tranqueira de troncos documentada em registros da época.`) }}</p></li>
@@ -250,7 +250,7 @@
         <li class="rv"><span class="badge warn">2025</span><p>{{ t(`Copam aprova, em 19 de dezembro, as licenças prévias Colossus (Viridis, Poços de Caldas) e Caldeira (Meteoric, Caldas).`) }}</p></li>
       </ol>
       <p class="mono mut cap">{{ t(`Fonte: documentário PRATA ATIVA (Bhumisparsha School, 2024), citando a pesquisa do historiador Rodrigo Falcone.`) }}</p>
-      <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
     </section>
 
     <!-- 14 CANAIS -->
@@ -258,13 +258,13 @@
       <BgVideo clip="scene-09" bg="bg-09" />
       <div class="chap mono"><b>14</b><i /><span>{{ t(`Quem pode resolver`) }}</span></div>
       <h2 class="display big">{{ t(`Canais de`) }}<br /><i class="o">{{ t(`denúncia e acesso`) }}</i></h2>
-      <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
+      <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
       <ul class="dir-list">
         <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial' : 'Site oficial (confirmar)') }}</span></a></li>
       </ul>
       <p class="mono dir-c">{{ t('Só canais institucionais públicos, sem telefones pessoais. Verificado em') }} {{ canais?.checked_at }}. {{ t('Números só quando publicados na página oficial.') }}</p>
-      <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
+      <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
     </section>
   </main>
 </template>

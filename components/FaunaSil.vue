@@ -1,5 +1,5 @@
 <template>
-  <span ref="root" class="fs" :class="[{ open, big, frog }]" :style="{ '--hd': hopDelay }">
+  <span ref="root" class="fs" :class="[{ open, big, frog }]" :style="{ '--hd': hopDelay, '--o': off + 'vw', '--sz': sz }">
     <button ref="btn" type="button" class="fs-b" :aria-label="label" :aria-expanded="open" :aria-controls="uid" aria-haspopup="dialog" @click.stop="toggle">
       <span class="fs-i" :style="mask" aria-hidden="true" />
     </button>
@@ -35,6 +35,9 @@ const mascot = computed(() => props.id === 'lobo')
 const frog = props.id === 'perereca' || props.id === 'scinax'
 // Stagger: each frog silhouette gets its own start offset and period, from its id and its place on the page.
 const hopDelay = (-((props.id.length * 1.7 + (useId().length % 7) * 0.9) % 5)).toFixed(2) + 's'
+const hv = [...(props.id + useId())].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 7)
+const off = [0, 0, 8, 18, 30, 44][hv % 6]
+const sz = [0.85, 1, 1.15, 1.3][(hv >> 3) % 4]
 const base = useRuntimeConfig().app.baseURL
 const uid = 'fs-' + props.id + '-' + useId()
 const mask = computed(() => { const u = `url(${base}fauna/${a.value?.file})`; return { maskImage: u, WebkitMaskImage: u } })
@@ -81,7 +84,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .fs { position:relative; display:inline-block; line-height:0; color:inherit }
-.fs-b { all:unset; box-sizing:border-box; cursor:pointer; display:block; width:clamp(64px,7vw,96px); aspect-ratio:1.25; padding:6px; border-radius:12px }
+.fs-b { all:unset; box-sizing:border-box; cursor:pointer; display:block; width:calc(clamp(64px,7vw,96px) * var(--sz, 1)); aspect-ratio:1.25; padding:6px; border-radius:12px }
 .fs.big .fs-b { width:clamp(96px,11vw,150px) }
 .fs-b:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .fs-i { display:block; width:100%; height:100%; background:currentColor; opacity:.5; mask-repeat:no-repeat; mask-position:center; mask-size:contain; -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain; transition:opacity .25s, transform .25s, background-color .25s }

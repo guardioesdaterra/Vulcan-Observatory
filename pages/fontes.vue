@@ -1,7 +1,7 @@
 <template>
   <main>
     <PageHead kicker="Transparência" title="Fontes" lede="Saúde da coleta diária, fonte a fonte. Uma fonte que falha não derruba as outras; o erro fica visível aqui até voltar." />
-    <div class="fs-row fs-pg fs-r"><FaunaSil id="perereca" /></div>
+    <div class="fs-row fs-pg fs-r"><FaunaSil id="scinax" /></div>
     <div class="tbl-wrap">
       <table class="velvet">
         <thead><tr><th align="left">Fonte</th><th align="left">Tipo</th><th align="left">Estado</th><th align="right">Itens</th></tr></thead>
@@ -12,7 +12,7 @@
       </table>
     </div>
   </main>
-    <div class="fs-row fs-pg fs-l"><FaunaSil id="libelula" /></div>
+    <div class="fs-row fs-pg fs-r"><FaunaSil id="puma" /></div>
 </template>
 
 <script setup lang="ts">

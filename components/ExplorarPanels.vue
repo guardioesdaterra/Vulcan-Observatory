@@ -5,12 +5,12 @@
       <template v-if="id === 'regiao'">
         <div class="chap mono"><b>{{ num('regiao') }}</b><i /><span>{{ t(`A região`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Sete cidades, quem vive em cada uma`) }}</h2>
-        <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <ul v-if="pop" class="xp-bars">
           <li v-for="r in popRows" :key="r.city"><span>{{ r.city }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.population) }}</b></li>
         </ul>
         <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
-        <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <p v-if="pop" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="pop.source_url" target="_blank" rel="noopener">{{ pop.source }}</a> · {{ t(`coleta em`) }} {{ d(pop.fetched_at) }}</p>
         <ContributeBtn kind="noticia" :note="'Dado sobre a região'" :text="t('Sugerir fonte')" sm />
       </template>
@@ -18,13 +18,13 @@
       <template v-else-if="id === 'minerio'">
         <div class="chap mono"><b>{{ num('minerio') }}</b><i /><span>{{ t(`Direitos minerários`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O que se quer tirar do planalto`) }}</h2>
-        <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <p class="xp-lede">{{ t(`Processos da ANM por substância. Um processo pode listar mais de uma substância. Um processo é um direito ou pedido, não uma licença ambiental.`) }}</p>
         <MoreList v-if="subs.length" tag="ul" class="xp-bars" :n="6">
           <li v-for="r in subs" :key="r.name"><span>{{ r.name }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.n) }}</b></li>
         </MoreList>
         <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
-        <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <div v-if="water" class="xp-water">
           <b class="display">{{ n(water.total) }}</b>
           <p>{{ t(`processos com água mineral na lista. Por fase:`) }} <span v-for="(c, k) in water.phases" :key="k" class="mono">{{ k }} {{ n(c) }}; </span></p>
@@ -35,7 +35,7 @@
       <template v-else-if="id === 'agua'">
         <div class="chap mono"><b>{{ num('agua') }}</b><i /><span>{{ t(`Reservatórios do Rio Grande`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O nível da água, dia a dia`) }}</h2>
-        <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <p class="xp-lede">{{ t(`Furnas e Caconde ficam na bacia do Rio Grande. O Rio Pardo, que nasce no planalto, deságua nele. O gráfico mostra a energia armazenada em cada reservatório, em porcentagem da capacidade, nos últimos 120 dias. O eixo vertical mostra só a faixa dos dados, indicada embaixo.`) }}</p>
         <div v-if="res" class="xp-res">
           <figure v-for="r in res.items" :key="r.reservoir">
@@ -48,7 +48,7 @@
           </figure>
         </div>
         <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
-        <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <p v-if="res" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="res.source_url" target="_blank" rel="noopener">{{ res.source }}</a> · {{ t(`coleta em`) }} {{ d(res.fetched_at) }}</p>
         <p class="xp-note">{{ t(`Sem dado público legível por máquina sobre nascentes, outorgas de água, licenças ambientais da SEMAD e dados do DMAE. Se você tem um, use o botão.`) }}</p>
         <ContributeBtn kind="noticia" note="Dado sobre água e nascentes" :text="t('Enviar dado sobre nascentes')" sm />
@@ -57,12 +57,12 @@
       <template v-else-if="id === 'unidades'">
         <div class="chap mono"><b>{{ num('unidades') }}</b><i /><span>{{ t(`Áreas protegidas`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Unidades de conservação registradas`) }}</h2>
-        <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <MoreList tag="ul" v-if="uni" class="xp-list" :n="6">
           <li v-for="u in uni.items" :key="u.name"><b>{{ u.name }}</b><span class="mono">{{ u.sphere }} · {{ u.category }} · {{ u.year }} · {{ u.municipalities }}</span></li>
         </MoreList>
         <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
-        <div class="fs-row fs-l"><FaunaSil id="graxaim" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <p v-if="uni" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="uni.source_url" target="_blank" rel="noopener">{{ uni.source }}</a> · {{ uni.note }}</p>
         <p class="xp-note">{{ t(`Lista do cadastro nacional, que pode não incluir áreas ainda não registradas nele.`) }} {{ t(`Segundo Neves et al. (2018), apenas uma pequena área do planalto é protegida pelo Jardim Botânico de Poços de Caldas, com espécies criticamente ameaçadas.`) }} <a href="#xp-bio" class="mono">{{ t(`Ver biodiversidade`) }}</a></p>
         <ContributeBtn kind="noticia" note="Área protegida" :text="t('Sugerir fonte')" sm />
@@ -71,13 +71,13 @@
       <template v-else-if="id === 'bio'">
         <div class="chap mono"><b>{{ num('bio') }}</b><i /><span>{{ t(`Biodiversidade`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Espécies endêmicas e riqueza do planalto`) }}</h2>
-        <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <p class="xp-lede">{{ t(`Os números abaixo vêm de artigos científicos sobre o planalto, citados em cada item. Endêmica quer dizer que só foi registrada na área indicada.`) }}</p>
         <MoreList tag="ul" class="xp-facts" :n="6">
           <li v-for="f in BIO_FACTS" :key="f.big + f.ref"><b class="display">{{ locale === 'en' ? f.big.replace('.', ',') : f.big }}</b><p><span v-html="ital(locale === 'en' ? f.en : f.pt)" /> <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></p></li>
         </MoreList>
         <h3 class="display xp-h3">{{ t(`O que os autores dizem sobre pressão e proteção`) }}</h3>
-        <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <MoreList tag="ul" class="xp-notes" :n="4">
           <li v-for="f in BIO_NOTES" :key="f.ref + f.pt.slice(0, 12)"><span><span v-html="ital(locale === 'en' ? f.en : f.pt)" /> <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></span></li>
         </MoreList>
@@ -89,14 +89,14 @@
       <template v-else-if="id === 'prata'">
         <div class="chap mono"><b>{{ num('prata') }}</b><i /><span>{{ t(`Águas da Prata`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Águas da Prata: perfil para estudo da região`) }}</h2>
-        <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <p class="xp-lede">{{ t(`Águas da Prata (SP) fica na borda do Maciço Alcalino de Poços de Caldas. Este perfil reúne o que artigos científicos dizem sobre geologia, relevo, as fontes minerais e a conservação da Mata Atlântica. Este resumo não traz inventário biológico específico de Águas da Prata.`) }}</p>
         <h3 class="display xp-h3">{{ t(`Geologia e relevo`) }}</h3>
         <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in PRATA_GEO" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in PRATA_GEO_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></MoreList>
         <h3 class="display xp-h3">{{ t(`As fontes minerais`) }}</h3>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in PRATA_HYDRO" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></MoreList>
-        <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <h3 class="display xp-h3">{{ t(`Mata Atlântica, mata ripária e geoconservação`) }}</h3>
         <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in PRATA_CONS" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in PRATA_CONS_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></MoreList>
@@ -107,7 +107,7 @@
       <template v-else-if="id === 'municipios'">
         <div class="chap mono"><b>{{ num('municipios') }}</b><i /><span>{{ t(`Por município`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O que se sabe, cidade por cidade`) }}</h2>
-        <div class="fs-row fs-r"><FaunaSil id="sagui" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <p class="xp-lede">{{ t(`Geologia, rios e vida de cada um dos sete municípios. "Sem estudo municipal específico" quer dizer que a revisão em que nos baseamos não achou um. Isso não prova que não exista. Cada cidade tem uma página própria com notícias, Câmara, fotos, biodiversidade, cultura e áreas protegidas.`) }}</p>
         <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in MUN_MASSIF" :key="f.big"><b class="display">{{ en2(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
         <MoreList tag="div" class="xp-mun" :n="4">
@@ -120,7 +120,7 @@
           </article>
         </MoreList>
         <h3 id="xp-municipios-biota" class="display xp-h3">{{ t(`Flora e fauna documentadas`) }}</h3>
-        <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in MUN_BIOTA" :key="f.pt.slice(0, 20)"><span><span v-html="ital(pl(f))" /> <RefLinks :refs="f.ref" /></span></li></MoreList>
         <MoreList tag="ol" class="xp-refs" :n="5"><li v-for="r in MUN_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></MoreList>
       </template>
@@ -128,7 +128,7 @@
       <template v-else-if="id === 'clima'">
         <div class="chap mono"><b>{{ num('clima') }}</b><i /><span>{{ t(`Clima`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Chuva média por mês no planalto`) }}</h2>
-        <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <p class="xp-lede">{{ t(`Dado modelado por satélite e reanálise para um ponto no planalto, não de estação meteorológica. Média dos últimos dez anos completos.`) }}</p>
         <div v-if="clim" class="xp-rain" role="img" :aria-label="t('Chuva média por mês')">
           <div v-for="m in clim" :key="m.m" class="xp-col"><i :style="{ height: (m.r / maxR) * 100 + '%' }" /><b class="mono">{{ m.r.toFixed(1) }}</b><span class="mono">{{ MES[m.m] }}</span></div>
@@ -142,7 +142,7 @@
           <u class="xp-mean" :style="{ bottom: 'calc(3.7rem + (100% - 3.7rem) * ' + CLIMA_MEAN / maxY + ')' }"><span class="mono">{{ n(CLIMA_MEAN) }}</span></u>
         </div>
         <p class="mono xp-src">{{ cl('annualSrc') }}: <a href="#ref-andrade">Andrade et al., 2021</a></p>
-        <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <h3 class="display xp-h3">{{ cl('factsH') }}</h3>
         <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in CLIMA_FACTS" :key="f.big!.pt"><b class="display">{{ f.big![locale] }}</b><p>{{ pl(f) }} <CRefLinks :refs="f.ref" /></p></li></MoreList>
         <h3 class="display xp-h3">{{ cl('nino') }}</h3>
@@ -153,7 +153,7 @@
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in CLIMA_PRATA" :key="f.pt.slice(0, 24)"><span>{{ pl(f) }} <CRefLinks :refs="f.ref" /></span></li></MoreList>
         <ContributeBtn kind="noticia" city="Águas da Prata" note="Registro de enchente em Águas da Prata" :text="t('Enviar um estudo ou registro')" sm />
         <h3 class="display xp-h3">{{ cl('dry') }}</h3>
-        <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 2) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 2) % 7]" /></div>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in CLIMA_DRY" :key="f.pt.slice(0, 24)"><span>{{ pl(f) }} <CRefLinks :refs="f.ref" /></span></li></MoreList>
         <h3 class="display xp-h3">{{ cl('caldas') }}</h3>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in CLIMA_CALDAS" :key="f.pt.slice(0, 24)"><span>{{ pl(f) }} <CRefLinks :refs="f.ref" /></span></li></MoreList>
@@ -163,7 +163,7 @@
         <figure class="xp-fig"><img :src="base + 'img/cop31-uganda-pavilion.webp'" width="1000" height="719" loading="lazy" decoding="async" :alt="t('Grupo de pessoas posando com exemplares do livro Digging Holes in Tomorrow diante de uma tela com o cartaz do lançamento, no Pavilhão de Uganda.')" /><figcaption>{{ t('Sessão presencial no Pavilhão de Uganda, COP31, Antalya. Foto fornecida por Tupã Levi.') }}</figcaption></figure>
         <h4 class="display xp-h4">{{ CLIMA_COP_TXT.h[locale] }}</h4>
         <p class="xp-note">{{ CLIMA_COP_TXT.p[locale] }}</p>
-        <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
+        <div class="fs-row" :class="(order.indexOf(id) + 3) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 3) % 7]" /></div>
         <div v-for="ss in CLIMA_COP_SESSIONS" :key="ss.id" class="xp-sess">
           <h5 class="mono">{{ ss.title[locale] }}</h5>
           <MoreList tag="ul" class="xp-ppl" :n="4"><li v-for="q in ss.people" :key="q.name"><b><a v-if="q.url" :href="q.url" target="_blank" rel="noopener">{{ q.name }}</a><template v-else>{{ q.name }}</template></b><span>{{ q[locale] }}<em v-if="q.src" class="mono"> · {{ q.src }}</em></span></li></MoreList>
@@ -175,7 +175,7 @@
         <MoreList tag="ol" class="xp-refs" :n="5"><li v-for="r in CLIMA_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a v-if="r.url" :href="r.url" target="_blank" rel="noopener" class="mono">{{ r.url.replace(/^https?:\/\//, '').slice(0, 48) }}</a></li></MoreList>
         <ContributeBtn kind="noticia" note="Dado sobre clima e desastres" :text="cl('contrib')" sm />
       </template>
-      <div class="fs-row" :class="order.indexOf(id) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="ANIM[order.indexOf(id) % ANIM.length]" /></div>
+      <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 4) % 7]" /></div>
     </section>
   </div>
 </template>
@@ -198,7 +198,7 @@ const refOf = (id: string) => BIO_REFS.find((r) => r.id === id)!
 const props = defineProps<{ order?: string[] }>()
 const hash = computed(() => useRoute().hash)
 const EXTRA = [{ id: 'processos', l: 'Processos minerários' }, { id: 'filme', l: 'O filme' }, { id: 'dir', l: 'Diretório' }]
-const ANIM = ['scinax', 'libelula', 'perereca', 'puma', 'vespa', 'sagui', 'graxaim', 'scinax']
+const SPC = ['puma', 'graxaim', 'sagui', 'perereca', 'scinax', 'libelula', 'vespa']
 const order = computed(() => props.order ?? ['regiao', 'municipios', 'unidades', 'bio', 'agua', 'prata', 'clima', 'minerio'])
 const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', prata: 'Águas da Prata', municipios: 'Por município', clima: 'Clima' }
 const num = (id: string) => String(order.value.indexOf(id) + 1).padStart(2, '0')
