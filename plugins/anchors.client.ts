@@ -33,7 +33,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (cancelled || my !== run) return done()
       const el = resolve(hash)
       if (el) {
-        const off = (document.querySelector('.hdr') as HTMLElement | null)?.offsetHeight ?? 72
+        const off = ((document.querySelector('.vh-bar') as HTMLElement | null)?.offsetHeight ?? 56) + 24
         const y = Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - off - 16))
         if (Math.abs(scrollY - y) > 4) {
           stable = 0

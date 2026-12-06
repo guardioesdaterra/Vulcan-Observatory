@@ -43,7 +43,7 @@ function scrollToY(y: number) {
 function go(e: Event, id: string) {
   const el = document.getElementById(id); if (!el) return
   e.preventDefault()
-  const off = (document.querySelector('.hdr') as HTMLElement | null)?.offsetHeight ?? 72
+  const off = ((document.querySelector('.vh-bar') as HTMLElement | null)?.offsetHeight ?? 56) + 24
   scrollToY(Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - off - 16)))
   history.replaceState(history.state, '', '#' + id)
   open.value = false
@@ -82,13 +82,13 @@ watch(() => useRoute().hash, () => (open.value = false))
 .sn-i.on { color:var(--ink); background:color-mix(in srgb, var(--acc) 12%, transparent); border-color:var(--acc) }
 .sn-i.on svg { color:var(--acc-t) }
 .sn-i:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
-.sn-dock { position:fixed; z-index:68; right:20px; bottom:84px; max-width:calc(100vw - 40px); display:flex; align-items:center; gap:8px; transform:translateY(calc(100% + 110px)); transition:transform .3s } .show .sn-dock { transform:none }
+.sn-dock { position:fixed; z-index:68; right:20px; bottom:calc(84px + var(--dock-h)); max-width:calc(100vw - 40px); display:flex; align-items:center; gap:8px; transform:translateY(calc(100% + 110px)); transition:transform .3s } .show .sn-dock { transform:none }
 .sn-fab { min-width:0; display:flex; align-items:center; gap:.5rem; min-height:48px; padding:0 1.1rem; border:1px solid var(--hair); border-radius:99px; background:var(--surface); color:var(--ink); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; box-shadow:0 8px 24px var(--shadow); transition:transform .3s; touch-action:manipulation }
 .sn-fab span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } .sn-fab b { font-size:1.2rem; line-height:1 }
 .sn-top { flex:none; transition:opacity .2s; width:48px; height:48px; display:grid; place-items:center; border:1px solid var(--hair); border-radius:50%; background:var(--surface); color:var(--ink); cursor:pointer; box-shadow:0 8px 24px var(--shadow); touch-action:manipulation }
 .sn-top.off { opacity:0; pointer-events:none }
 .sn-bd { position:fixed; z-index:66; inset:0; background:color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter:blur(4px) }
-.sn-sheet { scroll-padding:3rem 0; position:fixed; z-index:67; left:12px; right:12px; bottom:148px; max-height:calc(100dvh - 148px - 110px); overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:.4rem .7rem 1rem; background:var(--surface); border:1px solid var(--hair); border-radius:20px; box-shadow:0 16px 48px var(--shadow); display:flex; flex-direction:column; max-width:34rem; margin-left:auto }
+.sn-sheet { scroll-padding:3rem 0; position:fixed; z-index:67; left:12px; right:12px; bottom:calc(148px + var(--dock-h)); max-height:calc(100dvh - 148px - 110px - var(--dock-h)); overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:.4rem .7rem 1rem; background:var(--surface); border:1px solid var(--hair); border-radius:20px; box-shadow:0 16px 48px var(--shadow); display:flex; flex-direction:column; max-width:34rem; margin-left:auto }
 .sn-sheet .sn-i { min-height:48px; font-size:.82rem; color:var(--ink); padding:.35rem .8rem }
 .sn-sheet .sn-gh { position:sticky; top:0; margin:.5rem 0 .2rem; padding:.4rem .8rem; background:var(--surface); z-index:1 }
 @media (min-width:1280px) {

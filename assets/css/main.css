@@ -1,7 +1,7 @@
 /* Editorial magazine system, following the reference page: warm paper, ink, one orange accent, big serif display. */
-:root { --px:4px; --pad:clamp(20px,4vw,56px); --serif:'Instrument Serif',Georgia,'Times New Roman',serif; --sans:'Inter Tight Variable','Inter Tight',system-ui,sans-serif; --display:var(--serif); --body:var(--sans); --mono:var(--sans); --acc:#ff4b1f; --lava:var(--acc); --accent:var(--acc); --step:6px; --geo:none; --r:28px; --ease:cubic-bezier(.2,.8,.2,1) }
+:root { --dock-h:0px; --g-bg:rgba(255,251,244,.74); --g-br:rgba(14,14,12,.1); --g-ink:#0e0e0c; --g-sh:0 10px 34px rgba(20,14,6,.16); --px:4px; --pad:clamp(20px,4vw,56px); --serif:'Instrument Serif',Georgia,'Times New Roman',serif; --sans:'Inter Tight Variable','Inter Tight',system-ui,sans-serif; --display:var(--serif); --body:var(--sans); --mono:var(--sans); --acc:#ff4b1f; --lava:var(--acc); --accent:var(--acc); --step:6px; --geo:none; --r:28px; --ease:cubic-bezier(.2,.8,.2,1) }
 html.light, html:not(.dark) { --acc-t:#b33000; --bg:#efeae2; --paper:#e6e0d5; --ink:#0e0e0c; --mut:#6d675d; --hair:#c9c2b4; --dk:#0e0e0c; --dk-ink:#efeae2; --dk-mut:#b9b2a5; --dk-hair:#3a3731; --accent-2:#1f7a4d; --surface:#f6f2ea; color-scheme:light }
-html.dark { --acc-t:var(--acc); --bg:#0b0a08; --paper:#14120f; --ink:#efeae2; --mut:#9a9285; --hair:#3a3731; --dk:#14120f; --dk-ink:#efeae2; --dk-mut:#b9b2a5; --dk-hair:#3a3731; --accent-2:#5fd08f; --surface:#161411; color-scheme:dark }
+html.dark { --g-bg:rgba(16,14,12,.72); --g-br:rgba(255,255,255,.13); --g-ink:#efeae2; --g-sh:0 10px 34px rgba(0,0,0,.5); --acc-t:var(--acc); --bg:#0b0a08; --paper:#14120f; --ink:#efeae2; --mut:#9a9285; --hair:#3a3731; --dk:#14120f; --dk-ink:#efeae2; --dk-mut:#b9b2a5; --dk-hair:#3a3731; --accent-2:#5fd08f; --surface:#161411; color-scheme:dark }
 html { --shadow:color-mix(in srgb,var(--ink) 14%,transparent); --line:var(--hair); --edge:var(--ink); --edge2:var(--acc); --panel:var(--surface); --highlight:color-mix(in srgb,var(--acc) 18%,var(--bg)) }
 *,*::before,*::after { box-sizing:border-box }
 html { background:var(--bg); -webkit-text-size-adjust:100%; text-size-adjust:100% } html.lenis, html.lenis body { height:auto } .lenis.lenis-smooth { scroll-behavior:auto !important }
@@ -16,13 +16,6 @@ a { color:inherit } img { display:block; max-width:100% }
 .o { font-style:italic; color:var(--acc); -webkit-text-stroke:0 }
 .gsap-ready .rv { opacity:0 } .mask { overflow:hidden } .mask-line { display:block; overflow:hidden }
 /* Shell */
-.hdr { position:fixed; inset:0 0 auto 0; z-index:80; display:flex; justify-content:space-between; align-items:center; padding:22px var(--pad); mix-blend-mode:difference; color:#fff; pointer-events:none }
-.hdr > * { pointer-events:auto }
-.burger { all:unset; pointer-events:auto; display:none; cursor:pointer; font:500 12px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; border:1px solid currentColor; border-radius:99px; padding:9px 14px }
-.logo { font:500 12px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; text-decoration:none }
-.nav { display:flex; gap:clamp(.8rem,2vw,1.8rem); align-items:center }
-.nav a { text-decoration:none; position:relative } .nav a::after { content:''; position:absolute; left:0; bottom:-3px; height:1px; width:100%; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .4s var(--ease) } .nav a:hover::after, .nav a.router-link-exact-active::after { transform:scaleX(1); transform-origin:left }
-.tsw { display:flex; border:1px solid currentColor; border-radius:99px; padding:2px } .tsw button { all:unset; pointer-events:auto; cursor:pointer; padding:.3rem .65rem; border-radius:99px; font:inherit } .tsw button.on { background:#fff; color:#000 }
 .glass { background:color-mix(in srgb,var(--bg) 80%,transparent); border:1px solid var(--hair); backdrop-filter:blur(10px) }
 /* Cursor */
 .cur { position:fixed; left:0; top:0; z-index:100; pointer-events:none; mix-blend-mode:difference; color:#fff }
@@ -46,19 +39,8 @@ main { min-height:100vh }
 .foot { background:var(--acc); color:#0e0e0c; padding:14vh var(--pad) 28px; overflow:hidden }
 .foot .big { font:400 clamp(60px,14vw,240px)/.85 var(--serif); letter-spacing:-.03em }
 .foot a { text-underline-offset:3px }
-.fab { position:fixed; right:20px; bottom:20px; z-index:70; background:#d03608; color:#fff; border-radius:99px; padding:16px 24px; text-decoration:none; font:600 13px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; box-shadow:0 8px 30px rgba(0,0,0,.3) }
+.fab { position:fixed; right:20px; bottom:calc(20px + var(--dock-h)); z-index:70; background:#d03608; color:#fff; border-radius:99px; padding:16px 24px; text-decoration:none; font:600 13px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; box-shadow:0 8px 30px rgba(0,0,0,.3) }
 @media (prefers-reduced-motion:reduce) { .gsap-ready .rv { opacity:1 } }
-@media (max-width:800px) {
-  .hdr { flex-wrap:nowrap; padding:14px var(--pad) }
-  .burger { display:block }
-  .nav { display:none }
-  .hdr.open { mix-blend-mode:normal; color:var(--ink) }
-  .hdr.open .logo, .hdr.open .burger { position:relative; z-index:2 }
-  .hdr.open .nav { display:flex; position:fixed; inset:0; z-index:1; background:var(--bg); flex-direction:column; align-items:flex-start; justify-content:center; gap:1.4rem; padding:90px var(--pad) var(--pad); font-size:15px }
-  .hdr.open .nav a:not(.orig) { font:400 clamp(2.6rem,12vw,4rem)/1 var(--serif); letter-spacing:-.01em; text-transform:none }
-  .hdr.open .tsw button.on { background:var(--ink); color:var(--bg) }
-  .hdr.open .nav .orig { display:inline-flex }
-}
 /* Inner pages */
 main:not(.home):not(.mapa) { padding:0 var(--pad) clamp(4rem,10vw,8rem); max-width:1440px; margin:0 auto }
 .lede { font:400 clamp(1.3rem,2.4vw,2rem)/1.2 var(--serif); max-width:40ch }
@@ -81,8 +63,6 @@ table.velvet tbody tr:hover td { background:color-mix(in srgb,var(--acc) 7%,tran
 .bgv-scrim { position:absolute; inset:0; background:linear-gradient(rgba(239,234,226,.88), rgba(239,234,226,.8) 50%, rgba(239,234,226,.9)) }
 html.dark .bgv-scrim, .sec.dark .bgv-scrim, .dam .bgv-scrim { background:linear-gradient(rgba(8,7,5,.66), rgba(8,7,5,.56) 50%, rgba(8,7,5,.76)) }
 @media (max-width:800px) {
-  .hdr.solid:not(.open) { mix-blend-mode:normal; color:var(--ink); background:color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid var(--hair) }
-  .hdr.solid:not(.open) .tsw button.on { background:var(--ink); color:var(--bg) }
 }
 
 /* second review: small accent text on dark blocks keeps the bright accent; touch targets >= 44px on touch screens */
@@ -123,54 +103,9 @@ a[target="_blank"]:not(.fab):not(.hs-go):not(.cb):not(.btn):not(.dhc-i)::after {
 .fdata { margin-top:6vh; padding-top:1.4rem; border-top:1px solid #0e0e0c; display:grid; gap:1rem; justify-items:start } .fdata p { margin:0; max-width:70ch; font-size:12px; line-height:1.6; letter-spacing:.02em }
 .fdata { padding-bottom:3.5rem }
 /* header and cursor over the orange footer: dark ink instead of the difference blend (which renders cyan on orange) */
-html.over-foot .hdr:not(.open) { mix-blend-mode:normal; color:#0e0e0c }
-html.over-foot .hdr:not(.open) .tsw button.on { background:#0e0e0c; color:#ff4b1f }
 html.cur-foot .cur { mix-blend-mode:normal; color:#0e0e0c } html.cur-foot .cur-dot { background:#0e0e0c } html.cur-foot .cur-ring { border-color:#0e0e0c }
 .fdata p { font-size:15px; line-height:1.65; letter-spacing:0; text-transform:none; max-width:64ch; font-weight:500 }
-@media (max-width:800px) { html.over-foot .hdr.solid:not(.open) { color:var(--ink) } html.over-foot .hdr.solid:not(.open) .tsw button.on { background:var(--ink); color:var(--bg) } }
 .fs-row.fs-pg { padding-left:0; padding-right:0 }
 
-/* Header: glass chips in the site palette. No blend mode, so contrast no longer depends on what is behind (ink on 80% theme surface, AA in light and dark). */
-html .hdr, html.over-foot .hdr:not(.open), html .hdr.solid:not(.open) { mix-blend-mode:normal; color:var(--ink); background:none; border:0; -webkit-backdrop-filter:none; backdrop-filter:none; padding:14px var(--pad); --gl-bg:color-mix(in srgb, var(--bg) 80%, transparent); --gl-br:color-mix(in srgb, var(--ink) 20%, transparent) }
-.hdr .logo, .hdr .nav, .hdr .burger { background:var(--gl-bg); border:1px solid var(--gl-br); border-radius:99px; -webkit-backdrop-filter:blur(16px) saturate(1.6); backdrop-filter:blur(16px) saturate(1.6); box-shadow:0 6px 22px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.28); color:var(--ink) }
-.hdr .logo { padding:.85rem 1.15rem; min-height:44px; display:inline-flex; align-items:center; font-weight:600 }
-.hdr .nav { padding:.3rem .4rem .3rem 1.25rem; gap:clamp(.7rem,1.6vw,1.5rem); font-weight:500 }
-.hdr .nav a:not(.orig) { min-height:36px; display:inline-flex; align-items:center }
-.hdr .orig { border:1px solid color-mix(in srgb, var(--ink) 55%, transparent); padding:.45rem .9rem }
-.hdr .orig:hover { background:var(--ink); color:var(--bg); border-color:var(--ink) }
-.hdr .tsw { border:1px solid color-mix(in srgb, var(--ink) 40%, transparent); background:color-mix(in srgb, var(--bg) 55%, transparent) }
-.hdr .tsw button { padding:.4rem .75rem; min-height:32px; display:inline-flex; align-items:center; font-weight:600 }
-.hdr .tsw button.on, html.over-foot .hdr:not(.open) .tsw button.on { background:var(--ink); color:var(--bg) }
-.hdr .tsw button:not(.on):hover { background:color-mix(in srgb, var(--ink) 14%, transparent) }
-.hdr a:focus-visible, .hdr button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
-.hdr .burger { padding:0 1.1rem; min-height:44px; min-width:64px; justify-content:center; align-items:center; font-weight:600 }
-@media (max-width:800px) {
-  html .hdr, html .hdr.solid:not(.open), html.over-foot .hdr.solid:not(.open) { padding:12px var(--pad); color:var(--ink) }
-  .hdr .logo { padding:.7rem .95rem }
-  .hdr.open .nav { background:color-mix(in srgb, var(--bg) 92%, transparent); -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px); border:0; border-radius:0; box-shadow:none; padding:90px var(--pad) var(--pad) }
-  .hdr.open .tsw { background:none; border-color:var(--ink) }
-  .hdr.open .tsw button { min-height:44px; padding-inline:1rem }
-  .hdr.open .orig { border-color:var(--ink) }
-}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .hdr .logo, .hdr .nav, .hdr .burger { background:color-mix(in srgb, var(--bg) 94%, transparent) } }
-
-/* header: current page keeps its underline */
-.hdr .nav a[aria-current=page]::after { transform:scaleX(1); transform-origin:left }
-.hdr .nav a[aria-current=page]:not(.orig) { color:var(--acc-t) }
-
-/* header logo: volcano mark left of the label */
-.hdr .logo { gap:.55rem }
-.logo-v { flex:none; display:block } .logo-v .lava { stroke:var(--acc) }
-.hdr .logo:hover .logo-v { transform:translateY(-1px) } .logo-v { transition:transform .3s }
-
-/* Light mode header: real glass. Translucent warm tint, strong blur and saturation, bright inner edge, soft shadow. Dark mode unchanged. */
-html.light .hdr, html:not(.dark) .hdr { --gl-bg:rgba(255,251,244,.38); --gl-br:rgba(255,255,255,.62) }
-html.light .hdr .logo, html.light .hdr .nav, html.light .hdr .burger, html:not(.dark) .hdr .logo, html:not(.dark) .hdr .nav, html:not(.dark) .hdr .burger {
-  background:linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,250,240,.46)); border-color:rgba(255,255,255,.75);
-  -webkit-backdrop-filter:blur(22px) saturate(1.9) brightness(1.04); backdrop-filter:blur(22px) saturate(1.9) brightness(1.04);
-  box-shadow:0 8px 30px rgba(20,14,6,.22), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.25) }
-html.light .hdr .tsw, html:not(.dark) .hdr .tsw { background:rgba(255,255,255,.34); border-color:rgba(14,14,12,.22) }
-html.light .hdr .orig, html:not(.dark) .hdr .orig { background:rgba(255,255,255,.3) }
-
-.hdr .logo span { white-space:nowrap }
-@media (max-width:430px) { .hdr .logo { padding-inline:.8rem; gap:.45rem; font-size:11px; letter-spacing:.07em } .logo-v { width:20px; height:20px } }
+html.has-dock { --dock-h:calc(80px + env(safe-area-inset-bottom)) }
+html.has-dock body { padding-bottom:var(--dock-h) }

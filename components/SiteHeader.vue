@@ -1,47 +1,113 @@
 <template>
-  <header class="hdr" :class="{ open, solid }">
-    <NuxtLink to="/" class="logo" data-cursor="início"><svg class="logo-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 21h19" /><path d="M4.6 21 9.4 9.2h5.2L19.4 21" /><path d="M9.4 9.2c1.1 1 4.1 1 5.2 0" /><path class="lava" d="M12 11.6v3.1m-1.9 1.2 1.9 1.6 1.9-1.6" /><path d="M11 6.6c-1.3-.9-1.2-2.4.1-3 .2 1.2 1.5 1.1 1.9 2.3.3 1-.4 1.5-.9 1.8" /></svg><span>{{ t('Observatório do Vulcão') }}</span></NuxtLink>
-    <button type="button" class="burger" :aria-expanded="open" aria-controls="site-nav" @click="open = !open">{{ open ? t('Fechar') : t('Menu') }}</button>
-    <nav id="site-nav" class="nav mono" @click="onNav">
-      <NuxtLink to="/">{{ t('Início') }}</NuxtLink><NuxtLink to="/mapa">{{ t('Mapa') }}</NuxtLink><NuxtLink to="/explorar">{{ t('Explorar') }}</NuxtLink><NuxtLink to="/fontes">{{ t('Fontes') }}</NuxtLink><NuxtLink to="/sobre">{{ t('Sobre') }}</NuxtLink>
-      <a :href="legacy" class="orig" data-cursor="html">More Info</a>
-      <div class="tsw" role="group" aria-label="Idioma / Language">
-        <button :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
-        <button :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
+  <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden }">
+    <div class="vh-bar">
+      <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
+        <svg class="vh-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 21h19" /><path d="M4.6 21 9.4 9.2h5.2L19.4 21" /><path d="M9.4 9.2c1.1 1 4.1 1 5.2 0" /><path class="lava" d="M12 11.6v3.1m-1.9 1.2 1.9 1.6 1.9-1.6" /><path d="M11 6.6c-1.3-.9-1.2-2.4.1-3 .2 1.2 1.5 1.1 1.9 2.3.3 1-.4 1.5-.9 1.8" /></svg>
+        <span class="vh-wm">{{ t('Observatório do Vulcão') }}</span>
+      </NuxtLink>
+      <nav id="site-nav" class="vh-nav" :aria-label="t('Principal')">
+        <NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to">{{ t(l.l) }}</NuxtLink>
+      </nav>
+      <div class="vh-tools">
+        <a :href="legacy" class="vh-more" data-cursor="html">More Info</a>
+        <div class="vh-lang" role="group" aria-label="Idioma / Language">
+          <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
+          <button type="button" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
+        </div>
+        <button type="button" class="vh-ic" :aria-label="isDark ? t('Tema claro') : t('Tema escuro')" :title="isDark ? t('Tema claro') : t('Tema escuro')" @click="choice = isDark ? 'light' : 'dark'">
+          <svg v-if="isDark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" /></svg>
+          <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+        </button>
+        <button type="button" class="vh-ic vh-burger" :aria-expanded="open" aria-controls="vh-sheet" :aria-label="open ? t('Fechar') : t('Menu')" @click="open = !open">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 8h16" /><path class="l2" d="M4 16h16" /></svg>
+        </button>
       </div>
-      <div class="tsw" role="group" :aria-label="t('Tema')">
-        <button v-for="o in opts" :key="o.v" :class="{ on: choice === o.v }" :aria-pressed="choice === o.v" @click="choice = o.v">{{ t(o.l) }}</button>
+    </div>
+    <div id="vh-sheet" class="vh-sheet" :aria-hidden="!open" @click="onNav">
+      <nav class="vh-big" :aria-label="t('Principal')"><NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to" :tabindex="open ? 0 : -1">{{ t(l.l) }}</NuxtLink></nav>
+      <div class="vh-sheet-row">
+        <a :href="legacy" class="vh-more" :tabindex="open ? 0 : -1">More Info</a>
+        <div class="vh-lang" role="group" aria-label="Idioma / Language">
+          <button type="button" :tabindex="open ? 0 : -1" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
+          <button type="button" :tabindex="open ? 0 : -1" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
+        </div>
       </div>
-    </nav>
+    </div>
   </header>
 </template>
 
 <script setup lang="ts">
-import type { ThemeChoice } from '~/composables/useTheme'
-const open = ref(false), solid = ref(false)
+const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/fontes', l: 'Fontes' }, { to: '/sobre', l: 'Sobre' }]
+const open = ref(false), solid = ref(false), hidden = ref(false)
+const route = useRoute()
+const onHero = computed(() => route.path.replace(/\/+$/, '') === '' && !solid.value)
 onMounted(() => {
-  // Over the orange footer the difference blend turns the header and cursor cyan. There they switch to plain dark ink.
   const root = document.documentElement
+  let last = scrollY, tick = false
   const f = () => {
-    solid.value = scrollY > 60
-    const ft = document.querySelector('footer.foot')
-    const hh = (document.querySelector('.hdr') as HTMLElement | null)?.offsetHeight ?? 74
-    root.classList.toggle('over-foot', !!ft && ft.getBoundingClientRect().top < hh && ft.getBoundingClientRect().bottom > hh)
+    tick = false
+    const y = scrollY
+    solid.value = y > 40
+    if (open.value || y < 120) hidden.value = false
+    else if (y > last + 8) hidden.value = true
+    else if (y < last - 8) hidden.value = false
+    if (Math.abs(y - last) > 8) last = y
   }
+  const onScroll = () => { if (!tick) { tick = true; requestAnimationFrame(f) } }
   const mv = (e: PointerEvent) => root.classList.toggle('cur-foot', !!(e.target as Element | null)?.closest?.('footer.foot'))
-  f(); addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); addEventListener('pointermove', mv, { passive: true })
-  onBeforeUnmount(() => { removeEventListener('scroll', f); removeEventListener('resize', f); removeEventListener('pointermove', mv); root.classList.remove('over-foot', 'cur-foot') })
+  const onFocus = () => { hidden.value = false }
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open.value) open.value = false }
+  f(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('pointermove', mv, { passive: true }); addEventListener('keydown', onKey)
+  document.querySelector('.vh')?.addEventListener('focusin', onFocus)
+  onBeforeUnmount(() => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', mv); removeEventListener('keydown', onKey); root.classList.remove('cur-foot', 'menu-open') })
 })
+watch(open, (v) => { if (import.meta.client) document.documentElement.classList.toggle('menu-open', v); if (v) hidden.value = false })
 const onNav = (e: Event) => { if ((e.target as HTMLElement).closest('a')) open.value = false }
-watch(() => useRoute().fullPath, () => (open.value = false))
-const { choice } = useTheme()
+watch(() => route.fullPath, () => (open.value = false))
+const { choice, isDark } = useTheme()
 const { t, locale, setLocale } = useLocale()
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
-const opts: { v: ThemeChoice; l: string }[] = [{ v: 'light', l: 'Claro' }, { v: 'dark', l: 'Escuro' }]
 </script>
 
-<style scoped>
-.orig { border:1px solid currentColor; border-radius:999px; padding:.3rem .8rem; text-decoration:none }
-.orig:hover { background:#fff; color:#000 }
-.orig::after { display:none }
+<style>
+/* Header: one floating frosted bar. Clear over the hero photo, theme-tinted glass elsewhere, hides on scroll down. */
+.vh { position:fixed; z-index:120; top:0; left:0; right:0; padding:12px var(--pad) 0; pointer-events:none; transition:transform .45s var(--ease), opacity .3s; --vh-ink:var(--g-ink); --vh-bg:var(--g-bg); --vh-br:var(--g-br); --vh-sh:var(--g-sh); color:var(--vh-ink) }
+.vh > * { pointer-events:auto }
+.vh.hide:not(.open) { transform:translateY(calc(-100% - 16px)); opacity:0 }
+.vh.hero { --vh-ink:#fff; --vh-bg:rgba(12,10,8,.34); --vh-br:rgba(255,255,255,.24); --vh-sh:0 8px 30px rgba(0,0,0,.28) }
+.vh-bar { max-width:1320px; margin-inline:auto; height:56px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; padding:0 8px 0 18px; border-radius:99px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s, box-shadow .35s, color .35s }
+.vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
+.vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
+.vh-logo { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; white-space:nowrap; font:600 12px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase }
+.vh-v { flex:none; display:block; transition:transform .3s } .vh-v .lava { stroke:var(--acc) } .vh-logo:hover .vh-v { transform:translateY(-2px) }
+.vh-nav { display:flex; justify-content:center; gap:.2rem; min-width:0 }
+.vh-nav a { position:relative; display:inline-flex; align-items:center; min-height:36px; padding:0 .95rem; border-radius:99px; white-space:nowrap; font:500 11.5px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; opacity:.86; transition:background .25s, color .25s, opacity .25s }
+.vh-nav a:hover { opacity:1; background:color-mix(in srgb, currentColor 11%, transparent) }
+.vh-nav a[aria-current=page] { opacity:1; background:color-mix(in srgb, var(--acc) 20%, transparent); color:var(--acc-t) }
+.vh.hero .vh-nav a[aria-current=page] { color:#ffb199; background:rgba(255,75,31,.28) }
+.vh-tools { display:flex; align-items:center; gap:.45rem; white-space:nowrap }
+.vh-more { display:inline-flex; align-items:center; min-height:36px; padding:0 .9rem; border-radius:99px; border:1px solid color-mix(in srgb, currentColor 35%, transparent); font:500 11px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; transition:background .25s, color .25s, border-color .25s }
+.vh-more:hover { background:var(--acc); border-color:var(--acc); color:#fff }
+.vh-lang { display:inline-flex; padding:3px; border-radius:99px; background:color-mix(in srgb, currentColor 10%, transparent) }
+.vh-lang button { all:unset; box-sizing:border-box; cursor:pointer; min-width:34px; min-height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:99px; font:600 11px/1 var(--sans); letter-spacing:.08em; opacity:.75; transition:background .25s, color .25s, opacity .25s } .vh-lang button:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
+.vh-lang button.on { opacity:1; background:var(--acc); color:#fff }
+.vh-ic { all:unset; box-sizing:border-box; cursor:pointer; width:40px; height:40px; display:inline-grid; place-items:center; border-radius:50%; transition:background .25s } .vh-ic:hover { background:color-mix(in srgb, currentColor 12%, transparent) } .vh-ic:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
+.vh-burger { display:none } .vh-burger path { transition:transform .3s var(--ease); transform-origin:center } .vh.open .vh-burger .l1 { transform:translateY(4px) rotate(45deg) } .vh.open .vh-burger .l2 { transform:translateY(-4px) rotate(-45deg) }
+.vh-sheet { display:none }
+@media (max-width:1100px) { .vh-tools > .vh-more { display:none } .vh-nav a { padding:0 .7rem } }
+@media (max-width:800px) {
+  .vh { padding-top:10px }
+  .vh-bar { height:auto; display:flex; justify-content:space-between; background:none; border:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; padding:0; gap:.5rem }
+  .vh-logo, .vh-tools { background:var(--vh-bg); border:1px solid var(--vh-br); border-radius:99px; -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s }
+  .vh-logo { padding:0 .95rem 0 .8rem; min-height:48px; min-width:0; font-size:11px; letter-spacing:.07em } .vh-v { width:20px; height:20px }
+  .vh-nav, .vh-tools > .vh-lang, .vh-tools > .vh-more { display:none }
+  .vh-tools { padding:2px; gap:0 } .vh-ic { width:44px; height:44px } .vh-burger { display:inline-grid }
+  .vh-sheet { display:flex; flex-direction:column; justify-content:center; gap:2rem; position:fixed; inset:0; z-index:-1; padding:96px var(--pad) calc(40px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter:blur(26px) saturate(1.5); backdrop-filter:blur(26px) saturate(1.5); color:var(--ink); opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s; pointer-events:none }
+  .vh.open .vh-sheet { opacity:1; visibility:visible; pointer-events:auto }
+  .vh.open { --vh-ink:var(--ink); --vh-bg:color-mix(in srgb, var(--bg) 80%, transparent); --vh-br:var(--hair) }
+  .vh-big { display:flex; flex-direction:column; align-items:flex-start; gap:.2rem } .vh-big a { font:400 clamp(2.6rem,12vw,4rem)/1.05 var(--serif); letter-spacing:-.01em; color:var(--ink); padding:.15rem 0 } .vh-big a[aria-current=page] { color:var(--acc-t) }
+  .vh-sheet-row { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; color:var(--ink) }
+}
+html.menu-open, html.menu-open body { overflow:hidden }
+@media (prefers-reduced-motion:reduce) { .vh, .vh-bar, .vh-nav a, .vh-sheet { transition:none } }
 </style>

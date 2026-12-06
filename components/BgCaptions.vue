@@ -45,7 +45,7 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 </script>
 
 <style scoped>
-.bcap { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:65; width:max-content; max-width:min(760px, calc(100vw - 340px)); text-align:center; pointer-events:none; padding:.55rem 1rem .5rem; background:rgba(8,7,5,.82); border-radius:12px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px) }
+.bcap { position:fixed; left:50%; bottom:calc(20px + var(--dock-h)); transform:translateX(-50%); z-index:65; width:max-content; max-width:min(760px, calc(100vw - 340px)); text-align:center; pointer-events:none; padding:.55rem 1rem .5rem; background:rgba(8,7,5,.82); border-radius:12px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px) }
 .bcap-t { margin:0; color:#fff; font:500 clamp(15px,1.5vw,19px)/1.35 var(--sans); text-wrap:balance }
 .bcap-s { margin:.3rem 0 0; font-size:10px; letter-spacing:.05em; color:rgba(255,255,255,.72) }
 @media (max-width:800px) { .bcap { bottom:72px; max-width:calc(100vw - 24px) } .bcap-t { font-size:15px } }

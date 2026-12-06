@@ -91,6 +91,7 @@ export const EN: Record<string, string> = {
  "Mapa de processos de terras raras ao redor do planalto, por titular": "Map of rare earth claims around the plateau, by holder",
  "Início": "Home",
  "Mapa": "Map",
+ "Tema claro": "Light theme",
  "Explorar": "Explore",
  "Fontes": "Sources",
  "Sobre": "About",

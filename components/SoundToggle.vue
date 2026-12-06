@@ -16,7 +16,7 @@ const show = computed(() => !!active.value)
 </script>
 
 <style scoped>
-.snd { position:fixed; left:16px; bottom:16px; z-index:70; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
+.snd { position:fixed; left:16px; bottom:calc(16px + var(--dock-h)); z-index:70; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
   color:#fff; background:rgba(12,10,8,.62); border:1px solid rgba(255,255,255,.35); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
   transition:background .2s, transform .2s, color .2s }
 .snd:hover { transform:scale(1.06) }

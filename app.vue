@@ -4,6 +4,7 @@
     <Cursor />
     <SiteHeader />
     <div class="page-wrap"><NuxtPage :key="locale" :transition="false" /></div>
+    <BottomDock />
     <SoundToggle />
     <BgCaptions />
     <ContributeModal />
