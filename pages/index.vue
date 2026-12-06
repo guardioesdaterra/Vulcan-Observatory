@@ -309,7 +309,7 @@ const hue = (s: string) => { let h = 0; for (const ch of s) h = (h * 31 + ch.cha
 const initials = (s: string) => s.replace(/[^\p{L}\s]/gu, '').split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || s[0]
 
 // Intro text in short beats. Wording is the original paragraph, split; emphasised parts are in k.
-const MAN = [
+const MAN: { kpt: string; ken: string; src?: boolean; lines: { pt: string; en: string; k?: string[]; big?: boolean }[] }[] = [
   { kpt: 'Onde', ken: 'Where', src: true, lines: [
     { pt: 'Nos 1.300 metros de altitude,', en: 'At 1,300 meters of altitude,', k: ['1.300 metros', '1,300 meters'] },
     { pt: 'um vulcão milenar colapsado de 33 km', en: 'an ancient volcano, collapsed, 33 km wide,', k: ['33 km', '33 km'] },

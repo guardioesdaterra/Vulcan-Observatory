@@ -134,7 +134,7 @@ const SCI = ['Bokermannohyla vulcaniae', 'Scinax caldarum', 'Scinax ranki', 'Pro
 const ital = (x: string) => SCI.reduce((a, n) => a.split(n).join('<em>' + n + '</em>'), x.replace(/&/g, '&amp;').replace(/</g, '&lt;'))
 const pl = (f: { pt: string; en: string }) => (locale.value === 'en' ? f.en : f.pt)
 const en = (b: string) => (locale.value === 'en' ? b.replace(/(\d),(\d)/g, '$1.$2').replace(/(\d)\.(\d{3})/g, '$1,$2').replace(' e ', ' and ') : b)
-const RefLinks = defineComponent({ props: { refs: { type: [String, Array], required: true } }, setup: (p) => () => h('span', {}, (Array.isArray(p.refs) ? p.refs : [p.refs]).flatMap((id: string, i: number) => [i ? ' ' : '', h('a', { href: '#ref-' + id, class: 'mono' }, [...PRATA_REFS, ...MUN_REFS].find((r) => r.id === id)?.cite)])) })
+const RefLinks = defineComponent({ props: { refs: { type: [String, Array], required: true } }, setup: (p) => () => h('span', {}, ((Array.isArray(p.refs) ? p.refs : [p.refs]) as string[]).flatMap((id: string, i: number) => [i ? ' ' : '', h('a', { href: '#ref-' + id, class: 'mono' }, [...PRATA_REFS, ...MUN_REFS].find((r) => r.id === id)?.cite)])) })
 const refOf = (id: string) => BIO_REFS.find((r) => r.id === id)!
 const props = defineProps<{ order?: string[] }>()
 const hash = computed(() => useRoute().hash)
