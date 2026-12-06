@@ -310,7 +310,7 @@ const num = (v) => (v === '' || v === null || v === undefined ? null : Number.is
 const esc = (s) => encodeURIComponent(String(s));
 
 // ---- hero highlights (home slider): overrides and custom slides, edited in the admin ----
-const HERO_COLS = 'id,position,hidden,img,kicker_pt,kicker_en,title_pt,title_en,text_pt,text_en,cta_pt,cta_en,to_url,ext,updated_at';
+const HERO_COLS = 'id,position,hidden,img,kicker_pt,kicker_en,title_pt,title_en,text_pt,text_en,cta_pt,cta_en,to_url,ext,layout,reel_url,updated_at';
 async function heroPublic(env) {
   if (!sbReady(env)) return json({ slides: [] }, 200, { 'cache-control': 'no-store' });
   try { const [slides, images] = await Promise.all([sbJson(env, `vulcan_hero_slides?select=${HERO_COLS}&order=position.asc.nullslast,id.asc`), sbJson(env, 'vulcan_hero_images?select=id,url,alt_pt,alt_en,credit')]); return json({ slides: slides || [], images: images || [] }, 200, { 'cache-control': 'public, max-age=60' }); } catch { return json({ slides: [] }, 200, { 'cache-control': 'no-store' }); }
@@ -333,6 +333,10 @@ async function adminHero(req, env, path, m, actor) {
     if (!b) return err(400, 'bad_request');
     const to = clean(b.to_url, 500);
     if (to && !/^(#|\/|https?:\/\/)/.test(to)) return err(400, 'bad_link');
+    const layout = b.layout === 'reel' ? 'reel' : 'default';
+    const reel = clean(b.reel_url, 500);
+    if (reel && !/^(https:\/\/|\/media\/|\/videos\/)/.test(reel)) return err(400, 'bad_reel');
+    if (layout === 'reel' && !reel) return err(400, 'bad_reel');
     const img = clean(b.img, 60);
     if (img && !/^[a-z0-9-]{1,60}$/.test(img)) return err(400, 'bad_image');
     if (/^up-/.test(img) && !((await sbJson(env, `vulcan_hero_images?id=eq.${esc(img)}&select=id`)) || []).length) return err(400, 'bad_image');
@@ -340,7 +344,7 @@ async function adminHero(req, env, path, m, actor) {
     if (Number.isNaN(pos)) return err(400, 'bad_position');
     const t = (k, n) => clean(b[k], n) || null;
     const row = { id, position: pos === null ? null : Math.round(pos), hidden: b.hidden === true, img: img || null, kicker_pt: t('kicker_pt', 80), kicker_en: t('kicker_en', 80), title_pt: t('title_pt', 160), title_en: t('title_en', 160),
-      text_pt: t('text_pt', 320), text_en: t('text_en', 320), cta_pt: t('cta_pt', 40), cta_en: t('cta_en', 40), to_url: to || null, ext: b.ext === true, updated_by: actor, updated_at: new Date().toISOString() };
+      text_pt: t('text_pt', 320), text_en: t('text_en', 320), cta_pt: t('cta_pt', 40), cta_en: t('cta_en', 40), to_url: to || null, ext: b.ext === true, layout, reel_url: reel || null, updated_by: actor, updated_at: new Date().toISOString() };
     const before = await sbJson(env, `vulcan_hero_slides?id=eq.${esc(id)}&select=*`);
     const out = await sbJson(env, 'vulcan_hero_slides?on_conflict=id', { method: 'POST', headers: { prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([row]) });
     await placeAudit(env, null, actor, 'hero_save:' + id, before && before[0], row);

@@ -65,6 +65,10 @@ r = await call('/api/admin/hero/agua', 'PUT', { title_pt: 'Novo titulo', title_e
 r = await call('/api/admin/hero/agua', 'PUT', { title_pt: 'Novo titulo', title_en: 'New title', position: 5, to_url: '#cidades' }, cookie); t('admin saves hero override', r.status === 200 && hero.get('agua').title_en === 'New title' && hero.get('agua').updated_by === 'boss@example.org');
 r = await call('/api/hero'); t('public hero readable without login', r.status === 200 && (await r.json()).slides.length === 1);
 r = await call('/api/admin/hero/agua/reset', 'POST', {}, cookie); t('reset removes override', r.status === 200 && hero.size === 0);
+r = await call('/api/admin/hero/agua', 'PUT', { layout: 'reel', reel_url: 'javascript:alert(1)', to_url: '#x' }, cookie); t('reel rejects unsafe url', r.status === 400);
+r = await call('/api/admin/hero/agua', 'PUT', { layout: 'reel', to_url: '#x' }, cookie); t('reel needs a video', r.status === 400);
+r = await call('/api/admin/hero/agua', 'PUT', { layout: 'reel', reel_url: '/videos/x.mp4', to_url: '#x' }, cookie); t('reel saves', r.status === 200 && hero.get('agua').layout === 'reel' && hero.get('agua').reel_url === '/videos/x.mp4');
+await call('/api/admin/hero/agua/reset', 'POST', {}, cookie);
 r = await call('/api/admin/places', 'GET', undefined, cookie); t('admin lists places with total', r.status === 200 && (await r.json()).total === 1);
 r = await call(`/api/admin/places/${id}/approve`, 'POST', {}, cookie); const ap = await r.json(); t('approve sets approved + reviewed + mirrors', ap.status === 'approved' && ap.audit === 'reviewed' && ap.mirror === 'mirrored' && calls.some((c) => c.startsWith('MIRROR') && c.includes('"source":"vulcan"') && c.includes('vulcan-' + id)));
 r = await call('/api/places'); t('public list shows approved', (await r.json()).count === 1);

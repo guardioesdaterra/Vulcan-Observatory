@@ -9,7 +9,8 @@
     <div v-if="shell" class="hs-lay hs-lay-shell" aria-hidden="false"><LayoutStage :doc="shell" :lang="locale" /></div>
     <div v-for="(s, i) in slides" v-show="i === cur" :key="'L' + s.id" class="hs-lay"><LayoutStage v-if="slideDoc(s.id)" :doc="slideDoc(s.id)" :lang="locale" /></div>
     <slot />
-    <div class="hs-card" aria-live="off">
+    <template v-for="(s, i) in slides" :key="'R' + s.id"><HeroReel v-if="s.layout === 'reel' && s.reel" :src="reelSrc(s.reel)" :poster="reelPoster(s)" :fallback="bgSrc(s)" :active="i === cur" :label="s.title" /></template>
+    <div class="hs-card" :class="{ 'has-reel': slides[cur]?.layout === 'reel' && !!slides[cur]?.reel }" aria-live="off">
       <p class="mono hs-k">{{ t('Destaques da Região') }} · {{ String(cur + 1).padStart(2, '0') }} / {{ String(slides.length).padStart(2, '0') }}</p>
       <div v-for="(s, i) in slides" v-show="i === cur && !slideDoc(s.id)?.bg.hideCard" :key="s.id" class="hs-s" :aria-hidden="i !== cur" :role="'group'" :aria-roledescription="'slide'" :aria-label="`${i + 1} / ${slides.length}`">
         <p class="mono hs-t">{{ s.kicker }}</p>
@@ -33,7 +34,7 @@
 <script setup lang="ts">
 import { NuxtLink } from '#components'
 import { resolveSrc } from '~/composables/layoutDoc'
-export interface HeroSlide { id: string; img: string; kicker: string; title: string; text: string; to: string; ext?: boolean; cta?: string; kind?: string; city?: string }
+export interface HeroSlide { id: string; img: string; kicker: string; title: string; text: string; to: string; ext?: boolean; cta?: string; kind?: string; city?: string; layout?: string; reel?: string }
 const props = defineProps<{ slides: HeroSlide[] }>()
 const { t, locale } = useLocale()
 const img = useImg()
@@ -44,6 +45,10 @@ const slideDoc = (id: string) => layouts.value['hero:slide:' + id]?.doc || null
 const res = (v: string) => resolveSrc(v, { img, api: apiBase, site: cfg.app.baseURL })
 const bgSrc = (s: HeroSlide) => { const own = slideDoc(s.id)?.bg, sh = shell.value?.bg; const pick = own?.replace && own.img ? own.img : sh?.replace && sh.img ? sh.img : ''; return pick ? res(pick) : img(s.img) }
 const shadeA = (i: number) => { const s = props.slides[i]; return s ? Math.min(0.9, (slideDoc(s.id)?.bg.shade || 0) + (shell.value?.bg.shade || 0)) : 0 }
+const baseURL = cfg.app.baseURL.replace(/\/$/, '')
+const reelSrc = (u: string) => u.startsWith('/videos/') ? baseURL + u : (u.startsWith('/media/') && location.pathname.startsWith('/Vulcan-Observatory/') ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '') + u
+// A reel at /videos/name.mp4 uses /videos/name.jpg as its poster when present; otherwise the slide image.
+const reelPoster = (s: HeroSlide) => (s.reel?.startsWith('/videos/') && /\.mp4$/.test(s.reel) ? baseURL + s.reel.replace(/\.mp4$/, '.jpg') : bgSrc(s))
 const cur = ref(0), hold = ref(false), paused = ref(false), auto = ref(false)
 const go = (i: number) => { const n = props.slides.length; cur.value = ((i % n) + n) % n }
 let timer: ReturnType<typeof setInterval> | undefined, x0 = 0
@@ -78,6 +83,7 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 .hs-b { width:44px; height:44px; border-radius:50%; border:0; background:transparent; color:#fff; cursor:pointer; font:600 15px var(--sans) } .hs-b:hover { background:rgba(255,255,255,.15) }
 .hs-d { width:28px; height:44px; border:0; background:transparent; cursor:pointer; display:grid; place-items:center } .hs-d i { display:block; width:18px; height:3px; background:rgba(255,255,255,.4); transition:background .2s, width .2s } .hs-d.on i { background:#ff4b1f; width:26px }
 .hs-p2 { margin-left:auto; font-size:11px }
+@media (min-width:1101px) { .hs-card.has-reel { right:calc(max(0px, (100vw - 1440px) / 2) + var(--pad) + min(58vh, 500px) * .5625 + 24px); width:min(380px, calc(100vw - 2 * var(--pad))) } }
 @media (max-width:800px) { .hs-card { left:12px; right:12px; width:auto; bottom:12px; padding:1rem } .hs-p { min-height:0 } .hs-d { width:22px } }
 @media (prefers-reduced-motion: reduce) { .hs-bg img.on { animation:none } .hs-bg img { transition:none } }
 </style>

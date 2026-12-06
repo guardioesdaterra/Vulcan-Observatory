@@ -14,10 +14,10 @@ export const HERO_DEFAULTS: HeroDef[] = [
 ]
 export const heroEn = (pt: string) => EN[pt] ?? pt
 export const HERO_IMAGES = ['sc-01', 'sc-02', 'sc-03', 'sc-04', 'sc-05', 'sc-06', 'sc-07', 'sc-08', 'sc-09', 'sc-10', 'sc-11', 'sc-13', 'field-sampling', 'cheer-circle', 'ceremony-joy', 'ceremony-lake', 'crew-group', 'smoke-ceremony', 'tree-climb', 'cities', 'agua-nao-de-minerio', 'rara-e-a-nossa', 'cop31-uganda-pavilion']
-export interface HeroRow { id: string; position: number | null; hidden: boolean; img: string | null; kicker_pt: string | null; kicker_en: string | null; title_pt: string | null; title_en: string | null; text_pt: string | null; text_en: string | null; cta_pt: string | null; cta_en: string | null; to_url: string | null; ext: boolean }
+export interface HeroRow { id: string; position: number | null; hidden: boolean; img: string | null; kicker_pt: string | null; kicker_en: string | null; title_pt: string | null; title_en: string | null; text_pt: string | null; text_en: string | null; cta_pt: string | null; cta_en: string | null; to_url: string | null; ext: boolean; layout?: string | null; reel_url?: string | null }
 
 // Merge the built-in slides with admin rows: rows override non-empty fields for the current language, can hide a slide, reorder it or add custom ones.
-export function applyHero<T extends { id: string; img: string; kicker: string; title: string; text: string; to: string; ext?: boolean; cta?: string }>(base: T[], rows: HeroRow[], en: boolean): T[] {
+export function applyHero<T extends { id: string; img: string; kicker: string; title: string; text: string; to: string; ext?: boolean; cta?: string; layout?: string; reel?: string }>(base: T[], rows: HeroRow[], en: boolean): T[] {
   if (!rows?.length) return base
   const by = new Map(rows.map((r) => [r.id, r]))
   const pick = (r: HeroRow, k: 'kicker' | 'title' | 'text' | 'cta') => (en ? r[`${k}_en`] || null : r[`${k}_pt`] || null)
@@ -27,6 +27,7 @@ export function applyHero<T extends { id: string; img: string; kicker: string; t
     if (r.hidden) return []
     const o: T = { ...s, img: r.img || s.img, kicker: pick(r, 'kicker') || s.kicker, title: pick(r, 'title') || s.title, text: pick(r, 'text') || s.text, cta: pick(r, 'cta') || s.cta, to: r.to_url || s.to }
     if (r.to_url) o.ext = r.ext
+    if (r.layout === 'reel' && r.reel_url) { o.layout = 'reel'; o.reel = r.reel_url }
     return [{ pos: r.position ?? i * 10, s: o }]
   })
   const known = new Set(base.map((s) => s.id))
@@ -34,7 +35,7 @@ export function applyHero<T extends { id: string; img: string; kicker: string; t
     if (known.has(r.id) || r.hidden) continue
     const title = pick(r, 'title') || r.title_pt || r.title_en, to = r.to_url
     if (!title || !to) continue
-    items.push({ pos: r.position ?? 1000, s: { id: r.id, img: r.img || 'sc-03', kicker: pick(r, 'kicker') || r.kicker_pt || '', title, text: pick(r, 'text') || r.text_pt || '', to, ext: r.ext, cta: pick(r, 'cta') || r.cta_pt || undefined } as unknown as T })
+    items.push({ pos: r.position ?? 1000, s: { id: r.id, img: r.img || 'sc-03', kicker: pick(r, 'kicker') || r.kicker_pt || '', title, text: pick(r, 'text') || r.text_pt || '', to, ext: r.ext, cta: pick(r, 'cta') || r.cta_pt || undefined, ...(r.layout === 'reel' && r.reel_url ? { layout: 'reel', reel: r.reel_url } : {}) } as unknown as T })
   }
   return items.sort((a, b) => a.pos - b.pos).map((x) => x.s)
 }

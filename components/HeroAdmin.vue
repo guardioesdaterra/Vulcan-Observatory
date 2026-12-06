@@ -98,6 +98,17 @@
                 <p v-if="!linkOk" class="mono small warn">{{ t('Link inválido: use /caminho, #âncora ou https://') }}</p>
                 <label class="sw"><input v-model="draft.ext" type="checkbox" role="switch" /><i class="trk" /><span>{{ t('Abrir em nova aba (para links externos)') }}</span></label>
               </section>
+              <section class="sec"><h4 class="sh mono"><b>2b</b>{{ t('Estilo do destaque') }}</h4>
+                <div class="pick" role="radiogroup" :aria-label="t('Estilo do destaque')">
+                  <button type="button" role="radio" :aria-checked="draft.layout !== 'reel'" class="pk" :class="{ on: draft.layout !== 'reel' }" @click="draft.layout = 'default'"><span class="pk-n">{{ t('Padrão') }}</span></button>
+                  <button type="button" role="radio" :aria-checked="draft.layout === 'reel'" class="pk" :class="{ on: draft.layout === 'reel' }" @click="draft.layout = 'reel'"><span class="pk-n">{{ t('Reel vertical 9:16') }}</span></button>
+                </div>
+                <template v-if="draft.layout === 'reel'">
+                  <label class="fld"><span class="lb">{{ t('Vídeo do reel (mp4, 9:16)') }}</span><input v-model.trim="draft.reel_url" maxlength="500" placeholder="https://... ou /media/..." :aria-invalid="!reelOk" /></label>
+                  <p v-if="!reelOk" class="mono small warn">{{ t('Use um link https:// ou um caminho /media/') }}</p>
+                  <p class="mono small">{{ t('A imagem de fundo escolhida abaixo vira o poster do vídeo (e o fundo desfocado).') }}</p>
+                </template>
+              </section>
               <section class="sec"><h4 class="sh mono"><b>3</b>{{ t('Imagem de fundo') }}</h4>
                 <div class="pick" role="radiogroup" :aria-label="t('Imagem de fundo')">
                   <button type="button" class="pk add" :class="{ on: upOpen }" :aria-expanded="upOpen" @click="upOpen = !upOpen"><span class="pk-i plus">+</span><span class="mono">{{ t('Nova imagem') }}</span></button>
@@ -155,13 +166,13 @@ import { postExcerpt } from '~/composables/usePosts'
 const { t } = useLocale()
 const img = useImg()
 const IMGS = HERO_IMAGES, LANGS = ['pt', 'en'] as const
-type Form = { position: number | null | ''; hidden: boolean; img: string; to_url: string; ext: boolean; [k: string]: any }
+type Form = { position: number | null | ''; hidden: boolean; img: string; to_url: string; ext: boolean; layout: string; reel_url: string; [k: string]: any }
 type Entry = { id: string; idx: number; def?: HeroDef; f: Form; saved: boolean }
 const entries = ref<Entry[]>([]), busy = ref(''), offline = ref(false), toast = ref('')
 const lang = ref<'pt' | 'en'>('pt'), frame = ref<'d' | 'm'>('d')
 const baseOrder = ref<string[]>([])
 const say = (m: string) => { toast.value = m; setTimeout(() => { if (toast.value === m) toast.value = '' }, 3500) }
-const blank = (): Form => ({ position: null, hidden: false, img: '', to_url: '', ext: false, kicker_pt: '', kicker_en: '', title_pt: '', title_en: '', text_pt: '', text_en: '', cta_pt: '', cta_en: '' })
+const blank = (): Form => ({ position: null, hidden: false, img: '', to_url: '', ext: false, layout: 'default', reel_url: '', kicker_pt: '', kicker_en: '', title_pt: '', title_en: '', text_pt: '', text_en: '', cta_pt: '', cta_en: '' })
 const fromRow = (r: HeroRow): Form => { const b = blank(); for (const k of Object.keys(b)) { const v = (r as any)[k]; if (v !== undefined && v !== null) b[k] = v } return b }
 const pos = (e: Entry) => (e.f.position === '' || e.f.position == null ? (e.def ? e.idx * 10 : 1000) : Number(e.f.position))
 const sortEntries = () => entries.value.sort((a, b) => pos(a) - pos(b))
@@ -297,6 +308,7 @@ const ed = ref<Entry | null>(null), draft = reactive<Form>(blank()), snap = ref(
 const confirmReset = ref(false), confirmDiscard = ref(false)
 const drawer = ref<HTMLElement>(), closeBtn = ref<HTMLElement>()
 let opener: HTMLElement | null = null
+const reelOk = computed(() => draft.layout !== 'reel' || /^(https:\/\/|\/media\/|\/videos\/)/.test(draft.reel_url || ''))
 const linkOk = computed(() => !draft.to_url || /^(#|\/|https?:\/\/)/.test(draft.to_url))
 const dirty = computed(() => !!ed.value && JSON.stringify(draft) !== snap.value)
 async function openEdit(e: Entry) {
@@ -308,12 +320,12 @@ async function openEdit(e: Entry) {
 function closeNow() { ed.value = null; confirmReset.value = confirmDiscard.value = false; document.documentElement.classList.remove('cm-lock'); opener?.focus?.(); if (entries.value.some((e) => !e.saved && !e.def && e.id !== ed.value?.id)) entries.value = entries.value.filter((e) => e.saved || e.def) }
 function tryClose() { if (dirty.value && !(ed.value && !ed.value.saved && !ed.value.def && !draft.title_pt && !draft.title_en)) confirmDiscard.value = true; else closeNow() }
 async function save() {
-  const e = ed.value; if (!e || !linkOk.value) return
+  const e = ed.value; if (!e || !linkOk.value || !reelOk.value) return
   formMsg.value = ''
   if (!e.def && ((!draft.title_pt && !draft.title_en) || !draft.to_url)) { formMsg.value = t('Um destaque novo precisa de título e link.'); return }
   busy.value = e.id
   try { await put(e, { ...draft }); snap.value = JSON.stringify(draft); say(t('Salvo. A home mostra a mudança em até um minuto.')); sortEntries(); baseOrder.value = entries.value.map((x) => x.id); closeNow() }
-  catch (er: any) { formMsg.value = er?.response?._data?.error === 'bad_link' ? t('Link inválido: use /caminho, #âncora ou https://') : t('Não foi possível salvar.') }
+  catch (er: any) { formMsg.value = er?.response?._data?.error === 'bad_reel' ? t('Use um link https:// ou um caminho /media/') : er?.response?._data?.error === 'bad_link' ? t('Link inválido: use /caminho, #âncora ou https://') : t('Não foi possível salvar.') }
   busy.value = ''
 }
 async function doReset() {
