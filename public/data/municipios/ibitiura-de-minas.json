@@ -5,7 +5,7 @@
  "ibge": 3129905,
  "lat": -22.0514,
  "lon": -46.4586,
- "generated_at": "2026-12-06T19:11:18.734Z",
+ "generated_at": "2026-12-06T19:18:14.184Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
@@ -517,6 +517,41 @@
    ],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
+  "visit": {
+   "fetched_at": "2026-12-06T19:18:14.184Z",
+   "items": [
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=Ibiti%C3%BAra%20de%20Minas%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=Ibiti%C3%BAra%20de%20Minas%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/Ibiti%C3%BAra%20de%20Minas--MG--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=Ibiti%C3%BAra%20de%20Minas%20MG",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
+  },
   "cnuc": {
    "fetched_at": "2026-12-06T19:10:42.235Z",
    "items": [],
@@ -599,49 +634,58 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikisections",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
@@ -649,12 +693,18 @@
    "kept": true
   },
   {
-   "id": "cnuc",
+   "id": "visit",
    "ok": true
   },
   {
+   "id": "cnuc",
+   "ok": true,
+   "kept": true
+  },
+  {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

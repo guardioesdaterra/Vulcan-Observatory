@@ -556,6 +556,8 @@ export const EN: Record<string, string> = {
  "Do artigo da Wikipédia": "From the Wikipedia article",
  "ver mais na Wikipédia": "read more on Wikipedia",
  "autoria: colaboradores da Wikipédia": "authors: Wikipedia contributors",
+ "Visitar e hospedar": "Visit and stay",
+ "Atalhos para a fonte original. Não copiamos fotos, textos ou avaliações de sites comerciais.": "Shortcuts to the original source. We do not copy photos, texts or reviews from commercial sites.",
  "Sem coleta automática para esta Câmara. Use o site oficial.": "No automatic collection for this council. Use the official site.",
  "sem coleta automática: o site da Câmara não oferece feed nem API aberta": "no automatic collection: the council website offers no feed or open API",
  "matérias legislativas mais recentes (SAPL, API aberta da Câmara)": "most recent legislative items (SAPL, the council's open API)",

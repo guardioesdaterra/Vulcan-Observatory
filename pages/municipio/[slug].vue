@@ -108,6 +108,13 @@
           </MoreList>
           <p class="mono mp-src">{{ t('coletado em') }} {{ d(B.heritage.fetched_at) }}</p>
         </template>
+        <template v-if="B.visit?.items?.length">
+          <h3 class="display mp-h3">{{ t('Visitar e hospedar') }}</h3>
+          <p class="mp-lede">{{ t('Atalhos para a fonte original. Não copiamos fotos, textos ou avaliações de sites comerciais.') }}</p>
+          <MoreList tag="ul" :n="6" class="mp-list">
+            <li v-for="i in B.visit.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.label }}</a><span class="mono mut">{{ i.source }}<template v-if="i.license"> · {{ i.license }}</template></span><span class="mp-sub">{{ i.note }}</span></li>
+          </MoreList>
+        </template>
         <h3 class="display mp-h3" id="mp-pnab">{{ t('PNAB e instrumentos de cultura') }}</h3>
         <p class="mp-lede">{{ t('A PNAB (Política Nacional Aldir Blanc) repassa recursos federais à cultura local. Abaixo, os links oficiais e de imprensa levantados para a cidade e o que o IBGE registrou em 2021 sobre plano, fundo e conferência de cultura.') }}</p>
         <MoreList v-if="B.pnab?.links?.length" tag="ul" :n="6" class="mp-list">
