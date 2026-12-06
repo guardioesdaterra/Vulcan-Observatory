@@ -7,6 +7,7 @@
         <p class="mono hero-meta"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>21°47′S 46°33′O · {{ t(`ALT. 1300 M`) }}</span></p>
         <h1 class="display hero-h">{{ t(`Observatório do Vulcão`) }}</h1>
         <p class="hero-p">{{ t(`Uma caldera, sete cidades e a água que sai dela. Evidência pública para defender as nascentes.`) }}</p>
+        <div class="fs-row fs-hero"><FaunaSil id="lobo" big /></div>
       </div>
     </section>
 
@@ -16,7 +17,14 @@
     <section class="vbg sec manifesto">
       <BgVideo clip="scene-01" bg="bg-01" />
       <div class="chap mono"><b>01</b><i /><span>{{ t(`Manifesto`) }}</span></div>
-      <p ref="manifesto" class="man-t display">{{ t(`Sob 1.300 metros de altitude, uma caldera colapsada de 33 km guarda as nascentes de sete cidades. Hoje a pergunta é grande: terras raras. Este observatório junta o que é público, com fonte e data, para a água ser defendida com evidência.`) }}</p>
+      <div ref="manifesto" class="man-beats">
+        <div v-for="(b, i) in MAN" :key="i" class="man-b">
+          <span class="mono man-k">{{ locale === 'en' ? b.ken : b.kpt }}</span>
+          <p class="man-t display"><span v-for="(l, j) in b.lines" :key="j" class="man-l" v-html="manLine(l)" /></p>
+          <NuxtLink v-if="b.src" class="mono man-src" to="/explorar#xp-prata">{{ t(`Fonte das medidas`) }}</NuxtLink>
+        </div>
+      </div>
+      <div class="fs-row fs-r"><FaunaSil id="sagui" /></div>
     </section>
 
     <!-- 02 BIBLIOTECA / CATALOGO -->
@@ -53,6 +61,7 @@
         <ContributeBtn class="city-c" :city="c" kind="agente_cultural" :text="t('Contribuir em') + ' ' + c" sm />
         </div>
       </CatRail>
+      <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
     </section>
 
     <!-- 04 MAPA -->
@@ -73,6 +82,7 @@
         <div><b class="display" ref="cCan">0</b><span class="mono">{{ t(`canais oficiais`) }}</span></div>
         <div><b class="display" ref="cProt">0</b><span class="mono">{{ t(`áreas protegidas`) }}</span></div>
       </div>
+      <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
     </section>
 
     <!-- 06 CALDERA -->
@@ -84,6 +94,7 @@
           <li v-for="s in CALDERA_STEPS" :key="s.n"><div class="display d-n">{{ s.n }}<small>{{ s.u }}</small></div><p>{{ t(s.t) }}</p></li>
         </ol>
       </div>
+      <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
     </section>
 
     <!-- 07 CAMADAS -->
@@ -98,6 +109,7 @@
           <span class="ly-b"><span class="display ly-h">{{ t(p.y) }}</span><span class="ly-t">{{ t(p.t) }}</span><span class="mono">{{ t(`Abrir camada`) }} →</span></span>
         </NuxtLink>
       </div>
+      <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
     </section>
 
     <!-- 08 TERRAS RARAS -->
@@ -119,6 +131,7 @@
       <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<i class="o">{{ t(`6 delas aqui`) }}</i></h3>
       <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ t(d) }}</p></li></ol>
       <p class="mono mut cap">{{ t(`Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.`) }}</p>
+      <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
     </section>
 
     <!-- 09 BARRAGEM -->
@@ -128,6 +141,7 @@
       <h2 class="display big">{{ t(`Barragem em nível alto`) }}</h2>
       <p class="mono cap">{{ t(`Trecho do documentário PRATA ATIVA (2024), 14:00 a 15:50. Abaixo, o que as fontes públicas confirmam.`) }}</p>
       <DamHeroChips />
+      <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
     </section>
     <DamBlock />
 
@@ -173,6 +187,7 @@
       <CatRail :kicker="t('Figuras')" :title="t('Figuras científicas')" to="/fontes">
         <figure v-for="f in figs" :key="f" class="fig"><img :src="img(f)" :alt="'Figura científica ' + f" loading="lazy" height="520" width="780" /></figure>
       </CatRail>
+      <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
     </section>
 
     <!-- 13 HISTORIA -->
@@ -191,6 +206,7 @@
         <li class="rv"><span class="badge warn">2025</span><p>{{ t(`Copam aprova, em 19 de dezembro, as licenças prévias Colossus (Viridis, Poços de Caldas) e Caldeira (Meteoric, Caldas).`) }}</p></li>
       </ol>
       <p class="mono mut cap">{{ t(`Fonte: documentário PRATA ATIVA (Bhumisparsha School, 2024), citando a pesquisa do historiador Rodrigo Falcone.`) }}</p>
+      <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
     </section>
 
     <!-- 14 CANAIS -->
@@ -260,12 +276,32 @@ const LIB = computed(() => [
 const hue = (s: string) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
 const initials = (s: string) => s.replace(/[^\p{L}\s]/gu, '').split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || s[0]
 
+// Intro text in short beats. Wording is the original paragraph, split; emphasised parts are in k.
+const MAN = [
+  { kpt: 'Onde', ken: 'Where', src: true, lines: [
+    { pt: 'Sob 1.300 metros de altitude,', en: 'At 1,300 meters,', k: ['1.300 metros', '1,300 meters'] },
+    { pt: 'uma caldera colapsada de 33 km', en: 'a collapsed caldera 33 km wide', k: ['33 km', '33 km'] },
+    { pt: 'guarda as nascentes de sete cidades.', en: 'holds the springs of seven cities.', k: ['sete cidades', 'seven cities'] } ] },
+  { kpt: 'A pergunta', ken: 'The question', lines: [
+    { pt: 'Hoje a pergunta é grande:', en: 'Today the question is big:' },
+    { pt: 'terras raras.', en: 'rare earths.', k: ['terras raras', 'rare earths'], big: true } ] },
+  { kpt: 'O que é isto', ken: 'What this is', lines: [
+    { pt: 'Este observatório junta o que é público,', en: 'This observatory gathers what is public,' },
+    { pt: 'com fonte e data,', en: 'with source and date,', k: ['fonte e data', 'source and date'] },
+    { pt: 'para a água ser defendida com evidência.', en: 'so the water can be defended with evidence.', k: ['evidência', 'evidence'] } ] },
+]
+const manLine = (l: { pt: string; en: string; k?: string[]; big?: boolean }) => {
+  const en = locale.value === 'en', txt = en ? l.en : l.pt, key = l.k ? l.k[en ? 1 : 0] : ''
+  return key ? txt.replace(key, `<em>${key}</em>`) : txt
+}
 const root = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), mapSec = ref<HTMLElement>()
 const cClaims = ref<HTMLElement>(), cAgents = ref<HTMLElement>(), cProt = ref<HTMLElement>(), cCan = ref<HTMLElement>()
 useGsapScope(root, ({ gsap, SplitText, mm }) => {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const sp = new SplitText(manifesto.value, { type: 'words', aria: 'none' })
-    gsap.fromTo(sp.words, { opacity: 0.15 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: manifesto.value, start: 'top 80%', end: 'bottom 45%', scrub: true } })
+    gsap.utils.toArray<HTMLElement>('.man-b').forEach((b) => {
+      const ls = b.querySelectorAll('.man-l, .man-k, .man-src')
+      gsap.fromTo(ls, { opacity: 0, yPercent: 40 }, { opacity: 1, yPercent: 0, duration: 0.8, stagger: 0.14, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 82%', once: true } })
+    })
     const count = (el: HTMLElement | undefined, to: number) => { if (!el || !to) return; const o = { v: 0 }; gsap.to(o, { v: to, duration: 2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => (el.textContent = String(Math.round(o.v))) }) }
     watch(() => [eg.value?.claims, agents.value.length, canais.value?.items?.length], () => { count(cClaims.value, eg.value?.claims); count(cAgents.value, eg.value?.agents || agents.value.length); count(cProt.value, eg.value?.protected_areas); count(cCan.value, canais.value?.items?.length) }, { immediate: true })
     gsap.utils.toArray<HTMLElement>('.rv').forEach((el) => gsap.to(el, { opacity: 1, y: 0, duration: 0.9, startAt: { y: 40 }, scrollTrigger: { trigger: el, start: 'top 90%' } }))
@@ -292,7 +328,12 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .dir-add { margin:1.2rem 0 0 }
 .band { padding:1.4rem 0; font-size:clamp(2.2rem,6vw,5rem); border-block:1px solid var(--hair); line-height:1 }
 .band i { color:var(--acc); font-style:normal } .band .dot { display:inline-block; width:.3em; height:.3em; background:var(--acc); transform:rotate(45deg); margin:0 .7em; vertical-align:middle }
-.manifesto .man-t { font-size:clamp(2rem,5vw,4.6rem); line-height:1.02; max-width:24ch; margin:0 }
+.manifesto .man-beats { display:grid; gap:clamp(2.5rem,7vw,5.5rem); max-width:1100px }
+.man-b { display:grid; gap:.9rem; grid-template-columns:minmax(6rem,10rem) 1fr; align-items:start } .man-k { color:var(--acc-t); padding-top:.9rem; letter-spacing:.14em; text-transform:uppercase; font-size:12px } .vbg .man-k { color:inherit }
+.manifesto .man-t { font-size:clamp(1.9rem,4.4vw,4rem); line-height:1.04; margin:0; display:flex; flex-direction:column; gap:.1em }
+.man-l { display:block } .man-t em { font-style:italic; color:var(--acc-t) } .vbg .man-t em { color:var(--acc) }
+.man-src { grid-column:2; font-size:12px; letter-spacing:.1em; text-transform:uppercase; text-decoration:underline; text-underline-offset:3px; width:fit-content }
+@media (max-width:700px) { .man-b { grid-template-columns:1fr; gap:.4rem } .man-k { padding-top:0 } .man-src { grid-column:1 } }
 .dark { background:var(--dk); color:var(--dk-ink) }
 .dark .mut, .dark .cap { color:var(--dk-mut) }
 .big { font-size:clamp(3rem,9vw,8.5rem); margin:0 0 2rem; line-height:.9 }

@@ -14,7 +14,7 @@
 const { locale, setLocale, t } = useLocale()
 // Detect the language once Nuxt is ready (the static HTML is Portuguese). A saved choice wins over the browser language.
 onNuxtReady(() => { const l = detectLocale(); if (l !== locale.value) setLocale(l); else document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR' })
-useHead(() => ({ title: t('Observatório Vulcão · Planalto Alcalino') }))
+useHead(() => ({ title: t('Observatório do Vulcão · Planalto Alcalino') }))
 const curtain = ref<HTMLElement>()
 const quiet = ref(false) // a language switch remounts the page without the curtain
 watch(locale, () => { quiet.value = true; setTimeout(() => { quiet.value = false }, 200) }, { flush: 'sync' })

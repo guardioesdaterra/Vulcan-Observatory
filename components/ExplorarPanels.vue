@@ -122,6 +122,7 @@
         <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
         <p v-if="climRaw" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="climRaw.source_url" target="_blank" rel="noopener">{{ climRaw.source }}</a> · {{ t(`mm por dia`) }}</p>
       </template>
+      <div class="fs-row" :class="order.indexOf(id) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="ANIM[order.indexOf(id) % ANIM.length]" /></div>
     </section>
   </div>
 </template>
@@ -138,6 +139,7 @@ const en = (b: string) => (locale.value === 'en' ? b.replace(/(\d),(\d)/g, '$1.$
 const RefLinks = defineComponent({ props: { refs: { type: [String, Array], required: true } }, setup: (p) => () => h('span', {}, (Array.isArray(p.refs) ? p.refs : [p.refs]).flatMap((id: string, i: number) => [i ? ' ' : '', h('a', { href: '#ref-' + id, class: 'mono' }, [...PRATA_REFS, ...MUN_REFS].find((r) => r.id === id)?.cite)])) })
 const refOf = (id: string) => BIO_REFS.find((r) => r.id === id)!
 const props = defineProps<{ order?: string[] }>()
+const ANIM = ['scinax', 'libelula', 'perereca', 'puma', 'vespa', 'sagui', 'graxaim', 'scinax']
 const order = computed(() => props.order ?? ['regiao', 'minerio', 'agua', 'unidades', 'bio', 'prata', 'municipios', 'clima'])
 const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', prata: 'Águas da Prata', municipios: 'Por município', clima: 'Clima' }
 const num = (id: string) => String(order.value.indexOf(id) + 1).padStart(2, '0')

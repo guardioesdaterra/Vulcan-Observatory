@@ -13,7 +13,7 @@ export default defineNuxtConfig({
     baseURL: base,
     head: {
       htmlAttrs: { lang: 'pt-BR', class: 'light' },
-      title: 'Observatório Vulcão · Planalto Alcalino',
+      title: 'Observatório do Vulcão · Planalto Alcalino',
       meta: [
         { name: 'description', content: 'O vulcão que ainda fala: mapa vivo, território, pessoas e água do Planalto Alcalino (Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiura de Minas).' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
