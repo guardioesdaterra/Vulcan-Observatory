@@ -26,28 +26,32 @@
     "camara": 0,
     "photos": 18,
     "species": 573,
-    "culture": 92,
+    "culture": 93,
     "pnab_links": 2,
     "ucs": 1,
     "osm_areas": 2
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "aguas-da-prata",
    "name": "Águas da Prata",
    "uf": "SP",
    "counts": {
-    "news": 8,
+    "news": 7,
     "camara": 6,
     "photos": 18,
     "species": 294,
-    "culture": 11,
+    "culture": 12,
     "pnab_links": 2,
     "ucs": 1,
     "osm_areas": 1
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "andradas",
@@ -63,14 +67,16 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "santa-rita-de-caldas",
    "name": "Santa Rita de Caldas",
    "uf": "MG",
    "counts": {
-    "news": 3,
+    "news": 4,
     "camara": 10,
     "photos": 18,
     "species": 29,
@@ -79,23 +85,27 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "sao-joao-da-boa-vista",
    "name": "São João da Boa Vista",
    "uf": "SP",
    "counts": {
-    "news": 6,
+    "news": 5,
     "camara": 15,
     "photos": 18,
     "species": 290,
-    "culture": 16,
+    "culture": 17,
     "pnab_links": 2,
     "ucs": 2,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "ibitiura-de-minas",
@@ -111,7 +121,9 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   }
  ]
 }
