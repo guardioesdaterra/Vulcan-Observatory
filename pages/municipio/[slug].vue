@@ -1,0 +1,204 @@
+<template>
+  <main class="mp">
+    <PageHead :kicker="t('Município')" :title="doc?.name ?? name" :lede="lede" />
+    <nav class="mp-nav" :aria-label="t('Seções desta cidade')">
+      <NuxtLink to="/explorar#xp-municipios" class="mono mp-back">← {{ t('Por município') }}</NuxtLink>
+      <a v-for="s in sections" :key="s.id" :href="'#' + s.id" class="mono" @click.prevent="go(s.id)">{{ t(s.l) }}</a>
+    </nav>
+
+    <p v-if="pending" class="mono mut" role="status">{{ t('Carregando…') }}</p>
+    <p v-else-if="!doc" class="mono mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
+
+    <template v-else>
+      <section id="mp-resumo" class="mp-s" aria-labelledby="mp-h-resumo">
+        <div class="chap mono"><b>01</b><i /><span>{{ t('Resumo') }}</span></div>
+        <h2 id="mp-h-resumo" class="display mp-h">{{ t('Quem é a cidade, em números e em texto') }}</h2>
+        <ul class="mp-facts">
+          <li v-if="B.wikidata?.population"><b class="display">{{ n(B.wikidata.population.value) }}</b><p>{{ t('habitantes') }} ({{ B.wikidata.population.year }}) <a :href="B.wikidata.url" target="_blank" rel="noopener" class="mono">Wikidata</a></p></li>
+          <li v-if="B.wikidata?.area_km2"><b class="display">{{ n(Math.round(B.wikidata.area_km2)) }} km²</b><p>{{ t('área do município') }} <a :href="B.wikidata.url" target="_blank" rel="noopener" class="mono">Wikidata</a></p></li>
+          <li v-if="B.wikidata?.elevation_m"><b class="display">{{ n(Math.round(B.wikidata.elevation_m)) }} m</b><p>{{ t('altitude registrada') }} <a :href="B.wikidata.url" target="_blank" rel="noopener" class="mono">Wikidata</a></p></li>
+          <li v-if="B.inat"><b class="display">{{ n(B.inat.species_total) }}</b><p>{{ t('espécies com registro confirmado no iNaturalist') }} <a :href="B.inat.species_url" target="_blank" rel="noopener" class="mono">iNaturalist</a></p></li>
+        </ul>
+        <template v-if="B.wikipedia">
+          <p class="mp-extract">{{ locale === 'en' && B.wikipedia.en ? B.wikipedia.en.extract : B.wikipedia.extract }}</p>
+          <p class="mono mp-src">{{ t('Fonte') }}: <a :href="locale === 'en' && B.wikipedia.en ? B.wikipedia.en.url : B.wikipedia.url" target="_blank" rel="noopener">Wikipédia</a> · {{ B.wikipedia.license }} · {{ t('última edição do artigo') }} {{ d(B.wikipedia.revised) }} · {{ t('coletado em') }} {{ d(B.wikipedia.fetched_at) }}</p>
+        </template>
+        <p v-if="B.wikidata?.website" class="mono mp-src">{{ t('Site da prefeitura') }}: <a :href="B.wikidata.website" target="_blank" rel="noopener">{{ B.wikidata.website }}</a> (Wikidata)</p>
+        <ContributeBtn kind="noticia" :city="cityKey" :note="'Dado sobre ' + doc.name" :text="t('Sugerir correção')" sm />
+      </section>
+
+      <section id="mp-noticias" class="mp-s" aria-labelledby="mp-h-noticias">
+        <div class="chap mono"><b>02</b><i /><span>{{ t('Últimas notícias') }}</span></div>
+        <h2 id="mp-h-noticias" class="display mp-h">{{ t('O que a imprensa publicou sobre a cidade') }}</h2>
+        <p class="mp-lede">{{ t('Só entram manchetes que citam a cidade e um tema do observatório (água, território, mineração, radioatividade, cultura). Mostramos título, veículo e data, e o link leva à matéria original.') }}</p>
+        <MoreList v-if="B.news?.items?.length" tag="ul" :n="6" class="mp-list">
+          <li v-for="i in B.news.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.title }}</a><span class="mono mut">{{ i.source }} · {{ i.collected ? t('coletado em') + ' ' : '' }}{{ d(i.date) }}</span></li>
+        </MoreList>
+        <p v-else class="mut" role="status">{{ t('Nenhuma manchete relevante encontrada nesta coleta.') }}</p>
+        <p class="mono mp-src">{{ t('Fonte') }}: Google News, Bing News {{ t('e feeds das prefeituras') }} · {{ t('coletado em') }} {{ d(B.news?.fetched_at) }}</p>
+        <ContributeBtn kind="noticia" :city="cityKey" :note="'Notícia sobre ' + doc.name" :text="t('Sugerir fonte')" sm />
+      </section>
+
+      <section id="mp-camara" class="mp-s" aria-labelledby="mp-h-camara">
+        <div class="chap mono"><b>03</b><i /><span>{{ t('Câmara municipal') }}</span></div>
+        <h2 id="mp-h-camara" class="display mp-h">{{ B.camara?.name ?? t('Câmara municipal') }}</h2>
+        <p class="mp-lede">{{ B.camara?.what ? t(B.camara.what) : '' }}</p>
+        <MoreList v-if="B.camara?.items?.length" tag="ul" :n="6" class="mp-list">
+          <li v-for="i in B.camara.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.title }}</a><span v-if="i.text" class="mp-sub">{{ i.text }}</span><span class="mono mut">{{ i.type ? i.type + ' · ' : '' }}{{ d(i.date) }}</span></li>
+        </MoreList>
+        <p v-else class="mut" role="status">{{ t('Sem coleta automática para esta Câmara. Use o site oficial.') }}</p>
+        <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.camara?.site" target="_blank" rel="noopener">{{ B.camara?.site }}</a> · {{ t('coletado em') }} {{ d(B.camara?.fetched_at) }}</p>
+        <ContributeBtn kind="noticia" :city="cityKey" :note="'Câmara de ' + doc.name" :text="t('Sugerir fonte')" sm />
+      </section>
+
+      <section id="mp-fotos" class="mp-s" aria-labelledby="mp-h-fotos">
+        <div class="chap mono"><b>04</b><i /><span>{{ t('Fotos') }}</span></div>
+        <h2 id="mp-h-fotos" class="display mp-h">{{ t('Fotos do Wikimedia Commons perto da cidade') }}</h2>
+        <p class="mp-lede">{{ t('Fotos com licença livre feitas num raio de 10 km do centro. Cada foto mostra autor e licença e leva à página original. Podem ser de um município vizinho.') }}</p>
+        <MoreList v-if="B.photos?.items?.length" tag="ul" :n="6" class="mp-photos">
+          <li v-for="p in B.photos.items" :key="p.page"><a :href="p.page" target="_blank" rel="noopener"><img :src="p.url" :alt="p.description || p.title" loading="lazy" /></a><span class="mono">{{ p.author }} · {{ p.license }}<template v-if="p.date"> · {{ p.date }}</template></span></li>
+        </MoreList>
+        <p v-else class="mut" role="status">{{ t('Nenhuma foto com licença livre encontrada perto da cidade.') }}</p>
+        <p class="mono mp-src">{{ t('Fonte') }}: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> · {{ t('coletado em') }} {{ d(B.photos?.fetched_at) }}</p>
+        <ContributeBtn kind="noticia" :city="cityKey" :note="'Foto de ' + doc.name" :text="t('Contribuir com foto')" sm />
+      </section>
+
+      <section id="mp-vida" class="mp-s" aria-labelledby="mp-h-vida">
+        <div class="chap mono"><b>05</b><i /><span>{{ t('Biodiversidade') }}</span></div>
+        <h2 id="mp-h-vida" class="display mp-h">{{ t('Espécies registradas no iNaturalist') }}</h2>
+        <template v-if="B.inat">
+          <p class="mp-lede">{{ n(B.inat.species_total) }} {{ t('espécies e') }} {{ n(B.inat.observations_total ?? 0) }} {{ t('observações em') }} {{ B.inat.place }}. {{ t('Só entram registros de grau pesquisa, com identificação confirmada pela comunidade. Isso é registro de observação, não inventário científico completo.') }}</p>
+          <ul class="mp-groups mono"><li v-for="(v, k) in B.inat.by_group" :key="k"><b>{{ n(v) }}</b> {{ t(GROUP[k] ?? k) }}</li></ul>
+          <MoreList tag="ul" :n="6" class="mp-spp">
+            <li v-for="s in B.inat.top" :key="s.name"><img v-if="s.photo" :src="s.photo" :alt="s.common || s.name" loading="lazy" /><div><a :href="s.url" target="_blank" rel="noopener">{{ s.common || s.name }}</a><i class="mut"> {{ s.name }}</i><span class="mono mut">{{ n(s.count) }} {{ t('observações') }}<template v-if="s.photo_credit"> · {{ s.photo_credit }}</template></span></div></li>
+          </MoreList>
+          <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.inat.url" target="_blank" rel="noopener">iNaturalist</a> · {{ t('coletado em') }} {{ d(B.inat.fetched_at) }}</p>
+        </template>
+        <p v-else class="mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
+        <ContributeBtn kind="noticia" :city="cityKey" :note="'Registro de espécie em ' + doc.name" :text="t('Enviar um estudo ou registro')" sm />
+      </section>
+
+      <section id="mp-cultura" class="mp-s" aria-labelledby="mp-h-cultura">
+        <div class="chap mono"><b>06</b><i /><span>{{ t('Cultura') }}</span></div>
+        <h2 id="mp-h-cultura" class="display mp-h">{{ t('Artistas, espaços culturais e pontos') }}</h2>
+        <p class="mp-lede">{{ cultureRows.length }} {{ t('lugares no banco do Vulcan para esta cidade') }} ({{ cultureSummary }}). {{ t('Vêm do Mapa da Cultura, do OpenStreetMap e de contribuições aprovadas. Não são verificados um a um.') }}</p>
+        <MoreList v-if="cultureRows.length" tag="ul" :n="8" class="mp-list">
+          <li v-for="p in cultureRows" :key="p.key"><a v-if="p.url" :href="p.url" target="_blank" rel="noopener">{{ p.name }}</a><span v-else>{{ p.name }}</span><span class="mono mut">{{ t(KIND[p.kind] ?? p.kind) }}<template v-if="p.source"> · {{ p.source }}</template><template v-if="p.license"> · {{ p.license }}</template></span></li>
+        </MoreList>
+        <p v-else class="mut" role="status">{{ t('Nenhum agente ou espaço cultural cadastrado ainda. Ajude a cadastrar.') }}</p>
+        <p class="mono mp-src">{{ t('Fonte') }}: {{ t('banco de lugares do Vulcan') }} · {{ t('coletado em') }} {{ d(B.culture?.fetched_at) }}</p>
+        <ContributeBtn :city="cityKey" kind="agente_cultural" :note="'Agente ou espaço em ' + doc.name" :text="t('Contribuir')" sm />
+
+        <h3 class="display mp-h3" id="mp-pnab">{{ t('PNAB e instrumentos de cultura') }}</h3>
+        <p class="mp-lede">{{ t('A PNAB (Política Nacional Aldir Blanc) repassa recursos federais à cultura local. Abaixo, os links oficiais e de imprensa levantados para a cidade e o que o IBGE registrou em 2021 sobre plano, fundo e conferência de cultura.') }}</p>
+        <MoreList v-if="B.pnab?.links?.length" tag="ul" :n="6" class="mp-list">
+          <li v-for="l in B.pnab.links" :key="l.url"><a :href="l.url" target="_blank" rel="noopener">{{ l.status }}</a><span class="mono mut">{{ host(l.url) }}</span></li>
+        </MoreList>
+        <p v-else class="mut" role="status">{{ t('Nenhum link de PNAB levantado para esta cidade ainda.') }}</p>
+        <ul class="mp-list mp-munic">
+          <li v-for="m in B.munic?.items ?? []" :key="m.table"><b>{{ t(m.label) }}</b>
+            <span v-if="m.error" class="mut">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</span>
+            <span v-else-if="m.answers?.length">{{ m.answers.flatMap((a) => a.cats).join('; ') }}</span>
+            <span v-else class="mut">{{ t('Sem resposta registrada.') }}</span>
+            <span class="mono mut"><a :href="m.url" target="_blank" rel="noopener">IBGE, MUNIC {{ m.year }}</a></span></li>
+        </ul>
+        <p class="mono mp-src"><a v-if="B.pnab?.snc" :href="B.pnab.snc.url" target="_blank" rel="noopener">{{ t(B.pnab.snc.name) }}</a> · {{ t('links levantados em') }} {{ d(B.pnab?.checked) }}</p>
+        <ContributeBtn kind="noticia" :city="cityKey" :note="'PNAB em ' + doc.name" :text="t('Sugerir fonte')" sm />
+      </section>
+
+      <section id="mp-protegidas" class="mp-s" aria-labelledby="mp-h-protegidas">
+        <div class="chap mono"><b>07</b><i /><span>{{ t('Áreas protegidas') }}</span></div>
+        <h2 id="mp-h-protegidas" class="display mp-h">{{ t('Unidades de conservação, áreas mapeadas e APPs') }}</h2>
+        <h3 class="display mp-h3">{{ t('Unidades de conservação (CNUC)') }}</h3>
+        <MoreList v-if="B.cnuc?.items?.length" tag="ul" :n="6" class="mp-list">
+          <li v-for="u in B.cnuc.items" :key="u.name"><b>{{ u.name }}</b><span class="mono mut">{{ u.category }} · {{ u.sphere }}<template v-if="u.year"> · {{ u.year }}</template></span></li>
+        </MoreList>
+        <p v-else class="mut">{{ t('O cadastro nacional (CNUC) não lista unidade de conservação que abranja este município.') }}</p>
+        <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.cnuc?.source_url" target="_blank" rel="noopener">{{ B.cnuc?.source }}</a></p>
+        <template v-if="B.osm">
+          <h3 class="display mp-h3">{{ t('Mapeado no OpenStreetMap') }}</h3>
+          <p class="mp-lede">{{ n(B.osm.waterways) }} {{ t('trechos de rios e córregos e') }} {{ n(B.osm.water_bodies) }} {{ t('represas, lagos ou lagoas mapeados. É contagem de elementos do mapa colaborativo, não medição oficial.') }}</p>
+          <MoreList v-if="B.osm.areas?.length" tag="ul" :n="6" class="mp-list"><li v-for="a in B.osm.areas" :key="a.url"><a :href="a.url" target="_blank" rel="noopener">{{ a.name }}</a><span class="mono mut">{{ a.designation ?? '' }}</span></li></MoreList>
+          <p class="mono mp-src">{{ t('Fonte') }}: <a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap</a> · ODbL · {{ t('coletado em') }} {{ d(B.osm.fetched_at) }}</p>
+        </template>
+        <p v-else class="mut mp-note">{{ t('A leitura do OpenStreetMap (áreas protegidas, rios e represas) falhou na última coleta e será tentada de novo na próxima.') }}</p>
+        <h3 class="display mp-h3">{{ t('APPs (Áreas de Preservação Permanente)') }}</h3>
+        <p class="mp-lede">{{ t('As APPs de margem de rio, nascente e topo de morro são definidas pelo Código Florestal (Lei 12.651/2012, art. 4º) e registradas propriedade a propriedade no CAR. Não há polígono municipal aberto de APP que possamos coletar com segurança, então não mostramos área em hectares. Consulte o CAR da propriedade.') }}</p>
+        <p class="mono mp-src"><a href="https://www.car.gov.br/publico/imoveis/index" target="_blank" rel="noopener">{{ t('Consulta pública do CAR (SICAR)') }}</a> · <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm" target="_blank" rel="noopener">Lei 12.651/2012</a></p>
+        <ContributeBtn kind="noticia" :city="cityKey" :note="'Área protegida em ' + doc.name" :text="t('Sugerir fonte')" sm />
+      </section>
+
+      <section id="mp-fontes" class="mp-s">
+        <div class="chap mono"><b>08</b><i /><span>{{ t('Coleta') }}</span></div>
+        <p class="mp-lede">{{ t('Esta página é montada por uma coleta automática diária (GitHub Actions) que lê fontes públicas e grava um arquivo por cidade. Fontes que falham mantêm o dado anterior, marcado.') }} {{ t('Última coleta') }}: {{ d(doc.generated_at) }}.</p>
+        <ul class="mp-status mono"><li v-for="s in doc.status" :key="s.id" :class="{ bad: !s.ok }">{{ s.id }}: {{ s.ok ? 'ok' : (s.kept_previous ? t('falhou, dado anterior mantido') : t('falhou')) }}</li></ul>
+      </section>
+    </template>
+
+    <nav class="mp-others" :aria-label="t('Outras cidades')">
+      <NuxtLink v-for="c in MUN_SLUGS.filter((x) => x.slug !== slug)" :key="c.slug" :to="'/municipio/' + c.slug" class="mono">{{ c.name }}</NuxtLink>
+    </nav>
+  </main>
+</template>
+
+<script setup lang="ts">
+import { MUN_SLUGS } from '~/content/municipios'
+const route = useRoute()
+const { t, locale } = useLocale()
+const { places, loaded } = usePlaces()
+const slug = computed(() => String(route.params.slug))
+const base = useRuntimeConfig().app.baseURL
+const name = computed(() => MUN_SLUGS.find((c) => c.slug === slug.value)?.name ?? '')
+const { data: doc, pending } = await useFetch<any>(() => `${base}data/municipios/${slug.value}.json`, { server: false, default: () => null })
+const B = computed<any>(() => doc.value?.blocks ?? {})
+const cityKey = computed(() => (doc.value?.name === 'Ibitiúra de Minas' ? 'Ibitiura de Minas' : doc.value?.name ?? name.value))
+const lede = computed(() => t('Notícias, Câmara, fotos, biodiversidade, cultura e áreas protegidas, cada item com fonte e data.'))
+const nf = new Intl.NumberFormat('pt-BR')
+const n = (v: number) => nf.format(v)
+const d = (s?: string | null) => (s ? s.slice(0, 10).split('-').reverse().join('/') : '')
+const host = (u: string) => { try { return new URL(u).hostname } catch { return '' } }
+const GROUP: Record<string, string> = { Aves: 'aves', Mammalia: 'mamíferos', Reptilia: 'répteis', Amphibia: 'anfíbios', Insecta: 'insetos', Plantae: 'plantas', Fungi: 'fungos', Arachnida: 'aracnídeos', Actinopterygii: 'peixes' }
+const KIND: Record<string, string> = { agente_cultural: 'Agente cultural', espaco_cultural: 'Espaço cultural', ponto_turistico: 'Ponto turístico', nascente: 'Nascente' }
+const sections = [
+  { id: 'mp-resumo', l: 'Resumo' }, { id: 'mp-noticias', l: 'Notícias' }, { id: 'mp-camara', l: 'Câmara' }, { id: 'mp-fotos', l: 'Fotos' },
+  { id: 'mp-vida', l: 'Biodiversidade' }, { id: 'mp-cultura', l: 'Cultura' }, { id: 'mp-pnab', l: 'PNAB' }, { id: 'mp-protegidas', l: 'Áreas protegidas' },
+]
+const go = (id: string) => { history.replaceState(null, '', '#' + id); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+const cityNames = computed(() => [doc.value?.name, cityKey.value])
+// Live rows from the Vulcan API replace the static snapshot when the API answers.
+const cultureRows = computed(() => {
+  if (loaded.value) return places.value.filter((p) => p.city && cityNames.value.includes(p.city)).map((p) => ({ key: p.id, name: p.name, kind: p.kind, url: p.url, source: p.sources?.[0]?.system ?? null, license: p.sources?.[0]?.license ?? null }))
+  return (B.value.culture?.items ?? []).map((p: any, i: number) => ({ key: i + p.name, name: p.name, kind: p.kind, url: p.url, source: p.source, license: p.license }))
+})
+const cultureSummary = computed(() => Object.entries(cultureRows.value.reduce((a: Record<string, number>, p: any) => ({ ...a, [p.kind]: (a[p.kind] ?? 0) + 1 }), {})).map(([k, v]) => `${v} ${t(KIND[k] ?? k).toLowerCase()}`).join(', '))
+useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory` }))
+</script>
+
+<style scoped>
+.mp-nav { position:sticky; top:72px; z-index:20; display:flex; gap:.5rem; overflow-x:auto; padding:.6rem 0; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(6px); scrollbar-width:none; -webkit-overflow-scrolling:touch }
+.mp-nav::-webkit-scrollbar { display:none }
+.mp-nav a { flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); text-decoration:none }
+.mp-nav a:hover { border-color:var(--acc) }
+.mp-nav .mp-back { color:var(--acc-t) }
+.mp-s { padding-top:clamp(2.5rem,6vw,5rem); scroll-margin-top:130px }
+.mp-h { font-size:clamp(1.9rem,4.5vw,3.4rem); font-weight:400; line-height:1.02; margin:0 0 1rem; max-width:22ch }
+.mp-h3 { font-size:clamp(1.4rem,2.6vw,2rem); font-weight:400; margin:2.4rem 0 .6rem; scroll-margin-top:130px }
+.mp-lede, .mp-src, .mp-note { color:var(--mut); max-width:70ch; margin:.4rem 0 }
+.mp-extract { max-width:70ch; font-size:1.05rem; line-height:1.55 }
+.mp-src { font-size:.75rem } .mp-src a { color:var(--acc-t); display:inline-block; padding-block:6px }
+.mp-facts { list-style:none; margin:1.6rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1.6rem 2rem }
+.mp-facts li { border-top:1px solid var(--hair); padding-top:.8rem } .mp-facts b { font-size:clamp(2.2rem,4.5vw,3.4rem); font-weight:400; line-height:1; color:var(--acc-t); display:block } .mp-facts p { margin:.4rem 0 0; font-size:.92rem } .mp-facts a { color:var(--acc-t); font-size:.7rem }
+.mp-list { list-style:none; margin:1rem 0; padding:0; display:grid; gap:0; max-width:80ch }
+.mp-list li { display:grid; gap:.2rem; padding:.8rem 0; border-top:1px solid var(--hair) }
+.mp-list a { color:var(--ink); text-underline-offset:3px; min-height:24px } .mp-list a:hover { color:var(--acc-t) }
+.mp-sub { font-size:.85rem; color:var(--mut) } .mut { color:var(--mut) } .mp-list .mono, .mp-photos .mono { font-size:.7rem }
+.mp-photos { list-style:none; margin:1rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr)); gap:1rem }
+.mp-photos li { display:grid; gap:.4rem; align-content:start } .mp-photos img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); display:block; background:var(--surface) }
+.mp-groups { list-style:none; margin:1rem 0; padding:0; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; font-size:.75rem } .mp-groups b { color:var(--acc-t); font-weight:500 }
+.mp-spp { list-style:none; margin:1rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); gap:.8rem 1.4rem }
+.mp-spp li { display:flex; gap:.8rem; align-items:center; border-top:1px solid var(--hair); padding-top:.6rem } .mp-spp img { width:56px; height:56px; object-fit:cover; border-radius:8px; flex:none } .mp-spp div { display:grid; gap:.1rem; font-size:.9rem } .mp-spp a { color:var(--ink) } .mp-spp .mono { font-size:.68rem }
+.mp-munic li { display:grid; gap:.15rem } .mp-munic b { font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--mut); font-weight:500 }
+.mp-status { list-style:none; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; padding:0; font-size:.72rem } .mp-status .bad { color:var(--acc-t) }
+.mp-others { display:flex; flex-wrap:wrap; gap:.5rem; margin:clamp(3rem,7vw,6rem) 0 2rem }
+.mp-others a { display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none } .mp-others a:hover { border-color:var(--acc) }
+</style>

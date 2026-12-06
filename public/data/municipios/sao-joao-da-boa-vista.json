@@ -1,0 +1,908 @@
+{
+ "slug": "sao-joao-da-boa-vista",
+ "name": "São João da Boa Vista",
+ "uf": "SP",
+ "ibge": 3549102,
+ "lat": -21.9697,
+ "lon": -46.7939,
+ "generated_at": "2026-12-06T18:24:52.805Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "title": "São João da Boa Vista",
+   "description": "município brasileiro do estado de São Paulo",
+   "extract": "São João da Boa Vista é um município brasileiro do estado de São Paulo. Localiza-se na região Centro-Leste do estado a uma latitude 21º58'09\" sul e a uma longitude 46º47'53\" oeste, estando a uma altitude de 767 metros. Segundo a estimativa do IBGE de 2024 sua população era de 95.762 habitantes.",
+   "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista",
+   "revised": "2026-10-15",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "São João da Boa Vista is a municipality in the state of São Paulo, Brazil. The population in 2020 was 91,771 and the area is 516.399 square kilometres (199.383 mi2). The elevation is 767 metres (2,516 ft).",
+    "url": "https://en.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Sao_joao_da_boa_vista.jpg/330px-Sao_joao_da_boa_vista.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "qid": "Q925419",
+   "url": "https://www.wikidata.org/wiki/Q925419",
+   "population": {
+    "value": 96080,
+    "year": 2025
+   },
+   "area_km2": 516.146,
+   "elevation_m": 767,
+   "website": "https://www.saojoao.sp.gov.br/",
+   "ibge": "3549102",
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "items": [
+    {
+     "title": "São João da Boa Vista (23525944).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista_%2823525944%29.jpg/960px-S%C3%A3o_Jo%C3%A3o_da_Boa_Vista_%2823525944%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Jo%C3%A3o_da_Boa_Vista_(23525944).jpg",
+     "author": "Leonardo Beraldo from São João da Boa Vista, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2005-07-02 21:52",
+     "description": "Teatro Municipal São João da Boa Vista - SP Brasil"
+    },
+    {
+     "title": "Igreja BOM JESUS - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Igreja_BOM_JESUS_-_panoramio.jpg/960px-Igreja_BOM_JESUS_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Igreja_BOM_JESUS_-_panoramio.jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Igreja BOM JESUS -"
+    },
+    {
+     "title": "IGREJA BOM JESUS - DER - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/IGREJA_BOM_JESUS_-_DER_-_panoramio.jpg/960px-IGREJA_BOM_JESUS_-_DER_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:IGREJA_BOM_JESUS_-_DER_-_panoramio.jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "IGREJA BOM JESUS - DER"
+    },
+    {
+     "title": "VIADUTO DO D.E.R. - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/VIADUTO_DO_D.E.R._-_panoramio.jpg/960px-VIADUTO_DO_D.E.R._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:VIADUTO_DO_D.E.R._-_panoramio.jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 5 June 2010",
+     "description": "VIADUTO DO D.E.R."
+    },
+    {
+     "title": "D.E.R. - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/D.E.R._-_panoramio.jpg/960px-D.E.R._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:D.E.R._-_panoramio.jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "D.E.R."
+    },
+    {
+     "title": "CONNECTION - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/CONNECTION_-_panoramio.jpg/960px-CONNECTION_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:CONNECTION_-_panoramio.jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "CONNECTION"
+    },
+    {
+     "title": "Rua Henrique Cabral de Vasconcelos, 1603 - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rua_Henrique_Cabral_de_Vasconcelos%2C_1603_-_panoramio.jpg/960px-Rua_Henrique_Cabral_de_Vasconcelos%2C_1603_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcelos,_1603_-_panoramio.jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Rua Henrique Cabral de Vasconcelos, 1603"
+    },
+    {
+     "title": "Rua Henrique Cabral de Vasconcellos - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio.jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Rua Henrique Cabral de Vasconcellos"
+    },
+    {
+     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi.jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Rua Henrique Cabral de Vasconcellos"
+    },
+    {
+     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (1).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%281%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(1).jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Rua Henrique Cabral de Vasconcellos"
+    },
+    {
+     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (2).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%282%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(2).jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Rua Henrique Cabral de Vasconcellos"
+    },
+    {
+     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (3).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%283%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(3).jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Rua Henrique Cabral de Vasconcellos"
+    },
+    {
+     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (4).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%284%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(4).jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Rua Henrique Cabral de Vasconcellos"
+    },
+    {
+     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (5).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%285%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(5).jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Rua Henrique Cabral de Vasconcellos"
+    },
+    {
+     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (6).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%286%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(6).jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Rua Henrique Cabral de Vasconcellos"
+    },
+    {
+     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (7).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%287%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(7).jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 February 2011",
+     "description": "Rua Henrique Cabral de Vasconcellos"
+    },
+    {
+     "title": "Rua Vicente Lombardi - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Rua_Vicente_Lombardi_-_panoramio.jpg/960px-Rua_Vicente_Lombardi_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Vicente_Lombardi_-_panoramio.jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 14 February 2011",
+     "description": "Rua Vicente Lombardi"
+    },
+    {
+     "title": "Rua Vlademir Herzog - Jardim Canda - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Rua_Vlademir_Herzog_-_Jardim_Canda_-_panoramio.jpg/960px-Rua_Vlademir_Herzog_-_Jardim_Canda_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Rua_Vlademir_Herzog_-_Jardim_Canda_-_panoramio.jpg",
+     "author": "achoguidorizzi",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 7 April 2011",
+     "description": "Rua Vlademir Herzog - Jardim Canda"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9697,-46.7939"
+  },
+  "inat": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "place_id": 25297,
+   "place": "São João da Boa Vista, SP, BR",
+   "url": "https://www.inaturalist.org/observations?place_id=25297&quality_grade=research",
+   "species_url": "https://www.inaturalist.org/observations?place_id=25297&quality_grade=research&view=species",
+   "species_total": 290,
+   "observations_total": 536,
+   "by_group": {
+    "Aves": 138,
+    "Mammalia": 11,
+    "Reptilia": 6,
+    "Amphibia": 4,
+    "Insecta": 103,
+    "Plantae": 17,
+    "Fungi": 1,
+    "Arachnida": 11,
+    "Actinopterygii": 0
+   },
+   "quality": "grau pesquisa (identificação confirmada pela comunidade)",
+   "top": [
+    {
+     "name": "Sicalis flaveola",
+     "common": "Canário-da-terra",
+     "count": 17,
+     "url": "https://www.inaturalist.org/taxa/9864",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/220765971/square.jpg",
+     "photo_credit": "(c) Alejandro  Bayer Tamayo, some rights reserved (CC BY-SA)",
+     "photo_license": "cc-by-sa"
+    },
+    {
+     "name": "Sporophila caerulescens",
+     "common": "Coleirinho",
+     "count": 10,
+     "url": "https://www.inaturalist.org/taxa/9517",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/303058924/square.jpeg",
+     "photo_credit": "(c) Palhas, some rights reserved (CC BY-NC), uploaded by Palhas",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Cariama cristata",
+     "common": "Seriema",
+     "count": 7,
+     "url": "https://www.inaturalist.org/taxa/14",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/467050157/square.jpg",
+     "photo_credit": "(c) Mauricio Silvera, some rights reserved (CC BY-NC), uploaded by Mauricio Silvera",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Penelope obscura",
+     "common": "Jacuguaçu",
+     "count": 7,
+     "url": "https://www.inaturalist.org/taxa/2060",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/254236224/square.jpg",
+     "photo_credit": "(c) Claudio Martins de Souza, some rights reserved (CC BY-NC), uploaded by Claudio Martins de Souza",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Nycticorax nycticorax",
+     "common": "Savacu",
+     "count": 6,
+     "url": "https://www.inaturalist.org/taxa/4981",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/49357930/square.jpg",
+     "photo_credit": "no rights reserved, uploaded by Kyle Nessen",
+     "photo_license": "cc0"
+    },
+    {
+     "name": "Tachyphonus coronatus",
+     "common": "Tiê-preto",
+     "count": 6,
+     "url": "https://www.inaturalist.org/taxa/10079",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/301208967/square.jpg",
+     "photo_credit": "no rights reserved, uploaded by Ricardo Mitidieri",
+     "photo_license": "cc0"
+    },
+    {
+     "name": "Ramphastos toco",
+     "common": "Tucano-toco",
+     "count": 6,
+     "url": "https://www.inaturalist.org/taxa/18793",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/63281117/square.jpg",
+     "photo_credit": "(c) Paul Steeves, some rights reserved (CC BY-NC), uploaded by Paul Steeves",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Pachycoris torridus",
+     "common": "Percevejo-do-Pinhão-Manso",
+     "count": 6,
+     "url": "https://www.inaturalist.org/taxa/119097",
+     "photo": "https://static.inaturalist.org/photos/32018942/square.jpg",
+     "photo_credit": "(c) pbertner, all rights reserved, uploaded by pbertner",
+     "photo_license": null
+    },
+    {
+     "name": "Egretta thula",
+     "common": "Garça-branca-americana",
+     "count": 5,
+     "url": "https://www.inaturalist.org/taxa/4940",
+     "photo": "https://static.inaturalist.org/photos/107527504/square.jpeg",
+     "photo_credit": "(c) Juan Miguel Artigas Azas, all rights reserved, uploaded by Juan Miguel Artigas Azas",
+     "photo_license": null
+    },
+    {
+     "name": "Thraupis sayaca",
+     "common": "Sanhaço-cinzento",
+     "count": 5,
+     "url": "https://www.inaturalist.org/taxa/10293",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/9892758/square.jpg",
+     "photo_credit": "(c) Greg Lasley, some rights reserved (CC BY-NC), uploaded by Greg Lasley",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Chlorophonia cyanea",
+     "common": "Gaturamo-bandeira",
+     "count": 5,
+     "url": "https://www.inaturalist.org/taxa/10461",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/95545/square.jpg",
+     "photo_credit": "(c) Dave Curtis, some rights reserved (CC BY-NC-ND)",
+     "photo_license": "cc-by-nc-nd"
+    },
+    {
+     "name": "Athene cunicularia",
+     "common": "Coruja-Buraqueira",
+     "count": 5,
+     "url": "https://www.inaturalist.org/taxa/19975",
+     "photo": "https://static.inaturalist.org/photos/57747291/square.jpg",
+     "photo_credit": "(c) Jason Penney, all rights reserved",
+     "photo_license": null
+    }
+   ],
+   "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
+  },
+  "camara": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "name": "Câmara Municipal de São João da Boa Vista",
+   "site": "https://www.saojoaodaboavista.sp.leg.br/",
+   "items": [
+    {
+     "title": "Requerimento nº 384 de 2026",
+     "text": "Solicita ao Executivo estudos de vistoria técnica, estrutural e reparo urgente no piso das áreas internas da USF dr. João Batista Nogueira Bueno.",
+     "type": "Requerimento",
+     "date": "2026-12-24",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29725"
+    },
+    {
+     "title": "Ofício do Gabinete do Vereador nº 157 de 2026",
+     "text": "Solicita ao Poder Executivo autorização para realização de evento social na Praça localizada na Rua Henrique Cabral de Vasconcelos, bairro DER, e disponibilização de tenda.",
+     "type": "Ofício do Gabinete do Vereador",
+     "date": "2026-12-01",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29741"
+    },
+    {
+     "title": "Oficio do Executivo nº 458 de 2026",
+     "text": "Encaminha resposta ao Ofício do Gabinete do Vereador nº 152/2026, e autoria do Vereador Nei da Farmácia.",
+     "type": "Oficio do Executivo",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29702"
+    },
+    {
+     "title": "Oficio do Executivo nº 459 de 2026",
+     "text": "Encaminha resposta ao Of.Prefeito nº 100/2026 da Câmara Municipal.",
+     "type": "Oficio do Executivo",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29703"
+    },
+    {
+     "title": "Oficio do Executivo nº 457 de 2026",
+     "text": "Encaminha resposta ao Requerimento nº 342/2026, de autoria do Vereador Carioca.",
+     "type": "Oficio do Executivo",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29701"
+    },
+    {
+     "title": "Requerimento nº 397 de 2026",
+     "text": "Solicita ao Executivo informações acerca dos valores repassados pelo Município à CEMMIL.",
+     "type": "Requerimento",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29738"
+    },
+    {
+     "title": "Requerimento nº 394 de 2026",
+     "text": "Solicita ao Executivo informações e a cópia integral do contrato de locação do imóvel onde está instalado o CAPS AD de São João da Boa Vista.",
+     "type": "Requerimento",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29735"
+    },
+    {
+     "title": "Requerimento nº 396 de 2026",
+     "text": "Solicita ao Executivo, através do Departamento competente, informações a acerca da disponibilidade de insumos, materiais e medicamentos veterinários, bem como o encaminhamento de dados atualizados sobre castrações e procedimentos veterinários realizados no Município.",
+     "type": "Requerimento",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29737"
+    },
+    {
+     "title": "Ofício do Expediente nº 167 de 2026",
+     "text": "Encaminha resposta ao Ofício do Gabinete do Vereador nº 133/2026, de autoria do Vereador Carioca.",
+     "type": "Ofício do Expediente",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29740"
+    },
+    {
+     "title": "Requerimento nº 398 de 2026",
+     "text": "Solicito ao Executivo que informe qual é a situação atual das tratativas entre a Prefeitura Municipal e a Concessionária VLI Logística para a realização das obras necessárias na Rua José Manoel Almeida Filho, no bairro Pratinha",
+     "type": "Requerimento",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29739"
+    },
+    {
+     "title": "Requerimento nº 395 de 2026",
+     "text": "Solicita ao Poder Executivo informações sobre previsão/projeto e pedido de recapeamento asfáltico na Av. Professora Isette Corrêa Fontão (trecho entre o Clatt Hotel e o Spani Atacadista).",
+     "type": "Requerimento",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29736"
+    },
+    {
+     "title": "Oficio do Executivo nº 455 de 2026",
+     "text": "Encaminha resposta ao Requerimento nº 361/2026, de autoria da Mesa Diretora da Câmara Municipal.",
+     "type": "Oficio do Executivo",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29699"
+    },
+    {
+     "title": "Oficio do Executivo nº 456 de 2026",
+     "text": "Encaminha resposta ao Requerimento nº 354/2026, de autoria da Vereadora Dayse Ciacco.",
+     "type": "Oficio do Executivo",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29700"
+    },
+    {
+     "title": "Indicação nº 307 de 2026",
+     "text": "Indica ao Poder Executivo a realização de estudos e a execução de serviços de melhoria na iluminação pública, bem como a instalação de novas lixeiras no entorno do Piscinão Henrique Martarelo, localizado no bairro Vila Brasil.",
+     "type": "Indicação",
+     "date": "2026-11-27",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29715"
+    },
+    {
+     "title": "Moção nº 177 de 2026",
+     "text": "Encaminha Moção de Congratulações à Psicóloga Eliziane Martarello pelo lançamento do Livro “COMO DESCOBRIR O SEU PROPÓSITO DE VIDA.",
+     "type": "Moção",
+     "date": "2026-11-26",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29705"
+    }
+   ],
+   "method": "sapl",
+   "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
+  },
+  "culture": {
+   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "counts": {
+    "espaco_cultural": 5,
+    "agente_cultural": 10,
+    "ponto_turistico": 1
+   },
+   "total": 16,
+   "items": [
+    {
+     "name": "Anfiteatro Emilio Caslini",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/3018335753",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.97083,
+     "lon": -46.798387,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Antonio Carlos Rodrigues Lorette",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/35861/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.9703469,
+     "lon": -46.7973323,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Antonio Marques Jr",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/36760/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.9625718,
+     "lon": -46.7986367,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Biblioteca Comunitária Wolgran Junqueira Ferreira",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/543654007",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.967998,
+     "lon": -46.812973,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "CECILIA MARCONDES DELGADO - PRODUCOES",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/241170/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -22.0009205113559,
+     "lon": -46.7806758867924,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cena IV Shakespeare Cia.",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/302898/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.9818017066687,
+     "lon": -46.7982548475266,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cine Ouro Branco",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/3017241429",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.973132,
+     "lon": -46.797908,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cult Comm Art",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/15965/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.9745469,
+     "lon": -46.7897107,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Estação das Artes",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/298013647",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.96476,
+     "lon": -46.800541,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Museu Histórico",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/298029684",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.969301,
+     "lon": -46.797208,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "ONOFRE LEANDRO MONTEIRO GONCALVES",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/227927/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -22.0009205113559,
+     "lon": -46.7806758867924,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Procultura Incubadora Cultural",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/47118/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.9719255,
+     "lon": -46.796427,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Ser Diferente - Cia Inclusiva de Teatro",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/6769697/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -22.0002333,
+     "lon": -46.7807508,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "SYBELE BADRAN",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/106121/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.9625511,
+     "lon": -46.7817122,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Teatro Municipal",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/297791653",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.969745,
+     "lon": -46.799013,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "TV UNIÃO - FUNDAÇÃO UNIÃO DE COMUNICAÇÃO",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/2174/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.972001722004,
+     "lon": -46.7866730690002,
+     "updated": "2026-12-06"
+    }
+   ],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
+  },
+  "munic": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Em elaboração"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Na fase de discussão com a sociedade"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sem Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sim"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio material"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio imaterial"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-06T18:23:16.188Z",
+   "links": [
+    {
+     "status": "official: chamada pública 001/26",
+     "url": "https://www.saojoao.sp.gov.br/documentos-da-cultura/editais/chamada-publica-n-00126"
+    },
+    {
+     "status": "official: chamada pública 003/26",
+     "url": "https://www.saojoao.sp.gov.br/documentos-da-cultura/editais/chamada-publica-n-00326-"
+    }
+   ],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3549102"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-06T15:59:03.208Z",
+   "items": [
+    {
+     "name": "RESERVA PARTICULAR DO PATRIMÔNIO NATURAL PARAÍSO",
+     "sphere": "Estadual",
+     "category": "Reserva Particular do Patrimônio Natural",
+     "year": 2021,
+     "act": "Resolução 12 de 10/02/2021"
+    }
+   ],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/cnuc"
+  },
+  "news": {
+   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "items": [
+    {
+     "title": "Boletim da Defesa Civil de São João da Boa Vista nesta quarta-feira (02/12)",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtNGhuUXZCZTNhdFM0cGh5cFE4RzhqQlNBLWtPRXBIR3N4NEtHVDc5NmphR0dmMUN4Z0RYbkkyYVVpWjFrRFVlbGVyaUxuLUxQdHA1aEEyTFVwTE0?oc=5",
+     "source": "Jornal do Parabrisa",
+     "date": "2026-12-02",
+     "collected": false
+    },
+    {
+     "title": "Ventania destelha vestiários do CIC em São João da Boa Vista",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1VYmctbzBCaVFxelptOWFkN0p3V292TWJPbm5pLXQ0Vi01MTNCSWt0blBTc0d6SDY5bUJ1WWRHcW02a2xzX2pFazlsSUNOTlczMEJuU1pMdHZtU2s?oc=5",
+     "source": "Jornal do Parabrisa",
+     "date": "2026-11-09",
+     "collected": false
+    },
+    {
+     "title": "Córrego transborda e provoca alagamentos em São João da Boa Vista",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRHQtYTJHYWpJeU01dHJCWXc3Uk1CTldXTTFjWnZ6QmFSS01yY0dMSXlIQ0JWVnJCOF9MTU5kSHNYdHJHNEJvc3JiZ3JvTmg0eXNIUDZfS2d0RmVBXzR0OEk2UExmWnViaFdkNWVhMEswaUVxZUNMLXRMajVfLVFFOTBDQWVoMXhESkJobnFfTDk?oc=5",
+     "source": "PocosCom",
+     "date": "2026-02-24",
+     "collected": false
+    },
+    {
+     "title": "Rompimento de adutora afeta o abastecimento de água São João da Boa Vista",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1PWnJ2R3VuWFJHOWtuVnNNaHBVc1VkZ085Y3JkT3lQUmFFSlRGaml4NFNTTGM1U3ZZcm5hZVh4UERfTjltYk9yV21ZTnBWbVRhY2hCVnhpNzItTjA?oc=5",
+     "source": "Jornal do Parabrisa",
+     "date": "2026-02-09",
+     "collected": false
+    },
+    {
+     "title": "Chuva provoca alagamento em vários pontos em São João da Boa Vista",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQZkhKZzFSVTlkeE1YblhLTTdQR2N6T3ozRlN0dzBHSVI3WnRjUTBadlNLMHFaeEVVTWd4RElVTEFDM3cxa1Z5Zk5EN293RGVUMVh0QnZ5cmdzeEZ5WFRCYkltRll4TlVFb1BFYUQySVpMM3dRTUlMX0ItRjZKZjdvYTN0dlhaZEpKaU9KUG94Qk50QQ?oc=5",
+     "source": "PocosCom",
+     "date": "2026-01-16",
+     "collected": false
+    },
+    {
+     "title": "Temporal provoca transbordamento de córrego em São João da Boa Vista",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1TZ0JBazY1a3ZDaVYwcmdES1podHFvZUxmejhaSHhiSTNIanVfQkU4Mmt6SVBQOS0zR3gyUGZrVWw4RDFZaklYTm1qazh4ckV1S3dWcVNYbFJyZ0k?oc=5",
+     "source": "Jornal do Parabrisa",
+     "date": "2026-01-16",
+     "collected": false
+    }
+   ]
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "photos",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "inat",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "camara",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "pnab",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "osm",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

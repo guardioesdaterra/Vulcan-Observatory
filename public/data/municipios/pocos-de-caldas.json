@@ -1,0 +1,1945 @@
+{
+ "slug": "pocos-de-caldas",
+ "name": "Poços de Caldas",
+ "uf": "MG",
+ "ibge": 3151800,
+ "lat": -21.7878,
+ "lon": -46.5619,
+ "generated_at": "2026-12-06T18:24:52.805Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-06T18:19:34.888Z",
+   "title": "Poços de Caldas",
+   "description": "município brasileiro do estado de Minas Gerais",
+   "extract": "Poços de Caldas é um município brasileiro do estado de Minas Gerais, na Região Sudeste do país. Está localizado na Região Imediata de Poços de Caldas e na Região Geográfica Intermediária de Pouso Alegre. Segundo a estimativa do IBGE para 2024, possui 171 533 habitantes, sendo o 15º município mais populoso do estado e o mais populoso do Sul de Minas.",
+   "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas",
+   "revised": "2026-10-28",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "Poços de Caldas is a municipality in the south of Minas Gerais state, Brazil, in the microregion of the same name. Its estimated population in 2022 Census was 163,742 inhabitants. The city is known for its hot springs.",
+    "url": "https://en.wikipedia.org/wiki/Po%C3%A7os_de_Caldas"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Po%C3%A7os_de_Caldas_%288342713496%29.jpg/330px-Po%C3%A7os_de_Caldas_%288342713496%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-06T18:19:34.888Z",
+   "qid": "Q817216",
+   "url": "https://www.wikidata.org/wiki/Q817216",
+   "population": {
+    "value": 172339,
+    "year": 2025
+   },
+   "area_km2": 547.059,
+   "elevation_m": 1196,
+   "website": "http://www.pocosdecaldas.mg.gov.br/",
+   "ibge": "3151800",
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-06T18:19:34.888Z",
+   "items": [
+    {
+     "title": "POÇOS DE CALDAS,M.G. DO ALTO DO BONDINHO - panoramio.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/PO%C3%87OS_DE_CALDAS%2CM.G._DO_ALTO_DO_BONDINHO_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "page": "https://commons.wikimedia.org/wiki/File:PO%C3%87OS_DE_CALDAS,M.G._DO_ALTO_DO_BONDINHO_-_panoramio.jpg",
+     "author": "VANIA REGINA BRANDAO…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 25 September 2006",
+     "description": "POÇOS DE CALDAS,M.G. DO ALTO DO BONDINHO"
+    },
+    {
+     "title": "Praça. - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Pra%C3%A7a._-_panoramio.jpg/960px-Pra%C3%A7a._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a._-_panoramio.jpg",
+     "author": "enioprado",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 5 August 2007",
+     "description": "Praça."
+    },
+    {
+     "title": "Poços de Caldas - MG - Serra visita APAE (4862427039).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Po%C3%A7os_de_Caldas_-_MG_-_Serra_visita_APAE_%284862427039%29.jpg/960px-Po%C3%A7os_de_Caldas_-_MG_-_Serra_visita_APAE_%284862427039%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Po%C3%A7os_de_Caldas_-_MG_-_Serra_visita_APAE_(4862427039).jpg",
+     "author": "Rede Brasil Atual from São Paulo-SP, Brasil",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "date": "2010-08-04 15:30",
+     "description": "04/08/10 – José Serra visita APAE em Poços de Caldas, ao seu lado Aécio Neves e Antonio Anastasia. (Foto: Cacalos Garrastazu/ObritoNews) Notícias sobre política, economia, internacional, cidadania, entre outros assuntos."
+    },
+    {
+     "title": "Fonte das Rosas - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Fonte_das_Rosas_-_panoramio.jpg/960px-Fonte_das_Rosas_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Fonte_das_Rosas_-_panoramio.jpg",
+     "author": "enioprado",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 7 December 2013",
+     "description": "Fonte das Rosas"
+    },
+    {
+     "title": "Praça das Rosas - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Pra%C3%A7a_das_Rosas_-_panoramio.jpg/960px-Pra%C3%A7a_das_Rosas_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_das_Rosas_-_panoramio.jpg",
+     "author": "enioprado",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 7 December 2013",
+     "description": "Praça das Rosas"
+    },
+    {
+     "title": "Praça das Rosas - panoramio (1).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Pra%C3%A7a_das_Rosas_-_panoramio_%281%29.jpg/960px-Pra%C3%A7a_das_Rosas_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_das_Rosas_-_panoramio_(1).jpg",
+     "author": "enioprado",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 7 December 2013",
+     "description": "Praça das Rosas"
+    },
+    {
+     "title": "Poços de Caldas (April 2018) 021.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Po%C3%A7os_de_Caldas_%28April_2018%29_021.jpg/960px-Po%C3%A7os_de_Caldas_%28April_2018%29_021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Po%C3%A7os_de_Caldas_(April_2018)_021.jpg",
+     "author": "Sturm",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-04-22 11:15:00",
+     "description": "Poços de Caldas is a municipality in southwestern Minas Gerais state, Brazil, in the microregion of the same name. Its estimated population in 2009 was 151,449 inhabitants. The city has hot springs."
+    },
+    {
+     "title": "Poços de Caldas (April 2018) 022.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Po%C3%A7os_de_Caldas_%28April_2018%29_022.jpg/960px-Po%C3%A7os_de_Caldas_%28April_2018%29_022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Po%C3%A7os_de_Caldas_(April_2018)_022.jpg",
+     "author": "Sturm",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-04-22 11:15:18",
+     "description": "Poços de Caldas is a municipality in southwestern Minas Gerais state, Brazil, in the microregion of the same name. Its estimated population in 2009 was 151,449 inhabitants. The city has hot springs."
+    },
+    {
+     "title": "Poços de Caldas (April 2018) 024.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Po%C3%A7os_de_Caldas_%28April_2018%29_024.jpg/960px-Po%C3%A7os_de_Caldas_%28April_2018%29_024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Po%C3%A7os_de_Caldas_(April_2018)_024.jpg",
+     "author": "Sturm",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-04-22 11:28:31",
+     "description": "Poços de Caldas is a municipality in southwestern Minas Gerais state, Brazil, in the microregion of the same name. Its estimated population in 2009 was 151,449 inhabitants. The city has hot springs."
+    },
+    {
+     "title": "Poços de Caldas (April 2018) 025.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Po%C3%A7os_de_Caldas_%28April_2018%29_025.jpg/960px-Po%C3%A7os_de_Caldas_%28April_2018%29_025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Po%C3%A7os_de_Caldas_(April_2018)_025.jpg",
+     "author": "Sturm",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-04-22 11:28:49",
+     "description": "Poços de Caldas is a municipality in southwestern Minas Gerais state, Brazil, in the microregion of the same name. Its estimated population in 2009 was 151,449 inhabitants. The city has hot springs."
+    },
+    {
+     "title": "Poços de Caldas (April 2018) 027.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Po%C3%A7os_de_Caldas_%28April_2018%29_027.jpg/960px-Po%C3%A7os_de_Caldas_%28April_2018%29_027.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Po%C3%A7os_de_Caldas_(April_2018)_027.jpg",
+     "author": "Sturm",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-04-22 11:30:19",
+     "description": "Poços de Caldas is a municipality in southwestern Minas Gerais state, Brazil, in the microregion of the same name. Its estimated population in 2009 was 151,449 inhabitants. The city has hot springs."
+    },
+    {
+     "title": "Poços de Caldas (April 2018) 026.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Po%C3%A7os_de_Caldas_%28April_2018%29_026.jpg/960px-Po%C3%A7os_de_Caldas_%28April_2018%29_026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Po%C3%A7os_de_Caldas_(April_2018)_026.jpg",
+     "author": "Sturm",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-04-22 11:29:36",
+     "description": "Poços de Caldas is a municipality in southwestern Minas Gerais state, Brazil, in the microregion of the same name. Its estimated population in 2009 was 151,449 inhabitants. The city has hot springs."
+    },
+    {
+     "title": "Poços de Caldas 21-08-2010 (4913197993).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Po%C3%A7os_de_Caldas_21-08-2010_%284913197993%29.jpg/960px-Po%C3%A7os_de_Caldas_21-08-2010_%284913197993%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Po%C3%A7os_de_Caldas_21-08-2010_(4913197993).jpg",
+     "author": "Helio Costa15 from Brasil",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "date": "2010-08-21 13:34",
+     "description": "21-08-2010. Poços de Caldas. O candidato ao governo de Minas pela Coligacao \"Todos Juntos por Minas\" (PMDB, PT, PCdoB e PRB), Helio Costa, visitou no fim da maha deste sabado, a cidade de Pocos de Caldas, na regiao Sul d"
+    },
+    {
+     "title": "Bondinho (19400594938).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Bondinho_%2819400594938%29.jpg/960px-Bondinho_%2819400594938%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Bondinho_(19400594938).jpg",
+     "author": "Wagner Tamanaha from Sao Paulo, Brazil",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "date": "Taken on 10 July 2015, 13:19",
+     "description": "Poços de Caldas, MG"
+    },
+    {
+     "title": "Recanto Japonês (3468684922).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Recanto_Japon%C3%AAs_%283468684922%29.jpg/960px-Recanto_Japon%C3%AAs_%283468684922%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Recanto_Japon%C3%AAs_(3468684922).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2009-04-21 15:36",
+     "description": "Recanto Japonês"
+    },
+    {
+     "title": "Pedra Balão (3468686890).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Pedra_Bal%C3%A3o_%283468686890%29.jpg/960px-Pedra_Bal%C3%A3o_%283468686890%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pedra_Bal%C3%A3o_(3468686890).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2009-04-21 16:21",
+     "description": "Pedra Balão"
+    },
+    {
+     "title": "Recanto Japonês (3467870487).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Recanto_Japon%C3%AAs_%283467870487%29.jpg/960px-Recanto_Japon%C3%AAs_%283467870487%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Recanto_Japon%C3%AAs_(3467870487).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2009-04-21 15:42",
+     "description": "Recanto Japonês"
+    },
+    {
+     "title": "Recanto Japonês (3467869409).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Recanto_Japon%C3%AAs_%283467869409%29.jpg/960px-Recanto_Japon%C3%AAs_%283467869409%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Recanto_Japon%C3%AAs_(3467869409).jpg",
+     "author": "Luiz Pantoja from São Paulo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2009-04-21 15:26",
+     "description": "Recanto Japonês"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7878,-46.5619"
+  },
+  "inat": {
+   "fetched_at": "2026-12-06T18:19:34.888Z",
+   "place_id": 22254,
+   "place": "Poços de Caldas, MG, BR",
+   "url": "https://www.inaturalist.org/observations?place_id=22254&quality_grade=research",
+   "species_url": "https://www.inaturalist.org/observations?place_id=22254&quality_grade=research&view=species",
+   "species_total": 573,
+   "observations_total": 1413,
+   "by_group": {
+    "Aves": 131,
+    "Mammalia": 16,
+    "Reptilia": 22,
+    "Amphibia": 23,
+    "Insecta": 163,
+    "Plantae": 188,
+    "Fungi": 12,
+    "Arachnida": 21,
+    "Actinopterygii": 1
+   },
+   "quality": "grau pesquisa (identificação confirmada pela comunidade)",
+   "top": [
+    {
+     "name": "Sapajus nigritus",
+     "common": "Macaco-prego-preto",
+     "count": 51,
+     "url": "https://www.inaturalist.org/taxa/410834",
+     "photo": "https://static.inaturalist.org/photos/38817686/square.jpg",
+     "photo_credit": "(c) Eden Fontes, all rights reserved, uploaded by Eden Fontes",
+     "photo_license": null
+    },
+    {
+     "name": "Sicalis flaveola",
+     "common": "Canário-da-terra",
+     "count": 27,
+     "url": "https://www.inaturalist.org/taxa/9864",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/220765971/square.jpg",
+     "photo_credit": "(c) Alejandro  Bayer Tamayo, some rights reserved (CC BY-SA)",
+     "photo_license": "cc-by-sa"
+    },
+    {
+     "name": "Cariama cristata",
+     "common": "Seriema",
+     "count": 26,
+     "url": "https://www.inaturalist.org/taxa/14",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/467050157/square.jpg",
+     "photo_credit": "(c) Mauricio Silvera, some rights reserved (CC BY-NC), uploaded by Mauricio Silvera",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Theristicus caudatus",
+     "common": "Curicaca",
+     "count": 25,
+     "url": "https://www.inaturalist.org/taxa/3766",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/145008568/square.jpg",
+     "photo_credit": "(c) Paul Donahue, some rights reserved (CC BY-NC), uploaded by Paul Donahue",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Apis mellifera",
+     "common": "Abelha-do-mel",
+     "count": 22,
+     "url": "https://www.inaturalist.org/taxa/47219",
+     "photo": "https://static.inaturalist.org/photos/2369526/square.jpg",
+     "photo_credit": "(c) Georges-Alexandre Cotnoir, all rights reserved, uploaded by Georges-Alexandre Cotnoir",
+     "photo_license": null
+    },
+    {
+     "name": "Fluvicola nengeta",
+     "common": "Lavadeira-mascarada",
+     "count": 21,
+     "url": "https://www.inaturalist.org/taxa/17278",
+     "photo": "https://static.inaturalist.org/photos/432771775/square.jpg",
+     "photo_credit": "(c) Luciano Bernardes, all rights reserved, uploaded by Luciano Bernardes",
+     "photo_license": null
+    },
+    {
+     "name": "Harmonia axyridis",
+     "common": "Joaninha-asiática",
+     "count": 18,
+     "url": "https://www.inaturalist.org/taxa/48484",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/30978499/square.jpg",
+     "photo_credit": "(c) Paolo Mazzei, some rights reserved (CC BY-NC), uploaded by Paolo Mazzei",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Mimus saturninus",
+     "common": "Sabiá-do-campo",
+     "count": 16,
+     "url": "https://www.inaturalist.org/taxa/14878",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/197389027/square.jpg",
+     "photo_credit": "(c) Quentin Vandemoortele, some rights reserved (CC BY-NC), uploaded by Quentin Vandemoortele",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Furnarius rufus",
+     "common": "João-de-Barro",
+     "count": 14,
+     "url": "https://www.inaturalist.org/taxa/11275",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/182076045/square.jpg",
+     "photo_credit": "(c) Ron Knight, some rights reserved (CC BY)",
+     "photo_license": "cc-by"
+    },
+    {
+     "name": "Argiope argentata",
+     "common": "Aranha-de-Prata",
+     "count": 14,
+     "url": "https://www.inaturalist.org/taxa/67706",
+     "photo": "https://static.inaturalist.org/photos/4163887/square.jpg",
+     "photo_credit": "(c) Jon Church, all rights reserved, uploaded by Jon Church",
+     "photo_license": null
+    },
+    {
+     "name": "Araucaria angustifolia",
+     "common": "Pinheiro-brasileiro",
+     "count": 14,
+     "url": "https://www.inaturalist.org/taxa/83168",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/77746471/square.jpeg",
+     "photo_credit": "(c) Carlos Otávio Gussoni, some rights reserved (CC BY), uploaded by Carlos Otávio Gussoni",
+     "photo_license": "cc-by"
+    },
+    {
+     "name": "Bradybaena similaris",
+     "common": "Caracol-asiático",
+     "count": 14,
+     "url": "https://www.inaturalist.org/taxa/215409",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/339443880/square.jpg",
+     "photo_credit": "(c) Rita Wright, some rights reserved (CC BY-NC), uploaded by Rita Wright",
+     "photo_license": "cc-by-nc"
+    }
+   ],
+   "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
+  },
+  "camara": {
+   "fetched_at": "2026-12-06T18:19:34.888Z",
+   "name": "Câmara Municipal de Poços de Caldas",
+   "site": "https://www.pocosdecaldas.mg.leg.br/",
+   "items": [],
+   "method": "link",
+   "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
+  },
+  "culture": {
+   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "counts": {
+    "agente_cultural": 60,
+    "ponto_turistico": 28,
+    "espaco_cultural": 4
+   },
+   "total": 92,
+   "items": [
+    {
+     "name": "(sem nome) mapa_cultura #2521925",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/2521925/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7926378472363,
+     "lon": -46.5573280194667,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Adriano Silvio de Melo",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/9691/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7907805,
+     "lon": -46.5351005,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Alex Sander Luis Xavier",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/83843/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7871901,
+     "lon": -46.5625935,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Ana Maria de Paula Cruz",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/3058694/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7801013487721,
+     "lon": -46.5987287640781,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "ANDRÉ PRADO CARDOSO",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/109921/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7726594,
+     "lon": -46.5788773,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Antônio Rafael de Lima Andrade",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/11170/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.8043547,
+     "lon": -46.5460158,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Arvores que Flutuam",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/121619/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7900318,
+     "lon": -46.5647928,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Associação Amigos do Conservatório Musical Antônio Ferrucio Viviani",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/25212941/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7830998,
+     "lon": -46.5683885,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "ASSOCIAÇÃO DOS AMIGOS DAS BIBLIOTECAS PÚBLICAS MUNICIPAIS DE POÇOS DE CALDAS",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/201526/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.852289657063,
+     "lon": -46.568183701883,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Associação Sul Mineira de Cinema",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/10071/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.8073923,
+     "lon": -46.5659327,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Balneário Doutor Mário Mourão",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/129462520",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.789948,
+     "lon": -46.56449,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Biblioteca do Campus da UNIFAL",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/855377852",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.819936,
+     "lon": -46.662265,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "BIBLIOTECA PÚBLICA MUNICIPAL PROF. JÚLIO BONAZZI",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/106878/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7726594,
+     "lon": -46.5788773,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cachoeira",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/4599708890",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.750179,
+     "lon": -46.54451,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cachoeira da Cascata das Antas",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/7678270025",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.76551,
+     "lon": -46.606708,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cachoeira do Véu da Noiva",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/7678270204",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.775975,
+     "lon": -46.612235,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "CENTRO CULTURAL AFRO BRASILEIRO CHICO REI",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/12376612/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7893475,
+     "lon": -46.5882565,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "China Trindad",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/100689/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7985308,
+     "lon": -46.5713501,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cia. Circônicos",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/3058821/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7926378472363,
+     "lon": -46.5573280194667,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "CLISTENI WILTON BETTI",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/30320/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7856886,
+     "lon": -46.56576125,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cobertura da plataforma da antiga estação ferroviária de Poços de Caldas",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/754868720",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.786604,
+     "lon": -46.571768,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Coletivo Slam ZS",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/12130371/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.8255154,
+     "lon": -46.5587542,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Companhia Circônicos",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/17453139/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.792199,
+     "lon": -46.558064,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Companhia de Teatro Monteiros e Lobatos (Betti Bruschi Produções Artísticas e Culturais)",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/23852977/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7823471,
+     "lon": -46.565265,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Complexo Cultural da Urca",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/758701957",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.785303,
+     "lon": -46.57215,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Complexo Turístico Cristo Redentor",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/821947065",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.77283,
+     "lon": -46.569147,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Complexo Turistico da Cascata das Antas",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/822328758",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.765043,
+     "lon": -46.6056,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cooperativa Eita",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/7633680713",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.781756,
+     "lon": -46.577214,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Coreto",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/661198793",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.785894,
+     "lon": -46.567983,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cristo Redentor",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/836841599",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.773268,
+     "lon": -46.569873,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Daniloabreus",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/379897/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7862264,
+     "lon": -46.641053,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Débora Romano",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/290956/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.8010417,
+     "lon": -46.5741256,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "DIEGO BELCHIOR DE ÁVILA",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/102767/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7960877,
+     "lon": -46.557796,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Douglas Pereira de Souza",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/10743/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.8329129,
+     "lon": -46.5643956,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Édna Leite Ramos",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/143060/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.792261,
+     "lon": -46.5759541,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Engenho de Cultura",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/11736/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7915536,
+     "lon": -46.5552392,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Estação ferroviária de Poços de Caldas (Secretaria Municipal de Turismo)",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/754868719",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.78656,
+     "lon": -46.57206,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Fernanda Rossi",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/9742/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7888848237449,
+     "lon": -46.5342222508255,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Fonte de Água Termal",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/1278853898",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.790113,
+     "lon": -46.564696,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Fonte dos Amores",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/1428293565",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.778854,
+     "lon": -46.570347,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Fonte Luminosa",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/1428293947",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.786103,
+     "lon": -46.570161,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Fonte Vereador Eduardo Paiva",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/827383903",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.788295,
+     "lon": -46.568113,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Francisco Sales de Lima Segundo",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/136031/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.800878,
+     "lon": -46.5635995,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Gabriela Acerbi Pereira",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/277266/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7990105,
+     "lon": -46.604163,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Gabriela de Magalhães",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/294015/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7869501,
+     "lon": -46.5632197,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Gilson Ghigiarelli",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/224966/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7939837793021,
+     "lon": -46.5600263886199,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Giovanni Dias",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/34868/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7838341,
+     "lon": -46.5630724,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Gisele Corrêa Ferreira",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/209863/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7886993,
+     "lon": -46.5647465,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Goja Produtora de Conteúdos Audiovisuais",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/37390/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7838341,
+     "lon": -46.5630724,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Grupo Entre Nós",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/12148632/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7977249,
+     "lon": -46.5849814,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Guilherme Alves Pereira",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/228491/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7922168775266,
+     "lon": -46.5527083386906,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Gustavo Leão",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/231333/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.801244,
+     "lon": -46.5732181,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "INSTITUTO LAMBARI – ARTE, CULTURA E EDUCAÇÃO",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/105247/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7801719,
+     "lon": -46.560637,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Instituto Moreira Salles - IMS Poços",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/743341322",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.782513,
+     "lon": -46.562245,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Jardim Botânico de Poços de Caldas",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/822328765",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.777701,
+     "lon": -46.619508,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "JEFERSON LEANDRO GARCIA",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/103955/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.8552397748579,
+     "lon": -46.565131416394,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Jônata Martins de Sousa",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/291498/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.8264905,
+     "lon": -46.555181,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "JUCILENE BUOSI FECHUS BORGES",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/100777/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7925568,
+     "lon": -46.5433455,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Julia Camilo de Souza",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/336642/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7888744,
+     "lon": -46.5540239,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Kartodromo de Poços de Caldas",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/822328772",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.775977,
+     "lon": -46.614429,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Kézia Nunes",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/284823/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7896926,
+     "lon": -46.5558954,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Larissa Cristina Silva Ribeiro",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/201054/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.8047498,
+     "lon": -46.5773234,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Layane Camille da Silva",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/336465/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7893808,
+     "lon": -46.5978082,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "LEILA DIAS ANTONIO",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/31866/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7917956,
+     "lon": -46.5599464,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Lilian Matias Venancio",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/292689/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.8248273,
+     "lon": -46.5598335,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Lucas Fursy",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/241892/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7900318,
+     "lon": -46.5647928,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "LUIS GUSTAVO DOS SANTOS DUTRA",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/15029275/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7805133,
+     "lon": -46.6012047,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "LUIS GUSTAVO DOS SANTOS DUTRA",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/102570/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7955758,
+     "lon": -46.5481445,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "LUIZ GUILHERME WOLF BORGES",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/100776/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7925568,
+     "lon": -46.5433455,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "MARIANGELA RODRIGUEZ",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/1005429/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.791886342492,
+     "lon": -46.5599628856988,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Miguel de Oliveira Fernandes",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/277372/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7841744,
+     "lon": -46.5548013,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Mirante",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/414502004",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.772956,
+     "lon": -46.569841,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Monumento aos Imigrantes Italianos",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/7678269929",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.786788,
+     "lon": -46.571413,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Monumento Minas ao Brasil",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/1428293901",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.786429,
+     "lon": -46.568068,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Museu Histórico e Geográfico de Poços de Caldas",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/150783924",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.784911,
+     "lon": -46.572711,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Nanda Dearo",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/256946/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7878296,
+     "lon": -46.6033425,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Oficina da Terra art studio",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/13622263/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7902145,
+     "lon": -46.6020872,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Pedro Cezar",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/3450/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.8022143106592,
+     "lon": -46.5478215441874,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Quedas d'Água",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/7678270043",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.763619,
+     "lon": -46.604196,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Rampa de Voo Livre",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/151700326",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.770916,
+     "lon": -46.574975,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Recanto Japones",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/822328756",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.775489,
+     "lon": -46.556432,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "REGINALDO SOUZA MACHADO",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/100803/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7909411,
+     "lon": -46.5565917,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Relógio Floral",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/2612947532",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.785352,
+     "lon": -46.571576,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Renato Albino Gançalves",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/124629/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.793582,
+     "lon": -46.6004822,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Represa da Usina Antas II",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/4649321491",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.763933,
+     "lon": -46.605054,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Roberto José Moraes de Lima",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/84131/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.8043547,
+     "lon": -46.5460158,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Rogério Elias Cantalicio",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/249337/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.7867496,
+     "lon": -46.5657105,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "ROSANA LOVATO CALIARI",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/13622225/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.7902145,
+     "lon": -46.6020872,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "ROSANA LOVATO CALIARI",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/100508/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.791705,
+     "lon": -46.5680344,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Theatro Municipal Pedro Sanches",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/12607601730",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.783852,
+     "lon": -46.586909,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Trator Compressor Antigo",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/7678269928",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.786659,
+     "lon": -46.571199,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Virador de locomotivas da antiga estação ferroviária de Poços de Caldas",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/752972464",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.786908,
+     "lon": -46.571152,
+     "updated": "2026-12-06"
+    }
+   ],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
+  },
+  "munic": {
+   "fetched_at": "2026-12-06T18:19:34.888Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sim, por instrumento legal"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sim"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio material"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio imaterial"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-06T18:19:34.888Z",
+   "links": [
+    {
+     "status": "official: resultado preliminar da habilitação (edital de oportunidades)",
+     "url": "https://pocosdecaldas.mg.gov.br/noticias/secult-republica-resultado-preliminar-da-etapa-de-habilitacao-do-edital-de-oportunidades-da-politica-nacional-aldir-blanc/"
+    },
+    {
+     "status": "official: resultados preliminares dos editais especiais",
+     "url": "https://pocosdecaldas.mg.gov.br/noticias/publicados-os-resultados-preliminares-dos-editais-especiais-da-politica-nacional-aldir-blanc/"
+    }
+   ],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3151800"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-06T15:59:03.208Z",
+   "items": [
+    {
+     "name": "PARQUE NATURAL MUNICIPAL DA SERRA DE SÃO DOMINGOS",
+     "sphere": "Municipal",
+     "category": "Parque",
+     "year": 1988,
+     "act": "Lei ordinária 4197 de 19/05/1988"
+    }
+   ],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), atualização de março de 2026 (CC-BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/cnuc"
+  },
+  "news": {
+   "fetched_at": "2026-12-06T18:24:52.805Z",
+   "items": [
+    {
+     "title": "Inmet alerta para chuva forte em Poços de Caldas neste domingo",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVF9RMFl6SHpOdjdLMlZJYlJRcERvblBKeXB2N3U5cGFxUHJnVzBzdjc5cF9rZ1ZObFI5LWRFZHhzZzJwamFLb0w0eHlQSURYV0tKeFBORF9uVWVMMlBNTHlpN09lTmJxUG1tcjZUVnlPSlhUMHBXejh6X3ZxNzNzZV81M3NsRERCMFIzRV9uWQ?oc=5",
+     "source": "TV Poços",
+     "date": "2026-12-05",
+     "collected": false
+    },
+    {
+     "title": "Temporal alaga Poços de Caldas, produção de helicóptero encerrada e casos de Mpox: veja as mais lidas da semana no g1 Sul de Minas",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/05/top-3-as-mais-lidas-da-semana-em-dezembro.ghtml",
+     "source": "g1 Sul de Minas",
+     "date": "2026-12-05",
+     "collected": false
+    },
+    {
+     "title": "Previsão do tempo com cara de chuva neste sábado em Poços de Caldas-MG",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbEE3VGZkc3c0MG8wMHptMTlieXNPTVFfNy01MWJVUTJBWXYyb2lWVUwwZnFjVjMwRmhxMUQtQ2g0V0ZScmtncjFOZkdhX3lxVG9mRC1KcDZKT01POHh2MThoUjUzZS1teWFQbWtpYldYMWg1aFY5Zm1HamZOV2pMdm5kcTZRRGJWWUoxdlRCZTVXT1FpcGdV?oc=5",
+     "source": "PocosCom",
+     "date": "2026-12-05",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas tem previsão de chuva forte para sábado e domingo",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSmtlY05wemlOQmVpYndJQVRpbER2MFFSZlVMNFNFWHBpeTBGSFhPYTdkQXNnUVRldDhoc0szd0I3QnBLX3VNTHZWRlVxNE9CSjhjUjcxdGFSSlRSZ3hSRVl6T3hkTlhjaW5wYUVlcEt1SUQ1RHpfZzVmYUJ1aUVhOEhUSHNSeG9JRHo0LTdocDRLeE94a2FNODJJZ2ZQOXdBcXdWTjhwT21ia0E?oc=5",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": "2026-12-04",
+     "collected": false
+    },
+    {
+     "title": "Justiça Federal nega suspensão de licenças de terras raras",
+     "url": "https://pocosja.com.br/noticia/cidade/2026/12/04/justica-federal-nega-suspensao-de-licencas-de-terras-raras/",
+     "source": "Poços Já",
+     "date": "2026-12-04",
+     "collected": false
+    },
+    {
+     "title": "Chuvas provocam deslizamentos, erosões e bloqueios em estradas rurais de Poços de Caldas",
+     "url": "https://pocosja.com.br/noticia/cidade/2026/12/03/chuvas-estradas-rurais-pocos-de-caldas/",
+     "source": "Poços Já",
+     "date": "2026-12-03",
+     "collected": false
+    },
+    {
+     "title": "Previsão do tempo com céu nublado e mais chuva nesta quinta-feira em Poços de Caldas-MG",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOUzQzYmFYMUI4LWVLdWVEejZVYTlpS2NKNlVvNjFTUk9MeUZKZ0dWb2RBeG1jVHBvemdBakRUV1JsaEpLWU1GY08wV3RmRF9pckpkS3ItUzg3VkltdDhoOGhnVEk2Z1FDR0xJUUVjeTNQWnhSalUxa1NsdmJueHV5VmNqNVBRbDZPZ1dBUGY3a0tRaXh0eURlYTI2bF90clhmZlpXWW95cTRtcWlZZ2c?oc=5",
+     "source": "PocosCom",
+     "date": "2026-12-03",
+     "collected": false
+    },
+    {
+     "title": "Chuva começa com alerta severo para tempestade e risco de alagamentos em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMlhVOTdrZ21mVzBEUjU5OW9zOEptU09WZnlVQ2NXbGZ0VVRqbm9QSFZHdlppeTJJdFhJSGFsa2NjQzNLQThRSlA0T2lGMVdhMXdBSl81N2ZTYkVkMi1kbUF4RHhCVXR4U1BTM0pSV0VwY1BnM2tnYm1pTFVhSFJIMVhTX1Zjdl9ka09uckUxUFRoTENw?oc=5",
+     "source": "Poços Já",
+     "date": "2026-12-02",
+     "collected": false
+    },
+    {
+     "title": "SCO de Poços de Caldas apresenta ações pós-chuva a representantes do comércio e pede atenção ao descarte de lixo",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNdXg4OGVOeEx4Y2FsaDU0c241RzNsbnZjTC1xdzJib3ZLYm5pamhFcWg3WENzV2VDdkJVb1QwNXdNSWxiMVhGN0tEcUowckxqMk1GYzlrVDltbTFvZU1GeTZaY2JfaHZJV2w4YW9BSTAwOGM5Qm91SXNBTlVyY1ZRZEhWWGw2aWJCVFYtajFlQnU5MlRXdy1qSEIwbE5QVmtudmxCRkhEdmI3VjhRb2NZY05NWVBZT0cyajlDVmtwN0t5dUpnSnU4aDMwdXl3YzFuOUNURjFKMG5WMENkaHFNZjNrSG5GMms?oc=5",
+     "source": "Rádio Itatiaia",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "Fortes chuvas provocaram alagamentos e grandes transtornos em Poços de Caldas, no Sul de Minas Gerais, na noite de sábado (28). O temporal transformou ruas em verdadeiros rios, atingiu residências, estabelecimentos comerciais e comprometeu a circulação de veículos em diferentes regiões da cidade.\n\nDe acordo com a Defesa Civil Municipal, foram registrados aproximadamente 120 milímetros de chuva em menos de duas horas. O volume provocou enxurradas e inundações que afetaram mais de 25 mil pessoas, deixaram 22 moradores desalojados e danificaram 50 imóveis residenciais. A região central e bairros como Kennedy II, Jardim Ginásio e Córrego D’Antas estiveram entre os locais atingidos.\n\nDiante da gravidade da situação, a Prefeitura de Poços de Caldas decretou situação de emergência no domingo (29), com validade de 180 dias. Mais de 400 pessoas, entre servidores e voluntários, foram mobilizadas para auxiliar na limpeza, recuperação das áreas afetadas e atendimento às famílias. Segundo a adminis",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQRjE1c0ZvdllSeWlBZ3BIVTVDNHVYV1lJM1dsd2NoeXFiYXB6eHBWTHJyb3FYNllmSERpZXV0dDBfYzh3b1RhLVcxd3BxRDdSNDJCaU9mYldCZER0d0ttVzhnLWJDbVZHZ0ZNdlZDbzRQMHJ6M0VrcnRnM21NR0NSa1o5LWhER29DY2JXdlZzWXY3aDc3enFFeGoxM0paNmZjdlU0aFlDUThhVHBvaVZyU2piWmdHY1VYR0QtdDk4UVNYWGlUU1FlbTNoc1RCNjlIUXE3OUkyYV96ei1vVFE?oc=5",
+     "source": "Facebook",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas ultrapassa média histórica de chuva em novembro",
+     "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/pocos-de-caldas-chuva-novembro/",
+     "source": "Poços Já",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas decreta emergência após temporal com 120 mm de chuva",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOXzJ1MU9qRl9BUGlNY1drSzBLZXdMbUpPeGpZY0c1UGN6SWdBbVk4MWVoTmRqVWVQbVlfNTJtQmdEbnBjNWd1OU1COEFURjh4bG5HOWR6a1E5NE1mU0xEUkhfbmNPTjduX25QUFFwdGJsREZRdHRNeWlOREZaN2FpcWI2LTJZQkEzR29TWWZsLTdXVzNSVW9fcURtSG5fa2liZzVCTUJVbw?oc=5",
+     "source": "Jornal Panorama Minas",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Prefeitura de Poços de Caldas decreta estado de emergência devido estragos da chuva",
+     "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOSDBaTWNSaFNrajlJb0h3NXB5MHVha1RvN3RxYm1VRGlWS2hhYjltTmRETzJIeS11MjdUbkpaQi1vMUwzaUNGcmI4b0oyMy1KVWFCZ1E5V3pGY2RRTXZBbXRydDYwa1lpQlJGNko3Nkp5MlpnQjd4U3R5U3JQazBWdTdfXzlKYkZiNnF6ekdiQVl6S2Y4MjFDMFJfcnhnS3RrVHNITjFTdEgxNFpFa2FRM01sS0Z0V2poTlJrX0RESFJpOXRpMi1XZHE3M3JHdHdXOS15dlc0MkZ5blY1eTVLY1laU2xhbC1CODIycEtrc1FVXzV0XzVTRVIyb1pzMGQ5U0HSAZACQVVfeXFMT3VsMklWN2VuSUI5eXF6OVQ2eldzdWxyeFN6ZkxOZ0FjczdMWmx2TVBYbFpzQWVrX0QtYmRkTUhmaUotdWlLZVdLeWxSMXJxYThqNGtWZmhwZW9pUmVKdFhzT1c5aEJyOFZpb2NrcVVLcnFaWUNLdzR0Wm94d1c4alFld3NjRl8zX2RHSklOT21LbktXUnFMY3dFZi1kTjM5U0wwX1AyamJiTFl6Sk44ekNYWWdYaUkzOC1oYzNOdDZJR2tYYUlxd0tOa3pWVHV1Yjh2VFZXaWttRUo1bXFmZzBOQlNOUFQzZERCeDZqTzVydE1nTkItUkkzMUk2V2RESXFieG5PV20tT1ppQjNpUUk?oc=5",
+     "source": "G1",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Temporal atinge 25 mil pessoas em Poços de Caldas e leva cidade a decretar emergência",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQbjZhckZRRnhVSU9XejhJWnZ2SS03ODZ3WG1wMmJ6R3lUcVNmamtxUWdORkFDeUt2WHIxXzBfb1B1OHlIbzlkeUE4VElfUXBTYTJsMkRVUlhxZFNaZlFpQVIwdnJUMWItMVJwWlJkeGpTWHgzZ1lRM2pTamQzcmhFSjBKd2lBajRsTHZrUFlDOXVnN0NnZWdzMzBBNmFmU0lFRW9aekpIemw1RmhEZmEydmNjdE1wR1N0MklqdlBJYW9xdXZXWE5fTk1WbFM1VGZ1T0E?oc=5",
+     "source": "Mercado e Eventos",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Chuva de 110 milímetros causou vários pontos de alagamento em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNcXhMOFZVZGlab044a2NGRW9SU0gzSE84Q20tRWlvMGxsZFdVQVFXdC1OVXg3Qk5yUUtXSHNBOTNKNWVMQnFTUmxFWlB6bnYycDNMUWhvR1pWMzhLX29DVlNzUGhqMGpNYWxOZlozS3llX2lyaUhYNjQ0WVg3ejc0Q1V2N0ZlVzRER3VYU0kwcEczQUFDUWVLLWYzYU9yRTFKeHdfekVqUU14M19ILW9UNmxwSzZIWWhOMVp0eG5nNU9wc0E2WEVXX2NwdWFodko3QnZsN1dVU0hHck5fbTRZUXZNODVDdlRiNEdwRE5YRmtDTExoajN6Y2lB0gGIAkFVX3lxTE9qLWMyek9Bb28xd2lTazhMQlZwdmVzX0VKMmxaZmtfOENjSm1XQVF4bFQxTkVMOUo1LWY1dndJOGNRaEYycGh0ODZVdFVEUjFua2pUb1R2RFdxOEFSeWttNUtONUF0Xy13T25abUtRbDJIb255NEtfU1REdE9ZcXY1RC1SRWVybk5VVG5yNU1zZU5LV1RWa0Y4NFBEYXdUck5iaUlrYTNfaUpXTnBJRlRPY1JkLTdQMXU4ZURVSEw4YVdiR011N1M2MkZFUE1oYXMza0IzUERRcm12YUkzMXU3QXp4bWlIVFVXZ3JaekkwbW9TcUlXREZoeTFvcUktZUFCZXZ0bWZpcQ?oc=5",
+     "source": "G1",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Chuva afeta cidades do Sul de Minas; Poços de Caldas está em situação de emergência",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTWtUOHJKUE5kY1l6S21tRVY2TE9EbHdrbkRmNHUzeU94SEhhQmxKNzN1T0NoUF9Wd2NnYXFheXVYS1g5V01IQmtXRWNlc2Z6eldKbTB5NHEzb3VEb3oxYy1ocjJIdjF5VUwzNmQ5UUk5aHh1Vm9XMndHdWtLNXpHcWZDNFk3dmxzY21hWXFuRTQ5UG5IUzNsSGxBZXlTRlNseTlnNmhMMm5ybHVxcFAxS0xSUVE5Z282LUJKcUpnaEtTOXlLYUJ3Yk5sS2o3QVBtaUHSAeABQVVfeXFMTUlXX3hpZFdzUE1vb0w5Mk45MkpOdV9hQUhla2RuQUFxekxxN0dzSHRBNnR2VjNjV0lYVkd2VU4xM05LdGMyWFZWam9STjNsNWJNZ0cxWlhrX2RFbE41NWI5eHRoLVpIZFNJNzhTUUk1bFhnbmJ5N2xUQkJJdnlRdlMzbW9CaHhZM05WcTRIRjR3cThxRzNfTllWdDNxTl9MQ2FyMmhyaVU5bDQxOEVJdXd1bm9fUDkybC1ZNXVkSE5jNk9hckJzTFhaNWlsdWlQd1RxZUk3U0JzRlhMNWpvbng?oc=5",
+     "source": "G1",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas decreta emergência após temporal severo",
+     "url": "https://agoralitoral.com.br/2026/11/30/pocos-de-caldas-decreta-emergencia-apos-temporal-severo/",
+     "source": "Agora Litoral",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Prefeitura de Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQLXRlLUYwaUtRTk9yMXFtR3dFeGJTcS1qTmhFb2dCcHpyYlBfWUkxRUphS2tHUXNSRVJreDM4YkFUUm9kZmJGd2tKQ180Nlp5ZkZvaG00U0I2cks0VlhISEtSaExrSEZlSENSM2I1YlRRMjhvampETEIxZUF6STg0dUpXTmhzV2o5blJBR2F5Z19Ya2hCWUhlb2tzdlNmR2pKMGJFUVc1WjVFckp5cWpxdm1CbmZMbUo1RU5TNHlDY1lLaDBIWXZocVNRc1VxRjdveXJKRFRPay1LVGJPZTJXR1ByRXBUbUl6RWNuYm5DNHItUFYxQzFrVEpvRGE?oc=5",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas decreta emergência por 180 dias após chuva de 120 mm",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNcFF2WjlsYXhzV3pmSFA5UzI3c2VBRXJaTjhNc3d5NXlmRUdpemV5SW4wLUhRVTFTTElwUmdTbXFIaUtGNnJHUllxR1FXUW83T3R5VkVFcXY1SkN1US1STXk0WWhvTGtXcTUxLUZQblNKM0FiRlkzWVd1Z0hUWkIwVmRCN2pELXlDcjNaS2w1dEsxQTJPWkVWUEJtVQ?oc=5",
+     "source": "tmc.com.br",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas decreta situação de emergência após forte chuva deixar 22 pessoas desalojadas e 25 mil afetadas",
+     "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPN3ZCRi1tQkQ4YVg2UVpwbWg2ZHlfekZ2aWo0SF9Cc1dFRkNUaEl4dlBTUVVlRjFvM3BOMTFENWVEaHJNVE16YW92Um9ESjJYMklxWTh2WV9rUjQ1VDgxUUdWZWVHTVE1OTdJT3phZGdrX0hDcnNaNUtYT3FUcnFFX3pHQ1NKcEFhakdwS19KazFfWHJjcFg1NjhlMnNLM0VGQjNWSXR3OVhsXzdFM3RFSTdPU082Rk13RUFhbTNkcFRNeDJhX2xRUUF4WElPWXB5R3dpZW9FU2Rtb3Z0U21XSzNreEZId0ZIV1BDai1NWVVpWWVBMEo3S3RpSmR1UUVBM05PMkd3NElJYkNqd1BDR0FvV2ZCWndjX3N6X1h1UUdZWUZRU3BPeXFZWDhBU1k?oc=5",
+     "source": "Terra",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas decreta situação de emergência após temporal de sábado",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQTzIwdmlqX0tyZHpaSzJnSE5DS0s4Qk1qMFE3QUI5RUU4d29NbHlVMXVhSW1iQ19WQkFzUk9vLVczLWlJMXBDVW81VGRlaE1xWjg4WUlhLUpVc1EzVDU4YVZVMEk1SWtmMFdjeWNWUnZMLW5aVk5LMVdvMVFjcHpBZW5FS3g4ZmVCdXRLS0RjMmdNWUlxN3RycV8xS01PWVZ3THNJUUhNUTlOSG84enRxUWs5aUFYcV91Nl92bUdMNklHcjdzUjhBQzRzZkk3Zw?oc=5",
+     "source": "Agência Brasil",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Matias Barbosa e Poços de Caldas decretam emergência após temporais em Minas",
+     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNeHRiZFhnR0o4eFRNOHZUczZfMWpKeGJKbjBIM1RjYnRKRC1kSURpNGFGcEM1d3ZZdFRNZTQ4RDFkS3FNM2NaYmJZZ2pGWGRPcEJNRXBtb2ZJT3JvVVp3aW5QdzVybTZBNjRzVTJuY3FfUGJXc3ktVUNUcG1MZGdmNnlZTU5Ca2NxbWw4M3NIWlFSUmJhOEdqVjVFcl9wMmJ5UVA3R0YtRno3dko1ZnlVcHIybDh0QlBHeUdpaUliOFM0aU5MSlhtWEVOc3QxOWU1QWduSURQenpUalB4OFM3dQ?oc=5",
+     "source": "www.correiodamanha.com.br",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas (MG) decreta situação de emergência após fortes chuvas",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMkpuXzhCSlJZOTRvbE1iUjVzZC1uYTdPYXBkbWNIenQxS3Y1amE4UUZxeVVqVVE5UEpMVUM3QWl0djhfanBONDZqUm1TSFUxR2RrcmxCWmllVUhNNlZzMW5kd19VU0Z6RkVYY2F3WEFfVWRZcWZwMEVZNC02V1hfcWYzajllVjNrTGtuRFZiODJPNi1EWHM5LVd0c3JCRXlhX1VVelM0cV8yeHFKWmNqaVUyUGdyWXRQeEE?oc=5",
+     "source": "CNN Brasil",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "22 desalojados e 25 mil afetados: Poços de Caldas decreta situação de emergência após forte chuva",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/11/30/pocos-de-caldas-mg-situacao-de-emergencia-e-medidas-apos-fortes-chuvas.ghtml",
+     "source": "g1 Sul de Minas",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Situação de emergência: chuvas em Poços de Caldas afetam 25 mil pessoas e deixa 22 desabrigados",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/11/30/situacao-de-emergencia-chuvas-em-pocos-de-caldas-afetam-25-mil-pessoas-e-deixa-22-desabrigados.ghtml",
+     "source": "O GLOBO",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas (MG) decreta emergência após temporal",
+     "url": "https://www.cartacapital.com.br/sociedade/pocos-de-caldas-mg-decreta-emergencia-apos-temporal/",
+     "source": "CartaCapital",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas (MG) decreta situação de emergência após temporal que afetou 25 mil pessoas",
+     "url": "https://noticias.r7.com/minas-gerais/pocos-de-caldas-mg-decreta-situacao-de-emergencia-apos-temporal-que-afetou-25-mil-pessoas-30112026/",
+     "source": "Notícias R7",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas decreta emergência após temporal atingir 25 mil pessoas",
+     "url": "https://istoe.com.br/pocos-de-caldas-decreta-emergencia-apos-temporal-atingir-25-mil-pessoas",
+     "source": "ISTOÉ Independente",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Enxurrada devasta Poços de Caldas e reacende embate sobre impactos de mineradoras de terras raras na drenagem",
+     "url": "https://jornalggn.com.br/meio-ambiente/enxurrada-devasta-pocos-de-caldas-e-reacende-embate-sobre-impactos-de-mineradoras-de-terras-raras-na-drenagem/",
+     "source": "Jornal GGN",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas decreta emergência após fortes chuvas e mobiliza ajuda",
+     "url": "https://www.correiobraziliense.com.br/brasil/2026/11/7546538-pocos-de-caldas-decreta-emergencia-apos-fortes-chuvas-e-mobiliza-ajuda.html",
+     "source": "Correio Braziliense",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas decreta situação de emergência após fortes chuvas e reforça atuação integrada das forças de segurança",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNdlZOYmNKa2Q3czR0NDRFbXk1WHc1ZXpES21OYlZUdkRuMDFma0xLMXpLRFNhbUMwU2gyYm16cmwxdHdhYUozd1NIbkxVV0hudE1vd2VaT2d0YWdHM2tHMWtJem5IZ1piVy0wN0VnMEFFOTZlX2ZJZkVHOUxBM3NfQ1ZhckpaQ1hKcC1FcVpJVVpvaG9qQ3NpOFFyQWczd1pCckt2RnJUOHVKY2J0ZzV4b1h3dUF1M18tYTdNRS1GVVkxOGs1dmFHOUpFdHpRMndJR19sWHMtSlV6bDd2RGh2aDFwMk5KcnpfTW1nNFdOcjc?oc=5",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": "2026-11-29",
+     "collected": false
+    },
+    {
+     "title": "Após inundação, comerciantes recuperam lojas em Poços de Caldas: 'Crer em dias melhores, arregaçar a manga e trabalhar'",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/11/29/apos-inundacao-comerciantes-recuperam-lojas-em-pocos-de-caldas-crer-em-dias-melhores-arregacar-a-manga-e-trabalhar.ghtml",
+     "source": "g1 Sul de Minas",
+     "date": "2026-11-29",
+     "collected": false
+    },
+    {
+     "title": "Garagens de hotéis ficam alagadas e carros de turistas são atingidos por temporal em Poços de Caldas, MG",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/11/29/garagens-de-hoteis-ficam-alagadas-e-carros-de-turistas-sao-atingidos-por-temporal-em-pocos-de-caldas-mg.ghtml",
+     "source": "g1 Sul de Minas",
+     "date": "2026-11-29",
+     "collected": false
+    },
+    {
+     "title": "Após temporal com alagamentos, Poços de Caldas registra risco de falta de água em 16 bairros",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/11/29/apos-temporal-com-alagamentos-pocos-de-caldas-registra-risco-de-falta-de-agua-em-16-bairros.ghtml",
+     "source": "g1 Sul de Minas",
+     "date": "2026-11-29",
+     "collected": false
+    },
+    {
+     "title": "Chuva forte provoca 32 ocorrências em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNa1ZDbTlTLXo4ZnM5Sk96Sy1JazdJdExKYkphQk5vSDZlMTJlbHQ3RWxJZlkxYl9tLVA3dVFvZmo0bnBsWE1DbWZEZzVBRGwwMlpaUnFySTJZemg1ZU5FeGM0aG1BdmV5RnFRbkd4S3VxWVlPX2tiSXpmU01jWWVYZXR6dEk2S2s?oc=5",
+     "source": "tmc.com.br",
+     "date": "2026-11-29",
+     "collected": false
+    },
+    {
+     "title": "Alagamentos, enxurradas e quedas de árvores: chuva mobiliza bombeiros em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOb0xRakRVQldrUFhvaFRqQUpZTjFYbG5rbzFoTnpETk1Yd25SWi0tTzgybi1rNE9vZE1HYVZZcWpIWEhBTlFoUkJqNURXSGVLcUdtQWIwY0s5NUxkM21tajl6N085cFFxeHBCUmo0WkdGODZ1VEpfcXN5ak12LXVrMXFxaHFib0R4SG9FQl9MaFVHam92QkdMTGNseHpOY3RHMUdsUmFmTjRmRWpKb2R6Q0ZVYTRTTFZEVDNPVmZQOVNnLVRQeE9mZDhYOA?oc=5",
+     "source": "O Tempo",
+     "date": "2026-11-29",
+     "collected": false
+    },
+    {
+     "title": "Chuva causa alagamento e deixa Poços de Caldas (MG) em estado de emergência",
+     "url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/11/29/chuva-pocos.ghtm",
+     "source": "UOL Notícias",
+     "date": "2026-11-29",
+     "collected": false
+    },
+    {
+     "title": "Corpo de Bombeiros reforça alerta laranja do INMET após fortes chuvas em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNaWdQRlByNzNRLV9YTDFMMnhzOTdZWFlTYVNKbS1SQUFQcGhFQW1xTnktczVkR3B1aFVERWxkSjRCN2NDX2h2a0VucThmZmM4aGpkTmN3Rjg4bXVxLWlBOEhZYXpxc3gtVTYzYjZCRk1oRkJGQktMY2VLRmtDNHNQc2o1ZHBuMEo0V2NNMWQtVjNzMmdoTkpmNGtLdGEzUTN6QzJ3Y1hZSFExanpKdi1STzJ6Njl4a054Q3VMQTRIa2FRNHZraHUycHUxU3FCUQ?oc=5",
+     "source": "Rádio Itatiaia",
+     "date": "2026-11-29",
+     "collected": false
+    },
+    {
+     "title": "VÍDEOS: Chuva de 110 mm deixa prejuízos em Poços de Caldas, MG",
+     "url": "https://g1.globo.com/mg/sul-de-minas/edicao/2026/11/29/videos-chuva-de-110-mm-deixa-prejuizos-em-pocos-de-caldas-mg.ghtml",
+     "source": "g1 Sul de Minas",
+     "date": "2026-11-29",
+     "collected": false
+    },
+    {
+     "title": "Água invade estabelecimentos comerciais e mobiliza mutirão após chuva em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNM19lOVpjQmVNZWFXdi1faVA5akNyeVFGdnlWT1FsS01CUFVMbmJRVnI4SUtCSHAyOXdEUy1RaHFBQ1dEdjBxR3lhRzhfUVhhdkx1NDZEd1otSU01ZDdabC1IUnhMYUlINWFlZTZDQm53eVd5dkZCeUhPUDV5OTBUcmUzdExqb0NQS29BNkVnV25IMUlac0ZDUkQwbzhzaktFNFNLQjU1b1RUaU5mdjA3aGR0aVoyY2RvbkFSY3BXVlJDWGZUejdWVDdyTTF1MXZzY3hjVVgyZ2drRTlFaFZB0gHuAUFVX3lxTFA4eU1UbWQxakVpYTVZV1hBb3NSTjFsR0V2LW1IT2NfdzJyLV83TTZfTGl2M0VhWnZUVDB6SzFYQnRNZ0NGTk9hdE9CaEtNbEd4Q1NQNWRYTjBTeUVXSTBzclFFYlh0UGZ5NXE0UmpBeDJvVXhyTkU4b283emNOc1c3Ny1GN1kzY2Rpem1lT2RZNkxEN212dG9kN0hwV181anpOZk43WEdDbGhDaVB4cDFuZUd4UlNvck5sY3ZwQVBjSXFTUlYzN1dHQm0zY1BDWEhDMTRwdHJMdkZfaVl2aGRlVXFVYml1R29qSGZZdHc?oc=5",
+     "source": "G1",
+     "date": "2026-11-29",
+     "collected": false
+    }
+   ]
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "photos",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "inat",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "camara",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "pnab",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "osm",
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

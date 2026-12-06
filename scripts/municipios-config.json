@@ -1,0 +1,16 @@
+{ "cities": [
+ { "slug": "caldas", "name": "Caldas", "uf": "MG", "ibge": 3110301, "wiki": "Caldas_(Minas_Gerais)", "wiki_en": "Caldas,_Minas_Gerais", "lat": -21.9167, "lon": -46.3833,
+   "camara": { "name": "Câmara Municipal de Caldas", "site": "https://camaracaldas.mg.gov.br/", "kind": "link" } },
+ { "slug": "pocos-de-caldas", "name": "Poços de Caldas", "uf": "MG", "ibge": 3151800, "wiki": "Poços_de_Caldas", "wiki_en": "Poços_de_Caldas", "lat": -21.7878, "lon": -46.5619,
+   "camara": { "name": "Câmara Municipal de Poços de Caldas", "site": "https://www.pocosdecaldas.mg.leg.br/", "kind": "link" } },
+ { "slug": "aguas-da-prata", "name": "Águas da Prata", "uf": "SP", "ibge": 3500402, "wiki": "Águas_da_Prata", "wiki_en": "Águas_da_Prata", "lat": -21.9319, "lon": -46.7178,
+   "camara": { "name": "Câmara Municipal de Águas da Prata", "site": "https://www.cmaguasdaprata.sp.gov.br/", "kind": "ds" } },
+ { "slug": "andradas", "name": "Andradas", "uf": "MG", "ibge": 3102605, "wiki": "Andradas", "wiki_en": "Andradas", "lat": -22.0711, "lon": -46.5703,
+   "camara": { "name": "Câmara Municipal de Andradas", "site": "https://www.andradas.mg.leg.br/", "kind": "sapl", "api": "https://sapl.andradas.mg.leg.br" } },
+ { "slug": "santa-rita-de-caldas", "name": "Santa Rita de Caldas", "uf": "MG", "ibge": 3159209, "wiki": "Santa_Rita_de_Caldas", "wiki_en": "Santa_Rita_de_Caldas", "lat": -22.0289, "lon": -46.3311,
+   "camara": { "name": "Câmara Municipal de Santa Rita de Caldas", "site": "https://santaritadecaldas.mg.gov.br/", "kind": "wp", "feed": "https://santaritadecaldas.mg.gov.br/feed/" } },
+ { "slug": "sao-joao-da-boa-vista", "name": "São João da Boa Vista", "uf": "SP", "ibge": 3549102, "wiki": "São_João_da_Boa_Vista", "wiki_en": "São_João_da_Boa_Vista", "lat": -21.9697, "lon": -46.7939,
+   "camara": { "name": "Câmara Municipal de São João da Boa Vista", "site": "https://www.saojoaodaboavista.sp.leg.br/", "kind": "sapl", "api": "https://sapl.saojoaodaboavista.sp.leg.br" } },
+ { "slug": "ibitiura-de-minas", "name": "Ibitiúra de Minas", "uf": "MG", "ibge": 3129905, "alias": "Ibitiura de Minas", "wiki": "Ibitiúra_de_Minas", "wiki_en": "Ibitiúra_de_Minas", "lat": -22.0514, "lon": -46.4586, "pnab_key": "Ibitiúra de Minas",
+   "camara": { "name": "Câmara Municipal de Ibitiúra de Minas", "site": "https://camaraibitiurademinas.mg.gov.br/", "kind": "ds" } }
+] }

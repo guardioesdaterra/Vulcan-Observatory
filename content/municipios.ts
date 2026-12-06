@@ -44,3 +44,9 @@ export const MUN_BIOTA: PItem[] = [
   { pt: 'Para os anuros restritos ao planalto, a influência do Cerrado e a geologia vulcânica diferenciada explicam parte do padrão de endemismo.', en: 'For the anurans restricted to the plateau, Cerrado influence and the distinct volcanic geology explain part of the endemism pattern.', ref: 'm-neves' },
   { pt: 'Morcegos foram registrados em Poços de Caldas e no Parque Ambiental Alcoa. Em Minas Gerais como um todo, 99 espécies de morcegos ocorrem em 181 municípios, com grandes lacunas de amostragem, e a maioria das unidades de conservação nunca foi amostrada para morcegos.', en: 'Bats were recorded in Poços de Caldas and in the Parque Ambiental Alcoa. In Minas Gerais as a whole, 99 bat species occur in 181 municipalities, with large sampling gaps, and most conservation units have never been sampled for bats.', ref: 'm-ferreira' },
 ]
+export const MUN_SLUGS = [
+  { slug: 'caldas', name: 'Caldas' }, { slug: 'pocos-de-caldas', name: 'Poços de Caldas' }, { slug: 'aguas-da-prata', name: 'Águas da Prata' },
+  { slug: 'andradas', name: 'Andradas' }, { slug: 'santa-rita-de-caldas', name: 'Santa Rita de Caldas' }, { slug: 'sao-joao-da-boa-vista', name: 'São João da Boa Vista' },
+  { slug: 'ibitiura-de-minas', name: 'Ibitiúra de Minas' },
+]
+export const munSlug = (city: string) => MUN_SLUGS.find((c) => c.name === city)?.slug ?? ''

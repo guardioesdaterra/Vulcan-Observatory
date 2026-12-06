@@ -1,0 +1,117 @@
+{
+ "generated_at": "2026-12-06T18:24:52.805Z",
+ "cities": [
+  {
+   "slug": "caldas",
+   "name": "Caldas",
+   "uf": "MG",
+   "counts": {
+    "news": 13,
+    "camara": 0,
+    "photos": 18,
+    "species": 93,
+    "culture": 4,
+    "pnab_links": 1,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "pocos-de-caldas",
+   "name": "Poços de Caldas",
+   "uf": "MG",
+   "counts": {
+    "news": 40,
+    "camara": 0,
+    "photos": 18,
+    "species": 573,
+    "culture": 92,
+    "pnab_links": 2,
+    "ucs": 1,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "aguas-da-prata",
+   "name": "Águas da Prata",
+   "uf": "SP",
+   "counts": {
+    "news": 8,
+    "camara": 6,
+    "photos": 18,
+    "species": 294,
+    "culture": 11,
+    "pnab_links": 2,
+    "ucs": 1,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "andradas",
+   "name": "Andradas",
+   "uf": "MG",
+   "counts": {
+    "news": 20,
+    "camara": 15,
+    "photos": 18,
+    "species": 112,
+    "culture": 8,
+    "pnab_links": 2,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "santa-rita-de-caldas",
+   "name": "Santa Rita de Caldas",
+   "uf": "MG",
+   "counts": {
+    "news": 3,
+    "camara": 10,
+    "photos": 18,
+    "species": 29,
+    "culture": 2,
+    "pnab_links": 2,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "sao-joao-da-boa-vista",
+   "name": "São João da Boa Vista",
+   "uf": "SP",
+   "counts": {
+    "news": 6,
+    "camara": 15,
+    "photos": 18,
+    "species": 290,
+    "culture": 16,
+    "pnab_links": 2,
+    "ucs": 1,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "ibitiura-de-minas",
+   "name": "Ibitiúra de Minas",
+   "uf": "MG",
+   "counts": {
+    "news": 0,
+    "camara": 6,
+    "photos": 18,
+    "species": 3,
+    "culture": 0,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  }
+ ]
+}
