@@ -1,5 +1,15 @@
 // English dictionary, keyed by the Portuguese source text. Missing keys fall back to Portuguese.
 export const EN: Record<string, string> = {
+ "Limpar filtros": "Clear filters",
+ "Nada encontrado com esses filtros. Tente outra cidade ou tipo, ou limpe os filtros.": "Nothing found with these filters. Try another city or type, or clear the filters.",
+ "Sugerir correção": "Suggest a correction",
+ "Abrir a matéria": "Open the article",
+ "coletado em": "collected on",
+ "Ponto turístico": "Tourist spot",
+ "Pomar": "Orchard",
+ "Notícia": "News",
+ "Dado indisponível no momento. Tente recarregar a página.": "Data unavailable right now. Try reloading the page.",
+ "Nenhum processo encontrado com esse filtro.": "No process found with this filter.",
  "Vida": "Life",
  "Água e clima": "Water and climate",
  "Mineração": "Mining",

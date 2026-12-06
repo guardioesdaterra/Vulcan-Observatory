@@ -111,3 +111,9 @@ a[target="_blank"]:not(.fab):not(.hs-go):not(.cb):not(.btn):not(.dhc-i)::after {
 .anchor-hit:focus { outline: 2px solid var(--acc) }
 @keyframes anchor-hit { 0%, 70% { outline-color: var(--acc) } 100% { outline-color: transparent } }
 @media (prefers-reduced-motion: reduce) { .anchor-hit { animation: none } }
+
+/* Explorar: comfortable touch targets for timestamp pills and chips on touch screens. */
+@media (pointer: coarse), (max-width: 800px) {
+  .film-t, .film .chip { min-height: 44px; display: inline-flex; align-items: center; justify-content: center }
+  .xp-s .xp-src a, .xp-s .xp-note a { display: inline-block; padding-block: 6px }
+}

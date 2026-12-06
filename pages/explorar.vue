@@ -6,23 +6,26 @@
     <ExplorarPanels />
     <AnmProcessos />
     <FilmStatements />
-    <h2 id="dir" class="display dir-h" style="font-size:clamp(2rem,5vw,4rem);line-height:1.02;margin:clamp(3rem,7vw,6rem) 0 1.5rem;max-width:20ch">{{ t('Diretório de notícias, pesquisas e órgãos') }}</h2>
-    <div class="filters">
-      <input v-model="raw" type="search" placeholder="Buscar por nome" />
-      <select v-model="city"><option value="">Todas as cidades</option><option v-for="c in CITIES" :key="c">{{ c }}</option></select>
-      <select v-model="type"><option value="">Todos os tipos</option><option v-for="(l, t) in TYPE_LABEL" :key="t" :value="t">{{ l }}</option></select>
-      <span class="badge ok">{{ filtered.length }} resultados</span>
+    <div class="chap mono dir-chap"><b>—</b><i /><span>{{ t('Diretório') }}</span></div>
+    <h2 id="dir" class="display dir-h" style="font-size:clamp(2rem,5vw,4rem);line-height:1.02;margin:0 0 1.5rem;max-width:20ch">{{ t('Diretório de notícias, pesquisas e órgãos') }}</h2>
+    <div class="filters" role="search">
+      <input v-model="raw" type="search" :placeholder="t('Buscar por nome')" :aria-label="t('Buscar por nome')" />
+      <select v-model="city" :aria-label="t('Todas as cidades')"><option value="">{{ t('Todas as cidades') }}</option><option v-for="c in CITIES" :key="c">{{ c }}</option></select>
+      <select v-model="type" :aria-label="t('Todos os tipos')"><option value="">{{ t('Todos os tipos') }}</option><option v-for="(l, k) in TYPE_LABEL" :key="k" :value="k">{{ t(l) }}</option></select>
+      <button v-if="raw || city || type" type="button" class="btn-clear mono" @click="raw = ''; city = ''; type = ''">{{ t('Limpar filtros') }}</button>
+      <span class="badge ok" aria-live="polite">{{ filtered.length }} {{ t('resultados') }}</span>
     </div>
+    <p v-if="!filtered.length" class="dir-empty" role="status">{{ t('Nada encontrado com esses filtros. Tente outra cidade ou tipo, ou limpe os filtros.') }}</p>
     <div class="grid">
       <article v-for="e in visible" :key="e.id" class="card velvet">
-        <div class="card-badges"><span class="badge ok">{{ TYPE_LABEL[e.type] ?? e.type }}</span> <span class="badge">{{ e.city }}</span></div>
+        <div class="card-badges"><span class="badge ok">{{ t(TYPE_LABEL[e.type] ?? e.type) }}</span> <span class="badge">{{ e.city }}</span></div>
         <h3>{{ e.name }}</h3>
-        <ContributeBtn :city="e.city" :kind="e.type === 'noticia' ? 'noticia' : 'agente_cultural'" :note="e.name" text="Sugerir correção" sm />
-        <a v-if="e.url" :href="e.url" target="_blank" rel="noopener">Abrir a matéria</a>
-        <p class="muted" style="font-size:.85rem">Fonte: <a :href="e.source.url" target="_blank" rel="noopener">{{ e.source.name }}</a><span v-if="e.source.license"> · {{ e.source.license }}</span> · coletado em {{ e.source.collected_at.slice(0, 10) }}</p>
+        <ContributeBtn :city="e.city" :kind="e.type === 'noticia' ? 'noticia' : 'agente_cultural'" :note="e.name" :text="t('Sugerir correção')" sm />
+        <a v-if="e.url" :href="e.url" target="_blank" rel="noopener" class="dir-open">{{ t('Abrir a matéria') }}</a>
+        <p class="muted" style="font-size:.85rem">{{ t('Fonte') }}: <a :href="e.source.url" target="_blank" rel="noopener">{{ e.source.name }}</a><span v-if="e.source.license"> · {{ e.source.license }}</span> · {{ t('coletado em') }} {{ e.source.collected_at.slice(0, 10) }}</p>
       </article>
     </div>
-    <p v-if="visible.length < filtered.length" class="more"><button class="btn lava" @click="limit += 60">Mostrar mais</button></p>
+    <p v-if="visible.length < filtered.length" class="more"><button class="btn lava" @click="limit += 60">{{ t('Mostrar mais') }}</button> <span class="mono muted">{{ visible.length }} / {{ filtered.length }}</span></p>
     </div>
   </main>
 </template>
@@ -52,4 +55,10 @@ useHead({ title: 'Explorar · Vulcan Observatory' })
 @media (min-width:1280px) { .xp-body { margin-left:250px } }
 .card-badges { display: flex; gap: calc(var(--px)*2); flex-wrap: wrap }
 .more { margin-top: calc(var(--px)*10) }
+.dir-empty { color:var(--mut); max-width:60ch; margin:1.5rem 0 }
+.btn-clear { min-height:44px; padding:0 1rem; border-radius:99px; border:1px solid var(--hair); background:transparent; color:var(--ink); cursor:pointer; font-size:.75rem; letter-spacing:.06em; text-transform:uppercase }
+.btn-clear:hover { border-color:var(--acc) }
+.filters { position:sticky; top:72px; z-index:20; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(6px); padding:.6rem 0; align-items:center }
+.dir-open { display:inline-flex; align-items:center; min-height:44px }
+.dir-chap { margin-top:clamp(3rem,7vw,6rem) }
 </style>

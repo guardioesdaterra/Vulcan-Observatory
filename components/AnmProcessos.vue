@@ -13,7 +13,9 @@
       <input v-model="raw" type="search" :placeholder="t(`Buscar titular, substância ou número`)" :aria-label="t(`Buscar titular, substância ou número`)" />
       <span class="mono anm-c" aria-live="polite">{{ n(rows.length) }} {{ t(`resultados`) }}</span>
     </div>
-    <p v-if="!loaded" class="mono anm-load">{{ t(`Carregando…`) }}</p>
+    <p v-if="!loaded" class="mono anm-load" role="status">{{ t(`Carregando…`) }}</p>
+    <p v-else-if="!all.length" class="mono anm-load" role="status">{{ t(`Dado indisponível no momento. Tente recarregar a página.`) }}</p>
+    <p v-else-if="!rows.length" class="anm-load" role="status">{{ t(`Nenhum processo encontrado com esse filtro.`) }} <button type="button" class="anm-b" @click="ree = false; raw = ''">{{ t(`Limpar filtros`) }}</button></p>
     <ul class="anm-l">
       <li v-for="r in visible" :key="r[0]">
         <div><b class="mono">{{ r[0] }}</b><span v-if="r[5]" class="anm-tag">{{ t(`associada a terras raras`) }}</span></div>

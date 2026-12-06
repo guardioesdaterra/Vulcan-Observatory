@@ -8,7 +8,7 @@
         <ul v-if="pop" class="xp-bars">
           <li v-for="r in popRows" :key="r.city"><span>{{ r.city }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.population) }}</b></li>
         </ul>
-        <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
+        <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <p v-if="pop" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="pop.source_url" target="_blank" rel="noopener">{{ pop.source }}</a> · {{ t(`coleta em`) }} {{ d(pop.fetched_at) }}</p>
         <ContributeBtn kind="noticia" :note="'Dado sobre a região'" :text="t('Sugerir fonte')" sm />
       </template>
@@ -20,7 +20,7 @@
         <ul v-if="subs.length" class="xp-bars">
           <li v-for="r in subs" :key="r.name"><span>{{ r.name }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.n) }}</b></li>
         </ul>
-        <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
+        <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <div v-if="water" class="xp-water">
           <b class="display">{{ n(water.total) }}</b>
           <p>{{ t(`processos com água mineral na lista. Por fase:`) }} <span v-for="(c, k) in water.phases" :key="k" class="mono">{{ k }} {{ n(c) }}; </span></p>
@@ -42,7 +42,7 @@
             <div class="mono xp-ax"><span>{{ d(r.series[0][0]) }}</span><span>{{ rng(r.series)[0] }}% - {{ rng(r.series)[1] }}%</span><span>{{ d(r.series.at(-1)[0]) }}</span></div>
           </figure>
         </div>
-        <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
+        <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <p v-if="res" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="res.source_url" target="_blank" rel="noopener">{{ res.source }}</a> · {{ t(`coleta em`) }} {{ d(res.fetched_at) }}</p>
         <p class="xp-note">{{ t(`Sem dado público legível por máquina sobre nascentes, outorgas de água, licenças ambientais da SEMAD e dados do DMAE. Se você tem um, use o botão.`) }}</p>
         <ContributeBtn kind="noticia" note="Dado sobre água e nascentes" :text="t('Enviar dado sobre nascentes')" sm />
@@ -54,7 +54,7 @@
         <ul v-if="uni" class="xp-list">
           <li v-for="u in uni.items" :key="u.name"><b>{{ u.name }}</b><span class="mono">{{ u.sphere }} · {{ u.category }} · {{ u.year }} · {{ u.municipalities }}</span></li>
         </ul>
-        <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
+        <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <p v-if="uni" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="uni.source_url" target="_blank" rel="noopener">{{ uni.source }}</a> · {{ uni.note }}</p>
         <p class="xp-note">{{ t(`Lista do cadastro nacional, que pode não incluir áreas ainda não registradas nele.`) }} {{ t(`Segundo Neves et al. (2018), apenas uma pequena área do planalto é protegida pelo Jardim Botânico de Poços de Caldas, com espécies criticamente ameaçadas.`) }} <a href="#xp-bio" class="mono">{{ t(`Ver biodiversidade`) }}</a></p>
         <ContributeBtn kind="noticia" note="Área protegida" :text="t('Sugerir fonte')" sm />
@@ -120,7 +120,7 @@
         <div v-if="clim" class="xp-rain" role="img" :aria-label="t('Chuva média por mês')">
           <div v-for="m in clim" :key="m.m" class="xp-col"><i :style="{ height: (m.r / maxR) * 100 + '%' }" /><b class="mono">{{ m.r.toFixed(1) }}</b><span class="mono">{{ MES[m.m] }}</span></div>
         </div>
-        <p v-else class="mono mut">{{ t(`Carregando…`) }}</p>
+        <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <p v-if="climRaw" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="climRaw.source_url" target="_blank" rel="noopener">{{ climRaw.source }}</a> · {{ t(`mm por dia`) }}</p>
       </template>
       <div class="fs-row" :class="order.indexOf(id) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="ANIM[order.indexOf(id) % ANIM.length]" /></div>
@@ -152,6 +152,7 @@ const water = computed(() => { const w = proc.value.filter((r) => String(r[2]).i
 const { t, locale } = useLocale()
 const base = useRuntimeConfig().app.baseURL
 const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+const done = ref(false)
 const pop = ref<any>(null), res = ref<any>(null), uni = ref<any>(null), climRaw = ref<any>(null)
 const n = (x: number) => x.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')
 const d = (s: string) => new Date(s.length === 10 ? s + 'T12:00:00' : s).toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'pt-BR')
@@ -167,7 +168,7 @@ const clim = computed(() => {
 const maxR = computed(() => Math.max(1, ...(clim.value ?? []).map((x) => x.r)))
 const getP = () => fetch(base + 'data/eg-processos.json').then((r) => r.json()).catch(() => [])
 const get = (f: string) => fetch(base + 'data/explorar/' + f + '.json').then((r) => r.json()).catch(() => null)
-onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.value, climRaw.value] = await Promise.all([get('populacao'), get('reservatorios'), get('unidades'), get('clima')]) })
+onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.value, climRaw.value] = await Promise.all([get('populacao'), get('reservatorios'), get('unidades'), get('clima')]); done.value = true })
 </script>
 
 <style scoped>

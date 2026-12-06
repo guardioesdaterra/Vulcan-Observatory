@@ -34,7 +34,8 @@ const cur = computed(() => XP_NAV_FLAT.find((i) => i.id === active.value) ?? XP_
 let raf = 0
 function measure() {
   raf = 0
-  show.value = scrollY > 420
+  const ft = document.querySelector('footer')
+  show.value = scrollY > 420 && !(ft && ft.getBoundingClientRect().top < innerHeight - 40)
   const line = innerHeight * 0.3
   let id = ''
   for (const it of XP_NAV_FLAT) { const el = document.getElementById(it.id); if (el && el.getBoundingClientRect().top <= line) id = it.id }
