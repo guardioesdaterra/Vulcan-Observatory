@@ -8,7 +8,7 @@
  "generated_at": "2026-12-06T19:31:34.350Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "title": "Ibitiúra de Minas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Ibitiúra de Minas é um município brasileiro do estado de Minas Gerais. Sua população em 2010, segundo o censo realizado pelo IBGE é de 3.406 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "qid": "Q642595",
    "url": "https://www.wikidata.org/wiki/Q642595",
    "population": {
@@ -223,10 +223,11 @@
     }
    ],
    "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
-   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0514,-46.4586"
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0514,-46.4586",
+   "stale": true
   },
   "inat": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "place_id": 21987,
    "place": "Ibitiúra de Minas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21987&quality_grade=research",
@@ -277,7 +278,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "name": "Câmara Municipal de Ibitiúra de Minas",
    "site": "https://camaraibitiurademinas.mg.gov.br/",
    "items": [
@@ -316,7 +317,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -324,7 +325,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -411,7 +412,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -435,7 +436,7 @@
    "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "items": [
     {
      "title": "História",
@@ -469,7 +470,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "population": {
     "value": 3365,
     "year": 2022
@@ -491,7 +492,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "items": [
     {
      "title": "Inventário do Patrimônio Cultural 2025 concluído: Paisagem Cultural Cafeeira (Áreas 01 e 02), Cachoeirinha (complexo de cachoeiras) e Capelinha Branca (Capelinha de Santa Cruz, Sertãozinho)",
@@ -535,7 +536,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "items": [
     {
      "kind": "mapa",
@@ -570,7 +571,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -579,7 +580,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T19:32:53.043Z",
    "items": [
     {
      "title": "Ibitiúra de Minas inaugura Natal Iluminado com mais de três milhões de luzes; Veja imagens",
@@ -659,7 +660,9 @@
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": false,
+   "error": "commons: no licensed images with author near the city",
+   "kept_previous": true
   },
   {
    "id": "inat",
@@ -697,8 +700,7 @@
   },
   {
    "id": "heritage",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "geopark",
