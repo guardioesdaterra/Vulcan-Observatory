@@ -105,7 +105,7 @@ onMounted(() => {
 .hl-n small { font-family: var(--mono); font-size: clamp(.9rem, 1.6vw, 1.3rem); font-weight: 400; letter-spacing: .08em; text-transform: uppercase; padding: 0 0 1.1rem .8rem; border-left: 2px solid var(--acid); max-width: 14ch; line-height: 1.2; text-shadow: none }
 .hl-t { margin: 0; line-height: 1.5; opacity: .92 }
 .hl-slide .btn.lava { margin-top: .4rem }
-.hl-bar { height: 3px; background: color-mix(in srgb, var(--panel) 70%, transparent); border-radius: 99px; margin-top: 1.2rem; overflow: hidden } .hl-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--pink)); transition: width .5s cubic-bezier(.2,.7,.2,1) }
+.hl-bar { height: 3px; background: color-mix(in srgb, var(--panel) 70%, transparent); border-radius: 99px; margin-top: 1.2rem; overflow: hidden } .hl-bar i { display: block; height: 100%; border-radius: 0; background: var(--edge); transition: width .5s steps(8,end) }
 .hl-more { margin-top: clamp(2.5rem, 5vw, 4rem) }
 .hl-more-k { display: flex; justify-content: space-between; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: .08em }
 .hl-strip { gap: 1rem; scroll-snap-type: x proximity; padding-bottom: .4rem }
@@ -116,7 +116,7 @@ onMounted(() => {
 .hl-ck { display: inline-block; width: fit-content; background-color: color-mix(in srgb, var(--edge2) 88%, #fff); background-image: var(--geo); background-size: 340px 340px; color: #000; padding: .18em .6em; border-radius: 999px; text-transform: uppercase; letter-spacing: .08em; font-size: .68rem }
 .hl-cn { font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1 }
 .hl-line { position: relative; height: 3px; background: color-mix(in srgb, var(--panel) 70%, transparent); border-radius: 99px; margin-top: 1.4rem }
-.hl-line i { position: absolute; left: 0; top: -7px; height: 16px; background: linear-gradient(90deg, var(--acid), var(--cyan)); border-radius: 99px; box-shadow: 0 0 18px color-mix(in srgb, var(--acid) 55%, transparent); cursor: grab; touch-action: none; min-width: 3rem }
+.hl-line i { position: absolute; left: 0; top: -7px; height: 16px; background: var(--acid); border-radius: 0; cursor: grab; touch-action: none; min-width: 3rem }
 @media (max-width: 700px) { .hl-head { grid-template-columns: 1fr } .hl-slide { height: min(32rem, 78vh) } .hl-n small { padding-bottom: .6rem } }
 @media (prefers-reduced-motion: reduce) { .hl-slide img { transition: none; transform: none } }
 </style>

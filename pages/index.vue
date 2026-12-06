@@ -3,7 +3,6 @@
     <!-- 01 HERO -->
     <section ref="hero" class="hero">
       
-      <div class="fx hero-fx" aria-hidden="true"><FxView><BitsLightRays rays-origin="top-center" rays-color="#ff4d1f" :rays-speed="0.55" :light-spread="0.75" :ray-length="2.6" :ray-sharpness="0.3" :glow="0.85" :haze="0.45" :intensity="1.15" :saturation="1.2" :mouse-influence="0.08" :cursor-shadow="false" :click-pulse="false" :max-device-pixel-ratio="1.25" :light-mode="!isDark" /></FxView></div>
       <svg class="caldera" viewBox="0 0 800 800" aria-hidden="true">
         <g v-for="(l, i) in STRATA" :key="i" :class="`strata s${i}`">
           <path :d="l.d" :fill="l.fill" :fill-opacity="l.fo" :stroke="l.stroke" :stroke-opacity="l.so" :stroke-width="l.sw" :stroke-dasharray="l.dash" />
@@ -18,7 +17,6 @@
         <span class="mask-line"><span class="hl">VULCAN</span></span>
         <span class="mask-line"><span class="hl o">OBSERVATORY</span></span>
       </h1>
-      <div class="hero-halo" aria-hidden="true"><img :src="img(HERO_LOOP_IMGS[0])" alt="" width="1800" height="1200" decoding="async" /><canvas ref="cvHalo" /></div>
       <div ref="photo" class="hero-photo"><img :src="img(HERO_LOOP_IMGS[0])" :alt="t(`Fotos reais do território e das pessoas do Planalto`)" width="1800" height="1200" fetchpriority="high" /><canvas ref="cvPhoto" /></div>
       <div class="hero-foot">
         <p class="hero-p">{{ t(`Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas. Uma caldera, sete cidades e a água que sai dela.`) }}</p>
@@ -220,15 +218,15 @@ const FAULTS = Array.from({ length: 9 }, (_, j) => {
 })
 // The hero loop is drawn on two canvases (centre photo untouched, halo filtered by CSS). Frames after the first are not <img> elements,
 // so they do not become late LCP candidates. The first <img> stays for the first paint, for no-JS and for reduced motion.
-const cvHalo = ref<HTMLCanvasElement>(), cvPhoto = ref<HTMLCanvasElement>()
+const cvPhoto = ref<HTMLCanvasElement>()
 let heroTimer: any
 const heroStart = async () => {
   const frames = await Promise.all(HERO_LOOP_IMGS.map((n) => new Promise<HTMLImageElement>((ok) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => ok(im); im.src = img(n) })))
-  const cvs = [cvHalo.value, cvPhoto.value].filter(Boolean) as HTMLCanvasElement[]
+  const cvs = [cvPhoto.value].filter(Boolean) as HTMLCanvasElement[]
   const size = () => { const k = Math.min(devicePixelRatio || 1, 1.25); cvs.forEach((c) => { c.width = Math.round(c.clientWidth * k); c.height = Math.round(c.clientHeight * k) }) }
   const draw = (i: number) => {
     const im = frames[i]; if (!im?.naturalWidth) return
-    cvs.forEach((c) => { const g = c.getContext('2d')!, r = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r; g.drawImage(im, (c.width - w) / 2, (c.height - h) / 2, w, h) })
+    cvs.forEach((c) => { const g = c.getContext('2d')!, r = Math.max(c.width / im.naturalWidth, c.height / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r; const px = 7, sw = Math.max(1, Math.round(c.width / px)), sh = Math.max(1, Math.round(c.height / px)); const off = document.createElement('canvas'); off.width = sw; off.height = sh; const og = off.getContext('2d')!; const sr = Math.max(sw / im.naturalWidth, sh / im.naturalHeight), dw = im.naturalWidth * sr, dh = im.naturalHeight * sr; og.drawImage(im, (sw - dw) / 2, (sh - dh) / 2, dw, dh); g.imageSmoothingEnabled = false; g.drawImage(off, 0, 0, sw, sh, 0, 0, c.width, c.height) })
   }
   size(); addEventListener('resize', () => { size(); draw(cur) })
   let cur = 0; draw(0)
@@ -270,7 +268,6 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
     // Hero scroll: the photo circle opens until it fills the screen, the words drift apart.
     const mob = window.innerWidth < 700
     const heroTl = gsap.timeline({ scrollTrigger: { trigger: hero.value, start: 'top top', end: '+=140%', scrub: 0.6, pin: true, anticipatePin: 1 } })
-    heroTl.to('.hero-halo', { opacity: 0, ease: 'none' }, 0)
     heroTl.fromTo(photo.value, { scale: 1, yPercent: 0 }, { scale: 1.12, yPercent: 6, ease: 'none' }, 0)
       .to('.hero-h .mask-line:nth-child(1) .hl', { xPercent: -5, ease: 'none' }, 0)
       .to('.hero-h .mask-line:nth-child(2) .hl', { xPercent: 7, ease: 'none' }, 0)
@@ -330,12 +327,12 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .hero-meta { position:absolute; top:5.2rem; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); display:flex; justify-content:space-between; z-index:5; text-shadow:0 1px 10px rgba(0,0,0,.55) } html.light .hero-meta { text-shadow:0 1px 10px rgba(255,255,255,.7) }
 .hero-side { position:absolute; right:clamp(.7rem,1.8vw,1.5rem); top:50%; translate:0 -50%; writing-mode:vertical-rl; z-index:5; letter-spacing:.22em; color:var(--ink); opacity:.75; text-shadow:0 1px 10px rgba(0,0,0,.55) } html.light .hero-side { text-shadow:0 1px 10px rgba(255,255,255,.7) } @media (max-width:700px) { .hero-side { display:none } }
 .hero-h { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); bottom:15vh; font-size:clamp(3.4rem,15.5vw,23rem); text-align:left; line-height:.78; letter-spacing:-.015em; margin:0; color:var(--ink); pointer-events:none } .hero-h .mask-line:nth-child(2) { margin-left:.55em } @media (max-width:700px) { .hero-h { bottom:42vh; font-size:clamp(2.9rem,15vw,6rem) } .hero-meta { top:7rem } }
-.hero-fx { z-index:3; mix-blend-mode:screen; opacity:.55 } html.light .hero-fx { mix-blend-mode:multiply; opacity:.4 }
-.hero-h .mask-line { padding:.06em .14em .14em .04em } .hero-h .mask-line:nth-child(1) .hl { animation:hl-rise 1.05s cubic-bezier(.16,.84,.24,1) 2.35s backwards } .hero-h .mask-line:nth-child(2) .hl { animation:hl-rise 1.05s cubic-bezier(.16,.84,.24,1) 2.47s backwards } @keyframes hl-rise { from { transform:translateY(115%) } } @media (prefers-reduced-motion:reduce) { .hero-h .hl { animation:none !important } } .hero-h .hl { text-shadow:0 0 42px color-mix(in srgb, var(--edge2) 65%, transparent), 0 0 120px color-mix(in srgb, var(--edge2) 35%, transparent) } .hero-h .o { -webkit-text-stroke:2.5px var(--edge); text-shadow:0 0 34px color-mix(in srgb, var(--edge) 55%, transparent) }
-.hero-halo { position:absolute; inset:-8%; z-index:1; opacity:.5; pointer-events:none } .hero-halo img, .hero-halo canvas { filter:blur(60px) saturate(1.7) brightness(.62) } html.light .hero-halo { opacity:.55 } html.light .hero-halo img, html.light .hero-halo canvas { filter:blur(60px) saturate(1.4) brightness(1.05) }
+
+.hero-h .mask-line { padding:.06em .14em .14em .04em } .hero-h .mask-line:nth-child(1) .hl { animation:hl-rise 1.05s cubic-bezier(.16,.84,.24,1) 2.35s backwards } .hero-h .mask-line:nth-child(2) .hl { animation:hl-rise 1.05s cubic-bezier(.16,.84,.24,1) 2.47s backwards } @keyframes hl-rise { from { transform:translateY(115%) } } @media (prefers-reduced-motion:reduce) { .hero-h .hl { animation:none !important } } .hero-h .o { font-family:var(--mono); font-weight:700; color:var(--edge); letter-spacing:.04em; font-size:.34em } @media (max-width:700px) { .hero-h .o { font-size:.42em; letter-spacing:.06em } }
+
 /* sprite removed in the modern pass */
-.hero-halo img, .hero-halo canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
-.hero-photo { position:absolute; inset:0; z-index:2; animation:ph-in 1.7s cubic-bezier(.2,.7,.2,1) 2.15s backwards } @keyframes ph-in { from { opacity:0; transform:scale(1.07) } } @media (prefers-reduced-motion:reduce) { .hero-photo { animation:none } } .hero-photo::after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.14) 38%, rgba(0,0,0,.84) 94%), linear-gradient(90deg, rgba(0,0,0,.55) 0%, transparent 58%) } html.light .hero-photo::after { background:linear-gradient(180deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.16) 38%, rgba(255,255,255,.88) 94%), linear-gradient(90deg, rgba(255,255,255,.55) 0%, transparent 58%) } @media (max-width:700px) { .caldera { right:-62% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.12) saturate(1.12) } .hero-photo canvas { position:absolute; inset:0; width:100%; height:100%; filter:contrast(1.12) saturate(1.12) }
+
+.hero-photo { position:absolute; inset:0; z-index:2; animation:ph-in 1.7s cubic-bezier(.2,.7,.2,1) 2.15s backwards } @keyframes ph-in { from { opacity:0; transform:scale(1.07) } } @media (prefers-reduced-motion:reduce) { .hero-photo { animation:none } } .hero-photo::after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(0,0,0,.72) 0 16%, rgba(0,0,0,.3) 16% 34%, rgba(0,0,0,0) 34% 55%, rgba(0,0,0,.34) 55% 72%, rgba(0,0,0,.82) 72% 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect x='0' y='0' width='2' height='2' fill='%23000'/><rect x='2' y='2' width='2' height='2' fill='%23000'/></svg>") ; background-size:auto, 4px 4px; opacity:1 } html.light .hero-photo::after { background:linear-gradient(180deg, rgba(255,255,255,.72) 0 16%, rgba(255,255,255,.3) 16% 34%, rgba(255,255,255,0) 34% 55%, rgba(255,255,255,.34) 55% 72%, rgba(255,255,255,.85) 72% 100%), url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='4' height='4'><rect x='0' y='0' width='2' height='2' fill='%23fff'/><rect x='2' y='2' width='2' height='2' fill='%23fff'/></svg>"); background-size:auto, 4px 4px } @media (max-width:700px) { .caldera { right:-62% !important; width:150vw !important } } .hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:contrast(1.12) saturate(1.12) } .hero-photo canvas { position:absolute; inset:0; width:100%; height:100%; filter:contrast(1.12) saturate(1.12) }
 .hero-foot { position:absolute; z-index:4; left:clamp(1rem,3vw,2.5rem); right:clamp(1rem,3vw,2.5rem); bottom:clamp(1rem,3vw,2.5rem); display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap }
 .hero-p { max-width:32ch; margin:0; font-weight:500; color:var(--ink) }
 .scroll-cue { color:#fff; mix-blend-mode:difference }
@@ -348,7 +345,7 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .descent .fx img { object-fit:cover; opacity:.5; filter:grayscale(1) contrast(1.4) } .d-chap { position:absolute; top:5.5rem; left:clamp(1rem,4vw,3.5rem); z-index:3; margin:0 }
 .d-rings { position:absolute; height:min(92vh,92vw); aspect-ratio:1; z-index:1;  } .dr { stroke-dasharray:1; stroke-dashoffset:0 }
 .d-steps { position:relative; z-index:2; width:min(90%,60rem); height:60vh } .d-step { position:absolute; inset:0; display:grid; align-content:center; justify-items:center; text-align:center; gap:1.5rem }
-.d-step:not(:first-child) { opacity:0 } .d-n { font-size:clamp(7rem,28vw,28rem); display:flex; align-items:baseline; gap:.1em; color:#ff3b1d; text-shadow:0 0 60px rgba(255,59,29,.55) } .d-n small { font-size:.28em; color:#f4f1ea; text-shadow:none }
+.d-step:not(:first-child) { opacity:0 } .d-n { font-size:clamp(7rem,28vw,28rem); display:flex; align-items:baseline; gap:.1em; color:#ff3b1d } .d-n small { font-size:.28em; color:#f4f1ea; text-shadow:none }
 .d-step p { max-width:30ch; font-size:clamp(1.1rem,2.2vw,1.8rem); margin:0; font-weight:500; backdrop-filter:blur(10px); padding:.4rem .8rem; background:rgba(0,0,0,.35) }
 .d-cap { position:absolute; bottom:1.4rem; left:clamp(1rem,4vw,3.5rem); z-index:3; opacity:.7 }
 /* layers: geological column */
@@ -358,18 +355,18 @@ useGsapScope(root, ({ gsap, ScrollTrigger, SplitText, mm }) => {
 .stratum { --sa:#2bff88; position:relative; display:grid; grid-template-columns:auto minmax(200px,32%) 1fr; gap:clamp(1rem,3vw,2.5rem); align-items:center; padding:clamp(1rem,2.5vw,2rem); border:1px solid color-mix(in srgb, var(--sa) 45%, transparent); border-radius:20px; background-color:color-mix(in srgb, var(--panel) 45%, transparent); background-image:var(--geo); background-size:340px 340px; text-decoration:none; color:var(--ink); box-shadow:0 18px 50px rgba(0,0,0,.35); transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s }
 .stratum:nth-child(2) { margin-left:clamp(0px,4vw,64px) } .stratum:nth-child(3) { margin-left:clamp(0px,8vw,128px) } .stratum:nth-child(4) { margin-left:clamp(0px,12vw,192px) } .stratum:nth-child(5) { margin-left:clamp(0px,16vw,256px) }
 .stratum:hover { transform:translateY(-4px); border-color:var(--sa); box-shadow:0 26px 60px rgba(0,0,0,.45), 0 0 40px color-mix(in srgb, var(--sa) 22%, transparent) }
-.st-n { font-size:clamp(2.6rem,6vw,5rem); color:var(--sa); text-shadow:0 0 30px color-mix(in srgb, var(--sa) 60%, transparent); line-height:.8 }
+.st-n { font-size:clamp(2.6rem,6vw,5rem); color:var(--sa); line-height:.8 }
 .st-img { margin:0; aspect-ratio:3/2; overflow:hidden; border-radius:14px; position:relative } .st-img img { width:100%; height:100%; object-fit:cover }
 .st-b { display:grid; gap:.55rem; align-content:center } .st-h { font-size:clamp(1.8rem,3.6vw,3.2rem); line-height:.95; text-transform:uppercase } .st-t { color:var(--mut); line-height:1.45; max-width:52ch } .st-go { color:var(--sa); letter-spacing:.1em; text-transform:uppercase }
 .strata-end { margin-top:clamp(2.5rem,6vw,4.5rem); text-align:center; padding:0 clamp(1rem,4vw,3.5rem) }
 /* rush */
 .rush { background:#000; background-image:var(--geo); background-size:340px 340px; color:#f4f1ea; overflow:hidden } html.light .rush { background:#fff; background-image:var(--geo); background-size:340px 340px; color:#0a0a0a }
 .rush-grid { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(2rem,6vw,6rem); align-items:start }
-.rush-l { position:sticky; top:6rem } .rush-num { font-size:clamp(8rem,30vw,30rem); color:var(--lava); text-shadow:0 0 80px rgba(255,59,29,.35) } .rush-mini { display:flex; gap:2.5rem; margin-top:2rem } .rush-mini b { display:block; font:400 3.4rem/1 var(--display); color:var(--ink) }
+.rush-l { position:sticky; top:6rem } .rush-num { font-size:clamp(8rem,30vw,30rem); color:var(--lava);  } .rush-mini { display:flex; gap:2.5rem; margin-top:2rem } .rush-mini b { display:block; font:400 3.4rem/1 var(--display); color:var(--ink) }
 .r-blk { padding-block:2.2rem; border-top:1px solid var(--line) } .r-blk h3 { font-size:clamp(3.5rem,9vw,8rem); margin:.3rem 0 .8rem } .r-blk p { max-width:46ch; margin:0 }
 .r-fig { margin:2rem 0 0; overflow:hidden; aspect-ratio:4/3 } .r-fig img { width:100%; height:120%; object-fit:cover }
 .demands-h { margin-top:clamp(5rem,10vw,9rem) !important }
-.grad-anim { -webkit-text-stroke:0 !important; color:transparent !important; background:linear-gradient(90deg,var(--cyan),var(--pink),var(--acid),var(--pink),var(--cyan)); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; animation:grad-x 7s linear infinite }
+.grad-anim { -webkit-text-stroke:0 !important; color:var(--edge) !important }
 @keyframes grad-x { to { background-position:300% 0 } } @media (prefers-reduced-motion:reduce) { .grad-anim { animation:none } }
 .demands { list-style:none; padding:0; margin:2rem 0 0; counter-reset:d } .demands li { display:grid; grid-template-columns:4rem 1fr; gap:1rem; padding:1.4rem 0; border-top:1px solid var(--line); font-size:clamp(1.2rem,2.4vw,2.2rem); font-weight:500; line-height:1.15 } .demands p { margin:0; max-width:34em }
 /* map */
