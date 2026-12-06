@@ -1,7 +1,7 @@
 <template>
   <div class="hs" role="region" aria-roledescription="carousel" :aria-label="t('Destaques da Região')" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false" @touchstart.passive="onTs" @touchend.passive="onTe">
-    <div class="hs-bg" aria-hidden="true">
-      <img v-for="(s, i) in slides" :key="s.id" :src="bgSrc(s)" alt="" :class="{ on: i === cur }" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" width="1800" height="1200" />
+    <div class="hs-bg" :class="{ reelmode: isReel }" aria-hidden="true">
+      <img v-for="(s, i) in (isReel ? [] : slides)" :key="s.id" :src="bgSrc(s)" alt="" :class="{ on: i === cur }" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" width="1800" height="1200" />
     </div>
     <div class="hs-shade" aria-hidden="true" />
     <div v-if="shadeA(cur) > 0" class="hs-shade2" aria-hidden="true" :style="{ opacity: shadeA(cur) }" />
@@ -50,6 +50,7 @@ const reelSrc = (u: string) => u.startsWith('/videos/') ? baseURL + u : (u.start
 // A reel at /videos/name.mp4 uses /videos/name.jpg as its poster when present; otherwise the slide image.
 const reelPoster = (s: HeroSlide) => (s.reel?.startsWith('/videos/') && /\.mp4$/.test(s.reel) ? baseURL + s.reel.replace(/\.mp4$/, '.jpg') : bgSrc(s))
 const cur = ref(0), hold = ref(false), paused = ref(false), auto = ref(false)
+const isReel = computed(() => !!(props.slides[cur.value]?.layout === 'reel' && props.slides[cur.value]?.reel))
 const go = (i: number) => { const n = props.slides.length; cur.value = ((i % n) + n) % n }
 let timer: ReturnType<typeof setInterval> | undefined, x0 = 0
 const onTs = (e: TouchEvent) => { x0 = e.touches[0]!.clientX; hold.value = true }
@@ -65,6 +66,7 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 <style scoped>
 .hs { position:absolute; inset:0; color:#fff }
 .hs-bg { position:absolute; inset:0; background:#000 }
+.hs-bg.reelmode { background:radial-gradient(120% 90% at 78% 40%, #3a1a10 0%, #14100c 55%, #070605 100%) }
 .hs-bg img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.1s ease }
 .hs-bg img.on { opacity:1; animation:hsk 14s ease-out both }
 @keyframes hsk { from { transform:scale(1.07) } to { transform:scale(1) } }
