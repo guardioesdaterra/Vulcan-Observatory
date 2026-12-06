@@ -105,7 +105,7 @@
 import { CITIES } from '~/composables/useEntities'
 const { t } = useLocale()
 const api = async <T>(path: string, opts: any = {}): Promise<T> =>
-  await $fetch<T>(`/api${path}`, { credentials: 'include', headers: { 'content-type': 'application/json' }, ...opts })
+  await vulcanApi<T>(path, opts)
 
 const KIND: Record<string, string> = { agente_cultural: 'Agente cultural', espaco_cultural: 'Espaço cultural', ponto_turistico: 'Ponto turístico', nascente: 'Nascente', outro: 'Outro' }
 const STATUS = ['pending', 'approved', 'rejected', 'hidden']

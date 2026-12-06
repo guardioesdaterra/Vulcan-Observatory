@@ -6,6 +6,19 @@
 export type VulcanMe = { email: string; name: string; isAdmin: boolean }
 export type VulcanMeResult = { kind: 'me'; me: VulcanMe } | { kind: 'out' } | { kind: 'offline' }
 
+// The API lives on the Worker. On the Worker origin the HttpOnly cookie is used. On GitHub Pages (static, cross-origin)
+// the front calls the Worker with a Bearer token kept in sessionStorage for the tab.
+const TOK = 'vo_tok'
+export const vulcanBase = () => (typeof location !== 'undefined' && /github\.io$/.test(location.hostname) ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '')
+export const setVulcanToken = (t: string | null) => { try { t ? sessionStorage.setItem(TOK, t) : sessionStorage.removeItem(TOK) } catch { /* private mode */ } }
+export async function vulcanApi<T>(path: string, opts: any = {}): Promise<T> {
+  const base = vulcanBase()
+  let tok: string | null = null
+  try { tok = base ? sessionStorage.getItem(TOK) : null } catch { /* private mode */ }
+  const r = await $fetch<T>(`${base}/api${path}`, { credentials: base ? 'omit' : 'include', ...opts, headers: { 'content-type': 'application/json', ...(tok ? { authorization: `Bearer ${tok}` } : {}), ...(opts.headers || {}) } })
+  return r
+}
+
 let cached: VulcanMeResult | null = null
 let inflight: Promise<VulcanMeResult> | null = null
 
@@ -16,7 +29,7 @@ export function fetchVulcanMe(force = false): Promise<VulcanMeResult> {
   if (!force && inflight) return inflight
   inflight = (async () => {
     try {
-      const m = await $fetch<VulcanMe>('/api/auth/me', { credentials: 'include' })
+      const m = await vulcanApi<VulcanMe>('/auth/me')
       const r: VulcanMeResult = m && typeof (m as any).email === 'string' ? { kind: 'me', me: m } : { kind: 'offline' }
       if (r.kind !== 'offline') cached = r
       return r
@@ -41,7 +54,7 @@ export function fetchVulcanConfig(): Promise<string> {
   if (cfgInflight) return cfgInflight
   cfgInflight = (async () => {
     try {
-      const c = await $fetch<{ clientId?: string }>('/api/auth/config', { credentials: 'include' })
+      const c = await vulcanApi<{ clientId?: string }>('/auth/config')
       const id = c && typeof c.clientId === 'string' && c.clientId ? c.clientId : ''
       cfgCached = { id, at: Date.now() }
       return id

@@ -4,10 +4,6 @@
 
     <!-- checking session / API down -->
     <section v-if="state === 'loading'" class="panel"><p class="mono mut">{{ t('Verificando sessão…') }}</p></section>
-    <section v-else-if="state === 'wronghost'" class="panel">
-      <p class="mono mut">{{ t('O painel de admin funciona só no endereço do servidor (a cópia no GitHub Pages é estática e não tem API).') }}</p>
-      <p><a class="btn lava" :href="workerAdminUrl">{{ t('Abrir o admin no servidor') }}</a></p>
-    </section>
     <section v-else-if="state === 'offline'" class="panel">
       <p class="mono mut">{{ t('Painel indisponível no momento (API fora do ar). Tente de novo em instantes.') }}</p>
     </section>
@@ -108,7 +104,7 @@ const clientId = ref(envClientId)
 const cfgState = ref<'pending' | 'ready' | 'missing'>(envClientId ? 'ready' : 'pending')
 useHead({ title: 'Admin · Vulcan Observatory' })
 
-const state = ref<'loading' | 'wronghost' | 'offline' | 'out' | 'notcfg' | 'denied' | 'member' | 'admin'>('loading')
+const state = ref<'loading' | 'offline' | 'out' | 'notcfg' | 'denied' | 'member' | 'admin'>('loading')
 const me = ref<Me | null>(null)
 const tab = ref<'dados' | 'lista' | 'envios' | 'auditoria'>('dados')
 const allow = ref<AllowRow[]>([])
@@ -123,13 +119,9 @@ const intakeOk = ref(false)
 const form = reactive({ kind: 'agente_cultural', name: '', city: CITIES[0] as string, url: '', notes: '' })
 const gis = ref<HTMLElement>()
 
-const api = async <T>(path: string, opts: any = {}): Promise<T> =>
-  await $fetch<T>(`/api${path}`, { credentials: 'include', headers: { 'content-type': 'application/json', ...(opts.headers || {}) }, ...opts })
+const api = vulcanApi
 
-const workerAdminUrl = 'https://vulcan-preview.earthguardians-host.workers.dev/admin'
 async function refresh(force = false) {
-  // GitHub Pages is static: there is no /api there and the session cookie is SameSite=Lax, so the admin only works on the Worker origin.
-  if (/github\.io$/.test(location.hostname)) { state.value = 'wronghost'; return }
   const r = await fetchVulcanMe(force)
   if (r.kind === 'me') {
     me.value = r.me
@@ -152,8 +144,8 @@ async function fetchConfig() {
 }
 
 function onCredential(credential: string) {
-  api<{ email: string; name: string; picture?: string; isAdmin: boolean }>('/auth/session', { method: 'POST', body: { credential } })
-    .then((m) => { invalidateVulcanMe(); if (!m || typeof m.email !== 'string') { state.value = 'offline'; return } me.value = { email: m.email, name: m.name || '', isAdmin: !!m.isAdmin }; state.value = m.isAdmin ? 'admin' : 'member'; if (m.isAdmin) void loadAdmin() })
+  api<{ email: string; name: string; picture?: string; isAdmin: boolean; token?: string }>('/auth/session', { method: 'POST', body: { credential } })
+    .then((m) => { if (m?.token) setVulcanToken(m.token); invalidateVulcanMe(); if (!m || typeof m.email !== 'string') { state.value = 'offline'; return } me.value = { email: m.email, name: m.name || '', isAdmin: !!m.isAdmin }; state.value = m.isAdmin ? 'admin' : 'member'; if (m.isAdmin) void loadAdmin() })
     .catch((e: any) => { state.value = e?.response?.status === 503 ? 'notcfg' : 'denied' })
 }
 
@@ -179,6 +171,7 @@ function bootSafe() { if (state.value === 'out') mountGis() }
 
 async function logout() {
   try { await api('/auth/logout', { method: 'POST', body: {} }) } catch { /* cookie may already be gone */ }
+  setVulcanToken(null)
   invalidateVulcanMe(); me.value = null; state.value = 'out'
 }
 

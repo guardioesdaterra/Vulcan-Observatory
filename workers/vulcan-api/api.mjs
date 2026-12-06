@@ -4,6 +4,7 @@
 const enc = new TextEncoder();
 const COOKIE = 'vo_session';
 const SESSION_TTL = 7 * 24 * 3600;
+const CROSS_TTL = 12 * 3600;
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 const GOOGLE_ISS = new Set(['https://accounts.google.com', 'accounts.google.com']);
 
@@ -22,7 +23,7 @@ function corsHeaders(req, env) {
   const allowed = (env.ALLOWED_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean);
   const same = origin === new URL(req.url).origin;
   if (!same && !allowed.includes(origin)) return {};
-  return { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS', vary: 'Origin' };
+  return { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS', vary: 'Origin' };
 }
 
 // ---- Google ID token verification (RS256 against Google's JWKS) ----
@@ -68,7 +69,9 @@ async function signSession(env, s) {
 }
 async function readSession(req, env, now = Date.now()) {
   if (!env.SESSION_SECRET) return null;
-  const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]+)'));
+  // Same-origin: HttpOnly cookie. Cross-origin front (GitHub Pages): the same signed token as a Bearer header.
+  const bearer = (req.headers.get('authorization') || '').match(/^Bearer\s+([A-Za-z0-9_.-]+)$/);
+  const m = bearer || (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + COOKIE + '=([^;]+)'));
   if (!m) return null;
   const [body, sig] = m[1].split('.');
   if (!body || !sig) return null;
@@ -157,9 +160,14 @@ async function route(req, env) {
     if (!g) return err(401, 'invalid_token');
     const role = await roleOf(env, g.email);
     if (!role.allowed) return err(403, 'not_allowed');
-    const exp = Math.floor(Date.now() / 1000) + SESSION_TTL;
+    // Cross-origin allowlisted front: no cookie (SameSite=Lax would not travel); return a shorter-lived bearer token instead.
+    const origin = req.headers.get('origin');
+    const cross = !!origin && origin !== new URL(req.url).origin;
+    const ttl = cross ? CROSS_TTL : SESSION_TTL;
+    const exp = Math.floor(Date.now() / 1000) + ttl;
     const cookie = await signSession(env, { email: g.email, exp });
-    return json({ email: g.email, name: g.name, picture: g.picture, isAdmin: role.isAdmin }, 200, { 'set-cookie': cookieStr(cookie, SESSION_TTL) });
+    const info = { email: g.email, name: g.name, picture: g.picture, isAdmin: role.isAdmin };
+    return cross ? json({ ...info, token: cookie, expiresIn: ttl }) : json(info, 200, { 'set-cookie': cookieStr(cookie, SESSION_TTL) });
   }
   if (path === '/api/auth/logout' && m === 'POST') return json({ ok: true }, 200, { 'set-cookie': cookieStr('', 0) });
 

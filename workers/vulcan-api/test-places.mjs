@@ -54,4 +54,14 @@ r = await call(`/api/admin/places/${eg.id}/review`, 'POST', {}, cookie); t('revi
 r = await call('/api/admin/places/not-a-uuid/approve', 'POST', {}, cookie); t('bad id rejected', r.status === 404 || r.status === 400);
 const nonadmin = await call('/api/auth/session', 'POST', { credential: await mk('rando@example.org') }); t('stranger not allowed', nonadmin.status === 403);
 delete env.SUPABASE_SERVICE_KEY; t('503 when supabase not configured', (await call('/api/places')).status === 503);
+// Cross-origin front (GitHub Pages): bearer token instead of cookie, strict origin allowlist.
+const X = (path, method = 'GET', body, headers = {}, origin = 'https://site.test') => handleApi(new Request('https://api.test' + path, { method, headers: { origin, 'content-type': 'application/json', 'cf-connecting-ip': '2.2.2.2', ...headers }, body: body ? JSON.stringify(body) : undefined }), env);
+const xl = await X('/api/auth/session', 'POST', { credential: await mk('boss@example.org') }); const xj = await xl.json();
+t('cross-origin login returns a bearer token and no cookie', xl.status === 200 && typeof xj.token === 'string' && !xl.headers.get('set-cookie') && xj.expiresIn === 43200);
+t('cross-origin CORS echoes the exact allowed origin and allows authorization', xl.headers.get('access-control-allow-origin') === 'https://site.test' && /authorization/.test(xl.headers.get('access-control-allow-headers') || ''));
+r = await X('/api/admin/allowlist', 'GET', undefined, { authorization: 'Bearer ' + xj.token }); t('bearer token opens admin routes', r.status === 200);
+r = await X('/api/admin/allowlist'); t('no token, no admin', r.status === 401);
+r = await X('/api/admin/allowlist', 'GET', undefined, { authorization: 'Bearer ' + xj.token.slice(0, -2) + 'xx' }); t('tampered token rejected', r.status === 401);
+r = await X('/api/admin/allowlist', 'GET', undefined, { authorization: 'Bearer ' + xj.token }, 'https://evil.test'); t('evil origin gets no CORS headers', !r.headers.get('access-control-allow-origin'));
+r = await X('/api/auth/session', 'POST', { credential: await mk('boss@example.org') }, {}, 'https://evil.test'); t('login from non-allowlisted origin refused', r.status === 403);
 console.log(fails ? `${fails} FAILED` : 'ALL PASS'); process.exit(fails ? 1 : 0);
