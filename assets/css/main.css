@@ -39,14 +39,14 @@ a { color:inherit } img { display:block; max-width:100% }
 .btn:hover { background:var(--ink); color:var(--bg); border-color:var(--ink) } .btn[disabled] { opacity:.45; pointer-events:none }
 .btn.lava { background:var(--acc); color:#fff; border-color:var(--acc) } .btn.lava:hover { background:var(--ink); border-color:var(--ink); color:var(--bg) } .btn.line { background:transparent }
 .pill, .chip { display:inline-block; padding:10px 16px; border:1px solid currentColor; border-radius:99px; font:500 12px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; background:none; color:inherit; cursor:pointer; transition:background .25s,color .25s }
-.chip:hover, .chip.on { background:var(--ink); color:var(--bg); border-color:var(--ink) } .chip.on { background:var(--acc); border-color:var(--acc); color:#fff } .chip i { font-style:normal; opacity:.6; margin-left:.3rem }
+.chip:hover, .chip.on { background:var(--ink); color:var(--bg); border-color:var(--ink) } .chip.on { background:#d03608; border-color:#d03608; color:#fff } .chip i { font-style:normal; opacity:.6; margin-left:.3rem }
 .badge { display:inline-block; font:500 11px/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; padding:6px 10px; border:1px solid var(--hair); border-radius:99px; color:var(--ink) }
-.badge.ok { background:var(--acc); border-color:var(--acc); color:#fff } .badge.warn { border-color:var(--acc-t); color:var(--acc-t) }
+.badge.ok { background:#d03608; border-color:#d03608; color:#fff } .badge.warn { border-color:var(--acc-t); color:var(--acc-t) }
 main { min-height:100vh }
 .foot { background:var(--acc); color:#0e0e0c; padding:14vh var(--pad) 28px; overflow:hidden }
 .foot .big { font:400 clamp(60px,14vw,240px)/.85 var(--serif); letter-spacing:-.03em }
 .foot a { text-underline-offset:3px }
-.fab { position:fixed; right:20px; bottom:20px; z-index:70; background:var(--acc); color:#fff; border-radius:99px; padding:16px 24px; text-decoration:none; font:600 13px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; box-shadow:0 8px 30px rgba(0,0,0,.3) }
+.fab { position:fixed; right:20px; bottom:20px; z-index:70; background:#d03608; color:#fff; border-radius:99px; padding:16px 24px; text-decoration:none; font:600 13px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; box-shadow:0 8px 30px rgba(0,0,0,.3) }
 @media (prefers-reduced-motion:reduce) { .gsap-ready .rv { opacity:1 } }
 @media (max-width:800px) {
   .hdr { flex-wrap:nowrap; padding:14px var(--pad) }

@@ -250,7 +250,7 @@ const root = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), mapSec = ref<HT
 const cClaims = ref<HTMLElement>(), cAgents = ref<HTMLElement>(), cProt = ref<HTMLElement>(), cCan = ref<HTMLElement>()
 useGsapScope(root, ({ gsap, SplitText, mm }) => {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const sp = new SplitText(manifesto.value, { type: 'words' })
+    const sp = new SplitText(manifesto.value, { type: 'words', aria: 'none' })
     gsap.fromTo(sp.words, { opacity: 0.15 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: manifesto.value, start: 'top 80%', end: 'bottom 45%', scrub: true } })
     const count = (el: HTMLElement | undefined, to: number) => { if (!el || !to) return; const o = { v: 0 }; gsap.to(o, { v: to, duration: 2, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true }, onUpdate: () => (el.textContent = String(Math.round(o.v))) }) }
     watch(() => [eg.value?.claims, agents.value.length, canais.value?.items?.length], () => { count(cClaims.value, eg.value?.claims); count(cAgents.value, eg.value?.agents || agents.value.length); count(cProt.value, eg.value?.protected_areas); count(cCan.value, canais.value?.items?.length) }, { immediate: true })

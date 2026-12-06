@@ -57,7 +57,7 @@ const fmt = (d: string) => {
 </script>
 
 <style scoped>
-.dm { background:#0b0a08; color:#efeae2; --ink:#efeae2; --mut:#b9b2a5; --hair:rgba(239,234,226,.28) }
+.dm { background:#0b0a08; color:#efeae2; --ink:#efeae2; --acc-t:#ff6a3d; --mut:#b9b2a5; --hair:rgba(239,234,226,.28) }
 .dm-sec { padding-block:clamp(3.5rem,8vw,7rem) }
 .dm-alt { background:#12100d }
 .dm-lead { color:var(--mut); margin-bottom:2.5rem; max-width:60ch; line-height:1.5 }
