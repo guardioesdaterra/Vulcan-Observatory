@@ -11,7 +11,7 @@
     <!-- signed out -->
     <section v-else-if="state === 'out' || state === 'notcfg' || state === 'denied'" class="panel out">
       <p v-if="state === 'denied'" class="warn mono">{{ t('Este e-mail do Google não está na lista de acesso. Um administrador precisa adicioná-lo pelo painel.') }}</p>
-      <p v-if="state === 'notcfg'" class="warn mono">{{ t('Login do Google ainda em configuração. Volte em breve.') }}</p>
+      <p v-if="state === 'notcfg' || (state === 'out' && cfgState === 'missing')" class="warn mono">{{ t('Login do Google ainda em configuração. Volte em breve.') }}</p>
       <div v-show="clientId" ref="gis" class="gis" />
       <button v-if="!clientId" class="btn" disabled type="button">{{ t('Entrar com Google') }}</button>
       <p class="mono mut small">{{ t('Acesso exclusivo para administradores e colaboradores autorizados.') }}</p>
@@ -97,7 +97,9 @@ type AuditRow = { action?: string; actor?: string; by?: string; target?: string;
 
 const { t } = useLocale()
 const { CITIES } = await import('~/composables/useEntities')
-const clientId = useRuntimeConfig().public.googleClientId as string | undefined
+const envClientId = (useRuntimeConfig().public.googleClientId as string) || ''
+const clientId = ref(envClientId)
+const cfgState = ref<'pending' | 'ready' | 'missing'>(envClientId ? 'ready' : 'pending')
 useHead({ title: 'Admin · Vulcan Observatory' })
 
 const state = ref<'loading' | 'offline' | 'out' | 'notcfg' | 'denied' | 'member' | 'admin'>('loading')
@@ -138,6 +140,15 @@ async function loadAdmin() {
   try { audit.value = await api<AuditRow[]>('/admin/audit') } catch { audit.value = [] }
 }
 
+// The worker's own config is authoritative for the OAuth client ID (aud must match); env var is a fallback.
+async function fetchConfig() {
+  try {
+    const c = await api<{ clientId?: string }>('/auth/config')
+    if (c && typeof c.clientId === 'string' && c.clientId) { clientId.value = c.clientId; cfgState.value = 'ready' }
+    else cfgState.value = clientId.value ? 'ready' : 'missing'
+  } catch { cfgState.value = clientId.value ? 'ready' : 'missing' }
+}
+
 function onCredential(credential: string) {
   api<{ email: string; name: string; picture?: string; isAdmin: boolean }>('/auth/session', { method: 'POST', body: { credential } })
     .then((m) => { if (!m || typeof m.email !== 'string') { state.value = 'offline'; return } me.value = { email: m.email, name: m.name || '', isAdmin: !!m.isAdmin }; state.value = m.isAdmin ? 'admin' : 'member'; if (m.isAdmin) void loadAdmin() })
@@ -145,11 +156,11 @@ function onCredential(credential: string) {
 }
 
 function mountGis() {
-  if (!clientId || !(window as any)) return
+  if (!clientId.value || !(window as any)) return
   const boot = () => {
     const g = (window as any).google?.accounts?.id
     if (!g || !gis.value) return
-    g.initialize({ client_id: clientId, callback: (r: any) => onCredential(r.credential) })
+    g.initialize({ client_id: clientId.value, callback: (r: any) => onCredential(r.credential) })
     gis.value.innerHTML = ''
     g.renderButton(gis.value, { theme: 'filled_black', size: 'large', shape: 'rectangular', text: 'signin_with', locale: 'pt-BR' })
   }
@@ -161,7 +172,7 @@ function mountGis() {
   }
 }
 
-watch([state, gis], ([st]) => { if (st === 'out') nextTick(bootSafe) })
+watch([state, clientId], () => { if (state.value === 'out') nextTick(bootSafe) })
 function bootSafe() { if (state.value === 'out') mountGis() }
 
 async function logout() {
@@ -200,7 +211,7 @@ async function submitIntake() {
   } finally { sending.value = false }
 }
 
-onMounted(() => { void refresh() })
+onMounted(() => { void refresh(); void fetchConfig() })
 </script>
 
 <style scoped>
