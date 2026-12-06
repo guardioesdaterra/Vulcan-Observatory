@@ -19,6 +19,7 @@
           <p><u>{{ en ? 'Where' : 'Onde' }}</u> {{ en ? p.whereEn : p.wherePt }}</p>
           <p v-if="p.statusPt">{{ en ? p.statusEn : p.statusPt }}</p>
           <p class="ff-m"><a :href="'https://doi.org/' + p.doi" target="_blank" rel="noopener">{{ p.cite }}</a></p>
+          <LoboWalk v-if="p.id === 'lobo'" />
         </div>
       </li>
     </ul>
