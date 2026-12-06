@@ -113,7 +113,7 @@
         <h2 id="mp-h-cultura" class="display mp-h">{{ t('Artistas, espaços culturais e pontos') }}</h2>
         <p class="mp-lede">{{ cultureRows.length }} {{ t('lugares no banco do Vulcan para esta cidade') }} ({{ cultureSummary }}). {{ t('Vêm do Mapa da Cultura, do OpenStreetMap e de contribuições aprovadas. Não são verificados um a um.') }}</p>
         <MoreList v-if="cultureRows.length" tag="ul" :n="5" class="mp-list">
-          <li v-for="p in cultureRows" :key="p.key"><a v-if="p.url" :href="p.url" target="_blank" rel="noopener">{{ p.name }}</a><span v-else>{{ p.name }}</span><span class="mono mut">{{ t(KIND[p.kind] ?? p.kind) }}<template v-if="p.source"> · {{ p.source }}</template><template v-if="p.license"> · {{ p.license }}</template></span></li>
+          <li v-for="p in cultureRows" :key="p.key"><NuxtLink v-if="p.page" :to="{ path: '/lugar', query: { id: p.key } }">{{ p.name }}</NuxtLink><a v-else-if="p.url" :href="p.url" target="_blank" rel="noopener">{{ p.name }}</a><span v-else>{{ p.name }}</span><span class="mono mut">{{ t(KIND[p.kind] ?? p.kind) }}<template v-if="p.source"> · {{ p.source }}</template><template v-if="p.license"> · {{ p.license }}</template></span></li>
         </MoreList>
         <p v-else class="mut" role="status">{{ t('Nenhum agente ou espaço cultural cadastrado ainda. Ajude a cadastrar.') }}</p>
         <p class="mono mp-src">{{ t('Fonte') }}: {{ t('banco de lugares do Vulcan') }} · {{ t('coletado em') }} {{ d(B.culture?.fetched_at) }}</p>
@@ -258,7 +258,7 @@ const go = (id: string) => { history.replaceState(null, '', '#' + id); document.
 const cityNames = computed(() => [doc.value?.name, cityKey.value])
 // Live rows from the Vulcan API replace the static snapshot when the API answers.
 const cultureRows = computed(() => {
-  if (loaded.value) return places.value.filter((p) => p.city && cityNames.value.includes(p.city)).map((p) => ({ key: p.id, name: p.name, kind: p.kind, url: p.url, source: p.sources?.[0]?.system ?? null, license: p.sources?.[0]?.license ?? null }))
+  if (loaded.value) return places.value.filter((p) => p.city && cityNames.value.includes(p.city)).map((p) => ({ key: p.id, page: true, name: p.name, kind: p.kind, url: p.url, source: p.sources?.[0]?.system ?? null, license: p.sources?.[0]?.license ?? null }))
   return (B.value.culture?.items ?? []).map((p: any, i: number) => ({ key: i + p.name, name: p.name, kind: p.kind, url: p.url, source: p.source, license: p.license }))
 })
 const cultureSummary = computed(() => Object.entries(cultureRows.value.reduce((a: Record<string, number>, p: any) => ({ ...a, [p.kind]: (a[p.kind] ?? 0) + 1 }), {})).map(([k, v]) => `${v} ${t(KIND[k] ?? k).toLowerCase()}`).join(', '))

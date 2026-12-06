@@ -90,3 +90,21 @@ export async function layoutsAdmin(c) {
   }
   return err(404, 'not_found');
 }
+
+// Publish a document to a scope (used by suggestion approval). Same versioning as the admin "publish": numbered history, audit entry.
+// Returns { version } or { error, status }.
+export async function publishScope(c, scope, rawDoc, actor, action = 'publish') {
+  const { env, sb, sbJson, placeAudit } = c;
+  const v = cleanDoc(rawDoc);
+  if (v.error) return { error: v.error, status: 400 };
+  const row = ((await sbJson(env, `vulcan_layouts?scope=eq.${esc(scope)}&select=*`)) || [])[0] || null;
+  const up = async (patch) => ((await sbJson(env, 'vulcan_layouts?on_conflict=scope', { method: 'POST', headers: { prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([{ scope, ...patch }]) })) || [])[0];
+  const version = (row ? row.version : 0) + 1;
+  if (!row) await up({ draft: null });
+  const ins = await sb(env, 'vulcan_layout_versions', { method: 'POST', headers: { prefer: 'return=minimal' }, body: JSON.stringify([{ scope, version, doc: v.doc, action: 'publish', by: actor }]) });
+  if (!ins.ok) return { error: 'version_conflict', status: 409 };
+  const now = new Date().toISOString();
+  await up({ published: v.doc, published_by: actor, published_at: now, version, draft: v.doc, draft_by: actor, draft_at: now, base_version: version });
+  await placeAudit(env, null, actor, `layout_${action}:${scope}`, row ? { version: row.version, published: row.published } : null, { version, doc: v.doc });
+  return { version };
+}

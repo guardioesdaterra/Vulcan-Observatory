@@ -18,7 +18,8 @@
     <div class="grid">
       <article v-for="e in visible" :key="e.id" class="card velvet">
         <div class="card-badges"><span class="badge ok">{{ t(TYPE_LABEL[e.type] ?? e.type) }}</span> <span class="badge">{{ e.city }}</span></div>
-        <h3>{{ e.name }}</h3>
+        <h3><NuxtLink v-if="isPlaceId(e.id)" class="dir-page" :to="{ path: '/lugar', query: { id: e.id } }">{{ e.name }}</NuxtLink><template v-else>{{ e.name }}</template></h3>
+        <NuxtLink v-if="isPlaceId(e.id)" class="dir-open" :to="{ path: '/lugar', query: { id: e.id } }">{{ t('Ver página completa') }}</NuxtLink>
         <ContributeBtn :city="e.city" :kind="e.type === 'noticia' ? 'noticia' : 'agente_cultural'" :note="e.name" :text="t('Sugerir correção')" sm />
         <a v-if="e.url" :href="e.url" target="_blank" rel="noopener" class="dir-open">{{ t('Abrir a matéria') }}</a>
         <p class="muted" style="font-size:.85rem">{{ t('Fonte') }}: <a :href="e.source.url" target="_blank" rel="noopener">{{ e.source.name }}</a><span v-if="e.source.license"> · {{ e.source.license }}</span> · {{ t('coletado em') }} {{ e.source.collected_at.slice(0, 10) }}</p>
@@ -45,6 +46,7 @@ const filtered = computed(() => {
   const s = qRaw.value.trim().toLowerCase()
   return entities.value.entities.filter((e) => (!city.value || e.city === city.value) && (!type.value || e.type === type.value) && (!s || e.name.toLowerCase().includes(s)))
 })
+const isPlaceId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)
 const visible = computed(() => filtered.value.slice(0, limit.value))
 watch([city, type, qRaw], () => (limit.value = 6))
 useHead({ title: 'Explorar · Vulcan Observatory' })
@@ -59,5 +61,6 @@ useHead({ title: 'Explorar · Vulcan Observatory' })
 .btn-clear:hover { border-color:var(--acc) }
 .filters { position:sticky; top:72px; z-index:20; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(6px); padding:.6rem 0; align-items:center }
 .dir-open { display:inline-flex; align-items:center; min-height:44px }
+.dir-page { color:inherit; text-decoration:none } .dir-page:hover { color:var(--acc-t) }
 .dir-chap { margin-top:clamp(3rem,7vw,6rem) }
 </style>

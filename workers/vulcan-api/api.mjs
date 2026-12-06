@@ -1,6 +1,7 @@
 import { handleMunicipios } from './municipios.mjs';
 import { heroImages } from './hero-images.mjs';
 import { layoutsPublic, layoutsAdmin } from './layouts.mjs';
+import { handlePublic as suggestPublic, handleAdmin as suggestAdmin } from './suggestions.mjs';
 // Vulcan platform API: Google sign-in session, admin allow-list, submissions.
 // Places (Supabase, EG-Maps project): SUPABASE_URL (text), SUPABASE_SERVICE_KEY (secret), TURNSTILE_SECRET (secret) and TURNSTILE_SITE_KEY (text) for the public form.
 // Bindings: ALLOW (KV), GOOGLE_CLIENT_ID (text), SESSION_SECRET (secret), ADMIN_EMAILS (secret, comma list), ALLOWED_ORIGIN (text, optional).
@@ -181,6 +182,7 @@ async function route(req, env) {
   if (path === '/api/layouts' && m === 'GET') return layoutsPublic(layoutCtx(req, env, path, m, url, null));
   if (path === '/api/contribute/config' && m === 'GET') return json({ siteKey: env.TURNSTILE_SITE_KEY || '', ready: !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET && sbReady(env)) }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   if (path === '/api/contribute' && m === 'POST') return contribute(req, env);
+  if (path === '/api/place' || path === '/api/suggest') { const r = await suggestPublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, placeAudit }); if (r) return r; }
 
   // everything below needs a valid session; roles come from storage on every call
   const sess = await readSession(req, env);
@@ -428,6 +430,7 @@ async function adminPlaces(req, env, path, m, url, actor) {
   if (path.startsWith('/api/admin/hero-images')) return sbReady(env) ? heroImages(req, env, path, m, actor, { sb, sbJson, placeAudit, json, err, clean, esc }) : err(503, 'not_configured');
   if (path.startsWith('/api/admin/hero')) return adminHero(req, env, path, m, actor);
   if (path === '/api/admin/layout' || path.startsWith('/api/admin/layout/')) return layoutsAdmin(layoutCtx(req, env, path, m, url, actor));
+  if (path.startsWith('/api/admin/suggestions')) return suggestAdmin({ ...layoutCtx(req, env, path, m, url, actor), mirror, patchPlace, getPlace });
   const isPlaces = path.startsWith('/api/admin/places') || path.startsWith('/api/admin/candidates') || path === '/api/admin/place-audit';
   if (!isPlaces) return null;
   if (!sbReady(env)) return err(503, 'not_configured');

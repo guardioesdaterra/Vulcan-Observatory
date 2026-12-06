@@ -20,9 +20,12 @@
         <button type="button" class="ib" :disabled="hi <= 0" :title="t('Desfazer (Ctrl+Z)')" :aria-label="t('Desfazer')" @click="undo">↶</button>
         <button type="button" class="ib" :disabled="hi >= hist.length - 1" :title="t('Refazer (Ctrl+Shift+Z)')" :aria-label="t('Refazer')" @click="redo">↷</button>
         <span class="pill mono" :class="status">{{ statusText }}</span>
-        <button type="button" class="btn sm line" :disabled="!hasDraft || busy" @click="askDiscard = true">{{ t('Descartar rascunho') }}</button>
-        <button type="button" class="btn sm line" @click="openHistory">{{ t('Histórico') }}</button>
-        <button type="button" class="btn sm lava" :disabled="busy || !canPublish" @click="askPublish = true">{{ t('Publicar') }}</button>
+        <template v-if="!suggest">
+          <button type="button" class="btn sm line" :disabled="!hasDraft || busy" @click="askDiscard = true">{{ t('Descartar rascunho') }}</button>
+          <button type="button" class="btn sm line" @click="openHistory">{{ t('Histórico') }}</button>
+          <button type="button" class="btn sm lava" :disabled="busy || !canPublish" @click="askPublish = true">{{ t('Publicar') }}</button>
+        </template>
+        <button v-else type="button" class="btn sm lava" :disabled="!canPublish" @click="$emit('submit', clone(doc))">{{ t('Enviar sugestão') }}</button>
       </div>
     </header>
     <p v-if="msg" class="note mono" role="status">{{ msg }}</p>
@@ -45,21 +48,21 @@
           <li v-if="!layerList.length" class="empty mono">{{ t('Nenhum elemento. Clique ou arraste um item para o canvas.') }}</li>
         </ol>
         <div class="bgset">
-          <h3 class="mono h">{{ ctx.isShell ? t('Estrutura da hero') : t('Fundo deste destaque') }}</h3>
+          <h3 class="mono h">{{ ctx.blank ? t('Fundo da página') : ctx.isShell ? t('Estrutura da hero') : t('Fundo deste destaque') }}</h3>
           <label class="fld"><span class="mono">{{ t('Imagem de fundo (opcional)') }}</span>
             <select :value="doc.bg.img" @change="setBgImg(($event.target as HTMLSelectElement).value)">
               <option value="">{{ t('Padrão do site') }}</option><option v-for="n in HERO_IMAGES" :key="n" :value="'img:' + n">{{ n }}</option>
             </select></label>
           <label class="fld"><span class="mono">{{ t('Escurecer fundo') }} {{ Math.round(doc.bg.shade * 100) }}%</span><input type="range" min="0" max="0.8" step="0.05" :value="doc.bg.shade" @input="setBg('shade', Number(($event.target as HTMLInputElement).value))" /></label>
-          <label v-if="!ctx.isShell" class="sw"><input type="checkbox" :checked="doc.bg.hideCard" @change="setBg('hideCard', ($event.target as HTMLInputElement).checked)" /><span class="track" /><span>{{ t('Ocultar o texto padrão do cartão neste destaque') }}</span></label>
+          <label v-if="!ctx.isShell && !ctx.blank" class="sw"><input type="checkbox" :checked="doc.bg.hideCard" @change="setBg('hideCard', ($event.target as HTMLInputElement).checked)" /><span class="track" /><span>{{ t('Ocultar o texto padrão do cartão neste destaque') }}</span></label>
         </div>
       </aside>
 
       <!-- canvas -->
       <section ref="wrap" class="stagewrap">
         <div ref="frame" class="frame" :class="bp" :style="frameStyle">
-          <div class="back" aria-hidden="true"><img v-if="ctx.img" :src="bgUrl" alt="" /><i class="shade" /><i v-if="doc.bg.shade" class="shade2" :style="{ opacity: doc.bg.shade }" /></div>
-          <div v-if="!doc.bg.hideCard || ctx.isShell" class="ghost" :class="bp" aria-hidden="true"><p class="mono gk">{{ ctx.kicker }}</p><p class="gt">{{ ctx.title }}</p><p class="gx">{{ ctx.text }}</p><span class="gb mono">{{ ctx.cta }} →</span><em class="mono">{{ t('Cartão do destaque (texto na aba Destaques)') }}</em></div>
+          <div class="back" aria-hidden="true"><img v-if="ctx.img || (ctx.blank && doc.bg.img)" :src="ctx.blank && doc.bg.img ? resolveSrc(doc.bg.img, { img, api: apiBase, site: cfg.app.baseURL }) : bgUrl" alt="" /><i v-if="!ctx.blank" class="shade" /><i v-if="doc.bg.shade" class="shade2" :style="{ opacity: doc.bg.shade }" /></div>
+          <div v-if="!ctx.blank && (!doc.bg.hideCard || ctx.isShell)" class="ghost" :class="bp" aria-hidden="true"><p class="mono gk">{{ ctx.kicker }}</p><p class="gt">{{ ctx.title }}</p><p class="gx">{{ ctx.text }}</p><span class="gb mono">{{ ctx.cta }} →</span><em class="mono">{{ t('Cartão do destaque (texto na aba Destaques)') }}</em></div>
           <LayoutStage :doc="doc" :bp="bp" :lang="lang" :editing="!preview" :replay="replay" />
           <!-- interaction layer -->
           <div v-if="!preview" class="hits" @pointerdown.self="sel = null" @dragover.prevent @drop.prevent="onDrop">
@@ -199,8 +202,10 @@ import { HERO_IMAGES } from '~/content/hero-defaults'
 import { vulcanApi } from '~/composables/useVulcanAuth'
 import { PALETTE, boxOf, clone, cleanDoc, cleanSvg, defaultEl, emptyDoc, embedUrl, safeUrl, resolveSrc, EMBED_HOSTS, type Bp, type LayoutDoc, type LayoutEl, type ElType, type Box } from '~/composables/layoutDoc'
 
-const props = defineProps<{ scope: string; ctx: { isShell: boolean; label: string; img: string; kicker: string; title: string; text: string; cta: string } }>()
-const emit = defineEmits<{ (e: 'state', s: { has_draft: boolean; version: number }): void }>()
+const props = withDefaults(defineProps<{ scope: string; ctx: { isShell: boolean; blank?: boolean; label: string; img: string; kicker: string; title: string; text: string; cta: string }; mode?: 'admin' | 'suggest'; baseDoc?: LayoutDoc | null }>(), { mode: 'admin', baseDoc: null })
+const emit = defineEmits<{ (e: 'state', s: { has_draft: boolean; version: number }): void; (e: 'submit', doc: LayoutDoc): void }>()
+// Suggestion mode (public pages): nothing is saved or published from here. Edits stay in the browser until "Enviar sugestão" hands the document to the parent, which sends it to the moderation queue.
+const suggest = computed(() => props.mode === 'suggest')
 const { t } = useLocale()
 const img = useImg(); const cfg = useRuntimeConfig(); const apiBase = useApiBase()
 const bgUrl = computed(() => (/^[a-z0-9-]+$/.test(props.ctx.img) ? img(props.ctx.img) : resolveSrc(props.ctx.img, { img, api: apiBase, site: cfg.app.baseURL })))
@@ -230,19 +235,24 @@ const fmt = (s: string) => { try { return new Date(s).toLocaleString() } catch {
 const cur = computed(() => doc.value.els.find((e) => e.id === sel.value) || null)
 const box = computed<Box>(() => (cur.value ? boxOf(cur.value, bp.value) : ({} as Box)))
 const layerList = computed(() => [...doc.value.els].sort((a, b) => b.z - a.z))
-const canPublish = computed(() => hasDraft.value || JSON.stringify(doc.value) !== JSON.stringify(pubDoc.value))
+const canPublish = computed(() => suggest.value ? JSON.stringify(doc.value) !== JSON.stringify(pubDoc.value || emptyDoc()) : hasDraft.value || JSON.stringify(doc.value) !== JSON.stringify(pubDoc.value))
 const svgOk = computed(() => !cur.value?.props.svg || !!cleanSvg(cur.value.props.svg))
 const embedOk = computed(() => !cur.value?.props.src || !!embedUrl(cur.value.props.src))
 const hrefOk = computed(() => !cur.value?.props.href || !!safeUrl(cur.value.props.href, { allowHash: true }))
 const srcOk = (s: string) => !s || !!safeUrl(s, { allowId: true })
 const statusText = computed(() => ({
   loading: t('Carregando…'), saving: t('Salvando…'), saved: `${t('Rascunho salvo')} ${saveAt.value}`, error: t('Erro ao salvar. Tentando de novo'), conflict: t('Outro admin editou este rascunho'),
-  idle: hasDraft.value ? t('Rascunho não publicado') : pubVersion.value ? `${t('Publicado')} v${pubVersion.value}` : t('Vazio: o site usa o hero atual'),
+  idle: suggest.value ? t('Sugestão: nada vai ao ar até um administrador aprovar') : hasDraft.value ? t('Rascunho não publicado') : pubVersion.value ? `${t('Publicado')} v${pubVersion.value}` : t('Vazio: o site usa o hero atual'),
 }[status.value]))
 const q = (p: string, extra = '') => `/admin/layout/${p}?scope=${encodeURIComponent(props.scope)}${extra}`
 
 async function load() {
   status.value = 'loading'; sel.value = null
+  if (suggest.value) {
+    const base = props.baseDoc ? cleanDoc(props.baseDoc).doc || null : null
+    pubDoc.value = base; pubVersion.value = base ? 1 : 0; hasDraft.value = false; doc.value = clone(base || emptyDoc())
+    hist.value = [JSON.stringify(doc.value)]; hi.value = 0; status.value = 'idle'; return
+  }
   try {
     const r = await vulcanApi<any>(q('get'))
     const pub = r.published ? cleanDoc(r.published).doc || null : null
@@ -256,7 +266,7 @@ async function load() {
 }
 const emitState = () => emit('state', { has_draft: hasDraft.value, version: pubVersion.value })
 let saveTimer: ReturnType<typeof setTimeout> | undefined, saving = false, again = false
-function schedule() { hasDraft.value = true; status.value = 'saving'; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 1200) }
+function schedule() { hasDraft.value = true; if (suggest.value) { status.value = 'idle'; return } status.value = 'saving'; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 1200) }
 async function flush() {
   clearTimeout(saveTimer)
   if (saving) { again = true; return }
@@ -274,9 +284,9 @@ async function flush() {
   emitState()
 }
 const onLeave = (e: BeforeUnloadEvent) => { if (status.value === 'saving' || status.value === 'error') { e.preventDefault(); e.returnValue = '' } }
-onBeforeUnmount(() => { clearTimeout(saveTimer); if (status.value === 'saving') flush(); window.removeEventListener('beforeunload', onLeave) })
+onBeforeUnmount(() => { clearTimeout(saveTimer); if (status.value === 'saving' && !suggest.value) flush(); window.removeEventListener('beforeunload', onLeave) })
 onMounted(() => { window.addEventListener('beforeunload', onLeave); load() })
-watch(() => props.scope, async () => { if (status.value === 'saving') await flush(); load() })
+watch(() => props.scope, async () => { if (status.value === 'saving' && !suggest.value) await flush(); load() })
 
 // ---- undo / redo
 const hist = ref<string[]>([]), hi = ref(0)
