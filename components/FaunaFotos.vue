@@ -22,6 +22,24 @@
         </div>
       </li>
     </ul>
+    <ul class="ff-g ff-miss">
+      <li v-for="m in MISSING" :key="m.sci" class="ff-c">
+        <figure>
+          <div class="ff-ph" role="img" :aria-label="(en ? 'No photo yet: ' : 'Ainda sem foto: ') + m.sci">
+            <span class="mono">{{ en ? 'We don\'t have a photo yet' : 'Ainda não temos foto' }}</span>
+            <small>{{ en ? 'Do you have one under a reuse licence? Send it with author and licence.' : 'Tem uma com licença de reuso? Envie com autor e licença.' }}</small>
+          </div>
+          <figcaption class="mono">{{ en ? 'No photo with a reuse licence was found.' : 'Nenhuma foto com licença de reuso foi encontrada.' }}</figcaption>
+        </figure>
+        <div class="ff-t">
+          <b class="display ff-n">{{ en ? m.nameEn : m.namePt }}</b>
+          <i class="ff-s">{{ m.sci }}</i>
+          <p><u>{{ en ? 'Where' : 'Onde' }}</u> {{ en ? m.whereEn : m.wherePt }}</p>
+          <p class="ff-m"><a :href="'https://doi.org/' + NEVES_DOI" target="_blank" rel="noopener">Neves et al., 2018</a></p>
+          <ContributeBtn kind="foto" :species="m.sci" :text="en ? 'Contribute a photo' : 'Contribuir com foto'" sm />
+        </div>
+      </li>
+    </ul>
     <p class="xp-note">{{ en
       ? 'No photo with a reuse licence was found for Scinax caldarum and Scinax ranki, so they appear only as silhouettes on the pages above.'
       : 'Não achamos foto com licença de reuso de Scinax caldarum e Scinax ranki, então elas aparecem só como silhueta nas páginas acima.' }}</p>
@@ -32,6 +50,11 @@
 import { FAUNA_FOTOS } from '~/content/fauna-fotos'
 const { locale } = useLocale()
 const en = computed(() => locale.value === 'en')
+const NEVES_DOI = '10.1590/0001-3765201820170203'
+const MISSING = [
+  { sci: 'Scinax caldarum', namePt: 'Perereca Scinax caldarum', nameEn: 'Treefrog Scinax caldarum', wherePt: 'Uma das quatro espécies de anuros registradas como restritas ao Planalto de Poços de Caldas.', whereEn: 'One of four anuran species recorded as restricted to the Poços de Caldas Plateau.' },
+  { sci: 'Scinax ranki', namePt: 'Perereca Scinax ranki', nameEn: 'Treefrog Scinax ranki', wherePt: 'Uma das quatro espécies de anuros registradas como restritas ao Planalto de Poços de Caldas.', whereEn: 'One of four anuran species recorded as restricted to the Poços de Caldas Plateau.' },
+]
 const base = useRuntimeConfig().app.baseURL
 </script>
 
@@ -42,4 +65,7 @@ const base = useRuntimeConfig().app.baseURL
 .ff-c figcaption { margin-top:.4rem; font-size:.68rem; line-height:1.45; color:var(--mut) } .ff-c figcaption a, .ff-m a { color:inherit; text-decoration:underline }
 .ff-t { display:flex; flex-direction:column; gap:.3rem; font-size:.9rem } .ff-t p { margin:0 } .ff-t u { text-decoration:none; font-weight:600; margin-right:.3rem }
 .ff-n { font-size:1.4rem; font-weight:400; line-height:1.1 } .ff-s { color:var(--mut) } .ff-m { font-size:.75rem; color:var(--mut) }
+.ff-miss { margin-top:0 }
+.ff-ph { height:15rem; border-radius:10px; border:2px dashed var(--mut); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; text-align:center; padding:1rem; color:var(--mut); background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(128,128,128,.07) 12px 24px) }
+.ff-ph .mono { font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; color:inherit } .ff-ph small { font-size:.8rem; max-width:16rem }
 </style>

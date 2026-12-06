@@ -1,15 +1,19 @@
 <template>
-  <NuxtLink class="cb mono" :class="{ solid, sm }" :to="{ path: '/contribuir', query: q }" :aria-label="label">
+  <a class="cb mono" :class="{ solid, sm }" :href="href" :aria-label="label" role="button" @click.prevent="open">
     <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
     <span>{{ text || t('Contribuir') }}</span>
-  </NuxtLink>
+  </a>
 </template>
 
 <script setup lang="ts">
 // Individual "contribute" entry: opens the intake form with the topic prefilled (kind, city, note). Review by an admin still applies.
-const props = defineProps<{ kind?: string; city?: string; note?: string; text?: string; solid?: boolean; sm?: boolean }>()
+const props = defineProps<{ kind?: string; city?: string; note?: string; species?: string; text?: string; solid?: boolean; sm?: boolean }>()
 const { t } = useLocale()
-const q = computed(() => Object.fromEntries(Object.entries({ tipo: props.kind, cidade: props.city, nota: props.note }).filter(([, v]) => v)))
+const q = computed(() => Object.fromEntries(Object.entries({ tipo: props.kind, cidade: props.city, nota: props.note, especie: props.species }).filter(([, v]) => v)) as Record<string, string>)
+const { show } = useContributeModal()
+const open = () => show(q.value)
+const router = useRouter()
+const href = computed(() => router.resolve({ path: '/contribuir', query: q.value }).href)
 const label = computed(() => `${props.text || t('Contribuir')}${props.note ? ': ' + props.note : props.city ? ': ' + props.city : ''}`)
 </script>
 
