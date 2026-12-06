@@ -1,7 +1,7 @@
 <template>
   <section id="destaques" class="hl">
     <header class="hl-head">
-      <div class="chap mono"><b>01</b><i /><span>{{ t('Destaques') }}</span></div>
+      <div class="chap mono"><b>00</b><i /><span>{{ t('Destaques') }}</span></div>
       <h2 class="display hl-h">{{ t('O que está') }}<br /><span class="o">{{ t('em jogo') }}</span></h2>
       <div class="hl-ctl">
         <span class="mono hl-count"><b>{{ String(idx + 1).padStart(2, '0') }}</b> / {{ String(HIGHLIGHTS.length).padStart(2, '0') }}</span>

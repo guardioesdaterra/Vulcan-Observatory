@@ -53,6 +53,7 @@
         </li>
       </ul>
       <div ref="hoverImg" class="c-hover"><img v-for="c in CITY_ORDER" :key="c" :src="img(CITY_IMG[c]!)" :data-c="c" alt="" /></div>
+      <div class="clip-slot rv"><SceneClip n="03" title="Ocupação e cultura" :start="287" :end="420" /></div>
     </section>
 
     <!-- 03 DESCENT -->
@@ -114,6 +115,7 @@
         <li v-for="n in news" :key="n.id" class="rv"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ n.published_at?.slice(0, 10) }}</span><span class="n-t">{{ n.title }}</span><span class="mono mut">{{ n.source.name }}</span></a></li>
       </ul>
       <div class="clip-slot rv"><SceneClip n="06" title="Monitorar para sempre" :start="950" :end="1230" /></div>
+      <div class="clip-slot rv"><SceneClip n="09" title="Fonte Vilela e propostas" :start="1980" :end="2266" /></div>
       <p class="mono mut">{{ t(`Só título e link, com a fonte. Coleta diária.`) }}</p>
     </section>
 
@@ -132,6 +134,7 @@
       <p class="mono dir-c">{{ filtered.length }} {{ t('de') }} {{ agents.length }} {{ t('registros públicos. Fonte: Mapa Cultura Viva e Floresta Ativista, atualizados pela coleta diária.') }}</p>
       <button v-if="filtered.length > limit" class="btn line" @click="limit += 40">{{ t(`Ver mais`) }}</button>
       <div class="clip-slot rv"><SceneClip n="07" title="Vozes da comunidade" :start="1230" :end="1680" /></div>
+      <div class="clip-slot rv"><SceneClip n="10" title="Mesa-redonda" :start="2266" :end="2829" /></div>
       <div v-if="hasIg" class="ig-sec">
         <h3 class="display ig-h">{{ t(`Posts de coletivos`) }}</h3>
         <p class="mono mut">{{ t(`Posts públicos do Instagram, incorporados pelo player oficial a partir de links curados. Sem raspagem.`) }}</p>

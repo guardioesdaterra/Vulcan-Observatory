@@ -1,21 +1,21 @@
 <template>
   <main>
-    <h1>Explorar</h1>
+    <PageHead kicker="Diretório" title="Explorar" lede="Tudo o que a coleta diária junta de fontes públicas sobre o planalto: notícias, pesquisas, órgãos e registros. Cada item mostra a fonte, a licença e a data." />
     <div class="filters">
       <input v-model="raw" type="search" placeholder="Buscar por nome" />
       <select v-model="city"><option value="">Todas as cidades</option><option v-for="c in CITIES" :key="c">{{ c }}</option></select>
       <select v-model="type"><option value="">Todos os tipos</option><option v-for="(l, t) in TYPE_LABEL" :key="t" :value="t">{{ l }}</option></select>
-      <span class="muted">{{ filtered.length }} resultados</span>
+      <span class="badge ok">{{ filtered.length }} resultados</span>
     </div>
     <div class="grid">
       <article v-for="e in visible" :key="e.id" class="card velvet">
-        <span class="pill">{{ TYPE_LABEL[e.type] ?? e.type }}</span> <span class="pill">{{ e.city }}</span>
+        <div class="card-badges"><span class="badge ok">{{ TYPE_LABEL[e.type] ?? e.type }}</span> <span class="badge">{{ e.city }}</span></div>
         <h3>{{ e.name }}</h3>
-        <a v-if="e.url" :href="e.url" target="_blank" rel="noopener">Abrir a matéria</a>
+        <a v-if="e.url" :href="e.url" target="_blank" rel="noopener">Abrir a matéria ↗</a>
         <p class="muted" style="font-size:.85rem">Fonte: <a :href="e.source.url" target="_blank" rel="noopener">{{ e.source.name }}</a><span v-if="e.source.license"> · {{ e.source.license }}</span> · coletado em {{ e.source.collected_at.slice(0, 10) }}</p>
       </article>
     </div>
-    <p v-if="visible.length < filtered.length"><button class="btn" @click="limit += 60">Mostrar mais</button></p>
+    <p v-if="visible.length < filtered.length" class="more"><button class="btn lava" @click="limit += 60">Mostrar mais</button></p>
   </main>
 </template>
 
@@ -35,4 +35,10 @@ const filtered = computed(() => {
 })
 const visible = computed(() => filtered.value.slice(0, limit.value))
 watch([city, type, qRaw], () => (limit.value = 60))
+useHead({ title: 'Explorar · Vulcan Observatory' })
 </script>
+
+<style scoped>
+.card-badges { display: flex; gap: calc(var(--px)*2); flex-wrap: wrap }
+.more { margin-top: calc(var(--px)*10) }
+</style>

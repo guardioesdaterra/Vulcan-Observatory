@@ -41,6 +41,7 @@ html.light .noise-layer { mix-blend-mode:multiply; opacity:.35 }
 .btn.lava { background:var(--lava); color:#000 } .btn.line { background:transparent; color:var(--ink); border:1px solid var(--ink) }
 .pill { display:inline-block; padding:.3rem .8rem; border:1px solid var(--line); border-radius:99px }
 main { min-height:100vh }
+main:not(.home):not(.mapa) { padding:0 clamp(1rem,4vw,3.5rem) clamp(4rem,10vw,8rem); max-width:1440px; margin:0 auto }
 .foot { padding:clamp(4rem,10vw,9rem) clamp(1rem,4vw,3.5rem) 2rem; position:relative; overflow:hidden; background-image:var(--geo); background-size:340px 340px }
 @media (prefers-reduced-motion:reduce) { .gsap-ready .rv { opacity:1 } .gsap-ready .rv-img { clip-path:none } }
 html.light .hero-h { mix-blend-mode:normal !important; color:#0b0b0b !important }
@@ -74,18 +75,20 @@ main:not(.home) h1 { font-family:var(--display); font-size:clamp(2.6rem,7vw,5rem
 .lede { font-size:1.15rem; max-width:62ch }
 main:not(.home) ul { line-height:1.8; padding-left:1.2rem; max-width:62ch }
 main:not(.home) a { text-underline-offset:3px }
-.filters { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; margin:1.4rem 0 2rem }
-.filters input[type=search], .filters select { background-color:color-mix(in srgb,var(--panel) 60%,transparent); background-image:var(--geo); background-size:340px 340px; border:1px solid color-mix(in srgb,var(--edge) 45%,transparent); color:var(--ink); border-radius:999px; padding:.7rem 1.1rem; font:inherit; outline:none }
-.filters input[type=search]:focus, .filters select:focus { border-color:var(--edge) }
-.filters .muted { margin-left:auto }
+.filters { display:flex; flex-wrap:wrap; gap:calc(var(--px)*3); align-items:center; margin:calc(var(--px)*8) 0 }
+.filters input[type=search], .filters select { background:var(--surface); border:2px solid var(--edge); color:var(--ink); padding:calc(var(--px)*2) calc(var(--px)*3); font-family:var(--mono); font-size:14px; outline:none; box-shadow:var(--px) var(--px) 0 var(--shadow); transition:box-shadow .15s steps(2,end), border-color .15s }
+.filters input[type=search]:focus, .filters select:focus { border-color:var(--accent); box-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 var(--shadow) }
+.filters input[type=search]::placeholder { color:var(--mut) }
+.filters .badge { margin-left:auto }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(19rem,1fr)); gap:1.2rem }
 .card { border:1px solid color-mix(in srgb,var(--edge) 25%,transparent); background-color:color-mix(in srgb,var(--panel) 45%,transparent); background-image:var(--geo); background-size:340px 340px; border-radius:20px; padding:1.1rem 1.2rem; transition:transform .3s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s }
 .card:hover { transform:translateY(-3px); border-color:var(--edge); box-shadow:0 14px 40px color-mix(in srgb,var(--edge) 18%,transparent) }
 .card h3 { margin:.7rem 0 .5rem; font-size:1.15rem; line-height:1.25 }
-table.velvet { width:100%; border-collapse:collapse; margin-top:1.4rem }
-table.velvet th { font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mut); padding:.6rem .8rem; border-bottom:1px solid var(--line) }
-table.velvet td { padding:.8rem; border-top:1px solid color-mix(in srgb,var(--line) 35%,transparent) }
-table.velvet tbody tr:hover td { background:color-mix(in srgb,var(--panel) 50%,transparent) }
+.tbl-wrap { border:2px solid var(--edge); box-shadow:calc(var(--px)*2) calc(var(--px)*2) 0 var(--shadow); background:var(--surface); overflow-x:auto; margin-top:calc(var(--px)*8) }
+table.velvet { width:100%; border-collapse:collapse }
+table.velvet th { font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); padding:calc(var(--px)*3); border-bottom:2px solid var(--edge) }
+table.velvet td { padding:calc(var(--px)*3); border-top:1px solid color-mix(in srgb,var(--line) 35%,transparent) }
+table.velvet tbody tr:hover td { background:color-mix(in srgb,var(--edge) 8%,transparent) }
 @media (max-width:700px) { main:not(.home) { padding-top:8.5rem } }
 
 /* MODERN PIXEL ART spec: square corners, hard shadows, pixel grid */
