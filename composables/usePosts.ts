@@ -6,6 +6,7 @@ export type Post = {
   excerpt_pt?: string | null; excerpt_en?: string | null
   body_pt: string; body_en?: string | null
   cover?: string | null; video?: string | null; poster?: string | null; cover_alt_pt?: string | null; cover_alt_en?: string | null
+  gallery?: { src: string; alt_pt?: string; credit?: string; post?: string }[] | null
   credit?: string | null; tags?: string[]; sources?: PostSource[]
   highlight?: boolean; published_at?: string | null
 }

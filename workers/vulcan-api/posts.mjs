@@ -1,6 +1,6 @@
 // Blog posts. Public: published only. Admin (checked by the caller): upsert and list.
 const esc = (s) => encodeURIComponent(String(s));
-const POST_COLS = 'slug,title_pt,title_en,excerpt_pt,excerpt_en,body_pt,body_en,cover,video,poster,cover_alt_pt,cover_alt_en,credit,tags,sources,highlight,published_at';
+const POST_COLS = 'slug,title_pt,title_en,excerpt_pt,excerpt_en,body_pt,body_en,cover,video,poster,cover_alt_pt,cover_alt_en,credit,tags,sources,gallery,highlight,published_at';
 const SLUG = /^[a-z0-9-]{1,80}$/;
 
 export async function postsPublic(c) {
@@ -16,7 +16,11 @@ const cleanSources = (v) => (Array.isArray(v) ? v.slice(0, 20).map((s) => ({
   name: cleanText(s && s.name, 160), url: /^https:\/\//.test(String((s && s.url) || '')) ? String(s.url).slice(0, 500) : '',
   license: cleanText(s && s.license, 120), collected_at: cleanText(s && s.collected_at, 40),
 })).filter((s) => s.name) : []);
-const cleanCover = (v) => { const s = cleanText(v, 500); return /^(\/(img|videos)\/|up-[a-z0-9]{1,40}$|https:\/\/)/.test(s) ? s : ''; };
+const cleanCover = (v) => { const s = cleanText(v, 500); return /^(\/(img|videos|media)\/|up-[a-z0-9]{1,40}$|https:\/\/)/.test(s) ? s : ''; };
+const cleanGallery = (v) => (Array.isArray(v) ? v : []).slice(0, 24).map((g) => ({
+  src: cleanCover(g && g.src), alt_pt: cleanText((g && (g.alt_pt || g.alt)) || '', 300),
+  credit: cleanText((g && g.credit) || '', 200), post: cleanText((g && g.post) || '', 500)
+})).filter((g) => g.src);
 
 export async function postsAdmin(c) {
   const { req, env, path, m, actor, json, err, readJson, sbJson, sbReady, placeAudit } = c;
@@ -38,7 +42,7 @@ export async function postsAdmin(c) {
       title_pt, title_en: cleanText(b.title_en, 200) || null,
       excerpt_pt: cleanText(b.excerpt_pt, 400) || null, excerpt_en: cleanText(b.excerpt_en, 400) || null,
       body_pt, body_en: typeof b.body_en === 'string' && b.body_en.trim() ? b.body_en.trim().slice(0, 20000) : null,
-      cover: cleanCover(b.cover) || null, video: cleanCover(b.video) || null, poster: cleanCover(b.poster) || null,
+      cover: cleanCover(b.cover) || null, video: cleanCover(b.video) || null, poster: cleanCover(b.poster) || null, gallery: cleanGallery(b.gallery),
       cover_alt_pt: cleanText(b.cover_alt_pt, 200) || null, cover_alt_en: cleanText(b.cover_alt_en, 200) || null,
       credit: cleanText(b.credit, 200) || null,
       tags: cleanArr(b.tags, 40, 12), sources: cleanSources(b.sources),

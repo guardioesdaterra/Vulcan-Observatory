@@ -15,6 +15,7 @@
           <p v-if="person.links?.length" class="ps-links">
             <a v-for="l in person.links" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="mono">{{ l.label }} ↗</a>
           </p>
+          <p v-if="igPost" class="ps-credit mono">{{ t('Card') }}: @minasninja · <a :href="igPost" target="_blank" rel="noopener">{{ t('Ver post original') }} ↗</a></p>
         </div>
       </header>
 
@@ -73,6 +74,7 @@ const en = computed(() => locale.value === 'en')
 const bio = computed(() => (person.value ? (en.value ? person.value.bio_en || person.value.bio_pt : person.value.bio_pt) : ''))
 const coverFn = usePostCover()
 const photoSrc = computed(() => (person.value ? coverFn(person.value.photo) : ''))
+const igPost = computed(() => person.value?.sources?.find((s) => s.system === 'instagram' && s.url)?.url || '')
 const canEdit = computed(() => !!me.value && !!person.value && ((person.value as any).mine === true || me.value.isAdmin))
 const edCtx = computed(() => ({ isShell: false, label: person.value?.display_name || '', img: '', kicker: '', title: person.value?.display_name || '', text: bio.value || '', cta: '' }))
 

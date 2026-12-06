@@ -107,7 +107,7 @@ export const EN: Record<string, string> = {
  "Ocultar texto": "Hide text",
  "Tema claro": "Light theme",
  "Explorar": "Explore",
- "Fontes": "Sources",
+ "Fontes": "Sources", "Galeria": "Gallery", "Ver post original": "See the original post", "Card": "Card",
  "Sobre": "About",
  "Claro": "Light",
  "Escuro": "Dark",

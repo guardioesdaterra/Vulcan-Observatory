@@ -21,6 +21,12 @@
       <div class="ptext">
         <p v-for="(para, i) in paras" :key="i" :class="{ first: i === 0 }">{{ para }}</p>
       </div>
+      <section v-if="(post.gallery || []).length" class="pgal" :aria-label="t('Galeria')">
+        <figure v-for="g in post.gallery" :key="g.src">
+          <img :src="coverFn(g.src)" :alt="g.alt_pt || ''" loading="lazy" />
+          <figcaption class="mono">{{ g.credit }}<a v-if="g.post" :href="g.post" target="_blank" rel="noopener"> · {{ t('Ver post original') }} ↗</a></figcaption>
+        </figure>
+      </section>
       <section v-if="(post.sources || []).length" class="psrc">
         <h2 class="mono">{{ t('Fontes') }}</h2>
         <ul>
@@ -65,6 +71,10 @@ useHead(() => ({ title: post.value ? `${postTitle(post.value, en.value)} · Vulc
 .phead h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.02; margin: 0 }
 .lede { opacity: .85; line-height: 1.5; font-size: 1.1rem }
 .pcover { margin: 0 } .pcover img { width: 100%; height: auto; border-radius: var(--r); display: block }
+.pgal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 }
+.pgal figure { margin: 0 } .pgal img { width: 100%; height: auto; border-radius: var(--r); display: block }
+.pgal figcaption { margin-top: .4rem; font-size: 10px; opacity: .65 } .pgal figcaption a { color: inherit; text-decoration: underline }
+@media (max-width: 640px) { .pgal { grid-template-columns: repeat(2, 1fr); gap: .6rem } }
 .pvideo video { width: 100%; max-height: 82vh; border-radius: var(--r); display: block; background: #000 }
 .pcover figcaption { margin-top: .5rem; font-size: 11px; opacity: .65 }
 .ptext p { line-height: 1.65; font-size: 1.05rem; margin: 0 0 1.1rem }
