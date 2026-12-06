@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T18:35:31.876Z",
+ "generated_at": "2026-12-06T19:06:36.019Z",
  "cities": [
   {
    "slug": "caldas",
@@ -16,7 +16,6 @@
     "osm_areas": 0
    },
    "failed": [
-    "photos",
     "osm"
    ]
   },
@@ -107,7 +106,6 @@
     "osm_areas": 0
    },
    "failed": [
-    "photos",
     "osm"
    ]
   },
