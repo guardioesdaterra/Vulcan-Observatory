@@ -1,6 +1,7 @@
 <template>
   <div class="hs" role="region" aria-roledescription="carousel" :aria-label="t('Destaques da Região')" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false" @touchstart.passive="onTs" @touchend.passive="onTe">
     <div class="hs-bg" :class="{ reelmode: isReel }" aria-hidden="true">
+      <template v-if="isReel"><i v-for="(f, k) in sils" :key="k" class="hs-sil" :class="'s' + k" :style="{ '-webkit-mask-image': `url(${baseURL}/fauna/${f}.svg)`, 'mask-image': `url(${baseURL}/fauna/${f}.svg)` }" /></template>
       <img v-for="(s, i) in (isReel ? [] : slides)" :key="s.id" :src="bgSrc(s)" alt="" :class="{ on: i === cur }" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" width="1800" height="1200" />
     </div>
     <div class="hs-shade" aria-hidden="true" />
@@ -46,6 +47,7 @@ const res = (v: string) => resolveSrc(v, { img, api: apiBase, site: cfg.app.base
 const bgSrc = (s: HeroSlide) => { const own = slideDoc(s.id)?.bg, sh = shell.value?.bg; const pick = own?.replace && own.img ? own.img : sh?.replace && sh.img ? sh.img : ''; return pick ? res(pick) : img(s.img) }
 const shadeA = (i: number) => { const s = props.slides[i]; return s ? Math.min(0.9, (slideDoc(s.id)?.bg.shade || 0) + (shell.value?.bg.shade || 0)) : 0 }
 const baseURL = cfg.app.baseURL.replace(/\/$/, '')
+const sils = ['plant-grass', 'puma', 'plant-tree', 'sagui', 'libelula', 'plant-leaf', 'hylidae', 'graxaim']
 const reelSrc = (u: string) => u.startsWith('/videos/') ? baseURL + u : (u.startsWith('/media/') && location.pathname.startsWith('/Vulcan-Observatory/') ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '') + u
 // A reel at /videos/name.mp4 uses /videos/name.jpg as its poster when present; otherwise the slide image.
 const reelPoster = (s: HeroSlide) => (s.reel?.startsWith('/videos/') && /\.mp4$/.test(s.reel) ? baseURL + s.reel.replace(/\.mp4$/, '.jpg') : bgSrc(s))
@@ -67,6 +69,11 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 .hs { position:absolute; inset:0; color:#fff }
 .hs-bg { position:absolute; inset:0; background:#000 }
 .hs-bg.reelmode { background:radial-gradient(120% 90% at 78% 40%, #3a1a10 0%, #14100c 55%, #070605 100%) }
+.hs-sil { position:absolute; background:rgba(239,234,226,.085); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:bottom; mask-position:bottom; pointer-events:none }
+.hs-sil.s0 { left:-2%; bottom:0; width:46%; height:20% } .hs-sil.s1 { left:34%; bottom:3%; width:20%; height:16% } .hs-sil.s2 { left:56%; bottom:0; width:12%; height:46% }
+.hs-sil.s3 { left:6%; top:18%; width:9%; height:15% } .hs-sil.s4 { left:46%; top:22%; width:7%; height:9% } .hs-sil.s5 { left:92%; bottom:0; width:7%; height:30% }
+.hs-sil.s6 { left:22%; top:46%; width:6%; height:8% } .hs-sil.s7 { left:70%; bottom:2%; width:14%; height:12% }
+@media (max-width:800px) { .hs-sil.s0 { width:90%; height:12% } .hs-sil.s1 { left:56%; width:36%; height:9%; bottom:34% } .hs-sil.s2 { left:2%; width:22%; height:30% } .hs-sil.s3, .hs-sil.s4, .hs-sil.s6, .hs-sil.s7 { display:none } .hs-sil.s5 { left:84%; bottom:36% } }
 .hs-bg img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.1s ease }
 .hs-bg img.on { opacity:1; animation:hsk 14s ease-out both }
 @keyframes hsk { from { transform:scale(1.07) } to { transform:scale(1) } }
@@ -85,7 +92,7 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 .hs-b { width:44px; height:44px; border-radius:50%; border:0; background:transparent; color:#fff; cursor:pointer; font:600 15px var(--sans) } .hs-b:hover { background:rgba(255,255,255,.15) }
 .hs-d { width:28px; height:44px; border:0; background:transparent; cursor:pointer; display:grid; place-items:center } .hs-d i { display:block; width:18px; height:3px; background:rgba(255,255,255,.4); transition:background .2s, width .2s } .hs-d.on i { background:#ff4b1f; width:26px }
 .hs-p2 { margin-left:auto; font-size:11px }
-@media (min-width:1101px) { .hs-card.has-reel { right:calc(max(0px, (100vw - 1440px) / 2) + var(--pad) + min(58vh, 500px) * .5625 + 24px); width:min(380px, calc(100vw - 2 * var(--pad))) } }
+@media (min-width:1101px) { .hs-card.has-reel { right:calc(max(0px, (100vw - 1440px) / 2) + var(--pad) + min(76svh, 780px) * .5625 + 24px); width:min(380px, calc(100vw - 2 * var(--pad))) } }
 @media (max-width:800px) { .hs-card.has-reel .hs-p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden } .hs-card { left:12px; right:12px; width:auto; bottom:12px; padding:1rem } .hs-p { min-height:0 } .hs-d { width:22px } }
 @media (prefers-reduced-motion: reduce) { .hs-bg img.on { animation:none } .hs-bg img { transition:none } }
 </style>

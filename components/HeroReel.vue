@@ -47,7 +47,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.reel { position:absolute; z-index:3; margin:0; aspect-ratio:9/16; height:min(58vh, 500px); right:calc(max(0px, (100vw - 1440px) / 2) + var(--pad)); bottom:clamp(1.5rem,4vw,3rem); transform:translateY(8px) scale(.97); opacity:0; pointer-events:none; border-radius:26px; overflow:hidden; background:#000; border:1px solid rgba(239,234,226,.3); box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 7px rgba(255,255,255,.06); transition:opacity .6s, transform .6s }
+.reel { position:absolute; z-index:3; margin:0; aspect-ratio:9/16; height:min(76svh, 780px); right:calc(max(0px, (100vw - 1440px) / 2) + var(--pad)); bottom:clamp(1.5rem,4vw,3rem); transform:translateY(8px) scale(.97); opacity:0; pointer-events:none; border-radius:26px; overflow:hidden; background:#000; border:1px solid rgba(239,234,226,.3); box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 7px rgba(255,255,255,.06); transition:opacity .6s, transform .6s }
 .reel.on { opacity:1; transform:none; pointer-events:auto }
 .reel-p, .reel-v { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
 .reel-v { opacity:0; transition:opacity .5s } .reel-v.ok { opacity:1 }
