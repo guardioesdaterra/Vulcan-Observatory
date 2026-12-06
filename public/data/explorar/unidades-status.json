@@ -243,33 +243,46 @@
   {
    "id": "capao-da-onca",
    "status": "proposed",
-   "name": "Capão da Onça (Águas da Prata)",
-   "sphere": "Sem ato oficial encontrado",
+   "name": "Capão da Onça (área indicada pelo editor)",
+   "sphere": "Sem ato oficial de proteção encontrado",
    "category": "Área recomendada para proteção",
    "cities": [
-    "Águas da Prata"
+    "Águas da Prata",
+    "Poços de Caldas"
    ],
    "date": null,
    "legal": {
-    "pt": "Nenhum projeto, decreto ou consulta pública encontrado",
-    "en": "No bill, decree or public consultation found"
+    "pt": "Nenhum projeto, decreto ou consulta pública de proteção encontrado",
+    "en": "No protection bill, decree or public consultation found"
    },
    "text": {
-    "pt": "Indicada pelo editor deste site como área que deveria ser protegida. Nas buscas que fizemos (Fundação Florestal, Alesp, Câmara e Prefeitura de Águas da Prata) não achamos processo oficial para proteger um local com este nome. Os resultados que aparecem são de uma fazenda de hospedagem chamada Capão da Onça, no bairro Cascata, sentido Pico do Gavião. Limites, dono e valor ecológico ainda precisam ser confirmados.",
-    "en": "Suggested by this site's editor as an area that should be protected. In our searches (Fundação Florestal, Alesp, the council and City Hall of Águas da Prata) we found no official process to protect a place with this name. The results that appear are for a guest farm called Capão da Onça, in the Cascata district, toward Pico do Gavião. Boundaries, ownership and ecological value still need confirming."
+    "pt": "Indicada pelo editor deste site como área que deveria ser protegida, com alta concentração de terras raras e dentro do projeto das mineradoras em Poços de Caldas. As fontes públicas confirmam parte disso: Capão da Onça (CDO) é o nome de um prospecto do Projeto Colossus, da Viridis Mining and Minerals, a oeste do Complexo Alcalino, em Poços de Caldas, numa área de cerca de 14 km² que a empresa diz deter. Em comunicado à bolsa australiana (03/01/2024) a empresa relatou, em sondagens, os maiores teores de terras raras do projeto até então. O EIA do Projeto Colossus (volume I, janeiro de 2025) lista o Capão da Onça entre os quatro prospectos prioritários da fase I. Os teores são resultados da própria empresa, não de verificação independente. A Mongabay (02/12/2026) informa que o Colossus obteve licença prévia em meio a contestações judiciais. Não confirmamos se o prospecto fica no mesmo lugar que a Fazenda Capão da Onça, listada em Águas da Prata (bairro Cascata, sentido Pico do Gavião), nem se ele está dentro da área diretamente afetada do EIA. Limites e dono do local indicado pelo editor seguem sem confirmação.",
+    "en": "Suggested by this site's editor as an area that should be protected, with a high concentration of rare earths and inside the mining companies' project in Poços de Caldas. Public sources confirm part of this: Capão da Onça (CDO) is the name of a prospect of the Colossus Project, by Viridis Mining and Minerals, in the west of the Alkaline Complex, in Poços de Caldas, in an area of about 14 km² that the company says it holds. In a filing to the Australian stock exchange (3 Jan 2024) the company reported drilling with the highest rare-earth grades of the project so far. The Colossus environmental impact study (volume I, January 2025) lists Capão da Onça among the four priority phase I prospects. The grades are the company's own results, not independently verified. Mongabay (2 Dec 2026) reports that Colossus obtained a preliminary licence amid court challenges. We did not confirm that the prospect is the same place as the Fazenda Capão da Onça listed in Águas da Prata (Cascata district, toward Pico do Gavião), nor that it lies inside the EIA's directly affected area. The boundaries and owner of the place the editor means remain unconfirmed."
    },
    "attribution": {
-    "pt": "Recomendação do editor do Vulcan, não um ato público.",
-    "en": "A recommendation by the Vulcan editor, not a public act."
+    "pt": "Indicação do editor do Vulcan sobre a área. A relação com o projeto Colossus vem de documentos da empresa. Não é um ato público de proteção.",
+    "en": "The editor's indication of the area. The link to the Colossus project comes from company documents. Not a public protection act."
    },
    "sources": [
     {
-     "label": "Listagem da fazenda (Travelmyth)",
-     "url": "https://www.travelmyth.com.br/%C3%81guas-da-Prata/Pousadas/Fazenda-Capao-da-Onca_tmid8536620"
+     "label": "Viridis, comunicado à ASX, 03/01/2024 (prospecto CDO)",
+     "url": "https://hotcopper.com.au/documentdownload?id=sC1D18q3MHQ4ga8wwAQ7ONo5j2B2lVYySJwBOlC8g%2BVTQIA%2F9Z4RK4uE%2Bge6oYFV"
     },
     {
-     "label": "Fundação Florestal: Parque Estadual Águas da Prata",
-     "url": "https://fflorestal.sp.gov.br/criacao-e-ampliacao-de-unidades-de-conservacao/criacao-do-parque-estadual-aguas-da-prata/"
+     "label": "Brasil Mineral, 03/01/2024",
+     "url": "https://brasilmineral.com.br/noticias/viridis-mining-obtem-resultados-excelentes-em-pocos-de-caldas"
+    },
+    {
+     "label": "EIA Projeto Colossus, vol. I (Viridis, jan/2025)",
+     "url": "https://viridisbrasil.com.br/wp-content/uploads/2025/12/EIA-VOL-I_compressed.pdf"
+    },
+    {
+     "label": "Mongabay, 02/12/2026",
+     "url": "https://brasil.mongabay.com/2026/12/busca-por-terras-raras-avanca-em-minas-gerais-sob-riscos-de-contaminacao/"
+    },
+    {
+     "label": "Listagem da fazenda em Águas da Prata (Travelmyth)",
+     "url": "https://www.travelmyth.com.br/%C3%81guas-da-Prata/Pousadas/Fazenda-Capao-da-Onca_tmid8536620"
     }
    ]
   },
@@ -435,6 +448,44 @@
     {
      "label": "Planalto: Lei 12.651/2012",
      "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
+    }
+   ]
+  },
+  {
+   "id": "cachoeira-sete-quedas",
+   "status": "related",
+   "name": "Cachoeira Sete Quedas",
+   "sphere": "Divisa Poços de Caldas (MG) e Águas da Prata (SP)",
+   "category": "Cachoeira de uso turístico e cultural (não é unidade de conservação)",
+   "cities": [
+    "Poços de Caldas",
+    "Águas da Prata"
+   ],
+   "date": null,
+   "legal": {
+    "pt": "Nenhuma lei de tombamento, patrimônio ou unidade de conservação encontrada",
+    "en": "No heritage listing, heritage law or conservation unit law found"
+   },
+   "text": {
+    "pt": "Trilha e cachoeira muito visitadas, na divisa entre Poços de Caldas e Águas da Prata, perto do bairro Fonte da Platina, segundo a Pousada Icaraí. A trilha tem 11 km, segundo o Turismo Vulcânico. A Mongabay (02/12/2026) diz que moradores frequentam o local e que a cachoeira fica a cerca de 2 km da área diretamente afetada do projeto Colossus, na bacia do ribeirão das Antas. Buscamos nas páginas de patrimônio de Poços de Caldas e de Águas da Prata e não achamos registro de proteção legal. Não achamos o município exato nem se o terreno é público ou particular. Há outra Cachoeira das Sete Quedas, em Lambari (MG), que não é esta.",
+    "en": "A much-visited trail and waterfall on the border between Poços de Caldas and Águas da Prata, near the Fonte da Platina district, according to Pousada Icaraí. The trail is 11 km, according to Turismo Vulcânico. Mongabay (2 Dec 2026) says residents use the place and that the waterfall is about 2 km from the Colossus project's directly affected area, in the ribeirão das Antas basin. We searched the heritage pages of Poços de Caldas and Águas da Prata and found no legal protection. We could not pin down the exact municipality or whether the land is public or private. There is another Sete Quedas waterfall in Lambari (MG), which is not this one."
+   },
+   "sources": [
+    {
+     "label": "Pousada Icaraí, 05/02/2026",
+     "url": "https://pousadaicaraipocos.com.br/2026/02/05/cachoeira-sete-quedas-aventura-e-natureza-pertinho-do-hotel-pousada-icarai/"
+    },
+    {
+     "label": "Turismo Vulcânico",
+     "url": "https://turismovulcanico.tur.br/cachoeira-7-quedas-mineira-2/"
+    },
+    {
+     "label": "Mongabay, 02/12/2026",
+     "url": "https://brasil.mongabay.com/2026/12/busca-por-terras-raras-avanca-em-minas-gerais-sob-riscos-de-contaminacao/"
+    },
+    {
+     "label": "Prefeitura de Poços de Caldas: tombamentos",
+     "url": "https://pocosdecaldas.mg.gov.br/noticias/tombamentos/"
     }
    ]
   }
