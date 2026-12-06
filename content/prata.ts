@@ -1,6 +1,5 @@
 // Águas da Prata and the alkaline plateau: descriptive regional-study profile.
-// Numbers are kept exactly as reported in the user-supplied summary (Consensus report, a secondary AI-generated summary),
-// each tied to the primary paper it cites. Unsourced synthesis lines from the summary are not used.
+// Each line is tied to the primary paper it cites. Unsourced synthesis lines are not used.
 import type { BioRef } from './bio'
 export const PRATA_REFS: BioRef[] = [
   { id: 'groh', cite: 'Grohmann et al., 2006', title: 'Grohmann, C. H., Riccomini, C., & Alves, F. M. SRTM-based morphotectonic analysis of the Poços de Caldas Alkaline Massif, southeastern Brazil. Computers & Geosciences, 33, 10-19 (volume year 2007).', doi: '10.1016/j.cageo.2006.05.002' },

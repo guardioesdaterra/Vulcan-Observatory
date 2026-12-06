@@ -1,5 +1,5 @@
-// Per-municipality geology, hydrography and biota of the volcanic plateau, from the user-supplied Consensus summary
-// (secondary, AI-generated). Each line is tied to the primary paper the summary cites. Where the summary says there is no
+// Per-municipality geology, hydrography and biota of the volcanic plateau, 
+// Each line is tied to the primary paper it cites. Where there is no
 // municipal study, the page says so. Lines that did not hold up (a paper that does not cover the claim) are left out.
 import type { BioRef } from './bio'
 import type { PItem } from './prata'

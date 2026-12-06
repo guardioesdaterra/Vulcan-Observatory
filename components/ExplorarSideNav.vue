@@ -59,7 +59,7 @@ let raf = 0
 function measure() {
   raf = 0
   const ft = document.querySelector('footer')
-  show.value = scrollY > 420 || open.value && !(ft && ft.getBoundingClientRect().top < innerHeight - 40)
+  show.value = open.value || (scrollY > 420 && !(ft && ft.getBoundingClientRect().top < innerHeight - 40))
   const line = innerHeight * 0.3
   let id = ''
   for (const it of XP_NAV_FLAT) { const el = document.getElementById(it.id); if (el && el.getBoundingClientRect().top <= line) id = it.id }
@@ -82,7 +82,7 @@ watch(() => useRoute().hash, () => (open.value = false))
 .sn-i.on { color:var(--ink); background:color-mix(in srgb, var(--acc) 12%, transparent); border-color:var(--acc) }
 .sn-i.on svg { color:var(--acc-t) }
 .sn-i:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
-.sn-dock { position:fixed; z-index:68; right:20px; bottom:84px; max-width:calc(100vw - 40px); display:flex; align-items:center; gap:8px; transform:translateY(200%); transition:transform .3s } .show .sn-dock { transform:none }
+.sn-dock { position:fixed; z-index:68; right:20px; bottom:84px; max-width:calc(100vw - 40px); display:flex; align-items:center; gap:8px; transform:translateY(calc(100% + 110px)); transition:transform .3s } .show .sn-dock { transform:none }
 .sn-fab { min-width:0; display:flex; align-items:center; gap:.5rem; min-height:48px; padding:0 1.1rem; border:1px solid var(--hair); border-radius:99px; background:var(--surface); color:var(--ink); font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; box-shadow:0 8px 24px var(--shadow); transition:transform .3s; touch-action:manipulation }
 .sn-fab span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } .sn-fab b { font-size:1.2rem; line-height:1 }
 .sn-top { flex:none; transition:opacity .2s; width:48px; height:48px; display:grid; place-items:center; border:1px solid var(--hair); border-radius:50%; background:var(--surface); color:var(--ink); cursor:pointer; box-shadow:0 8px 24px var(--shadow); touch-action:manipulation }
