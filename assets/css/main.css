@@ -76,3 +76,11 @@ table.velvet th { font:500 12px/1 var(--sans); letter-spacing:.12em; text-transf
 table.velvet td { padding:20px 12px; border-top:1px solid var(--hair) }
 table.velvet tbody tr:hover td { background:color-mix(in srgb,var(--acc) 7%,transparent) }
 .divider-pixel { height:1px; margin:clamp(2rem,5vw,4rem) 0; background:var(--hair) }
+
+/* Background-video veil: beige in light mode, black in dark mode and in always-dark sections */
+.bgv-scrim { position:absolute; inset:0; background:linear-gradient(rgba(239,234,226,.88), rgba(239,234,226,.8) 50%, rgba(239,234,226,.9)) }
+html.dark .bgv-scrim, .sec.dark .bgv-scrim, .dam .bgv-scrim { background:linear-gradient(rgba(8,7,5,.66), rgba(8,7,5,.56) 50%, rgba(8,7,5,.76)) }
+@media (max-width:800px) {
+  .hdr.solid:not(.open) { mix-blend-mode:normal; color:var(--ink); background:color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-bottom:1px solid var(--hair) }
+  .hdr.solid:not(.open) .tsw button.on { background:var(--ink); color:var(--bg) }
+}

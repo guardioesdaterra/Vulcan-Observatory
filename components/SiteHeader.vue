@@ -1,5 +1,5 @@
 <template>
-  <header class="hdr" :class="{ open }">
+  <header class="hdr" :class="{ open, solid }">
     <NuxtLink to="/" class="logo" data-cursor="início">{{ t('Vulcão') }}®</NuxtLink>
     <button type="button" class="burger" :aria-expanded="open" aria-controls="site-nav" @click="open = !open">{{ open ? t('Fechar') : t('Menu') }}</button>
     <nav id="site-nav" class="nav mono" @click="onNav">
@@ -18,7 +18,8 @@
 
 <script setup lang="ts">
 import type { ThemeChoice } from '~/composables/useTheme'
-const open = ref(false)
+const open = ref(false), solid = ref(false)
+onMounted(() => { const f = () => (solid.value = scrollY > 60); f(); addEventListener('scroll', f, { passive: true }); onBeforeUnmount(() => removeEventListener('scroll', f)) })
 const onNav = (e: Event) => { if ((e.target as HTMLElement).closest('a')) open.value = false }
 watch(() => useRoute().fullPath, () => (open.value = false))
 const { choice } = useTheme()
