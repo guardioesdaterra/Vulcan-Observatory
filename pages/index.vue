@@ -67,10 +67,25 @@
     <!-- 04 MAPA -->
     <section ref="mapSec" class="vbg sec mapsec">
       <BgVideo clip="scene-02" bg="bg-02" />
-      <div class="chap mono"><b>04</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
-      <h2 class="display big ms-h">{{ t(`O território`) }}<br /><i class="o">{{ t(`em camadas`) }}</i></h2>
-      <div class="ms-map"><EgMapFrame /></div>
-      <p class="mono cap">{{ t(`Mapa do EG-Maps incorporado. Processos da ANM, áreas protegidas e agentes culturais.`) }} <NuxtLink to="/mapa" class="fs-link">{{ t(`Tela cheia →`) }}</NuxtLink></p>
+      <div class="ms-split">
+        <div class="ms-text">
+          <div class="chap mono"><b>04</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
+          <h2 class="display big ms-h">{{ t(`O território`) }}<br /><i class="o">{{ t(`em camadas`) }}</i></h2>
+          <p class="ms-lede">{{ t(`Um mapa só com processos minerários da ANM, áreas protegidas e agentes culturais do planalto.`) }}</p>
+          <ol class="ms-steps">
+            <li><b class="mono">01</b><span>{{ t(`Explore as camadas e aproxime a sua cidade.`) }}</span></li>
+            <li><b class="mono">02</b><span>{{ t(`Viu algo que falta ou está errado? Envie um estudo, um registro ou uma correção.`) }}</span></li>
+            <li><b class="mono">03</b><span>{{ t(`Uma pessoa da equipe revisa antes de qualquer coisa aparecer no mapa.`) }}</span></li>
+          </ol>
+          <div class="ms-cta"><ContributeBtn kind="mapa" solid :text="t('Contribuir com o mapa')" /><button type="button" class="btn line ms-fsb" @click="toggleMapFs">{{ t(`Ver em tela cheia`) }}</button></div>
+          <p class="mono cap">{{ t(`Mapa do EG-Maps incorporado. Processos da ANM, áreas protegidas e agentes culturais.`) }}</p>
+        </div>
+        <div ref="msMap" class="ms-map" :class="{ act: mapAct, fsx: mapFx }" @mouseleave="mapAct = false" @keydown.esc="mapFx && toggleMapFs()">
+          <EgMapFrame />
+          <button v-if="!mapAct" type="button" class="ms-act mono" @click="mapAct = true">{{ t(`Clique para mover o mapa`) }}</button>
+          <button type="button" class="ms-x mono" :aria-label="mapFs ? t('Sair da tela cheia') : t('Ver em tela cheia')" @click="toggleMapFs">{{ mapFs ? t(`Sair`) : t(`Tela cheia`) }}</button>
+        </div>
+      </div>
     </section>
 
     <!-- 05 STATS -->
@@ -294,6 +309,16 @@ const manLine = (l: { pt: string; en: string; k?: string[]; big?: boolean }) => 
   const en = locale.value === 'en', txt = en ? l.en : l.pt, key = l.k ? l.k[en ? 1 : 0] : ''
   return key ? txt.replace(key, `<em>${key}</em>`) : txt
 }
+const msMap = ref<HTMLElement>(), mapAct = ref(false), mapFs = ref(false), mapFx = ref(false)
+// Fullscreen API on the map box; if the browser refuses (iOS Safari), fall back to a fixed overlay.
+async function toggleMapFs() {
+  const el = msMap.value
+  if (!el) return
+  if (mapFs.value) { if (document.fullscreenElement) await document.exitFullscreen().catch(() => {}); mapFx.value = false; mapFs.value = false; document.documentElement.style.overflow = ''; return }
+  mapAct.value = true; mapFs.value = true
+  try { if (!el.requestFullscreen) throw new Error('nofs'); await el.requestFullscreen() } catch { mapFx.value = true; document.documentElement.style.overflow = 'hidden' }
+}
+onMounted(() => { const f = () => { if (!document.fullscreenElement && mapFs.value && !mapFx.value) mapFs.value = false }; document.addEventListener('fullscreenchange', f); onBeforeUnmount(() => document.removeEventListener('fullscreenchange', f)) })
 const root = ref<HTMLElement>(), manifesto = ref<HTMLElement>(), mapSec = ref<HTMLElement>()
 const cClaims = ref<HTMLElement>(), cAgents = ref<HTMLElement>(), cProt = ref<HTMLElement>(), cCan = ref<HTMLElement>()
 useGsapScope(root, ({ gsap, SplitText, mm }) => {
@@ -352,7 +377,21 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .city img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s var(--ease) } .city:hover img { transform:scale(1.07) }
 .city::after { content:''; position:absolute; inset:0; background:linear-gradient(transparent 50%, rgba(0,0,0,.75)) }
 .city-n { position:absolute; top:16px; left:18px; z-index:2 } .city-b { position:absolute; left:18px; right:18px; bottom:16px; z-index:2; display:flex; flex-direction:column; gap:.4rem } .city-b b { font-weight:400; font-size:2.2rem; line-height:1 }
-.mapsec .ms-map { height:min(80vh,720px); border-radius:var(--r); overflow:hidden; border:1px solid var(--hair); margin-top:1rem }
+.mapsec { padding-block:0 }
+.ms-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,4rem); align-items:center; min-height:100svh; padding-block:clamp(5rem,9vh,7rem) clamp(2rem,5vh,4rem) }
+.ms-text { display:flex; flex-direction:column; gap:1.2rem; max-width:34rem }
+.ms-text .ms-h { margin:0; font-size:clamp(2.6rem,5vw,5rem) }
+.ms-lede { font:400 clamp(1.1rem,1.6vw,1.4rem)/1.3 var(--serif); margin:0 }
+.ms-steps { list-style:none; margin:0; padding:0; display:grid; gap:.8rem; border-top:1px solid var(--hair) }
+.ms-steps li { display:grid; grid-template-columns:2.2rem 1fr; gap:.6rem; padding:.8rem 0; border-bottom:1px solid var(--hair); font-size:15px; line-height:1.35 } .ms-steps b { color:var(--acc-t); font-weight:500 } .vbg .ms-steps b { color:var(--acc) }
+.ms-cta { display:flex; flex-wrap:wrap; gap:.8rem; align-items:center }
+.mapsec .ms-map { position:relative; height:min(78svh,calc(100svh - 9rem)); border-radius:var(--r); overflow:hidden; border:1px solid var(--hair); box-shadow:0 20px 60px var(--shadow) }
+.mapsec .ms-map:not(.act) :deep(iframe) { pointer-events:none }
+.ms-act, .ms-x { position:absolute; z-index:5; border:1px solid currentColor; background:color-mix(in srgb,var(--bg) 88%,transparent); color:var(--ink); border-radius:99px; padding:.6rem 1rem; min-height:44px; cursor:pointer; font-size:11px; letter-spacing:.1em; text-transform:uppercase; backdrop-filter:blur(8px) }
+.ms-act { left:50%; top:1rem; transform:translateX(-50%) } .ms-x { right:1rem; top:1rem } .ms-act:hover, .ms-x:hover { background:var(--ink); color:var(--bg) }
+.ms-map.fsx { position:fixed; inset:0; z-index:200; height:100svh !important; border-radius:0; border:0 }
+.ms-map:fullscreen { height:100svh !important; border-radius:0; border:0; background:var(--bg) }
+@media (max-width:900px) { .ms-split { grid-template-columns:1fr; min-height:0; align-items:start } .mapsec .ms-map { height:72svh } .ms-text { max-width:none } }
 .st-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:2rem; border-top:1px solid var(--ink); padding-top:1.5rem }
 .st-grid b { display:block; font-weight:400; font-size:clamp(4.5rem,11vw,10rem); line-height:.85; color:var(--acc) } .st-grid span { display:block; margin-top:.8rem; max-width:20ch }
 .d-wrap { display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(1.5rem,4vw,4rem); align-items:start }

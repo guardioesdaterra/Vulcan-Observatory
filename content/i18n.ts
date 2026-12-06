@@ -405,4 +405,13 @@ export const EN: Record<string, string> = {
  "Onde": "Where",
  "Silhueta": "Silhouette",
  "Fonte das medidas": "Sources for the figures",
+ "Um mapa só com processos minerários da ANM, áreas protegidas e agentes culturais do planalto.": "One map with ANM mining processes, protected areas and cultural agents of the plateau.",
+ "Explore as camadas e aproxime a sua cidade.": "Explore the layers and zoom in on your city.",
+ "Viu algo que falta ou está errado? Envie um estudo, um registro ou uma correção.": "See something missing or wrong? Send a study, a record or a correction.",
+ "Uma pessoa da equipe revisa antes de qualquer coisa aparecer no mapa.": "A team member reviews it before anything appears on the map.",
+ "Contribuir com o mapa": "Contribute to the map",
+ "Ver em tela cheia": "View fullscreen",
+ "Clique para mover o mapa": "Click to move the map",
+ "Sair da tela cheia": "Exit fullscreen",
+ "Tela cheia": "Fullscreen",
 }
