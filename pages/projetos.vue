@@ -1,7 +1,7 @@
 <template>
   <main>
     <PageHead num="" :kicker="t('Projetos')" :title="t('Projetos')" :lede="t('Iniciativas de pessoas e lugares do planalto, com ficha, cronograma e formas de contribuir. Só entra o que tem fonte.')" />
-    <div class="pjs-cr"><VoCarousel :items="crItems" :card-width="260" :card-height="170" :radius="14" :perspective="1100" /></div>
+    <VoSlider :items="slides" :label="t('Projetos')" />
     <div class="pjs-body">
       <div class="filters" role="search">
         <select v-model="area" :aria-label="t('Área')"><option value="">{{ t('Todas as áreas') }}</option><option v-for="a in areas" :key="a">{{ a }}</option></select>
@@ -30,13 +30,13 @@
 type P = { id: string; slug: string; title: string; summary?: string | null; owner_type: string; areas?: string[] | null; city?: string | null }
 const { t } = useLocale()
 const img = useImg()
-const crItems = ['ceremony-lake','crew-group','field-sampling','cheer-circle','tree-climb','smoke-ceremony'].map((n) => ({ image: img(n), alt: '' }))
 const api = useApiBase()
 const state = ref<'loading' | 'ok' | 'error'>('loading')
 const all = ref<P[]>([])
 const area = ref(''), city = ref(''), owner = ref('')
 const areas = computed(() => [...new Set(all.value.flatMap((p) => p.areas || []))].sort((a, b) => a.localeCompare(b, 'pt')))
 const cities = computed(() => [...new Set(all.value.map((p) => p.city).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, 'pt')))
+const slides = computed(() => all.value.slice(0, 10).map((p) => ({ id: p.id, title: p.title, area: (p.areas || [])[0], city: p.city || undefined, to: { path: '/projeto', query: { slug: p.slug } } })))
 const shown = computed(() => all.value.filter((p) => (!area.value || (p.areas || []).includes(area.value)) && (!city.value || p.city === city.value) && (!owner.value || p.owner_type === owner.value)))
 onMounted(async () => { try { all.value = (await $fetch<{ projects: P[] }>(`${api}/api/projects`)).projects || []; state.value = 'ok' } catch { state.value = 'error' } })
 useHead(() => ({ title: `${t('Projetos')} · Vulcan Observatory`, meta: [{ name: 'description', content: t('Projetos de pessoas e lugares do planalto, com ficha, cronograma e fontes.') }] }))
