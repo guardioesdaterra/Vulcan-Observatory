@@ -1,6 +1,5 @@
 <template>
   <div class="app">
-    <div class="curtain" aria-hidden="true" />
     <Cursor />
     <SiteHeader />
     <div class="page-wrap"><NuxtPage :key="locale" :transition="false" /></div>

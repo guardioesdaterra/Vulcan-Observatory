@@ -22,8 +22,8 @@ a { color:inherit } img { display:block; max-width:100% }
 .cur-dot { position:absolute; width:12px; height:12px; margin:-6px; border-radius:50%; background:#fff }
 .cur-ring { position:absolute; width:42px; height:42px; margin:-21px; border-radius:50%; border:1px solid #fff; display:grid; place-items:center; font:600 .6rem var(--sans); text-transform:uppercase; letter-spacing:.1em }
 @media (hover:none) { .cur { display:none } }
-/* Transition curtain: vines and mandalas (plugins/curtain.client.ts) */
-.curtain { position:fixed; inset:0; z-index:150; overflow:hidden; pointer-events:none; visibility:hidden; background:radial-gradient(120% 80% at 50% 100%, #1f4a2c 0%, #12281a 55%, #0b1710 100%); will-change:transform } .curtain.on { visibility:visible } .curtain .vn { position:absolute; inset:0; width:100%; height:100% }
+/* Bloom transition: transparent WebGL canvas (plugins/curtain.client.ts) */
+.bloom-cv { position:fixed; inset:0; width:100%; height:100%; z-index:150; pointer-events:none; display:none; image-rendering:pixelated; image-rendering:crisp-edges } .bloom-cv.on { display:block }
 /* Layout */
 .sec { position:relative; padding:clamp(5rem,12vw,11rem) var(--pad) }
 .chap { display:flex; gap:1rem; align-items:center; margin-bottom:2rem } .chap b { color:var(--acc-t); font-weight:500 } .chap i { flex:0 0 clamp(2rem,8vw,6rem); height:1px; background:currentColor; opacity:.5 }
