@@ -19,5 +19,5 @@ onMounted(() => { if (props.eager) { on.value = true; return } useIntersectionOb
 .egm { position: relative; width: 100%; height: 100%; background-color: var(--panel); background-image: var(--geo); background-size: 340px 340px }
 .egm iframe { width: 100%; height: 100%; border: 0; display: block }
 .egm-ph { display: grid; place-items: center; height: 100%; color: var(--mut) }
-.egm-open { position: absolute; right: 1rem; bottom: 1rem; padding: .6rem 1rem; background-color: color-mix(in srgb, var(--bg) 85%, transparent); background-image: var(--geo); background-size: 340px 340px; backdrop-filter: blur(6px); font-size: .85rem }
+.egm-open { position: absolute; left: 1rem; bottom: 1rem; padding: .6rem 1rem; background-color: color-mix(in srgb, var(--bg) 85%, transparent); background-image: var(--geo); background-size: 340px 340px; backdrop-filter: blur(6px); font-size: .85rem }
 </style>
