@@ -266,9 +266,10 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 </script>
 
 <style scoped>
-.mp-nav { position:sticky; top:72px; z-index:20; display:flex; gap:.5rem; overflow-x:auto; padding:.6rem 0; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(6px); scrollbar-width:none; -webkit-overflow-scrolling:touch }
+.mp-nav, main.mp .mp-nav { position:sticky; top:72px; z-index:20; display:flex; gap:.5rem; overflow-x:auto; padding:.4rem .5rem; margin:.4rem 0; background:var(--bg); border:1.5px solid var(--ink); border-radius:99px; scrollbar-width:none; -webkit-overflow-scrolling:touch }
+:global(html.dark) .mp-nav, :global(html.dark) main.mp .mp-nav { background:#000; border-color:var(--acc) }
 .mp-nav::-webkit-scrollbar { display:none }
-.mp-nav a { flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); text-decoration:none }
+.mp-nav a { flex:none; display:inline-flex; align-items:center; min-height:40px; padding:0 1rem; border:1px solid var(--ink); border-radius:99px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); text-decoration:none }
 .mp-nav a:hover { border-color:var(--acc) }
 .mp-nav .mp-back { color:var(--acc-t) }
 .mp-s { padding-top:clamp(2.5rem,6vw,5rem); scroll-margin-top:130px }

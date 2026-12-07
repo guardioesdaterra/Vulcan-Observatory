@@ -103,9 +103,9 @@
       <CatRail :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar#xp-regiao">
         <div v-for="(c, i) in CITY_ORDER" :key="c" class="city-w">
         <NuxtLink :to="'/municipio/' + munSlug(c)" class="city" data-cursor="ver">
-          <img :src="img(CITY_PHOTOS[c]?.file || CITY_IMG[c]!)" :alt="t('Foto de') + ' ' + c" :class="{ diagram: CITY_PHOTOS[c]?.diagram }" loading="lazy" decoding="async" width="900" height="1100" draggable="false" />
+          <img :src="img(CITY_PHOTOS[c]?.file || CITY_IMG[c]!)" :alt="t('Foto de') + ' ' + cityLabel(c)" :class="{ diagram: CITY_PHOTOS[c]?.diagram }" loading="lazy" decoding="async" width="900" height="1100" draggable="false" />
           <span class="mono city-n">{{ String(i + 1).padStart(2, '0') }}</span>
-          <span class="city-b"><b class="display">{{ c }}</b><span class="mono">{{ cityCount[c] ?? 0 }} {{ t('itens') }}</span></span>
+          <span class="city-b"><b class="display">{{ cityLabel(c) }}</b><span class="mono">{{ cityCount[c] ?? 0 }} {{ t('itens') }}</span></span>
         </NuxtLink>
         <p v-if="CITY_PHOTOS[c]" class="city-cr mono">
           {{ t('Foto') }}: {{ CITY_PHOTOS[c]!.author }} · <a :href="CITY_PHOTOS[c]!.licenseUrl || CITY_PHOTOS[c]!.commons" target="_blank" rel="noopener license">{{ CITY_PHOTOS[c]!.license }}</a> ·

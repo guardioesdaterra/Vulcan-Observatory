@@ -1,6 +1,6 @@
 # Observatório Vulcão (Vulcan Observatory)
 
-Plataforma aberta do Planalto Alcalino: Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiura de Minas.
+Plataforma aberta do Planalto Alcalino: Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiúra de Minas.
 
 - Nuxt 3 (SSG), VueUse, componentes do [Vue Bits](https://vue-bits.dev) (MIT + Commons Clause) em `components/bits/`, mapa MapLibre com tiles do OpenStreetMap.
 - Dados: `public/data/*.json`, reescritos todo dia pela Action `collect-daily` (`scripts/collect.mjs`). Cada item guarda fonte, licença e data de coleta.

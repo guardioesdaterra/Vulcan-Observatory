@@ -14,7 +14,7 @@
         </label>
         <label class="fld"><span class="mono">{{ photo ? t('Espécie') : t('Nome') }}</span><input v-model.trim="form.name" required minlength="2" maxlength="160" :placeholder="t('Nome do coletivo, espaço ou lugar')" /></label>
         <label v-if="!photo" class="fld"><span class="mono">{{ t('Cidade') }}</span>
-          <select v-model="form.city" required><option v-for="c in CITIES" :key="c" :value="c">{{ c }}</option></select>
+          <select v-model="form.city" required><option v-for="c in CITIES" :key="c" :value="c">{{ cityLabel(c) }}</option></select>
         </label>
         <label class="fld"><span class="mono">{{ photo ? t('Link da foto (página do arquivo ou onde está publicada)') : t('Link público (opcional)') }}</span><input v-model.trim="form.url" type="url" placeholder="https://" :required="photo" /></label>
         <template v-if="photo">

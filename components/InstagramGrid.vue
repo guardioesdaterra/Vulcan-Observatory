@@ -3,7 +3,7 @@
     <div class="ig-bar">
       <input v-model="q" class="ig-q" type="search" :placeholder="t(`Buscar por autor ou tag`)" :aria-label="t(`Buscar por autor ou tag`)" />
       <button class="ig-chip" :class="{ on: !city }" @click="city = ''">{{ t(`Todas as cidades`) }}</button>
-      <button v-for="c in cities" :key="c" class="ig-chip" :class="{ on: city === c }" @click="city = city === c ? '' : c">{{ c }}</button>
+      <button v-for="c in cities" :key="c" class="ig-chip" :class="{ on: city === c }" @click="city = city === c ? '' : c">{{ cityLabel(c) }}</button>
     </div>
     <div v-if="tags.length" class="ig-bar">
       <button v-for="tg in tags" :key="tg" class="ig-chip sm" :class="{ on: tag === tg }" @click="tag = tag === tg ? '' : tg">#{{ tg }}</button>
@@ -17,7 +17,7 @@
       <article v-for="p in visible" :key="p.id" class="ig-card">
         <header class="ig-top mono">
           <span v-if="p.author" class="ig-who">@{{ p.author.replace(/^@/, '') }}</span>
-          <span v-if="p.city" class="mut">{{ p.city }}</span>
+          <span v-if="p.city" class="mut">{{ cityLabel(p.city) }}</span>
         </header>
         <div v-if="mounted && html[p.url]" class="ig-oembed" v-html="html[p.url]" />
         <blockquote

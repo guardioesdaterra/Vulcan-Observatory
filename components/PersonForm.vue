@@ -4,7 +4,7 @@
     <form v-else-if="!done" class="form" @submit.prevent="submit">
       <label class="fld"><span class="mono">{{ t('Nome da pessoa') }}</span><input v-model.trim="form.name" required minlength="2" maxlength="120" :placeholder="t('Nome público ou artístico')" /></label>
       <label class="fld"><span class="mono">{{ t('Cidade') }}</span>
-        <select v-model="form.city" required><option v-for="c in CITIES" :key="c" :value="c">{{ c }}</option></select>
+        <select v-model="form.city" required><option v-for="c in CITIES" :key="c" :value="c">{{ cityLabel(c) }}</option></select>
       </label>
       <label class="fld"><span class="mono">{{ t('Papéis (separados por vírgula)') }}</span><input v-model.trim="rolesTxt" maxlength="200" :placeholder="t('artista, ativista, produtora…')" /></label>
       <label class="fld"><span class="mono">{{ t('Mini bio (opcional)') }}</span><textarea v-model.trim="form.bio" rows="4" maxlength="2000" :placeholder="t('Quem é, o que faz, de onde vem a informação')" /></label>

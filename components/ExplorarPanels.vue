@@ -7,7 +7,7 @@
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Sete cidades, quem vive em cada uma`) }}</h2>
         <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <ul v-if="pop" class="xp-bars">
-          <li v-for="r in popRows" :key="r.city"><span>{{ r.city }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.population) }}</b></li>
+          <li v-for="r in popRows" :key="r.city"><span>{{ cityLabel(r.city) }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.population) }}</b></li>
         </ul>
         <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
