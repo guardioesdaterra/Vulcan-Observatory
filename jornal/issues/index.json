@@ -1,0 +1,56 @@
+{
+ "issues": [
+  {
+   "id": "weekly-2026-12-07",
+   "kind": "weekly",
+   "number": 1,
+   "label": "Semana 50",
+   "start": "2026-12-01",
+   "end": "2026-12-07",
+   "complete": true,
+   "base": "2026-12-05",
+   "data_as_of": "2026-12-07",
+   "pages": 7,
+   "headline_metrics": {
+    "processos": 2047,
+    "terras_raras": 236,
+    "noticias": 93
+   },
+   "diff": {
+    "processos_novos": 0,
+    "processos_saidas": 0,
+    "fase_mudou": 0,
+    "noticias_novas": 86
+   },
+   "file": "jornal-vulcao-weekly-2026-12-07.pdf",
+   "bytes": 3647524,
+   "generated_at": "2026-12-07T04:57:37.481Z"
+  },
+  {
+   "id": "monthly-2026-12-07",
+   "kind": "monthly",
+   "number": 1,
+   "label": "dezembro de 2026",
+   "start": "2026-12-01",
+   "end": "2026-12-07",
+   "complete": false,
+   "base": "2026-12-05",
+   "data_as_of": "2026-12-07",
+   "pages": 8,
+   "headline_metrics": {
+    "processos": 2047,
+    "terras_raras": 236,
+    "noticias": 93
+   },
+   "diff": {
+    "processos_novos": 0,
+    "processos_saidas": 0,
+    "fase_mudou": 0,
+    "noticias_novas": 86
+   },
+   "file": "jornal-vulcao-monthly-2026-12-07.pdf",
+   "bytes": 3720119,
+   "generated_at": "2026-12-07T05:00:21.561Z"
+  }
+ ]
+}
