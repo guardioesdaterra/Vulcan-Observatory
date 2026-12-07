@@ -1052,4 +1052,6 @@ export const EN: Record<string, string> = {
  "Fonte antes de afirmação": "Source before claim",
  "Respeito às pessoas": "Respect for people",
  "Transparência": "Transparency",
+ "Privacidade": "Privacy",
+ "Termos": "Terms",
 }
