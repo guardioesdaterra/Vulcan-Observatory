@@ -48,6 +48,9 @@
         </div>
       </section>
 
+      <ProjectsList owner-type="person" :owner-id="person.id" />
+      <PeopleConnections :slug="person.slug" :roles="person.roles || []" :city="person.city" />
+
       <div v-if="layoutDoc" class="ps-stage"><LayoutStage :doc="layoutDoc" :lang="locale" /></div>
 
       <section v-if="person.sources?.length" class="ps-src">
