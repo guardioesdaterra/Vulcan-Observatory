@@ -1,5 +1,5 @@
 <template>
-  <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden }">
+  <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact }" ref="hdr">
     <div class="vh-bar">
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
         <svg class="vh-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 21h19" /><path d="M4.6 21 9.4 9.2h5.2L19.4 21" /><path d="M9.4 9.2c1.1 1 4.1 1 5.2 0" /><path class="lava" d="M12 11.6v3.1m-1.9 1.2 1.9 1.6 1.9-1.6" /><path d="M11 6.6c-1.3-.9-1.2-2.4.1-3 .2 1.2 1.5 1.1 1.9 2.3.3 1-.4 1.5-.9 1.8" /></svg>
@@ -40,7 +40,31 @@
 
 <script setup lang="ts">
 const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/sobre', l: 'Sobre' }]
-const open = ref(false), solid = ref(false), hidden = ref(false)
+const open = ref(false), solid = ref(false), hidden = ref(false), compact = ref(false)
+const hdr = ref<HTMLElement | null>(null)
+const { locale: loc0 } = useLocale()
+// Fit check: measure the natural width of the full bar and fall back to the menu when it does not fit.
+const fit = () => {
+  const h = hdr.value; if (!h) return
+  const was = h.classList.contains('compact'); h.classList.remove('compact')
+  const bar = h.querySelector('.vh-bar') as HTMLElement | null, logo = h.querySelector('.vh-logo') as HTMLElement | null, tools = h.querySelector('.vh-tools') as HTMLElement | null
+  const links = [...h.querySelectorAll('.vh-nav a')] as HTMLElement[]
+  if (bar && logo && tools && links.length) {
+    const cs = getComputedStyle(bar), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 16
+    const nav = links.reduce((a, e) => a + e.offsetWidth, 0) + 3.2 * (links.length - 1)
+    const need = logo.offsetWidth + nav + tools.scrollWidth + pad + gap * 2 + 24
+    compact.value = need > bar.clientWidth
+  }
+  if (compact.value !== was) h.classList.toggle('compact', compact.value); else if (was) h.classList.add('compact')
+}
+onMounted(() => {
+  fit()
+  const ro = new ResizeObserver(fit); ro.observe(document.documentElement)
+  const mo = new MutationObserver(fit); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] })
+  document.fonts?.ready.then(fit)
+  const stop = watch(loc0, () => nextTick(fit))
+  onBeforeUnmount(() => { ro.disconnect(); mo.disconnect(); stop() })
+})
 const route = useRoute()
 const onHero = computed(() => route.path.replace(/\/+$/, '') === '' && !solid.value)
 onMounted(() => {
@@ -114,6 +138,26 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
   .vh-big { display:flex; flex-direction:column; align-items:flex-start; gap:.2rem } .vh-big a { font:400 clamp(2.6rem,12vw,4rem)/1.05 var(--serif); letter-spacing:-.01em; color:var(--ink); padding:.15rem 0 } .vh-big a[aria-current=page] { color:var(--acc-t) }
   .vh-sheet-row { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; color:var(--ink) }
 }
+/* Measured fit: the script adds .compact whenever the full bar does not fit, at any width and text scale. */
+.vh.compact { padding-top:10px }
+.vh.compact .vh-bar { height:auto; display:flex; justify-content:space-between; background:none; border:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; padding:0; gap:.5rem }
+.vh.compact .vh-logo, .vh.compact .vh-tools { background:var(--vh-bg); border:1px solid var(--vh-br); border-radius:99px; -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s }
+.vh.compact .vh-logo { padding:0 .95rem 0 .8rem; min-height:48px; min-width:0; font-size:13px; letter-spacing:.07em }
+.vh.compact .vh-v { width:20px; height:20px }
+.vh.compact .vh-nav, .vh.compact .vh-tools > .vh-lang, .vh.compact .vh-tools > .vh-more, .vh.compact .vh-tools > .vh-fs { display:none }
+.vh.compact .vh-tools { padding:2px; gap:0 }
+.vh.compact .vh-ic { width:44px; height:44px }
+.vh.compact .vh-burger { display:inline-grid }
+.vh.compact .vh-sheet { display:flex; flex-direction:column; justify-content:center; gap:2rem; position:fixed; inset:0; z-index:-1; padding:96px var(--pad) calc(40px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter:blur(26px) saturate(1.5); backdrop-filter:blur(26px) saturate(1.5); color:var(--ink); opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s; pointer-events:none }
+.vh.compact.open .vh-sheet { opacity:1; visibility:visible; pointer-events:auto }
+.vh.compact.open { --vh-ink:var(--ink); --vh-bg:color-mix(in srgb, var(--bg) 80%, transparent); --vh-br:var(--hair) }
+.vh.compact .vh-big { display:flex; flex-direction:column; align-items:flex-start; gap:.2rem }
+.vh.compact .vh-big a { font:400 clamp(2.6rem,12vw,4rem)/1.05 var(--serif); letter-spacing:-.01em; color:var(--ink); padding:.15rem 0 }
+.vh.compact .vh-big a[aria-current=page] { color:var(--acc-t) }
+.vh.compact .vh-sheet-row { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; color:var(--ink) }
+.vh.compact .vh-wm { display:inline }
+.vh-logo { min-width:0 } .vh-logo .vh-wm { overflow:hidden; text-overflow:ellipsis }
+
 html.menu-open, html.menu-open body { overflow:hidden }
 @media (prefers-reduced-motion:reduce) { .vh, .vh-bar, .vh-nav a, .vh-sheet { transition:none } }
 </style>
