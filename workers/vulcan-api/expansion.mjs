@@ -93,6 +93,7 @@ export async function expansionPublic(c) {
 }
 
 const SESSION_PATHS = new Set(['/api/entity-messages', '/api/my/messages', '/api/my/messages/decide', '/api/admin/entity-messages', '/api/admin/cv', '/api/admin/axes', '/api/admin/opportunities', '/api/admin/projects']);
+// (the /api/admin/* GET list variants share these same paths)
 
 export async function expansionSession(c) {
   const { req, env, path, m, url, json, err, readJson, sbJson, sbReady, rateLimited, actor, isAdmin } = c;
@@ -154,6 +155,42 @@ export async function expansionSession(c) {
     if (!allowed) return err(403, 'forbidden');
     const out = await sbJson(env, 'vulcan_entity_messages?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify({ status: st, decided_by: actor, decided_at: new Date().toISOString(), decision_note: cleanT(b.decision_note, 500) || null, updated_at: new Date().toISOString() }) });
     return json({ message: out && out[0] });
+  }
+
+  // Admin list endpoints (drafts included, for the admin tabs).
+  if (m === 'GET' && (path === '/api/admin/projects' || path === '/api/admin/cv' || path === '/api/admin/axes' || path === '/api/admin/opportunities')) {
+    if (!isAdmin) return err(403, 'forbidden');
+    const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '100', 10) || 100, 1), 500);
+    const offset = Math.max(parseInt(url.searchParams.get('offset') || '0', 10) || 0, 0);
+    const st = url.searchParams.get('status') || '';
+    const pg = (v) => String(v || '').replace(/[*.,()"\\%_]/g, ' ').trim().slice(0, 80);
+    const filters = [];
+    let table = '', order = 'updated_at.desc', key = '';
+    if (path === '/api/admin/projects') {
+      table = 'vulcan_projects'; key = 'projects';
+      if (['draft', 'pending', 'approved', 'hidden'].includes(st)) filters.push('status=eq.' + st);
+      const ot = url.searchParams.get('owner_type') || ''; if (ot === 'person' || ot === 'place') filters.push('owner_type=eq.' + ot);
+      const oid = url.searchParams.get('owner_id') || ''; if (UUID.test(oid)) filters.push('owner_id=eq.' + oid);
+    } else if (path === '/api/admin/cv') {
+      table = 'vulcan_person_cv'; key = 'cv';
+      if (['pending', 'approved', 'hidden'].includes(st)) filters.push('status=eq.' + st);
+      const pid = url.searchParams.get('person_id') || ''; if (UUID.test(pid)) filters.push('person_id=eq.' + pid);
+    } else if (path === '/api/admin/axes') {
+      table = 'vulcan_entity_axes'; key = 'axes'; order = 'place_id.asc,ord.asc';
+      if (['pending', 'approved', 'hidden'].includes(st)) filters.push('status=eq.' + st);
+      const pid = url.searchParams.get('place_id') || ''; if (UUID.test(pid)) filters.push('place_id=eq.' + pid);
+    } else {
+      table = 'vulcan_opportunities'; key = 'opportunities';
+      if (['draft', 'pending', 'approved', 'rejected', 'hidden'].includes(st)) filters.push('status=eq.' + st);
+      const kind = url.searchParams.get('kind') || ''; if (/^[a-z_]{1,24}$/.test(kind)) filters.push('kind=eq.' + kind);
+      const city = pg(url.searchParams.get('city')); if (city) filters.push('city=eq.' + esc(city));
+      const area = pg(url.searchParams.get('area')); if (area) filters.push('areas=cs.' + encodeURIComponent('{"' + area + '"}'));
+      const q2 = pg(url.searchParams.get('q')); if (q2) filters.push('or=(title.ilike.*' + esc(q2) + '*,org.ilike.*' + esc(q2) + '*)');
+    }
+    const where = filters.length ? '&' + filters.join('&') : '';
+    const idRows = (await sbJson(env, table + '?select=id' + where + '&limit=20000').catch(() => [])) || [];
+    const rows = (await sbJson(env, table + '?select=*' + where + '&order=' + order + '&limit=' + limit + '&offset=' + offset)) || [];
+    return json({ total: idRows.length, count: rows.length, limit, offset, [key]: rows });
   }
 
   // Admin inbox across all entities.

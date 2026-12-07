@@ -77,4 +77,9 @@ t('admin gate on opportunities upsert', (await call('/api/admin/opportunities', 
 r = await call('/api/admin/projects', 'POST', { title: 'Novo <i>Projeto</i>', owner_type: 'person', owner_id: P1.id, areas: ['arte'], blocks: [{ type: 'ficha_tecnica', items: [{ role: 'Direção', name: 'Ana' }] }, { type: 'bogus' }] }, boss);
 pj = await r.json();
 t('admin creates project, slug made, blocks filtered', r.status === 201 && pj.project.slug === 'novo-projeto' && pj.project.blocks.length === 1 && pj.project.blocks[0].items[0].name === 'Ana');
+r = await call('/api/admin/projects?status=pending', 'GET', undefined, boss); pj = await r.json();
+t('admin projects list shape', r.status === 200 && Array.isArray(pj.projects) && typeof pj.total === 'number');
+t('non-admin blocked from admin lists', (await call('/api/admin/opportunities?status=draft&kind=fomento_resultado&q=funarte', 'GET', undefined, fan)).status === 403);
+r = await call('/api/admin/opportunities?status=draft&limit=50&offset=0', 'GET', undefined, boss); pj = await r.json();
+t('admin opportunities list paginates', r.status === 200 && pj.limit === 50 && pj.offset === 0 && Array.isArray(pj.opportunities));
 console.log(fails ? fails + ' FAILURES' : 'ALL PASS');
