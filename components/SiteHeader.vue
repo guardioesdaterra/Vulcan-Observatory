@@ -97,11 +97,11 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 .vh-ic { all:unset; box-sizing:border-box; cursor:pointer; width:40px; height:40px; display:inline-grid; place-items:center; border-radius:50%; transition:background .25s } .vh-ic:hover { background:color-mix(in srgb, currentColor 12%, transparent) } .vh-ic:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
 .vh-burger { display:none } .vh-burger path { transition:transform .3s var(--ease); transform-origin:center } .vh.open .vh-burger .l1 { transform:translateY(4px) rotate(45deg) } .vh.open .vh-burger .l2 { transform:translateY(-4px) rotate(-45deg) }
 .vh-sheet { display:none }
-@media (max-width:1440px) { .vh-tools > .vh-more { display:none } }
+@media (max-width:1700px) { .vh-tools > .vh-more { display:none } }
 @media (max-width:1280px) { .vh-nav a { padding:0 .6rem; letter-spacing:.06em } }
-@media (max-width:1180px) and (min-width:801px) { .vh-wm { display:none } }
+@media (max-width:1180px) and (min-width:1001px) { .vh-wm { display:none } }
 @media (max-width:1100px) { .vh-tools > .vh-more { display:none } .vh-nav a { padding:0 .7rem } }
-@media (max-width:800px) {
+@media (max-width:1000px) {
   .vh { padding-top:10px }
   .vh-bar { height:auto; display:flex; justify-content:space-between; background:none; border:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; padding:0; gap:.5rem }
   .vh-logo, .vh-tools { background:var(--vh-bg); border:1px solid var(--vh-br); border-radius:99px; -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s }

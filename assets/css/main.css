@@ -173,3 +173,4 @@ main .filters.filters .chip, main .filters.filters .btn-clear { border-radius:99
 /* large text steps: the header keeps only the logo mark on phones so the bar never overflows */
 @media (max-width:800px) { html.fs-lg .vh-wm { display:none } html.fs-lg .vh-logo { padding-right:.3rem } }
 main .filters.filters input, main .filters.filters select { box-sizing:border-box; max-width:100% }
+html.fs-lg .vh-tools > .vh-more { display:none }
