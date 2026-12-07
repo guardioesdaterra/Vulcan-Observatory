@@ -395,6 +395,7 @@ export const EN: Record<string, string> = {
  "Retomar": "Resume",
  "Sete cidades, uma caldera": "Seven cities, one caldera",
  "Sugerir fonte": "Suggest a source",
+ "Água em números: projetos e abastecimento": "Water in numbers: projects and supply",
  "Ver fontes": "See sources",
  "Ver os processos": "See the processes",
  "com substâncias de terras raras ou associadas. Fonte: ANM.": "with rare earth or associated substances. Source: ANM.",

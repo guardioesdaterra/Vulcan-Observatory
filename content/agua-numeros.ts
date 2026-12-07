@@ -39,3 +39,13 @@ export const AGUA_GAPS = [
   { k: 'envase', pt: 'Envase de água mineral', en: 'Mineral water bottling', dpt: 'Não achamos número público de captação das engarrafadoras de Águas da Prata. Pedido sugerido: consulta ao portal de outorgas do SP Águas e ao DNPM/ANM.', den: 'We found no public withdrawal figure for the Águas da Prata bottlers. Suggested request: query the SP Águas permit portal and the ANM.', url: 'https://outorga.spaguas.sp.gov.br/outorga-publica', src: 'SP Águas' },
   { k: 'cafe', pt: 'Café irrigado na região', en: 'Irrigated coffee in the region', dpt: 'O número acima é de uma fazenda experimental em Varginha, não de Poços de Caldas. As outorgas locais estão na base do IGAM.', den: 'The figure above is from an experimental farm in Varginha, not Poços de Caldas. Local permits are in the IGAM database.', url: 'https://idesisema.meioambiente.mg.gov.br/geonetwork/srv/api/records/45589b8c-4f82-4d42-9ec8-351c65f3ea18', src: 'IDE-Sisema' },
 ]
+export const AGUA_DIFF = {
+  pt: 'Dois números para o consumo de água de Poços de Caldas',
+  en: 'Two numbers for Poços de Caldas water consumption',
+  dpt: 'O RIMA do Colossus cita um consumo da cidade de cerca de 1.164,1 m³/h (27.938.400 L/dia). O DMAE informou, em 25/06/2026, uma produção média de 51.235,35 m³/dia nos 12 meses anteriores (51.235.350 L/dia). Os documentos são de datas e autores diferentes, e o RIMA não informa o ano-base do seu número.',
+  den: 'The Colossus RIMA cites a city consumption of about 1,164.1 m³/h (27,938,400 L/day). On 25 Jun 2026, DMAE reported an average production of 51,235.35 m³/day over the previous 12 months (51,235,350 L/day). The documents have different dates and authors, and the RIMA does not state the base year of its figure.',
+  srcs: [
+    { l: 'RIMA do Projeto Colossus (Viridis)', url: URL.rima, date: 'publicado dez/2025' },
+    { l: 'DMAE, Ofício 0259/2026', url: URL.dmae26, date: '25/06/2026' },
+  ],
+}

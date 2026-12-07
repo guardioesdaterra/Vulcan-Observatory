@@ -34,6 +34,12 @@
           <em class="mono"><a :href="loss.src.url" target="_blank" rel="noopener noreferrer">{{ loss.src.l }}</a> · {{ loss.src.date }}</em>
         </li>
         <li>
+          <span class="mono an-tag">{{ L('Nota', 'Note') }}</span>
+          <b class="display">{{ L(diff.pt, diff.en) }}</b>
+          <p class="an-nt">{{ L(diff.dpt, diff.den) }}</p>
+          <em class="mono"><template v-for="(x, i) in diff.srcs" :key="x.url"><template v-if="i"> · </template><a :href="x.url" target="_blank" rel="noopener noreferrer">{{ x.l }}</a> ({{ x.date }})</template></em>
+        </li>
+        <li>
           <span class="mono an-tag">{{ L('Referência regional', 'Regional reference') }}</span>
           <b class="display">{{ L('Café irrigado, por hectare', 'Irrigated coffee, per hectare') }}</b>
           <p class="an-big display">{{ fmt(Math.round(cafe.ha_day)) }} <small>{{ L('L/ha/dia, média anual', 'L/ha/day, annual average') }}</small></p>
@@ -64,11 +70,11 @@
 </template>
 
 <script setup lang="ts">
-import { AGUA_ITEMS, AGUA_LOSS, AGUA_CAFE, AGUA_ENV, AGUA_GAPS } from '~/content/agua-numeros'
+import { AGUA_ITEMS, AGUA_LOSS, AGUA_CAFE, AGUA_ENV, AGUA_GAPS, AGUA_DIFF } from '~/content/agua-numeros'
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 useHead(() => ({ title: L('Água em números · Vulcan Observatory', 'Water in numbers · Vulcan Observatory') }))
-const items = AGUA_ITEMS, loss = AGUA_LOSS, cafe = AGUA_CAFE, env = AGUA_ENV, gaps = AGUA_GAPS
+const items = AGUA_ITEMS, loss = AGUA_LOSS, cafe = AGUA_CAFE, env = AGUA_ENV, gaps = AGUA_GAPS, diff = AGUA_DIFF
 const sorted = [...items].sort((a, b) => b.lpd - a.lpd)
 const max = Math.max(...items.map((i) => i.lpd))
 const fmt = (n: number) => Math.round(n).toLocaleString(locale.value === 'en' ? 'en-US' : 'pt-BR')

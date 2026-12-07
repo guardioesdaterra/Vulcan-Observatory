@@ -51,6 +51,7 @@
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <p v-if="res" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="res.source_url" target="_blank" rel="noopener">{{ res.source }}</a> · {{ t(`coleta em`) }} {{ d(res.fetched_at) }}</p>
         <p class="xp-note">{{ t(`Sem dado público legível por máquina sobre nascentes, outorgas de água, licenças ambientais da SEMAD e dados do DMAE. Se você tem um, use o botão.`) }}</p>
+        <NuxtLink to="/agua-em-numeros" class="mun-open mono">{{ t('Água em números: projetos e abastecimento') }} →</NuxtLink>
         <ContributeBtn kind="noticia" note="Dado sobre água e nascentes" :text="t('Enviar dado sobre nascentes')" sm />
       </template>
 
