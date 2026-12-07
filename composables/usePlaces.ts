@@ -23,7 +23,8 @@ export function usePlaces() {
   if (import.meta.client && !started) {
     started = true
     $fetch<{ places: Place[] }>(`${useApiBase()}/api/places`)
-      .then((r) => { if (Array.isArray(r?.places) && r.places.length) { places.value = r.places; loaded.value = true } })
+      // markRaw: the 1.4 MB list is read-only here, so it skips deep reactive proxies
+      .then((r) => { if (Array.isArray(r?.places) && r.places.length) { places.value = markRaw(r.places); loaded.value = true } })
       .catch(() => { /* keep the static fallback */ })
   }
   return { places, loaded }
