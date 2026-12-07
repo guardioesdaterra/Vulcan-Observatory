@@ -50,7 +50,7 @@ export function parseFeed(xml) {
   for (const m of xml.match(re) ?? []) {
     const pick = (tag) => { const r = m.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)); return r ? decodeEntities(r[1]).replace(/<[^>]+>/g, '').trim() : '' }
     const link = pick('link') || (m.match(/<link[^>]*href="([^"]+)"/)?.[1] ?? '')
-    const date = pick('pubDate') || pick('updated') || pick('published')
+    const date = pick('pubDate') || pick('updated') || pick('published') || pick('dc:date')
     const title = pick('title')
     if (title && link) items.push({ title, link, date: date ? new Date(date).toISOString() : '' })
   }

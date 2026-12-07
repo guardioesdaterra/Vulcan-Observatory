@@ -52,6 +52,29 @@ async function gather(queries, log) {
   return items
 }
 
+// gov.br portals (Plone) have no RSS for some agencies: read the public news listing (robots.txt allows it), 30 per page, 1.5 s apart.
+async function gatherPlone(health) {
+  const items = []
+  for (const s of cfg.plone ?? []) {
+    let n = 0
+    try {
+      for (let pg = 0; pg < s.pages; pg++) {
+        const html = await fetchText(`${s.url}?b_start:int=${pg * 30}`, { init: { headers: { 'user-agent': UA_BROWSER } } })
+        for (const a of html.split('<article class="tileItem').slice(1)) {
+          const link = a.match(/<a class="summary url" href="([^"]+)"/)?.[1], title = decodeEntities((a.match(/<a class="summary url"[^>]*>([\s\S]*?)<\/a>/)?.[1] ?? '').replace(/<[^>]+>/g, '')).trim()
+          const desc = decodeEntities((a.match(/class="description">([\s\S]*?)<\/span>/)?.[1] ?? '').replace(/<[^>]+>/g, '')).trim()
+          const d = a.match(/(\d{2})\/(\d{2})\/(\d{4})/)
+          if (!link || !title || !d) continue
+          items.push({ title, link, snippet: desc, published_at: new Date(`${d[3]}-${d[2]}-${d[1]}T12:00:00-03:00`).toISOString(), source: s.name, via: 'portal', feed_url: s.url }); n++
+        }
+        await sleep(1500)
+      }
+      health.push({ id: s.id, name: s.name, url: s.url, kind: s.kind, status: n ? 'ok' : 'sem itens recentes', items: n })
+    } catch (e) { health.push({ id: s.id, name: s.name, url: s.url, kind: s.kind, status: 'falhou', items: n, note: String(e.message ?? e) }) }
+  }
+  return items
+}
+
 async function gatherFeeds(health) {
   const items = [], now = new Date().toISOString()
   for (const s of cfg.feeds) {
@@ -82,7 +105,7 @@ export async function collectNews() {
     kept.push({ id: idOf(c), type: 'noticia', name: c.title, title: c.title, url: c.link, published_at: c.published_at, city: s.primary, cities: s.cities, temas: s.themes, score: Math.round(s.score * 10) / 10, tier: d.tier, verified: false, source: { name: c.source, url: c.feed_url ?? c.link, collected_at: now, via: c.via } })
   }
   // Round 1
-  const pool = [...await gatherFeeds(health), ...await gather(cfg.queries.core, searchLog), ...await gather(cfg.official.map((o) => o.q), searchLog)]
+  const pool = [...await gatherFeeds(health), ...await gatherPlone(health), ...await gather(cfg.queries.core, searchLog), ...await gather(cfg.official.map((o) => o.q), searchLog)]
   for (const c of pool) { const o = cfg.official.find((x) => c.source_url && c.source_url.includes(x.site) && x.city); if (o) { c.municipal = o.city; c.source = o.name } else { const o2 = cfg.official.find((x) => c.source_url && c.source_url.includes(x.site) && x.site !== 'gov.br'); if (o2) c.source = o2.name } }
   health.push(...cfg.official.map((o) => { const n = pool.filter((c) => c.source === o.name).length; return { id: 'off-' + o.site, name: o.name, url: 'https://' + o.site, kind: o.kind, status: n ? 'ok' : 'sem itens recentes', items: n } }))
   const cands = [...pool]
@@ -123,6 +146,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   writeFileSync(f, JSON.stringify({ generated_at: prev.generated_at, news_generated_at: r.audit.generated_at, entities: [...prev.entities.filter((e) => e.type !== 'noticia'), ...r.items] }))
   writeFileSync('public/data/news-audit.json', JSON.stringify(r.audit))
   const hf = 'public/data/health.json'
-  if (existsSync(hf)) { const h = JSON.parse(readFileSync(hf, 'utf8')); const ids = new Set(r.health.map((x) => x.id)); h.sources = [...h.sources.filter((s) => !ids.has(s.id) && !['jornal-da-regiao', 'jornal-cidade-rc'].includes(s.id)), ...r.health]; writeFileSync(hf, JSON.stringify(h)) }
+  if (existsSync(hf)) { const h = JSON.parse(readFileSync(hf, 'utf8')); const ids = new Set(r.health.map((x) => x.id)); h.sources = [...h.sources.filter((s) => !ids.has(s.id) && !String(s.id).startsWith('off-') && !['jornal-da-regiao', 'jornal-cidade-rc'].includes(s.id)), ...r.health]; writeFileSync(hf, JSON.stringify(h)) }
   console.log('kept', r.items.length, 'rejected', r.audit.rejected, JSON.stringify(r.audit.per_city))
 }

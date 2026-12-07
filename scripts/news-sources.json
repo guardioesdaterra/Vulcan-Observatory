@@ -17,13 +17,6 @@
       "kind": "prefeitura"
     },
     {
-      "id": "santarita-camara",
-      "name": "Câmara Municipal de Santa Rita de Caldas",
-      "url": "https://www.santaritadecaldas.mg.gov.br/feed/",
-      "city": "Santa Rita de Caldas",
-      "kind": "câmara"
-    },
-    {
       "id": "pocos-prefeitura",
       "name": "Prefeitura de Poços de Caldas",
       "url": "https://pocosdecaldas.mg.gov.br/feed/",
@@ -41,6 +34,26 @@
       "name": "Agência Minas",
       "url": "https://www.agenciaminas.mg.gov.br/rss",
       "kind": "governo de Minas"
+    },
+    {
+      "id": "camara-pocos",
+      "name": "Câmara Municipal de Poços de Caldas",
+      "url": "https://www.pocosdecaldas.mg.leg.br/RSS",
+      "city": "Poços de Caldas",
+      "kind": "câmara"
+    },
+    {
+      "id": "ibama-noticias",
+      "name": "Ibama",
+      "url": "https://www.gov.br/ibama/pt-br/assuntos/noticias/RSS",
+      "kind": "órgão federal"
+    },
+    {
+      "id": "santarita-camara",
+      "name": "Câmara Municipal de Santa Rita de Caldas",
+      "url": "https://www.santaritadecaldas.mg.gov.br/feed/",
+      "city": "Santa Rita de Caldas",
+      "kind": "câmara"
     }
   ],
   "queries": {
@@ -113,13 +126,6 @@
       "city": "Poços de Caldas"
     },
     {
-      "name": "Câmara Municipal de Poços de Caldas",
-      "site": "camarapocos.mg.gov.br",
-      "kind": "câmara",
-      "q": "site:camarapocos.mg.gov.br",
-      "city": "Poços de Caldas"
-    },
-    {
       "name": "Prefeitura de Caldas",
       "site": "caldas.mg.gov.br",
       "kind": "prefeitura",
@@ -168,34 +174,25 @@
       "q": "site:inb.gov.br Caldas"
     },
     {
-      "name": "ANM",
-      "site": "gov.br",
-      "kind": "agência federal",
-      "q": "site:gov.br/anm Caldas OR \"Poços de Caldas\" OR Andradas"
-    },
-    {
       "name": "Copasa",
       "site": "copasa.com.br",
       "kind": "saneamento",
       "q": "site:copasa.com.br Caldas OR Andradas OR \"Poços de Caldas\""
     },
     {
-      "name": "Ibama",
-      "site": "gov.br",
-      "kind": "órgão federal",
-      "q": "site:gov.br/ibama Caldas OR \"Poços de Caldas\" INB"
-    },
-    {
       "name": "Semad Minas",
       "site": "meioambiente.mg.gov.br",
       "kind": "governo de Minas",
       "q": "site:meioambiente.mg.gov.br \"Poços de Caldas\" OR Caldas OR Andradas"
-    },
+    }
+  ],
+  "plone": [
     {
-      "name": "IGAM",
-      "site": "igam.mg.gov.br",
-      "kind": "governo de Minas",
-      "q": "site:igam.mg.gov.br \"Poços de Caldas\" OR Caldas OR Andradas"
+      "id": "anm-noticias",
+      "name": "ANM",
+      "url": "https://www.gov.br/anm/pt-br/assuntos/noticias",
+      "kind": "agência federal",
+      "pages": 4
     }
   ]
 }
