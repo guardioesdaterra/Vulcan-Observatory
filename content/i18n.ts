@@ -1170,4 +1170,7 @@ export const EN: Record<string, string> = {
  "Entre, diga onde você mora e quais cidades frequenta. Toda semana ou todo mês, um boletim com notícias, Câmara e pedidos da população, cada item com fonte e data.": "Sign in and tell us where you live and which cities you visit. Every week or month, a bulletin with news, City Council items and population demands, each item with source and date.",
  "Entrar e montar o meu boletim": "Sign in and set up my bulletin",
  "Ver um boletim": "See a bulletin",
+ "O projeto": "The project",
+ "Saúde da coleta diária, fonte a fonte. Uma fonte que falha não derruba as outras; o erro fica visível aqui até voltar.": "The health of the daily collection, source by source. One failing source does not bring the others down; the error stays visible here until it recovers.",
+ "O Vulcan Observatory reúne informação pública do Planalto Alcalino: Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiúra de Minas.": "The Vulcan Observatory gathers public information about the Alkaline Plateau: Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista and Ibitiúra de Minas.",
 }

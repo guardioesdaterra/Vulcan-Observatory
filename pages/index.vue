@@ -450,6 +450,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .city-n { position:absolute; top:16px; left:18px; z-index:2 } .city-b { position:absolute; left:18px; right:18px; bottom:16px; z-index:2; display:flex; flex-direction:column; gap:.4rem } .city-b b { font-weight:400; font-size:2.2rem; line-height:1 }
 .mapsec { padding-block:0 }
 .ms-split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,4vw,4rem); align-items:center; min-height:100svh; padding-block:clamp(5rem,9vh,7rem) clamp(2rem,5vh,4rem) }
+@media (max-width:800px) { .ms-split { padding-block:3rem 2rem } }
 .ms-text { display:flex; flex-direction:column; gap:1.2rem; max-width:34rem }
 .ms-text .ms-h { margin:0; font-size:clamp(2.6rem,5vw,5rem) }
 .ms-lede { font:400 clamp(1.1rem,1.6vw,1.4rem)/1.3 var(--serif); margin:0 }

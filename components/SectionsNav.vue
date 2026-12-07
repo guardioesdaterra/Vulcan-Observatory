@@ -149,4 +149,5 @@ onMounted(() => { setTimeout(() => { scan(); measure() }, 1500); setTimeout(() =
 @media (max-width:800px) { .sn-dock { bottom:calc(var(--dock-h) + 2px) } .sn-sheet { bottom:calc(var(--dock-h) + 62px); max-height:calc(100dvh - var(--dock-h) - 62px - 90px) } }
 /* Where the floating Contribute button is present it owns the bottom row; arrow and pill stack above it, never over it */
 @media (max-width:800px) { html:has(.fab) .sn-dock { bottom:calc(var(--dock-h) + 66px) } html:has(.fab) .sn-sheet { bottom:calc(var(--dock-h) + 126px); max-height:calc(100dvh - var(--dock-h) - 126px - 90px) } }
+@media (max-width:640px) { .sn-fab span { display:none } .sn-fab { padding:0 1rem } }
 </style>

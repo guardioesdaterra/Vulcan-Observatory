@@ -108,7 +108,8 @@ html.cur-foot .cur { mix-blend-mode:normal; color:#0e0e0c } html.cur-foot .cur-d
 .fs-row.fs-pg { padding-left:0; padding-right:0 }
 
 html.has-dock { --dock-h:calc(80px + env(safe-area-inset-bottom)) }
-html.has-dock body { padding-bottom:var(--dock-h) }
+html.has-dock body { padding-bottom:calc(var(--dock-h) + 84px) }
+html:has(.fab):not(.has-dock) body { padding-bottom:110px }
 
 .fs-row.fs-r .fs { left:calc(var(--o, 0vw) * -1) } .fs-row.fs-l .fs { left:var(--o, 0vw) }
 .fs-row.fs-hero .fs, .fs-row.fs-foot .fs { left:0 }
@@ -187,3 +188,5 @@ body::before { content:''; position:fixed; inset:-10vmax; z-index:-1; pointer-ev
 @media (max-width:480px) { .vh .vh-logo .vh-wm { display:none !important } .vh-logo { padding:0 .8rem } }
 :where(a, button, summary, [tabindex]):focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:4px }
 select:focus-visible, input:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
+
+main h2 { text-wrap:balance }
