@@ -64,6 +64,10 @@
         </ul>
       </section>
 
+      <EntityComment target-type="person" :target-id="person.id" :name="person.display_name" />
+
+      <EntityInbox v-if="canEdit" class="ps-inbox" target-type="person" :target-id="person.id" />
+
       <section class="ps-edit">
         <template v-if="canEdit">
           <p class="mono mut small">{{ t('Esta página é sua (ou você é admin). Monte-a no editor visual: textos, imagens, formas e blocos HTML/JS sempre isolados em sandbox.') }}</p>
@@ -176,6 +180,7 @@ main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem); 
 .ed-msg { margin: 0; padding: .4rem 1.2rem; color: var(--lava) }
 .ed-body { flex: 1; min-height: 0; overflow: auto }
 .ed-pub { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; padding: .9rem 1.2rem; border-top: 1px solid var(--hair) } .ed-pub p { margin: 0 }
+.ps-inbox { border-top: 1px solid var(--hair); padding-top: 1.4rem; margin-bottom: 2rem }
 .ps-cv { border-top: 1px solid var(--hair); padding-top: 1.6rem; margin-bottom: 2.2rem }
 .ps-cv-top { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; margin-bottom: 1rem }
 .ps-cv-top h2 { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
