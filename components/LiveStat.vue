@@ -1,32 +1,14 @@
 <template>
-  <component :is="to ? 'a' : 'span'" :href="to" class="lst mono" :aria-label="`${shown} ${label}`">
+  <component :is="to ? 'a' : 'span'" :href="to" class="lst mono" :aria-label="`${value} ${label}`">
     <i class="lst-dot" :class="{ off: stale }" aria-hidden="true" />
-    <b class="lst-n">{{ shown }}</b>
+    <b class="lst-n"><VoNum :value="value" /></b>
     <span class="lst-l">{{ label }}</span>
   </component>
 </template>
 
 <script setup lang="ts">
-// Inline live counter chip: tweens to the latest value when the data changes (first time when it scrolls into view).
-const props = defineProps<{ value: number; label: string; to?: string; stale?: boolean }>()
-const shown = ref(0), seen = ref(false)
-const reduce = import.meta.client && matchMedia('(prefers-reduced-motion: reduce)').matches
-let raf = 0
-function tween(to: number) {
-  const from = shown.value
-  if (reduce || from === to) { shown.value = to; return }
-  const t0 = performance.now(), d = from === 0 ? 1400 : 700
-  const step = (n: number) => { const p = Math.min(1, (n - t0) / d); shown.value = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) raf = requestAnimationFrame(step) }
-  cancelAnimationFrame(raf); raf = requestAnimationFrame(step)
-}
-watch(() => props.value, (v) => { if (seen.value) tween(v) })
-onMounted(() => {
-  const root = getCurrentInstance()?.proxy?.$el as HTMLElement
-  if (!root || !('IntersectionObserver' in window)) { seen.value = true; tween(props.value); return }
-  const io = new IntersectionObserver((es) => { if (es[0]?.isIntersecting) { seen.value = true; tween(props.value); io.disconnect() } }, { threshold: 0.4 })
-  io.observe(root)
-  onBeforeUnmount(() => { io.disconnect(); cancelAnimationFrame(raf) })
-})
+// Inline live stat chip; the number counts up via the shared VoNum engine.
+defineProps<{ value: number; label: string; to?: string; stale?: boolean }>()
 </script>
 
 <style scoped>

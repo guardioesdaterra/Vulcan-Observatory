@@ -1,10 +1,10 @@
 <template>
   <div class="rd">
-    <div v-if="d" ref="statsEl" class="rd-stats">
-      <div class="rd-s"><b class="display"><VoCounter :value="seen ? d.total : 0" :locale="loc" :duration="1.1" :stagger="0.06" /></b><span class="mono">{{ t('processos minerários no recorte') }}</span></div>
-      <div class="rd-s"><b class="display"><VoCounter :value="seen ? d.phase.lavra : 0" :locale="loc" :duration="1.1" :stagger="0.06" /></b><span class="mono">{{ t('com concessão de lavra') }}</span></div>
-      <div class="rd-s"><b class="display"><VoCounter :value="seen ? d.phase.pesquisa : 0" :locale="loc" :duration="1.1" :stagger="0.06" /></b><span class="mono">{{ t('em fase de pesquisa') }}</span></div>
-      <div class="rd-s hot"><b class="display"><VoCounter :value="seen ? d.ree : 0" :locale="loc" :duration="1.1" :stagger="0.06" /></b><span class="mono">{{ t('com terras raras ou associadas') }}</span></div>
+    <div v-if="d" class="rd-stats">
+      <div class="rd-s"><b class="display"><VoNum :value="d.total" :locale="loc" :duration="1.1" /></b><span class="mono">{{ t('processos minerários no recorte') }}</span></div>
+      <div class="rd-s"><b class="display"><VoNum :value="d.phase.lavra" :locale="loc" :duration="1.1" /></b><span class="mono">{{ t('com concessão de lavra') }}</span></div>
+      <div class="rd-s"><b class="display"><VoNum :value="d.phase.pesquisa" :locale="loc" :duration="1.1" /></b><span class="mono">{{ t('em fase de pesquisa') }}</span></div>
+      <div class="rd-s hot"><b class="display"><VoNum :value="d.ree" :locale="loc" :duration="1.1" /></b><span class="mono">{{ t('com terras raras ou associadas') }}</span></div>
     </div>
     <p v-if="d" class="mono rd-src">{{ t('Fonte') }}: <a :href="d.source_url" target="_blank" rel="noopener">ANM / SIGMINE</a> · {{ t('dados até') }} {{ asOf }} · {{ t('Um processo é um direito ou um pedido, não uma licença. A marcação "terras raras ou associadas" é o agrupamento usado pelo EG-Maps.') }}</p>
 
@@ -76,8 +76,6 @@ const { data: d } = await useFetch<any>(`${base}data/terras-raras.json`, { serve
 const TABS = ['fase', 'municipio', 'substancia', 'titular', 'tempo'] as const
 const LBL: Record<string, string> = { fase: 'Fase', substancia: 'Substância', titular: 'Titular', tempo: 'Linha do tempo', municipio: 'Município' }
 const PH: Record<string, string> = { pedido_pesquisa: 'Pedido de pesquisa', pesquisa: 'Pesquisa', pedido_lavra: 'Pedido de lavra', lavra: 'Concessão de lavra', disponibilidade: 'Área disponível', licenciamento: 'Licenciamento e extração' }
-const seen = ref(false), statsEl = ref<HTMLElement | null>(null)
-onMounted(() => { const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { seen.value = true; io.disconnect() } }, { threshold: 0.3 }); watch(statsEl, (el) => el && io.observe(el), { immediate: true }); onBeforeUnmount(() => io.disconnect()) })
 const mun = ref<any>(null)
 const munRows = computed(() => (mun.value?.municipios ?? []).map((m: any) => ({ slug: m.slug, name: m.name, total: m.principal.total, ree: m.principal.ree })).sort((a: any, b: any) => b.total - a.total))
 const munMax = computed(() => Math.max(1, ...munRows.value.map((r: any) => r.total)))
