@@ -4,6 +4,7 @@ import { layoutsPublic, layoutsAdmin } from './layouts.mjs';
 import { handlePublic as suggestPublic, handleAdmin as suggestAdmin } from './suggestions.mjs';
 import { postsPublic, postsAdmin } from './posts.mjs';
 import { likesPublic } from './likes.mjs';
+import { prefsSession } from './prefs.mjs';
 import { coveragePublic, coverageAdmin } from './coverage.mjs';
 import { leitorPublic, leitorAdmin } from './leitor.mjs';
 import { eventsPublic, eventsAdmin } from './events.mjs';
@@ -156,7 +157,7 @@ async function route(req, env) {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, '');
   const m = req.method;
-  const mutating = m === 'POST' || m === 'DELETE' || m === 'PATCH';
+  const mutating = m === 'POST' || m === 'DELETE' || m === 'PATCH' || m === 'PUT';
   if (path === '/api/ingest/municipios' || path.startsWith('/api/municipios')) { const r = await handleMunicipios(req, env, url, path); if (r) return r; }
   if (mutating && !originOk(req, env)) return err(403, 'bad_origin');
 
@@ -215,6 +216,7 @@ async function route(req, env) {
 
   // Profile owner (claimed_by, allowlisted member) or admin: save and publish the page layout.
   { const r = await peopleSession({ req, env, path, m, json, err, readJson, sb, sbJson, sbReady, placeAudit, actor: sess.email, isAdmin: role.isAdmin }); if (r) return r; }
+  { const r = await prefsSession({ req, env, path, m, json, err, readJson, sbJson, sbReady, actor: sess.email }); if (r) return r; }
   { const r = await expansionSession({ req, env, path, m, url, json, err, readJson, sbJson, sbReady, rateLimited, actor: sess.email, isAdmin: role.isAdmin }); if (r) return r; }
   { const r = await nodesSession({ req, env, path, m, url, json, err, readJson, sbJson, sbReady, rateLimited, actor: sess.email, isAdmin: role.isAdmin }); if (r) return r; }
 
