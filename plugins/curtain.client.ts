@@ -46,6 +46,10 @@ void main(){
   float fa = pow(1. - q, 1.5);
   float a = atan(p.y, p.x) - uP*.35;
   float rs = r / (1. + q*.12), xs = rs / uRM;
+  // early-out: pixels that show nothing skip all the mandala/vine math
+  if ((xs > 1.02 || fa < .01) && rim*.85 < .05) { gl_FragColor = vec4(0.); return; }
+  vec3 c = vec3(0.); float w = 0.;
+  if (xs < 1.02 && fa > .01) {
   float xm = xs / .62, sp = .1, N = 24., sa = TAU / N;
   float aa = mod(a + sa*.5, sa) - sa*.5;
   float t = aa / (sa*.5);
@@ -71,10 +75,11 @@ void main(){
   float v1 = vine(bv, xs, rs, 1.3, 18., 0., g, px, tip1);
   float v2 = vine(bv, xs, rs, 4.0, 23., .12, g, px, tip2);
   // transparent output: colour is the weighted line colour, alpha is the line intensity (no background fill)
-  vec3 c = uLine*(ringI + petal*(1. - altAcc)*.8 + v1) + uAccent*(spokeI*.5 + petal*altAcc + v2) + uNode*(node + tip1 + tip2);
-  float w = ringI + spokeI*.5 + petal + node + v1 + v2 + tip1 + tip2;
+  c = uLine*(ringI + petal*(1. - altAcc)*.8 + v1) + uAccent*(spokeI*.5 + petal*altAcc + v2) + uNode*(node + tip1 + tip2);
+  w = ringI + spokeI*.5 + petal + node + v1 + v2 + tip1 + tip2;
+  }
   vec3 col = c / max(w, .001);
-  float al = clamp(fa*w, 0., 1.);
+  float al = clamp(fa*w*.8, 0., 1.);  // a little sparse on purpose: the page stays readable under the linework
   col = mix(col, uLine, clamp(rim*.7, 0., 1.));
   al = clamp(al + rim*.9, 0., 1.);
   float th = bayer4(fc);
@@ -86,9 +91,9 @@ export default defineNuxtPlugin((nuxtApp) => {
   const router = useRouter()
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   let cv: HTMLCanvasElement | null = null, gl: WebGLRenderingContext | null = null, U: Record<string, WebGLUniformLocation | null> = {}
-  let raf = 0, safety: ReturnType<typeof setTimeout> | undefined, playing = false, scale = 0.4
+  let raf = 0, safety: ReturnType<typeof setTimeout> | undefined, playing = false, scale = 0.4 * (matchMedia('(pointer: coarse)').matches ? 0.8 : 1)
   let CW = 0, CH = 0, origin: [number, number] = [0.5, 0.5], lastPress = 0, phase: 'idle' | 'grow' | 'hold' | 'reveal' = 'idle', pendingReveal = false
-  const GROW = 650, REVEAL = 850
+  const GROW = 675, REVEAL = 825
 
   // colours come from the site's own tokens (editorial palette, light and dark): ink for the line, the accent for details
   const rgb = (v: string): [number, number, number] => {
@@ -114,6 +119,10 @@ export default defineNuxtPlugin((nuxtApp) => {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
     const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
     for (const n of ['uRes', 'uOrigin', 'uP', 'uRM', 'uT', 'uLine', 'uAccent', 'uNode']) U[n] = gl.getUniformLocation(pr, n)
+    // warm-up draw: many drivers only compile the shader on first use, which would stall the first navigation
+    cv.width = cv.height = 2; gl.viewport(0, 0, 2, 2)
+    gl.uniform2f(U.uRes!, 2, 2); gl.uniform2f(U.uOrigin!, 1, 1); gl.uniform1f(U.uRM!, 1); gl.uniform1f(U.uP!, 0.5); gl.uniform1f(U.uT!, 0)
+    gl.drawArrays(gl.TRIANGLES, 0, 3)
     return true
   }
   function setup() {
@@ -141,18 +150,19 @@ export default defineNuxtPlugin((nuxtApp) => {
       stop(); playing = true; phase = 'grow'
       setup(); cv!.classList.add('on')
       safety = setTimeout(stop, 7000)
-      let t0 = performance.now(), last = t0, n = 0, sum = 0
+      let vt = 0, tg = 0, tr = 0, last = performance.now(), n = 0, sum = 0
       const frame = () => {
         if (!playing) return ok()
         const now = performance.now(), dt = now - last; last = now
         if (n > 1 && dt < 100) { sum += dt; if (n === 11 && sum / 10 > 22 && scale > 0.22) { scale *= 0.78; setup() } }
         n++
+        const step = Math.min(dt, 50); vt += step   // virtual clock: immune to frame hitches
         if (phase === 'grow') {
-          const g = Math.min(1, (now - t0) / GROW); draw(g, now)
-          if (g >= 1) { phase = 'hold'; ok(); if (pendingReveal) { phase = 'reveal'; t0 = now } }
-        } else if (phase === 'hold') { draw(1, now); if (pendingReveal) { phase = 'reveal'; t0 = now } }
+          tg += step; const g = Math.min(1, tg / GROW); draw(g, now)
+          if (g >= 1) { phase = 'hold'; ok(); if (pendingReveal) phase = 'reveal' }
+        } else if (phase === 'hold') { draw(1, now); if (pendingReveal) phase = 'reveal' }
         else if (phase === 'reveal') {
-          const q = Math.min(1, (now - t0) / REVEAL); draw(1 + q, now)
+          tr += step; const q = Math.min(1, tr / REVEAL); draw(1 + q, now)
           if (q >= 1) return stop()
         }
         raf = requestAnimationFrame(frame)
