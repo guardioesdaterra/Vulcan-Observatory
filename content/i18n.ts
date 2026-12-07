@@ -384,7 +384,6 @@ export const EN: Record<string, string> = {
  "Atenção, dados parados há mais de 3 dias": "Warning, data not updated for over 3 days",
  "Barragens em Caldas": "Dams in Caldas",
  "Boletim da ANM, dados até": "ANM bulletin, data up to",
- "Só o que tem fonte pública, com link e data. Nada aqui é acusação.": "Only what has a public source, with link and date. Nothing here is an accusation.",
  "Boletim da ANM, dados até 02/12/2026: BAR em Alerta, D4 e BNF em Emergência 1.": "ANM bulletin, data up to 02/12/2026: BAR at Alert, D4 and BNF at Emergency 1.",
  "Coletivos, espaços e movimentos": "Collectives, spaces and movements",
  "Contribuir em": "Contribute in",
@@ -1161,4 +1160,5 @@ export const EN: Record<string, string> = {
  "Sede do município": "Municipality seat",
  "Publicar só o que tem fonte.": "Publish only what has a source.",
  "Feito por Tupã Levi e suas ferramentas de tecnologia": "Made by Tupã Levi and their technology tools",
+ "Curtir esta cidade": "Like this city",
 }

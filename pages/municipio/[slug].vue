@@ -7,6 +7,8 @@
       <a v-for="s in sections" :key="s.id" :href="'#' + s.id" class="mono" @click.prevent="go(s.id)">{{ t(s.l) }}</a>
     </nav>
 
+    <p class="mp-like"><VoLike kind="profile" :id="'municipio:' + slug" :label="t('Curtir esta cidade')" /><span class="mono">{{ t('Curtir esta cidade') }}</span></p>
+
     <p v-if="pending" class="mono mut" role="status">{{ t('Carregando…') }}</p>
     <p v-else-if="!doc" class="mono mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
 
@@ -297,4 +299,5 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-others { display:flex; flex-wrap:wrap; gap:.5rem; margin:clamp(3rem,7vw,6rem) 0 2rem }
 .mp-others a { display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none } .mp-others a:hover { border-color:var(--acc) }
 .mp-src a { overflow-wrap: anywhere; }
+.mp-like { display:flex; align-items:center; gap:.6rem; margin:1rem 0 0; min-height:44px } .mp-like .mono { font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; opacity:.8 }
 </style>
