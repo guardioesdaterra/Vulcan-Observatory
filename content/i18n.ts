@@ -766,7 +766,7 @@ export const EN: Record<string, string> = {
  "Este perfil não existe ou ainda não foi aprovado.": "This profile does not exist or has not been approved yet.",
  "Esta página é sua (ou você é admin). Monte-a no editor visual: textos, imagens, formas e blocos HTML/JS sempre isolados em sandbox.": "This page is yours (or you are an admin). Build it in the visual editor: texts, images, shapes and HTML/JS blocks always isolated in a sandbox.",
  "Editar minha página": "Edit my page",
- "É você? Entre pelo painel com sua conta Google; quando um administrador ligar seu e-mail a este perfil, você edita a página por aqui.": "Is this you? Sign in through the panel with your Google account; once an admin links your e-mail to this profile, you can edit the page here.",
+ "É você? Entre com sua conta Google; quando um administrador ligar seu e-mail a este perfil, você edita a página por aqui.": "Is this you? Sign in through the panel with your Google account; once an admin links your e-mail to this profile, you can edit the page here.",
  "Editor visual do perfil": "Profile visual editor",
  "Página montada. Publicar substitui a versão no ar e fica registrado no histórico.": "Page built. Publishing replaces the live version and is recorded in the history.",
  "Publicar minha página": "Publish my page",

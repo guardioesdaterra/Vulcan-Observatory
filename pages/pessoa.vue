@@ -60,7 +60,7 @@
           <p class="mono mut small">{{ t('Esta página é sua (ou você é admin). Monte-a no editor visual: textos, imagens, formas e blocos HTML/JS sempre isolados em sandbox.') }}</p>
           <button type="button" class="btn" @click="editor = true">{{ t('Editar minha página') }}</button>
         </template>
-        <p v-else-if="meState === 'out'" class="mono mut small">{{ t('É você? Entre pelo painel com sua conta Google; quando um administrador ligar seu e-mail a este perfil, você edita a página por aqui.') }} <NuxtLink to="/admin" class="mono">Admin →</NuxtLink></p>
+        <p v-else-if="meState === 'out'" class="mono mut small">{{ t('É você? Entre com sua conta Google; quando um administrador ligar seu e-mail a este perfil, você edita a página por aqui.') }}</p>
       </section>
 
       <div v-if="editor" class="ed" role="dialog" aria-modal="true" :aria-label="t('Editor visual do perfil')">

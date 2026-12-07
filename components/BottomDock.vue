@@ -46,7 +46,7 @@ const move = (e: PointerEvent) => { if (Math.hypot(e.clientX - sx, e.clientY - s
 const click = (e: Event) => { if (held) { e.preventDefault(); held = false } else sub.value = '' }
 const key = (e: KeyboardEvent, to: string) => { if (e.key === 'ArrowUp' || (e.key === 'F10' && e.shiftKey)) { e.preventDefault(); openSub(to) } else if (e.key === 'Escape') sub.value = '' }
 watch(() => route.fullPath, () => (sub.value = ''))
-const show = computed(() => narrow.value && !clean(route.path).startsWith('/admin'))
+const show = computed(() => narrow.value)
 onMounted(() => {
   const mq = matchMedia('(max-width: 800px)')
   const f = () => { narrow.value = mq.matches }
