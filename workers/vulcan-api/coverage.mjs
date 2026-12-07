@@ -3,6 +3,7 @@
 // Nothing is public until approved. Abuse controls: Turnstile, honeypot, per-IP burst + hourly limits (KV, IP not stored
 // raw in the DB), pending-queue cap, strict URL host allow-list, real file-signature check, size cap.
 import { sniff } from './hero-images.mjs';
+import { coverageOpen, hasPhone } from './events.mjs';
 const BUCKET = 'vulcan-coverage', MAX_BYTES = 3145728, MAX_PENDING = 500;
 const EXT = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
 const EVENT = /^[a-z0-9-]{1,40}$/, DEFAULT_EVENT = 'evento-12-dez', UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -55,8 +56,10 @@ export async function coveragePublic(c) {
   if (b.consent !== true) return err(400, 'consent_required');
   const kind = String(b.kind || ''); if (!['photo', 'reel', 'post'].includes(kind)) return err(400, 'bad_kind');
   const event = b.event ? String(b.event) : DEFAULT_EVENT; if (!EVENT.test(event)) return err(400, 'bad_event');
+  if (!(await coverageOpen(c, event))) return err(403, 'coverage_closed');
   const author = clean(b.author, 80); if (!author) return err(400, 'author_required');
   const caption = clean(b.caption, 300) || null;
+  if (hasPhone(author) || hasPhone(caption)) return err(400, 'phone_not_allowed');
   const email = clean(b.contact_email, 120); if (email && !EMAIL.test(email)) return err(400, 'bad_email');
   const row = { event, kind, author, caption, consent: true, contact_email: email || null };
   let objPath = null;
