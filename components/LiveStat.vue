@@ -30,7 +30,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.lst { display:inline-flex; align-items:center; gap:.5rem; min-height:36px; padding:0 .9rem; border:1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius:99px; color:inherit; text-decoration:none; font-size:11px; letter-spacing:.08em; text-transform:uppercase; background:color-mix(in srgb, currentColor 5%, transparent); max-width:100% }
+.lst { display:inline-flex; align-items:center; gap:.5rem; min-height:36px; padding:0 .9rem; border:1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius:99px; color:inherit; text-decoration:none; font-size:0.8125rem; letter-spacing:.08em; text-transform:uppercase; background:color-mix(in srgb, currentColor 5%, transparent); max-width:100% }
 a.lst:hover { border-color:var(--acc); color:var(--acc) }
 .lst-n { font:400 1.35rem/1 var(--serif); letter-spacing:0; font-variant-numeric:tabular-nums; color:var(--acc-t, var(--acc)) }
 .lst-l { min-width:0 }

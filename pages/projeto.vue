@@ -51,16 +51,16 @@ useHead(() => ({ title: `${p.value?.title || t('Projeto')} · Vulcan Observatory
 
 <style>
 main.pr.pr { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem); max-width: 900px; margin: 0 auto }
-.pr-nav { margin: 0 0 1.5rem } .pr-nav a { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; display: inline-block; padding: .6rem 0 }
+.pr-nav { margin: 0 0 1.5rem } .pr-nav a { font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; display: inline-block; padding: .6rem 0 }
 .pr-h h1 { font-size: clamp(2.4rem, 8vw, 4.4rem); line-height: .98; font-weight: 400; margin: 0 0 1rem; overflow-wrap: anywhere }
 .pr-sum { font-size: 1.15rem; line-height: 1.5; margin: 0 0 1rem }
-.pr-meta { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc-t) } .pr-meta a { color: inherit }
-.pr-b { border-top: 1px solid var(--hair); margin-top: 2rem; padding-top: 1.3rem } .pr-b h2 { margin: 0 0 .9rem; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
+.pr-meta { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: 0.7812rem; letter-spacing: .1em; text-transform: uppercase; color: var(--acc-t) } .pr-meta a { color: inherit }
+.pr-b { border-top: 1px solid var(--hair); margin-top: 2rem; padding-top: 1.3rem } .pr-b h2 { margin: 0 0 .9rem; font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
 .pr-body { margin: 0 0 1rem; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere }
 .pr-b ul, .pr-b ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem }
-.pr-dl li, .pr-ct li { display: grid; gap: .2rem; padding: .8rem 1rem; border: 1px solid var(--hair); border-radius: 18px; background: var(--surface) } .pr-dl .mono, .pr-ct .mono, .pr-tl .mono { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc-t) } .pr-dl b, .pr-ct b, .pr-tl b { font-weight: 500 } .pr-ct .btn { justify-self: start; margin-top: .3rem }
+.pr-dl li, .pr-ct li { display: grid; gap: .2rem; padding: .8rem 1rem; border: 1px solid var(--hair); border-radius: 18px; background: var(--surface) } .pr-dl .mono, .pr-ct .mono, .pr-tl .mono { font-size: 0.7812rem; letter-spacing: .1em; text-transform: uppercase; color: var(--acc-t) } .pr-dl b, .pr-ct b, .pr-tl b { font-weight: 500 } .pr-ct .btn { justify-self: start; margin-top: .3rem }
 .pr-tl li { display: grid; grid-template-columns: 7rem 1fr; gap: .8rem; padding: .7rem 0; border-bottom: 1px solid var(--hair) } .pr-tl em { display: block; font-style: normal; opacity: .75 }
 @media (max-width: 520px) { .pr-tl li { grid-template-columns: 1fr; gap: .2rem } }
 .pr-ln a { display: inline-block; padding: .35rem 0; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere }
-.pr-gl { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)) !important } .pr-gl li { display: grid; gap: .3rem } .pr-gl img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; background: var(--surface) } .pr-gl .mono { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .7 }
+.pr-gl { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)) !important } .pr-gl li { display: grid; gap: .3rem } .pr-gl img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; background: var(--surface) } .pr-gl .mono { font-size: 0.7812rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7 }
 </style>

@@ -73,19 +73,19 @@ useHead(() => ({ title: person.value ? `${t('Currículo')} ${person.value.displa
 
 <style scoped>
 main.cv { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem); max-width: 860px; margin: 0 auto }
-.cv-nav { margin-bottom: 1.6rem } .cv-nav a { color: inherit; text-decoration: none; opacity: .75; font-size: 12px; letter-spacing: .1em; text-transform: uppercase }
+.cv-nav { margin-bottom: 1.6rem } .cv-nav a { color: inherit; text-decoration: none; opacity: .75; font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase }
 .cv-tools { display: grid; gap: .9rem; justify-items: start; margin-bottom: 2rem }
 .cv-f { display: flex; flex-wrap: wrap; gap: .5rem }
 .cv-sheet { background: var(--surface); border: 1px solid var(--hair); border-radius: 22px; padding: clamp(1.4rem, 5vw, 3rem) }
 .cv-h { border-bottom: 2px solid var(--ink); padding-bottom: 1.2rem; margin-bottom: 1.4rem }
 .cv-h h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: .95; margin: 0 0 .7rem }
-.cv-meta { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .6rem } .cv-meta span:first-child { color: var(--acc-t) }
-.cv-area { margin: .2rem 0 .6rem; font-size: 11px; letter-spacing: .1em; text-transform: uppercase }
+.cv-meta { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .6rem } .cv-meta span:first-child { color: var(--acc-t) }
+.cv-area { margin: .2rem 0 .6rem; font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase }
 .cv-bio { line-height: 1.55; max-width: 62ch; margin: .4rem 0 0 }
 .cv-g { margin-bottom: 1.6rem; break-inside: avoid-page } .cv-g h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 400; margin: 0 0 .4rem }
 .cv-g ul { list-style: none; margin: 0; padding: 0 } .cv-g li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--hair); break-inside: avoid }
-.cv-g li p { margin: .25rem 0 0; line-height: 1.5 } .cv-p { font-size: 11px; letter-spacing: .06em; opacity: .75; padding-top: .2rem } .cv-s { display: block; margin-top: .3rem; overflow-wrap: anywhere }
-.cv-foot { margin-top: 1.6rem; padding-top: .8rem; border-top: 1px solid var(--hair); font-size: 10px; letter-spacing: .08em; opacity: .65; text-transform: uppercase; line-height: 1.6 }
+.cv-g li p { margin: .25rem 0 0; line-height: 1.5 } .cv-p { font-size: 0.8125rem; letter-spacing: .06em; opacity: .75; padding-top: .2rem } .cv-s { display: block; margin-top: .3rem; overflow-wrap: anywhere }
+.cv-foot { margin-top: 1.6rem; padding-top: .8rem; border-top: 1px solid var(--hair); font-size: 0.7812rem; letter-spacing: .08em; opacity: .65; text-transform: uppercase; line-height: 1.6 }
 @media (max-width: 640px) { .cv-g li { grid-template-columns: 1fr; gap: .15rem } }
 </style>
 

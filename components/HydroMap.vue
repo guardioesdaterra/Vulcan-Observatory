@@ -171,10 +171,10 @@ function locPath(g: any): string {
 .hm-spring { fill: var(--acc) }
 .hm-spring-osm { fill: var(--bg); stroke: var(--acc); stroke-width: 1.2 }
 .hm-bound { fill: none; stroke: var(--ink); stroke-width: 1.6 }
-.hm-lbl { font-size: 11px; fill: var(--mut); font-family: var(--mono, monospace) }
-.hm-lbl-basin { font-size: 12px; fill: var(--ink); font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 3px }
-.hm-lbl-river { font-size: 10.5px; fill: var(--acc-t); font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 3px }
-.hm-lbl-spring { font-size: 10px; fill: var(--ink) }
+.hm-lbl { font-size: 0.8125rem; fill: var(--mut); font-family: var(--mono, monospace) }
+.hm-lbl-basin { font-size: 0.8125rem; fill: var(--ink); font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 3px }
+.hm-lbl-river { font-size: 0.7812rem; fill: var(--acc-t); font-style: italic; paint-order: stroke; stroke: var(--surface); stroke-width: 3px }
+.hm-lbl-spring { font-size: 0.7812rem; fill: var(--ink) }
 .hm-loc-bg { fill: var(--bg); stroke: var(--hair) }
 .hm-loc-city { fill: color-mix(in srgb, var(--ink) 8%, transparent); stroke: var(--hair); stroke-width: .7 }
 .hm-loc-city.me { fill: color-mix(in srgb, var(--acc) 45%, transparent); stroke: var(--acc) }

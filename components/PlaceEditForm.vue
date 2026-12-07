@@ -65,10 +65,10 @@ const body = () => ({ place_id: props.place.id, kind: 'fields', changes: changes
 .pe { display:grid; gap:1.4rem }
 .pe-f { display:grid; gap:1rem }
 .two { display:grid; grid-template-columns:1fr 1fr; gap:.8rem } @media (max-width:560px) { .two { grid-template-columns:1fr } }
-.fld { display:grid; gap:.4rem } .fld .mono { font-size:11px; text-transform:uppercase; letter-spacing:.08em; display:flex; justify-content:space-between } .fld em { font-style:normal; opacity:.6 }
+.fld { display:grid; gap:.4rem } .fld .mono { font-size:0.8125rem; text-transform:uppercase; letter-spacing:.08em; display:flex; justify-content:space-between } .fld em { font-style:normal; opacity:.6 }
 .fld input, .fld select, .fld textarea { width:100%; box-sizing:border-box; font:inherit; color:var(--ink); background:var(--bg); border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent); border-radius:16px; padding:.75rem 1rem; min-height:44px }
 .fld input:focus, .fld select:focus, .fld textarea:focus { outline:0; border-color:var(--acc); box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent) }
-.sub { margin:.6rem 0 0; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc-t) }
-.sum { border:1px solid var(--hair); border-radius:20px; padding:1rem; background:var(--surface) } .sum ul { list-style:none; margin:.6rem 0 0; padding:0; display:grid; gap:.5rem } .sum li { display:grid; gap:.15rem; font-size:14px } .sum s { color:var(--mut); overflow-wrap:anywhere } .sum li span { overflow-wrap:anywhere }
-.mut { color:var(--mut) } .small { font-size:12px }
+.sub { margin:.6rem 0 0; font-size:0.8125rem; letter-spacing:.12em; text-transform:uppercase; color:var(--acc-t) }
+.sum { border:1px solid var(--hair); border-radius:20px; padding:1rem; background:var(--surface) } .sum ul { list-style:none; margin:.6rem 0 0; padding:0; display:grid; gap:.5rem } .sum li { display:grid; gap:.15rem; font-size:0.875rem } .sum s { color:var(--mut); overflow-wrap:anywhere } .sum li span { overflow-wrap:anywhere }
+.mut { color:var(--mut) } .small { font-size:0.8125rem }
 </style>

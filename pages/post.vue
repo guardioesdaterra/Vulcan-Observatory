@@ -63,7 +63,7 @@ useHead(() => ({ title: post.value ? `${postTitle(post.value, en.value)} · Vulc
 main.post { padding-top: clamp(7rem, 14vw, 10rem) }
 .pnav { margin-bottom: 2rem } .pnav a { color: inherit; text-decoration: none; opacity: .75 } .pnav a:hover { opacity: 1 }
 .particle { max-width: 760px; margin: 0 auto; display: grid; gap: clamp(1.4rem, 3.5vw, 2.4rem); padding-bottom: 4rem }
-.pdate { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t); margin: 0 0 .8rem }
+.pdate { font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t); margin: 0 0 .8rem }
 .phead { position: relative }
 .phead .mandala { position: absolute; top: -1rem; right: 0; width: clamp(120px, 18vw, 220px); opacity: .1; color: var(--acc-t, #d03608); pointer-events: none }
 .ink { border: 0; height: 1px; margin: 1.4rem 0 0; background: linear-gradient(90deg, currentColor, transparent 70%); opacity: .35 }
@@ -73,12 +73,12 @@ main.post { padding-top: clamp(7rem, 14vw, 10rem) }
 .pcover { margin: 0 } .pcover img { width: 100%; height: auto; border-radius: var(--r); display: block }
 .pgal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 }
 .pgal figure { margin: 0 } .pgal img { width: 100%; height: auto; border-radius: var(--r); display: block }
-.pgal figcaption { margin-top: .4rem; font-size: 10px; opacity: .65 } .pgal figcaption a { color: inherit; text-decoration: underline }
+.pgal figcaption { margin-top: .4rem; font-size: 0.7812rem; opacity: .65 } .pgal figcaption a { color: inherit; text-decoration: underline }
 @media (max-width: 640px) { .pgal { grid-template-columns: repeat(2, 1fr); gap: .6rem } }
 .pvideo { display: grid; justify-items: center } .pvideo video { width: auto; max-width: 100%; max-height: 78vh; border-radius: var(--r); display: block; background: #000 }
-.pcover figcaption { margin-top: .5rem; font-size: 11px; opacity: .65 }
+.pcover figcaption { margin-top: .5rem; font-size: 0.8125rem; opacity: .65 }
 .ptext p { line-height: 1.65; font-size: 1.05rem; margin: 0 0 1.1rem }
-.psrc h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 .6rem }
+.psrc h2 { font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 .6rem }
 .psrc ul { margin: 0; padding-left: 1.1rem; line-height: 1.7 } .psrc a { color: inherit }
-.ptags { display: flex; flex-wrap: wrap; gap: .5rem; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin: 0 }
+.ptags { display: flex; flex-wrap: wrap; gap: .5rem; font-size: 0.7812rem; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin: 0 }
 </style>

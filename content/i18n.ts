@@ -991,4 +991,8 @@ export const EN: Record<string, string> = {
  "Esta pessoa ainda não tem projetos publicados.": "This person has no published projects yet.",
  "Ler mais": "Read more",
  "Ler menos": "Read less",
+ "Tamanho do texto": "Text size",
+ "Diminuir texto": "Smaller text",
+ "Aumentar texto": "Larger text",
+ "Tamanho padrão do texto": "Reset text size",
 }

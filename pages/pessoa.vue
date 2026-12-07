@@ -160,14 +160,14 @@ main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) calc(clamp(6rem, 10vw, 7r
 .ps-photo { width: clamp(120px, 24vw, 220px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--dk-hair); display: block }
 .ps-photo img { width: 100%; height: 100%; object-fit: cover; display: block }
 .ps-id h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: .95; margin: 0 0 .8rem }
-.ps-meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin: 0 0 1rem }
+.ps-meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin: 0 0 1rem }
 .ps-meta .role { color: var(--acc-t) }
 .ps-bio { line-height: 1.6; max-width: 60ch; margin: 0 } .ps-bio.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden }
-.ps-more { margin-top: .3rem; min-height: 44px; padding: 0 .2rem; background: none; border: 0; color: var(--acc-t); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+.ps-more { margin-top: .3rem; min-height: 44px; padding: 0 .2rem; background: none; border: 0; color: var(--acc-t); font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
 .ps-links { display: flex; flex-wrap: wrap; gap: 1rem }
-.ps-projects { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .45rem; max-width: 60ch } .ps-projects b { font-weight: 500 } .ps-projects a { margin-left: .5rem } .ps-links a { color: inherit; font-size: 11px; letter-spacing: .08em; text-transform: uppercase }
+.ps-projects { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .45rem; max-width: 60ch } .ps-projects b { font-weight: 500 } .ps-projects a { margin-left: .5rem } .ps-links a { color: inherit; font-size: 0.8125rem; letter-spacing: .08em; text-transform: uppercase }
 .ps-stage { position: relative; aspect-ratio: 16/9; border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; margin-bottom: 2rem; background: #0b0a08 }
-.ps-src h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 .6rem }
+.ps-src h2 { font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 .6rem }
 .ps-src ul { margin: 0 0 2rem; padding-left: 1.1rem; line-height: 1.7 } .ps-src a { color: inherit }
 .ps-edit { border-top: 1px solid var(--hair); padding-top: 1.4rem; display: grid; gap: .8rem; justify-items: start; padding-bottom: 4rem }
 .ed { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column }
@@ -178,11 +178,11 @@ main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) calc(clamp(6rem, 10vw, 7r
 .ps-inbox { border-top: 1px solid var(--hair); padding-top: 1.4rem; margin-bottom: 2rem }
 .ps-cv { border-top: 1px solid var(--hair); padding-top: 1.6rem; margin-bottom: 2.2rem }
 .ps-cv-top { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; margin-bottom: 1rem }
-.ps-cv-top h2 { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
+.ps-cv-top h2 { margin: 0; font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
 .ps-cv-f { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem }
 .ps-cv-g { margin-bottom: 1.6rem } .ps-cv-g h3 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 .5rem; font-weight: 400 }
 .ps-cv-g ul { list-style: none; margin: 0; padding: 0; display: grid } .ps-cv-g li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--hair) }
-.ps-cv-g li p { margin: .3rem 0 0; line-height: 1.55; max-width: 60ch } .ps-cv-p { font-size: 11px; letter-spacing: .06em; opacity: .75; padding-top: .2rem }
+.ps-cv-g li p { margin: .3rem 0 0; line-height: 1.55; max-width: 60ch } .ps-cv-p { font-size: 0.8125rem; letter-spacing: .06em; opacity: .75; padding-top: .2rem }
 .ps-cv-g a { color: var(--acc-t); margin-left: .4rem } .ps-cv-g li a.small { margin: .1rem 0 0; display: block; width: fit-content; padding: .5rem 0 }
 @media (max-width: 640px) { .ps-cv-g li { grid-template-columns: 1fr; gap: .2rem } .ps-head { grid-template-columns: 1fr } }
 </style>

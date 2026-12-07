@@ -34,16 +34,16 @@ const link = (s: string) => `${FILM_URL}?t=${s.split(':').map(Number).reduce((a,
 .film { margin: clamp(3rem,7vw,6rem) 0 2rem }
 .film-h { font-size: clamp(2rem,5vw,4rem); line-height: 1.02; margin: 0 0 1rem; max-width: 20ch }
 .film-lede { max-width: 70ch; color: var(--mut) }
-.film-src { font-size: 12px; letter-spacing: .04em; color: var(--mut) }
+.film-src { font-size: 0.8125rem; letter-spacing: .04em; color: var(--mut) }
 .film-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 2rem }
-.film-nav .chip { padding: 8px 12px; font-size: 11px; text-decoration: none }
+.film-nav .chip { padding: 8px 12px; font-size: 0.8125rem; text-decoration: none }
 .film-g { margin-top: 2.4rem; scroll-margin-top: 90px }
 .film-gt { font: 400 clamp(1.5rem,2.4vw,2.2rem)/1.1 var(--serif); margin: 0 0 1rem }
 .film-l { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem }
 .film-i { display: grid; grid-template-columns: 4.6rem 1fr; gap: 1rem; border: 1px solid var(--hair); background: var(--surface); border-radius: var(--r); padding: 1rem 1.2rem }
-.film-t { align-self: start; font-size: 13px; padding: 6px 8px; border: 1px solid currentColor; border-radius: 99px; text-align: center; text-decoration: none; color: var(--acc-t) }
+.film-t { align-self: start; font-size: 0.8125rem; padding: 6px 8px; border: 1px solid currentColor; border-radius: 99px; text-align: center; text-decoration: none; color: var(--acc-t) }
 .film-t:hover { background: var(--ink); color: var(--bg); border-color: var(--ink) }
-.film-tag { margin: 0 0 .4rem; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--mut) }
+.film-tag { margin: 0 0 .4rem; font-size: 0.7812rem; letter-spacing: .06em; text-transform: uppercase; color: var(--mut) }
 .film-x { margin: 0; max-width: 72ch }
 .film-f { margin: .5rem 0 0; font-size: .85rem; color: var(--mut) }
 .film-n { margin: .6rem 0 0; font-size: .88rem; padding: .5rem .7rem; border-left: 3px solid var(--acc-t); background: color-mix(in srgb, var(--acc) 8%, transparent) }

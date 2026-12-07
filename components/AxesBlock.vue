@@ -38,9 +38,9 @@ const groups = computed(() => {
 
 <style scoped>
 .ax { border-top: 1px solid var(--hair); padding-top: 1.4rem; margin: 2rem 0 }
-.ax-h { margin: 0 0 1rem; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
-.ax-g { margin-bottom: 1.2rem } .ax-k { margin: 0 0 .5rem; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t) }
+.ax-h { margin: 0 0 1rem; font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
+.ax-g { margin-bottom: 1.2rem } .ax-k { margin: 0 0 .5rem; font-size: 0.7812rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t) }
 .ax ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: .6rem }
-.ax li { display: grid; gap: .25rem; padding: .8rem 1rem; border: 1px solid var(--hair); border-radius: 18px; background: var(--surface) } .ax li b { font-weight: 500 } .ax .ax-sh { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; opacity: 1; line-height: 1.7 } .ax .ax-sh a { color: var(--acc-t); display: inline-block; padding: .3rem 0 }
-.ax li span { font-size: 13px; line-height: 1.45; opacity: .8 }
+.ax li { display: grid; gap: .25rem; padding: .8rem 1rem; border: 1px solid var(--hair); border-radius: 18px; background: var(--surface) } .ax li b { font-weight: 500 } .ax .ax-sh { font-size: 0.7812rem; letter-spacing: .06em; text-transform: uppercase; opacity: 1; line-height: 1.7 } .ax .ax-sh a { color: var(--acc-t); display: inline-block; padding: .3rem 0 }
+.ax li span { font-size: 0.8125rem; line-height: 1.45; opacity: .8 }
 </style>

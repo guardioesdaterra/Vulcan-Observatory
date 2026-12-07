@@ -75,12 +75,12 @@ onBeforeUnmount(() => { document.documentElement.style.overflow = '' })
 .ec-bg { position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,.55); display: grid; place-items: end center; padding: 0 }
 @media (min-width: 700px) { .ec-bg { place-items: center; padding: 1.5rem } }
 .ec { background: var(--bg); color: var(--ink); width: min(560px, 100%); max-height: 92dvh; overflow: auto; border-radius: 26px 26px 0 0; padding: 1.4rem 1.3rem calc(1.4rem + env(safe-area-inset-bottom)); outline: 0; display: grid; gap: 1rem; align-content: start } @media (min-width: 700px) { .ec { border-radius: 26px } }
-.ec-h { display: flex; justify-content: space-between; gap: 1rem; align-items: start } .ec-h h2 { margin: .2rem 0 0; font-size: 1.8rem; line-height: 1; font-weight: 400 } .ec-k { margin: 0; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t) }
-.ec-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hair); background: transparent; color: inherit; font-size: 22px; cursor: pointer; flex: none }
+.ec-h { display: flex; justify-content: space-between; gap: 1rem; align-items: start } .ec-h h2 { margin: .2rem 0 0; font-size: 1.8rem; line-height: 1; font-weight: 400 } .ec-k { margin: 0; font-size: 0.7812rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t) }
+.ec-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hair); background: transparent; color: inherit; font-size: 1.375rem; cursor: pointer; flex: none }
 .ec-p, .ec-ok { margin: 0; line-height: 1.55 } .ec-f { display: grid; gap: .9rem }
-.ec-kind { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem } .ec-kind legend { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-bottom: .4rem } .ec-kind label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px }
-.ec-l { display: grid; gap: .35rem } .ec-l span { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
-.ec-l select, .ec-l textarea { border: 1px solid var(--hair); border-radius: 16px; background: var(--surface); color: var(--ink); padding: .8rem 1rem; font: inherit; font-size: 15px; width: 100%; min-height: 44px } .ec-l textarea { resize: vertical; line-height: 1.5 }
+.ec-kind { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem } .ec-kind legend { font-size: 0.7812rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-bottom: .4rem } .ec-kind label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px }
+.ec-l { display: grid; gap: .35rem } .ec-l span { font-size: 0.7812rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
+.ec-l select, .ec-l textarea { border: 1px solid var(--hair); border-radius: 16px; background: var(--surface); color: var(--ink); padding: .8rem 1rem; font: inherit; font-size: 0.9375rem; width: 100%; min-height: 44px } .ec-l textarea { resize: vertical; line-height: 1.5 }
 .ec-n, .ec-as { margin: 0; opacity: .65 } .ec-e { margin: 0; color: var(--acc-t) }
 .ec .btn { justify-self: start } .ec .btn[disabled] { opacity: .5 }
 </style>

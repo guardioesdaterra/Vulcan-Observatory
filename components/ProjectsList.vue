@@ -30,9 +30,9 @@ watch(() => props.ownerId, load)
 
 <style scoped>
 .pj { border-top: 1px solid var(--hair); padding-top: 1.4rem; margin: 2rem 0 }
-.pj-h { margin: 0 0 1rem; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
+.pj-h { margin: 0 0 1rem; font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
 .pj ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: .7rem }
 .pj a { display: grid; gap: .4rem; padding: 1rem 1.1rem; border: 1px solid var(--hair); border-radius: 20px; background: var(--surface); color: var(--ink); text-decoration: none; height: 100%; transition: border-color .2s } .pj a:hover, .pj a:focus-visible { border-color: var(--acc); outline: 0 }
-.pj b { font-size: 1.35rem; line-height: 1.05; font-weight: 400 } .pj-s { font-size: 13.5px; line-height: 1.5; opacity: .85 }
-.pj-a { display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase } .pj-a i { font-style: normal; color: var(--acc-t) }
+.pj b { font-size: 1.35rem; line-height: 1.05; font-weight: 400 } .pj-s { font-size: 0.8438rem; line-height: 1.5; opacity: .85 }
+.pj-a { display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: 0.7812rem; letter-spacing: .08em; text-transform: uppercase } .pj-a i { font-style: normal; color: var(--acc-t) }
 </style>

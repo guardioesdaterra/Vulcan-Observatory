@@ -62,13 +62,13 @@ async function save() {
 </script>
 
 <style scoped>
-.se { margin: 1.2rem 0 0 } .se-body { display: grid; gap: .9rem; margin-top: 1rem; padding: 1.1rem; border: 2.5px solid var(--ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); background: var(--surface) } .se-body h2 { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase }
-.se-l { display: grid; gap: .4rem; font-size: 12px; letter-spacing: .04em } .se-l select { min-height: 44px; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 0 .8rem; font: inherit; font-size: 14px }
-.se-c { display: flex; align-items: center; gap: .6rem; min-height: 40px; font-size: 14px } .se-c input { width: 20px; height: 20px; accent-color: var(--acc) }
-.se-ord { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem } .se-ord li { display: flex; align-items: center; gap: .5rem } .se-ord span { flex: 1; font-size: 14px }
-.se-pick { display: flex; flex-wrap: wrap; gap: .5rem } .se-f { border: 2px solid var(--ink); border-radius: 16px; padding: .9rem; display: grid; gap: .9rem; margin: 0; min-width: 0 } .se-f legend { padding: 0 .4rem; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase }
+.se { margin: 1.2rem 0 0 } .se-body { display: grid; gap: .9rem; margin-top: 1rem; padding: 1.1rem; border: 2.5px solid var(--ink); border-radius: 20px; box-shadow: 5px 5px 0 var(--ink); background: var(--surface) } .se-body h2 { margin: 0; font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase }
+.se-l { display: grid; gap: .4rem; font-size: 0.8125rem; letter-spacing: .04em } .se-l select { min-height: 44px; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 0 .8rem; font: inherit; font-size: 0.875rem }
+.se-c { display: flex; align-items: center; gap: .6rem; min-height: 40px; font-size: 0.875rem } .se-c input { width: 20px; height: 20px; accent-color: var(--acc) }
+.se-ord { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem } .se-ord li { display: flex; align-items: center; gap: .5rem } .se-ord span { flex: 1; font-size: 0.875rem }
+.se-pick { display: flex; flex-wrap: wrap; gap: .5rem } .se-f { border: 2px solid var(--ink); border-radius: 16px; padding: .9rem; display: grid; gap: .9rem; margin: 0; min-width: 0 } .se-f legend { padding: 0 .4rem; font-size: 0.7812rem; letter-spacing: .1em; text-transform: uppercase }
 .se-th { display: flex; flex-wrap: wrap; gap: .6rem }
-.se-sw { min-height: 44px; padding: 0 1rem; border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); font: 700 12px/1 var(--mono, monospace); text-transform: uppercase; letter-spacing: .08em; cursor: pointer }
+.se-sw { min-height: 44px; padding: 0 1rem; border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); font: 700 0.8125rem/1 var(--mono, monospace); text-transform: uppercase; letter-spacing: .08em; cursor: pointer }
 .se-sw.on { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); outline: 3px solid var(--acc); outline-offset: 2px }
 [data-th="paper"] { background: #f4efe6; color: #14120f } [data-th="sand"] { background: #e6dfd0; color: #14120f } [data-th="bone"] { background: #d8d0bf; color: #14120f } [data-th="ink"] { background: #14120f; color: #f4efe6 } [data-th="umber"] { background: #2e2820; color: #f4efe6 }
 </style>

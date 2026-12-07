@@ -14,6 +14,7 @@
           <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
           <button type="button" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
         </div>
+        <FontScale class="vh-fs" />
         <button type="button" class="vh-ic" :aria-label="isDark ? t('Tema claro') : t('Tema escuro')" :title="isDark ? t('Tema claro') : t('Tema escuro')" @click="choice = isDark ? 'light' : 'dark'">
           <svg v-if="isDark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" /></svg>
           <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
@@ -31,6 +32,7 @@
           <button type="button" :tabindex="open ? 0 : -1" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
           <button type="button" :tabindex="open ? 0 : -1" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
         </div>
+        <FontScale :tab="open ? 0 : -1" />
       </div>
     </div>
   </header>
@@ -79,18 +81,18 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 .vh-bar { max-width:1320px; margin-inline:auto; height:56px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; padding:0 8px 0 18px; border-radius:99px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s, box-shadow .35s, color .35s }
 .vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
 .vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
-.vh-logo { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; white-space:nowrap; font:600 12px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase }
+.vh-logo { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; white-space:nowrap; font:600 13px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase }
 .vh-v { flex:none; display:block; transition:transform .3s } .vh-v .lava { stroke:var(--acc) } .vh-logo:hover .vh-v { transform:translateY(-2px) }
 .vh-nav { display:flex; justify-content:center; gap:.2rem; min-width:0 }
-.vh-nav a { position:relative; display:inline-flex; align-items:center; min-height:36px; padding:0 .95rem; border-radius:99px; white-space:nowrap; font:500 11.5px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; opacity:.86; transition:background .25s, color .25s, opacity .25s }
+.vh-nav a { position:relative; display:inline-flex; align-items:center; min-height:36px; padding:0 .95rem; border-radius:99px; white-space:nowrap; font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; opacity:.86; transition:background .25s, color .25s, opacity .25s }
 .vh-nav a:hover { opacity:1; background:color-mix(in srgb, currentColor 11%, transparent) }
 .vh-nav a[aria-current=page] { opacity:1; background:color-mix(in srgb, var(--acc) 20%, transparent); color:var(--acc-t) }
 .vh.hero .vh-nav a[aria-current=page] { color:#ffb199; background:rgba(255,75,31,.28) }
 .vh-tools { display:flex; align-items:center; gap:.45rem; white-space:nowrap }
-.vh-more { display:inline-flex; align-items:center; min-height:36px; padding:0 .9rem; border-radius:99px; border:1px solid color-mix(in srgb, currentColor 35%, transparent); font:500 11px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; transition:background .25s, color .25s, border-color .25s }
+.vh-more { display:inline-flex; align-items:center; min-height:36px; padding:0 .9rem; border-radius:99px; border:1px solid color-mix(in srgb, currentColor 35%, transparent); font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; transition:background .25s, color .25s, border-color .25s }
 .vh-more:hover { background:var(--acc); border-color:var(--acc); color:#fff }
 .vh-lang { display:inline-flex; padding:3px; border-radius:99px; background:color-mix(in srgb, currentColor 10%, transparent) }
-.vh-lang button { all:unset; box-sizing:border-box; cursor:pointer; min-width:34px; min-height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:99px; font:600 11px/1 var(--sans); letter-spacing:.08em; opacity:.75; transition:background .25s, color .25s, opacity .25s } .vh-lang button:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
+.vh-lang button { all:unset; box-sizing:border-box; cursor:pointer; min-width:34px; min-height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:99px; font:600 13px/1 var(--sans); letter-spacing:.08em; opacity:.75; transition:background .25s, color .25s, opacity .25s } .vh-lang button:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
 .vh-lang button.on { opacity:1; background:var(--acc); color:#fff }
 .vh-ic { all:unset; box-sizing:border-box; cursor:pointer; width:40px; height:40px; display:inline-grid; place-items:center; border-radius:50%; transition:background .25s } .vh-ic:hover { background:color-mix(in srgb, currentColor 12%, transparent) } .vh-ic:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
 .vh-burger { display:none } .vh-burger path { transition:transform .3s var(--ease); transform-origin:center } .vh.open .vh-burger .l1 { transform:translateY(4px) rotate(45deg) } .vh.open .vh-burger .l2 { transform:translateY(-4px) rotate(-45deg) }
@@ -100,8 +102,8 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
   .vh { padding-top:10px }
   .vh-bar { height:auto; display:flex; justify-content:space-between; background:none; border:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; padding:0; gap:.5rem }
   .vh-logo, .vh-tools { background:var(--vh-bg); border:1px solid var(--vh-br); border-radius:99px; -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s }
-  .vh-logo { padding:0 .95rem 0 .8rem; min-height:48px; min-width:0; font-size:11px; letter-spacing:.07em } .vh-v { width:20px; height:20px }
-  .vh-nav, .vh-tools > .vh-lang, .vh-tools > .vh-more { display:none }
+  .vh-logo { padding:0 .95rem 0 .8rem; min-height:48px; min-width:0; font-size:13px; letter-spacing:.07em } .vh-v { width:20px; height:20px }
+  .vh-nav, .vh-tools > .vh-lang, .vh-tools > .vh-more, .vh-tools > .vh-fs { display:none }
   .vh-tools { padding:2px; gap:0 } .vh-ic { width:44px; height:44px } .vh-burger { display:inline-grid }
   .vh-sheet { display:flex; flex-direction:column; justify-content:center; gap:2rem; position:fixed; inset:0; z-index:-1; padding:96px var(--pad) calc(40px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter:blur(26px) saturate(1.5); backdrop-filter:blur(26px) saturate(1.5); color:var(--ink); opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s; pointer-events:none }
   .vh.open .vh-sheet { opacity:1; visibility:visible; pointer-events:auto }

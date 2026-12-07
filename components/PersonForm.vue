@@ -82,10 +82,10 @@ onMounted(async () => {
 .pf { background: var(--surface); border: 2px solid var(--edge); box-shadow: calc(var(--px)*3) calc(var(--px)*3) 0 var(--shadow); padding: calc(var(--px)*6); min-width: 0; box-sizing: border-box }
 .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--px)*4) }
 .fld { display: grid; gap: calc(var(--px)*2) }
-.fld .mono { font-size: 12px; text-transform: uppercase; letter-spacing: .06em }
+.fld .mono { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .06em }
 .fld input, .fld select, .fld textarea { width: 100%; box-sizing: border-box; min-width: 0; font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--edge); padding: calc(var(--px)*3); border-radius: 0; min-height: 44px }
 .fld input:focus, .fld select:focus, .fld textarea:focus { outline: 2px solid var(--accent-2); outline-offset: 0 }
-.chk { display: flex; gap: .6rem; align-items: flex-start; font-size: 14px } .chk input { margin-top: .25rem; width: 18px; height: 18px }
+.chk { display: flex; gap: .6rem; align-items: flex-start; font-size: 0.875rem } .chk input { margin-top: .25rem; width: 18px; height: 18px }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0 }
 .warn { color: var(--acc-t) } .ok-t { color: var(--accent-2) }
 .okbox { display: grid; gap: 1rem; justify-items: start }

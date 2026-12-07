@@ -67,11 +67,11 @@ onMounted(async () => {
 
 <style scoped>
 .ss-f { display:grid; gap:1rem }
-.fld { display:grid; gap:.4rem } .fld .mono { font-size:11px; text-transform:uppercase; letter-spacing:.08em }
+.fld { display:grid; gap:.4rem } .fld .mono { font-size:0.8125rem; text-transform:uppercase; letter-spacing:.08em }
 .fld input, .fld textarea { width:100%; box-sizing:border-box; font:inherit; color:var(--ink); background:var(--bg); border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent); border-radius:16px; padding:.75rem 1rem; min-height:44px }
 .fld input:focus, .fld textarea:focus { outline:0; border-color:var(--acc); box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent) }
-.chk { display:flex; gap:.6rem; align-items:flex-start; font-size:14px } .chk input { margin-top:.25rem; width:18px; height:18px }
+.chk { display:flex; gap:.6rem; align-items:flex-start; font-size:0.875rem } .chk input { margin-top:.25rem; width:18px; height:18px }
 .hp { position:absolute; left:-9999px; width:1px; height:1px; opacity:0 }
-.warn { color:var(--lava) } .ok-t { color:var(--accent-2) } .mut { color:var(--mut) } .small { font-size:12px }
+.warn { color:var(--lava) } .ok-t { color:var(--accent-2) } .mut { color:var(--mut) } .small { font-size:0.8125rem }
 .ss-ok { display:grid; gap:1rem; justify-items:start }
 </style>

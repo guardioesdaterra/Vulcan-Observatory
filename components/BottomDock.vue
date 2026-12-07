@@ -60,7 +60,7 @@ onBeforeUnmount(() => { if (import.meta.client) document.documentElement.classLi
 
 <style>
 .dock { position:fixed; z-index:90; left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); max-width:520px; margin-inline:auto; height:62px; display:grid; grid-template-columns:repeat(5,1fr); gap:2px; padding:5px; border-radius:26px; color:var(--g-ink); background:var(--g-bg); border:1px solid var(--g-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--g-sh), inset 0 1px 0 rgba(255,255,255,.22) }
-.dk { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-width:0; border-radius:21px; text-decoration:none; color:inherit; font:500 9.5px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; opacity:.74; transition:background .25s, color .25s, opacity .25s; -webkit-tap-highlight-color:transparent }
+.dk { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-width:0; border-radius:21px; text-decoration:none; color:inherit; font:500 12.5px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; opacity:.74; transition:background .25s, color .25s, opacity .25s; -webkit-tap-highlight-color:transparent }
 .dk span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .dk:active { background:color-mix(in srgb, currentColor 12%, transparent) }
 .dk.on { opacity:1; color:var(--acc-t); background:color-mix(in srgb, var(--acc) 18%, transparent) }

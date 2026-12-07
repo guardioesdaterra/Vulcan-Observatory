@@ -51,12 +51,12 @@ useHead(() => ({ title: `${t('Posts')} · Vulcan Observatory` }))
 .lead .pthumb { aspect-ratio: 21 / 9 }
 .pthumb img, .pthumb video { width: 100%; height: 100%; object-fit: cover; display: block }
 .pbody { display: grid; gap: .55rem; min-width: 0; padding: clamp(1rem, 2.4vw, 1.6rem) }
-.pdate { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; display: flex; gap: .8rem; align-items: center }
-.pdate .hl { font-style: normal; color: #d03608; border: 1px solid currentColor; border-radius: 99px; padding: .1rem .5rem; font-size: 10px }
+.pdate { font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; opacity: .7; display: flex; gap: .8rem; align-items: center }
+.pdate .hl { font-style: normal; color: #d03608; border: 1px solid currentColor; border-radius: 99px; padding: .1rem .5rem; font-size: 0.7812rem }
 .ptitle { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.05 }
 .lead .ptitle { font-size: clamp(1.9rem, 4.4vw, 3rem) }
 .pex { opacity: .85; line-height: 1.45 }
-.ptags { display: flex; flex-wrap: wrap; gap: .45rem; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; opacity: .6 }
+.ptags { display: flex; flex-wrap: wrap; gap: .45rem; font-size: 0.7812rem; letter-spacing: .06em; text-transform: uppercase; opacity: .6 }
 .ptags span { border: 1px solid var(--hair); border-radius: 99px; padding: .15rem .55rem }
 .cta-row { margin-top: clamp(2rem, 5vw, 3rem) }
 @media (max-width: 700px) { .bento { grid-template-columns: 1fr } .m1 { width: 150px; right: -1rem } }

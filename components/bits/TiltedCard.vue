@@ -786,7 +786,7 @@ const bleed = computed(
     0 0 0 1px rgba(22, 24, 22, 0.08),
     0 8px 18px -8px rgba(0, 0, 0, 0.45);
   color: #161816;
-  font-size: 12px;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 16px;
   white-space: nowrap;

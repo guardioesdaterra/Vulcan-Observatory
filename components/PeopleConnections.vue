@@ -26,8 +26,8 @@ onMounted(async () => { try { all.value = (await $fetch<{ people: P[] }>(`${api}
 
 <style scoped>
 .pc { border-top: 1px solid var(--hair); padding-top: 1.4rem; margin: 2rem 0 }
-.pc-h { margin: 0 0 .3rem; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7 } .pc-n { margin: 0 0 1rem; font-size: 11px; opacity: .6 }
+.pc-h { margin: 0 0 .3rem; font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7 } .pc-n { margin: 0 0 1rem; font-size: 0.8125rem; opacity: .6 }
 .pc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: .6rem }
 .pc a { display: grid; gap: .25rem; padding: .8rem 1rem; border: 1px solid var(--hair); border-radius: 18px; background: var(--surface); color: var(--ink); text-decoration: none; min-height: 44px } .pc a:hover, .pc a:focus-visible { border-color: var(--acc); outline: 0 }
-.pc b { font-weight: 500 } .pc span { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--acc-t) }
+.pc b { font-weight: 500 } .pc span { font-size: 0.7812rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acc-t) }
 </style>

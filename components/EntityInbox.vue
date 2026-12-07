@@ -47,9 +47,9 @@ onMounted(load)
 </script>
 
 <style scoped>
-.ei { display: grid; gap: .8rem } .ei-top { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between } .ei-top h2 { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
+.ei { display: grid; gap: .8rem } .ei-top { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between } .ei-top h2 { margin: 0; font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
 .ei-f { display: flex; flex-wrap: wrap; gap: .4rem } .ei ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem }
 .ei li { border: 1px solid var(--hair); border-radius: 18px; padding: .9rem 1rem; background: var(--surface); display: grid; gap: .5rem } .ei li.rejected, .ei li.archived { opacity: .6 }
-.ei-m { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase } .ei-kind { color: var(--acc-t) } .ei-st { opacity: .7 }
+.ei-m { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: 0.7812rem; letter-spacing: .08em; text-transform: uppercase } .ei-kind { color: var(--acc-t) } .ei-st { opacity: .7 }
 .ei-b { margin: 0; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere } .ei-a { display: flex; flex-wrap: wrap; gap: .5rem }
 </style>

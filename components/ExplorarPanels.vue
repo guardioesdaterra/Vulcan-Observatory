@@ -246,7 +246,7 @@ onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.va
 .xp-src a { color:var(--acc-t) }
 .xp-note { font-size:.9rem; margin-bottom:.9rem }
 .xp-bars { list-style:none; margin:1.2rem 0; padding:0; display:grid; gap:.5rem }
-.xp-bars li { display:grid; grid-template-columns:minmax(7rem,12rem) 1fr 6rem; gap:1rem; align-items:center; font-size:.95rem }
+.xp-bars li { display:grid; grid-template-columns:minmax(min(100%,7rem),12rem) 1fr 6rem; gap:1rem; align-items:center; font-size:.95rem }
 .xp-bar { display:block; height:.7rem; background:var(--hair); border-radius:99px; overflow:hidden } .xp-bar i { display:block; height:100%; background:var(--acc); border-radius:99px }
 .xp-bars b { text-align:right; font-weight:600 }
 .xp-res { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:2rem; margin:1.4rem 0 }

@@ -62,20 +62,20 @@ useHead(() => ({ title: `${t('Oportunidades')} · Vulcan Observatory`, meta: [{ 
 <style scoped>
 .op-body { padding-bottom: calc(7rem + var(--dock-h, 0px)) }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem }
-.filters select { min-height: 44px; border: 1px solid var(--hair); border-radius: 99px; background: var(--surface); color: var(--ink); padding: 0 1.1rem; font: inherit; font-size: 14px; flex: 1 1 11rem; min-width: 0 }
-.btn-clear { min-height: 44px; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--hair); background: transparent; color: inherit; cursor: pointer; font-size: 11px; letter-spacing: .1em; text-transform: uppercase }
-@media (max-width: 640px) { .filters select { flex: 1 1 calc(50% - .3rem); padding: 0 .8rem; font-size: 13px } }
-.op-count { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; min-height: 1.2em; margin: 0 0 1rem }
+.filters select { min-height: 44px; border: 1px solid var(--hair); border-radius: 99px; background: var(--surface); color: var(--ink); padding: 0 1.1rem; font: inherit; font-size: 0.875rem; flex: 1 1 11rem; min-width: 0 }
+.btn-clear { min-height: 44px; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--hair); background: transparent; color: inherit; cursor: pointer; font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase }
+@media (max-width: 640px) { .filters select { flex: 1 1 calc(50% - .3rem); padding: 0 .8rem; font-size: 0.8125rem } }
+.op-count { font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; min-height: 1.2em; margin: 0 0 1rem }
 .op-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: .9rem }
 .op-card { display: grid; gap: .6rem; align-content: start; padding: 1.1rem 1.2rem; border: 1px solid var(--hair); border-radius: 22px; background: var(--surface) } .op-card.ended { opacity: .6 }
 .op-card .btn { justify-self: start }
 .op-top { display: flex; flex-wrap: wrap; gap: .4rem .7rem; align-items: center }
-.op-kind { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t) }
-.op-nv, .op-end { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .6rem; border: 1px solid currentColor; border-radius: 99px } .op-nv { color: var(--acc-t) } .op-end { opacity: .7 }
+.op-kind { font-size: 0.7812rem; letter-spacing: .12em; text-transform: uppercase; color: var(--acc-t) }
+.op-nv, .op-end { font-size: 0.7812rem; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .6rem; border: 1px solid currentColor; border-radius: 99px } .op-nv { color: var(--acc-t) } .op-end { opacity: .7 }
 .op-t { font-size: 1.5rem; line-height: 1.05; font-weight: 400; margin: 0; overflow-wrap: anywhere }
-.op-meta { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; margin: 0; opacity: .8 } .op-dl { color: var(--acc-t); opacity: 1 }
-.op-d { margin: 0; font-size: 13.5px; line-height: 1.55; opacity: .88; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden }
-.op-ar { display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; margin: 0; opacity: .7 } .op-ar i { font-style: normal }
+.op-meta { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: 0.7812rem; letter-spacing: .08em; text-transform: uppercase; margin: 0; opacity: .8 } .op-dl { color: var(--acc-t); opacity: 1 }
+.op-d { margin: 0; font-size: 0.8438rem; line-height: 1.55; opacity: .88; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden }
+.op-ar { display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: 0.7812rem; letter-spacing: .08em; text-transform: uppercase; margin: 0; opacity: .7 } .op-ar i { font-style: normal }
 .op-more { margin: 1.4rem 0 0; text-align: center }
 .op-sk { min-height: 190px; background: linear-gradient(100deg, var(--surface) 30%, color-mix(in srgb, var(--hair) 55%, var(--surface)) 50%, var(--surface) 70%); background-size: 300% 100%; animation: op-sh 1.4s linear infinite }
 @keyframes op-sh { to { background-position: -300% 0 } }

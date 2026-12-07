@@ -42,14 +42,14 @@ useHead(() => ({ title: `${t('Projetos')} · Vulcan Observatory`, meta: [{ name:
 <style scoped>
 .pjs-body { padding-bottom: calc(7rem + var(--dock-h, 0px)) }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem }
-.filters select { min-height: 44px; border: 1px solid var(--hair); border-radius: 99px; background: var(--surface); color: var(--ink); padding: 0 1.1rem; font: inherit; font-size: 14px; flex: 1 1 11rem; min-width: 0 }
-.btn-clear { min-height: 44px; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--hair); background: transparent; color: inherit; cursor: pointer; font-size: 11px; letter-spacing: .1em; text-transform: uppercase }
-@media (max-width: 640px) { .filters select { flex: 1 1 calc(50% - .3rem); padding: 0 .8rem; font-size: 13px } }
-.pjs-count { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; min-height: 1.2em; margin: 0 0 1rem }
+.filters select { min-height: 44px; border: 1px solid var(--hair); border-radius: 99px; background: var(--surface); color: var(--ink); padding: 0 1.1rem; font: inherit; font-size: 0.875rem; flex: 1 1 11rem; min-width: 0 }
+.btn-clear { min-height: 44px; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--hair); background: transparent; color: inherit; cursor: pointer; font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase }
+@media (max-width: 640px) { .filters select { flex: 1 1 calc(50% - .3rem); padding: 0 .8rem; font-size: 0.8125rem } }
+.pjs-count { font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; min-height: 1.2em; margin: 0 0 1rem }
 .pjs-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: .9rem }
 .pjs-card { display: grid; gap: .5rem; align-content: start; padding: 1.1rem 1.2rem; border: 1px solid var(--hair); border-radius: 22px; background: var(--surface); color: var(--ink); text-decoration: none; height: 100%; transition: border-color .2s } a.pjs-card:hover, a.pjs-card:focus-visible { border-color: var(--acc); outline: 0 }
-.pjs-card b { font-size: 1.5rem; line-height: 1.05; font-weight: 400; overflow-wrap: anywhere } .pjs-s { font-size: 13.5px; line-height: 1.55; opacity: .88 }
-.pjs-m { display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase } .pjs-m i { font-style: normal; color: var(--acc-t) }
+.pjs-card b { font-size: 1.5rem; line-height: 1.05; font-weight: 400; overflow-wrap: anywhere } .pjs-s { font-size: 0.8438rem; line-height: 1.55; opacity: .88 }
+.pjs-m { display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: 0.7812rem; letter-spacing: .08em; text-transform: uppercase } .pjs-m i { font-style: normal; color: var(--acc-t) }
 .pjs-sk { min-height: 150px; animation: pjs-sh 1.4s ease-in-out infinite alternate } @keyframes pjs-sh { to { opacity: .45 } }
 @media (prefers-reduced-motion: reduce) { .pjs-sk { animation: none } }
 </style>

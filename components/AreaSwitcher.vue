@@ -49,20 +49,20 @@ function projectsFor(area: string): Pj[] {
 .sw { --sw-ink: var(--ink); display: grid; gap: 1.4rem }
 [data-th="paper"] { --bg: #f4efe6; --fg: #14120f } [data-th="sand"] { --bg: #e6dfd0; --fg: #14120f } [data-th="bone"] { --bg: #d8d0bf; --fg: #14120f } [data-th="ink"] { --bg: #14120f; --fg: #f4efe6 } [data-th="umber"] { --bg: #2e2820; --fg: #f4efe6 }
 .sw-tabs { display: flex; flex-wrap: wrap; gap: .7rem .6rem; padding: 0 6px 6px 0 }
-.sw-tab { min-height: 44px; padding: 0 1.1rem; font: 700 12px/1 var(--mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; background: var(--bg); color: var(--fg); border: 2.5px solid var(--sw-ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--sw-ink); cursor: pointer; transition: transform .12s, box-shadow .12s }
+.sw-tab { min-height: 44px; padding: 0 1.1rem; font: 700 0.8125rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; background: var(--bg); color: var(--fg); border: 2.5px solid var(--sw-ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--sw-ink); cursor: pointer; transition: transform .12s, box-shadow .12s }
 .sw-tab:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--sw-ink) }
 .sw-tab.on { background: var(--fg); color: var(--bg); transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--sw-ink); outline: 0 } .sw-tab:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px }
 .sw-panel { background: var(--bg); color: var(--fg); border: 2.5px solid var(--sw-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--sw-ink); padding: 1.3rem 1.3rem 1.2rem; margin: 0 6px 6px 0; display: grid; gap: 1rem; min-width: 0 }
 .sw-ph h3 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: .95; font-weight: 400; margin: 0 } .sw-hl { margin: .6rem 0 0; font-size: 1.05rem; line-height: 1.45; font-weight: 500; max-width: 52ch }
 .sw-en { list-style: none; margin: 0; padding: 0; display: grid } .sw-en li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 2px solid currentColor }
-.sw-en li p { margin: .3rem 0 0; line-height: 1.55; max-width: 60ch } .sw-p { font-size: 11px; letter-spacing: .06em; font-weight: 700; padding-top: .2rem } .sw-org { opacity: .85; font-size: 11px }
-.sw-star { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border: 2px solid currentColor; border-radius: 99px; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase }
-.sw-src { display: block; width: fit-content; margin-top: .2rem; padding: .5rem 0; font-size: 11px; color: inherit; text-decoration: underline; text-underline-offset: 3px }
-.sw-pj { border-top: 2px solid currentColor; padding-top: .9rem } .sw-pj h4 { margin: 0 0 .7rem; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase }
+.sw-en li p { margin: .3rem 0 0; line-height: 1.55; max-width: 60ch } .sw-p { font-size: 0.8125rem; letter-spacing: .06em; font-weight: 700; padding-top: .2rem } .sw-org { opacity: .85; font-size: 0.8125rem }
+.sw-star { display: inline-block; margin-left: .5rem; padding: .1rem .5rem; border: 2px solid currentColor; border-radius: 99px; font-size: 0.7812rem; letter-spacing: .1em; text-transform: uppercase }
+.sw-src { display: block; width: fit-content; margin-top: .2rem; padding: .5rem 0; font-size: 0.8125rem; color: inherit; text-decoration: underline; text-underline-offset: 3px }
+.sw-pj { border-top: 2px solid currentColor; padding-top: .9rem } .sw-pj h4 { margin: 0 0 .7rem; font-size: 0.7812rem; letter-spacing: .12em; text-transform: uppercase }
 .sw-pj ul { list-style: none; margin: 0; padding: 0 4px 4px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .8rem }
 .sw-pj a { display: grid; gap: .3rem; height: 100%; padding: .8rem .9rem; background: var(--fg); color: var(--bg); border: 2px solid var(--fg); border-radius: 14px; box-shadow: 3px 3px 0 color-mix(in srgb, var(--fg) 45%, transparent); text-decoration: none; transition: transform .12s }
 .sw-pj a:hover, .sw-pj a:focus-visible { transform: translate(-1px, -1px); outline: 0 } .sw-pj a, .sw-pj b, .sw-pj span { color: var(--bg) }
-.sw-pj b { font-size: 1.25rem; line-height: 1.05; font-weight: 400 } .sw-pj span { font-size: 12.5px; line-height: 1.45; opacity: .9 }
+.sw-pj b { font-size: 1.25rem; line-height: 1.05; font-weight: 400 } .sw-pj span { font-size: 0.8125rem; line-height: 1.45; opacity: .9 }
 @media (max-width: 640px) { .sw-en li { grid-template-columns: 1fr; gap: .2rem } .sw-panel { padding: 1.1rem } }
 @media (prefers-reduced-motion: reduce) { .sw-tab, .sw-pj a { transition: none } }
 </style>

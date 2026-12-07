@@ -58,19 +58,19 @@ useHead(() => ({ title: `${t('Pessoas')} · Vulcan Observatory`, meta: [{ name: 
 <style scoped>
 .pp-body { padding-bottom: calc(7rem + var(--dock-h, 0px)) }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem }
-.filters input, .filters select { min-height: 44px; border: 1px solid var(--hair); border-radius: 99px; background: var(--surface); color: var(--ink); padding: 0 1.1rem; font: inherit; font-size: 14px; flex: 1 1 14rem; min-width: 0 }
-.btn-clear { min-height: 44px; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--hair); background: transparent; color: inherit; cursor: pointer; font-size: 11px; letter-spacing: .1em; text-transform: uppercase }
+.filters input, .filters select { min-height: 44px; border: 1px solid var(--hair); border-radius: 99px; background: var(--surface); color: var(--ink); padding: 0 1.1rem; font: inherit; font-size: 0.875rem; flex: 1 1 14rem; min-width: 0 }
+.btn-clear { min-height: 44px; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--hair); background: transparent; color: inherit; cursor: pointer; font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase }
 .pp-roles { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem }
 @media (max-width: 640px) { .pp-roles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); padding-bottom: .3rem } .pp-roles::-webkit-scrollbar { display: none } .pp-roles .chip { flex: none; white-space: nowrap; min-height: 44px } }
-.pp-count { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; min-height: 1.2em; margin: 0 0 1rem }
+.pp-count { font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; min-height: 1.2em; margin: 0 0 1rem }
 .pp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: .9rem }
 .pp-card { display: grid; grid-template-columns: 72px 1fr; gap: 1rem; align-items: start; padding: 1rem; border: 1px solid var(--hair); border-radius: 22px; background: var(--surface); color: var(--ink); text-decoration: none; height: 100%; transition: border-color .2s, transform .2s }
 .pp-card:hover, .pp-card:focus-visible { border-color: var(--acc); transform: translateY(-2px); outline: 0 } .pp-card:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 40%, transparent) }
 .pp-ph { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: var(--dk-hair); display: grid; place-items: center }
 .pp-ph img { width: 100%; height: 100%; object-fit: cover; display: block } .pp-ph.no { background: color-mix(in srgb, var(--acc) 22%, var(--surface)) } .pp-ph b { font: 400 1.8rem/1 var(--display, serif); color: var(--ink) }
 .pp-tx { display: grid; gap: .35rem; min-width: 0 } .pp-n { font-size: 1.5rem; line-height: 1; font-weight: 400; overflow-wrap: anywhere }
-.pp-m { display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase } .pp-m i { font-style: normal } .pp-m i:first-child { color: var(--acc-t) } .pp-m .pp-c { opacity: .7 }
-.pp-b { font-size: 13.5px; line-height: 1.5; opacity: .85 }
+.pp-m { display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: 0.7812rem; letter-spacing: .08em; text-transform: uppercase } .pp-m i { font-style: normal } .pp-m i:first-child { color: var(--acc-t) } .pp-m .pp-c { opacity: .7 }
+.pp-b { font-size: 0.8438rem; line-height: 1.5; opacity: .85 }
 .pp-sk { min-height: 112px; background: linear-gradient(100deg, var(--surface) 30%, color-mix(in srgb, var(--hair) 55%, var(--surface)) 50%, var(--surface) 70%); background-size: 300% 100%; animation: pp-sh 1.4s linear infinite }
 @keyframes pp-sh { to { background-position: -300% 0 } }
 @media (prefers-reduced-motion: reduce) { .pp-sk { animation: none } .pp-card { transition: none } }

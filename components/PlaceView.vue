@@ -106,25 +106,25 @@ const day = (s?: string) => { try { return new Date(String(s)).toLocaleDateStrin
 
 <style scoped>
 .pv { display:grid; gap:clamp(1.4rem,3vw,2.4rem); min-width:0 }
-.pv-kick { margin:0 0 .8rem; display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--acc-t) }
+.pv-kick { margin:0 0 .8rem; display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; font-size:0.8125rem; text-transform:uppercase; letter-spacing:.1em; color:var(--acc-t) }
 .pv-ok { margin-left:.6rem; padding:3px 10px; border-radius:99px; border:1px solid var(--accent-2); color:var(--accent-2); font-weight:500 }
 .pv-titlerow { display:flex; gap:1rem; align-items:flex-start; justify-content:space-between }
 .pv-title { margin:0; font-size:clamp(2.6rem,8vw,6.5rem); line-height:.95; overflow-wrap:anywhere }
 .compact .pv-title { font-size:clamp(1.8rem,3vw,2.6rem) }
 .pv-canvas { border-radius:var(--r,28px); overflow:hidden }
 .pv-s { display:grid; gap:.8rem; min-width:0 }
-.pv-h { margin:0; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); display:flex; gap:.8rem; align-items:center } .pv-h::after { content:''; flex:1; height:1px; background:var(--hair) }
+.pv-h { margin:0; font-size:0.8125rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mut); display:flex; gap:.8rem; align-items:center } .pv-h::after { content:''; flex:1; height:1px; background:var(--hair) }
 .pv-desc { margin:0; max-width:68ch; font-size:1.08rem; line-height:1.65; white-space:pre-line; overflow-wrap:anywhere }
 .pv-dl { margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr)); gap:.7rem }
 .compact .pv-dl { grid-template-columns:1fr }
 .pv-dl > div { padding:.8rem 1rem; border:1px solid var(--hair); border-radius:18px; background:var(--surface); min-width:0 }
-.pv-dl dt { font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--mut); margin-bottom:.25rem }
+.pv-dl dt { font-size:0.7812rem; text-transform:uppercase; letter-spacing:.1em; color:var(--mut); margin-bottom:.25rem }
 .pv-dl dd { margin:0; overflow-wrap:anywhere; line-height:1.4 } .pv-dl a { color:var(--acc-t) }
-.pv-dl.raw > div { padding:.5rem .8rem } .pv-dl.raw dd { font-size:13px }
+.pv-dl.raw > div { padding:.5rem .8rem } .pv-dl.raw dd { font-size:0.8125rem }
 .pv-map { width:100%; height:clamp(220px,36vw,360px); border:1px solid var(--hair); border-radius:22px; display:block; background:var(--surface) }
 .pv-src { list-style:none; margin:0; padding:0; display:grid; gap:.5rem } .pv-src li { display:flex; flex-wrap:wrap; gap:.4rem .9rem; align-items:baseline; padding:.7rem 1rem; border:1px solid var(--hair); border-radius:16px; background:var(--surface) }
 .pv-raw { border:1px solid var(--hair); border-radius:18px; padding:.7rem 1rem } .pv-raw summary { cursor:pointer } .pv-raw[open] summary { margin-bottom:.8rem }
-.mut { color:var(--mut) } .small { font-size:12px }
+.mut { color:var(--mut) } .small { font-size:0.8125rem }
 .chg { background:color-mix(in srgb,var(--acc) 20%,transparent); outline:2px solid color-mix(in srgb,var(--acc) 55%,transparent); outline-offset:2px; border-radius:6px }
 .pv-dl > div.chg { border-radius:18px; outline-offset:-2px; background:color-mix(in srgb,var(--acc) 14%,var(--surface)) }
 </style>

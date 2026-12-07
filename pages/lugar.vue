@@ -102,20 +102,20 @@ function afterLayoutSent() { /* the dialog stays open with the thank-you message
 
 <style scoped>
 main.lg { max-width:1080px; margin:0 auto; padding:clamp(7rem,14vw,9rem) var(--pad) calc(clamp(6rem,10vw,7rem) + var(--dock-h, 0px) + 1.5rem) }
-.lg-nav { display:flex; gap:1.4rem; margin-bottom:1.6rem; font-size:12px; text-transform:uppercase; letter-spacing:.1em } .lg-nav a { color:var(--mut); text-decoration:none } .lg-nav a:hover { color:var(--acc-t) }
+.lg-nav { display:flex; gap:1.4rem; margin-bottom:1.6rem; font-size:0.8125rem; text-transform:uppercase; letter-spacing:.1em } .lg-nav a { color:var(--mut); text-decoration:none } .lg-nav a:hover { color:var(--acc-t) }
 .mut { color:var(--mut) }
 .pen { flex:none; width:52px; height:52px; border-radius:50%; border:1.5px solid var(--ink); background:var(--surface); color:var(--ink); cursor:pointer; display:grid; place-items:center; transition:background .2s var(--ease), color .2s var(--ease), transform .2s var(--ease) }
 .pen:hover, .pen:focus-visible { background:var(--acc); color:#fff; border-color:var(--acc); transform:rotate(-8deg); outline:0 }
-.lg-near ul { list-style:none; margin:.8rem 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)); gap:.6rem } .near-h { margin:0; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mut) }
-.lg-near a { display:grid; gap:.2rem; padding:.8rem 1rem; border:1px solid var(--hair); border-radius:18px; background:var(--surface); text-decoration:none; color:var(--ink) } .lg-near a:hover { border-color:var(--acc) } .lg-near a span { font-size:11px; color:var(--mut); text-transform:uppercase; letter-spacing:.08em }
+.lg-near ul { list-style:none; margin:.8rem 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)); gap:.6rem } .near-h { margin:0; font-size:0.8125rem; letter-spacing:.14em; text-transform:uppercase; color:var(--mut) }
+.lg-near a { display:grid; gap:.2rem; padding:.8rem 1rem; border:1px solid var(--hair); border-radius:18px; background:var(--surface); text-decoration:none; color:var(--ink) } .lg-near a:hover { border-color:var(--acc) } .lg-near a span { font-size:0.8125rem; color:var(--mut); text-transform:uppercase; letter-spacing:.08em }
 .dlg { position:fixed; inset:0; z-index:400; display:grid; place-items:center; background:rgba(0,0,0,.55); padding:1rem; overflow:auto }
 .dlg-b { background:var(--bg); color:var(--ink); border:1px solid var(--hair); border-radius:28px; padding:clamp(1.2rem,3vw,2rem); width:min(680px,100%); max-height:92svh; overflow:auto; outline:0; display:grid; gap:1.2rem }
-.dlg-h { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start } .dlg-h h2 { margin:.2rem 0 0; font-size:clamp(1.6rem,4vw,2.2rem); line-height:1 } .kick { margin:0; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-t) }
-.x { flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--hair); background:var(--surface); color:var(--ink); font-size:22px; line-height:1; cursor:pointer }
-.seg { display:inline-flex; padding:3px; gap:2px; background:color-mix(in srgb,var(--ink) 7%,transparent); border-radius:99px; justify-self:start; flex-wrap:wrap } .seg button { font:500 11px/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; border:0; background:none; color:var(--ink); padding:10px 14px; border-radius:99px; cursor:pointer } .seg button.on { background:var(--ink); color:var(--bg) }
+.dlg-h { display:flex; justify-content:space-between; gap:1rem; align-items:flex-start } .dlg-h h2 { margin:.2rem 0 0; font-size:clamp(1.6rem,4vw,2.2rem); line-height:1 } .kick { margin:0; font-size:0.8125rem; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-t) }
+.x { flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--hair); background:var(--surface); color:var(--ink); font-size:1.375rem; line-height:1; cursor:pointer }
+.seg { display:inline-flex; padding:3px; gap:2px; background:color-mix(in srgb,var(--ink) 7%,transparent); border-radius:99px; justify-self:start; flex-wrap:wrap } .seg button { font:500 0.8125rem/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; border:0; background:none; color:var(--ink); padding:10px 14px; border-radius:99px; cursor:pointer } .seg button.on { background:var(--ink); color:var(--bg) }
 .lay-intro { display:grid; gap:1rem; justify-items:start } .lay-intro p { margin:0; line-height:1.6 }
 .ed { position:fixed; inset:0; z-index:350; background:var(--bg); overflow:auto; display:flex; flex-direction:column }
 .ed-bar { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.8rem var(--pad); border-bottom:1px solid var(--hair); background:var(--surface); position:sticky; top:0; z-index:5 } .ed-bar b { font-size:1.4rem; font-weight:400 }
 .ed-body { padding:1rem var(--pad) 3rem; max-width:1500px; width:100%; margin:0 auto; box-sizing:border-box }
-.btn.sm { padding:9px 15px; font-size:12px }
+.btn.sm { padding:9px 15px; font-size:0.8125rem }
 </style>

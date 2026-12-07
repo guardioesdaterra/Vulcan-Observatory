@@ -95,7 +95,7 @@ watch(on, (v, _p, clean) => { if (!v) return; window.addEventListener('scroll', 
 .fs-s { font-size:calc(var(--fz) * .95); color:var(--mut) }
 .fs-t { display:block } .fs-t u { text-decoration:none; font-weight:600; margin-right:.3rem }
 .fs-m { font-size:calc(var(--fz) * .82); color:var(--mut) } .fs-m a { color:inherit; text-decoration:underline }
-.fs-x { all:unset; cursor:pointer; align-self:flex-start; box-sizing:border-box; min-height:36px; padding:0 14px; display:inline-flex; align-items:center; border:1px solid var(--hair); border-radius:999px; font-size:12px; letter-spacing:.08em; text-transform:uppercase }
+.fs-x { all:unset; cursor:pointer; align-self:flex-start; box-sizing:border-box; min-height:36px; padding:0 14px; display:inline-flex; align-items:center; border:1px solid var(--hair); border-radius:999px; font-size:0.8125rem; letter-spacing:.08em; text-transform:uppercase }
 .fs-x:hover, .fs-x:focus-visible { background:var(--acc); color:#0e0e0c; outline:none }
 @media (max-width:640px) { .fs-c { grid-template-columns:1fr; gap:.7rem; padding:14px 16px } .fs-side { display:grid; grid-template-columns:auto 1fr; column-gap:.8rem; align-items:center } .fs-side > * { grid-column:2 } .fs-pic { grid-column:1; grid-row:1 / span 3; width:64px } .fs-side :deep(.fz) { grid-column:1 / -1 } }
 /* Frogs hop in place: crouch, spring up stretched, land squashed, settle, then rest. Transform only, always back to the same spot. */

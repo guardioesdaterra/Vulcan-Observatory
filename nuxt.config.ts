@@ -2,7 +2,7 @@
 const base = process.env.NUXT_APP_BASE_URL || '/Vulcan-Observatory/'
 
 // Applied before first paint: theme class (dark by default) and the "js" flag.
-const boot = `(function(){try{var t=localStorage.getItem('vo-theme');var d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);var c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d);c.add('js')}catch(e){}})()`
+const boot = `(function(){try{var t=localStorage.getItem('vo-theme');var d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);var c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d);c.add('js');var f=parseFloat(localStorage.getItem('vo-fs'));if(f>=.8&&f<=1.6)document.documentElement.style.setProperty('--fs',f);if(f>=1.25)c.add('fs-lg')}catch(e){}})()`
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-01',

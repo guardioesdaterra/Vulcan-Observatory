@@ -52,15 +52,15 @@ onMounted(async () => { all.value = await fetch(base + 'data/eg-processos.json')
 .anm-src, .anm-note { color:var(--mut); max-width:70ch; margin:.3rem 0 }
 .anm-src a { color:var(--acc-t) }
 .anm-f { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:1.4rem 0 1rem }
-.anm-b { min-height:44px; padding:0 1.1rem; border-radius:99px; border:1px solid var(--hair); background:transparent; color:var(--ink); font:600 13px var(--sans); cursor:pointer; transition:background .2s, color .2s, border-color .2s }
+.anm-b { min-height:44px; padding:0 1.1rem; border-radius:99px; border:1px solid var(--hair); background:transparent; color:var(--ink); font:600 0.8125rem var(--sans); cursor:pointer; transition:background .2s, color .2s, border-color .2s }
 .anm-b i { font-style:normal; opacity:.65; margin-left:.35rem }
 .anm-b.on { background:#d03608; border-color:#d03608; color:#fff }
-.anm-f input { flex:1 1 220px; min-height:44px; padding:0 1rem; border-radius:99px; border:1px solid var(--hair); background:var(--surface); color:var(--ink); font:inherit }
+.anm-f input { flex:1 1 min(100%,220px); min-width:0; max-width:100%; box-sizing:border-box; min-height:44px; padding:0 1rem; border-radius:99px; border:1px solid var(--hair); background:var(--surface); color:var(--ink); font:inherit }
 .anm-c, .anm-load { color:var(--mut) }
 .anm-l { list-style:none; margin:0; padding:0 }
 .anm-l li { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.6fr); gap:1rem; padding:.9rem 0; border-top:1px solid var(--hair); font-size:.95rem }
 .anm-l li div:nth-child(3) { color:var(--mut); font-size:.8rem }
-.anm-tag { margin-left:.6rem; padding:.1rem .5rem; border:1px solid var(--acc-t); border-radius:99px; color:var(--acc-t); font:600 10px var(--sans); letter-spacing:.08em; text-transform:uppercase }
+.anm-tag { margin-left:.6rem; padding:.1rem .5rem; border:1px solid var(--acc-t); border-radius:99px; color:var(--acc-t); font:600 0.7812rem var(--sans); letter-spacing:.08em; text-transform:uppercase }
 .anm-m { margin:1.5rem 0 }
 @media (max-width:800px) { .anm-l li { grid-template-columns:1fr; gap:.2rem } }
 </style>

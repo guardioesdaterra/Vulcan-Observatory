@@ -77,7 +77,7 @@ function shape(e: LayoutEl) {
 .le-fill { display:block; width:100%; height:100%; overflow:hidden } .le-fill img, .le video, .le-svg { width:100%; height:100%; display:block }
 .le-svg { object-fit:contain } .le iframe { width:100%; height:100%; border:0; background:transparent; display:block; color-scheme:normal }
 .le-shape { width:100%; position:relative; top:0 } .le-shape.s-line { top:50% }
-.le-empty { display:grid; place-items:center; width:100%; height:100%; border:1px dashed rgba(255,255,255,.55); color:rgba(255,255,255,.8); font:500 11px var(--sans); letter-spacing:.1em; text-transform:uppercase; text-align:center; padding:4px }
+.le-empty { display:grid; place-items:center; width:100%; height:100%; border:1px dashed rgba(255,255,255,.55); color:rgba(255,255,255,.8); font:500 0.8125rem var(--sans); letter-spacing:.1em; text-transform:uppercase; text-align:center; padding:4px }
 @keyframes lf { from { opacity:0 } } @keyframes lr { from { opacity:0; translate:0 24px } } @keyframes lz { from { opacity:0; scale:.9 } } @keyframes ls2 { from { opacity:0; translate:-40px 0 } }
 .an-fade { animation:lf .9s var(--ease) both } .an-rise { animation:lr .9s var(--ease) both } .an-zoom { animation:lz .9s var(--ease) both } .an-slide { animation:ls2 .9s var(--ease) both }
 @media (prefers-reduced-motion: reduce) { .an-fade, .an-rise, .an-zoom, .an-slide { animation:none } }
