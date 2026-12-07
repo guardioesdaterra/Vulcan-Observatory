@@ -853,4 +853,10 @@ export const EN: Record<string, string> = {
  "Área": "Area",
  "Nenhuma entrada de currículo aprovada ainda.": "No approved resume entries yet.",
  "Currículo montado a partir do perfil público no Observatório do Vulcão. Cada entrada traz sua fonte.": "Resume built from the public profile on the Vulcan Observatory. Each entry carries its source.",
+ "Perfis de quem faz cultura, ciência e ativismo no planalto. Só entra quem tem fonte pública ou aprovação de um editor, e cada perfil mostra de onde vem a informação.": "Profiles of the people doing culture, science and activism on the plateau. Only people with a public source or an editor's approval are listed, and each profile shows where the information comes from.",
+ "Buscar por nome ou área": "Search by name or area",
+ "perfis": "profiles",
+ "Nenhum perfil com esses filtros.": "No profiles match these filters.",
+ "Perfis de quem faz cultura, ciência e ativismo no planalto, sempre com fonte.": "Profiles of people doing culture, science and activism on the plateau, always with a source.",
+ "Ver perfis de pessoas": "See people profiles",
 }

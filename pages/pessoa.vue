@@ -1,7 +1,7 @@
 <template>
   <main class="ps">
-    <nav class="ps-nav"><NuxtLink to="/explorar" class="mono">← {{ t('Explorar') }}</NuxtLink><AddPersonBtn sm :text="t('Adicionar Pessoa')" /></nav>
-    <p v-if="state === 'loading'" class="mono mut" role="status">{{ t('Carregando…') }}</p>
+    <nav class="ps-nav"><span class="ps-back"><NuxtLink to="/pessoas" class="mono">← {{ t('Pessoas') }}</NuxtLink><NuxtLink to="/explorar" class="mono">{{ t('Explorar') }}</NuxtLink></span><AddPersonBtn sm :text="t('Adicionar Pessoa')" /></nav>
+    <p v-if="state === 'loading'" class="mono mut" role="status" aria-busy="true">{{ t('Carregando…') }}</p>
     <p v-else-if="state === 'missing'" class="mono mut" role="status">{{ t('Este perfil não existe ou ainda não foi aprovado.') }}</p>
     <p v-else-if="state === 'error'" class="mono mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
 
@@ -140,12 +140,20 @@ onMounted(async () => {
   const r = await fetchVulcanMe()
   meState.value = r.kind; if (r.kind === 'me') me.value = r.me
 })
-useHead(() => ({ title: person.value ? `${person.value.display_name} · Vulcan Observatory` : `Perfil · Vulcan Observatory` }))
+useHead(() => {
+  const p = person.value
+  if (!p) return { title: 'Perfil · Vulcan Observatory' }
+  const desc = (bio.value || [p.roles?.join(', '), p.city].filter(Boolean).join(' · ')).slice(0, 200)
+  const meta = [{ name: 'description', content: desc }, { property: 'og:title', content: `${p.display_name} · Vulcan Observatory` }, { property: 'og:description', content: desc }, { property: 'og:type', content: 'profile' }]
+  if (photoSrc.value) meta.push({ property: 'og:image', content: photoSrc.value })
+  return { title: `${p.display_name} · Vulcan Observatory`, meta }
+})
 </script>
 
 <style scoped>
 main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem); max-width: 900px; margin: 0 auto }
 .ps-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.5rem }
+.ps-back { display: flex; gap: 1.2rem; flex-wrap: wrap } .ps-back a, .ps-nav a:not(.apb) { min-height: 44px; display: inline-flex; align-items: center }
 .ps-nav a:not(.apb) { color: inherit; text-decoration: none; opacity: .75 } .ps-nav a:hover { opacity: 1 }
 .ps-head { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.2rem, 4vw, 2.4rem); align-items: start; margin-bottom: 2.5rem }
 .ps-photo { width: clamp(120px, 24vw, 220px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--dk-hair); display: block }
