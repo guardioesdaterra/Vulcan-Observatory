@@ -21,7 +21,8 @@ function parseSearch(xml, engine) {
     if (engine === 'bing') { const u = link.match(/[?&]url=([^&]+)/); if (u) link = decodeURIComponent(u[1]) }
     if (engine === 'google' && source && title.endsWith(' - ' + source)) title = title.slice(0, -(source.length + 3))
     if (!title || !link || !date || isNaN(Date.parse(date))) continue
-    out.push({ title, link, snippet: engine === 'google' ? '' : snippet, published_at: new Date(date).toISOString(), source: source || new URL(link).hostname.replace(/^www\./, ''), via: engine })
+    const source_url = (m.match(/<source[^>]*url="([^"]+)"/) ?? [])[1] ?? ''
+    out.push({ source_url, title, link, snippet: engine === 'google' ? '' : snippet, published_at: new Date(date).toISOString(), source: source || new URL(link).hostname.replace(/^www\./, ''), via: engine })
   }
   return out
 }
@@ -81,7 +82,9 @@ export async function collectNews() {
     kept.push({ id: idOf(c), type: 'noticia', name: c.title, title: c.title, url: c.link, published_at: c.published_at, city: s.primary, cities: s.cities, temas: s.themes, score: Math.round(s.score * 10) / 10, tier: d.tier, verified: false, source: { name: c.source, url: c.feed_url ?? c.link, collected_at: now, via: c.via } })
   }
   // Round 1
-  const pool = [...await gatherFeeds(health), ...await gather(cfg.queries.core, searchLog)]
+  const pool = [...await gatherFeeds(health), ...await gather(cfg.queries.core, searchLog), ...await gather(cfg.official.map((o) => o.q), searchLog)]
+  for (const c of pool) { const o = cfg.official.find((x) => c.source_url && c.source_url.includes(x.site) && x.city); if (o) { c.municipal = o.city; c.source = o.name } else { const o2 = cfg.official.find((x) => c.source_url && c.source_url.includes(x.site) && x.site !== 'gov.br'); if (o2) c.source = o2.name } }
+  health.push(...cfg.official.map((o) => { const n = pool.filter((c) => c.source === o.name).length; return { id: 'off-' + o.site, name: o.name, url: 'https://' + o.site, kind: o.kind, status: n ? 'ok' : 'sem itens recentes', items: n } }))
   const cands = [...pool]
   for (const c of cands) consider(c, false)
   // Round 2: wider queries and the looser rule, only for cities below the minimum.

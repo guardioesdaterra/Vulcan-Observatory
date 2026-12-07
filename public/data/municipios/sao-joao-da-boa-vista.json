@@ -8,7 +8,7 @@
  "generated_at": "2026-12-07T06:03:30.972Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "title": "São João da Boa Vista",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "São João da Boa Vista é um município brasileiro do estado de São Paulo. Localiza-se na região Centro-Leste do estado a uma latitude 21º58'09\" sul e a uma longitude 46º47'53\" oeste, estando a uma altitude de 767 metros. Segundo a estimativa do IBGE de 2024 sua população era de 95.762 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "qid": "Q925419",
    "url": "https://www.wikidata.org/wiki/Q925419",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "title": "São João da Boa Vista (23525944).jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9697,-46.7939"
   },
   "inat": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "place_id": 25297,
    "place": "São João da Boa Vista, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=25297&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "name": "Câmara Municipal de São João da Boa Vista",
    "site": "https://www.saojoaodaboavista.sp.leg.br/",
    "items": [
@@ -472,7 +472,7 @@
    "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "counts": {
     "espaco_cultural": 6,
     "agente_cultural": 10,
@@ -689,7 +689,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -783,7 +783,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "links": [
     {
      "status": "official: chamada pública 001/26",
@@ -802,7 +802,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-06T18:54:32.642Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "areas": [],
    "rivers": [
     {
@@ -825,8 +825,7 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298438",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
-   "stale": true
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
    "fetched_at": "2026-12-07T06:03:30.972Z",
@@ -919,7 +918,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "population": {
     "value": 92547,
     "year": 2022
@@ -941,7 +940,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "title": "História dos bens tombados",
@@ -961,7 +960,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-06T19:31:21.697Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "see": [
     {
      "name": "Espiral Amarela",
@@ -1007,7 +1006,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "kind": "guia",
@@ -1050,7 +1049,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "name": "RESERVA PARTICULAR DO PATRIMÔNIO NATURAL FAZENDA ALEGRE",
@@ -1076,7 +1075,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-06T21:31:15.055Z",
    "items": [
     {
      "title": "Boletim da Defesa Civil de São João da Boa Vista nesta quarta-feira (02/12)",
@@ -1090,6 +1089,13 @@
      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1VYmctbzBCaVFxelptOWFkN0p3V292TWJPbm5pLXQ0Vi01MTNCSWt0blBTc0d6SDY5bUJ1WWRHcW02a2xzX2pFazlsSUNOTlczMEJuU1pMdHZtU2s?oc=5",
      "source": "Jornal do Parabrisa",
      "date": "2026-11-09",
+     "collected": false
+    },
+    {
+     "title": "Córrego transborda e provoca alagamentos em São João da Boa Vista",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRHQtYTJHYWpJeU01dHJCWXc3Uk1CTldXTTFjWnZ6QmFSS01yY0dMSXlIQ0JWVnJCOF9MTU5kSHNYdHJHNEJvc3JiZ3JvTmg0eXNIUDZfS2d0RmVBXzR0OEk2UExmWnViaFdkNWVhMEswaUVxZUNMLXRMajVfLVFFOTBDQWVoMXhESkJobnFfTDk?oc=5",
+     "source": "PocosCom",
+     "date": "2026-02-24",
      "collected": false
     },
     {
@@ -1173,13 +1179,12 @@
   },
   {
    "id": "heritage",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "geopark",
    "ok": true,
-   "kept": true
+   "skipped": true
   },
   {
    "id": "osmplaces",
