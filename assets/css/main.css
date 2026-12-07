@@ -149,3 +149,6 @@ html.cur-foot .cur { mix-blend-mode:difference; color:inherit } html.cur-foot .c
 
 /* home perf: long below-the-fold sections skip style/layout/paint until they near the viewport (size is remembered once seen) */
 main.home > #biblioteca, main.home > #cidades, main.home > #news, main.home > #diretorio, main.home > #ciencia, main.home > #historia, main.home > #canais { content-visibility:auto; contain-intrinsic-size:auto 1600px }
+
+/* while the Bloom transition plays, page-level CSS loops pause so the compositor only has the canvas to do */
+html.bloom-busy *, html.bloom-busy *::before, html.bloom-busy *::after { animation-play-state:paused !important }

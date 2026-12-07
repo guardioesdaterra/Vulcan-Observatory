@@ -138,7 +138,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   }
   function stop() {
     cancelAnimationFrame(raf); clearTimeout(safety); playing = false; phase = 'idle'; pendingReveal = false
-    cv?.classList.remove('on')
+    cv?.classList.remove('on'); document.documentElement.classList.remove('bloom-busy')
     if (gl) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT) }
   }
   function draw(p: number, now: number) { if (!gl) return; gl.uniform1f(U.uP!, p); gl.uniform1f(U.uT!, now / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3) }
@@ -149,6 +149,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (reduce || !init()) return ok()
       stop(); playing = true; phase = 'grow'
       setup(); cv!.classList.add('on')
+      document.documentElement.classList.add('bloom-busy')   // CSS loops on the page (frogs, marquee, bubbles) pause while the web plays
       safety = setTimeout(stop, 7000)
       let vt = 0, tg = 0, tr = 0, last = performance.now(), n = 0, sum = 0
       const frame = () => {
@@ -176,6 +177,9 @@ export default defineNuxtPlugin((nuxtApp) => {
     const a = (e.target as Element | null)?.closest?.('a, button')
     if (!a) return
     const r = a.getBoundingClientRect()
+    // start fetching the destination's code on press, so the swap finds it ready instead of waiting after the web has grown
+    const href = (a as HTMLAnchorElement).getAttribute?.('href')
+    if (href && href.startsWith('/') && !href.startsWith('//')) preloadRouteComponents(href.split('#')[0]!).catch(() => {})
     origin = [(r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight]; lastPress = performance.now()
   }, { capture: true, passive: true })
 
@@ -189,6 +193,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.hook('page:finish', () => {
     if (!playing) return
     ;(nuxtApp as any).$lenis?.scrollTo(0, { immediate: true }); window.scrollTo(0, 0)
-    requestAnimationFrame(() => requestAnimationFrame(() => { pendingReveal = true }))
+    // the new page's mount work (hydration, observers, data parse) runs while the web is still fully grown; the reveal starts once the main thread is idle
+    const go = () => { pendingReveal = true }
+    requestAnimationFrame(() => requestAnimationFrame(() => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(go, { timeout: 450 }) : setTimeout(go, 120))))
   })
 })
