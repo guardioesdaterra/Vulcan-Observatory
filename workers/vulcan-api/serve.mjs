@@ -1,4 +1,5 @@
 import { handleApi } from './api.mjs';
+import { runBoletim } from './boletim.mjs';
 // Parse a single-range "bytes=a-b" header. Returns an R2 range option, 'invalid', or null when absent/multi-range (serve whole file).
 export function parseRange(h) {
   if (!h) return null;
@@ -21,6 +22,8 @@ async function getObject(env, k, req) {
   return o ? { o, ranged: true } : null;
 }
 export default {
+  // Cron Trigger (daily): runs the bulletin e-mail when a weekly/monthly period is open. Dry run unless BOLETIM_SEND=true.
+  async scheduled(event, env, ctx) { ctx.waitUntil(runBoletim(env).catch((e) => console.error('boletim', e.message))); },
   async fetch(req, env) {
     const u = new URL(req.url);
     if (u.pathname === '/api' || u.pathname.startsWith('/api/')) return handleApi(req, env);
