@@ -16,6 +16,10 @@ create table if not exists public.vulcan_entity_roles (
   unique (entity_type, entity_id, email)
 );
 alter table public.vulcan_entity_roles enable row level security;
+-- Grants: Supabase default privileges dao ALL a anon/authenticated em tabelas novas.
+-- RLS ja bloquearia, mas revogamos explicito: esta tabela e so do Worker (service_role).
+revoke all on public.vulcan_entity_roles from anon, authenticated;
+grant all on public.vulcan_entity_roles to service_role;
 create index if not exists vulcan_entity_roles_email_idx on public.vulcan_entity_roles (email);
 create index if not exists vulcan_entity_roles_entity_idx on public.vulcan_entity_roles (entity_type, entity_id);
 

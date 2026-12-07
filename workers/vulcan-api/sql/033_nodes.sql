@@ -22,6 +22,8 @@ create table if not exists public.vulcan_nodes (
   updated_at timestamptz not null default now()
 );
 alter table public.vulcan_nodes enable row level security;
+revoke all on public.vulcan_nodes from anon, authenticated;
+grant all on public.vulcan_nodes to service_role;
 create index if not exists vulcan_nodes_page_idx on public.vulcan_nodes (page, position);
 
 create table if not exists public.vulcan_node_drafts (
@@ -39,6 +41,8 @@ create table if not exists public.vulcan_node_drafts (
   updated_at    timestamptz not null default now()
 );
 alter table public.vulcan_node_drafts enable row level security;
+revoke all on public.vulcan_node_drafts from anon, authenticated;
+grant all on public.vulcan_node_drafts to service_role;
 create index if not exists vulcan_node_drafts_page_idx on public.vulcan_node_drafts (page);
 
 create table if not exists public.vulcan_page_snapshots (
@@ -51,6 +55,8 @@ create table if not exists public.vulcan_page_snapshots (
   created_at timestamptz not null default now()
 );
 alter table public.vulcan_page_snapshots enable row level security;
+revoke all on public.vulcan_page_snapshots from anon, authenticated;
+grant all on public.vulcan_page_snapshots to service_role;
 create index if not exists vulcan_page_snapshots_page_idx on public.vulcan_page_snapshots (page, created_at desc);
 
 -- Migracao dos blocos de 030 -> nos publicados (pagina entity:<tipo>:<id>, tema vira style.token).
@@ -62,6 +68,9 @@ on conflict (id) do nothing;
 
 drop view if exists public.vulcan_entity_blocks_public;
 alter table public.vulcan_entity_blocks rename to vulcan_entity_blocks_030;
+-- A tabela legada fica so como arquivo historico: ninguem alem do service role le.
+revoke all on public.vulcan_entity_blocks_030 from anon, authenticated;
+grant all on public.vulcan_entity_blocks_030 to service_role;
 
 -- Compatibilidade de leitura com o contrato de 030 (Worker usa service role; sem grant anon).
 create view public.vulcan_entity_blocks as
@@ -80,7 +89,14 @@ create view public.vulcan_entity_blocks_public as
   where b.visible
     and ((b.owner_type = 'person' and exists (select 1 from public.vulcan_people p where p.id = b.owner_id and p.status = 'approved'))
       or (b.owner_type = 'place' and exists (select 1 from public.vulcan_places pl where pl.id = b.owner_id and pl.status = 'approved')));
-grant select on public.vulcan_entity_blocks_public to anon, authenticated;
+-- SEGURANCA: views rodam como o dono e FURAM RLS das tabelas base. Os grants default do
+-- Supabase dariam ALL a anon/authenticated nas views novas (o deployer achou e corrigiu
+-- isso ao vivo em 07/12). A view de compatibilidade NAO pode ser lida por anon: ela expoe
+-- blocos invisiveis e de entidades nao aprovadas. So a _public e leitura publica.
+revoke all on public.vulcan_entity_blocks from anon, authenticated;
+grant select on public.vulcan_entity_blocks to service_role;
+revoke all on public.vulcan_entity_blocks_public from anon, authenticated;
+grant select on public.vulcan_entity_blocks_public to anon, authenticated, service_role;
 
 -- Publish atomico de uma pagina: snapshot do estado atual, aplica rascunhos, sobe revisao.
 create or replace function public.vulcan_publish_page(p_page text, p_actor text)
@@ -162,3 +178,5 @@ end $$;
 
 revoke all on function public.vulcan_publish_page(text, text) from public, anon, authenticated;
 revoke all on function public.vulcan_rollback_page(text, uuid, text) from public, anon, authenticated;
+grant execute on function public.vulcan_publish_page(text, text) to service_role;
+grant execute on function public.vulcan_rollback_page(text, uuid, text) to service_role;
