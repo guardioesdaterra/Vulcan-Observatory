@@ -180,3 +180,10 @@ html.fs-lg .vh-tools > .vh-more { display:none }
 html.dark { --b1:rgba(255,96,64,.36); --b2:rgba(124,92,255,.52); --b3:rgba(34,184,164,.28); --b4:rgba(220,60,170,.36) }
 body::before { content:''; position:fixed; inset:-10vmax; z-index:-1; pointer-events:none;
   background:radial-gradient(34vmax 30vmax at 6% 8%, var(--b1), transparent 72%), radial-gradient(38vmax 34vmax at 98% 22%, var(--b2), transparent 72%), radial-gradient(34vmax 30vmax at 80% 88%, var(--b3), transparent 72%), radial-gradient(36vmax 32vmax at 2% 70%, var(--b4), transparent 72%) }
+
+/* UI review: compact floating contribute button on phones (no covering of content), global keyboard focus ring, smaller header wordmark */
+.fab .fab-t { margin-left:.35em }
+@media (max-width:800px) { .fab { width:52px; height:52px; padding:0; display:grid; place-items:center; font-size:26px; line-height:1 } .fab .fab-t { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0 } }
+@media (max-width:480px) { .vh .vh-logo .vh-wm { display:none !important } .vh-logo { padding:0 .8rem } }
+:where(a, button, summary, [tabindex]):focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:4px }
+select:focus-visible, input:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
