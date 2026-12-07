@@ -14,7 +14,7 @@ const { show } = useContributeModal()
 const open = () => show(q.value)
 const router = useRouter()
 const href = computed(() => router.resolve({ path: '/contribuir', query: q.value }).href)
-const label = computed(() => `${props.text || t('Contribuir')}${props.note ? ': ' + props.note : props.city ? ': ' + props.city : ''}`)
+const label = computed(() => `${props.text || t('Contribuir')}${props.note ? ': ' + props.note : props.city ? ': ' + cityLabel(props.city) : ''}`)
 </script>
 
 <style scoped>

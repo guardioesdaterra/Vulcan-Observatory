@@ -112,7 +112,7 @@
           <a :href="CITY_PHOTOS[c]!.commons" target="_blank" rel="noopener">Wikimedia Commons</a> · <a :href="CITY_PHOTOS[c]!.wikipedia" target="_blank" rel="noopener">Wikipedia</a>
           <template v-if="CITY_PHOTOS[c]!.diagram"> · {{ t('mapa de localização: o artigo não tem foto') }}</template>
         </p>
-        <ContributeBtn class="city-c" :city="c" kind="agente_cultural" :text="t('Contribuir em') + ' ' + c" sm />
+        <ContributeBtn class="city-c" :city="c" kind="agente_cultural" :text="t('Contribuir em') + ' ' + cityLabel(c)" sm />
         </div>
       </CatRail>
       <div class="fs-row fs-l"><FaunaSil id="puma" /></div>

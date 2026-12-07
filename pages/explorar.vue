@@ -10,7 +10,7 @@
     <h2 id="dir" class="display dir-h" style="font-size:clamp(2rem,5vw,4rem);line-height:1.02;margin:0 0 1.5rem;max-width:20ch">{{ t('Diretório de notícias, pesquisas e órgãos') }}</h2>
     <div class="filters" role="search">
       <input v-model="raw" type="search" :placeholder="t('Buscar por nome')" :aria-label="t('Buscar por nome')" />
-      <select v-model="city" :aria-label="t('Todas as cidades')"><option value="">{{ t('Todas as cidades') }}</option><option v-for="c in CITIES" :key="c">{{ c }}</option></select>
+      <select v-model="city" :aria-label="t('Todas as cidades')"><option value="">{{ t('Todas as cidades') }}</option><option v-for="c in CITIES" :key="c" :value="c">{{ cityLabel(c) }}</option></select>
       <select v-model="type" :aria-label="t('Todos os tipos')"><option value="">{{ t('Todos os tipos') }}</option><option v-for="(l, k) in TYPE_LABEL" :key="k" :value="k">{{ t(l) }}</option></select>
       <button v-if="raw || city || type" type="button" class="btn-clear mono" @click="raw = ''; city = ''; type = ''">{{ t('Limpar filtros') }}</button>
       <span class="badge ok" aria-live="polite">{{ filtered.length }} {{ t('resultados') }}</span>
@@ -20,7 +20,7 @@
     <div class="grid">
       <article v-for="e in visible" :key="e.id" class="card velvet">
         <img v-if="e.cover" :src="e.cover" :alt="t('Foto de') + ' ' + e.name" class="card-cover" loading="lazy" />
-        <div class="card-badges"><span class="badge ok">{{ t(TYPE_LABEL[e.type] ?? e.type) }}</span> <span class="badge">{{ e.city }}</span></div>
+        <div class="card-badges"><span class="badge ok">{{ t(TYPE_LABEL[e.type] ?? e.type) }}</span> <span class="badge">{{ cityLabel(e.city) }}</span></div>
         <h3><NuxtLink v-if="isPlaceId(e.id)" class="dir-page" :to="{ path: '/lugar', query: { id: e.id } }">{{ e.name }}</NuxtLink><template v-else>{{ e.name }}</template></h3>
         <NuxtLink v-if="isPlaceId(e.id)" class="dir-open" :to="{ path: '/lugar', query: { id: e.id } }">{{ t('Ver página completa') }}</NuxtLink>
         <ContributeBtn :city="e.city" :kind="e.type === 'noticia' ? 'noticia' : 'agente_cultural'" :note="e.name" :text="t('Sugerir correção')" sm />

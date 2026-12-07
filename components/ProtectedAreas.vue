@@ -27,7 +27,7 @@ const ha = (n: number) => n.toLocaleString(en.value ? 'en-GB' : 'pt-BR') + ' ha'
     <div class="pa-bar" role="group" :aria-label="l('all')">
       <button v-for="s in ['all', 'registered', 'process', 'proposed', 'related']" :key="s" type="button" class="pa-chip mono" :class="[s, { on: st === s }]" :aria-pressed="st === s" @click="st = s as any">{{ l(s) }} <b>{{ count(s) }}</b></button>
       <label class="pa-sel mono">{{ l('city') }}
-        <select v-model="city"><option value="">{{ l('allc') }}</option><option v-for="c in cities" :key="c" :value="c">{{ c }}</option></select>
+        <select v-model="city"><option value="">{{ l('allc') }}</option><option v-for="c in cities" :key="c" :value="c">{{ cityLabel(c) }}</option></select>
       </label>
     </div>
     <MoreList v-if="shown.length" :key="st + city" tag="ul" class="pa-list" :n="4">

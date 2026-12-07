@@ -8,7 +8,7 @@
       <header class="pr-h">
         <h1 class="display">{{ p.title }}</h1>
         <p v-if="p.summary" class="pr-sum">{{ p.summary }}</p>
-        <p class="mono pr-meta"><span v-if="p.city">{{ p.city }}</span><span v-for="a in p.areas || []" :key="a">{{ a }}</span>
+        <p class="mono pr-meta"><span v-if="p.city">{{ cityLabel(p.city) }}</span><span v-for="a in p.areas || []" :key="a">{{ a }}</span>
           <NuxtLink v-if="p.owner_type === 'place'" :to="{ path: '/lugar', query: { id: p.owner_id } }">{{ t('Ver o lugar') }} →</NuxtLink></p>
       </header>
       <section v-for="(b, i) in p.blocks || []" :key="i" class="pr-b" :class="'t-' + b.type">

@@ -4,7 +4,7 @@
     <div class="pp-body">
       <div class="filters" role="search">
         <input v-model="raw" type="search" :placeholder="t('Buscar por nome ou área')" :aria-label="t('Buscar por nome ou área')" />
-        <select v-model="city" :aria-label="t('Todas as cidades')"><option value="">{{ t('Todas as cidades') }}</option><option v-for="c in cities" :key="c">{{ c }}</option></select>
+        <select v-model="city" :aria-label="t('Todas as cidades')"><option value="">{{ t('Todas as cidades') }}</option><option v-for="c in cities" :key="c" :value="c">{{ cityLabel(c) }}</option></select>
         <button v-if="raw || city || role" type="button" class="btn-clear mono" @click="raw = ''; city = ''; role = ''">{{ t('Limpar filtros') }}</button>
       </div>
       <div v-if="roles.length" class="pp-roles" role="group" :aria-label="t('Filtrar por área')">
@@ -21,7 +21,7 @@
             <span class="pp-ph" :class="{ no: !photo(p) }"><img v-if="photo(p)" :src="photo(p)" :alt="''" loading="lazy" decoding="async" width="96" height="96" /><b v-else aria-hidden="true">{{ initial(p) }}</b></span>
             <span class="pp-tx">
               <b class="display pp-n">{{ p.display_name }}</b>
-              <span class="mono pp-m"><i v-for="r in p.roles.slice(0, 3)" :key="r">{{ r }}</i><i v-if="p.city" class="pp-c">{{ p.city }}</i></span>
+              <span class="mono pp-m"><i v-for="r in p.roles.slice(0, 3)" :key="r">{{ r }}</i><i v-if="p.city" class="pp-c">{{ cityLabel(p.city) }}</i></span>
               <span v-if="bio(p)" class="pp-b">{{ bio(p) }}</span>
             </span>
           </NuxtLink>

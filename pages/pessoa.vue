@@ -10,7 +10,7 @@
         <span v-if="photoSrc" class="ps-photo"><img :src="photoSrc" :alt="person.display_name" /></span>
         <div class="ps-id">
           <h1 class="display">{{ person.display_name }}</h1>
-          <p class="mono ps-meta"><span v-for="r in person.roles" :key="r" class="role">{{ r }}</span><span v-if="person.city">{{ person.city }}</span></p>
+          <p class="mono ps-meta"><span v-for="r in person.roles" :key="r" class="role">{{ r }}</span><span v-if="person.city">{{ cityLabel(person.city) }}</span></p>
           <div v-if="bio" class="ps-biow"><p id="ps-bio" class="ps-bio" :class="{ clamp: longBio && !bioOpen }">{{ bio }}</p>
             <button v-if="longBio" type="button" class="ps-more mono" :aria-expanded="bioOpen" aria-controls="ps-bio" @click="bioOpen = !bioOpen">{{ bioOpen ? t('Ler menos') : t('Ler mais') }}</button></div>
           <p v-if="linkList.length" class="ps-links">

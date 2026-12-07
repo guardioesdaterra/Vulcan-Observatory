@@ -14,7 +14,7 @@
       <article class="cv-sheet" :aria-label="t('Currículo') + ' ' + person.display_name">
         <header class="cv-h">
           <h1 class="display">{{ person.display_name }}</h1>
-          <p class="mono cv-meta"><span v-for="r in person.roles" :key="r">{{ r }}</span><span v-if="person.city">{{ person.city }}</span></p>
+          <p class="mono cv-meta"><span v-for="r in person.roles" :key="r">{{ r }}</span><span v-if="person.city">{{ cityLabel(person.city) }}</span></p>
           <p v-if="area" class="cv-area mono">{{ t('Área') }}: {{ area }}</p>
           <p v-if="bio" class="cv-bio">{{ bio }}</p>
         </header>

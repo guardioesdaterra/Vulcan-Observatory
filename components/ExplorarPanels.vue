@@ -116,11 +116,11 @@
         <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in MUN_MASSIF" :key="f.big"><b class="display">{{ en2(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
         <MoreList tag="div" class="xp-mun" :n="4">
           <article v-for="r in MUN_ROWS" :key="r.city" :class="{ gap: !r.geo }">
-            <h3 class="display">{{ r.city }}</h3>
+            <h3 class="display">{{ cityLabel(r.city) }}</h3>
             <template v-if="r.geo && r.hid"><p><b class="mono">{{ t('Geologia') }}</b> {{ pl(r.geo) }} <RefLinks :refs="r.geo.ref!" /></p><p><b class="mono">{{ t('Hidrografia') }}</b> {{ pl(r.hid) }} <RefLinks :refs="r.hid.ref!" /></p></template>
             <p v-else class="mut">{{ t('Sem estudo municipal específico encontrado na revisão.') }}</p>
             <NuxtLink :to="'/municipio/' + munSlug(r.city)" class="mun-open mono">{{ t('Abrir a página da cidade') }} →</NuxtLink>
-            <ContributeBtn kind="noticia" :city="r.city === 'Ibitiúra de Minas' ? 'Ibitiura de Minas' : r.city" :note="'Estudo sobre ' + r.city" :text="t('Enviar um estudo')" sm />
+            <ContributeBtn kind="noticia" :city="r.city === 'Ibitiúra de Minas' ? 'Ibitiura de Minas' : r.city" :note="'Estudo sobre ' + cityLabel(r.city)" :text="t('Enviar um estudo')" sm />
           </article>
         </MoreList>
         <h3 id="xp-municipios-biota" class="display xp-h3">{{ t(`Flora e fauna documentadas`) }}</h3>

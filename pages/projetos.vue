@@ -5,7 +5,7 @@
     <div class="pjs-body">
       <div class="filters" role="search">
         <select v-model="area" :aria-label="t('Área')"><option value="">{{ t('Todas as áreas') }}</option><option v-for="a in areas" :key="a">{{ a }}</option></select>
-        <select v-model="city" :aria-label="t('Cidade')"><option value="">{{ t('Todas as cidades') }}</option><option v-for="c in cities" :key="c">{{ c }}</option></select>
+        <select v-model="city" :aria-label="t('Cidade')"><option value="">{{ t('Todas as cidades') }}</option><option v-for="c in cities" :key="c" :value="c">{{ cityLabel(c) }}</option></select>
         <select v-model="owner" :aria-label="t('Tipo de responsável')"><option value="">{{ t('Pessoas e lugares') }}</option><option value="person">{{ t('Pessoas') }}</option><option value="place">{{ t('Lugares') }}</option></select>
         <button v-if="area || city || owner" type="button" class="btn-clear mono" @click="area = ''; city = ''; owner = ''">{{ t('Limpar filtros') }}</button>
       </div>
@@ -18,7 +18,7 @@
           <NuxtLink class="pjs-card" :to="{ path: '/projeto', query: { slug: p.slug } }">
             <b class="display">{{ p.title }}</b>
             <span v-if="p.summary" class="pjs-s">{{ p.summary }}</span>
-            <span class="mono pjs-m"><i v-if="p.city">{{ p.city }}</i><i v-for="a in (p.areas || []).slice(0, 3)" :key="a">{{ a }}</i></span>
+            <span class="mono pjs-m"><i v-if="p.city">{{ cityLabel(p.city) }}</i><i v-for="a in (p.areas || []).slice(0, 3)" :key="a">{{ a }}</i></span>
           </NuxtLink>
         </li>
       </ul>

@@ -5,7 +5,7 @@
       <div class="filters" role="search">
         <select v-model="kind" :aria-label="t('Tipo')"><option value="">{{ t('Todos os tipos') }}</option><option v-for="k in kinds" :key="k" :value="k">{{ t(KIND[k] || k) }}</option></select>
         <select v-model="area" :aria-label="t('Área')"><option value="">{{ t('Todas as áreas') }}</option><option v-for="a in areas" :key="a">{{ a }}</option></select>
-        <select v-model="city" :aria-label="t('Cidade')"><option value="">{{ t('Todas as cidades') }}</option><option v-for="c in cities" :key="c">{{ c }}</option></select>
+        <select v-model="city" :aria-label="t('Cidade')"><option value="">{{ t('Todas as cidades') }}</option><option v-for="c in cities" :key="c" :value="c">{{ cityLabel(c) }}</option></select>
         <select v-model="when" :aria-label="t('Prazo')"><option value="open">{{ t('Abertas ou sem prazo') }}</option><option value="soon">{{ t('Fecham em 30 dias') }}</option><option value="all">{{ t('Todas, inclusive encerradas') }}</option></select>
         <button v-if="kind || area || city || when !== 'open'" type="button" class="btn-clear mono" @click="kind = ''; area = ''; city = ''; when = 'open'">{{ t('Limpar filtros') }}</button>
       </div>
@@ -21,7 +21,7 @@
             <span v-if="isEnded(o)" class="mono op-end">{{ t('encerrado') }}</span>
           </div>
           <h2 class="display op-t">{{ o.title }}</h2>
-          <p class="mono op-meta"><span v-if="o.org">{{ o.org }}</span><span v-if="o.city">{{ o.city }}</span><span v-if="o.deadline" class="op-dl">{{ t('prazo') }} {{ fmt(o.deadline) }}</span><span v-if="o.amount">{{ o.amount }}</span></p>
+          <p class="mono op-meta"><span v-if="o.org">{{ o.org }}</span><span v-if="o.city">{{ cityLabel(o.city) }}</span><span v-if="o.deadline" class="op-dl">{{ t('prazo') }} {{ fmt(o.deadline) }}</span><span v-if="o.amount">{{ o.amount }}</span></p>
           <p v-if="o.description" class="op-d">{{ o.description }}</p>
           <p v-if="o.areas?.length" class="mono op-ar"><i v-for="a in o.areas" :key="a">{{ a }}</i></p>
           <a v-if="link(o)" :href="link(o)" target="_blank" rel="noopener" class="btn line sm">{{ t('Link oficial') }} ↗</a>

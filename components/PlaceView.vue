@@ -1,7 +1,7 @@
 <template>
   <article class="pv" :class="{ compact }" :aria-labelledby="hid">
     <header class="pv-head">
-      <p class="pv-kick mono"><span :class="{ chg: has('kind') }">{{ t(KIND_LABEL[place.kind] || 'Lugar') }}</span><template v-if="place.city"> · <span :class="{ chg: has('city') }">{{ place.city }}</span></template><b v-if="place.verified" class="pv-ok">{{ t('Verificado') }}</b></p>
+      <p class="pv-kick mono"><span :class="{ chg: has('kind') }">{{ t(KIND_LABEL[place.kind] || 'Lugar') }}</span><template v-if="place.city"> · <span :class="{ chg: has('city') }">{{ cityLabel(place.city) }}</span></template><b v-if="place.verified" class="pv-ok">{{ t('Verificado') }}</b></p>
       <div class="pv-titlerow">
         <h1 :id="hid" class="display pv-title" :class="{ chg: has('name') }">{{ place.name }}</h1>
         <slot name="actions" />
