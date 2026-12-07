@@ -13,7 +13,7 @@ export const HERO_DEFAULTS: HeroDef[] = [
   { id: 'pessoas', label: 'Pessoas', img: 'cheer-circle', kicker: 'Pessoas', title: 'Coletivos, espaços e movimentos', text: 'Quem já está cuidando do planalto, com link público.', cta: 'Ver o diretório', to: '#diretorio' },
 ]
 export const heroEn = (pt: string) => EN[pt] ?? pt
-export const HERO_IMAGES = ['sc-01', 'sc-02', 'sc-03', 'sc-04', 'sc-05', 'sc-06', 'sc-07', 'sc-08', 'sc-09', 'sc-10', 'sc-11', 'sc-13', 'field-sampling', 'cheer-circle', 'ceremony-joy', 'ceremony-lake', 'crew-group', 'smoke-ceremony', 'tree-climb', 'cities', 'agua-nao-de-minerio', 'rara-e-a-nossa', 'cop31-uganda-pavilion']
+export const HERO_IMAGES = ['sc-01', 'sc-02', 'sc-03', 'sc-04', 'sc-05', 'sc-06', 'sc-07', 'sc-08', 'sc-09', 'sc-10', 'sc-11', 'sc-13', 'field-sampling', 'cheer-circle', 'ceremony-joy', 'ceremony-lake', 'crew-group', 'smoke-ceremony', 'tree-climb', 'agua-nao-de-minerio', 'rara-e-a-nossa', 'cop31-uganda-pavilion']
 export interface HeroRow { id: string; position: number | null; hidden: boolean; img: string | null; kicker_pt: string | null; kicker_en: string | null; title_pt: string | null; title_en: string | null; text_pt: string | null; text_en: string | null; cta_pt: string | null; cta_en: string | null; to_url: string | null; ext: boolean; layout?: string | null; reel_url?: string | null }
 
 // Merge the built-in slides with admin rows: rows override non-empty fields for the current language, can hide a slide, reorder it or add custom ones.

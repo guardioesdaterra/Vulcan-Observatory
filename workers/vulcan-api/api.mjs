@@ -31,7 +31,7 @@ function corsHeaders(req, env) {
   const allowed = (env.ALLOWED_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean);
   const same = origin === new URL(req.url).origin;
   if (!same && !allowed.includes(origin)) return {};
-  return { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS', vary: 'Origin' };
+  return { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type, authorization, x-requested-with', 'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS', 'access-control-max-age': '86400', vary: 'Origin' };
 }
 
 // ---- Google ID token verification (RS256 against Google's JWKS) ----
