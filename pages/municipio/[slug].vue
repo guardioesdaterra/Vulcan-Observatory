@@ -122,6 +122,33 @@
         <p class="mono mp-src">{{ t('Fonte') }}: {{ t('banco de lugares do Vulcan') }} · {{ t('coletado em') }} {{ d(B.culture?.fetched_at) }}</p>
         <ContributeBtn :city="cityKey" kind="agente_cultural" :note="'Agente ou espaço em ' + doc.name" :text="t('Contribuir')" sm />
 
+        <template v-if="B.spots?.items?.length">
+          <h3 class="display mp-h3" id="mp-spots">{{ t('Pontos turísticos e situação') }}</h3>
+          <p class="mp-lede">{{ t(B.spots.note) }}</p>
+          <article v-for="sp in B.spots.items" :key="sp.slug" class="mp-spot">
+            <h4 class="display mp-h4">{{ sp.name }} <span class="mp-badge mono">{{ sp.status.label }}</span></h4>
+            <p class="mp-sub">{{ locale === 'en' ? sp.status.en : sp.status.pt }}</p>
+            <p class="mono mut"><a :href="sp.status.url" target="_blank" rel="noopener">{{ sp.status.source }}</a> · {{ sp.status.when }}</p>
+            <MoreList tag="ul" :n="3" class="mp-list">
+              <li v-for="x in sp.facts" :key="x.pt"><span class="mp-sub">{{ locale === 'en' ? x.en : x.pt }}</span><span class="mono mut"><a :href="x.url" target="_blank" rel="noopener">{{ x.source }}</a> · {{ x.when }}</span></li>
+            </MoreList>
+            <template v-if="sp.issues?.length">
+              <h5 class="mp-h5 mono">{{ locale === 'en' ? sp.issues_title_en : sp.issues_title_pt }}</h5>
+              <ul class="mp-list">
+                <li v-for="x in sp.issues" :key="x.pt"><span class="mp-sub">{{ locale === 'en' ? x.en : x.pt }}</span><span class="mono mut"><a :href="x.url" target="_blank" rel="noopener">{{ x.source }}</a> · {{ x.when }}</span></li>
+              </ul>
+            </template>
+            <template v-if="sp.ideas?.length">
+              <h5 class="mp-h5 mono">{{ locale === 'en' ? sp.ideas_title_en : sp.ideas_title_pt }}</h5>
+              <p class="mp-sub">{{ locale === 'en' ? sp.ideas_note_en : sp.ideas_note_pt }}</p>
+              <MoreList tag="ul" :n="3" class="mp-list mp-ideas">
+                <li v-for="x in sp.ideas" :key="x.pt"><span class="mp-sub">{{ locale === 'en' ? x.en : x.pt }}</span></li>
+              </MoreList>
+            </template>
+          </article>
+          <p class="mono mp-src">{{ t('coletado em') }} {{ d(B.spots.fetched_at) }}</p>
+          <ContributeBtn kind="noticia" :city="cityKey" :note="'Ponto turístico em ' + doc.name" :text="t('Sugerir fonte')" sm />
+        </template>
         <template v-if="B.heritage?.items?.length">
           <h3 class="display mp-h3">{{ t('Patrimônio e lugares') }}</h3>
           <MoreList tag="ul" :n="5" class="mp-list">
@@ -286,6 +313,7 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-h3 { font-size:clamp(1.4rem,2.6vw,2rem); font-weight:400; margin:2.4rem 0 .6rem; scroll-margin-top:130px }
 .mp-lede, .mp-src, .mp-note { color:var(--mut); max-width:70ch; margin:.4rem 0 }
 .mp-sph { margin:.6rem 0 .4rem; max-width:420px } .mp-sph img { width:100%; height:auto; display:block; border-radius:6px } .mp-sph figcaption { font-size:.68rem; margin-top:.3rem; overflow-wrap:anywhere } .mp-sph a { color:inherit }
+.mp-spot { margin:1.2rem 0 2rem; padding-top:.4rem; border-top:1px solid var(--line,#8884) } .mp-badge { display:inline-block; font-size:.7rem; letter-spacing:.08em; padding:.15rem .55rem; border:1px solid var(--acc-t); color:var(--acc-t); border-radius:999px; vertical-align:middle; margin-left:.4rem } .mp-h5 { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); margin:1.2rem 0 .4rem; font-weight:400 } .mp-spot a { color:inherit; overflow-wrap:anywhere }
 .mp-h4 { font-size:1.15rem; font-weight:400; margin:1.4rem 0 .4rem }
 .mp-fig { margin:1.4rem 0; max-width:100% } .mp-fig img { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line,#8884) } .mp-fig figcaption { margin-top:.4rem }
 .mp-extract { max-width:70ch; font-size:1.05rem; line-height:1.55 }

@@ -593,6 +593,8 @@ export const EN: Record<string, string> = {
  "Patrimônio e lugares": "Heritage and places",
  "Geologia e projeto de geoparque": "Geology and the geopark project",
  "Geossítios": "Geosites",
+ "Pontos turísticos e situação": "Tourist spots and their status",
+ "Situação dos pontos turísticos segundo a Prefeitura e fontes citadas. Cada item mostra fonte e data. Ideias de uso aparecem separadas e marcadas como sugestões.": "Status of tourist spots according to the city hall and the sources cited. Each item shows source and date. Ideas for use appear separately and are marked as suggestions.",
  "Atrações e hospedagem no mapa": "Places to see and stay on the map",
  "O que ver": "What to see",
  "Onde ficar": "Where to stay",

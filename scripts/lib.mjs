@@ -58,3 +58,9 @@ export function parseFeed(xml) {
 }
 
 export function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) }
+
+// Items the project does not list (user decision, 2026-12-07): the TV-series car "O Vigilante Rodoviario" (OSM node 4719734960).
+// Applied to every scraper that can bring it in (OSM places, the Vulcan places table).
+export function isExcluded(name = '', url = '') {
+  return /vigilante\s+rodovi[aá]rio/i.test(String(name)) || /openstreetmap\.org\/node\/4719734960(\D|$)/.test(String(url))
+}

@@ -3,7 +3,7 @@
 // (marked stale) and is listed in "status", so the page never shows invented or silently missing data.
 // Usage: node scripts/collect-municipios.mjs [slug ...]
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
-import { decodeEntities, parseFeed } from './lib.mjs'
+import { decodeEntities, parseFeed, isExcluded } from './lib.mjs'
 
 const OUT = 'public/data/municipios'
 const UA = 'VulcanObservatoryBot/0.3 (+https://github.com/guardioesdaterra/Vulcan-Observatory; contato via repositorio)'
@@ -139,7 +139,7 @@ async function camara(c) {
   return out
 }
 async function culture(c, ctx) {
-  const rows = ctx.places.filter((p) => p.city === c.name || (c.alias && p.city === c.alias))
+  const rows = ctx.places.filter((p) => (p.city === c.name || (c.alias && p.city === c.alias)) && !isExcluded(p.name, p.url ?? p.sources?.[0]?.url))
   const kinds = {}
   for (const p of rows) kinds[p.kind] = (kinds[p.kind] ?? 0) + 1
   const list = rows.filter((p) => p.kind !== 'ponto_turistico' || true).map((p) => ({ name: p.name, kind: p.kind, subtype: p.tags?.subtype ?? null, url: p.url ?? p.sources?.[0]?.url ?? null, source: p.sources?.[0]?.system ?? null, license: p.sources?.[0]?.license ?? null, verified: !!p.verified, lat: p.lat, lon: p.lon, updated: iso(p.updated_at) }))
@@ -300,6 +300,13 @@ function geopark(c) {
   if (!x) return null // the paper does not mention this city
   return { ...x, paper: j.paper }
 }
+// Tourist spots with a current status (open or closed), a sourced history and ideas. Only what has a named source and date goes in
+// scripts/sources/spots.json; the ideas are marked as suggestions, not facts.
+function spots(c) {
+  const j = JSON.parse(readFileSync('scripts/sources/spots.json', 'utf8')), x = j.cities[c.slug]
+  if (!x) return null
+  return { items: x, note: j.note }
+}
 function heritage(c) {
   const items = JSON.parse(readFileSync('scripts/sources/heritage.json', 'utf8')).cities[c.slug] ?? []
   return { items, note: 'Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data.' }
@@ -320,7 +327,7 @@ async function osmplaces(c) {
   const seen = new Set(), see = [], stay = []
   for (const e of j.elements) {
     const t = e.tags, key = t.tourism ?? t.natural ?? t.historic, name = t.name
-    if (!name || seen.has(name + key)) continue
+    if (!name || seen.has(name + key) || isExcluded(name, `https://www.openstreetmap.org/${e.type}/${e.id}`)) continue
     seen.add(name + key)
     const item = { name, category: OSMCAT[key] ?? key, url: `https://www.openstreetmap.org/${e.type}/${e.id}`, lat: e.lat ?? e.center?.lat ?? null, lon: e.lon ?? e.center?.lon ?? null }
     ;(OSMSTAY.has(key) ? stay : see).push(item)
@@ -356,7 +363,7 @@ if (ctx.places.length) writeFileSync(OUT + '/_places.json', JSON.stringify(ctx.p
 if (existsSync('public/data/entities.json')) ctx.entities = JSON.parse(readFileSync('public/data/entities.json', 'utf8')).entities
 for (const f of ['public/data/news.json', 'public/data/noticias.json']) if (existsSync(f)) { const j = JSON.parse(readFileSync(f, 'utf8')); ctx.news = j.items ?? j.entities ?? (Array.isArray(j) ? j : []); break }
 
-const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['geopark', geopark], ['osmplaces', osmplaces], ['visit', visit], ['cnuc', cnuc], ['news', news]]
+const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['spots', spots], ['geopark', geopark], ['osmplaces', osmplaces], ['visit', visit], ['cnuc', cnuc], ['news', news]]
 const index = { generated_at: now, cities: [] }
 let failed = 0
 for (const c of CITIES) {
