@@ -5,10 +5,10 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-07T06:03:25.546Z",
+ "generated_at": "2026-12-07T06:41:43.702Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "title": "Águas da Prata",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Águas da Prata é um município brasileiro do estado de São Paulo, localizado a 238 km da capital, na encosta do planalto do vulcão de Poços de Caldas. Suas atrações naturais atraem turistas de todo país. O município é formado pela sede e pelo distrito de São Roque da Fartura.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "qid": "Q1647805",
    "url": "https://www.wikidata.org/wiki/Q1647805",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "ParqueestadualAguasdaPrataPessoabsurda 12.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9319,-46.7178"
   },
   "inat": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "place_id": 24751,
    "place": "Águas da Prata, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "name": "Câmara Municipal de Águas da Prata",
    "site": "https://www.cmaguasdaprata.sp.gov.br/",
    "items": [
@@ -397,14 +397,14 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "counts": {
-    "espaco_cultural": 2,
+    "espaco_cultural": 3,
     "ponto_turistico": 5,
     "nascente": 3,
     "agente_cultural": 2
    },
-   "total": 12,
+   "total": 13,
    "items": [
     {
      "name": "Biblioteca Municipal",
@@ -452,6 +452,18 @@
      "verified": false,
      "lat": -21.946565,
      "lon": -46.683285,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Espaço Rizoma",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": null,
+     "source": "editor",
+     "license": "informado pelo editor",
+     "verified": false,
+     "lat": null,
+     "lon": null,
      "updated": "2026-12-06"
     },
     {
@@ -503,15 +515,15 @@
      "updated": "2026-12-06"
     },
     {
-     "name": "Guardiões da Terra BR",
+     "name": "Guardiões da Terra",
      "kind": "agente_cultural",
-     "subtype": "rural",
-     "url": "https://rede.florestaativista.org/agente/9327/",
+     "subtype": null,
+     "url": "https://instagram.com/earthguardians_br",
      "source": "floresta_ativista",
      "license": "Rede Floresta Ativista (API pública)",
      "verified": false,
-     "lat": -21.945672729936,
-     "lon": -46.722729482038,
+     "lat": null,
+     "lon": null,
      "updated": "2026-12-06"
     },
     {
@@ -548,14 +560,14 @@
      "verified": false,
      "lat": -21.945553312967,
      "lon": -46.722750525781,
-     "updated": "2026-12-06"
+     "updated": "2026-12-07"
     }
    ],
    "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -642,7 +654,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "links": [
     {
      "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)",
@@ -724,10 +736,11 @@
    "springs_total": 3,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298075",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-07T06:03:25.546Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "Estância hidromineral",
@@ -841,7 +854,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "population": {
     "value": 7369,
     "year": 2022
@@ -863,7 +876,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "A cidade: história e estância hidromineral",
@@ -890,7 +903,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "intro_pt": "O artigo situa o fim do Vale do Quartel um pouco a nordeste de Águas da Prata.",
    "intro_en": "The paper places the end of the Vale do Quartel a little north-east of Águas da Prata.",
    "facts": [
@@ -922,7 +935,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-06T21:26:24.106Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "see": [
     {
      "name": "Carro do seriado \"O Vigilante Rodoviário\"",
@@ -932,7 +945,7 @@
      "lon": -46.7207054
     },
     {
-     "name": "Cristo Redentor de Águas da Prata",
+     "name": "Cristo Redentor",
      "category": "atração",
      "url": "https://www.openstreetmap.org/node/3980755524",
      "lat": -21.9395093,
@@ -972,13 +985,6 @@
      "url": "https://www.openstreetmap.org/node/9470833031",
      "lat": -22.0022015,
      "lon": -46.6297882
-    },
-    {
-     "name": "Ponte de Pedra",
-     "category": "atração",
-     "url": "https://www.openstreetmap.org/node/14064657162",
-     "lat": -21.9968062,
-     "lon": -46.6356562
     },
     {
      "name": "Placa do Camiho da fé",
@@ -1032,13 +1038,6 @@
      "lon": -46.6975621
     },
     {
-     "name": "Hostel Gaia",
-     "category": "hostel",
-     "url": "https://www.openstreetmap.org/node/14070512407",
-     "lat": -21.9390988,
-     "lon": -46.7146722
-    },
-    {
      "name": "Pousada Anjos do Caminho",
      "category": "hostel",
      "url": "https://www.openstreetmap.org/way/477584614",
@@ -1051,13 +1050,6 @@
      "url": "https://www.openstreetmap.org/way/477582711",
      "lat": -21.9384815,
      "lon": -46.7166252
-    },
-    {
-     "name": "Hotel Panorama",
-     "category": "hotel",
-     "url": "https://www.openstreetmap.org/way/1546382907",
-     "lat": -21.9401507,
-     "lon": -46.7181499
     },
     {
      "name": "Pousada casa do Fundador",
@@ -1093,23 +1085,15 @@
      "url": "https://www.openstreetmap.org/node/9375457322",
      "lat": -21.9365972,
      "lon": -46.7164544
-    },
-    {
-     "name": "Pousada Rural Águas da Prata",
-     "category": "pousada",
-     "url": "https://www.openstreetmap.org/node/14070536426",
-     "lat": -21.9389262,
-     "lon": -46.6947464
     }
    ],
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
-   "stale": true
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "kind": "guia",
@@ -1152,7 +1136,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
@@ -1170,13 +1154,55 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
+    {
+     "title": "DEFESA CIVIL DE ÁGUAS DA PRATA RECEBE NOVA VIATURA 4X4 DO...",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOeWFoMWpKLWt6RkZMci1GcEoxeW0ySUF1TDU1bHlfTEMyVndncEM0bmZuS1RxNDB1OWFManJoeUYxbVU4VEJWMHV0ck9Hak1IVm9aR1ZfOFNDZXVEZnQwbkhwMzg3cUVCWTlQT0VHN1ZraGZTWm1GMWRqU3JuTmJ4OEhlUjU4QVlVcVA0M3BpXzFCbnVISUtnWHEyYWxtN0xRVWRScUZZdElSWGVibzJ6ODFRYU4zaDRQMUtxdVducE41ck9BcUN5Mmx0N01BN212QlRLSTFJRzdPS0VKeEdpZ0dZQ1FVX1kw?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "TURISMO CONSCIENTE EM DEZEMBRO: PREFEITURA REFORÇA ORIENT...",
+     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNM1V0OHlEVTZxY3U1aUF3YjlNWWsxV0QtUHN6R0NKSGxGdGpoaWxuNldUY05zT0xySFBYMmpaNFVUYVZCQUVwNEFYWUtxSXJnYVkyc0hKU0VaYUVpQTE4aERvanRwQk1CTFJQczhnVGtPMVVkQVZxZ1Q0RDVBdHlqOGZNcUtOVHdEcFRMR1RLeWtKMlNpTkNaUkNrb2R2eGhuUDZSOGRTYTBJaWVWTkxkcTFVSWVQTExfSWRieXpVRDhLaTZLVTduSS1Dc256WHJEU1JBT196XzNkbEtXX0E4b0RVNFF5VXd2R0JyX2FfWDNlcFlWOURzUC1B?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-12-01",
+     "collected": false
+    },
     {
      "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
      "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/contorno-viario-aguas-da-prata/",
      "source": "Poços Já",
      "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "Chuva interdita rodovias, forma cachoeira em Águas da Prata",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOUElwZGRuZU9nN0tOLVRiMlBfSWdURkpKb0ZEZTdfVHFFbkdDVmxFUmVxd3BydS0wQndzUVFFWHJFSjQxSTVMRTJ6WjhGckNIVy0wZVBWTjcweVlZdnBhUGoyVmFrOFlKdzJfX0NMZGExM0E4TFQ1LUM1Y0Q1T3JCS3ZjUGxZQzBNaWN0U0ZNcFdLVktpSkoxbkNCWW1DLWdfOUE5cHBZR0FqbVhjcE12THN6MnBNR3owNFFqaXVjbl9EZy1JQ2JfV0lRUExUNzdUR0MtZjdXQ0tRU3PSAeoBQVVfeXFMTnA2dVpMOEx0c092TnpyUi10ZHhDbkpXaVcyYWpDQWpONmhrUDBoNlZrSDlhTlljVkZKSHRBNXF2YTR5OGh2b001R0JkSjFhNE10c1BKbWQ3OEZyY09jc0VIMVU3Z2U4TXN3QWM1dGZnbDFSUDhfdVQ1VU1lRUFaeGRmSnNLS1BFa3ZlN3pSbC1pSlJuQkZ3NjZpRkZEa3U5dzlmLWg1eVpJWHBVcHJ4ZVk4bTZfUW5mMHhySUFPNmpoeXo5TFd6MkNHZGhQcExCTmJCYVpwQ29yYkFpTDNBM1RZMmsyZUlxTmNR?oc=5",
+     "source": "G1",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Secretaria de Agricultura",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRThWNUJhVmc5a2dCZ0ZuWHk2VWRyNDZ0aVZ0RlhZempiUml2VFFpdFFpMFYzbTE5SGdMZUdsVUowcXBQM0hQQzVxaHdqU204TG5ndEpkaUFOSU8xck5VOVpKSExsSzBtdEJZZk95TUkwb1pDUUltNGxMQVBQbDZSeDdkRWFlV01WTEE?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-11-27",
+     "collected": false
+    },
+    {
+     "title": "Águas da Prata participa da 7ª Pesquisa de Percepção do T...",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQaXdMZWxoRXlYd2FodDZzTW4zOENpMFg3WXo1Tmo1cnBNcDdCNWVaRFBkRHZkU2hmbDJCOXI4ekk4c0xIbHBDU25ob0xfT1pxOFliQ1NZdnJFNEFJNUxBU2E2aUl3RFRmOWhzSUI4UUhHbHl2UzNKcHJLaVVwTEd3a0E1dnEta21wLUVMQi1mbnBLY19RN2YwbEZXQzdVQ1lyaWhwMGJzbVVNb1Q2WFV1Nm02S18zaFN2V0FjVjU0a1FhSUxXb2RR?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-11-27",
+     "collected": false
+    },
+    {
+     "title": "Prefeitura Municipal de Águas da Prata",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOak1RUWtQY0RsM3FPMjFwc0dHZ1hVWExCeDdjSi1kc09NY0M4dlNvSkwwQThCbzFyU2NHSW9IZE1JM280cy1CNTExT0wyNWl1MW1LUXN0QTY3bTdlUnZlaER6OFRnWjJaRG0ySkVBN2JJZkNNNExYVkRIRnNNOUY2MW5Rdm5BRVE1Zmt6SnpJRE1FM015ZXEwTk1NLUZ6MjUyUVFUUGdURjk5cFRER2R6YjhyOGNkTkFP?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-11-27",
      "collected": false
     },
     {
@@ -1188,8 +1214,8 @@
     },
     {
      "title": "Governo de SP prevê contorno viário em Águas da Prata para dar mais segurança e melhorar conexões rodoviárias na região",
-     "url": "https://www.jornaldeuberaba.com.br/noticia/172285/governo-de-sp-preve-contorno-viario-em-aguas-da-prata-para-dar-mais-seguranca-e-melhorar-conexoes-rodoviarias-na-regiao",
-     "source": "Jornal de Uberaba",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRHFaWVhWXzFFc2d0N3dKUlhJMWNxNkFPNTN0c3ctU3FSZ1Q3NW9YQ2JXOWFDVjhTTkNicExIMHlPaWRhWkF3SVQySUpWOHBvU2dPMThBSlJPNExUZW45aG1nU1RwUGVnM3BKQjh2aVJKOW1HRXd0YnNjZ1FITS0zaFNn?oc=5",
+     "source": "agenciasp.sp.gov.br",
      "date": "2026-11-25",
      "collected": false
     },
@@ -1201,9 +1227,16 @@
      "collected": false
     },
     {
+     "title": "Legislação - Regulamenta a Lei Municipal nº 2.652, de 22 de outubro de 2026, que cria o Conselho do Plano Dire...",
+     "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxOZnIxNC1qSkpYM3VWdnZRX0NvRDU5cURGb1FpcGIxV24tR2JQd3BITDlDNF9jc2Z4a0hFWUdwMGJZVFlrM1hMTm4tUEVVbnlyeXVqSXp4eEVieE9OVVYzeXJaVTJoQlc1dXhLNEEyZnJPQ3ZndXBYVy0xVnhmSUlEaDlBaGhkV1JuMVJxWVBycjhXQUc3TTdySVhoajItQ1o1UEtkZUVJV2hFVGo1OENsM0NMNE50N0RYZlVPZldGR3lSQUxXbXAtRWtfMUNzV2RybHBJc2RzMXNoUzN0SGFRS014QUREWGQ1NzM1V3M5T0xmR2ZDUTVsRFZ3ajhOSDFDZVhJLTFUVTZKTFZtQms2bkdxTmpZeTJ0dHVTekJwN1RrUkV2eEI1RktTWVJEM3Jyb21ja0FuZThWN05I?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-11-13",
+     "collected": false
+    },
+    {
      "title": "Águas da Prata reúne 10 fontes minerais e mais de 90 cachoeiras: rota virou roteiro disputado e impulsiona turismo em 2026",
-     "url": "https://www.correio24horas.com.br/em-alta/aguas-da-prata-reune-10-fontes-minerais-e-mais-de-90-cachoeiras-rota-virou-roteiro-disputado-e-impulsiona-turismo-em-2026-0926",
-     "source": "Correio da Bahia",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQX255UmdWUWdwRkVCUkF6WnhZQWZkS1U5QUVFaW05azJLQ3Z4R1NGYmRkOC1TcTQ0cXYyMlNNQU9TbUpzamhNXzdfbDVIaE1ickROc3RMdThIUFNiUkQ4b2h5RUV2MVRMMHpxWC1FR1Vlb0ZoRTcxQzhZT05lUWl2ZmowUnIyTDNfRlJjME80VEh3WmVEdVpOcFp0SFpUSG5SYTdGR01lV0RXVDNZSmNCbENzMFdJYkFrSzEyVVBoLXMySTBuQU1QaW5jdE0zaDhhQ3RiaXZ3VHBsb1FCZDMwcmpPZlR6Vk5HU0NON0YtTW5LaXR5NTBWNjJDS3g?oc=5",
+     "source": "Jornal Correio",
      "date": "2026-09-30",
      "collected": false
     },
@@ -1212,6 +1245,27 @@
      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQSTV5N3AzNlJGVmRSMS1xcnZYemlJUHF4UkdYelJnMVJYbWdHRHdaNkplejg2RUFkQzY4NGZFTEJEQ3V4ZlpPOGNjS3NRTmtPT2V4ZUdfMHBOZGVQajR1dElvQkctNUJHakR4XzEyZHFvWnJNNjJkV183M1VTOENhSWxrWk1zN2RZMzZsRnBJTi1QMzB1ZG9FRGNxM2J1N2FReTZxaXNnWmo5T2VyY3dkRXRGSDA2YkNjUjJva1BHc1FRbDhqUWszaDRhak1pNkRxSGdRZV9KYmY5U0xpS01NcDlvY1k1MTA?oc=5",
      "source": "Portal da Cidade - Casa Branca / SP",
      "date": "2026-09-28",
+     "collected": false
+    },
+    {
+     "title": "Prefeitura de Águas da Prata emite alerta de saúde pública sobre a prevenção à raiva humana e cuidados com animais silvestres no Bosque",
+     "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNSjBSMVo3MGRXX2ZCS2V4d0p1MnhQLVRveldycnFTTUhnaXltX012NlhCMFQ2MWppMkFvNzB5TTBTLUpKRFdwVFJ2eDFfUTNDUFM5VkJsRTlTNjZKU1JIUTNIcktCTmx1TVRrc0VJSmtoc1hKaVh6aUNvZDlVclFiNlIxaXBNX0luWWxuTDRCR0RxT09kMXRfcGZDVl94Q2VZNFFFNEV5NEtvLUdPd2hrNkZDbDFuSU9qdGVsN2VTSEZkMHJLS2Q1UGIxNDlueDlldDRaZmhHMkp0V3NpeGdoel94TUFHMlczQXlERFQtYkxFTWhfRGtzWnFKTjNLOXhyX3E0bG0waFRzSnFQS29MczZaX1o1VmRSRDZEQzlscUpjQ3d1?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-09-10",
+     "collected": false
+    },
+    {
+     "title": "Defesa Civil emite alerta especial de onda de calor e baixa umidade no Estado de São Paulo",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQRmxyWWxIc1FKd1FqN0Y2cC1NTnlIWDdwZWNZLUF6ellyeGt6VlhnSmJfVEpCR1VtZ3dOVEJHTmxCRzFrakxWRW1hWmdoSS1PR1c2UzZjTTB2RjkxUVpzRlNIanVfODVYX0duLVJWNjFidEFKTVN3d0F4ZHJHcWxiTlFiaW54QTEteDRrdUcwYXVyYmpqUkRRWDkwTFYzd0VvdjlwdDdVTHVjbG5jUTFpN3FHdW9pelE0Z2RlYWwtS2otRUR0MzVyMG4xdENFNUdxcTktMXRrUmtRSDB3M1JfREpEZ3V0SFJu?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-08-27",
+     "collected": false
+    },
+    {
+     "title": "atenção produtor rural: manter aceiros é obrigatório por lei",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUmpwM2NFcDRTM1VobEV6WTRLejQyLTY4dWZtaUE4OUlMaE44VHBrc2JndWxZbENvcHg0NmJjMmpBbU1nTW1WblBZQmJCQWVYZVBDS2ZaSFJhMmZJMUFkUVpMNGx2X0s1WkFZNWx6UmhBRHpQeGQ5bHViVnhXQ1FRV3VBWHF2YVFRem1aTlZfZ0hkT3ZtMVhvbUFHcXpUZWxrZjQzNkxaeF9NOFZDM0NyaXNYWkFLX01CaGlGUXhoaw?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2025-11-13",
      "collected": false
     }
    ]
@@ -1252,7 +1306,9 @@
   },
   {
    "id": "osm",
-   "ok": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",
@@ -1272,8 +1328,7 @@
   },
   {
    "id": "osmplaces",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "visit",
