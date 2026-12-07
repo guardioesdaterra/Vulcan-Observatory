@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-06T21:31:15.055Z",
+ "generated_at": "2026-12-07T06:41:43.702Z",
  "cities": [
   {
    "slug": "caldas",
    "name": "Caldas",
    "uf": "MG",
    "counts": {
-    "news": 14,
+    "news": 35,
     "camara": 0,
     "photos": 18,
     "species": 93,
@@ -15,7 +15,9 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "pocos-de-caldas",
@@ -25,13 +27,14 @@
     "news": 40,
     "camara": 0,
     "photos": 18,
-    "species": 573,
+    "species": 574,
     "culture": 96,
     "pnab_links": 2,
     "ucs": 1,
     "osm_areas": 2
    },
    "failed": [
+    "osm",
     "osmplaces"
    ]
   },
@@ -40,17 +43,17 @@
    "name": "Águas da Prata",
    "uf": "SP",
    "counts": {
-    "news": 6,
+    "news": 16,
     "camara": 6,
     "photos": 18,
     "species": 294,
-    "culture": 12,
+    "culture": 13,
     "pnab_links": 2,
     "ucs": 1,
     "osm_areas": 1
    },
    "failed": [
-    "osmplaces"
+    "osm"
    ]
   },
   {
@@ -58,7 +61,7 @@
    "name": "Andradas",
    "uf": "MG",
    "counts": {
-    "news": 20,
+    "news": 40,
     "camara": 15,
     "photos": 18,
     "species": 112,
@@ -67,14 +70,17 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm",
+    "osmplaces"
+   ]
   },
   {
    "slug": "santa-rita-de-caldas",
    "name": "Santa Rita de Caldas",
    "uf": "MG",
    "counts": {
-    "news": 3,
+    "news": 4,
     "camara": 10,
     "photos": 18,
     "species": 29,
@@ -84,7 +90,8 @@
     "osm_areas": 0
    },
    "failed": [
-    "photos"
+    "osm",
+    "osmplaces"
    ]
   },
   {
@@ -101,7 +108,9 @@
     "ucs": 2,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "ibitiura-de-minas",
@@ -118,6 +127,7 @@
     "osm_areas": 0
    },
    "failed": [
+    "osm",
     "osmplaces"
    ]
   }
