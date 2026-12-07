@@ -161,3 +161,9 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 html.menu-open, html.menu-open body { overflow:hidden }
 @media (prefers-reduced-motion:reduce) { .vh, .vh-bar, .vh-nav a, .vh-sheet { transition:none } }
 </style>
+<style>
+/* wordmark fits on phones; the open menu scrolls so A-/A+ and language are always reachable */
+@media (max-width:520px) { .vh-logo { flex:1 1 auto; max-width:calc(100vw - 150px) } .vh-logo .vh-wm { font-size:11px; letter-spacing:.03em; white-space:nowrap } }
+.vh-logo .vh-wm { white-space:nowrap; line-height:1.7; padding-top:.15em }
+.vh.compact .vh-sheet, .vh.open .vh-sheet { overflow-y:auto; justify-content:safe center; -webkit-overflow-scrolling:touch }
+</style>

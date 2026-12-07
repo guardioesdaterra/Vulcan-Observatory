@@ -1,7 +1,6 @@
 <template>
   <main class="ev">
-    <PageHead :kicker="L('Evento · 12 de dezembro de 2026', 'Event · 12 December 2026')" :title="L('Em defesa do nosso futuro', 'In defense of our future')" :lede="L('Passeata contra a mineração de terras raras em Poços de Caldas. Segundo os organizadores.', 'March against rare earth mining in Poços de Caldas. According to the organizers.')" />
-    <p class="mono ev-note">{{ L('Página baseada no release dos organizadores, que ainda está em construção. O que não tem fonte própria está atribuído a eles.', 'Page based on the organizers’ release, which is still being built. Anything without its own source is attributed to them.') }}</p>
+    <PageHead :kicker="L('Evento · 12 de dezembro de 2026', 'Event · 12 December 2026')" :title="L('Em defesa do nosso futuro', 'In defense of our future')" :lede="L('Passeata contra a mineração de terras raras em Poços de Caldas.', 'March against rare earth mining in Poços de Caldas.')" />
     <VoBranch class="ev-nav" :label="L('Nesta página', 'On this page')" :items="NAV" />
 
     <section id="quando" class="ev-s" aria-labelledby="ev-h-q">
@@ -20,7 +19,6 @@
         <a class="ev-b" href="https://www.openstreetmap.org/search?query=Alameda%20Po%C3%A7os%2C%20Po%C3%A7os%20de%20Caldas" target="_blank" rel="noopener noreferrer">{{ L('Ver a concentração no mapa', 'See the meeting point on the map') }}</a>
         <a class="ev-b" href="https://www.openstreetmap.org/search?query=Arena%20Cascatinha%2C%20Po%C3%A7os%20de%20Caldas" target="_blank" rel="noopener noreferrer">{{ L('Ver a Arena Cascatinha no mapa', 'See Arena Cascatinha on the map') }}</a>
       </p>
-      <p class="mono ev-src">{{ L('Fonte: release dos organizadores (Rara é a Vida Zona Sul e Terra Viva Água Rara), em construção.', 'Source: organizers’ release (Rara é a Vida Zona Sul and Terra Viva Água Rara), in progress.') }}</p>
     </section>
 
     <section id="pedidos" class="ev-s" aria-labelledby="ev-h-p">
@@ -30,14 +28,13 @@
         <li><b class="display">{{ L('Anular a Certidão de Regularidade nº 025/2024', 'Annul Certificate of Regularity no. 025/2024') }}</b><span>{{ L('Certidão de Regularidade de Atividade quanto ao Uso e Ocupação do Solo Municipal, da Prefeitura à Viridis.', 'Certificate of Regularity of Activity regarding Municipal Land Use and Occupation, from the City Hall to Viridis.') }}</span></li>
         <li><b class="display">{{ L('Suspender o licenciamento ambiental de Colossus e Caldeira', 'Suspend environmental licensing of Colossus and Caldeira') }}</b><span>{{ L('Licenças prévias concedidas desde dezembro de 2025.', 'Preliminary licenses granted since December 2025.') }}</span></li>
       </ol>
-      <p class="mono ev-src">{{ L('Fonte: release dos organizadores.', 'Source: organizers’ release.') }}</p>
     </section>
 
     <section id="por-que" class="ev-s" aria-labelledby="ev-h-w">
-      <p class="mono ev-n"><b>03</b><i /><span>{{ L('Por que marchar', 'Why march') }}</span></p>
-      <h2 id="ev-h-w" class="display">{{ L('O que os organizadores citam', 'What the organizers cite') }}</h2>
+      <p class="mono ev-n"><b>03</b><i /><span>{{ L('Por que a gente marcha', 'Why we march') }}</span></p>
+      <h2 id="ev-h-w" class="display">{{ L('Por que a gente vai pra rua', 'Why we take to the streets') }}</h2>
       <ul class="ev-c">
-        <li v-for="c in WHY" :key="c.k"><b class="display">{{ L(c.pt, c.en) }}</b><span>{{ L(c.dpt, c.den) }}</span><em class="mono">{{ L('Segundo os organizadores', 'According to the organizers') }}<template v-if="c.url"> · <a :href="c.url" target="_blank" rel="noopener noreferrer">{{ c.src }}</a></template></em></li>
+        <li v-for="c in WHY" :key="c.k"><b class="display">{{ L(c.pt, c.en) }}</b><span>{{ L(c.dpt, c.den) }}</span><em v-if="c.url" class="mono"><a :href="c.url" target="_blank" rel="noopener noreferrer">{{ c.src }}</a></em></li>
       </ul>
       <p class="ev-more"><NuxtLink to="/#terras-raras" class="ev-b">{{ L('Ver a corrida das terras raras, com fontes', 'See the rare earth race, with sources') }}</NuxtLink></p>
     </section>
@@ -72,7 +69,7 @@ const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 useHead(() => ({ title: L('Passeata de 12 de dezembro · Vulcan Observatory', '12 December march · Vulcan Observatory') }))
 const NAV = computed(() => [
-  { label: L('Informações', 'Information'), children: [{ value: 'quando', label: L('Quando e onde', 'When and where') }, { value: 'pedidos', label: L('O que pedem', 'What they ask') }, { value: 'por-que', label: L('Por que marchar', 'Why march') }] },
+  { label: L('Informações', 'Information'), children: [{ value: 'quando', label: L('Quando e onde', 'When and where') }, { value: 'pedidos', label: L('O que pedem', 'What they ask') }, { value: 'por-que', label: L('Por que a gente marcha', 'Why we march') }] },
   { label: L('Material e participação', 'Material and participation'), children: [{ value: 'cartaz', label: L('Cartaz e lambes', 'Flyer and posters') }, { value: 'cobertura', label: L('Cobertura', 'Coverage') }, { value: 'relacionados', label: L('Relacionados', 'Related') }] },
 ])
 const WHY = [
@@ -82,7 +79,7 @@ const WHY = [
   { k: 'oficio', pt: 'Ofício 17/2026 sem resposta', en: 'Letter 17/2026 unanswered', dpt: 'Protocolado em 23 de outubro pela Rara é a Vida. O abaixo-assinado, com mais de 4 mil assinaturas, também segue sem resposta.', den: 'Filed on 23 October by Rara é a Vida. The petition, with 4,000+ signatures, is also unanswered.', url: '', src: '' },
   { k: 'lp', pt: 'Licenças prévias desde dezembro de 2025', en: 'Preliminary licenses since December 2025', dpt: 'Colossus e Caldeira receberam licenças prévias. Colossus é Classe 6.', den: 'Colossus and Caldeira received preliminary licenses. Colossus is Class 6.', url: 'https://g1.globo.com/mg/sul-de-minas/noticia/2025/12/19/copam-aprova-licenciamento-ambiental-para-exploracao-de-terras-raras-em-mg.ghtml', src: 'g1' },
   { k: 'perto', pt: 'Cavas perto de casas', en: 'Pits near homes', dpt: 'Cavas a cerca de 300 m de áreas residenciais da Zona Sul, onde vivem cerca de 60 mil pessoas.', den: 'Pits about 300 m from residential areas of the Zona Sul, home to about 60,000 people.', url: '', src: '' },
-  { k: 'agua', pt: 'Risco hídrico e barragens', en: 'Water risk and dams', dpt: 'Os organizadores citam risco hídrico e o Jardim Kennedy II, perto de barragens da INB.', den: 'The organizers cite water risk and Jardim Kennedy II, near INB dams.', url: '', src: '' },
+  { k: 'agua', pt: 'Risco hídrico e barragens', en: 'Water risk and dams', dpt: 'Risco hídrico, e o Jardim Kennedy II fica perto de barragens da INB.', den: 'Water risk, and Jardim Kennedy II sits near INB dams.', url: '', src: '' },
 ]
 const REL = [
   { to: '/#terras-raras', pt: 'A corrida das terras raras', en: 'The rare earth race', dpt: 'Processos, etapas do licenciamento e demandas, com fontes.', den: 'Mining processes, licensing steps and demands, with sources.' },
