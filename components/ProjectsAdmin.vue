@@ -56,7 +56,7 @@ function chooseOwner(h: { id: string; name: string }) { f.owner_id = h.id; owner
 const f = reactive(blank()), sel = ref(''), list = ref<any[]>([]), msg = ref(''), busy = ref(false)
 async function loadList() {
   // Admin list (includes non-approved) when the backend serves it; otherwise the public list.
-  try { const r = await vulcanApi<{ projects: any[] }>('/admin/projects'); list.value = r.projects || []; return } catch { /* fall back */ }
+  try { const r = await vulcanApi<{ projects: any[] }>('/admin/projects?limit=500'); list.value = r.projects || []; return } catch { /* fall back */ }
   try { list.value = (await $fetch<{ projects: any[] }>(`${api}/api/projects`)).projects || [] } catch { /* list optional */ }
 }
 function pick() {
