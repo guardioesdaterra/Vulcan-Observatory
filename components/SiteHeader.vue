@@ -2,7 +2,7 @@
   <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact }" ref="hdr">
     <div class="vh-bar">
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
-        <svg class="vh-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 21h19" /><path d="M4.6 21 9.4 9.2h5.2L19.4 21" /><path d="M9.4 9.2c1.1 1 4.1 1 5.2 0" /><path class="lava" d="M12 11.6v3.1m-1.9 1.2 1.9 1.6 1.9-1.6" /><path d="M11 6.6c-1.3-.9-1.2-2.4.1-3 .2 1.2 1.5 1.1 1.9 2.3.3 1-.4 1.5-.9 1.8" /></svg>
+        <svg class="vh-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 21h19" /><path d="M4.6 21 9.4 9.2" /><path d="M14.6 9.2 19.4 21" /><ellipse class="lava" cx="12" cy="9.8" rx="2" ry="0.9" /><path d="M11 6.6c-1.3-.9-1.2-2.4.1-3 .2 1.2 1.5 1.1 1.9 2.3.3 1-.4 1.5-.9 1.8" /></svg>
         <span class="vh-wm">{{ t('Observatório do Vulcão') }}</span>
       </NuxtLink>
       <nav id="site-nav" class="vh-nav" :aria-label="t('Principal')">
@@ -107,7 +107,7 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 .vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
 .vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .vh-logo { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; white-space:nowrap; font:600 13px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase }
-.vh-v { flex:none; display:block; transition:transform .3s } .vh-v .lava { stroke:var(--acc) } .vh-logo:hover .vh-v { transform:translateY(-2px) }
+.vh-v { flex:none; display:block; transition:transform .3s } .vh-v .lava { fill:var(--acc); stroke:none } .vh-logo:hover .vh-v { transform:translateY(-2px) }
 .vh-nav { display:flex; justify-content:center; gap:.2rem; min-width:0 }
 .vh-nav a { position:relative; display:inline-flex; align-items:center; min-height:36px; padding:0 .95rem; border-radius:99px; white-space:nowrap; font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; opacity:.86; transition:background .25s, color .25s, opacity .25s }
 .vh-nav a:hover { opacity:1; background:color-mix(in srgb, currentColor 11%, transparent) }
