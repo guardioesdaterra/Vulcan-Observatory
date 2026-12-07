@@ -9,7 +9,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "typecheck": "nuxi prepare && vue-tsc --noEmit",
-    "test": "node --test scripts/lib.test.mjs",
+    "test": "node --test scripts/lib.test.mjs scripts/jornal/jornal.test.mjs",
     "collect": "node scripts/collect.mjs",
     "collect:osm": "node scripts/collect-osm.mjs",
     "collect:rss": "node scripts/collect-rss.mjs"

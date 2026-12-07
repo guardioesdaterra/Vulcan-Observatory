@@ -1,0 +1,17 @@
+# Jornal do Vulcão: registro diário de mudanças
+
+Gerado por scripts/jornal/snapshot.mjs. Uma seção por dia, só dados já públicos no site.
+
+## 2026-12-05
+
+- Processos ANM: 238 (primeiro registro)
+
+## 2026-12-06
+
+- Processos ANM: 2.047 (+1.809 desde 2026-12-05)
+- noticias: 93 (+51)
+- Notícias novas: 81
+
+## 2026-12-07
+
+- Processos ANM: 2.047 (0 desde 2026-12-06)

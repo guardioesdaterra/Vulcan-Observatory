@@ -7,3 +7,4 @@ dist
 .env
 .env.*
 public/data/municipios/_places.json
+jornal/out/

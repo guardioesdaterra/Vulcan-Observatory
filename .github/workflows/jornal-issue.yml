@@ -1,0 +1,50 @@
+name: Jornal do Vulcão (PDF semanal e mensal)
+on:
+  schedule:
+    - cron: '30 11 * * 0'   # domingo 08:30 BRT: edição semanal
+    - cron: '0 12 1 * *'    # dia 1, 09:00 BRT: edição mensal do mês anterior
+  workflow_dispatch:
+    inputs:
+      kind: { description: 'weekly ou monthly', default: 'weekly', required: true }
+      end:  { description: 'Data final AAAA-MM-DD (vazio = hoje; mensal = fim do mês anterior)', required: false }
+permissions: { contents: write }
+concurrency: { group: jornal-data, cancel-in-progress: false }
+jobs:
+  issue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Definir edição
+        id: p
+        run: |
+          KIND="${{ github.event.inputs.kind }}"
+          if [ -z "$KIND" ]; then if [ "${{ github.event.schedule }}" = "0 12 1 * *" ]; then KIND=monthly; else KIND=weekly; fi; fi
+          END="${{ github.event.inputs.end }}"
+          if [ -z "$END" ]; then if [ "$KIND" = monthly ] && [ -z "${{ github.event.inputs.kind }}" ]; then END=$(date -d "$(date +%Y-%m-01) -1 day" +%F); else END=$(TZ=America/Sao_Paulo date +%F); fi; fi
+          echo "kind=$KIND" >> "$GITHUB_OUTPUT"; echo "end=$END" >> "$GITHUB_OUTPUT"
+      - run: node scripts/jornal/backfill.mjs && node scripts/jornal/snapshot.mjs
+      - name: Gerar PDF
+        run: node scripts/jornal/issue.mjs --kind "${{ steps.p.outputs.kind }}" --end "${{ steps.p.outputs.end }}" --publish public/jornal
+        env: { CHROME_BIN: google-chrome }
+      - uses: actions/upload-artifact@v4
+        with: { name: jornal-pdf, path: jornal/out/*.pdf }
+      - name: Commit
+        run: |
+          git config user.name guardioesdaterra
+          git config user.email guardioesdaterra@users.noreply.github.com
+          git add jornal/snapshots jornal/diffs jornal/series.json jornal/state*.json jornal/CHANGELOG.md jornal/issues public/jornal
+          git diff --cached --quiet || (git commit -m "jornal: edição ${{ steps.p.outputs.kind }} ${{ steps.p.outputs.end }}" && git pull --rebase && git push)
+      - name: Publicar no R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          EP="https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+          aws s3 cp public/jornal/ "s3://${{ secrets.R2_BUCKET }}/jornal/vulcan/issues/" --recursive --endpoint-url "$EP"
+          aws s3 sync jornal/ "s3://${{ secrets.R2_BUCKET }}/jornal/vulcan/data/" --exclude "out/*" --endpoint-url "$EP"

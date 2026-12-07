@@ -1,0 +1,64 @@
+{
+ "schema": 1,
+ "as_of": "2026-12-05",
+ "generated_at": "2026-12-07T03:56:12.808Z",
+ "data_stamps": {
+  "summary": "2026-12-05T20:21:10.205Z",
+  "entities": null,
+  "news": null,
+  "health": "2026-12-05T20:21:10.213Z"
+ },
+ "metrics": {
+  "processos": 238,
+  "terras_raras": null,
+  "area_ha": null,
+  "poligonos": null,
+  "anm_conferido": null,
+  "agentes": 136,
+  "agentes_cultura": 114,
+  "agentes_floresta": 22,
+  "areas_protegidas": 6,
+  "lugares": 69,
+  "noticias": 42,
+  "posts": null,
+  "pnab_links": null,
+  "canais": 41,
+  "fontes_ok": 6,
+  "fontes_total": 7
+ },
+ "breakdowns": {
+  "processos_por_fase": {},
+  "processos_por_substancia": {},
+  "claims_por_categoria": {
+   "Terras Raras (REE)": 184,
+   "Zircônio (heavy mineral, REE assoc.)": 32,
+   "Minério de Lítio (pegmatite, REE assoc.)": 9,
+   "Fonólito (alkaline complex)": 5,
+   "Tinguaito (alkaline complex)": 4,
+   "Ilmenita (heavy mineral sand, REE assoc.)": 2,
+   "Apatita (REE-bearing phosphate)": 1,
+   "Minério de Urânio (REE co-occurrence)": 1
+  },
+  "noticias_por_cidade": {
+   "Região": 22,
+   "Caldas": 10,
+   "Santa Rita de Caldas": 10
+  },
+  "noticias_por_tema": {
+   "sem tema": 42
+  },
+  "lugares_por_tipo": {
+   "ponto_turistico": 51,
+   "espaco_cultural": 15,
+   "nascente": 3
+  },
+  "lugares_por_cidade": {
+   "Poços de Caldas": 43,
+   "Águas da Prata": 11,
+   "São João da Boa Vista": 7,
+   "Andradas": 6,
+   "Caldas": 1,
+   "Santa Rita de Caldas": 1
+  }
+ }
+}
