@@ -1,6 +1,7 @@
 // Expansion: opportunities, projects (typed blocks), entity messages (private to the entity).
 // Public reads come from the *_public views (approved only). Messages have NO public view:
-// they are readable only by the profile owner (person.claimed_by) or an admin, via session.
+// they are readable only by the profile owner/editor (entity_roles, 032) or an admin, via session.
+import { entityRole } from './nodes.mjs';
 const esc = (v) => encodeURIComponent(String(v));
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const SLUG = /^[a-z0-9-]{1,80}$/;
@@ -154,16 +155,11 @@ export async function expansionSession(c) {
     return json({ id: out && out[0] && out[0].id, status: 'pending' }, 201);
   }
 
-  // Owner of a person profile (claimed_by) or admin reads that entity's inbox.
+  // Owner/editor of an entity (entity_roles, claimed_by legacy) or admin reads its inbox.
   if (path === '/api/my/messages' && m === 'GET') {
     const tt = url.searchParams.get('target_type') || '', tid = url.searchParams.get('target_id') || '';
     if ((tt !== 'person' && tt !== 'place') || !UUID.test(tid)) return err(400, 'bad_target');
-    let allowed = isAdmin;
-    if (!allowed) {
-      const t = tt === 'person' ? 'vulcan_people' : 'vulcan_places';
-      const p = ((await sbJson(env, t + '?id=eq.' + tid + '&select=claimed_by')) || [])[0];
-      allowed = !!p && (p.claimed_by || '').toLowerCase() === actor.toLowerCase();
-    }
+    const allowed = isAdmin || !!(await entityRole(env, sbJson, actor, tt, tid));
     if (!allowed) return err(403, 'forbidden');
     const rows = (await sbJson(env, `vulcan_entity_messages?target_type=eq.${tt}&target_id=eq.${tid}&order=created_at.desc&limit=200`)) || [];
     return json({ count: rows.length, messages: rows });
@@ -177,19 +173,14 @@ export async function expansionSession(c) {
     if (!UUID.test(id) || !st) return err(400, 'bad_request');
     const msg = ((await sbJson(env, 'vulcan_entity_messages?id=eq.' + id + '&select=id,target_type,target_id,status')) || [])[0];
     if (!msg) return err(404, 'not_found');
-    let allowed = isAdmin;
-    if (!allowed) {
-      const t = msg.target_type === 'person' ? 'vulcan_people' : 'vulcan_places';
-      const p = ((await sbJson(env, t + '?id=eq.' + msg.target_id + '&select=claimed_by')) || [])[0];
-      allowed = !!p && (p.claimed_by || '').toLowerCase() === actor.toLowerCase();
-    }
+    const allowed = isAdmin || !!(await entityRole(env, sbJson, actor, msg.target_type, msg.target_id));
     if (!allowed) return err(403, 'forbidden');
     const out = await sbJson(env, 'vulcan_entity_messages?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify({ status: st, decided_by: actor, decided_at: new Date().toISOString(), decision_note: cleanT(b.decision_note, 500) || null, updated_at: new Date().toISOString() }) });
     await audit(env, sbJson, actor, 'message.' + st, msg.target_type, msg.target_id, { message_id: id });
     return json({ message: out && out[0] });
   }
 
-  // Owner (claimed_by) or admin: personalize the area switcher of a person profile.
+  // Owner/editor (entity_roles, claimed_by legacy) or admin: personalize a person profile.
   if ((path === '/api/my/area-settings' || path === '/api/my/default-area') && m === 'POST') {
     const b = await readJson(req, 6000);
     if (!b) return err(400, 'bad_request');
@@ -197,7 +188,7 @@ export async function expansionSession(c) {
     if (!UUID.test(personId)) return err(400, 'bad_person');
     const p = ((await sbJson(env, 'vulcan_people?id=eq.' + personId + '&select=id,claimed_by,status')) || [])[0];
     if (!p) return err(404, 'not_found');
-    if (!isAdmin && (p.claimed_by || '').toLowerCase() !== actor.toLowerCase()) return err(403, 'forbidden');
+    if (!isAdmin && !(await entityRole(env, sbJson, actor, 'person', personId))) return err(403, 'forbidden');
     if (path === '/api/my/default-area') {
       const area = cleanT(b.area, 80) || null;
       await sbJson(env, 'vulcan_people?id=eq.' + personId, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ default_area: area, updated_at: new Date().toISOString() }) });
@@ -277,6 +268,8 @@ export async function expansionSession(c) {
     if (decision === 'approved') {
       const t = claim.entity_type === 'person' ? 'vulcan_people' : 'vulcan_places';
       await sbJson(env, t + '?id=eq.' + claim.entity_id, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ claimed_by: claim.claimant_email, updated_at: now }) });
+      // 032: ownership also lands in entity_roles (edit rights are separate from membership).
+      await sbJson(env, 'vulcan_entity_roles?on_conflict=entity_type,entity_id,email', { method: 'POST', headers: { prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify([{ entity_type: claim.entity_type, entity_id: claim.entity_id, email: claim.claimant_email.toLowerCase(), role: 'owner', granted_by: actor, updated_at: now }]) }).catch(() => null);
     }
     const out = await sbJson(env, 'vulcan_entity_claims?id=eq.' + id + '&status=eq.pending', { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify({ status: decision, admin_note: cleanT(b.note, 500) || null, decided_by: actor, decided_at: now, updated_at: now }) });
     if (!out || !out[0]) return err(409, 'already_decided');
@@ -284,7 +277,9 @@ export async function expansionSession(c) {
     return json({ claim: out[0] });
   }
 
-  // Showcase blocks (Squarespace-like): owner (claimed_by) or admin edits; public sees visible only.
+  // Showcase blocks (Squarespace-like): owner/editor (entity_roles) or admin edits; public
+  // sees visible only. Compat layer of 030: rows live in vulcan_nodes (033) as page
+  // 'entity:<type>:<id>'; writes here publish immediately (entity-page owners self-publish).
   if (path === '/api/my/entity-blocks' && m === 'POST') {
     const b = await readJson(req, 30000);
     if (!b) return err(400, 'bad_request');
@@ -293,22 +288,34 @@ export async function expansionSession(c) {
     if (!ot || !UUID.test(oid)) return err(400, 'bad_owner');
     const owner = ((await sbJson(env, (ot === 'person' ? 'vulcan_people' : 'vulcan_places') + '?id=eq.' + oid + '&select=id,claimed_by')) || [])[0];
     if (!owner) return err(404, 'not_found');
-    if (!isAdmin && (owner.claimed_by || '').toLowerCase() !== actor.toLowerCase()) return err(403, 'forbidden');
+    if (!isAdmin && !(await entityRole(env, sbJson, actor, ot, oid))) return err(403, 'forbidden');
     const type = BLOCK_TYPES.has(b.type) ? b.type : '';
     if (!type) return err(400, 'bad_type');
-    const row = {
-      owner_type: ot, owner_id: oid, type,
-      position: Number.isInteger(Number(b.position)) ? Number(b.position) : 0,
-      config: cleanConfig(b.config && typeof b.config === 'object' ? b.config : {}, '', 0) || {},
-      visible: b.visible !== false,
-      theme: THEMES.has(b.theme) ? b.theme : 'padrao',
-      updated_at: new Date().toISOString(),
-    };
+    const page = 'entity:' + ot + ':' + oid;
     const id = String(b.id || '');
-    const out = UUID.test(id)
-      ? await sbJson(env, 'vulcan_entity_blocks?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
-      : await sbJson(env, 'vulcan_entity_blocks', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
-    return json({ block: out && out[0] }, UUID.test(id) ? 200 : 201);
+    const nowIso = new Date().toISOString();
+    const row = {
+      page, type,
+      position: Number.isInteger(Number(b.position)) ? Number(b.position) : 0,
+      attrs: cleanConfig(b.config && typeof b.config === 'object' ? b.config : {}, '', 0) || {},
+      style: { theme: THEMES.has(b.theme) ? b.theme : 'padrao' },
+      visible: b.visible !== false,
+      updated_by: actor, updated_at: nowIso,
+    };
+    let out, code = 201;
+    if (UUID.test(id)) {
+      const cur = ((await sbJson(env, 'vulcan_nodes?id=eq.' + id + '&select=id,page,revision')) || [])[0];
+      if (!cur || cur.page !== page) return err(404, 'not_found');
+      row.revision = (cur.revision || 0) + 1;
+      out = await sbJson(env, 'vulcan_nodes?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) });
+      code = 200;
+    } else {
+      row.id = crypto.randomUUID();
+      row.created_by = actor;
+      out = await sbJson(env, 'vulcan_nodes', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    }
+    const n = out && out[0];
+    return json({ block: n && { id: n.id, owner_type: ot, owner_id: oid, position: n.position, type: n.type, config: n.attrs, visible: n.visible, theme: (n.style && n.style.theme) || 'padrao', updated_at: n.updated_at } }, code);
   }
 
   if (path === '/api/my/entity-blocks/reorder' && m === 'POST') {
@@ -318,12 +325,13 @@ export async function expansionSession(c) {
     if (!ot || !UUID.test(oid) || !Array.isArray(b.order)) return err(400, 'bad_request');
     const owner = ((await sbJson(env, (ot === 'person' ? 'vulcan_people' : 'vulcan_places') + '?id=eq.' + oid + '&select=id,claimed_by')) || [])[0];
     if (!owner) return err(404, 'not_found');
-    if (!isAdmin && (owner.claimed_by || '').toLowerCase() !== actor.toLowerCase()) return err(403, 'forbidden');
+    if (!isAdmin && !(await entityRole(env, sbJson, actor, ot, oid))) return err(403, 'forbidden');
     const now = new Date().toISOString();
+    const page = 'entity:' + ot + ':' + oid;
     let i = 0;
     for (const bid of b.order.slice(0, 60)) {
       if (!UUID.test(String(bid))) continue;
-      await sbJson(env, `vulcan_entity_blocks?id=eq.${bid}&owner_type=eq.${ot}&owner_id=eq.${oid}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ position: i++, updated_at: now }) });
+      await sbJson(env, `vulcan_nodes?id=eq.${bid}&page=eq.${esc(page)}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ position: i++, updated_by: actor, updated_at: now }) });
     }
     return json({ reordered: i });
   }
@@ -332,11 +340,12 @@ export async function expansionSession(c) {
     const b = await readJson(req, 2000);
     const id = String((b && b.id) || '');
     if (!UUID.test(id)) return err(400, 'bad_request');
-    const blk = ((await sbJson(env, 'vulcan_entity_blocks?id=eq.' + id + '&select=id,owner_type,owner_id')) || [])[0];
-    if (!blk) return err(404, 'not_found');
-    const owner = ((await sbJson(env, (blk.owner_type === 'person' ? 'vulcan_people' : 'vulcan_places') + '?id=eq.' + blk.owner_id + '&select=id,claimed_by')) || [])[0];
-    if (!isAdmin && (!owner || (owner.claimed_by || '').toLowerCase() !== actor.toLowerCase())) return err(403, 'forbidden');
-    await sbJson(env, 'vulcan_entity_blocks?id=eq.' + id, { method: 'DELETE', headers: { prefer: 'return=minimal' } }).catch(() => null);
+    const blk = ((await sbJson(env, 'vulcan_nodes?id=eq.' + id + '&select=id,page')) || [])[0];
+    if (!blk || !String(blk.page || '').startsWith('entity:')) return err(404, 'not_found');
+    const ot = blk.page.split(':')[1], oid = blk.page.split(':')[2];
+    if (!isAdmin && !(await entityRole(env, sbJson, actor, ot, oid))) return err(403, 'forbidden');
+    await sbJson(env, 'vulcan_nodes?id=eq.' + id, { method: 'DELETE', headers: { prefer: 'return=minimal' } }).catch(() => null);
+    await sbJson(env, 'vulcan_node_drafts?node_id=eq.' + id, { method: 'DELETE', headers: { prefer: 'return=minimal' } }).catch(() => null);
     return json({ deleted: id });
   }
 

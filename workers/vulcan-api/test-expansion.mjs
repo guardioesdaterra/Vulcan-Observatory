@@ -44,9 +44,16 @@ globalThis.fetch = async (u, init = {}) => {
     return j(rows);
   }
   const blocks = globalThis.__blocks || (globalThis.__blocks = new Map());
-  if (u.includes('/vulcan_entity_blocks_public')) return j([...blocks.values()].filter((x) => x.visible));
-  if (u.includes('/vulcan_entity_blocks')) {
-    if (method === 'POST') { const r = { id: crypto.randomUUID(), ...body[0] }; blocks.set(r.id, r); return j([r], 201); }
+  const blkCompat = (n) => ({ id: n.id, owner_type: (n.page || '').split(':')[1], owner_id: (n.page || '').split(':')[2], position: n.position, type: n.type, config: n.attrs, theme: (n.style && n.style.theme) || 'padrao', visible: n.visible, updated_at: n.updated_at });
+  if (u.includes('/vulcan_entity_blocks_public')) return j([...blocks.values()].filter((x) => x.visible).map(blkCompat));
+  if (u.includes('/vulcan_entity_roles')) {
+    if (method === 'POST') return j([body[0]], 201);
+    if (method === 'DELETE') return j([]);
+    return j([]);
+  }
+  if (u.includes('/vulcan_node_drafts')) { if (method === 'DELETE') return j([]); return j([]); }
+  if (u.includes('/vulcan_nodes')) {
+    if (method === 'POST') { const r = { revision: 1, ...body[0] }; blocks.set(r.id, r); return j([r], 201); }
     if (method === 'PATCH') { const b2 = blocks.get(q('id')); if (b2) Object.assign(b2, body); return j(b2 ? [b2] : []); }
     if (method === 'DELETE') { blocks.delete(q('id')); return j([]); }
     const id = q('id'); return j(id && blocks.has(id) ? [blocks.get(id)] : [...blocks.values()]);
