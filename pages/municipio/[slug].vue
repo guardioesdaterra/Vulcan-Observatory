@@ -2,7 +2,8 @@
   <main class="mp">
     <PageHead :kicker="t('Município')" :title="doc?.name ?? name" :lede="lede" />
     <div class="fs-row fs-pg fs-r"><FaunaSil id="libelula" /></div>
-    <nav class="mp-nav" :aria-label="t('Seções desta cidade')">
+    <div class="mp-cap" :class="{ on: stuck }" aria-hidden="true" />
+    <nav ref="navEl" class="mp-nav" :aria-label="t('Seções desta cidade')">
       <NuxtLink to="/explorar#xp-municipios" class="mono mp-back">← {{ t('Por município') }}</NuxtLink>
       <a v-for="s in sections" :key="s.id" :href="'#' + s.id" class="mono" @click.prevent="go(s.id)">{{ t(s.l) }}</a>
     </nav>
@@ -234,6 +235,10 @@
 </template>
 
 <script setup lang="ts">
+const navEl = ref<HTMLElement | null>(null), stuck = ref(false)
+const onScroll = () => { const r = navEl.value?.getBoundingClientRect(); stuck.value = !!r && r.top <= 73 && r.bottom > 0 }
+onMounted(() => { window.addEventListener('scroll', onScroll, { passive: true }); onScroll() })
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 import { MUN_SLUGS } from '~/content/municipios'
 const route = useRoute()
 const { t, locale } = useLocale()
@@ -271,6 +276,8 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-nav, main.mp .mp-nav { position:sticky; top:72px; z-index:20; display:flex; gap:.5rem; overflow-x:auto; padding:.4rem .5rem; margin:.4rem 0; background:var(--bg); border:1.5px solid var(--ink); border-radius:99px; scrollbar-width:none; -webkit-overflow-scrolling:touch }
 :global(html.dark) .mp-nav, :global(html.dark) main.mp .mp-nav { background:#000; border-color:var(--acc) }
 .mp-nav::-webkit-scrollbar { display:none }
+.mp-cap { display:none; position:fixed; top:0; left:0; right:0; height:72px; background:var(--bg); z-index:19; pointer-events:none } .mp-cap.on { display:block }
+:global(html.dark) .mp-cap { background:#000 }
 .mp-nav a { flex:none; display:inline-flex; align-items:center; min-height:40px; padding:0 1rem; border:1px solid var(--ink); border-radius:99px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); text-decoration:none }
 .mp-nav a:hover { border-color:var(--acc) }
 .mp-nav .mp-back { color:var(--acc-t) }
