@@ -102,7 +102,9 @@ export async function expansionPublic(c) {
   return null;
 }
 
-const SESSION_PATHS = new Set(['/api/entity-messages', '/api/my/messages', '/api/my/messages/decide', '/api/admin/entity-messages', '/api/admin/cv', '/api/admin/axes', '/api/admin/opportunities', '/api/admin/projects', '/api/my/area-settings', '/api/my/default-area', '/api/claims', '/api/my/claims', '/api/admin/claims', '/api/admin/claims/review', '/api/my/entity-blocks', '/api/my/entity-blocks/reorder', '/api/my/entity-blocks/delete']);
+const SESSION_PATHS = new Set(['/api/entity-messages', '/api/my/messages', '/api/my/messages/decide', '/api/admin/entity-messages', '/api/admin/cv', '/api/admin/axes', '/api/admin/opportunities', '/api/admin/projects', '/api/my/area-settings', '/api/my/default-area', '/api/claims', '/api/my/claims', '/api/admin/claims', '/api/admin/claims/review', '/api/my/entity-blocks', '/api/my/entity-blocks/reorder', '/api/my/entity-blocks/delete', '/api/admin/audit-log']);
+const audit = (env, sbJson, actor, action, entityType, entityId, detail) =>
+  sbJson(env, 'vulcan_admin_audit', { method: 'POST', headers: { prefer: 'return=minimal' }, body: JSON.stringify([{ actor, action, entity_type: entityType || null, entity_id: entityId || null, detail: detail || {} }]) }).catch(() => null);
 const THEMES = new Set(['padrao', 'neo-brutal', 'editorial', 'velvet', 'neon', 'terra']);
 const BLOCK_TYPES = new Set(['bio', 'cv', 'projects', 'gallery', 'links', 'axes', 'opportunities', 'ficha_tecnica', 'cronograma', 'contribuicao', 'text', 'custom']);
 const cleanConfig = (v, key, depth) => {
@@ -183,6 +185,7 @@ export async function expansionSession(c) {
     }
     if (!allowed) return err(403, 'forbidden');
     const out = await sbJson(env, 'vulcan_entity_messages?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify({ status: st, decided_by: actor, decided_at: new Date().toISOString(), decision_note: cleanT(b.decision_note, 500) || null, updated_at: new Date().toISOString() }) });
+    await audit(env, sbJson, actor, 'message.' + st, msg.target_type, msg.target_id, { message_id: id });
     return json({ message: out && out[0] });
   }
 
@@ -277,6 +280,7 @@ export async function expansionSession(c) {
     }
     const out = await sbJson(env, 'vulcan_entity_claims?id=eq.' + id + '&status=eq.pending', { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify({ status: decision, admin_note: cleanT(b.note, 500) || null, decided_by: actor, decided_at: now, updated_at: now }) });
     if (!out || !out[0]) return err(409, 'already_decided');
+    await audit(env, sbJson, actor, decision === 'approved' ? 'claim.approve' : 'claim.reject', claim.entity_type, claim.entity_id, { claim_id: id, claimant: claim.claimant_email });
     return json({ claim: out[0] });
   }
 
@@ -334,6 +338,14 @@ export async function expansionSession(c) {
     if (!isAdmin && (!owner || (owner.claimed_by || '').toLowerCase() !== actor.toLowerCase())) return err(403, 'forbidden');
     await sbJson(env, 'vulcan_entity_blocks?id=eq.' + id, { method: 'DELETE', headers: { prefer: 'return=minimal' } }).catch(() => null);
     return json({ deleted: id });
+  }
+
+  // Admin audit log (031): every admin action recorded, admin-only read.
+  if (path === '/api/admin/audit-log' && m === 'GET') {
+    if (!isAdmin) return err(403, 'forbidden');
+    const limit = Math.min(Math.max(parseInt(url.searchParams.get('limit') || '100', 10) || 100, 1), 500);
+    const rows = (await sbJson(env, 'vulcan_admin_audit?select=*&order=created_at.desc&limit=' + limit).catch(() => [])) || [];
+    return json({ count: rows.length, audit: rows });
   }
 
   // Admin list endpoints (drafts included, for the admin tabs).
@@ -404,6 +416,7 @@ export async function expansionSession(c) {
     const out = UUID.test(id)
       ? await sbJson(env, 'vulcan_person_cv?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
       : await sbJson(env, 'vulcan_person_cv', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    await audit(env, sbJson, actor, UUID.test(id) ? 'cv.update' : 'cv.create', 'person', personId, { cv_id: out && out[0] && out[0].id, status: row.status });
     return json({ entry: out && out[0] }, UUID.test(id) ? 200 : 201);
   }
 
@@ -425,6 +438,7 @@ export async function expansionSession(c) {
     const out = UUID.test(id)
       ? await sbJson(env, 'vulcan_entity_axes?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
       : await sbJson(env, 'vulcan_entity_axes', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    await audit(env, sbJson, actor, UUID.test(id) ? 'axes.update' : 'axes.create', 'place', placeId, { axis_id: out && out[0] && out[0].id, status: row.status });
     return json({ axis: out && out[0] }, UUID.test(id) ? 200 : 201);
   }
 
@@ -454,6 +468,7 @@ export async function expansionSession(c) {
     const out = UUID.test(id)
       ? await sbJson(env, 'vulcan_opportunities?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
       : await sbJson(env, 'vulcan_opportunities', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    await audit(env, sbJson, actor, (UUID.test(id) ? 'opportunity.update' : 'opportunity.create') + (row.status === 'approved' ? ':approve' : ''), 'opportunity', (out && out[0] && out[0].id) || null, { status: row.status, verified: row.verified, title: row.title });
     return json({ opportunity: out && out[0] }, UUID.test(id) ? 200 : 201);
   }
 
@@ -482,6 +497,7 @@ export async function expansionSession(c) {
     const out = UUID.test(id)
       ? await sbJson(env, 'vulcan_projects?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
       : await sbJson(env, 'vulcan_projects', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    await audit(env, sbJson, actor, UUID.test(id) ? 'project.update' : 'project.create', row.owner_type, ownerId, { project_id: out && out[0] && out[0].id, slug, status: row.status });
     return json({ project: out && out[0] }, UUID.test(id) ? 200 : 201);
   }
 
