@@ -39,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/sobre', l: 'Sobre' }]
+const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/sobre', l: 'Sobre' }]
 const open = ref(false), solid = ref(false), hidden = ref(false)
 const route = useRoute()
 const onHero = computed(() => route.path.replace(/\/+$/, '') === '' && !solid.value)
