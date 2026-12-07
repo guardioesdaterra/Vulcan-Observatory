@@ -17,7 +17,6 @@
         <li v-for="o in visible" :key="o.id" class="op-card" :class="{ ended: isEnded(o) }">
           <div class="op-top">
             <span class="mono op-kind">{{ t(KIND[o.kind] || o.kind) }}</span>
-            <span v-if="!o.verified" class="mono op-nv" :title="t('Ainda não conferido pela equipe')">{{ t('não verificado') }}</span>
             <span v-if="isEnded(o)" class="mono op-end">{{ t('encerrado') }}</span>
           </div>
           <h2 class="display op-t">{{ o.title }}</h2>
@@ -55,7 +54,7 @@ const shown = computed(() => {
 })
 const visible = computed(() => shown.value.slice(0, limit.value))
 watch([kind, area, city, when], () => { limit.value = 24 })
-onMounted(async () => { try { all.value = (await $fetch<{ opportunities: O[] }>(`${api}/api/opportunities`)).opportunities || []; state.value = 'ok' } catch { state.value = 'error' } })
+onMounted(async () => { try { all.value = ((await $fetch<{ opportunities: O[] }>(`${api}/api/opportunities`)).opportunities || []).filter((o) => o.verified); state.value = 'ok' } catch { state.value = 'error' } })
 useHead(() => ({ title: `${t('Oportunidades')} · Vulcan Observatory`, meta: [{ name: 'description', content: t('Editais, vagas, oficinas e parcerias do planalto, com link oficial e prazo.') }] }))
 </script>
 

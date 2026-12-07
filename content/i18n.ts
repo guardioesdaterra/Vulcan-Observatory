@@ -420,7 +420,7 @@ export const EN: Record<string, string> = {
  "mm por dia": "mm per day",
  "Seções": "Sections",
  "Lobo-guará andando. Toque para pular.": "Maned wolf walking. Tap to jump.",
- "Sobre os dados: os números e as informações deste site vêm de artigos científicos e de bases públicas, citados em cada item (por exemplo ANM/SIGMINE, OpenStreetMap e Mapa da Cultura). Os valores são os das publicações citadas e podem mudar com novas pesquisas. Viu um erro ou tem uma fonte melhor? Use o botão abaixo.": "About the data: the figures and information on this site come from scientific papers and public databases, cited on each item (for example ANM/SIGMINE, OpenStreetMap and Mapa da Cultura). Values are those of the cited publications and may change with new research. Found an error or have a better source? Use the button below.",
+ "Sobre os dados: os números e as informações deste site vêm de artigos científicos e de bases públicas, citados em cada item (por exemplo ANM/SIGMINE, OpenStreetMap e Mapa da Cultura). Os valores são os das publicações citadas. Viu um erro ou tem uma fonte melhor? Use o botão abaixo.": "About the data: the figures and information on this site come from scientific papers and public databases, cited on each item (for example ANM/SIGMINE, OpenStreetMap and Mapa da Cultura). Values are those of the cited publications. Found an error or have a better source? Use the button below.",
  "Voltar ao topo": "Back to top",
  "Direitos minerários": "Mining rights",
  "O que se quer tirar do planalto": "What is sought from the plateau",
