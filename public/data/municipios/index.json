@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-06T19:24:09.622Z",
+ "generated_at": "2026-12-06T21:31:15.055Z",
  "cities": [
   {
    "slug": "caldas",
    "name": "Caldas",
    "uf": "MG",
    "counts": {
-    "news": 13,
+    "news": 14,
     "camara": 0,
     "photos": 18,
     "species": 93,
@@ -26,19 +26,21 @@
     "camara": 0,
     "photos": 18,
     "species": 573,
-    "culture": 93,
+    "culture": 96,
     "pnab_links": 2,
     "ucs": 1,
     "osm_areas": 2
    },
-   "failed": []
+   "failed": [
+    "osmplaces"
+   ]
   },
   {
    "slug": "aguas-da-prata",
    "name": "Águas da Prata",
    "uf": "SP",
    "counts": {
-    "news": 7,
+    "news": 6,
     "camara": 6,
     "photos": 18,
     "species": 294,
@@ -48,7 +50,7 @@
     "osm_areas": 1
    },
    "failed": [
-    "osm"
+    "osmplaces"
    ]
   },
   {
@@ -65,16 +67,14 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": [
-    "osm"
-   ]
+   "failed": []
   },
   {
    "slug": "santa-rita-de-caldas",
    "name": "Santa Rita de Caldas",
    "uf": "MG",
    "counts": {
-    "news": 4,
+    "news": 3,
     "camara": 10,
     "photos": 18,
     "species": 29,
@@ -84,7 +84,7 @@
     "osm_areas": 0
    },
    "failed": [
-    "osm"
+    "photos"
    ]
   },
   {
@@ -92,7 +92,7 @@
    "name": "São João da Boa Vista",
    "uf": "SP",
    "counts": {
-    "news": 5,
+    "news": 6,
     "camara": 15,
     "photos": 18,
     "species": 290,
@@ -101,9 +101,7 @@
     "ucs": 2,
     "osm_areas": 0
    },
-   "failed": [
-    "osm"
-   ]
+   "failed": []
   },
   {
    "slug": "ibitiura-de-minas",
@@ -120,7 +118,7 @@
     "osm_areas": 0
    },
    "failed": [
-    "osm"
+    "osmplaces"
    ]
   }
  ]
