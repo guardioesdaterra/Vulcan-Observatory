@@ -2,7 +2,7 @@
  { "slug": "caldas", "osm_rel": 314816, "name": "Caldas", "uf": "MG", "ibge": 3110301, "wiki": "Caldas_(Minas_Gerais)", "wiki_en": "Caldas,_Minas_Gerais", "lat": -21.9167, "lon": -46.3833,
    "camara": { "name": "Câmara Municipal de Caldas", "site": "https://camaracaldas.mg.gov.br/", "kind": "link" } },
  { "slug": "pocos-de-caldas", "osm_rel": 315315, "name": "Poços de Caldas", "uf": "MG", "ibge": 3151800, "wiki": "Poços_de_Caldas", "wiki_en": "Poços_de_Caldas", "lat": -21.7878, "lon": -46.5619,
-   "camara": { "name": "Câmara Municipal de Poços de Caldas", "site": "https://www.pocosdecaldas.mg.leg.br/", "kind": "link" } },
+   "camara": { "name": "Câmara Municipal de Poços de Caldas", "site": "https://www.pocosdecaldas.mg.leg.br/", "kind": "rss", "feed": "https://www.pocosdecaldas.mg.leg.br/RSS" } },
  { "slug": "aguas-da-prata", "osm_rel": 298075, "name": "Águas da Prata", "uf": "SP", "ibge": 3500402, "wiki": "Águas_da_Prata", "wiki_en": "Águas_da_Prata", "lat": -21.9319, "lon": -46.7178,
    "camara": { "name": "Câmara Municipal de Águas da Prata", "site": "https://www.cmaguasdaprata.sp.gov.br/", "kind": "ds" } },
  { "slug": "andradas", "osm_rel": 315087, "name": "Andradas", "uf": "MG", "ibge": 3102605, "wiki": "Andradas", "wiki_en": "Andradas", "lat": -22.0711, "lon": -46.5703,

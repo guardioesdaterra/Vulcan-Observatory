@@ -126,6 +126,10 @@ async function camara(c) {
     const xml = await get(k.feed, { as: 'text' })
     out.items = parseFeed(xml).slice(0, 15).map((i) => ({ title: i.title, date: iso(i.date), url: i.link }))
     out.what = 'notícias do site da Câmara (feed RSS)'
+  } else if (k.kind === 'rss') {
+    const xml = await get(k.feed, { as: 'text' })
+    out.items = parseFeed(xml).slice(0, 15).map((i) => ({ title: i.title, date: iso(i.date), url: i.link }))
+    out.what = 'notícias do site da Câmara (feed RSS)'
   } else if (k.kind === 'ds') {
     out.items = await dsNews(k.site, 8)
     out.what = 'notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)'
