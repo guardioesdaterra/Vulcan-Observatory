@@ -57,7 +57,9 @@ export async function peoplePublic(c) {
     const person = rows && rows[0];
     if (!person) return err(404, 'not_found');
     const lay = ((await sbJson(env, `vulcan_layouts?scope=eq.${esc(scopeOf(person.id))}&select=published,version,published_at`)) || [])[0] || null;
-    return json({ person, layout: lay && lay.published ? { doc: lay.published, version: lay.version } : null }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+    const cv = (await sbJson(env, `vulcan_person_cv_public?person_id=eq.${person.id}&select=area,title,org,start_year,end_year,description,source&order=area.asc,start_year.desc.nullslast`).catch(() => [])) || [];
+    const areas = [...new Set(cv.map((x) => x.area).filter(Boolean))];
+    return json({ person, cv, areas, layout: lay && lay.published ? { doc: lay.published, version: lay.version } : null }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   }
   if (path === '/api/people/suggest' && m === 'POST') {
     if (!sbReady(env) || !env.TURNSTILE_SECRET) return err(503, 'not_configured');

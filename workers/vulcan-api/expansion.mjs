@@ -1,0 +1,255 @@
+// Expansion: opportunities, projects (typed blocks), entity messages (private to the entity).
+// Public reads come from the *_public views (approved only). Messages have NO public view:
+// they are readable only by the profile owner (person.claimed_by) or an admin, via session.
+const esc = (v) => encodeURIComponent(String(v));
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const SLUG = /^[a-z0-9-]{1,80}$/;
+const cleanT = (v, n) => String(v ?? '').replace(/<[^>]*>/g, ' ').replace(/[-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) || '';
+const cleanStrArr = (v, max, n) => (Array.isArray(v) ? v.map((x) => cleanT(x, n)).filter(Boolean).slice(0, max) : []);
+const cleanBlocks = (v) => {
+  if (!Array.isArray(v)) return [];
+  const TYPES = new Set(['descricao', 'texto', 'ficha_tecnica', 'cronograma', 'contribuicao', 'links', 'galeria']);
+  return v.slice(0, 30).map((b) => {
+    const type = cleanT(b && b.type, 20);
+    if (!TYPES.has(type)) return null;
+    const out = { type, title: cleanT(b.title, 120) || undefined };
+    if (b.body !== undefined) out.body = cleanT(b.body, 4000);
+    if (Array.isArray(b.items)) {
+      out.items = b.items.slice(0, 60).map((it) => {
+        const o = {};
+        for (const k of ['role', 'name', 'when', 'what', 'status', 'kind', 'label', 'detail', 'alt', 'credit']) if (it && it[k] !== undefined) o[k] = cleanT(it[k], 200);
+        if (it && it.url !== undefined) { const u = String(it.url || ''); if (/^https:\/\//.test(u) || u.startsWith('/')) o.url = u.slice(0, 500); }
+        return o;
+      });
+    }
+    return out;
+  }).filter(Boolean);
+};
+const cleanSources = (v) => (Array.isArray(v) ? v.slice(0, 20).map((s) => ({
+  system: cleanT(s && (s.system || s.name), 80),
+  url: /^https:\/\//.test(String((s && s.url) || '')) ? String(s.url).slice(0, 500) : undefined,
+  license: cleanT(s && s.license, 160) || undefined,
+  collected_at: cleanT(s && s.collected_at, 40) || undefined,
+})).filter((s) => s.system) : []);
+const slugify = (v) => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+
+const OPP_COLS = 'id,title,kind,areas,org,city,scope,place_id,person_id,url,deadline,amount,description,sources,verified,updated_at';
+const PROJ_COLS = 'id,slug,title,summary,owner_type,owner_id,areas,city,blocks,sources,featured_rank,updated_at';
+
+export async function expansionPublic(c) {
+  const { env, path, m, url, json, err, sbReady, sbJson, sbAll } = c;
+
+  if (path === '/api/opportunities' && m === 'GET') {
+    if (!sbReady(env)) return err(503, 'not_configured');
+    const q = ['select=' + OPP_COLS, 'order=deadline.asc.nullslast,updated_at.desc', 'limit=500'];
+    const kind = url.searchParams.get('kind') || ''; if (/^[a-z_]{1,24}$/.test(kind)) q.push('kind=eq.' + kind);
+    const city = url.searchParams.get('city') || ''; if (city) q.push('city=eq.' + esc(city.slice(0, 80)));
+    const area = url.searchParams.get('area') || ''; if (area) q.push('areas=cs.' + encodeURIComponent('{"' + area.replace(/["{}\\]/g, '').slice(0, 60) + '"}'));
+    const rows = await sbAll(env, 'vulcan_opportunities_public?' + q.join('&'));
+    return json({ generated_at: new Date().toISOString(), count: rows.length, opportunities: rows }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+  }
+
+  if (path === '/api/projects' && m === 'GET') {
+    if (!sbReady(env)) return err(503, 'not_configured');
+    const q = ['select=' + PROJ_COLS, 'order=featured_rank.asc.nullslast,title.asc', 'limit=300'];
+    const ot = url.searchParams.get('owner_type') || ''; if (ot === 'person' || ot === 'place') q.push('owner_type=eq.' + ot);
+    const oid = url.searchParams.get('owner_id') || ''; if (UUID.test(oid)) q.push('owner_id=eq.' + oid);
+    const area = url.searchParams.get('area') || ''; if (area) q.push('areas=cs.' + encodeURIComponent('{"' + area.replace(/["{}\\]/g, '').slice(0, 60) + '"}'));
+    const rows = await sbAll(env, 'vulcan_projects_public?' + q.join('&'));
+    return json({ generated_at: new Date().toISOString(), count: rows.length, projects: rows }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+  }
+
+  if (path === '/api/project' && m === 'GET') {
+    if (!sbReady(env)) return err(503, 'not_configured');
+    const id = url.searchParams.get('id') || '', slug = url.searchParams.get('slug') || '';
+    let rows;
+    if (UUID.test(id)) rows = await sbJson(env, 'vulcan_projects_public?id=eq.' + id + '&select=' + PROJ_COLS);
+    else if (SLUG.test(slug)) rows = await sbJson(env, 'vulcan_projects_public?slug=eq.' + esc(slug) + '&select=' + PROJ_COLS);
+    else return err(400, 'bad_id');
+    const project = rows && rows[0];
+    if (!project) return err(404, 'not_found');
+    return json({ project }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+  }
+
+  return null;
+}
+
+const SESSION_PATHS = new Set(['/api/entity-messages', '/api/my/messages', '/api/my/messages/decide', '/api/admin/entity-messages', '/api/admin/cv', '/api/admin/axes', '/api/admin/opportunities', '/api/admin/projects']);
+
+export async function expansionSession(c) {
+  const { req, env, path, m, url, json, err, readJson, sbJson, sbReady, rateLimited, actor, isAdmin } = c;
+  if (!SESSION_PATHS.has(path)) return null;
+  if (!sbReady(env)) return err(503, 'not_configured');
+
+  // Registered user (any Google session) sends a private message to a person or entity.
+  if (path === '/api/entity-messages' && m === 'POST') {
+    if (await rateLimited(req, env, 'msg:' + actor, 10, 3600)) return err(429, 'rate_limited');
+    const b = await readJson(req, 8000);
+    if (!b) return err(400, 'bad_request');
+    const targetType = b.target_type === 'place' ? 'place' : (b.target_type === 'person' ? 'person' : '');
+    const targetId = String(b.target_id || '');
+    if (!targetType || !UUID.test(targetId)) return err(400, 'bad_target');
+    const kind = b.kind === 'partnership' ? 'partnership' : 'comment';
+    const body = cleanT(b.body, 2000);
+    if (body.length < 2) return err(400, 'missing_body');
+    const exists = targetType === 'person'
+      ? ((await sbJson(env, 'vulcan_people_public?id=eq.' + targetId + '&select=id')) || [])[0]
+      : ((await sbJson(env, 'vulcan_places_public?id=eq.' + targetId + '&select=id')) || [])[0];
+    if (!exists) return err(404, 'not_found');
+    const row = {
+      target_type: targetType, target_id: targetId,
+      author_email: actor, author_name: cleanT(b.author_name, 120) || null,
+      anchor: cleanT(b.anchor, 200) || null,
+      kind, body, status: 'pending',
+    };
+    const out = await sbJson(env, 'vulcan_entity_messages', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    return json({ id: out && out[0] && out[0].id, status: 'pending' }, 201);
+  }
+
+  // Owner of a person profile (claimed_by) or admin reads that entity's inbox.
+  if (path === '/api/my/messages' && m === 'GET') {
+    const tt = url.searchParams.get('target_type') || '', tid = url.searchParams.get('target_id') || '';
+    if ((tt !== 'person' && tt !== 'place') || !UUID.test(tid)) return err(400, 'bad_target');
+    let allowed = isAdmin;
+    if (!allowed && tt === 'person') {
+      const p = ((await sbJson(env, 'vulcan_people?id=eq.' + tid + '&select=claimed_by')) || [])[0];
+      allowed = !!p && (p.claimed_by || '').toLowerCase() === actor.toLowerCase();
+    }
+    if (!allowed) return err(403, 'forbidden');
+    const rows = (await sbJson(env, `vulcan_entity_messages?target_type=eq.${tt}&target_id=eq.${tid}&order=created_at.desc&limit=200`)) || [];
+    return json({ count: rows.length, messages: rows });
+  }
+
+  // Owner or admin moderates one message (accept/reject/archive). Nothing is auto-published.
+  if (path === '/api/my/messages/decide' && m === 'POST') {
+    const b = await readJson(req, 2000);
+    const id = String((b && b.id) || '');
+    const st = ['accepted', 'rejected', 'archived'].includes(b && b.status) ? b.status : '';
+    if (!UUID.test(id) || !st) return err(400, 'bad_request');
+    const msg = ((await sbJson(env, 'vulcan_entity_messages?id=eq.' + id + '&select=id,target_type,target_id,status')) || [])[0];
+    if (!msg) return err(404, 'not_found');
+    let allowed = isAdmin;
+    if (!allowed && msg.target_type === 'person') {
+      const p = ((await sbJson(env, 'vulcan_people?id=eq.' + msg.target_id + '&select=claimed_by')) || [])[0];
+      allowed = !!p && (p.claimed_by || '').toLowerCase() === actor.toLowerCase();
+    }
+    if (!allowed) return err(403, 'forbidden');
+    const out = await sbJson(env, 'vulcan_entity_messages?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify({ status: st, decided_by: actor, decided_at: new Date().toISOString(), decision_note: cleanT(b.decision_note, 500) || null, updated_at: new Date().toISOString() }) });
+    return json({ message: out && out[0] });
+  }
+
+  // Admin inbox across all entities.
+  if (path === '/api/admin/entity-messages' && m === 'GET') {
+    if (!isAdmin) return err(403, 'forbidden');
+    const st = url.searchParams.get('status') || 'pending';
+    const q = ['order=created_at.desc', 'limit=200'];
+    if (['pending', 'accepted', 'rejected', 'archived'].includes(st)) q.push('status=eq.' + st);
+    const rows = (await sbJson(env, 'vulcan_entity_messages?' + q.join('&'))) || [];
+    return json({ count: rows.length, messages: rows });
+  }
+
+  // Admin upserts: cv entries, entity axes, opportunities, projects.
+  if (path === '/api/admin/cv' && m === 'POST') {
+    if (!isAdmin) return err(403, 'forbidden');
+    const b = await readJson(req, 10000);
+    const personId = String((b && b.person_id) || '');
+    if (!UUID.test(personId)) return err(400, 'bad_person');
+    const row = {
+      person_id: personId,
+      area: cleanT(b.area, 80), title: cleanT(b.title, 200),
+      org: cleanT(b.org, 160) || null,
+      start_year: Number.isInteger(Number(b.start_year)) && Number(b.start_year) > 1800 && Number(b.start_year) < 2200 ? Number(b.start_year) : null,
+      end_year: Number.isInteger(Number(b.end_year)) && Number(b.end_year) > 1800 && Number(b.end_year) < 2200 ? Number(b.end_year) : null,
+      description: cleanT(b.description, 2000) || null,
+      source: (() => { const u = String(b.source || ''); return /^https:\/\//.test(u) ? u.slice(0, 500) : (cleanT(b.source, 200) || null); })(),
+      status: ['pending', 'approved', 'hidden'].includes(b.status) ? b.status : 'approved',
+      updated_at: new Date().toISOString(),
+    };
+    if (!row.area || !row.title) return err(400, 'missing_fields');
+    const id = String(b.id || '');
+    const out = UUID.test(id)
+      ? await sbJson(env, 'vulcan_person_cv?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
+      : await sbJson(env, 'vulcan_person_cv', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    return json({ entry: out && out[0] }, UUID.test(id) ? 200 : 201);
+  }
+
+  if (path === '/api/admin/axes' && m === 'POST') {
+    if (!isAdmin) return err(403, 'forbidden');
+    const b = await readJson(req, 6000);
+    const placeId = String((b && b.place_id) || '');
+    if (!UUID.test(placeId)) return err(400, 'bad_place');
+    const row = {
+      place_id: placeId,
+      kind: ['frente', 'eixo', 'tematica'].includes(b.kind) ? b.kind : 'frente',
+      label: cleanT(b.label, 120), description: cleanT(b.description, 1000) || null,
+      ord: Number.isInteger(Number(b.ord)) ? Number(b.ord) : 0,
+      status: ['pending', 'approved', 'hidden'].includes(b.status) ? b.status : 'approved',
+      updated_at: new Date().toISOString(),
+    };
+    if (!row.label) return err(400, 'missing_fields');
+    const id = String(b.id || '');
+    const out = UUID.test(id)
+      ? await sbJson(env, 'vulcan_entity_axes?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
+      : await sbJson(env, 'vulcan_entity_axes', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    return json({ axis: out && out[0] }, UUID.test(id) ? 200 : 201);
+  }
+
+  if (path === '/api/admin/opportunities' && m === 'POST') {
+    if (!isAdmin) return err(403, 'forbidden');
+    const b = await readJson(req, 12000);
+    const KINDS = ['edital', 'vaga', 'oficina', 'chamada', 'residencia', 'parceria', 'fomento_resultado'];
+    const row = {
+      title: cleanT(b.title, 200),
+      kind: KINDS.includes(b.kind) ? b.kind : 'edital',
+      areas: cleanStrArr(b.areas, 12, 60),
+      org: cleanT(b.org, 160) || null, city: cleanT(b.city, 120) || null,
+      scope: b.scope === 'outside' ? 'outside' : 'plateau',
+      url: /^https:\/\//.test(String(b.url || '')) ? String(b.url).slice(0, 500) : null,
+      deadline: /^\d{4}-\d{2}-\d{2}$/.test(String(b.deadline || '')) ? String(b.deadline) : null,
+      amount: cleanT(b.amount, 60) || null,
+      description: cleanT(b.description, 3000) || null,
+      sources: cleanSources(b.sources),
+      verified: b.verified === true,
+      status: ['draft', 'pending', 'approved', 'rejected', 'hidden'].includes(b.status) ? b.status : 'pending',
+      review_note: cleanT(b.review_note, 500) || null,
+      updated_at: new Date().toISOString(),
+    };
+    if (!row.title) return err(400, 'missing_fields');
+    if (row.status === 'approved') { row.reviewed_by = actor; row.reviewed_at = new Date().toISOString(); }
+    const id = String(b.id || '');
+    const out = UUID.test(id)
+      ? await sbJson(env, 'vulcan_opportunities?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
+      : await sbJson(env, 'vulcan_opportunities', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    return json({ opportunity: out && out[0] }, UUID.test(id) ? 200 : 201);
+  }
+
+  if (path === '/api/admin/projects' && m === 'POST') {
+    if (!isAdmin) return err(403, 'forbidden');
+    const b = await readJson(req, 30000);
+    const ownerType = b.owner_type === 'place' ? 'place' : (b.owner_type === 'person' ? 'person' : '');
+    const ownerId = String((b && b.owner_id) || '');
+    if (!ownerType || !UUID.test(ownerId)) return err(400, 'bad_owner');
+    const before = UUID.test(String(b.id || '')) ? ((await sbJson(env, 'vulcan_projects?id=eq.' + String(b.id) + '&select=slug')) || [])[0] : null;
+    let slug = slugify(cleanT(b.slug, 80) || (before && before.slug) || cleanT(b.title, 200)) || 'projeto';
+    const clash = ((await sbJson(env, 'vulcan_projects?slug=eq.' + esc(slug) + '&select=id&limit=1')) || [])[0];
+    if (clash && (!before || clash.id !== String(b.id))) slug = (slug + '-' + crypto.randomUUID().slice(0, 6)).slice(0, 80);
+    const row = {
+      slug, title: cleanT(b.title, 200), summary: cleanT(b.summary, 500) || null,
+      owner_type: ownerType, owner_id: ownerId,
+      areas: cleanStrArr(b.areas, 12, 60), city: cleanT(b.city, 120) || null,
+      blocks: cleanBlocks(b.blocks), sources: cleanSources(b.sources),
+      featured_rank: (b.featured_rank === null || b.featured_rank === '' || b.featured_rank === undefined) ? null : (Number.isInteger(Number(b.featured_rank)) ? Number(b.featured_rank) : null),
+      status: ['draft', 'pending', 'approved', 'hidden'].includes(b.status) ? b.status : 'pending',
+      review_note: cleanT(b.review_note, 500) || null,
+      updated_at: new Date().toISOString(),
+    };
+    if (!row.title) return err(400, 'missing_fields');
+    const id = String(b.id || '');
+    const out = UUID.test(id)
+      ? await sbJson(env, 'vulcan_projects?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
+      : await sbJson(env, 'vulcan_projects', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    return json({ project: out && out[0] }, UUID.test(id) ? 200 : 201);
+  }
+
+  return null;
+}

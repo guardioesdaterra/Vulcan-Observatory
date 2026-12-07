@@ -4,6 +4,7 @@ import { layoutsPublic, layoutsAdmin } from './layouts.mjs';
 import { handlePublic as suggestPublic, handleAdmin as suggestAdmin } from './suggestions.mjs';
 import { postsPublic, postsAdmin } from './posts.mjs';
 import { peoplePublic, peopleSession, peopleAdmin } from './people.mjs';
+import { expansionPublic, expansionSession } from './expansion.mjs';
 // Vulcan platform API: Google sign-in session, admin allow-list, submissions.
 // Places (Supabase, EG-Maps project): SUPABASE_URL (text), SUPABASE_SERVICE_KEY (secret), TURNSTILE_SECRET (secret) and TURNSTILE_SITE_KEY (text) for the public form.
 // Bindings: ALLOW (KV), GOOGLE_CLIENT_ID (text), SESSION_SECRET (secret), ADMIN_EMAILS (secret, comma list), ALLOWED_ORIGIN (text, optional).
@@ -188,6 +189,7 @@ async function route(req, env) {
   if (path === '/api/place' || path === '/api/suggest') { const r = await suggestPublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, placeAudit }); if (r) return r; }
   if (path === '/api/posts' && m === 'GET') return postsPublic({ env, json, err, sbReady, sbAll });
   { const r = await peoplePublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, sbAll, me: async () => { const s = await readSession(req, env).catch(() => null); if (!s) return null; const ro = await roleOf(env, s.email); return { email: s.email, isAdmin: !!ro.isAdmin }; } }); if (r) return r; }
+  { const r = await expansionPublic({ req, env, path, m, url, json, err, sbReady, sbJson, sbAll }); if (r) return r; }
 
   // everything below needs a valid session; roles come from storage on every call
   const sess = await readSession(req, env);
@@ -199,6 +201,7 @@ async function route(req, env) {
 
   // Profile owner (claimed_by, allowlisted member) or admin: save and publish the page layout.
   { const r = await peopleSession({ req, env, path, m, json, err, readJson, sb, sbJson, sbReady, placeAudit, actor: sess.email, isAdmin: role.isAdmin }); if (r) return r; }
+  { const r = await expansionSession({ req, env, path, m, url, json, err, readJson, sbJson, sbReady, rateLimited, actor: sess.email, isAdmin: role.isAdmin }); if (r) return r; }
 
   if (path === '/api/submissions' && m === 'POST') {
     if (await rateLimited(req, env, 'sub:' + sess.email, 10, 3600)) return err(429, 'rate_limited');
