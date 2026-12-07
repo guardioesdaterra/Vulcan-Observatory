@@ -88,8 +88,8 @@
     <!-- 09 BARRAGEM: um bloco só (manchete, trecho do filme, quadro oficial, detalhes) -->
     <section id="barragem" class="sec dark dam">
       <div class="chap mono"><b>05</b><i /><span>{{ t(`Barragem`) }}</span></div>
-      <h2 class="display big">{{ t(`Barragens em Caldas: alerta e emergência 1`) }}</h2>
-      <p class="dam-l">{{ t(`Boletim da ANM, dados até 02/12/2026: BAR em Alerta, D4 e BNF em Emergência 1. Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
+      <h2 class="display big">{{ t(`Barragens em Caldas`) }}{{ damLevels ? ': ' + damLevels : '' }}</h2>
+      <p class="dam-l">{{ t(`Boletim da ANM, dados até`) }} {{ damUntil }}. {{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
       <DamClip />
       <DamBlock />
     </section>
@@ -259,6 +259,8 @@ import { CALDERA_STEPS, LAYERS, CITY_ORDER, CITY_IMG, CITY_PHOTOS } from '~/cont
 import { munSlug } from '~/content/municipios'
 const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
 const { t, locale } = useLocale()
+const { items: damItems, until: damUntil } = useDamBoard()
+const damLevels = computed(() => [...new Set(damItems.value.map((b) => (locale.value === 'en' ? b.stEn : b.st).toLowerCase()))].join(locale.value === 'en' ? ' and ' : ' e '))
 const img = useImg()
 const igData = await useInstagramPosts()
 const hasIg = computed(() => (igData.value?.posts?.length ?? 0) > 0)

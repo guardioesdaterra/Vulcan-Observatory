@@ -1,13 +1,13 @@
 <template>
   <div class="dm">
     <section class="sec dm-sec dm-stats" aria-label="Status">
-      <h3 class="mono dm-tl-h dm-ofi">{{ t(`O quadro hoje, nos dados oficiais`) }} · ANM, {{ t(`dados até`) }} 02/12/2026</h3>
+      <h3 class="mono dm-tl-h dm-ofi">{{ t(`O quadro hoje, nos dados oficiais`) }} · ANM, {{ t(`dados até`) }} {{ until }}</h3>
       <ul class="dm-board">
-        <li v-for="b in DAM_BOARD" :key="b.name" :class="'l' + b.lvl">
+        <li v-for="b in items" :key="b.name" :class="'l' + b.lvl">
           <span class="dm-chip mono"><i />{{ en ? b.stEn : b.st }}</span>
-          <b class="display">{{ en ? b.nameEn : b.name }}</b>
-          <span class="mono dm-where">{{ en ? b.whereEn : b.where }}</span>
-          <a class="mono" :href="b.url" target="_blank" rel="noopener">{{ b.src }} · {{ fmt(b.d) }}</a>
+          <b class="display">{{ b.name }}</b>
+          <span class="mono dm-where">{{ b.city }} ({{ b.uf }})</span>
+          <a v-if="data" class="mono" :href="data.source.url" target="_blank" rel="noopener">{{ data.source.name }} · {{ fmt(data.data_until) }}</a>
         </li>
       </ul>
       <div class="dm-split">
@@ -42,7 +42,8 @@
 </template>
 
 <script setup lang="ts">
-import { DAM_GROUPS, DAM_BOARD, DAM_SPLIT, DAM_TIMELINE } from '~/content/dam'
+import { DAM_GROUPS, DAM_SPLIT, DAM_TIMELINE } from '~/content/dam'
+const { data, items, until } = useDamBoard()
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const M = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']

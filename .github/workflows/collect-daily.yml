@@ -12,6 +12,10 @@ jobs:
         with: { node-version: 22 }
       - name: Collect public sources
         run: node scripts/collect.mjs
+      - name: Terras raras counts per municipality (spatial join on the fresh ANM polygons)
+        run: |
+          pip install shapely pyproj
+          python3 scripts/terras-raras-municipios.py || echo "terras-raras-municipios failed, keeping previous file"
       - name: Commit data when it changed
         run: |
           git config user.name guardioesdaterra

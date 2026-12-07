@@ -1,15 +1,15 @@
 <template>
   <div class="dhc">
-    <a v-for="b in DAM_BOARD" :key="b.name" class="dhc-i" :class="'l' + b.lvl" href="#barragem-inb">
+    <a v-for="b in items" :key="b.name" class="dhc-i" :class="'l' + b.lvl" href="#barragem-inb">
       <span class="mono dhc-s"><i />{{ en ? b.stEn : b.st }}</span>
-      <span class="dhc-n">{{ en ? b.nameEn : b.name }}</span>
+      <span class="dhc-n">{{ b.name }}</span>
     </a>
-    <p class="mono dhc-src">{{ t(`Fonte: boletim mensal da ANM, dados até 02/12/2026.`) }} <a href="#barragem-inb">{{ t(`Ver fontes e detalhes`) }} ↓</a></p>
+    <p class="mono dhc-src"><template v-if="data">{{ t(`Fonte: boletim mensal da ANM, dados até`) }} {{ until }}.</template> <a href="#barragem-inb">{{ t(`Ver fontes e detalhes`) }} ↓</a></p>
   </div>
 </template>
 
 <script setup lang="ts">
-import { DAM_BOARD } from '~/content/dam'
+const { data, items, until } = useDamBoard()
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 </script>

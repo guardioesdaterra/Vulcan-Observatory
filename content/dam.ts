@@ -63,12 +63,7 @@ export const DAM_QUOTES = [
   { pt: 'a zona de autossalvamento requer uma atenção principalmente em caso de rompimento dessa barragem', en: 'the self-rescue zone requires attention, mainly if this dam fails', t: '15:23' },
 ]
 
-// Quick read at the top of the section: structure, status, who says so. Only what the ANM bulletin and the Prefeitura letter state.
-export const DAM_BOARD = [
-  { name: 'Barragem de Rejeitos (BAR)', nameEn: 'Tailings dam (BAR)', where: 'INB Caldas', whereEn: 'INB Caldas', st: 'Alerta', stEn: 'Alert', lvl: 1, src: 'ANM, boletim nov/2026', url: BOL('novembro'), d: '2026-12-02' },
-  { name: 'Barragem D4', nameEn: 'D4 dam', where: 'INB Caldas', whereEn: 'INB Caldas', st: 'Emergência 1', stEn: 'Emergency 1', lvl: 2, src: 'ANM, boletim nov/2026', url: BOL('novembro'), d: '2026-12-02' },
-  { name: 'Bacia Nestor Figueiredo (BNF)', nameEn: 'Nestor Figueiredo basin (BNF)', where: 'INB Caldas', whereEn: 'INB Caldas', st: 'Emergência 1', stEn: 'Emergency 1', lvl: 2, src: 'ANM, boletim nov/2026', url: BOL('novembro'), d: '2026-12-02' },
-]
+// The status board (dams in alert/emergency) is not here: it is read from public/data/dam-board.json (scripts/collect-dam.mjs, ANM bulletin).
 export const DAM_SPLIT = { total: 12, parts: [{ k: 'Alcoa', n: 9 }, { k: 'DME', n: 3 }], src: 'Prefeitura, Of. 351/2026-SMSEGMU', url: 'https://siave.pocosdecaldas.mg.leg.br/arquivo?Id=324859' }
 export const DAM_TIMELINE = [
   { d: '2023-07-14', pt: 'ANM entrega parecer com 18 exigências às barragens da INB em Caldas', en: 'ANM delivers an opinion with 18 requirements for the INB dams in Caldas', url: 'https://www.gov.br/anm/pt-br/assuntos/noticias/anm-exige-adequacoes-em-barragens-da-inb-em-caldas-mg', src: 'ANM' },
