@@ -1163,4 +1163,10 @@ export const EN: Record<string, string> = {
  "Publicar só o que tem fonte.": "Publish only what has a source.",
  "Feito por Tupã Levi e suas ferramentas de tecnologia": "Made by Tupã Levi and their technology tools",
  "Curtir esta cidade": "Like this city",
+ "Entrar · Boletim": "Sign in · Bulletin",
+ "Boletim por cidade": "City bulletin",
+ "Receba o que acontece na sua cidade": "Get what happens in your city",
+ "Entre, diga onde você mora e quais cidades frequenta. Toda semana ou todo mês, um boletim com notícias, Câmara e pedidos da população, cada item com fonte e data.": "Sign in and tell us where you live and which cities you visit. Every week or month, a bulletin with news, City Council items and population demands, each item with source and date.",
+ "Entrar e montar o meu boletim": "Sign in and set up my bulletin",
+ "Ver um boletim": "See a bulletin",
 }

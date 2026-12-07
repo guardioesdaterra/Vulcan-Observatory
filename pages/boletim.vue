@@ -1,0 +1,89 @@
+<template>
+  <main class="bl">
+    <PageHead :kicker="L('Boletim por cidade', 'City bulletin')" :title="L('Boletim', 'Bulletin') + (kind === 'weekly' ? L(' semanal', ' weekly') : L(' mensal', ' monthly'))" :lede="lede" />
+    <div class="bl-bar">
+      <div class="bl-seg" role="group" :aria-label="L('Período', 'Period')">
+        <button type="button" :class="{ on: kind === 'weekly' }" :aria-pressed="kind === 'weekly'" @click="kind = 'weekly'">{{ L('Semanal', 'Weekly') }}</button>
+        <button type="button" :class="{ on: kind === 'monthly' }" :aria-pressed="kind === 'monthly'" @click="kind = 'monthly'">{{ L('Mensal', 'Monthly') }}</button>
+      </div>
+      <NuxtLink to="/conta" class="btn line">{{ ready && cities.length ? L('Mudar cidades', 'Change cities') : L('Escolher cidades', 'Choose cities') }}</NuxtLink>
+    </div>
+    <p v-if="!ready" class="mono bl-note" role="status">{{ L('Montando o boletim…', 'Building the bulletin…') }}</p>
+    <div v-else-if="!cities.length" class="bl-empty"><p>{{ L('Escolha a cidade onde você mora e as que frequenta para montar o boletim.', 'Choose the city you live in and the ones you visit to build the bulletin.') }}</p><NuxtLink to="/conta" class="btn">{{ L('Entrar e escolher', 'Sign in and choose') }} →</NuxtLink></div>
+    <template v-else>
+      <section v-for="c in blocks" :key="c.slug" class="bl-c" :aria-labelledby="'bl-' + c.slug">
+        <h2 :id="'bl-' + c.slug" class="display">{{ cityLabel(c.name) }}<small v-if="c.slug === prefs.home" class="mono">{{ L('onde você mora', 'where you live') }}</small></h2>
+        <h3 class="mono bl-h">{{ L('Notícias', 'News') }}<span v-if="c.recent">{{ L(' · mais recentes', ' · most recent') }}</span></h3>
+        <ul class="bl-l"><li v-for="n in c.news" :key="n.url"><a :href="n.url" target="_blank" rel="noopener">{{ n.title }}</a><span class="mono">{{ n.source }} · {{ fmt(n.date) }}</span></li></ul>
+        <template v-if="c.camara.length"><h3 class="mono bl-h">{{ L('Câmara Municipal', 'City Council') }}</h3>
+          <ul class="bl-l"><li v-for="n in c.camara" :key="n.url"><a :href="n.url" target="_blank" rel="noopener">{{ n.title }}</a><span class="mono">{{ L('Câmara', 'Council') }} · {{ fmt(n.date) }}</span></li></ul></template>
+      </section>
+      <section v-if="qs.length" class="bl-c" aria-labelledby="bl-q">
+        <h2 id="bl-q" class="display">{{ L('Perguntas enviadas', 'Questions sent') }}</h2>
+        <ul class="bl-l"><li v-for="q in qs" :key="q.slug + q.asked_on"><a :href="q.source_url" target="_blank" rel="noopener">{{ locale === 'en' && q.question_en ? q.question_en : q.question_pt }}</a><span class="mono">{{ q.source_label }} · {{ fmt(q.asked_on) }}</span></li></ul>
+        <NuxtLink to="/perguntas" class="btn line">{{ L('Todas as perguntas', 'All questions') }} →</NuxtLink>
+      </section>
+      <section class="bl-c" aria-labelledby="bl-d">
+        <h2 id="bl-d" class="display">{{ L('O que a população pede', 'What the population asks for') }}</h2>
+        <ul class="bl-l"><li v-for="d in DEMANDS12" :key="d.pt"><b>{{ L(d.pt, d.en) }}</b> {{ L(d.dpt, d.den) }}</li></ul>
+        <p class="mono bl-src"><a :href="DEMANDS_SRC" target="_blank" rel="noopener">terravivaaguarara.org/reivindicacoes</a> · 25/06/2026</p>
+      </section>
+      <section v-if="issue" class="bl-c" aria-labelledby="bl-j">
+        <h2 id="bl-j" class="display">{{ L('Jornal do Vulcão', 'Volcano Journal') }}</h2>
+        <p class="bl-p">{{ issue.label }}</p>
+        <a class="btn" :href="base + 'jornal/' + issue.file" target="_blank" rel="noopener">{{ L('Ler o PDF', 'Read the PDF') }} →</a>
+      </section>
+    </template>
+  </main>
+</template>
+<script setup lang="ts">
+import { MUN_SLUGS } from '~/content/municipios'
+import { DEMANDS12, DEMANDS_SRC } from '~/content/demands'
+import { cityLabel } from '~/composables/useCityLabel'
+import { loadPrefs, type BoletimPrefs } from '~/composables/useBoletimPrefs'
+type It = { title: string; url: string; source?: string; date: string }
+type Q = { asked_on: string; slug: string; question_pt: string; question_en?: string; source_label: string; source_url: string }
+const { locale } = useLocale()
+const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
+useHead(() => ({ title: L('Boletim por cidade · Vulcan Observatory', 'City bulletin · Vulcan Observatory') }))
+const base = useRuntimeConfig().app.baseURL
+const kind = ref<'weekly' | 'monthly'>('weekly')
+const prefs = reactive<BoletimPrefs>({ home: '', visits: [], weekly: true, monthly: false })
+const ready = ref(false)
+const data = reactive<Record<string, { news: It[]; camara: It[] }>>({})
+const allQ = ref<Q[]>([])
+const issues = ref<any[]>([])
+const cities = computed(() => [...new Set([prefs.home, ...prefs.visits].filter(Boolean))])
+onMounted(async () => {
+  const x = await loadPrefs(); Object.assign(prefs, x.prefs)
+  if (!prefs.weekly && prefs.monthly) kind.value = 'monthly'
+  const get = async (u: string) => { try { return await $fetch<any>(base + u) } catch { return null } }
+  await Promise.all(cities.value.map(async (s) => { const j = await get(`data/municipios/${s}.json`); data[s] = { news: j?.blocks?.news?.items || [], camara: j?.blocks?.camara?.items || [] } }))
+  allQ.value = (await get('data/perguntas.json'))?.questions || []
+  issues.value = (await get('jornal/index.json'))?.issues || []
+  ready.value = true
+})
+const days = computed(() => (kind.value === 'weekly' ? 7 : 30))
+const cut = computed(() => { const d = new Date(); d.setDate(d.getDate() - days.value); return d.toISOString().slice(0, 10) })
+const byDate = (a: It, b: It) => (a.date < b.date ? 1 : -1)
+const blocks = computed(() => cities.value.map((slug) => {
+  const name = MUN_SLUGS.find((m) => m.slug === slug)?.name || slug
+  const d = data[slug] || { news: [], camara: [] }
+  const win = d.news.filter((n) => n.date >= cut.value).sort(byDate)
+  const recent = !win.length
+  return { slug, name, recent, news: (recent ? [...d.news].sort(byDate).slice(0, 3) : win.slice(0, 12)), camara: d.camara.filter((n) => n.date >= cut.value).sort(byDate).slice(0, 8) }
+}))
+const qs = computed(() => allQ.value.filter((q) => q.asked_on >= cut.value).sort((a, b) => (a.asked_on < b.asked_on ? 1 : -1)))
+const issue = computed(() => issues.value.filter((i) => i.kind === kind.value).sort((a, b) => (a.end < b.end ? 1 : -1))[0])
+const fmt = (s: string) => { const [y, m, d] = (s || '').split('-'); return d ? `${d}/${m}/${y}` : s }
+const lede = computed(() => L(`Notícias, itens da Câmara, perguntas e pedidos da população das suas cidades. Período: desde ${fmt(cut.value)}. Cada item mostra a fonte e a data.`, `News, City Council items, questions and population demands for your cities. Period: since ${fmt(cut.value)}. Each item shows its source and date.`))
+</script>
+<style scoped>
+.bl-bar { display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; margin:0 0 2rem }
+.bl-seg { display:inline-flex; border:1.5px solid var(--ink); border-radius:99px; overflow:hidden } .bl-seg button { min-height:44px; padding:0 1.2rem; background:none; border:0; color:inherit; font:inherit; cursor:pointer } .bl-seg button.on { background:var(--acc); color:#fff }
+.bl-note { margin:2rem 0 } .bl-empty { margin:1rem 0 3rem; display:grid; gap:1rem; justify-items:start; max-width:44ch }
+.bl-c { margin:0 0 3rem; max-width:62rem } .bl-c h2 { font-size:clamp(1.8rem,3.6vw,2.8rem); line-height:1.05; margin:0 0 1rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.8rem } .bl-c h2 small { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--acc-t) }
+.bl-h { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; margin:1.2rem 0 .4rem; font-weight:600 }
+.bl-l { list-style:none; margin:0 0 1rem; padding:0 } .bl-l li { display:grid; gap:.2rem; padding:.8rem 0; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); line-height:1.4 } .bl-l li span { font-size:.78rem; opacity:.75 }
+.bl-l a { color:inherit; text-underline-offset:3px; overflow-wrap:anywhere } .bl-src, .bl-p { margin:0 0 1rem } .bl-src { font-size:.8rem }
+</style>

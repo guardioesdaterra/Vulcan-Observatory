@@ -13,6 +13,13 @@
 
     <Marquee class="band display" :speed="90"><span>{{ t(`Água é bem comum`) }}</span><i class="dot" aria-hidden="true" /><span>{{ t(`Evidência da comunidade`) }}</span><i class="dot" aria-hidden="true" /><span>{{ t(`Planalto Vulcânico`) }}</span><i class="dot" aria-hidden="true" /></Marquee>
 
+    <section class="sec bl-cta" aria-labelledby="bl-cta-h">
+      <p class="mono bl-cta-k">{{ t(`Boletim por cidade`) }}</p>
+      <h2 id="bl-cta-h" class="display">{{ t(`Receba o que acontece na sua cidade`) }}</h2>
+      <p class="bl-cta-p">{{ t(`Entre, diga onde você mora e quais cidades frequenta. Toda semana ou todo mês, um boletim com notícias, Câmara e pedidos da população, cada item com fonte e data.`) }}</p>
+      <div class="bl-cta-a"><NuxtLink to="/conta" class="btn lava">{{ t(`Entrar e montar o meu boletim`) }} →</NuxtLink><NuxtLink to="/boletim" class="btn line">{{ t(`Ver um boletim`) }}</NuxtLink></div>
+    </section>
+
     <!-- 01 MANIFESTO -->
     <section id="manifesto" class="vbg sec manifesto">
       <BgVideo clip="scene-01" bg="bg-01" :bubble="false" />
@@ -384,6 +391,11 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 </script>
 
 <style scoped>
+.bl-cta { padding-block:clamp(2.5rem,6vw,4.5rem); display:grid; gap:1rem; justify-items:start }
+.bl-cta h2 { font-size:clamp(2rem,5vw,3.8rem); line-height:1.03; margin:0; max-width:18ch }
+.bl-cta-k { margin:0; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--acc-t) }
+.bl-cta-p { max-width:52ch; line-height:1.5; margin:0 }
+.bl-cta-a { display:flex; flex-wrap:wrap; gap:.6rem }
 .hero { position:relative; min-height:100svh; color:#fff; display:flex; align-items:flex-end; overflow:hidden; background:#000 }
 .hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 22s ease-out both }
 @keyframes kb { from { transform:scale(1.08) } to { transform:scale(1) } }
