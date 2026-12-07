@@ -179,9 +179,9 @@
       <div class="chap mono"><b>09</b><i /><span>{{ t(`Agora na região`) }}</span></div>
       <h2 class="display big">{{ t(`Manchetes`) }}</h2>
       <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
-      <MoreList tag="ul" class="n-list" :n="4" :step="8" lazy>
+      <VoGlassList variant="panel" tag="ul" class="n-list" :n="4" :step="8" lazy>
         <li v-for="n in news" :key="n.id" class="n-item"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ (n.published_at || n.source.collected_at).slice(0, 10) }}</span><span class="n-t display">{{ n.title }}</span><span class="mono mut">{{ n.city }} · {{ n.source.name }}</span></a><ContributeBtn :city="n.city" kind="noticia" :note="n.title" :text="t('Sugerir fonte')" sm /></li>
-      </MoreList>
+      </VoGlassList>
       <p class="mono mut cap">{{ t(`Só título e link, com cidade, fonte e data de publicação. Filtrado por município e tema (água, mineração, terras raras, radioatividade, ambiente). Coleta a cada 6 horas.`) }}</p>
       <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
     </section>
@@ -248,9 +248,9 @@
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
       <p class="dir-stats"><LiveStat :value="stChannels" :label="t(`canais oficiais`)" :stale="liveStale" /></p>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
-      <MoreList tag="ul" class="dir-list" :n="6" :step="12" lazy :key="ctipo">
+      <VoGlassList variant="panel" tag="ul" class="dir-list" :n="6" :step="12" lazy :key="ctipo">
         <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial' : 'Site oficial (confirmar)') }}</span></a></li>
-      </MoreList>
+      </VoGlassList>
       <p class="mono dir-c">{{ t('Só canais institucionais públicos, sem telefones pessoais. Verificado em') }} {{ canais?.checked_at }}. {{ t('Números só quando publicados na página oficial.') }}</p>
       <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
     </section>

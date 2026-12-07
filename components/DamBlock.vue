@@ -29,13 +29,13 @@
     <section v-for="(g, gi) in DAM_GROUPS" :id="'barragem-' + g.id" :key="g.id" class="sec dm-sec" :class="gi % 2 ? 'dm-alt' : ''">
       <div class="chap mono"><b>05.{{ gi + 1 }}</b><i /><span>{{ en ? g.kickerEn : g.kicker }}</span></div>
       <h3 class="display dm-h">{{ en ? g.titleEn : g.title }}</h3>
-      <MoreList tag="ol" class="dm-list" :n="4" :step="6">
+      <VoGlassList variant="panel" tag="ol" class="dm-list" :n="4" :step="6">
         <li v-for="(it, i) in g.items" :key="i" class="dm-row">
           <span class="mono dm-d">{{ fmt(it.d) }}</span>
           <p class="dm-t">{{ en ? it.en : it.pt }}</p>
           <a class="mono dm-s" :href="it.url" target="_blank" rel="noopener">{{ it.src }}<small v-if="it.note"> ({{ t(it.note) }})</small></a>
         </li>
-      </MoreList>
+      </VoGlassList>
     </section>
 
   </div>

@@ -30,7 +30,7 @@ const ha = (n: number) => n.toLocaleString(en.value ? 'en-GB' : 'pt-BR') + ' ha'
         <select v-model="city"><option value="">{{ l('allc') }}</option><option v-for="c in cities" :key="c" :value="c">{{ cityLabel(c) }}</option></select>
       </label>
     </div>
-    <MoreList v-if="shown.length" :key="st + city" tag="ul" class="pa-list" :n="4">
+    <VoGlassList variant="panel" v-if="shown.length" :key="st + city" tag="ul" class="pa-list" :n="4">
       <li v-for="i in shown" :key="i.id" :id="'ua-' + i.id" :class="i.status">
         <div class="pa-head"><span class="pa-badge mono" :class="i.status">{{ l(i.status) }}</span><span class="mono mut">{{ i.sphere }} · {{ i.category }}</span></div>
         <h3 class="display">{{ i.name }}</h3>
@@ -40,7 +40,7 @@ const ha = (n: number) => n.toLocaleString(en.value ? 'en-GB' : 'pt-BR') + ' ha'
         <p v-if="i.attribution" class="pa-attr"><b class="mono">{{ l('attr') }}</b> {{ en ? i.attribution.en : i.attribution.pt }}</p>
         <p class="mono pa-src"><b>{{ l('src') }}:</b> <a v-for="s in i.sources" :key="s.url" :href="s.url" target="_blank" rel="noopener">{{ s.label }}</a></p>
       </li>
-    </MoreList>
+    </VoGlassList>
     <p v-else class="mut" role="status">{{ l('none') }}</p>
     <p class="mono mut pa-note">{{ en ? doc.note.en : doc.note.pt }}</p>
   </div>

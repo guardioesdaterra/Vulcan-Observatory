@@ -64,9 +64,9 @@
         <p class="xp-lede">{{ t(`Cada área mostra se está registrada, em processo ou só proposta, com a base legal e a fonte. Propostas e recomendações são identificadas como tal e não valem como proteção.`) }}</p>
         <ProtectedAreas />
         <h3 class="display xp-h3">{{ t(`Cadastro nacional (CNUC)`) }}</h3>
-        <MoreList tag="ul" v-if="uni" class="xp-list" :n="6">
+        <VoGlassList variant="panel" tag="ul" v-if="uni" class="xp-list" :n="6">
           <li v-for="u in uni.items" :key="u.name"><b>{{ u.name }}</b><span class="mono">{{ u.sphere }} · {{ u.category }} · {{ u.year }} · {{ u.municipalities }}</span></li>
-        </MoreList>
+        </VoGlassList>
         <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <p v-if="uni" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="uni.source_url" target="_blank" rel="noopener">{{ uni.source }}</a> · {{ uni.note }}</p>
@@ -79,9 +79,9 @@
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Espécies endêmicas e riqueza do planalto`) }}</h2>
         <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <p class="xp-lede">{{ t(`Os números abaixo vêm de artigos científicos sobre o planalto, citados em cada item. Endêmica quer dizer que só foi registrada na área indicada.`) }}</p>
-        <MoreList tag="ul" class="xp-facts" :n="6">
+        <VoGlassList variant="panel" tag="ul" class="xp-facts" :n="6">
           <li v-for="f in BIO_FACTS" :key="f.big + f.ref"><b class="display">{{ locale === 'en' ? f.big.replace('.', ',') : f.big }}</b><p><span v-html="ital(locale === 'en' ? f.en : f.pt)" /> <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></p></li>
-        </MoreList>
+        </VoGlassList>
         <h3 class="display xp-h3">{{ t(`O que os autores dizem sobre pressão e proteção`) }}</h3>
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <MoreList tag="ul" class="xp-notes" :n="4">
@@ -98,13 +98,13 @@
         <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <p class="xp-lede">{{ t(`Águas da Prata (SP) fica na borda do Maciço Alcalino de Poços de Caldas. Este perfil reúne o que artigos científicos dizem sobre geologia, relevo, as fontes minerais e a conservação da Mata Atlântica. Este resumo não traz inventário biológico específico de Águas da Prata.`) }}</p>
         <h3 class="display xp-h3">{{ t(`Geologia e relevo`) }}</h3>
-        <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in PRATA_GEO" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
+        <VoGlassList variant="panel" tag="ul" class="xp-facts" :n="6"><li v-for="f in PRATA_GEO" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></VoGlassList>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in PRATA_GEO_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></MoreList>
         <h3 class="display xp-h3">{{ t(`As fontes minerais`) }}</h3>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in PRATA_HYDRO" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></MoreList>
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <h3 class="display xp-h3">{{ t(`Mata Atlântica, mata ripária e geoconservação`) }}</h3>
-        <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in PRATA_CONS" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
+        <VoGlassList variant="panel" tag="ul" class="xp-facts" :n="6"><li v-for="f in PRATA_CONS" :key="f.big"><b class="display">{{ en(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></VoGlassList>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in PRATA_CONS_NOTES" :key="f.pt.slice(0, 20)"><span>{{ pl(f) }} <RefLinks :refs="f.ref" /></span></li></MoreList>
         <MoreList tag="ol" class="xp-refs" :n="5"><li v-for="r in PRATA_REFS" :id="'ref-' + r.id" :key="r.id"><b>{{ r.cite }}.</b> {{ r.title }} <a :href="'https://doi.org/' + r.doi" target="_blank" rel="noopener" class="mono">doi:{{ r.doi }}</a></li></MoreList>
         <ContributeBtn kind="noticia" city="Águas da Prata" note="Estudo sobre Águas da Prata" :text="t('Enviar um estudo ou registro')" sm />
@@ -115,7 +115,7 @@
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O que se sabe, cidade por cidade`) }}</h2>
         <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <p class="xp-lede">{{ t(`Geologia, rios e vida de cada um dos sete municípios. "Sem estudo municipal específico" quer dizer que a revisão em que nos baseamos não achou um. Isso não prova que não exista. Cada cidade tem uma página própria com notícias, Câmara, fotos, biodiversidade, cultura e áreas protegidas.`) }}</p>
-        <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in MUN_MASSIF" :key="f.big"><b class="display">{{ en2(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></MoreList>
+        <VoGlassList variant="panel" tag="ul" class="xp-facts" :n="6"><li v-for="f in MUN_MASSIF" :key="f.big"><b class="display">{{ en2(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></VoGlassList>
         <MoreList tag="div" class="xp-mun" :n="4">
           <article v-for="r in MUN_ROWS" :key="r.city" :class="{ gap: !r.geo }">
             <h3 class="display">{{ cityLabel(r.city) }}</h3>
@@ -150,7 +150,7 @@
         <p class="mono xp-src">{{ cl('annualSrc') }}: <a href="#ref-andrade">Andrade et al., 2021</a></p>
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <h3 class="display xp-h3">{{ cl('factsH') }}</h3>
-        <MoreList tag="ul" class="xp-facts" :n="6"><li v-for="f in CLIMA_FACTS" :key="f.big!.pt"><b class="display">{{ f.big![locale] }}</b><p>{{ pl(f) }} <CRefLinks :refs="f.ref" /></p></li></MoreList>
+        <VoGlassList variant="panel" tag="ul" class="xp-facts" :n="6"><li v-for="f in CLIMA_FACTS" :key="f.big!.pt"><b class="display">{{ f.big![locale] }}</b><p>{{ pl(f) }} <CRefLinks :refs="f.ref" /></p></li></VoGlassList>
         <h3 class="display xp-h3">{{ cl('nino') }}</h3>
         <MoreList tag="ul" class="xp-notes" :n="4"><li v-for="f in CLIMA_NINO" :key="f.pt.slice(0, 24)"><span>{{ pl(f) }} <CRefLinks :refs="f.ref" /></span></li></MoreList>
         <h3 class="display xp-h3">{{ cl('flood') }}</h3>
