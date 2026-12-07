@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-05",
- "note": "Canais institucionais públicos. Números só quando publicados na página oficial. status ok: o link respondeu em 2026-12-05. confirmar: não respondeu ou bloqueou a checagem automática.",
+ "checked_at": "2026-12-07",
+ "note": "Canais institucionais públicos. Números só quando publicados na página oficial. status ok: o link respondeu na checagem mais recente (checked_at).",
  "items": [
   {
    "tipo": "ambiental",
@@ -136,8 +136,8 @@
    "url": "https://www.denuncia181.mg.gov.br/inicio",
    "tel": "181",
    "ambito": "MG",
-   "http": "000",
-   "status": "confirmar"
+   "http": "200",
+   "status": "ok"
   },
   {
    "tipo": "criminal",
@@ -172,8 +172,8 @@
    "quem": "Atendimento jurídico gratuito para quem não pode pagar.",
    "url": "https://defensoria.mg.def.br/atendimento/",
    "ambito": "MG",
-   "http": "000",
-   "status": "confirmar"
+   "http": "200",
+   "status": "ok"
   },
   {
    "tipo": "comunitario",
@@ -191,8 +191,8 @@
    "url": "https://www.ouvidoriageral.mg.gov.br/canais-atendimento",
    "tel": "162",
    "ambito": "MG",
-   "http": "403",
-   "status": "confirmar"
+   "http": "200",
+   "status": "ok"
   },
   {
    "tipo": "criminal",
@@ -255,8 +255,8 @@
    "quem": "Ministério Público de São Paulo.",
    "url": "https://sis.mpsp.mp.br/atendimentocidadao",
    "ambito": "SP",
-   "http": "403",
-   "status": "confirmar"
+   "http": "200",
+   "status": "ok"
   },
   {
    "tipo": "comunitario",
