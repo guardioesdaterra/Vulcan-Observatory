@@ -43,8 +43,8 @@
       </li>
     </ul>
     <p class="xp-note">{{ en
-      ? 'No photo with a reuse licence was found for Scinax caldarum and Scinax ranki, so they appear only as silhouettes on the pages above.'
-      : 'Não achamos foto com licença de reuso de Scinax caldarum e Scinax ranki, então elas aparecem só como silhueta nas páginas acima.' }}</p>
+      ? 'Scinax caldarum and Scinax ranki appear as silhouettes on the pages above (no reuse-licensed photo).'
+      : 'Scinax caldarum e Scinax ranki aparecem como silhueta nas páginas acima (sem foto com licença de reuso).' }}</p>
   </div>
 </template>
 
