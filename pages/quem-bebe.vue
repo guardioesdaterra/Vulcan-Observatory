@@ -20,7 +20,7 @@
           <h3 class="display">{{ c.name }}</h3>
           <p class="qb-who"><span class="mono">{{ L('Quem presta o serviço', 'Service provider') }}</span><b>{{ en ? c.who.en : c.who.pt }}</b></p>
           <ul class="qb-f">
-            <li v-for="(f, i) in c.facts" :key="i"><p>{{ en ? f.en : f.pt }}</p><a class="mono" :href="u(f.src.url)" target="_blank" rel="noopener noreferrer">{{ f.src.t }}<template v-if="f.src.d"> · {{ fmt(f.src.d) }}</template></a></li>
+            <li v-for="(f, i) in c.facts" :key="i"><p>{{ en ? f.en : f.pt }}</p><a class="mono" :href="u(f.src.url)" target="_blank" rel="noopener noreferrer">{{ tt(f.src.t) }}<template v-if="f.src.d"> · {{ fmt(f.src.d) }}</template></a></li>
           </ul>
           <button v-if="pointOf(c.slug)" type="button" class="qb-b" @click="focus = pointOf(c.slug)!">{{ L('Ver no mapa', 'See on map') }}</button>
         </li>
@@ -34,7 +34,7 @@
         <li v-for="k in QB_COMMITTEES" :id="'c-' + k.id" :key="k.id" class="qb-card">
           <h3 class="display">{{ en ? k.nameEn : k.name }}</h3>
           <ul class="qb-f">
-            <li v-for="(f, i) in k.facts" :key="i"><p>{{ en ? f.en : f.pt }}</p><a class="mono" :href="u(f.src.url)" target="_blank" rel="noopener noreferrer">{{ f.src.t }}<template v-if="f.src.d"> · {{ fmt(f.src.d) }}</template></a></li>
+            <li v-for="(f, i) in k.facts" :key="i"><p>{{ en ? f.en : f.pt }}</p><a class="mono" :href="u(f.src.url)" target="_blank" rel="noopener noreferrer">{{ tt(f.src.t) }}<template v-if="f.src.d"> · {{ fmt(f.src.d) }}</template></a></li>
           </ul>
         </li>
       </ul>
@@ -44,7 +44,7 @@
       <p class="mono qb-n"><b>04</b><i /><span>{{ L('Rio abaixo', 'Downstream') }}</span></p>
       <h2 id="qb-h-r" class="display">{{ L('Do Ribeirão das Antas ao Rio Pardo', 'From the Ribeirão das Antas to the Rio Pardo') }}</h2>
       <ol class="qb-chain">
-        <li v-for="(f, i) in QB_CHAIN" :key="i"><p>{{ en ? f.en : f.pt }}</p><a class="mono" :href="u(f.src.url)" target="_blank" rel="noopener noreferrer">{{ f.src.t }}<template v-if="f.src.d"> · {{ fmt(f.src.d) }}</template></a></li>
+        <li v-for="(f, i) in QB_CHAIN" :key="i"><p>{{ en ? f.en : f.pt }}</p><a class="mono" :href="u(f.src.url)" target="_blank" rel="noopener noreferrer">{{ tt(f.src.t) }}<template v-if="f.src.d"> · {{ fmt(f.src.d) }}</template></a></li>
       </ol>
     </section>
 
@@ -52,7 +52,7 @@
       <p class="mono qb-n"><b>05</b><i /><span>{{ L('Fontes', 'Sources') }}</span></p>
       <h2 id="qb-h-f" class="display">{{ L('Todas as fontes desta página', 'All sources on this page') }}</h2>
       <ul class="qb-all">
-        <li v-for="s in ALL" :key="s.url"><a :href="u(s.url)" target="_blank" rel="noopener noreferrer">{{ s.t }}</a><span v-if="s.d" class="mono"> · {{ fmt(s.d) }}</span></li>
+        <li v-for="s in ALL" :key="s.url"><a :href="u(s.url)" target="_blank" rel="noopener noreferrer">{{ tt(s.t) }}</a><span v-if="s.d" class="mono"> · {{ fmt(s.d) }}</span></li>
       </ul>
       <p class="ev-more"><NuxtLink to="/fontes" class="qb-b">{{ L('Saúde da coleta, fonte a fonte', 'Collection health, source by source') }}</NuxtLink></p>
     </section>
@@ -60,13 +60,14 @@
 </template>
 
 <script setup lang="ts">
-import { QB_CITIES, QB_COMMITTEES, QB_CHAIN, QB_POINTS, QB_READ, type QbSrc } from '~/content/quem-bebe'
+import { QB_CITIES, QB_COMMITTEES, QB_CHAIN, QB_POINTS, QB_READ, type QbSrc, qbSrcTitle } from '~/content/quem-bebe'
 const { locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const L = (pt: string, e: string) => (en.value ? e : pt)
 const base = useRuntimeConfig().app.baseURL
 const u = (url: string) => (url.startsWith('/') ? base.replace(/\/$/, '') + url : url)
-const fmt = (d: string) => { const m = d.match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/); return m ? [m[3], m[2], m[1]].filter(Boolean).join('/') : d }
+const tt = (t: string) => qbSrcTitle(t, en.value)
+const fmt = (d: string) => { const m = d.match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/); return m ? (en.value ? [m[1], m[2], m[3]] : [m[3], m[2], m[1]]).filter(Boolean).join(en.value ? '-' : '/') : d }
 const focus = ref<string>()
 const SEAT: Record<string, string> = { 'pocos-de-caldas': 's-pocos', caldas: 's-caldas', andradas: 's-andradas', 'santa-rita-de-caldas': 's-santarita', 'ibitiura-de-minas': 's-ibitiura', 'aguas-da-prata': 's-prata', 'sao-joao-da-boa-vista': 's-sjbv' }
 const pointOf = (slug: string) => SEAT[slug]

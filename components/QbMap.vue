@@ -8,7 +8,7 @@
 <script setup lang="ts">
 import type { Map as MlMap } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { QB_POINTS } from '~/content/quem-bebe'
+import { QB_POINTS, qbSrcTitle } from '~/content/quem-bebe'
 const { t, locale } = useLocale()
 const el = ref<HTMLElement>()
 let map: MlMap | undefined
@@ -35,7 +35,7 @@ function open(id: string) {
   const d = document.createElement('div'); d.style.cssText = 'color:#000;font:600 13px system-ui;max-width:230px;display:grid;gap:4px'
   const b = document.createElement('b'); b.textContent = locale.value === 'en' ? p.en : p.pt; d.appendChild(b)
   const c = document.createElement('span'); c.textContent = p.city; c.style.fontWeight = '400'; d.appendChild(c)
-  const a = document.createElement('a'); a.href = p.src.url.startsWith('/') ? useRuntimeConfig().app.baseURL.replace(/\/$/, '') + p.src.url : p.src.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = p.src.t + (p.src.d ? ' · ' + p.src.d : ''); a.style.cssText = 'font-weight:400;font-size:12px;color:#b3270a'; d.appendChild(a)
+  const a = document.createElement('a'); a.href = p.src.url.startsWith('/') ? useRuntimeConfig().app.baseURL.replace(/\/$/, '') + p.src.url : p.src.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = qbSrcTitle(p.src.t, locale.value === 'en') + (p.src.d ? ' · ' + p.src.d : ''); a.style.cssText = 'font-weight:400;font-size:12px;color:#b3270a'; d.appendChild(a)
   new ml.Popup({ closeButton: true, offset: 10 }).setLngLat([p.lon, p.lat]).setDOMContent(d).addTo(map)
 }
 watch(() => props.focus, (id) => { const p = QB_POINTS.find((x) => x.id === id); if (p && map) { map.flyTo({ center: [p.lon, p.lat], zoom: 11.5 }); open(p.id) } })

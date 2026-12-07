@@ -1152,4 +1152,7 @@ export const EN: Record<string, string> = {
  "Passeata de 12 de dezembro": "12 December march",
  "Leitor de estudos": "Study reader",
  "Isso me afeta?": "Does this affect me?",
+ "Captação de abastecimento (DMAE, Poços de Caldas)": "Water intake (DMAE, Poços de Caldas)",
+ "Mapa de captações e sedes municipais": "Map of water intakes and municipal seats",
+ "Sede do município": "Municipality seat",
 }
