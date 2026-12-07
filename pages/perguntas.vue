@@ -67,7 +67,8 @@ function days(q: Q, r: Rec): string {
   return r.answer_status === 'parcial' ? L(`Parcial após ${plural(n)}`, `Partial after ${plural(n)}`) : L(`Respondida em ${plural(n)}`, `Answered in ${plural(n)}`)
 }
 const count = computed(() => { const c = { sem_resposta: 0, parcial: 0, respondida: 0 }; for (const q of list.value) for (const r of q.recipients) c[r.answer_status]++; return c })
-const shown = computed(() => list.value.filter((q) => filter.value === 'all' || q.recipients.some((r) => r.answer_status === filter.value)))
+const open = (q: Q) => q.recipients.filter((r) => r.answer_status !== 'respondida').length
+const shown = computed(() => list.value.filter((q) => filter.value === 'all' || q.recipients.some((r) => r.answer_status === filter.value)).sort((a, b) => (open(b) > 0 ? 1 : 0) - (open(a) > 0 ? 1 : 0) || b.asked_on.localeCompare(a.asked_on)))
 </script>
 
 <style scoped>
