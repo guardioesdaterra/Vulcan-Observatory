@@ -12,7 +12,7 @@
       <ContributeBtn kind="noticia" note="Correção de dado" :text="t('Sugerir correção')" sm />
     </div>
   </footer>
-  <NuxtLink v-if="useRoute().name !== 'index'" to="/contribuir" class="fab" data-cursor="">+ {{ t('Contribuir') }}</NuxtLink>
+  <NuxtLink v-if="useRoute().name !== 'index'" to="/contribuir" class="fab" data-cursor=""><span aria-hidden="true">+</span><span class="fab-t"> {{ t('Contribuir') }}</span></NuxtLink>
 </template>
 
 <script setup lang="ts">
