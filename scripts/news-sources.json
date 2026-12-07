@@ -1,11 +1,47 @@
 {
-  "cities": ["Caldas", "Poços de Caldas", "Águas da Prata", "Andradas", "Santa Rita de Caldas", "São João da Boa Vista", "Ibitiura de Minas"],
+  "cities": [
+    "Caldas",
+    "Poços de Caldas",
+    "Águas da Prata",
+    "Andradas",
+    "Santa Rita de Caldas",
+    "São João da Boa Vista",
+    "Ibitiura de Minas"
+  ],
   "feeds": [
-    { "id": "caldas-prefeitura", "name": "Prefeitura Municipal de Caldas", "url": "https://www.caldas.mg.gov.br/feed/", "city": "Caldas", "kind": "prefeitura" },
-    { "id": "santarita-camara", "name": "Câmara Municipal de Santa Rita de Caldas", "url": "https://www.santaritadecaldas.mg.gov.br/feed/", "city": "Santa Rita de Caldas", "kind": "câmara" },
-    { "id": "pocos-prefeitura", "name": "Prefeitura de Poços de Caldas", "url": "https://pocosdecaldas.mg.gov.br/feed/", "city": "Poços de Caldas", "kind": "prefeitura" },
-    { "id": "g1-sul-de-minas", "name": "g1 Sul de Minas", "url": "https://g1.globo.com/rss/g1/mg/sul-de-minas/", "kind": "jornal regional" },
-    { "id": "agencia-minas", "name": "Agência Minas", "url": "https://www.agenciaminas.mg.gov.br/rss", "kind": "governo de Minas" }
+    {
+      "id": "caldas-prefeitura",
+      "name": "Prefeitura Municipal de Caldas",
+      "url": "https://www.caldas.mg.gov.br/feed/",
+      "city": "Caldas",
+      "kind": "prefeitura"
+    },
+    {
+      "id": "santarita-camara",
+      "name": "Câmara Municipal de Santa Rita de Caldas",
+      "url": "https://www.santaritadecaldas.mg.gov.br/feed/",
+      "city": "Santa Rita de Caldas",
+      "kind": "câmara"
+    },
+    {
+      "id": "pocos-prefeitura",
+      "name": "Prefeitura de Poços de Caldas",
+      "url": "https://pocosdecaldas.mg.gov.br/feed/",
+      "city": "Poços de Caldas",
+      "kind": "prefeitura"
+    },
+    {
+      "id": "g1-sul-de-minas",
+      "name": "g1 Sul de Minas",
+      "url": "https://g1.globo.com/rss/g1/mg/sul-de-minas/",
+      "kind": "jornal regional"
+    },
+    {
+      "id": "agencia-minas",
+      "name": "Agência Minas",
+      "url": "https://www.agenciaminas.mg.gov.br/rss",
+      "kind": "governo de Minas"
+    }
   ],
   "queries": {
     "core": [
@@ -27,14 +63,139 @@
       "Alcoa OR bauxita \"Poços de Caldas\" OR Andradas OR Caldas"
     ],
     "wide": {
-      "Águas da Prata": ["\"Águas da Prata\"", "\"Águas da Prata\" SP prefeitura OR turismo OR fonte"],
-      "Andradas": ["\"Andradas\" MG", "Andradas Minas Gerais prefeitura OR obra OR rio"],
-      "Santa Rita de Caldas": ["\"Santa Rita de Caldas\"", "\"Santa Rita de Caldas\" MG prefeitura OR usina OR hidrelétrica"],
-      "São João da Boa Vista": ["\"São João da Boa Vista\"", "\"São João da Boa Vista\" SP prefeitura OR SAEE OR rio"],
-      "Ibitiura de Minas": ["\"Ibitiúra de Minas\"", "Ibitiura de Minas MG"],
-      "Caldas": ["\"Caldas\" Minas Gerais município", "\"Caldas\" MG prefeitura"],
-      "Poços de Caldas": ["\"Poços de Caldas\" DME OR DMAE OR SAAE OR Copasa", "\"Poços de Caldas\" prefeitura"]
+      "Águas da Prata": [
+        "\"Águas da Prata\"",
+        "\"Águas da Prata\" SP prefeitura OR turismo OR fonte"
+      ],
+      "Andradas": [
+        "\"Andradas\" MG",
+        "Andradas Minas Gerais prefeitura OR obra OR rio"
+      ],
+      "Santa Rita de Caldas": [
+        "\"Santa Rita de Caldas\"",
+        "\"Santa Rita de Caldas\" MG prefeitura OR usina OR hidrelétrica"
+      ],
+      "São João da Boa Vista": [
+        "\"São João da Boa Vista\"",
+        "\"São João da Boa Vista\" SP prefeitura OR SAEE OR rio"
+      ],
+      "Ibitiura de Minas": [
+        "\"Ibitiúra de Minas\"",
+        "Ibitiura de Minas MG"
+      ],
+      "Caldas": [
+        "\"Caldas\" Minas Gerais município",
+        "\"Caldas\" MG prefeitura"
+      ],
+      "Poços de Caldas": [
+        "\"Poços de Caldas\" DME OR DMAE OR SAAE OR Copasa",
+        "\"Poços de Caldas\" prefeitura"
+      ]
     },
-    "wideAll": ["MG prefeitura obra OR saneamento OR meio ambiente", "turismo OR patrimônio OR cultura OR agricultura"]
-  }
+    "wideAll": [
+      "MG prefeitura obra OR saneamento OR meio ambiente",
+      "turismo OR patrimônio OR cultura OR agricultura"
+    ]
+  },
+  "official": [
+    {
+      "name": "DME Poços de Caldas",
+      "site": "dme-pc.com.br",
+      "kind": "autarquia municipal",
+      "q": "site:dme-pc.com.br",
+      "city": "Poços de Caldas"
+    },
+    {
+      "name": "Prefeitura de Poços de Caldas",
+      "site": "pocosdecaldas.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:pocosdecaldas.mg.gov.br",
+      "city": "Poços de Caldas"
+    },
+    {
+      "name": "Câmara Municipal de Poços de Caldas",
+      "site": "camarapocos.mg.gov.br",
+      "kind": "câmara",
+      "q": "site:camarapocos.mg.gov.br",
+      "city": "Poços de Caldas"
+    },
+    {
+      "name": "Prefeitura de Caldas",
+      "site": "caldas.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:caldas.mg.gov.br",
+      "city": "Caldas"
+    },
+    {
+      "name": "Prefeitura de Andradas",
+      "site": "andradas.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:andradas.mg.gov.br",
+      "city": "Andradas"
+    },
+    {
+      "name": "Prefeitura de Águas da Prata",
+      "site": "aguasdaprata.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:aguasdaprata.sp.gov.br",
+      "city": "Águas da Prata"
+    },
+    {
+      "name": "Prefeitura de São João da Boa Vista",
+      "site": "saojoaodaboavista.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:saojoaodaboavista.sp.gov.br",
+      "city": "São João da Boa Vista"
+    },
+    {
+      "name": "Prefeitura de Santa Rita de Caldas",
+      "site": "santaritadecaldas.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:santaritadecaldas.mg.gov.br",
+      "city": "Santa Rita de Caldas"
+    },
+    {
+      "name": "Prefeitura de Ibitiúra de Minas",
+      "site": "ibituramg.com.br",
+      "kind": "prefeitura",
+      "q": "site:ibitiurademinas.mg.gov.br",
+      "city": "Ibitiura de Minas"
+    },
+    {
+      "name": "INB",
+      "site": "inb.gov.br",
+      "kind": "empresa pública (urânio)",
+      "q": "site:inb.gov.br Caldas"
+    },
+    {
+      "name": "ANM",
+      "site": "gov.br",
+      "kind": "agência federal",
+      "q": "site:gov.br/anm Caldas OR \"Poços de Caldas\" OR Andradas"
+    },
+    {
+      "name": "Copasa",
+      "site": "copasa.com.br",
+      "kind": "saneamento",
+      "q": "site:copasa.com.br Caldas OR Andradas OR \"Poços de Caldas\""
+    },
+    {
+      "name": "Ibama",
+      "site": "gov.br",
+      "kind": "órgão federal",
+      "q": "site:gov.br/ibama Caldas OR \"Poços de Caldas\" INB"
+    },
+    {
+      "name": "Semad Minas",
+      "site": "meioambiente.mg.gov.br",
+      "kind": "governo de Minas",
+      "q": "site:meioambiente.mg.gov.br \"Poços de Caldas\" OR Caldas OR Andradas"
+    },
+    {
+      "name": "IGAM",
+      "site": "igam.mg.gov.br",
+      "kind": "governo de Minas",
+      "q": "site:igam.mg.gov.br \"Poços de Caldas\" OR Caldas OR Andradas"
+    }
+  ]
 }
