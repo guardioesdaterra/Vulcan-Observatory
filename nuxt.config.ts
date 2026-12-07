@@ -17,8 +17,8 @@ export default defineNuxtConfig({
       meta: [
         { name: 'description', content: 'O vulcão que ainda fala: mapa vivo, território, pessoas e água do Planalto Alcalino (Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiura de Minas).' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#efeae2', media: '(prefers-color-scheme: light)' },
-        { name: 'theme-color', content: '#0b0a08', media: '(prefers-color-scheme: dark)' },
+        { name: 'theme-color', content: '#f6f1f4', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#0c0912', media: '(prefers-color-scheme: dark)' },
         { name: 'color-scheme', content: 'light dark' },
         { name: 'mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },

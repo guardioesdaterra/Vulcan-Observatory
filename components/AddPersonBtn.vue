@@ -20,7 +20,7 @@ const label = computed(() => `${props.text || t('Adicionar Pessoa')}${props.name
 .apb:hover { background:#d03608; border-color:#d03608; color:#fff; opacity:1; transform:translateY(-1px) } .apb:hover svg { transform:rotate(90deg) }
 .apb:focus-visible { outline:2px solid var(--acc); outline-offset:3px }
 .apb.solid { background:#d03608; border-color:#d03608; color:#fff }
-.apb.solid:hover { background:#fff; color:#0b0a08; border-color:#fff }
+.apb.solid:hover { background:#fff; color:#0c0912; border-color:#fff }
 .apb.sm { padding:0 clamp(.7rem,3vw,.9rem) }
 @media (prefers-reduced-motion:reduce) { .apb, .apb svg { transition:none } .apb:hover { transform:none } }
 </style>

@@ -17,7 +17,7 @@ const bgSrc = computed(() => (doc.value?.bg?.img ? resolveSrc(doc.value.bg.img, 
 </script>
 
 <style scoped>
-.lp { position:relative; width:100%; background:#0b0a08; border-radius:var(--r,28px); overflow:hidden; aspect-ratio:16 / 9; container:lp / size }
+.lp { position:relative; width:100%; background:#0c0912; border-radius:var(--r,28px); overflow:hidden; aspect-ratio:16 / 9; container:lp / size }
 .lp.m { width:min(390px,100%); aspect-ratio:390 / 780; margin:0 auto }
 @media (max-width:800px) { .lp.auto { width:min(420px,100%); aspect-ratio:390 / 780; margin:0 auto } }
 .lp-back, .lp-back img, .lp-back i { position:absolute; inset:0; width:100%; height:100%; display:block } .lp-back img { object-fit:cover } .lp-back i { background:#000 }

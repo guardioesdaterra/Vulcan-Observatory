@@ -1,6 +1,6 @@
 // PWA: service worker registration and live theme-color. The static head carries light and dark theme-color tags (for first paint);
 // once the page runs, every tag follows the theme the user actually sees, so the Android Chrome toolbar matches the site toggle.
-const COLORS = { light: '#efeae2', dark: '#0b0a08' }
+const COLORS = { light: '#f6f1f4', dark: '#0c0912' }
 export default defineNuxtPlugin((nuxtApp) => {
   const root = document.documentElement
   const apply = () => {

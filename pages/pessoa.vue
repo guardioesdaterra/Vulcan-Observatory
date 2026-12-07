@@ -166,7 +166,7 @@ main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) calc(clamp(6rem, 10vw, 7r
 .ps-more { margin-top: .3rem; min-height: 44px; padding: 0 .2rem; background: none; border: 0; color: var(--acc-t); font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
 .ps-links { display: flex; flex-wrap: wrap; gap: 1rem }
 .ps-projects { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .45rem; max-width: 60ch } .ps-projects b { font-weight: 500 } .ps-projects a { margin-left: .5rem } .ps-links a { color: inherit; font-size: 0.8125rem; letter-spacing: .08em; text-transform: uppercase }
-.ps-stage { position: relative; aspect-ratio: 16/9; border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; margin-bottom: 2rem; background: #0b0a08 }
+.ps-stage { position: relative; aspect-ratio: 16/9; border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; margin-bottom: 2rem; background: #0c0912 }
 .ps-src h2 { font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 .6rem }
 .ps-src ul { margin: 0 0 2rem; padding-left: 1.1rem; line-height: 1.7 } .ps-src a { color: inherit }
 .ps-edit { border-top: 1px solid var(--hair); padding-top: 1.4rem; display: grid; gap: .8rem; justify-items: start; padding-bottom: 4rem }

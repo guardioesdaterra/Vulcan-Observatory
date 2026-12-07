@@ -24,7 +24,7 @@ const label = computed(() => `${props.text || t('Contribuir')}${props.note ? ': 
 .cb:hover { background:#d03608; border-color:#d03608; color:#fff; opacity:1; transform:translateY(-1px) } .cb:hover svg { transform:rotate(90deg) }
 .cb:focus-visible { outline:2px solid var(--acc); outline-offset:3px }
 .cb.solid { background:#d03608; border-color:#d03608; color:#fff }
-.cb.solid:hover { background:#fff; color:#0b0a08; border-color:#fff }
+.cb.solid:hover { background:#fff; color:#0c0912; border-color:#fff }
 .cb.sm { padding:0 clamp(.7rem,3vw,.9rem) }
 @media (prefers-reduced-motion:reduce) { .cb, .cb svg { transition:none } .cb:hover { transform:none } }
 </style>

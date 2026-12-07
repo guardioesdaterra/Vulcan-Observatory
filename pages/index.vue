@@ -504,9 +504,9 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .tl { list-style:none; padding:0; margin:2rem 0 0; border-top:1px solid var(--ink) } .tl li { display:grid; grid-template-columns:12rem 1fr; gap:1.5rem; padding:1.3rem 0; border-bottom:1px solid var(--hair) } .tl p { margin:0; font:400 clamp(1.15rem,1.8vw,1.55rem)/1.3 var(--serif); max-width:60ch }
 @media (max-width:800px) { .tl li { grid-template-columns:1fr; gap:.6rem } }
 .vbg { position:relative; overflow:hidden; overflow:clip }
-.vbg.dark, .vbg.dam { background:#0b0a08; color:#efeae2; --ink:#efeae2; --bg:#0b0a08; --hair:rgba(239,234,226,.35); --mut:#d4cdc0; --surface:rgba(0,0,0,.35); --dk-hair:rgba(239,234,226,.3); --dk-mut:#d4cdc0 }
+.vbg.dark, .vbg.dam { background:#0c0912; color:#efeae2; --ink:#efeae2; --bg:#0c0912; --hair:rgba(239,234,226,.35); --mut:#d4cdc0; --surface:rgba(0,0,0,.35); --dk-hair:rgba(239,234,226,.3); --dk-mut:#d4cdc0 }
 .vbg > :not(.bgv):not(.bgv-rail) { position:relative; z-index:1 }
-.vbg.dark .btn:hover, .vbg.dark .chip:hover, .vbg.dam .btn:hover { color:#0b0a08; background:#efeae2 }
+.vbg.dark .btn:hover, .vbg.dark .chip:hover, .vbg.dam .btn:hover { color:#0c0912; background:#efeae2 }
 .dam { min-height:90vh; display:flex; flex-direction:column; justify-content:flex-end }
 .dam .big { font-size:clamp(3.5rem,11vw,10rem) }
 .tl .badge { align-self:start; justify-self:start; white-space:nowrap }

@@ -72,7 +72,7 @@ const fmt = (d: string) => {
 </script>
 
 <style scoped>
-.dm { background:#0b0a08; color:#efeae2; --ink:#efeae2; --acc-t:#ff6a3d; --mut:#b9b2a5; --hair:rgba(239,234,226,.28) }
+.dm { background:#0c0912; color:#efeae2; --ink:#efeae2; --acc-t:#ff6a3d; --mut:#b9b2a5; --hair:rgba(239,234,226,.28) }
 .dm-sec { padding-block:clamp(3.5rem,8vw,7rem) }
 .dm-alt { background:#12100d }
 .dm-lead { color:var(--mut); margin-bottom:2.5rem; max-width:60ch; line-height:1.5 }
@@ -96,7 +96,7 @@ const fmt = (d: string) => {
 .dm-q footer { color:var(--mut) }
 .dm-links { display:flex; flex-wrap:wrap; gap:.8rem; margin:1.5rem 0 0 }
 .dm .btn { color:#efeae2; border-color:rgba(239,234,226,.5); min-height:44px }
-.dm .btn:hover { background:#efeae2; color:#0b0a08 }
+.dm .btn:hover { background:#efeae2; color:#0c0912 }
 @media (max-width:900px) {
   .dm-big { grid-template-columns:1fr } .dm-big li, .dm-big li:first-child { border-right:0; border-bottom:1px solid var(--hair); padding-left:0 }
   .dm-row { grid-template-columns:1fr; gap:.5rem; padding:1.2rem 0 }
@@ -105,7 +105,7 @@ const fmt = (d: string) => {
 
 .dm-h-top { margin-bottom:1.6rem }
 .dm-board { list-style:none; margin:0 0 2rem; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem }
-.dm-board li { background:#14120f; border:1px solid var(--hair); border-radius:22px; overflow:hidden; padding:1.5rem 1.4rem; display:flex; flex-direction:column; gap:.55rem; position:relative }
+.dm-board li { background:#150f1e; border:1px solid var(--hair); border-radius:22px; overflow:hidden; padding:1.5rem 1.4rem; display:flex; flex-direction:column; gap:.55rem; position:relative }
 .dm-board li::before { content:''; position:absolute; left:0; top:0; right:0; height:4px; background:#e0a526 }
 .dm-board li.l2::before { background:#ff4b1f }
 .dm-chip { display:inline-flex; align-items:center; gap:.5rem; align-self:flex-start; padding:.3rem .7rem; border:1px solid #e0a526; border-radius:99px; color:#f3c158; font-size:0.8125rem; letter-spacing:.1em; text-transform:uppercase }
@@ -117,11 +117,11 @@ const fmt = (d: string) => {
 .dm-split { margin:0 0 2rem } .dm-split p { margin:0 0 .6rem; color:var(--mut) }
 .dm-bar { display:flex; height:64px; margin-bottom:.5rem; gap:2px }
 .dm-bar span { display:flex; align-items:center; gap:.7rem; padding:0 1rem; min-width:0 }
-.dm-bar .p0 { background:#ff4b1f; color:#fff } .dm-bar .p1 { background:#efeae2; color:#0b0a08 }
+.dm-bar .p0 { background:#ff4b1f; color:#fff } .dm-bar .p1 { background:#efeae2; color:#0c0912 }
 .dm-bar b { font-size:2rem; font-weight:400 } .dm-bar em { font-style:normal; font-size:0.8125rem; letter-spacing:.1em; text-transform:uppercase }
 .dm-nav { display:flex; flex-wrap:wrap; gap:.5rem; margin:2rem 0 }
 .dm-nav a { min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; font-size:0.8125rem; text-decoration:none; color:var(--ink); transition:background .2s, color .2s }
-.dm-nav a:hover { background:#efeae2; color:#0b0a08 }
+.dm-nav a:hover { background:#efeae2; color:#0c0912 }
 .dm-tl-h { margin:2.4rem 0 1rem; color:var(--mut); letter-spacing:.1em; text-transform:uppercase; font-weight:500 }
 .dm-tl { list-style:none; margin:0; padding:0 0 0 1.2rem; border-left:1px solid var(--hair) }
 .dm-tl li { position:relative; padding:0 0 1.3rem 1.2rem; display:grid; gap:.25rem }

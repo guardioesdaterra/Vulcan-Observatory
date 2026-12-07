@@ -47,7 +47,7 @@ function projectsFor(area: string): Pj[] {
 
 <style scoped>
 .sw { --sw-ink: var(--ink); display: grid; gap: 1.4rem }
-[data-th="paper"] { --bg: #f4efe6; --fg: #14120f } [data-th="sand"] { --bg: #e6dfd0; --fg: #14120f } [data-th="bone"] { --bg: #d8d0bf; --fg: #14120f } [data-th="ink"] { --bg: #14120f; --fg: #f4efe6 } [data-th="umber"] { --bg: #2e2820; --fg: #f4efe6 }
+[data-th="paper"] { --bg: #f4efe6; --fg: #150f1e } [data-th="sand"] { --bg: #e6dfd0; --fg: #150f1e } [data-th="bone"] { --bg: #d8d0bf; --fg: #150f1e } [data-th="ink"] { --bg: #150f1e; --fg: #f4efe6 } [data-th="umber"] { --bg: #2e2820; --fg: #f4efe6 }
 .sw-tabs { display: flex; flex-wrap: wrap; gap: .7rem .6rem; padding: 0 6px 6px 0 }
 .sw-tab { min-height: 44px; padding: 0 1.1rem; font: 700 0.8125rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; background: var(--bg); color: var(--fg); border: 2.5px solid var(--sw-ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--sw-ink); cursor: pointer; transition: transform .12s, box-shadow .12s }
 .sw-tab:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--sw-ink) }
