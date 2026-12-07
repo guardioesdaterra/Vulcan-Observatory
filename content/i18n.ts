@@ -1151,4 +1151,5 @@ export const EN: Record<string, string> = {
  "Água em números": "Water in numbers",
  "Passeata de 12 de dezembro": "12 December march",
  "Leitor de estudos": "Study reader",
+ "Isso me afeta?": "Does this affect me?",
 }
