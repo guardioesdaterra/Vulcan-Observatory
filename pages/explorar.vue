@@ -62,7 +62,7 @@ useHead({ title: 'Explorar · Vulcan Observatory' })
 .dir-empty { color:var(--mut); max-width:60ch; margin:1.5rem 0 }
 .btn-clear { min-height:44px; padding:0 1rem; border-radius:99px; border:1px solid var(--hair); background:transparent; color:var(--ink); cursor:pointer; font-size:.75rem; letter-spacing:.06em; text-transform:uppercase }
 .btn-clear:hover { border-color:var(--acc) }
-.filters { position:sticky; top:72px; z-index:20; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(6px); padding:.6rem 0; align-items:center }
+.filters { align-items:center }
 .dir-open { display:inline-flex; align-items:center; min-height:44px }
 .dir-page { color:inherit; text-decoration:none } .dir-page:hover { color:var(--acc-t) }
 .dir-chap { margin-top:clamp(3rem,7vw,6rem) }

@@ -152,3 +152,20 @@ main.home > #biblioteca, main.home > #cidades, main.home > #news, main.home > #d
 
 /* while the Bloom transition plays, page-level CSS loops pause so the compositor only has the canvas to do */
 html.bloom-busy *, html.bloom-busy *::before, html.bloom-busy *::after { animation-play-state:paused !important }
+
+/* sticky list filters: they dock just under the floating header, and slide to the top edge when the header hides on scroll down */
+html { --stk-top:82px } html.hdr-hide { --stk-top:10px }
+@media (max-width:800px) { html { --stk-top:76px } html.hdr-hide { --stk-top:8px } }
+main .filters.filters { position:sticky; top:var(--stk-top); z-index:30; transition:top .45s var(--ease); margin:0 0 1.2rem; padding:.55rem; gap:.5rem; align-items:center; border-radius:26px; background:var(--g-bg); border:1px solid var(--g-br); box-shadow:var(--g-sh); -webkit-backdrop-filter:blur(22px) saturate(1.6); backdrop-filter:blur(22px) saturate(1.6) }
+main .filters.filters input, main .filters.filters select { min-height:44px; border:1px solid var(--g-br); border-radius:99px; background:color-mix(in srgb, var(--g-ink) 6%, transparent); color:var(--g-ink); padding:0 1.1rem; font:inherit; font-size:15px; min-width:0 }
+main .filters.filters input::placeholder { color:color-mix(in srgb, var(--g-ink) 55%, transparent) }
+main .filters.filters input:focus-visible, main .filters.filters select:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
+main .filters.filters select option { color:#0e0e0c; background:#efeae2 }
+main .filters.filters .chip, main .filters.filters .btn-clear { border-radius:99px }
+@media (max-width:640px) {
+  main .filters.filters { padding:.4rem; gap:.35rem; border-radius:22px }
+  main .filters.filters input, main .filters.filters select { min-height:40px; font-size:14px; padding:0 .85rem }
+  main .filters.filters input { flex:1 1 100% }
+  main .filters.filters select { flex:1 1 calc(50% - .2rem) }
+  main .filters.filters .badge { margin-left:auto }
+}

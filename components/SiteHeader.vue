@@ -61,6 +61,7 @@ onMounted(() => {
   document.querySelector('.vh')?.addEventListener('focusin', onFocus)
   onBeforeUnmount(() => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', mv); removeEventListener('keydown', onKey); root.classList.remove('cur-foot', 'menu-open') })
 })
+watch(hidden, (v) => { if (import.meta.client) document.documentElement.classList.toggle('hdr-hide', v) })
 watch(open, (v) => { if (import.meta.client) document.documentElement.classList.toggle('menu-open', v); if (v) hidden.value = false })
 const onNav = (e: Event) => { if ((e.target as HTMLElement).closest('a')) open.value = false }
 watch(() => route.fullPath, () => (open.value = false))
