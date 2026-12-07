@@ -25,6 +25,29 @@
         </div>
       </header>
 
+      <section v-if="cv.length" class="ps-cv" aria-labelledby="ps-cv-h">
+        <div class="ps-cv-top">
+          <h2 id="ps-cv-h" class="mono">{{ t('Currículo por área') }}</h2>
+          <NuxtLink class="btn sm line" :to="{ path: '/curriculo', query: { slug: person.slug, ...(cvArea ? { area: cvArea } : {}) } }">{{ t('Abrir currículo / PDF') }}</NuxtLink>
+        </div>
+        <div class="ps-cv-f" role="group" :aria-label="t('Filtrar por área')">
+          <button type="button" class="chip" :class="{ on: !cvArea }" :aria-pressed="!cvArea" @click="cvArea = ''">{{ t('Todas as áreas') }}</button>
+          <button v-for="g in cv" :key="g.area" type="button" class="chip" :class="{ on: cvArea === g.area }" :aria-pressed="cvArea === g.area" @click="cvArea = g.area">{{ g.area }}</button>
+        </div>
+        <div v-for="g in cvShown" :key="g.area" class="ps-cv-g">
+          <h3 class="display">{{ g.area }}</h3>
+          <ul>
+            <li v-for="(e, i) in g.entries" :key="e.id || i">
+              <span class="mono ps-cv-p">{{ cvPeriod(e, t('atual')) }}</span>
+              <div><b>{{ e.title }}</b><span v-if="e.org" class="mono mut"> · {{ e.org }}</span>
+                <p v-if="e.description">{{ e.description }}</p>
+                <a v-if="safeHttp(e.source)" :href="safeHttp(e.source)" target="_blank" rel="noopener" class="mono small">{{ t('fonte') }} ↗</a>
+                <span v-else-if="e.source" class="mono mut small">{{ t('fonte') }}: {{ e.source }}</span></div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <div v-if="layoutDoc" class="ps-stage"><LayoutStage :doc="layoutDoc" :lang="locale" /></div>
 
       <section v-if="person.sources?.length" class="ps-src">
@@ -62,6 +85,7 @@
 </template>
 
 <script setup lang="ts">
+import { normalizeCv, cvPeriod, safeHttp, type CvGroup } from '~/composables/useCv'
 import type { LayoutDoc } from '~/composables/layoutDoc'
 import { fetchVulcanMe, vulcanApi, type VulcanMe } from '~/composables/useVulcanAuth'
 const LayoutEditor = defineAsyncComponent(() => import('~/components/layout/LayoutEditor.vue'))
@@ -77,6 +101,8 @@ function hostLabel(u: string): string { try { const h = new URL(u).hostname.repl
 // Links arrive as plain URLs or {label,url}; always show a readable label and drop anything without a usable URL
 const linkList = computed(() => ((person.value?.links || []) as unknown[]).map((l) => { const o = typeof l === 'string' ? { url: l, label: '' } : (l as { url?: string; label?: string }); return { url: String(o?.url || ''), label: String(o?.label || '').trim() || hostLabel(String(o?.url || '')) } }).filter((l) => /^https?:\/\//.test(l.url) && l.label))
 const layoutDoc = ref<LayoutDoc | null>(null)
+const cv = ref<CvGroup[]>([]), cvArea = ref('')
+const cvShown = computed(() => (cvArea.value ? cv.value.filter((g) => g.area === cvArea.value) : cv.value))
 const editor = ref(false), pendingDoc = ref<LayoutDoc | null>(null), publishing = ref(false), pubMsg = ref('')
 const me = ref<VulcanMe | null>(null), meState = ref<'me' | 'out' | 'offline'>('offline')
 
@@ -93,7 +119,7 @@ async function load() {
   try {
     const q = route.query.id ? `id=${encodeURIComponent(String(route.query.id))}` : `slug=${encodeURIComponent(String(route.query.slug || ''))}`
     const r = await $fetch<{ person: Person & { claimed_by?: string }; layout: { doc: LayoutDoc } | null }>(`${api}/api/person?${q}`)
-    person.value = r.person; layoutDoc.value = r.layout?.doc || null; state.value = 'ok'
+    person.value = r.person; cv.value = normalizeCv((r as any).cv ?? (r.person as any).cv); layoutDoc.value = r.layout?.doc || null; state.value = 'ok'
   } catch (e: any) { state.value = e?.response?.status === 404 ? 'missing' : 'error' }
 }
 function onEditorSubmit(doc: LayoutDoc) { pendingDoc.value = doc }
@@ -139,5 +165,13 @@ main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem); 
 .ed-msg { margin: 0; padding: .4rem 1.2rem; color: var(--lava) }
 .ed-body { flex: 1; min-height: 0; overflow: auto }
 .ed-pub { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; padding: .9rem 1.2rem; border-top: 1px solid var(--hair) } .ed-pub p { margin: 0 }
-@media (max-width: 640px) { .ps-head { grid-template-columns: 1fr } }
+.ps-cv { border-top: 1px solid var(--hair); padding-top: 1.6rem; margin-bottom: 2.2rem }
+.ps-cv-top { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; margin-bottom: 1rem }
+.ps-cv-top h2 { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
+.ps-cv-f { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem }
+.ps-cv-g { margin-bottom: 1.6rem } .ps-cv-g h3 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 .5rem; font-weight: 400 }
+.ps-cv-g ul { list-style: none; margin: 0; padding: 0; display: grid } .ps-cv-g li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--hair) }
+.ps-cv-g li p { margin: .3rem 0 0; line-height: 1.55; max-width: 60ch } .ps-cv-p { font-size: 11px; letter-spacing: .06em; opacity: .75; padding-top: .2rem }
+.ps-cv-g a { color: var(--acc-t); margin-left: .4rem } .ps-cv-g li a.small { margin: .1rem 0 0; display: block; width: fit-content; padding: .5rem 0 }
+@media (max-width: 640px) { .ps-cv-g li { grid-template-columns: 1fr; gap: .2rem } .ps-head { grid-template-columns: 1fr } }
 </style>
