@@ -5,10 +5,10 @@
  "ibge": 3129905,
  "lat": -22.0514,
  "lon": -46.4586,
- "generated_at": "2026-12-07T06:03:33.955Z",
+ "generated_at": "2026-12-07T06:41:43.702Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "title": "Ibitiúra de Minas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Ibitiúra de Minas é um município brasileiro do estado de Minas Gerais. Sua população em 2010, segundo o censo realizado pelo IBGE é de 3.406 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "qid": "Q642595",
    "url": "https://www.wikidata.org/wiki/Q642595",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0514,-46.4586"
   },
   "inat": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "place_id": 21987,
    "place": "Ibitiúra de Minas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21987&quality_grade=research",
@@ -277,7 +277,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "name": "Câmara Municipal de Ibitiúra de Minas",
    "site": "https://camaraibitiurademinas.mg.gov.br/",
    "items": [
@@ -316,7 +316,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -324,7 +324,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -411,7 +411,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -431,10 +431,11 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/314934",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-07T06:03:33.955Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "História",
@@ -468,7 +469,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "population": {
     "value": 3365,
     "year": 2022
@@ -490,7 +491,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "Inventário do Patrimônio Cultural 2025 concluído: Paisagem Cultural Cafeeira (Áreas 01 e 02), Cachoeirinha (complexo de cachoeiras) e Capelinha Branca (Capelinha de Santa Cruz, Sertãozinho)",
@@ -535,7 +536,7 @@
    "stale": true
   },
   "visit": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "kind": "mapa",
@@ -570,7 +571,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -579,20 +580,13 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "Ibitiúra de Minas inaugura Natal Iluminado com mais de três milhões de luzes; Veja imagens",
      "url": "https://andradas.portaldacidade.com/noticias/regiao/ibitiura-de-minas/ibitiura-de-minas-inaugura-natal-iluminado-com-mais-de-tres-milhoes-de-luzes-veja-imagens-2759",
      "source": "Portal da Cidade - Andradas",
      "date": "2026-12-05",
-     "collected": false
-    },
-    {
-     "title": "Praça central de Ibitiúra de Minas ganha luzes e decoração para o fim de ano",
-     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNZGdQVTl0MVZNNzRSSnBpWVlWOVRpcVpyXzFycmFfSnhXTlBxaUI4a1BqamdkbGVxcGFxamMyT0R5dmRLZFI4aGdtSEdncVdaVnN1VlkyX3VVRDBjMnFZRFkwczlxT3FJMWcwT2Q5SWprdk9KbUNPQmdFYXQtTktJSzhPTEhub1RDQjk5RjRmdHJEY0M1R3RlWWdLMENacE91NFE4UzQ3bmpBTm8zVXQ0UVNCU21nUVdDS1JyVm5ST1lRenc4ZEI5b0lLV0JLX1psX09GeF9UZk1EXzBicVFhb25kVlJMZDZzbmIya2k5Ml9TUUxtQ2psTVdhLTJhWUZabzhYZVdWRdIBhwJBVV95cUxNZGdQVTl0MVZNNzRSSnBpWVlWOVRpcVpyXzFycmFfSnhXTlBxaUI4a1BqamdkbGVxcGFxamMyT0R5dmRLZFI4aGdtSEdncVdaVnN1VlkyX3VVRDBjMnFZRFkwczlxT3FJMWcwT2Q5SWprdk9KbUNPQmdFYXQtTktJSzhPTEhub1RDQjk5RjRmdHJEY0M1R3RlWWdLMENacE91NFE4UzQ3bmpBTm8zVXQ0UVNCU21nUVdDS1JyVm5ST1lRenc4ZEI5b0lLV0JLX1psX09GeF9UZk1EXzBicVFhb25kVlJMZDZzbmIya2k5Ml9TUUxtQ2psTVdhLTJhWUZabzhYZVdWRQ?oc=5",
-     "source": "G1",
-     "date": "2026-12-04",
      "collected": false
     },
     {
@@ -632,6 +626,13 @@
      "source": "Prefeitura Municipal de Ibitiúra de Minas"
     },
     {
+     "title": "Prefeitura Municipal de Ibitiúra de Minas",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNlVQeDdwOU02Y3BLZ2x6aG1fS2hLUUo3UTJ5M3QxNXdOMXE5TktGbUZKUzZ2T2N6ejd2SmhzWEZaS2tYY244SEZHMFNpcjRLT0Q0MmRtdDI0R0FVSVhDR3N2cU1nV19TZWRNZ2tjaVFhSlJRUlJsTTBLUWJqVjc5RkNRRXdCSnFBaHF3Y2FnYk5vV2hCZVRxaTlEcnRSak9Hb1FMNmo1ejczUDNOeGRzY2VMcjdvZGx5T3d0eA?oc=5",
+     "source": "Prefeitura Municipal de Ibitiúra de Minas",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
      "title": "Ibitiúra de Minas sediou neste mês, mais uma etapa do Circuito Mineiro de Cafeicultura",
      "url": "https://www.tvandradas.com.br/2026/11/24/ibitiura-de-minas-sediou-neste-mes-mais-uma-etapa-do-circuito-mineiro-de-cafeicultura/",
      "source": "ANTV",
@@ -651,48 +652,41 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "wikidata",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "photos",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "inat",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "camara",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "culture",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "munic",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "pnab",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "osm",
-   "ok": true,
-   "kept": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",
@@ -700,8 +694,7 @@
   },
   {
    "id": "ibge",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "heritage",
@@ -714,23 +707,21 @@
   },
   {
    "id": "osmplaces",
-   "ok": true,
-   "kept": true
+   "ok": false,
+   "error": "osmplaces: overpass unavailable",
+   "kept_previous": true
   },
   {
    "id": "visit",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "cnuc",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "news",
-   "ok": true,
-   "kept": true
+   "ok": true
   }
  ]
 }
