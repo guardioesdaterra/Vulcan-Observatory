@@ -1,8 +1,7 @@
 <template>
   <div class="dm">
     <section class="sec dm-sec dm-stats" aria-label="Status">
-      <p class="mono dm-lead">{{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
-      <h3 class="display dm-h dm-h-top">{{ t(`O quadro hoje, nos dados oficiais`) }}</h3>
+      <h3 class="mono dm-tl-h dm-ofi">{{ t(`O quadro hoje, nos dados oficiais`) }} · ANM, {{ t(`dados até`) }} 02/12/2026</h3>
       <ul class="dm-board">
         <li v-for="b in DAM_BOARD" :key="b.name" :class="'l' + b.lvl">
           <span class="dm-chip mono"><i />{{ en ? b.stEn : b.st }}</span>
@@ -12,19 +11,12 @@
         </li>
       </ul>
       <div class="dm-split">
-        <p class="mono">{{ t(`Poços de Caldas: barragens com Plano de Ação de Emergência`) }}</p>
+        <p class="mono">{{ DAM_SPLIT.total }} {{ t(`barragens com Plano de Ação de Emergência em Poços de Caldas`) }}</p>
         <div class="dm-bar" role="img" :aria-label="`${DAM_SPLIT.total}: ` + DAM_SPLIT.parts.map((x) => x.k + ' ' + x.n).join(', ')">
           <span v-for="(x, i) in DAM_SPLIT.parts" :key="x.k" :class="'p' + i" :style="{ flex: x.n }"><b class="display">{{ x.n }}</b><em class="mono">{{ x.k }}</em></span>
         </div>
         <a class="mono" :href="DAM_SPLIT.url" target="_blank" rel="noopener">{{ DAM_SPLIT.src }}</a>
       </div>
-      <ul class="dm-big">
-        <li v-for="s in DAM_STATS.slice(2)" :key="s.l">
-          <b class="display">{{ en ? s.kEn : s.k }}</b>
-          <span>{{ en ? s.lEn : s.l }}</span>
-          <a class="mono" :href="s.url" target="_blank" rel="noopener">{{ s.src }} · {{ fmt(s.d) }}</a>
-        </li>
-      </ul>
       <nav class="dm-nav mono" :aria-label="t(`Ir para`)">
         <a v-for="g in DAM_GROUPS" :key="g.id" :href="'#barragem-' + g.id">{{ en ? g.kickerEn : g.kicker }}</a>
       </nav>
@@ -35,7 +27,7 @@
     </section>
 
     <section v-for="(g, gi) in DAM_GROUPS" :id="'barragem-' + g.id" :key="g.id" class="sec dm-sec" :class="gi % 2 ? 'dm-alt' : ''">
-      <div class="chap mono"><b>08.{{ gi + 1 }}</b><i /><span>{{ en ? g.kickerEn : g.kicker }}</span></div>
+      <div class="chap mono"><b>05.{{ gi + 1 }}</b><i /><span>{{ en ? g.kickerEn : g.kicker }}</span></div>
       <h3 class="display dm-h">{{ en ? g.titleEn : g.title }}</h3>
       <MoreList tag="ol" class="dm-list" :n="4" :step="6">
         <li v-for="(it, i) in g.items" :key="i" class="dm-row">
@@ -46,19 +38,11 @@
       </MoreList>
     </section>
 
-    <section class="sec dm-sec dm-alt">
-      <div class="chap mono"><b>08.{{ DAM_GROUPS.length + 1 }}</b><i /><span>{{ t(`No documentário`) }}</span></div>
-      <h3 class="display dm-h">{{ t(`O que as pessoas dizem no filme`) }}</h3>
-      <p class="mono dm-note">{{ t(`Falas de participantes do PRATA ATIVA (2024), por transcrição automática. São afirmações deles.`) }}</p>
-      <div class="dm-q">
-        <blockquote v-for="q in DAM_QUOTES" :key="q.t"><p class="display">“{{ en ? q.en : q.pt }}”</p><footer class="mono">PRATA ATIVA · {{ q.t }}</footer></blockquote>
-      </div>
-    </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { DAM_STATS, DAM_GROUPS, DAM_QUOTES, DAM_BOARD, DAM_SPLIT, DAM_TIMELINE } from '~/content/dam'
+import { DAM_GROUPS, DAM_BOARD, DAM_SPLIT, DAM_TIMELINE } from '~/content/dam'
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const M = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
@@ -72,9 +56,9 @@ const fmt = (d: string) => {
 </script>
 
 <style scoped>
-.dm { background:#0c0912; color:#efeae2; --ink:#efeae2; --acc-t:#ff6a3d; --mut:#b9b2a5; --hair:rgba(239,234,226,.28) }
-.dm-sec { padding-block:clamp(3.5rem,8vw,7rem) }
-.dm-alt { background:#12100d }
+.dm { background:transparent; color:#efeae2; --ink:#efeae2; --acc-t:#ff6a3d; --mut:#b9b2a5; --hair:rgba(239,234,226,.28) }
+.dm-sec { padding-block:clamp(2.5rem,6vw,5rem); padding-inline:0 } .dm-stats { padding-top:0 } .dm-ofi { margin:0 0 1rem }
+.dm-alt { background:transparent; border-top:1px solid var(--hair) }
 .dm-lead { color:var(--mut); margin-bottom:2.5rem; max-width:60ch; line-height:1.5 }
 .dm-big { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--hair) }
 .dm-big li { padding:2rem clamp(1rem,2vw,2rem) 2rem 0; display:flex; flex-direction:column; gap:.9rem; border-right:1px solid var(--hair); padding-left:clamp(1rem,2vw,2rem) }

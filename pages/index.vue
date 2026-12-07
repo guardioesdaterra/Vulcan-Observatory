@@ -30,32 +30,71 @@
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
     </section>
 
-    <!-- 02 BIBLIOTECA / CATALOGO -->
-    <section id="biblioteca" class="sec dark lib">
-      <div class="chap mono"><b>02</b><i /><span>{{ t(`Biblioteca viva`) }}</span></div>
-      <h2 class="display big">{{ t(`Tudo o que a gente`) }}<br /><i class="o">{{ t(`já mapeou`) }}</i></h2>
-      <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
-      <ul class="lib-rows">
-        <li v-for="(r, i) in LIB" :key="r.l"><NuxtLink :to="r.to" class="lib-row" data-cursor="ver"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display lib-n">{{ t(r.l) }}</span><span class="mono lib-c">{{ r.c }}</span></NuxtLink></li>
-      </ul>
+    <!-- 06 CALDERA -->
+    <section id="caldera" class="sec descent">
+      <div class="chap mono"><b>02</b><i /><span>{{ t(`A caldera`) }}</span></div>
+      <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
+      <div ref="dWrap" class="d-wrap" :style="{ '--di': dActive }">
+        <figure class="d-fig"><div class="d-frame"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" loading="lazy" decoding="async" width="1600" height="1100" /></div><figcaption class="mono cap">{{ t(`Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)`) }}</figcaption>
+          <p class="mono d-prog" aria-hidden="true"><b>{{ String(dActive + 1).padStart(2, '0') }}</b> / {{ String(CALDERA_STEPS.length).padStart(2, '0') }}<span class="d-bar"><i :style="{ transform: `scaleX(${(dActive + 1) / CALDERA_STEPS.length})` }" /></span></p>
+        </figure>
+        <ol class="d-steps">
+          <li v-for="(s, i) in CALDERA_STEPS" :key="s.n" class="d-step" :class="{ on: i === dActive }" :data-i="i"><div class="display d-n">{{ s.n }}<small>{{ s.u }}</small></div><p>{{ t(s.t) }}</p></li>
+        </ol>
+      </div>
+      <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
+    </section>
 
-      <CatRail :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar?tipo=espaco_cultural#dir">
-        <NuxtLink v-for="e in espacos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
-      </CatRail>
+    <!-- 07 CAMADAS -->
+    <section id="camadas" class="vbg sec gcol">
+      <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
+      <div class="chap mono"><b>03</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div>
+      <h2 class="display big">{{ t(`Um vulcão,`) }}<br /><i class="o">{{ t(`cinco camadas`) }}</i></h2>
+      <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
+      <div class="layers" @mouseleave="lActive = lActive">
+        <NuxtLink v-for="(p, i) in LAYERS" :key="p.n" :to="p.to" class="layer" :class="{ on: i === lActive }" data-cursor="ver" @mouseenter="lActive = i" @focus="lActive = i">
+          <span class="display ly-n">{{ p.n }}</span>
+          <figure class="ly-img"><img :src="img(p.img)" :alt="t(p.y)" loading="lazy" width="1200" height="800" /></figure>
+          <span class="ly-b"><span class="display ly-h">{{ t(p.y) }}</span><span class="ly-t">{{ t(p.t) }}</span><span class="mono ly-go">{{ t(`Abrir camada`) }} →</span></span>
+        </NuxtLink>
+      </div>
       <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
-      <CatRail :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar?tipo=ponto_turistico#dir">
-        <NuxtLink v-for="e in pontos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
-      </CatRail>
-      <CatRail :kicker="t('Acervo')" :title="t('Agentes culturais')" to="#diretorio">
-        <a v-for="a in agentsRail" :key="a[4] + a[2]" :href="a[4]" target="_blank" rel="noopener" class="cc"><span class="cc-ph" :style="{ '--h': hue(a[2]) }"><b class="display">{{ initials(a[2]) }}</b></span><span class="mono cc-k">{{ t(labelOf(a[5])) }}</span><span class="cc-t display">{{ a[2] }}</span></a>
-      </CatRail>
+    </section>
+
+    <!-- 08 TERRAS RARAS -->
+    <section id="terras-raras" class="vbg sec dark rush">
+      <div class="chap mono"><b>04</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
+      <div class="rush-grid">
+        <div class="rush-l">
+          <div class="rush-num display"><span>{{ eg?.claims ?? 2047 }}</span></div>
+          <p class="mono">{{ t(`processos minerários ativos na ANM no recorte do planalto. Um processo é um direito ou pedido, não uma licença.`) }}</p>
+          <p v-if="eg?.anm" class="mono rush-src">{{ eg.claims_ree }} {{ t(`com substâncias de terras raras ou associadas`) }} · {{ t(`Fonte`) }}: <a :href="eg.anm.source_url" target="_blank" rel="noopener">ANM/SIGMINE</a> · {{ t(`consulta em`) }} {{ new Date(eg.anm.fetched_at).toLocaleDateString(locale === 'en' ? 'en-GB' : 'pt-BR') }}</p>
+        </div>
+        <div class="rush-r">
+          <div class="r-blk rv"><div class="mono">{{ t(`Poços de Caldas · Viridis`) }}</div><h3 class="display">Colossus</h3><p>{{ t(`Licença prévia aprovada pelo Copam em 19 de dezembro de 2025, depois de duas votações adiadas. Preocupações: mineração na zona de recarga do Aquífero Alcalino e 93 nascentes na área do projeto, segundo o movimento (98 segundo o MPF).`) }}</p></div>
+        <div class="r-blk rv"><div class="mono">{{ t(`Caldas · Meteoric`) }}</div><h3 class="display">Caldeira</h3><p>{{ t(`Licença prévia aprovada em 19 de dezembro de 2025. A menos de 2 km da unidade de descomissionamento da INB, que produziu urânio de 1982 a 1995.`) }}</p></div>
+          <figure class="r-fig"><img :src="img('fig-rare-earth-map')" :alt="t(`Mapa de processos de terras raras ao redor do planalto, por titular`)" loading="lazy" width="1800" height="1300" /></figure>
+        </div>
+      </div>
+      <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<i class="o">{{ t(`6 delas aqui`) }}</i></h3>
+      <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ t(d) }}</p></li></ol>
+      <p class="mono mut cap">{{ t(`Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.`) }}</p>
       <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
+    </section>
+
+    <!-- 09 BARRAGEM: um bloco só (manchete, trecho do filme, quadro oficial, detalhes) -->
+    <section id="barragem" class="sec dark dam">
+      <div class="chap mono"><b>05</b><i /><span>{{ t(`Barragem`) }}</span></div>
+      <h2 class="display big">{{ t(`Barragens em Caldas: alerta e emergência 1`) }}</h2>
+      <p class="dam-l">{{ t(`Boletim da ANM, dados até 02/12/2026: BAR em Alerta, D4 e BNF em Emergência 1. Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
+      <DamClip />
+      <DamBlock />
     </section>
 
     <!-- 03 CIDADES -->
     <section id="cidades" class="vbg sec cities">
       <div class="fs-row fs-l"><FaunaSil id="graxaim" /></div>
-      <div class="chap mono"><b>03</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
+      <div class="chap mono"><b>06</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
       <h2 class="display big">{{ t(`Sete cidades,`) }}<br /><i class="o">{{ t(`uma caldera`) }}</i></h2>
       <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
       <CatRail :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar#xp-regiao">
@@ -81,7 +120,7 @@
       <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
       <div class="ms-split">
         <div class="ms-text">
-          <div class="chap mono"><b>04</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
+          <div class="chap mono"><b>07</b><i /><span>{{ t(`Mapa vivo`) }}</span></div>
           <h2 class="display big ms-h">{{ t(`O território`) }}<br /><i class="o">{{ t(`em camadas`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
           <p class="ms-stats"><LiveStat :value="stClaims" :label="t(`processos minerários ativos na ANM`)" :stale="liveStale" /><LiveStat :value="stProt" :label="t(`áreas protegidas`)" :stale="liveStale" /></p>
@@ -103,70 +142,27 @@
       <div class="fs-row fs-r"><FaunaSil id="sagui" /></div>
     </section>
 
-    <!-- 05 STATS -->
-
-    <!-- 06 CALDERA -->
-    <section id="caldera" class="sec descent">
-      <div class="chap mono"><b>05</b><i /><span>{{ t(`A caldera`) }}</span></div>
-      <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
-      <div ref="dWrap" class="d-wrap" :style="{ '--di': dActive }">
-        <figure class="d-fig"><div class="d-frame"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" loading="lazy" decoding="async" width="1600" height="1100" /></div><figcaption class="mono cap">{{ t(`Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)`) }}</figcaption>
-          <p class="mono d-prog" aria-hidden="true"><b>{{ String(dActive + 1).padStart(2, '0') }}</b> / {{ String(CALDERA_STEPS.length).padStart(2, '0') }}<span class="d-bar"><i :style="{ transform: `scaleX(${(dActive + 1) / CALDERA_STEPS.length})` }" /></span></p>
-        </figure>
-        <ol class="d-steps">
-          <li v-for="(s, i) in CALDERA_STEPS" :key="s.n" class="d-step" :class="{ on: i === dActive }" :data-i="i"><div class="display d-n">{{ s.n }}<small>{{ s.u }}</small></div><p>{{ t(s.t) }}</p></li>
-        </ol>
-      </div>
-      <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
-    </section>
-
-    <!-- 07 CAMADAS -->
-    <section id="camadas" class="vbg sec gcol">
-      <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
-      <div class="chap mono"><b>06</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div>
-      <h2 class="display big">{{ t(`Um vulcão,`) }}<br /><i class="o">{{ t(`cinco camadas`) }}</i></h2>
+    <!-- 02 BIBLIOTECA / CATALOGO -->
+    <section id="biblioteca" class="sec dark lib">
+      <div class="chap mono"><b>08</b><i /><span>{{ t(`Biblioteca viva`) }}</span></div>
+      <h2 class="display big">{{ t(`Tudo o que a gente`) }}<br /><i class="o">{{ t(`já mapeou`) }}</i></h2>
       <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
-      <div class="layers" @mouseleave="lActive = lActive">
-        <NuxtLink v-for="(p, i) in LAYERS" :key="p.n" :to="p.to" class="layer" :class="{ on: i === lActive }" data-cursor="ver" @mouseenter="lActive = i" @focus="lActive = i">
-          <span class="display ly-n">{{ p.n }}</span>
-          <figure class="ly-img"><img :src="img(p.img)" :alt="t(p.y)" loading="lazy" width="1200" height="800" /></figure>
-          <span class="ly-b"><span class="display ly-h">{{ t(p.y) }}</span><span class="ly-t">{{ t(p.t) }}</span><span class="mono ly-go">{{ t(`Abrir camada`) }} →</span></span>
-        </NuxtLink>
-      </div>
-      <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
-    </section>
+      <ul class="lib-rows">
+        <li v-for="(r, i) in LIB" :key="r.l"><NuxtLink :to="r.to" class="lib-row" data-cursor="ver"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display lib-n">{{ t(r.l) }}</span><span class="mono lib-c">{{ r.c }}</span></NuxtLink></li>
+      </ul>
 
-    <!-- 08 TERRAS RARAS -->
-    <section id="terras-raras" class="vbg sec dark rush">
-      <div class="chap mono"><b>07</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
-      <div class="rush-grid">
-        <div class="rush-l">
-          <div class="rush-num display"><span>{{ eg?.claims ?? 2047 }}</span></div>
-          <p class="mono">{{ t(`processos minerários ativos na ANM no recorte do planalto. Um processo é um direito ou pedido, não uma licença.`) }}</p>
-          <p v-if="eg?.anm" class="mono rush-src">{{ eg.claims_ree }} {{ t(`com substâncias de terras raras ou associadas`) }} · {{ t(`Fonte`) }}: <a :href="eg.anm.source_url" target="_blank" rel="noopener">ANM/SIGMINE</a> · {{ t(`consulta em`) }} {{ new Date(eg.anm.fetched_at).toLocaleDateString(locale === 'en' ? 'en-GB' : 'pt-BR') }}</p>
-        </div>
-        <div class="rush-r">
-          <div class="r-blk rv"><div class="mono">{{ t(`Poços de Caldas · Viridis`) }}</div><h3 class="display">Colossus</h3><p>{{ t(`Licença prévia aprovada pelo Copam em 19 de dezembro de 2025, depois de duas votações adiadas. Preocupações: mineração na zona de recarga do Aquífero Alcalino e 93 nascentes na área do projeto, segundo o movimento (98 segundo o MPF).`) }}</p></div>
-        <div class="r-blk rv"><div class="mono">{{ t(`Caldas · Meteoric`) }}</div><h3 class="display">Caldeira</h3><p>{{ t(`Licença prévia aprovada em 19 de dezembro de 2025. A menos de 2 km da unidade de descomissionamento da INB, que produziu urânio de 1982 a 1995.`) }}</p></div>
-          <figure class="r-fig"><img :src="img('fig-rare-earth-map')" :alt="t(`Mapa de processos de terras raras ao redor do planalto, por titular`)" loading="lazy" width="1800" height="1300" /></figure>
-        </div>
-      </div>
-      <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<i class="o">{{ t(`6 delas aqui`) }}</i></h3>
-      <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ t(d) }}</p></li></ol>
-      <p class="mono mut cap">{{ t(`Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.`) }}</p>
+      <CatRail :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar?tipo=espaco_cultural#dir">
+        <NuxtLink v-for="e in espacos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
+      </CatRail>
+      <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
+      <CatRail :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar?tipo=ponto_turistico#dir">
+        <NuxtLink v-for="e in pontos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
+      </CatRail>
+      <CatRail :kicker="t('Acervo')" :title="t('Agentes culturais')" to="#diretorio">
+        <a v-for="a in agentsRail" :key="a[4] + a[2]" :href="a[4]" target="_blank" rel="noopener" class="cc"><span class="cc-ph" :style="{ '--h': hue(a[2]) }"><b class="display">{{ initials(a[2]) }}</b></span><span class="mono cc-k">{{ t(labelOf(a[5])) }}</span><span class="cc-t display">{{ a[2] }}</span></a>
+      </CatRail>
       <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
     </section>
-
-    <!-- 09 BARRAGEM -->
-    <section id="barragem" class="sec vbg dam">
-      <div class="chap mono"><b>08</b><i /><span>{{ t(`Barragem`) }}</span></div>
-      <h2 class="display big">{{ t(`Barragem em nível alto`) }}</h2>
-      <div class="fs-row fs-l"><FaunaSil id="graxaim" /></div>
-      <p class="mono cap">{{ t(`Trecho do documentário PRATA ATIVA (2024), 14:00 a 15:50. Abaixo, o que as fontes públicas confirmam.`) }}</p>
-      <DamHeroChips />
-      <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
-    </section>
-    <DamBlock />
 
     <!-- 10 NEWS -->
     <section id="news" class="vbg sec news">
@@ -507,8 +503,8 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .vbg.dark, .vbg.dam { background:#0c0912; color:#efeae2; --ink:#efeae2; --bg:#0c0912; --hair:rgba(239,234,226,.35); --mut:#d4cdc0; --surface:rgba(0,0,0,.35); --dk-hair:rgba(239,234,226,.3); --dk-mut:#d4cdc0 }
 .vbg > :not(.bgv):not(.bgv-rail) { position:relative; z-index:1 }
 .vbg.dark .btn:hover, .vbg.dark .chip:hover, .vbg.dam .btn:hover { color:#0c0912; background:#efeae2 }
-.dam { min-height:90vh; display:flex; flex-direction:column; justify-content:flex-end }
-.dam .big { font-size:clamp(3.5rem,11vw,10rem) }
+.dam { padding-bottom:0 }
+.dam .big { font-size:clamp(2.6rem,8vw,7rem); max-width:16ch; margin-bottom:1rem } .dam-l { max-width:62ch; color:#d4cdc0; line-height:1.55; margin:0 0 clamp(1.6rem,4vw,2.6rem) }
 .tl .badge { align-self:start; justify-self:start; white-space:nowrap }
 .dam :deep(.bgv-scrim) { background:rgba(0,0,0,.74) }
 @media (max-width:700px) { .hero-in { padding-bottom:23rem } }
