@@ -21,6 +21,7 @@
             <span class="pp-ph" :class="{ no: !photo(p) }"><img v-if="photo(p)" :src="photo(p)" :alt="''" loading="lazy" decoding="async" width="96" height="96" /><b v-else aria-hidden="true">{{ initial(p) }}</b></span>
             <span class="pp-tx">
               <b class="display pp-n">{{ p.display_name }}</b>
+              <span v-if="comitivaPeople.has(p.slug)" class="pp-com mono">{{ t('Comitiva do Vulcão') }} · 12/12</span>
               <span class="mono pp-m"><i v-for="r in p.roles.slice(0, 3)" :key="r">{{ r }}</i><i v-if="p.city" class="pp-c">{{ cityLabel(p.city) }}</i></span>
               <span v-if="bio(p)" class="pp-b">{{ bio(p) }}</span>
             </span>
@@ -34,6 +35,7 @@
 <script setup lang="ts">
 type P = { id: string; slug: string; display_name: string; bio_pt?: string | null; bio_en?: string | null; photo?: string | null; roles: string[]; city?: string | null; featured_rank?: number | null }
 const { t, locale } = useLocale()
+const { personBySlug: comitivaPeople } = useComitiva()
 const api = useApiBase(), coverFn = usePostCover()
 const state = ref<'loading' | 'ok' | 'error'>('loading')
 const all = ref<P[]>([])
@@ -69,6 +71,7 @@ useHead(() => ({ title: `${t('Pessoas')} · Vulcan Observatory`, meta: [{ name: 
 .pp-ph { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: var(--dk-hair); display: grid; place-items: center }
 .pp-ph img { width: 100%; height: 100%; object-fit: cover; display: block } .pp-ph.no { background: color-mix(in srgb, var(--acc) 22%, var(--surface)) } .pp-ph b { font: 400 1.8rem/1 var(--display, serif); color: var(--ink) }
 .pp-tx { display: grid; gap: .35rem; min-width: 0 } .pp-n { font-size: 1.5rem; line-height: 1; font-weight: 400; overflow-wrap: anywhere }
+.pp-com { color: var(--acc-t); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; width: max-content; border-bottom: 1px solid currentColor; padding-bottom: 4px }
 .pp-m { display: flex; flex-wrap: wrap; gap: .2rem .7rem; font-size: 0.7812rem; letter-spacing: .08em; text-transform: uppercase } .pp-m i { font-style: normal } .pp-m i:first-child { color: var(--acc-t) } .pp-m .pp-c { opacity: .7 }
 .pp-b { font-size: 0.8438rem; line-height: 1.5; opacity: .85 }
 .pp-sk { min-height: 112px; background: linear-gradient(100deg, var(--surface) 30%, color-mix(in srgb, var(--hair) 55%, var(--surface)) 50%, var(--surface) 70%); background-size: 300% 100%; animation: pp-sh 1.4s linear infinite }

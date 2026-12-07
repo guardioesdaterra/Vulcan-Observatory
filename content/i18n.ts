@@ -1,5 +1,6 @@
 // English dictionary, keyed by the Portuguese source text. Missing keys fall back to Portuguese.
 export const EN: Record<string, string> = {
+ "Comitiva do Vulcão": "Volcano delegation",
  "Limpar filtros": "Clear filters",
  "Águas": "Water",
  "Rios, nascentes e microbacias": "Rivers, springs and micro-basins",

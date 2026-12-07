@@ -11,6 +11,7 @@
         <div class="ps-id">
           <h1 class="display">{{ person.display_name }}</h1>
           <p class="mono ps-meta"><span v-for="r in person.roles" :key="r" class="role">{{ r }}</span><span v-if="person.city">{{ cityLabel(person.city) }}</span></p>
+          <p v-if="com" class="ps-com"><NuxtLink to="/evento-12-dez" class="mono ps-com-b">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><template v-if="com.evidence?.length"><span class="mono mut small"> · {{ t('fonte') }}: </span><a v-for="e in com.evidence" :key="e.url" :href="e.url" target="_blank" rel="noopener" class="mono small">{{ e.label }} ↗</a></template></p>
           <div v-if="bio" class="ps-biow"><p id="ps-bio" class="ps-bio" :class="{ clamp: longBio && !bioOpen }">{{ bio }}</p>
             <button v-if="longBio" type="button" class="ps-more mono" :aria-expanded="bioOpen" aria-controls="ps-bio" @click="bioOpen = !bioOpen">{{ bioOpen ? t('Ler menos') : t('Ler mais') }}</button></div>
           <p v-if="linkList.length" class="ps-links">
@@ -108,6 +109,8 @@ const longBio = computed(() => (bio.value || "").length > 420)
 const bio = computed(() => (person.value ? (en.value ? person.value.bio_en || person.value.bio_pt : person.value.bio_pt) : ''))
 const coverFn = usePostCover()
 const photoSrc = computed(() => (person.value ? coverFn(person.value.photo) : ''))
+const { personBySlug: comitivaPeople } = useComitiva()
+const com = computed(() => (person.value ? comitivaPeople.value.get(person.value.slug) ?? null : null))
 const igPost = computed(() => person.value?.sources?.find((s) => s.system === 'instagram' && s.url)?.url || '')
 const canEdit = computed(() => !!me.value && !!person.value && ((person.value as any).mine === true || me.value.isAdmin))
 const edCtx = computed(() => ({ isShell: false, label: person.value?.display_name || '', img: '', kicker: '', title: person.value?.display_name || '', text: bio.value || '', cta: '' }))
@@ -162,6 +165,7 @@ main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) calc(clamp(6rem, 10vw, 7r
 .ps-id h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: .95; margin: 0 0 .8rem }
 .ps-meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin: 0 0 1rem }
 .ps-meta .role { color: var(--acc-t) }
+.ps-com { margin: -.4rem 0 1rem } .ps-com-b { color: var(--acc-t); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; letter-spacing: .06em; text-transform: uppercase; font-size: .75rem } .ps-com a.small { margin-inline: .4rem }
 .ps-bio { line-height: 1.6; max-width: 60ch; margin: 0 } .ps-bio.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden }
 .ps-more { margin-top: .3rem; min-height: 44px; padding: 0 .2rem; background: none; border: 0; color: var(--acc-t); font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
 .ps-links { display: flex; flex-wrap: wrap; gap: 1rem }

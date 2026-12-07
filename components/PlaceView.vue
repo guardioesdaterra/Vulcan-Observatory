@@ -6,6 +6,7 @@
         <h1 :id="hid" class="display pv-title" :class="{ chg: has('name') }">{{ place.name }}</h1>
         <slot name="actions" />
       </div>
+      <p v-if="comi" class="pv-com"><NuxtLink to="/evento-12-dez" class="mono">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><span v-if="comRole" class="mut small"> · {{ comRole }}</span></p>
     </header>
 
     <figure v-if="coverSrc" class="pv-cover">
@@ -75,6 +76,9 @@
 
 <script setup lang="ts">
 const coverSrc = computed(() => { const c = (props.place as any).cover; return typeof c === 'string' && c ? c : null })
+const { placeById: comitivaPlaces } = useComitiva()
+const comi = computed(() => comitivaPlaces.value.get(props.place.id) ?? null)
+const comRole = computed(() => (comi.value ? (locale.value === 'en' ? comi.value.role_en : comi.value.role_pt) : ''))
 const coverCredit = computed(() => {
   const raw = String((props.place as any).cover_credit || '')
   const parts = raw.split('\n').map((x) => x.trim()).filter(Boolean)
@@ -88,7 +92,7 @@ import { isEmptyDoc, type LayoutDoc } from '~/composables/layoutDoc'
 // One place, rendered from data only: every value goes through text interpolation (escaped), links are rebuilt from validated parts.
 // Used by the public page and, twice (before / after), by the admin review screen. `changed` highlights the fields of a suggestion.
 const props = withDefaults(defineProps<{ place: Place; geo?: PlaceGeo; layout?: LayoutDoc | null; changed?: string[]; compact?: boolean; bp?: 'auto' | 'd' | 'm'; hid?: string }>(), { geo: null, layout: null, changed: () => [], compact: false, bp: 'auto', hid: 'pv-title' })
-const { t } = useLocale()
+const { t, locale } = useLocale()
 const has = (k: string) => props.changed.includes(k)
 const com = computed(() => communityOf(props.place))
 const doc = computed(() => (props.layout && !isEmptyDoc(props.layout) ? props.layout : null))
@@ -130,6 +134,7 @@ const day = (s?: string) => { try { return new Date(String(s)).toLocaleDateStrin
 </style>
 <style scoped>
 .pv-cover { margin: 14px 0 4px; }
+.pv-com { margin: .4rem 0 0; } .pv-com a { color: var(--acc-t); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
 .pv-cover img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; display: block; }
 .pv-cover figcaption { margin-top: 6px; }
 </style>

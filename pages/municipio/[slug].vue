@@ -116,7 +116,7 @@
         <h2 id="mp-h-cultura" class="display mp-h">{{ t('Artistas, espaços culturais e pontos') }}</h2>
         <p class="mp-lede">{{ cultureRows.length }} {{ t('lugares no banco do Vulcan para esta cidade') }} ({{ cultureSummary }}). {{ t('Vêm do Mapa da Cultura, do OpenStreetMap e de contribuições aprovadas. Não são verificados um a um.') }}</p>
         <VoGlassList v-if="cultureRows.length" :n="5">
-          <li v-for="p in cultureRows" :key="p.key"><NuxtLink v-if="p.page" :to="{ path: '/lugar', query: { id: p.key } }">{{ p.name }}</NuxtLink><a v-else-if="p.url" :href="p.url" target="_blank" rel="noopener">{{ p.name }}</a><span v-else>{{ p.name }}</span><span class="mono mut">{{ t(KIND[p.kind] ?? p.kind) }}<template v-if="p.source"> · {{ p.source }}</template><template v-if="p.license"> · {{ p.license }}</template></span></li>
+          <li v-for="p in cultureRows" :key="p.key" class="mp-cul"><img v-if="p.cover" :src="p.cover" :alt="''" :title="p.cover_credit || undefined" class="mp-av" loading="lazy" decoding="async" width="40" height="40" /><div class="mp-cul-b"><NuxtLink v-if="p.page" :to="{ path: '/lugar', query: { id: p.key } }">{{ p.name }}</NuxtLink><a v-else-if="p.url" :href="p.url" target="_blank" rel="noopener">{{ p.name }}</a><span v-else>{{ p.name }}</span><NuxtLink v-if="p.comitiva" to="/evento-12-dez" class="mp-com mono">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><span class="mono mut">{{ t(KIND[p.kind] ?? p.kind) }}<template v-if="p.source"> · {{ p.source }}</template><template v-if="p.license"> · {{ p.license }}</template></span></div></li>
         </VoGlassList>
         <p v-else class="mut" role="status">{{ t('Nenhum agente ou espaço cultural cadastrado ainda. Ajude a cadastrar.') }}</p>
         <p class="mono mp-src">{{ t('Fonte') }}: {{ t('banco de lugares do Vulcan') }} · {{ t('coletado em') }} {{ d(B.culture?.fetched_at) }}</p>
@@ -270,6 +270,7 @@ import { MUN_SLUGS } from '~/content/municipios'
 const route = useRoute()
 const { t, locale } = useLocale()
 const { places, loaded } = usePlaces()
+const { placeById: comitivaPlaces } = useComitiva()
 const slug = computed(() => String(route.params.slug))
 const base = useRuntimeConfig().app.baseURL
 const name = computed(() => MUN_SLUGS.find((c) => c.slug === slug.value)?.name ?? '')
@@ -292,7 +293,7 @@ const go = (id: string) => { history.replaceState(null, '', '#' + id); document.
 const cityNames = computed(() => [doc.value?.name, cityKey.value])
 // Live rows from the Vulcan API replace the static snapshot when the API answers.
 const cultureRows = computed(() => {
-  if (loaded.value) return places.value.filter((p) => p.city && cityNames.value.includes(p.city)).map((p) => ({ key: p.id, page: true, name: p.name, kind: p.kind, url: p.url, source: p.sources?.[0]?.system ?? null, license: p.sources?.[0]?.license ?? null }))
+  if (loaded.value) return places.value.filter((p) => p.city && cityNames.value.includes(p.city)).map((p) => ({ key: p.id, page: true, name: p.name, kind: p.kind, url: p.url, source: p.sources?.[0]?.system ?? null, license: p.sources?.[0]?.license ?? null, cover: p.cover ?? null, cover_credit: p.cover_credit ?? null, comitiva: comitivaPlaces.value.has(p.id) }))
   return (B.value.culture?.items ?? []).map((p: any, i: number) => ({ key: i + p.name, name: p.name, kind: p.kind, url: p.url, source: p.source, license: p.license }))
 })
 const cultureSummary = computed(() => Object.entries(cultureRows.value.reduce((a: Record<string, number>, p: any) => ({ ...a, [p.kind]: (a[p.kind] ?? 0) + 1 }), {})).map(([k, v]) => `${v} ${t(KIND[k] ?? k).toLowerCase()}`).join(', '))
@@ -326,6 +327,8 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-groups { list-style:none; margin:1rem 0; padding:0; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; font-size:.75rem } .mp-groups b { color:var(--acc-t); font-weight:500 }
 .mp-spp { list-style:none; margin:1rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); gap:.8rem 1.4rem }
 .mp-spp li { display:flex; gap:.8rem; align-items:center; border-top:1px solid var(--hair); padding-top:.6rem } .mp-spp img { width:56px; height:56px; object-fit:cover; border-radius:8px; flex:none } .mp-spp div { display:grid; gap:.1rem; font-size:.9rem } .mp-spp a { color:var(--ink) } .mp-spp .mono { font-size:.68rem }
+.mp-cul { display:flex; gap:.7rem; align-items:flex-start } .mp-cul-b { display:grid; gap:.1rem } .mp-av { width:40px; height:40px; object-fit:cover; border-radius:50%; flex:none; background:var(--surface); margin-top:2px }
+.mp-com { color:var(--acc-t); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; width:max-content; border-bottom:1px solid currentColor; padding-bottom:4px }
 .mp-munic li { display:grid; gap:.15rem } .mp-munic b { font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--mut); font-weight:500 }
 .mp-status { list-style:none; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; padding:0; font-size:.72rem } .mp-status .bad { color:var(--acc-t) }
 .mp-others { display:flex; flex-wrap:wrap; gap:.5rem; margin:clamp(3rem,7vw,6rem) 0 2rem }
