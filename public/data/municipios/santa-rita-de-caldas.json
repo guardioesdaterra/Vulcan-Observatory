@@ -5,10 +5,10 @@
  "ibge": 3159209,
  "lat": -22.0289,
  "lon": -46.3311,
- "generated_at": "2026-12-07T06:03:29.315Z",
+ "generated_at": "2026-12-07T06:41:43.702Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "title": "Santa Rita de Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Santa Rita de Caldas é um município brasileiro do estado de Minas Gerais. Sua população recenseada pelo IBGE em 2022 era de 8 460 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "qid": "Q1755160",
    "url": "https://www.wikidata.org/wiki/Q1755160",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "Santa Rita de Caldas - Estrada para Caldas - Serra do São Bento ao Fundo - panoramio.jpg",
@@ -223,11 +223,10 @@
     }
    ],
    "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
-   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0289,-46.3311",
-   "stale": true
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0289,-46.3311"
   },
   "inat": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "place_id": 22330,
    "place": "Santa Rita de Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=22330&quality_grade=research",
@@ -359,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "name": "Câmara Municipal de Santa Rita de Caldas",
    "site": "https://santaritadecaldas.mg.gov.br/",
    "items": [
@@ -418,7 +417,7 @@
    "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "counts": {
     "agente_cultural": 1,
     "ponto_turistico": 1
@@ -435,7 +434,7 @@
      "verified": false,
      "lat": -22.0268175,
      "lon": -46.3384498,
-     "updated": "2026-12-06"
+     "updated": "2026-12-07"
     },
     {
      "name": "Gruta Santa Rita",
@@ -454,7 +453,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -541,7 +540,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "links": [
     {
      "status": "official: escuta pública Lei Aldir Blanc",
@@ -579,10 +578,11 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/315222",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-07T06:03:29.315Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "História",
@@ -616,7 +616,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "population": {
     "value": 8460,
     "year": 2022
@@ -638,7 +638,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "A cidade: história e informações do município",
@@ -686,10 +686,11 @@
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
+   "stale": true
   },
   "visit": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "kind": "mapa",
@@ -724,7 +725,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -733,7 +734,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "Vídeo: Imagens mostram possível tornado em Santa Rita de Caldas; veja.",
@@ -743,17 +744,24 @@
      "collected": false
     },
     {
+     "title": "Defesa Civil de Santa Rita de Caldas monitora áreas após granizo",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQalpkZ2VqNEx1ak9TTy1YT3lMZXExZzNvNFRmNWRTQlNNeFBrM2dOQWd6Z3lWVjk2SEl3ZVVNVE5sTU9oSjlPSEVsaEJlLW43b3hBckdCaHpyNVF3YjNGRmdaZUIyek5FS2V6Nnl5MFRHM0NXMGpXLW5mSmpsZ01tQ3BqNUdpd0dUd29QQTZuNEFQMVhmN0ZoZnNHbWdSS2lhMUE?oc=5",
+     "source": "Jornal Panorama Minas",
+     "date": "2026-11-16",
+     "collected": false
+    },
+    {
+     "title": "Santa Rita de Caldas inicia Ano Jubilar pelos 50 anos da Páscoa do Padre Alderigi.",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSk1tdDhfQWhKNTV4cElQVGhfeUJzdDEwNVFsc2hDaDQ3c0JOTFIwWVViVUg1ZnI5aWtwSzF2NW9vSXhCQjZjbEFOak5kREdEVlAtRkRyekJjYllZQ1V1ajVVcU1CclhqUGp0NXp1VkJjbmNqUjYySXBjY0YteU9MS24zbXFpYTdPMjlNcWRzSmg2Y0ozNnBOOFZOUk5xSFJzLUxYSFVTYTBkSGl1TTBVMU1PUW9Jdl9SdzZFME5XM0w?oc=5",
+     "source": "TV de Andradas",
+     "date": "2026-10-22",
+     "collected": false
+    },
+    {
      "title": "Programação da Festa de Maio 2026 é divulgada em Santa Rita de Caldas",
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNVGY0RDd3VGRFTEpmd2VZRERQcnFGVnd5TkcxYWFNVk1TSDg2SFRjMEc3cmFXb3Q3NndkYmEwNm1abnUxMVY4b1AwQ1A3d0JBQXJwTFJxdHZCMnlYcGhmYl82dTRJLXpYdVVkOUFNcERiY0ZvY0ZCYWJvVXNVYmxyVHpXUi1PMzg0alBzbnVjaUxCMmE4QjN6dTlSTlQ4S3ZmNDUzZDk5bEYyVV96MENxSWhyYWplT21CS0k3ZEhzYUFaT0cxVkE?oc=5",
      "source": "Portal da Cidade - Andradas / MG",
      "date": "2026-04-10",
-     "collected": false
-    },
-    {
-     "title": "Equipe de Saúde de Santa Rita de Caldas realiza visita técnica ao SAD de Poços de Caldas",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPQThobThNNnQ2d2s5M3htcmxRM0lydkhyVW9GaGVCRUlFLUNHSnp4QlJkOUk0ZldHRXZFT19menJ5YUhwWVZkY1k2bnZyb2dKa0xieFA4c0NIODBZNGtQWlZ0anA5YmZJdFZMNmN5aUVQNkFSaHZMZC1jZWZ3ZmVPQlhyVHhoNnlWMXhOMnpGSGJXNlNWcW5FNkJBYW1rNXE5MG1VMjFuV0JEbmdnY1dSQ0YtQ1FkM1RHMXdtNnVQUXUtcmpPM19YXzBB?oc=5",
-     "source": "Prefeitura de Poços de Caldas",
-     "date": "2025-11-24",
      "collected": false
     }
    ]
@@ -762,48 +770,41 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "wikidata",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "photos",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "inat",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "camara",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "culture",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "munic",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "pnab",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "osm",
-   "ok": true,
-   "kept": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",
@@ -811,8 +812,7 @@
   },
   {
    "id": "ibge",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "heritage",
@@ -825,23 +825,21 @@
   },
   {
    "id": "osmplaces",
-   "ok": true,
-   "kept": true
+   "ok": false,
+   "error": "osmplaces: overpass unavailable",
+   "kept_previous": true
   },
   {
    "id": "visit",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "cnuc",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "news",
-   "ok": true,
-   "kept": true
+   "ok": true
   }
  ]
 }
