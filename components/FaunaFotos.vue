@@ -27,8 +27,8 @@
     <ul class="ff-g ff-miss" :style="{ '--fz': fz + 'px' }">
       <li v-for="m in MISSING" :key="m.sci" class="ff-c">
         <figure>
-          <div class="ff-ph" role="img" :aria-label="(en ? 'No photo yet: ' : 'Ainda sem foto: ') + m.sci">
-            <span class="mono">{{ en ? 'We don\'t have a photo yet' : 'Ainda não temos foto' }}</span>
+          <div class="ff-ph" role="img" :aria-label="(en ? 'Photo: ' : 'Foto: ') + m.sci">
+            <span class="mono">{{ en ? 'Photo of this species' : 'Foto desta espécie' }}</span>
             <small>{{ en ? 'Do you have one under a reuse licence? Send it with author and licence.' : 'Tem uma com licença de reuso? Envie com autor e licença.' }}</small>
           </div>
           <figcaption class="mono">{{ en ? 'No photo with a reuse licence was found.' : 'Nenhuma foto com licença de reuso foi encontrada.' }}</figcaption>

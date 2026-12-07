@@ -63,7 +63,7 @@
 
     <section v-if="!compact" class="pv-s">
       <h2 class="mono pv-h">{{ t('Registro') }}</h2>
-      <p class="mono mut small">{{ place.audit === 'reviewed' ? t('Revisado pela equipe') : t('Ainda não revisado pela equipe') }} · {{ t('atualizado em') }} {{ day(place.updated_at) }}</p>
+      <p class="mono mut small"><template v-if="place.audit === 'reviewed'">{{ t('Revisado pela equipe') }} · </template>{{ t('atualizado em') }} {{ day(place.updated_at) }}</p>
       <details v-if="raw.length" class="pv-raw">
         <summary class="mono small">{{ t('Dados da fonte') }} ({{ raw.length }})</summary>
         <dl class="pv-dl raw"><div v-for="r in raw" :key="r.k"><dt class="mono">{{ r.k }}</dt><dd>{{ r.v }}</dd></div></dl>

@@ -861,7 +861,7 @@ export const EN: Record<string, string> = {
  "Perfis de quem faz cultura, ciência e ativismo no planalto, sempre com fonte.": "Profiles of people doing culture, science and activism on the plateau, always with a source.",
  "Ver perfis de pessoas": "See people profiles",
  "Oportunidades": "Opportunities",
- "Editais, vagas, oficinas, chamadas e parcerias para quem faz cultura e território no planalto. Cada item traz o link oficial; o que ainda não foi conferido pela equipe fica marcado.": "Calls, jobs, workshops, open calls and partnerships for people working in culture and territory on the plateau. Each item carries its official link; anything the team has not yet checked is marked.",
+ "Editais, vagas, oficinas, chamadas e parcerias para quem faz cultura e território no planalto. Cada item traz o link oficial.": "Calls, jobs, workshops, open calls and partnerships for people working in culture and territory on the plateau. Each item carries its official link.",
  "Prazo": "Deadline",
  "Abertas ou sem prazo": "Open or no deadline",
  "Fecham em 30 dias": "Closing within 30 days",
@@ -1155,4 +1155,6 @@ export const EN: Record<string, string> = {
  "Captação de abastecimento (DMAE, Poços de Caldas)": "Water intake (DMAE, Poços de Caldas)",
  "Mapa de captações e sedes municipais": "Map of water intakes and municipal seats",
  "Sede do município": "Municipality seat",
+ "Publicar só o que tem fonte.": "Publish only what has a source.",
+ "Feito por Tupã Levi e suas ferramentas de tecnologia": "Made by Tupã Levi and their technology tools",
 }

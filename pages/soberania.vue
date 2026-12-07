@@ -34,7 +34,6 @@
         <li>{{ t('Só fontes públicas e permitidas. Não coletamos Facebook, Instagram nem Google Maps.') }}</li>
         <li>{{ t('Cada item mostra a fonte, a licença quando existe e a data da coleta.') }}</li>
         <li>{{ t('Dados de pessoas físicas só quando publicados por fonte pública e sem contatos pessoais.') }}</li>
-        <li>{{ t('O que ainda não foi checado pela equipe aparece marcado como tal.') }}</li>
       </ul>
     </section>
 
@@ -89,7 +88,7 @@ const VALUES = [
 const OBJ = [
   'Reunir num só lugar o que é público sobre o Planalto Alcalino, com fonte e data em cada item.',
   'Manter a informação clara e acessível para a comunidade, em português e em inglês.',
-  'Marcar o que ainda não foi verificado, em vez de afirmar sem fonte.',
+  'Publicar só o que tem fonte.',
   'Abrir caminhos para a comunidade enviar, corrigir e cuidar do que é sobre ela.',
   'Apoiar a defesa das nascentes e do território com evidência que qualquer pessoa pode conferir.',
 ]

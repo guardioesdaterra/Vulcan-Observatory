@@ -7,6 +7,7 @@
       <span><NuxtLink to="/fontes">{{ t('Fontes') }}</NuxtLink> · <NuxtLink to="/perguntas">{{ t('Perguntas') }}</NuxtLink> · <NuxtLink to="/isso-me-afeta">{{ t('Isso me afeta?') }}</NuxtLink> · <NuxtLink to="/soberania">{{ t('Soberania') }}</NuxtLink> · <NuxtLink to="/jornal">{{ t('Jornal') }}</NuxtLink> · <NuxtLink to="/privacidade">{{ t('Privacidade') }}</NuxtLink> · <NuxtLink to="/termos">{{ t('Termos') }}</NuxtLink> · <a href="https://guardioesdaterra.github.io/EG-Maps/vulcan-observatory/">EG-Maps</a> · <a href="https://github.com/guardioesdaterra/Vulcan-Observatory">GitHub</a> · <a :href="legacy">{{ t('Página original') }}</a></span>
     </div>
     <div class="fdata">
+      <p class="mono fcredit">{{ t('Feito por Tupã Levi e suas ferramentas de tecnologia') }}</p>
       <p class="mono">{{ t('Sobre os dados: os números e as informações deste site vêm de artigos científicos e de bases públicas, citados em cada item (por exemplo ANM/SIGMINE, OpenStreetMap e Mapa da Cultura). Os valores são os das publicações citadas e podem mudar com novas pesquisas. Viu um erro ou tem uma fonte melhor? Use o botão abaixo.') }}</p>
       <ContributeBtn kind="noticia" note="Correção de dado" :text="t('Sugerir correção')" sm />
     </div>
