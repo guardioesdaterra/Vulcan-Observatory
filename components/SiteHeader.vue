@@ -2,7 +2,7 @@
   <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact }" ref="hdr">
     <div class="vh-bar">
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
-        <svg class="vh-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 21h19" /><path d="M4.6 21 9.4 9.2" /><path d="M14.6 9.2 19.4 21" /><ellipse class="lava" cx="12" cy="9.8" rx="2" ry="0.9" /><path d="M11 6.6c-1.3-.9-1.2-2.4.1-3 .2 1.2 1.5 1.1 1.9 2.3.3 1-.4 1.5-.9 1.8" /></svg>
+        <svg class="vh-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20.5h14" /><path d="M7 20.5 10.2 7.8" /><path d="M17 20.5 13.8 7.8" /><path d="M10.2 7.8c.8.7 2.8.7 3.6 0" /><ellipse class="lava" cx="12" cy="8.15" rx="1.05" ry="0.42" /><path stroke-width="0.9" d="M12 5.9c-.6-1.1-.3-2.4.3-3.2" /></svg>
         <span class="vh-wm">{{ t('Observatório do Vulcão') }}</span>
       </NuxtLink>
       <nav id="site-nav" class="vh-nav" :aria-label="t('Principal')">
