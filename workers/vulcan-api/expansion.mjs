@@ -71,6 +71,24 @@ export async function expansionPublic(c) {
     return json({ project }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   }
 
+  // Places that share an axis (frente/eixo/tematica): cross-entity connections on place pages.
+  if (path === '/api/axes' && m === 'GET') {
+    if (!sbReady(env)) return err(503, 'not_configured');
+    const q = ['select=place_id,kind,label,ord', 'order=label.asc,ord.asc', 'limit=500'];
+    const kind = url.searchParams.get('kind') || ''; if (['frente', 'eixo', 'tematica'].includes(kind)) q.push('kind=eq.' + kind);
+    const label = url.searchParams.get('label') || ''; if (label) q.push('label=eq.' + esc(cleanT(label, 120)));
+    const axes = (await sbAll(env, 'vulcan_entity_axes_public?' + q.join('&')).catch(() => [])) || [];
+    const ids = [...new Set(axes.map((a) => a.place_id))];
+    let places = [];
+    if (ids.length) {
+      const inList = '(' + ids.map(encodeURIComponent).join(',') + ')';
+      places = (await sbAll(env, 'vulcan_places_public?select=id,name,city&id=in.' + inList).catch(() => [])) || [];
+    }
+    const byId = Object.fromEntries(places.map((p) => [p.id, p]));
+    const rows = axes.filter((a) => byId[a.place_id]).map((a) => ({ place_id: a.place_id, name: byId[a.place_id].name, city: byId[a.place_id].city, kind: a.kind, label: a.label }));
+    return json({ generated_at: new Date().toISOString(), count: rows.length, axes: rows }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+  }
+
   return null;
 }
 

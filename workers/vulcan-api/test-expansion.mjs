@@ -27,6 +27,8 @@ globalThis.fetch = async (u, init = {}) => {
   if (u.includes('/vulcan_projects_public')) { const slug = q('slug'), id = q('id'); let rows = [PRJ].filter((p) => p.status === 'approved'); if (slug) rows = rows.filter((p) => p.slug === slug); if (id) rows = rows.filter((p) => p.id === id); return j(rows); }
   if (u.includes('/vulcan_opportunities_public')) return j([OPP]);
   if (u.includes('/vulcan_person_cv_public')) return j([]);
+  if (u.includes('/vulcan_entity_axes_public')) return j([{ place_id: 'pl-1', kind: 'frente', label: 'Agua', ord: 0 }, { place_id: 'pl-2', kind: 'frente', label: 'Agua', ord: 1 }]);
+  if (u.includes('/vulcan_places_public')) return j([{ id: 'pl-1', name: 'Espaço Rizoma', city: 'Águas da Prata' }, { id: 'pl-2', name: 'Casa Ninja', city: 'Poços de Caldas' }]);
   if (u.includes('/vulcan_entity_messages')) {
     if (method === 'POST') { const r = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...body[0] }; messages.set(r.id, r); return j([r], 201); }
     if (method === 'PATCH') { const m2 = messages.get(q('id')); if (m2) Object.assign(m2, body); return j(m2 ? [m2] : []); }
@@ -52,6 +54,8 @@ r = await call('/api/project?slug=prata-ativa'); pj = await r.json();
 t('project detail by slug', r.status === 200 && pj.project.blocks[0].type === 'descricao');
 t('project bad id 400', (await call('/api/project?slug=../x')).status === 400);
 
+r = await call('/api/axes?label=Agua'); pj = await r.json();
+t('axes returns places sharing an axis', r.status === 200 && pj.count === 2 && pj.axes[0].name === 'Espaço Rizoma' && pj.axes[1].kind === 'frente');
 t('message without session 401', (await call('/api/entity-messages', 'POST', { target_type: 'person', target_id: P1.id, body: 'oi' })).status === 401);
 const fan = await login('fan@example.org');
 r = await call('/api/entity-messages', 'POST', { target_type: 'person', target_id: P1.id, kind: 'partnership', body: '<script>x</script>Quero propor parceria. Tel: 35 99999-0000', anchor: 'Projetos' }, fan);
