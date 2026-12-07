@@ -30,22 +30,8 @@
           <h2 id="ps-cv-h" class="mono">{{ t('Currículo por área') }}</h2>
           <NuxtLink class="btn sm line" :to="{ path: '/curriculo', query: { slug: person.slug, ...(cvArea ? { area: cvArea } : {}) } }">{{ t('Abrir currículo / PDF') }}</NuxtLink>
         </div>
-        <div class="ps-cv-f" role="group" :aria-label="t('Filtrar por área')">
-          <button type="button" class="chip" :class="{ on: !cvArea }" :aria-pressed="!cvArea" @click="cvArea = ''">{{ t('Todas as áreas') }}</button>
-          <button v-for="g in cv" :key="g.area" type="button" class="chip" :class="{ on: cvArea === g.area }" :aria-pressed="cvArea === g.area" @click="cvArea = g.area">{{ g.area }}</button>
-        </div>
-        <div v-for="g in cvShown" :key="g.area" class="ps-cv-g">
-          <h3 class="display">{{ g.area }}</h3>
-          <ul>
-            <li v-for="(e, i) in g.entries" :key="e.id || i">
-              <span class="mono ps-cv-p">{{ cvPeriod(e, t('atual')) }}</span>
-              <div><b>{{ e.title }}</b><span v-if="e.org" class="mono mut"> · {{ e.org }}</span>
-                <p v-if="e.description">{{ e.description }}</p>
-                <a v-if="safeHttp(e.source)" :href="safeHttp(e.source)" target="_blank" rel="noopener" class="mono small">{{ t('fonte') }} ↗</a>
-                <span v-else-if="e.source" class="mono mut small">{{ t('fonte') }}: {{ e.source }}</span></div>
-            </li>
-          </ul>
-        </div>
+        <AreaSwitcher v-model="cvArea" :groups="cv" :showcase="showcase" :projects="myProjects" />
+        <ShowcaseEditor v-if="canEdit" :person-id="person.id" :groups="cv" :showcase="showcase" :projects="myProjects" @saved="(v: Showcase) => (showcase = v)" />
       </section>
 
       <ProjectsList owner-type="person" :owner-id="person.id" />
@@ -92,6 +78,7 @@
 </template>
 
 <script setup lang="ts">
+import { normalizeShowcase, type Showcase } from '~/composables/useShowcase'
 import { normalizeCv, cvPeriod, safeHttp, type CvGroup } from '~/composables/useCv'
 import type { LayoutDoc } from '~/composables/layoutDoc'
 import { fetchVulcanMe, vulcanApi, type VulcanMe } from '~/composables/useVulcanAuth'
@@ -109,7 +96,8 @@ function hostLabel(u: string): string { try { const h = new URL(u).hostname.repl
 const linkList = computed(() => ((person.value?.links || []) as unknown[]).map((l) => { const o = typeof l === 'string' ? { url: l, label: '' } : (l as { url?: string; label?: string }); return { url: String(o?.url || ''), label: String(o?.label || '').trim() || hostLabel(String(o?.url || '')) } }).filter((l) => /^https?:\/\//.test(l.url) && l.label))
 const layoutDoc = ref<LayoutDoc | null>(null)
 const cv = ref<CvGroup[]>([]), cvArea = ref('')
-const cvShown = computed(() => (cvArea.value ? cv.value.filter((g) => g.area === cvArea.value) : cv.value))
+const showcase = ref<Showcase>({ areas: {} })
+const myProjects = ref<{ id: string; slug: string; title: string; summary?: string | null; areas?: string[] | null }[]>([])
 const editor = ref(false), pendingDoc = ref<LayoutDoc | null>(null), publishing = ref(false), pubMsg = ref('')
 const me = ref<VulcanMe | null>(null), meState = ref<'me' | 'out' | 'offline'>('offline')
 
@@ -127,6 +115,9 @@ async function load() {
     const q = route.query.id ? `id=${encodeURIComponent(String(route.query.id))}` : `slug=${encodeURIComponent(String(route.query.slug || ''))}`
     const r = await $fetch<{ person: Person & { claimed_by?: string }; layout: { doc: LayoutDoc } | null }>(`${api}/api/person?${q}`)
     person.value = r.person; cv.value = normalizeCv((r as any).cv ?? (r.person as any).cv); layoutDoc.value = r.layout?.doc || null; state.value = 'ok'
+    showcase.value = normalizeShowcase(r.person, (r as any).area_settings)
+    if (showcase.value.default_area && cv.value.some((g) => g.area === showcase.value.default_area)) cvArea.value = showcase.value.default_area
+    $fetch<{ projects: any[] }>(`${api}/api/projects`, { query: { owner_type: 'person', owner_id: r.person.id } }).then((x) => (myProjects.value = x.projects || [])).catch(() => {})
   } catch (e: any) { state.value = e?.response?.status === 404 ? 'missing' : 'error' }
 }
 function onEditorSubmit(doc: LayoutDoc) { pendingDoc.value = doc }

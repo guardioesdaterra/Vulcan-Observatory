@@ -6,10 +6,7 @@
     <p v-else-if="state === 'error'" class="mono mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
     <template v-else-if="person">
       <div class="cv-tools no-print">
-        <div class="cv-f" role="group" :aria-label="t('Filtrar por área')">
-          <button type="button" class="chip" :class="{ on: !area }" :aria-pressed="!area" @click="setArea('')">{{ t('Todas as áreas') }}</button>
-          <button v-for="g in groups" :key="g.area" type="button" class="chip" :class="{ on: area === g.area }" :aria-pressed="area === g.area" @click="setArea(g.area)">{{ g.area }}</button>
-        </div>
+        <AreaSwitcher class="cv-f" tabs-only :groups="groups" :showcase="showcase" :model-value="area" @update:model-value="setArea" />
         <button type="button" class="btn lava" @click="printCv">{{ t('Exportar PDF') }}</button>
         <p class="mono mut small">{{ t('Abre a janela de impressão. Escolha "Salvar como PDF".') }}</p>
       </div>
@@ -41,6 +38,7 @@
 
 <script setup lang="ts">
 import { normalizeCv, cvPeriod, type CvGroup } from '~/composables/useCv'
+import { normalizeShowcase, type Showcase } from '~/composables/useShowcase'
 const { t, locale } = useLocale()
 const route = useRoute(), router = useRouter(), api = useApiBase()
 const slug = computed(() => String(route.query.slug || ''))
@@ -48,6 +46,7 @@ const state = ref<'loading' | 'missing' | 'error' | 'ok'>('loading')
 const person = ref<{ display_name: string; slug: string; roles: string[]; city?: string | null; bio_pt?: string | null; bio_en?: string | null } | null>(null)
 const groups = ref<CvGroup[]>([])
 const area = ref(String(route.query.area || ''))
+const showcase = ref<Showcase>({ areas: {} })
 const shown = computed(() => (area.value ? groups.value.filter((g) => g.area === area.value) : groups.value))
 const bio = computed(() => (person.value ? (locale.value === 'en' ? person.value.bio_en || person.value.bio_pt : person.value.bio_pt) : ''))
 const today = new Date().toISOString().slice(0, 10)
@@ -62,7 +61,8 @@ onMounted(async () => {
   document.documentElement.classList.add('cv-print')
   try {
     const r = await $fetch<any>(`${api}/api/person?slug=${encodeURIComponent(slug.value)}`)
-    person.value = r.person; groups.value = normalizeCv(r.cv ?? r.person?.cv)
+    person.value = r.person; groups.value = normalizeCv(r.cv ?? r.person?.cv); showcase.value = normalizeShowcase(r.person, r.area_settings)
+    if (!route.query.area && showcase.value.default_area && groups.value.some((g) => g.area === showcase.value.default_area)) area.value = showcase.value.default_area
     if (area.value && !groups.value.some((g) => g.area === area.value)) area.value = ''
     state.value = 'ok'
   } catch (e: any) { state.value = e?.response?.status === 404 ? 'missing' : 'error' }
