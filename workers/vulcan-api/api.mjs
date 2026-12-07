@@ -448,7 +448,7 @@ async function patchPlace(env, id, patch) {
 
 async function adminPlaces(req, env, path, m, url, actor) {
   if (path.startsWith('/api/admin/hero-images')) return sbReady(env) ? heroImages(req, env, path, m, actor, { sb, sbJson, placeAudit, json, err, clean, esc }) : err(503, 'not_configured');
-  if (path.startsWith('/api/admin/posts')) return postsAdmin({ req, env, path, m, actor, json, err, readJson, sbJson, sbReady, placeAudit });
+  if (path.startsWith('/api/admin/posts')) return postsAdmin({ url, req, env, path, m, actor, json, err, readJson, sbJson, sbReady, placeAudit });
   { const r = await peopleAdmin({ req, env, path, m, url, actor, json, err, readJson, sb, sbJson, sbReady }); if (r) return r; }
   if (path.startsWith('/api/admin/hero')) return adminHero(req, env, path, m, actor);
   if (path === '/api/admin/layout' || path.startsWith('/api/admin/layout/')) return layoutsAdmin(layoutCtx(req, env, path, m, url, actor));

@@ -27,7 +27,9 @@ export async function postsAdmin(c) {
   if (!path.startsWith('/api/admin/posts')) return null;
   if (!sbReady(env)) return err(503, 'not_configured');
   if (path === '/api/admin/posts' && m === 'GET') {
-    const rows = await sbJson(env, 'vulcan_posts?select=id,slug,status,title_pt,published_at,highlight,updated_by,updated_at&order=updated_at.desc&limit=300');
+    const one = c.url && c.url.searchParams ? c.url.searchParams.get('slug') : null;
+    if (one && /^[a-z0-9-]{1,80}$/.test(one)) return json({ post: ((await sbJson(env, `vulcan_posts?slug=eq.${one}&select=*`)) || [])[0] || null });
+    const rows = await sbJson(env, 'vulcan_posts?select=id,slug,status,title_pt,title_en,body_en,published_at,highlight,updated_by,updated_at&order=updated_at.desc&limit=300');
     return json({ posts: rows || [] });
   }
   if (path === '/api/admin/posts' && m === 'POST') {
