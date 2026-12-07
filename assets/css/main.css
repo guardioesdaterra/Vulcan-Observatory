@@ -185,7 +185,7 @@ body::before { content:''; position:fixed; inset:-10vmax; z-index:-1; pointer-ev
 /* UI review: compact floating contribute button on phones (no covering of content), global keyboard focus ring, smaller header wordmark */
 .fab .fab-t { margin-left:.35em }
 @media (max-width:800px) { .fab { width:52px; height:52px; padding:0; display:grid; place-items:center; font-size:26px; line-height:1 } .fab .fab-t { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0 } }
-@media (max-width:480px) { .vh .vh-logo .vh-wm { display:none !important } .vh-logo { padding:0 .8rem } }
+@media (max-width:480px) { .vh .vh-logo .vh-wm { display:none !important } .vh .vh-logo { flex:0 0 auto; justify-content:center; padding:0 .85rem } }
 :where(a, button, summary, [tabindex]):focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:4px }
 select:focus-visible, input:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 

@@ -1,6 +1,6 @@
 <template>
   <div v-if="groups.length" class="sn-wrap" :class="{ show, rail: isRail, compact: !labels }">
-    <nav v-if="isRail" class="sn mono" :aria-label="t('Seções')">
+    <nav v-if="isRail" ref="rail" class="sn mono" :aria-label="t('Seções')">
       <button type="button" class="sn-tg" :aria-pressed="labels" :title="labels ? t('Ocultar texto') : t('Mostrar texto')" @click="labels = !labels">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h16" /></svg>
         <span>{{ labels ? t('Ocultar texto') : t('Mostrar texto') }}</span>
@@ -44,7 +44,7 @@
 import { navFor } from '~/content/page-nav'
 const { t } = useLocale()
 const route = useRoute()
-const active = ref(''), show = ref(false), open = ref(false), sheet = ref<HTMLElement | null>(null)
+const active = ref(''), show = ref(false), open = ref(false), sheet = ref<HTMLElement | null>(null), rail = ref<HTMLElement | null>(null)
 const labels = ref(true), wide = ref(false), present = ref<Set<string> | null>(null)
 const isExplorar = computed(() => route.path.replace(/\/+$/, '') === '/explorar')
 const isRail = computed(() => isExplorar.value && wide.value)
@@ -70,6 +70,7 @@ function go(e: Event, id: string) {
   const el = document.getElementById(id); if (!el) return
   e.preventDefault()
   const off = ((document.querySelector('.vh-bar') as HTMLElement | null)?.offsetHeight ?? 56) + 24
+  active.value = id
   scrollToY(Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - off - 16)))
   history.replaceState(history.state, '', '#' + id)
   open.value = false
@@ -82,16 +83,29 @@ watch(open, (v) => {
   if (v) { scan(); nextTick(() => sheet.value?.querySelector('.on')?.scrollIntoView({ block: 'center' })) }
 })
 watch(labels, (v) => { try { localStorage.setItem('vo-sn-labels', v ? '1' : '0') } catch {} })
-function scan() { present.value = new Set(navFor(route.path).flatMap((g) => g.items).filter((i) => document.getElementById(i.id)).map((i) => i.id)) }
+function scan() { present.value = new Set(navFor(route.path).flatMap((g) => g.items).filter((i) => document.getElementById(i.id)).map((i) => i.id)); nextTick(spy) }
+let io: IntersectionObserver | null = null
+function spy() {
+  io?.disconnect()
+  io = new IntersectionObserver((es) => {
+    const hit = es.filter((e) => e.isIntersecting).sort((a, b) => b.boundingClientRect.top - a.boundingClientRect.top)[0]
+    if (hit) active.value = hit.target.id
+  }, { rootMargin: '-140px 0px -55% 0px' })
+  for (const it of flat.value) { const el = document.getElementById(it.id); if (el) io.observe(el) }
+}
+watch(active, (id) => {
+  if (!id || !isRail.value) return
+  nextTick(() => {
+    const r = rail.value, a = r?.querySelector<HTMLElement>('.sn-i.on')
+    if (r && a) r.scrollTo({ top: a.offsetTop - r.clientHeight / 2 + a.clientHeight / 2, behavior: smooth() ? 'smooth' : 'auto' })
+  })
+})
 let raf = 0
 function measure() {
   raf = 0
   const ft = document.querySelector('footer')
   show.value = open.value || (scrollY > 420 && !(ft && ft.getBoundingClientRect().top < innerHeight - 40))
-  const line = innerHeight * 0.3
-  let id = ''
-  for (const it of flat.value) { const el = document.getElementById(it.id); if (el && el.getBoundingClientRect().top <= line) id = it.id }
-  active.value = id
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8 && flat.value.length) active.value = flat.value[flat.value.length - 1].id
 }
 const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure) }
 let mq: MediaQueryList | null = null
@@ -99,9 +113,9 @@ const onMq = () => { wide.value = !!mq?.matches }
 onMounted(() => {
   try { labels.value = localStorage.getItem('vo-sn-labels') !== '0' } catch {}
   mq = matchMedia('(min-width: 1280px)'); onMq(); mq.addEventListener('change', onMq)
-  measure(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); addEventListener('keydown', onKey)
+  measure(); spy(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); addEventListener('keydown', onKey)
 })
-onBeforeUnmount(() => { mq?.removeEventListener('change', onMq); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); removeEventListener('keydown', onKey); document.documentElement.style.overflow = ''; if (raf) cancelAnimationFrame(raf) })
+onBeforeUnmount(() => { mq?.removeEventListener('change', onMq); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); removeEventListener('keydown', onKey); io?.disconnect(); document.documentElement.style.overflow = ''; if (raf) cancelAnimationFrame(raf) })
 watch(() => route.fullPath, () => { open.value = false; present.value = null; setTimeout(() => { scan(); measure() }, 1500); setTimeout(() => { scan(); measure() }, 4000) })
 onMounted(() => { setTimeout(() => { scan(); measure() }, 1500); setTimeout(() => { scan(); measure() }, 4000) })
 </script>

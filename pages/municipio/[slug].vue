@@ -5,7 +5,7 @@
     <div class="mp-cap" :class="{ on: stuck }" aria-hidden="true" />
     <nav ref="navEl" class="mp-nav" :aria-label="t('Seções desta cidade')">
       <NuxtLink to="/explorar#xp-municipios" class="mono mp-back">← {{ t('Por município') }}</NuxtLink>
-      <a v-for="s in sections" :key="s.id" :href="'#' + s.id" class="mono" @click.prevent="go(s.id)">{{ t(s.l) }}</a>
+      <a v-for="s in sections" :key="s.id" :href="'#' + s.id" class="mono" :class="{ on: active === s.id }" :aria-current="active === s.id ? 'location' : undefined" @click.prevent="go(s.id)">{{ t(s.l) }}</a>
     </nav>
 
     <p class="mp-like"><VoLike kind="profile" :id="'municipio:' + slug" :label="t('Curtir esta cidade')" /><span class="mono">{{ t('Curtir esta cidade') }}</span></p>
@@ -262,10 +262,32 @@
 </template>
 
 <script setup lang="ts">
-const navEl = ref<HTMLElement | null>(null), stuck = ref(false)
-const onScroll = () => { const r = navEl.value?.getBoundingClientRect(); stuck.value = !!r && r.top <= 73 && r.bottom > 0 }
-onMounted(() => { window.addEventListener('scroll', onScroll, { passive: true }); onScroll() })
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+const navEl = ref<HTMLElement | null>(null), stuck = ref(false), active = ref('')
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const centerChip = (id: string) => {
+  const nav = navEl.value; if (!nav) return
+  const a = nav.querySelector<HTMLElement>(`a[href="#${id}"]`); if (!a) return
+  nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: reduced() ? 'auto' : 'smooth' })
+}
+watch(active, (id) => { if (id) nextTick(() => centerChip(id)) })
+let io: IntersectionObserver | null = null
+function spy() {
+  io?.disconnect()
+  io = new IntersectionObserver((es) => {
+    const hit = es.filter((e) => e.isIntersecting).sort((a, b) => b.boundingClientRect.top - a.boundingClientRect.top)[0]
+    if (hit) active.value = hit.target.id
+  }, { rootMargin: '-140px 0px -55% 0px' })
+  for (const sec of sections) { const el = document.getElementById(sec.id); if (el) io.observe(el) }
+}
+const onScroll = () => {
+  const r = navEl.value?.getBoundingClientRect(); stuck.value = !!r && r.top <= 73 && r.bottom > 0
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) {
+    const last = [...sections].reverse().find((x) => document.getElementById(x.id))
+    if (last) active.value = last.id
+  }
+}
+onMounted(() => { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); spy() })
+onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); io?.disconnect() })
 import { MUN_SLUGS } from '~/content/municipios'
 const route = useRoute()
 const { t, locale } = useLocale()
@@ -289,7 +311,8 @@ const sections = [
   { id: 'mp-resumo', l: 'Resumo' }, { id: 'mp-noticias', l: 'Notícias' }, { id: 'mp-camara', l: 'Câmara' }, { id: 'mp-fotos', l: 'Fotos' },
   { id: 'mp-vida', l: 'Biodiversidade' }, { id: 'mp-cultura', l: 'Cultura' }, { id: 'mp-pnab', l: 'PNAB' }, { id: 'mp-aguas', l: 'Águas' }, { id: 'mp-protegidas', l: 'Áreas protegidas' },
 ]
-const go = (id: string) => { history.replaceState(null, '', '#' + id); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }
+watch(doc, (v) => { if (v) nextTick(spy) })
+const go = (id: string) => { active.value = id; history.replaceState(null, '', '#' + id); document.getElementById(id)?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }) }
 const cityNames = computed(() => [doc.value?.name, cityKey.value])
 // Live rows from the Vulcan API replace the static snapshot when the API answers.
 const cultureRows = computed(() => {
@@ -308,6 +331,8 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 :global(html.dark) .mp-cap { background:#000 }
 .mp-nav a { flex:none; display:inline-flex; align-items:center; min-height:40px; padding:0 1rem; border:1px solid var(--ink); border-radius:99px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); text-decoration:none }
 .mp-nav a:hover { border-color:var(--acc) }
+.mp-nav a.on { border-color:var(--acc); color:var(--acc-t) }
+@media (prefers-reduced-motion: reduce) { .mp-nav a { transition:none } }
 .mp-nav .mp-back { color:var(--acc-t) }
 .mp-s { padding-top:clamp(2.5rem,6vw,5rem); scroll-margin-top:130px }
 .mp-h { font-size:clamp(1.9rem,4.5vw,3.4rem); font-weight:400; line-height:1.02; margin:0 0 1rem; max-width:22ch }
