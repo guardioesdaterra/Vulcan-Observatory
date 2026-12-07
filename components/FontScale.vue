@@ -23,10 +23,10 @@ if (import.meta.client) watch(scale, apply, { immediate: true })
 
 <style scoped>
 .fsc { display:inline-flex; padding:3px; border-radius:99px; background:color-mix(in srgb, currentColor 10%, transparent) }
-.fsc button { all:unset; box-sizing:border-box; cursor:pointer; min-width:36px; min-height:32px; padding:0 .45rem; display:inline-flex; align-items:center; justify-content:center; border-radius:99px; font:600 .8125rem/1 var(--sans); letter-spacing:.04em; opacity:.85; transition:background .25s, color .25s, opacity .25s }
+.fsc button { all:unset; box-sizing:border-box; cursor:pointer; min-width:36px; min-height:32px; padding:0 7px; display:inline-flex; align-items:center; justify-content:center; border-radius:99px; font:600 13px/1 var(--sans); letter-spacing:.04em; opacity:.85; transition:background .25s, color .25s, opacity .25s }
 .fsc button:hover:not(:disabled) { opacity:1; background:color-mix(in srgb, currentColor 14%, transparent) }
 .fsc button:disabled { opacity:.35; cursor:default }
 .fsc button:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
-.fsc .rs { min-width:46px; font-weight:500; font-size:.75rem }
+.fsc .rs { min-width:46px; font-weight:500; font-size:12px }
 @media (max-width:800px) { .fsc button { min-height:44px; min-width:44px } .fsc .rs { min-width:52px } }
 </style>

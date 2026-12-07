@@ -39,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/sobre', l: 'Sobre' }]
+const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/sobre', l: 'Sobre' }]
 const open = ref(false), solid = ref(false), hidden = ref(false)
 const route = useRoute()
 const onHero = computed(() => route.path.replace(/\/+$/, '') === '' && !solid.value)
@@ -97,6 +97,9 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 .vh-ic { all:unset; box-sizing:border-box; cursor:pointer; width:40px; height:40px; display:inline-grid; place-items:center; border-radius:50%; transition:background .25s } .vh-ic:hover { background:color-mix(in srgb, currentColor 12%, transparent) } .vh-ic:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
 .vh-burger { display:none } .vh-burger path { transition:transform .3s var(--ease); transform-origin:center } .vh.open .vh-burger .l1 { transform:translateY(4px) rotate(45deg) } .vh.open .vh-burger .l2 { transform:translateY(-4px) rotate(-45deg) }
 .vh-sheet { display:none }
+@media (max-width:1440px) { .vh-tools > .vh-more { display:none } }
+@media (max-width:1280px) { .vh-nav a { padding:0 .6rem; letter-spacing:.06em } }
+@media (max-width:1180px) and (min-width:801px) { .vh-wm { display:none } }
 @media (max-width:1100px) { .vh-tools > .vh-more { display:none } .vh-nav a { padding:0 .7rem } }
 @media (max-width:800px) {
   .vh { padding-top:10px }
