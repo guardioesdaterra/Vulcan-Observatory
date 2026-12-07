@@ -2,7 +2,7 @@
   <main>
     <PageHead kicker="Diretório" title="Explorar" lede="Dados públicos do planalto em painéis, cada um com fonte e data. Abaixo, tudo o que a coleta diária junta de fontes públicas sobre o planalto: notícias, pesquisas, órgãos e registros. Cada item mostra a fonte, a licença e a data." />
     <div class="xp-body">
-    <p class="xp-people"><NuxtLink to="/pessoas" class="btn line sm">{{ t('Ver perfis de pessoas') }} →</NuxtLink> <NuxtLink to="/oportunidades" class="btn line sm">{{ t('Ver oportunidades') }} →</NuxtLink></p>
+    <p class="xp-people"><NuxtLink to="/pessoas" class="btn line sm">{{ t('Ver perfis de pessoas') }} →</NuxtLink> <NuxtLink to="/oportunidades" class="btn line sm">{{ t('Ver oportunidades') }} →</NuxtLink> <NuxtLink to="/projetos" class="btn line sm">{{ t('Ver projetos') }} →</NuxtLink></p>
     <ExplorarPanels />
     <AnmProcessos />
     <FilmStatements />
