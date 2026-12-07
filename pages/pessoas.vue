@@ -1,6 +1,6 @@
 <template>
   <main>
-    <PageHead :kicker="t('Pessoas')" :title="t('Pessoas')" :lede="t('Perfis de quem faz cultura, ciência e ativismo no planalto. Só entra quem tem fonte pública ou aprovação de um editor, e cada perfil mostra de onde vem a informação.')" />
+    <PageHead num="" :kicker="t('Pessoas')" :title="t('Pessoas')" :lede="t('Perfis de quem faz cultura, ciência e ativismo no planalto. Só entra quem tem fonte pública ou aprovação de um editor, e cada perfil mostra de onde vem a informação.')" />
     <div class="pp-body">
       <div class="filters" role="search">
         <input v-model="raw" type="search" :placeholder="t('Buscar por nome ou área')" :aria-label="t('Buscar por nome ou área')" />
@@ -56,7 +56,7 @@ useHead(() => ({ title: `${t('Pessoas')} · Vulcan Observatory`, meta: [{ name: 
 </script>
 
 <style scoped>
-.pp-body { padding-bottom: 2rem }
+.pp-body { padding-bottom: calc(7rem + var(--dock-h, 0px)) }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem }
 .filters input, .filters select { min-height: 44px; border: 1px solid var(--hair); border-radius: 99px; background: var(--surface); color: var(--ink); padding: 0 1.1rem; font: inherit; font-size: 14px; flex: 1 1 14rem; min-width: 0 }
 .btn-clear { min-height: 44px; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--hair); background: transparent; color: inherit; cursor: pointer; font-size: 11px; letter-spacing: .1em; text-transform: uppercase }

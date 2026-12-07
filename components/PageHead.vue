@@ -1,6 +1,6 @@
 <template>
   <header class="page-head">
-    <p class="ph-kick mono"><b>{{ num || '00' }}</b> <i /> <span>{{ kicker }}</span></p>
+    <p class="ph-kick mono"><template v-if="num !== ''"><b>{{ num || '00' }}</b> <i /></template><span>{{ kicker }}</span></p>
     <h1 class="display">{{ title }}</h1>
     <p v-if="lede" class="lede">{{ lede }}</p>
     <slot />

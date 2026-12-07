@@ -1,6 +1,6 @@
 <template>
   <main>
-    <PageHead :kicker="t('Oportunidades')" :title="t('Oportunidades')" :lede="t('Editais, vagas, oficinas, chamadas e parcerias para quem faz cultura e território no planalto. Cada item traz o link oficial; o que ainda não foi conferido pela equipe fica marcado.')" />
+    <PageHead num="" :kicker="t('Oportunidades')" :title="t('Oportunidades')" :lede="t('Editais, vagas, oficinas, chamadas e parcerias para quem faz cultura e território no planalto. Cada item traz o link oficial; o que ainda não foi conferido pela equipe fica marcado.')" />
     <div class="op-body">
       <div class="filters" role="search">
         <select v-model="kind" :aria-label="t('Tipo')"><option value="">{{ t('Todos os tipos') }}</option><option v-for="k in kinds" :key="k" :value="k">{{ t(KIND[k] || k) }}</option></select>
@@ -60,7 +60,7 @@ useHead(() => ({ title: `${t('Oportunidades')} · Vulcan Observatory`, meta: [{ 
 </script>
 
 <style scoped>
-.op-body { padding-bottom: 2rem }
+.op-body { padding-bottom: calc(7rem + var(--dock-h, 0px)) }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem }
 .filters select { min-height: 44px; border: 1px solid var(--hair); border-radius: 99px; background: var(--surface); color: var(--ink); padding: 0 1.1rem; font: inherit; font-size: 14px; flex: 1 1 11rem; min-width: 0 }
 .btn-clear { min-height: 44px; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--hair); background: transparent; color: inherit; cursor: pointer; font-size: 11px; letter-spacing: .1em; text-transform: uppercase }

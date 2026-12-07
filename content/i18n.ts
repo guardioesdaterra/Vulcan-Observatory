@@ -953,4 +953,7 @@ export const EN: Record<string, string> = {
  "JSON inválido em um bloco.": "Invalid JSON in a block.",
  "Projetos aprovados aparecem na lista pública. Para editar, escolha um projeto ou crie um novo. Responsável: o ID (UUID) da pessoa ou do lugar.": "Approved projects appear in the public list. To edit, pick a project or create a new one. Owner: the person's or place's ID (UUID).",
  "Salvando…": "Saving…",
+ "Nome da pessoa ou do lugar": "Name of the person or place",
+ "Nenhum responsável escolhido.": "No owner chosen.",
+ "Só projetos aprovados aparecem no site. Escolha um projeto para editar ou crie um novo.": "Only approved projects appear on the site. Pick a project to edit or create a new one.",
 }

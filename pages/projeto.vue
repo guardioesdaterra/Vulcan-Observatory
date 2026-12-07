@@ -44,13 +44,13 @@ async function load() {
   try { p.value = (await $fetch<{ project: Pj }>(`${api}/api/project`, { query: { slug } })).project; state.value = p.value ? 'ok' : 'missing' }
   catch (e: any) { state.value = e?.statusCode === 404 || e?.status === 404 ? 'missing' : 'error' }
 }
-onMounted(load)
+onMounted(() => { window.scrollTo(0, 0); load() })
 watch(() => route.query.slug, load)
 useHead(() => ({ title: `${p.value?.title || t('Projeto')} · Vulcan Observatory`, meta: [{ name: 'description', content: p.value?.summary || t('Projeto no Vulcan Observatory.') }, ...(state.value === 'missing' ? [{ name: 'robots', content: 'noindex' }] : [])] }))
 </script>
 
 <style>
-main.pr { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem); max-width: 900px; margin: 0 auto }
+main.pr.pr { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem); max-width: 900px; margin: 0 auto }
 .pr-nav { margin: 0 0 1.5rem } .pr-nav a { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; display: inline-block; padding: .6rem 0 }
 .pr-h h1 { font-size: clamp(2.4rem, 8vw, 4.4rem); line-height: .98; font-weight: 400; margin: 0 0 1rem; overflow-wrap: anywhere }
 .pr-sum { font-size: 1.15rem; line-height: 1.5; margin: 0 0 1rem }
