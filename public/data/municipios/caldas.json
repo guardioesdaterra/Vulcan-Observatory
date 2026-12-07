@@ -5,10 +5,10 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-07T06:03:05.978Z",
+ "generated_at": "2026-12-07T06:41:43.702Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "title": "Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Caldas é um município brasileiro do interior do estado de Minas Gerais, localizado na Região Geográfica Imediata de Poços de Caldas, no Sul de Minas. De acordo com o censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE) em 2022, sua população é de 14 217 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "qid": "-1",
    "url": "https://www.wikidata.org/wiki/-1",
    "population": null,
@@ -36,7 +36,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "Pocinhos do Rio Verde - MG - panoramio.jpg",
@@ -223,7 +223,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833"
   },
   "inat": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "place_id": 21758,
    "place": "Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research",
@@ -355,7 +355,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "name": "Câmara Municipal de Caldas",
    "site": "https://camaracaldas.mg.gov.br/",
    "items": [],
@@ -363,7 +363,7 @@
    "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
   },
   "culture": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "counts": {
     "agente_cultural": 4
    },
@@ -379,7 +379,7 @@
      "verified": false,
      "lat": -21.9211077,
      "lon": -46.3895704,
-     "updated": "2026-12-06"
+     "updated": "2026-12-07"
     },
     {
      "name": "Casa da Cultura Caldas",
@@ -391,7 +391,7 @@
      "verified": false,
      "lat": -21.9226532,
      "lon": -46.3940223,
-     "updated": "2026-12-06"
+     "updated": "2026-12-07"
     },
     {
      "name": "Juliana De Almeida",
@@ -403,7 +403,7 @@
      "verified": false,
      "lat": -21.9343725,
      "lon": -46.420289,
-     "updated": "2026-12-06"
+     "updated": "2026-12-07"
     },
     {
      "name": "Rafael Melo Ferreira",
@@ -415,14 +415,14 @@
      "verified": false,
      "lat": -21.923077254544,
      "lon": -46.393456897583,
-     "updated": "2026-12-06"
+     "updated": "2026-12-07"
     }
    ],
    "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -509,7 +509,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "links": [
     {
      "status": "news: 33 projetos contemplados, termos assinados",
@@ -551,10 +551,11 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/314816",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-07T06:03:05.978Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "História",
@@ -606,7 +607,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "population": {
     "value": 14217,
     "year": 2022
@@ -628,7 +629,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "Descubra Caldas: pontos de visita do município",
@@ -641,7 +642,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "intro_pt": "O artigo trata de um geossítio descrito com o nome Pedra Branca, e cita uma tese sobre a Pedra Branca em Caldas (MG).",
    "intro_en": "The paper covers a geosite named Pedra Branca and cites a thesis on Pedra Branca in Caldas (MG).",
    "facts": [
@@ -695,7 +696,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "see": [
     {
      "name": "Gruta",
@@ -762,7 +763,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "kind": "guia",
@@ -805,7 +806,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [],
    "extra": [
     {
@@ -833,13 +834,20 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T06:41:43.702Z",
    "items": [
     {
      "title": "Unidade da INB em Caldas (MG) recebe Ibama e ANSN em nova vistoria",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWGVnNk44NXZOSUpXc0dIVlkyUmNvZjBoM3dSNHJMS1JNY2d3SlZtaG5nS3lZVXpYNlZPVTJRdjdhZ0w4UFM4WURuM2tfLXN3X0swZ2hBbHdGbFBad0dDN05idHdmSzhGVWQ5WUY3eVFkYzNSZTNEQmhJV29GcFJCTXZETUVvNGYxS29pOHN2empxYkZx?oc=5",
      "source": "onda poços",
      "date": "2026-12-04",
+     "collected": false
+    },
+    {
+     "title": "INB encerra a 6ª Campanha de Doação de Sangue na Unidade em Descomissionamento de Caldas (MG)",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZ21kaG5EdDNqODdQeE43SVR6MzZ0S09ILVk4NUkzNDBVZkREMy0xSC1rQWJ4dFpNVFlLZHRCcFo0LTBzRm9ZRWJTUVZHWHgySEY3YmVBWnNUTWdiOVFZcGpydVhZdFhRTUk1TUxPSDhzWlJFQlo4WjVTNjJPeFVBVlBuSEZ2NnZPNFRpME0tNHpXbGZpN0NsYXh2aThqbk8yYi0yZ1lXUkQ2S2thejh2ekR2bzFWUzd1cFpFRlJUQmRUM1J2SjJocURHcjJBVGZyR3MydQ?oc=5",
+     "source": "INB",
+     "date": "2026-12-02",
      "collected": false
     },
     {
@@ -857,6 +865,13 @@
      "collected": false
     },
     {
+     "title": "Chuva De Aproximadamente 110 MM Causa Alagamento Em Poço De Caldas – MG.",
+     "url": "https://soumaispop.com.br/2026/11/29/chuva-de-aproximadamente-110-mm-causa-alagamento-em-poco-de-caldas-mg/",
+     "source": "soumaispop.com.br",
+     "date": "2026-11-29",
+     "collected": false
+    },
+    {
      "title": "Caldas, no Sul de Minas, busca evitar erros do passado com a chegada das terras-raras",
      "url": "https://diariodocomercio.com.br/economia/caldas-sul-minas-terras-raras/",
      "source": "Diário do Comércio",
@@ -871,6 +886,27 @@
      "collected": false
     },
     {
+     "title": "PREFEITURA DE CALDAS ABRE PROCESSO PARA COMPOSIÇÃO DO CONSELHO DE ALIMENTAÇÃO ESCOLAR (CAE)",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQb04zTnYxbWJubDQ0aE9nUENEZXVwYUFWSWd0NmZWUUtHSEROMHo0aURKM092Tkd0cEFoYUZJSGlEdlktUFhGQU5tRTRpRlJoMHZZbWZ3T1BlVzVFNE1SZWVwWE5FVE56bktfcXB0UE5qXzFkaHhuVVRMUlB0TWFSdktDSmF2QVFxblo3NVkwTVhOd1N2aUdPX1lfVzIxZ21VUjV5NGN2My1HYW9KY1N4bXpxRmFCdw?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-11-07",
+     "collected": false
+    },
+    {
+     "title": "Visita à unidade de Caldas encerra mais um ciclo do Projeto INB na Escola",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPLU1lZUJMb1ZWZjZpZzJKQ2txOG50R0gyMnZkaU56NWhfeTR1ZjNBdEM2SS1kUXAyc2cwdVAzRnFEVWVjY0ttVDJXNEhlY1VNZmtXT21veEYxRHRFcmJjeHk4TjVNT3Q0SUt5aGtOU1NLUGZyQnFfZHROMGpJMy1zb09mbmR0NGFIUUhvcEl0WndIUUI3ckktdVY2ZWgwN2o2WXlzNmhCa3QwbTBnUzk5M0dfaDh1emFHYWJVQWZDekk1Zw?oc=5",
+     "source": "INB",
+     "date": "2026-10-27",
+     "collected": false
+    },
+    {
+     "title": "Lute Como Uma Garota reúne esporte, cultura e protagonismo feminino em Caldas",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQV0ZodXhoLWtpVERyMkFUNWZHcmZRSkltNWJTQTNibm5SMThJZmdLZUFIWjhaMm5EVzJySlJDOGdza05tdVNxRjZ1YWNlbS0wT1dkekk5MGZGTzZfaEdlMjg5V1AxMnRvalJ1U1MzVTZnWkFkN20xa211bmVuVElEc2o1WWtndHJFX1RFZ1VXUHdXaVdaRnN4SGlBZWxHTEpDMUhfNQ?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-10-20",
+     "collected": false
+    },
+    {
      "title": "TERRAS RARAS | Axel REE revê projeto Caldas e planeja acelerar exploração",
      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPMG9KcHltZGFLRF96dXNLdURjWTVNNERNTjM3M0JpSlM0V1ppd0E1VXlDckgzdzctb3daZFBRVHB2UmxrX0xFbXFPTlFGWFNVUTVxMUFHeW5kUnhSUkI0YTBJUndGVjBIZzY5NnloTFR5X0dXQ0VlNVRPN05nazhxY3ROOFZvSTd1R3Y0djJsUkY5NnlldGg4cktkZl8?oc=5",
      "source": "Brasil Mineral",
@@ -882,6 +918,20 @@
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWXRWLXFsS2Z6VENXbVVwRTZhcU5Lb0tUT20yTlhSWDNtUVFSSmRWZkllaFgxajVScFJGMzU1Nl8tSDBaNngwTHJkc0N3eElsUDJSamZXajc1TjB6dFluVkxoREwzVmRUdzRHZ3FzZnE1cENTOE1JRm1xb3B1ZU9VT1JJYUNiX3dnUFlvVDk4eFZQejFQcDhzTkMwS2hKM01KRTVVSFhR?oc=5",
      "source": "Secretaria de Estado de Desenvolvimento Econômico",
      "date": "2026-10-06",
+     "collected": false
+    },
+    {
+     "title": "São Pedro de Caldas celebra o 4º Seminário de Formação de Pais “Quem Ama, Educa”.",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZHBZUVZfdmxaWXZwc1o4YmtNSG9QMl9jd2toZjZkRnItZ2pLWGpOWWNxT05OaXpCMW5Ta3ZLWlNOZTlFUndoajFDV0IwUVl5OFM0Zm8ydHR6djVaSlhzMXRCQjE3R0U5NTVTWENpdk5HTHV1cHh4TTVzSjl2UlNLbmFtdzRPUEJmN1Zxa2VzYy0yWndsTVQ1QlUtXzZLZ3hOMFhlQ3Z3?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-09-18",
+     "collected": false
+    },
+    {
+     "title": "13ª Festa do Queijo de Santana de Caldas reúne comunidade e visitantes em dois dias de celebração",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNWk5vYTdaekJ5NGp3eEVyT2g3Q3RwdmU0clppR3J4NHdrekhwYTN0TkJ4QkEwSE0wVzk0bXYxaE1YZFFXQmc4R2xSekkxR2FfWmdmVGd3WDVYbU1fR0JocEhSRms1UUlPQVBsNW5SRGY3T2hLbWczdDlpeE5KR05UMWNDbFNfTURhRXJjS1FkRU54dnQ2eUR3NjMtSl9JNnMxRkJ2NHhyaEw3MEVRbGZVV1dFT2tHRHFQamxxREFCczRxdXJf?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-09-10",
      "collected": false
     },
     {
@@ -906,6 +956,13 @@
      "collected": false
     },
     {
+     "title": "Caldas celebra conquista histórica com formalização de parceria de R$ 60 milhões para pavimentação da estrada entre Pocinhos do Rio Verde e Andradas",
+     "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOVzhVZjNFaGlJaEthNVZPZUVyS3ZCRVBXeEplQXFWUHlXNTZKOUh3OVlKVlVCU0xxVDUxcW1oRThycXlkVG9HN2twOHRmLXpvWkZhd3EwNUtyTS1YQlotYlhSeHZVTlJsUVNqN2FaMndoUzA4d3Z0T3YzX1pGVUJCM085SFJmWG81bUNGU2xZQzl4QkJ1V0liOEpWX0pya0tsLWhKME9ZemJKNERPakhxbkJOLWduSEtOUkYzb3pxcHd6SFNlQ1FUQlRJTnVVSGtOTHhtYklXb1RvMlU2dTBFTWdFb01RQVVtdUxpc3RnbzRZS3VlUW00WGVrckJDX3RtN2FR?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-08-27",
+     "collected": false
+    },
+    {
      "title": "O passivo do urânio em Caldas (MG): resíduos radioativos, águas contaminadas e os riscos de uma nova fronteira minerária",
      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQRmFKRzR0bWF1SnRhMlJzdWI4RGs4bkh1YlpQSXJDeEdkWXplMVdPTlJKd0Zpa3hOdWJBNEI4TlNZb3hHVVBXR054Q0pkYWFlQjZfMk9EODhnajdhM0t6aE5IMDV4MURQZHNCc1I3Nzh2bHhBZklDMXpfODRGUklHaG5jWlJWQ0l0X2l6OGZWYXJLWlV2WF84T2Nfd2RDRTRfRC1DNkplSko2em54S1MtV3Bjdko2LXB5YXU4d09SLUJJQXJOa2paQ3Y1Q1VOOFFKVnlTNjNmNGFDZGJlVmFEVmZ5LWhvZFBZVkpIeQ?oc=5",
      "source": "Blog do Pedlowski",
@@ -913,10 +970,101 @@
      "collected": false
     },
     {
+     "title": "17ª Meia Maratona das Águas reúne 233 atletas e reforça integração entre Caldas e Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOUJCckl1ODB6dmc1OFNkaFcybGg0c01BVW1SdjhEUnRkWmZBU3pMdlVOb3ZPQl9HYjdrbk50Y0dlamVJbnc3UDZOcGZFY09QYUZuaEhDV3Q2UVZ1ejNEc2dDaHFySUlwaXJYaU14MVZ3TFFMa0NFWDlrc21pb2dUMkNJR3d4Wkg2NjVOQlFyTzhwcjVqcW1UYS1GMkZvNmlTajNGZ1lVZEpZSXNicVhzRlY0MTZ2TG0yU21lMTRaTDk?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-07-20",
+     "collected": false
+    },
+    {
+     "title": "ATENÇÃO! Estendido o prazo do edital para concessão de horários de uso do Copas e Poliesportivo para treinos do público em geral",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRl9TZmxUWnlSbGZMYUFMWXZxS2ZkRVFoNUk4TUh6bzlSWEhkWnh5SmNaZmRSMUsxazJKZ1ZoQ3I0VFRrdktaeHdndlBiSG5yRWl3emhybjlPaVpRX1VzVkZtSFNRNHJjTmZaUFVJSzN3bHpIZ2U3VGJZU19hOTJJdkRaMWhFYVl4cHlsTVpuMUlKNnpXQVNZajdmRjRpLXE4cURuRUEyc3ZtMjkxbDV6TjdDZWxlZ29aTW1udjVLU2Z2QQ?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-07-01",
+     "collected": false
+    },
+    {
+     "title": "Caldas está habilitada no ICMS do turismo, ano base 2025.",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBXeF9fYk1ob3ZHMWx2WjF0MXFtVzRrVmoyYTVrajdpX3p6b0JwUjZhWFpfVHQ2bVRDSTc5T2pRcDAwQlpjamxkeUZ1N2ZSM1RZdzlSR3Q0bWVyUEhxei1nM0VPTGt0UXJ0dVViNkZlNVBaYmVLZWF2MGtB?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-06-17",
+     "collected": false
+    },
+    {
      "title": "Projetos em vitivinicultura da Epamig apoiam a produção de uva e vinho por agricultores familiares em Caldas e região",
      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNQWkxZjZDUW9lX2t6ZUJ1ZG9aVFJ3NXVlSTBqYXhyVU9VVEJGWk9DOTZUTzc1N3BQekFVTVVtNEstYzl5X3FEdEJXOGFTb2R3a3JxbHFfVnlDcmY4LUJ0VFlTUTdfUms1clA1MXpkME1pTS13Z3V2b1JrQU9TYmtxc2lBNGpIZlM2UDU4UWlDUC03WVRTUElldHN6bVU5dTFGQ2FOd09Jc2VnVHpjbjdoRWVkM1ZGT0twT19ZbjdXb2FQc1dudlI5Y0NicDcwRk9WMWxuSjhJcjRSNUQ1MFVHZ3lybENRcllHcWlwanI0MDh0QUQ5YXh4d2E3RQ?oc=5",
      "source": "Agência Minas",
      "date": "2026-06-15",
+     "collected": false
+    },
+    {
+     "title": "Pesquisa de Satisfação",
+     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9sNExlMERfZGRvVHpUem9LY1dHT1Bvc3ppazZHVzVEWjhNbWVXUExLTGdGV1g2UnhERFZwY0NWQks2QnZZTWt5NWcwS0RNcVo2V2VQT053SjFhR2hwaGdrVHdkcjNhN29wa0tJ?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-05-27",
+     "collected": false
+    },
+    {
+     "title": "CALENDÁRIO CULTURAL DE CALDAS/MG – MAIO A DEZEMBRO DE 2026.",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPczBvaFdXVzZabnpTRnFBejJZODMyVHlTLWRHbFNmeDhwMV8tNXJiV0FzMG5Wa1VKWkpaNi1yOVVGbldkMlZGOGpHTW43bHdGbHVXNE1QMWx4d0J4QzF0WkJRS1l5WmwzbXlZejRuRVNNY2FkYXc2LU90cWxqclR1cGh1aFV3VWpQaEE?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-05-01",
+     "collected": false
+    },
+    {
+     "title": "Dia dos povos indígenas movimenta o município de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUlJMcW1RWVZaMVJ0VzJMb3ZNZmNSQ0MyeG5PRmc0M1dsQmotLTQ1U0NJSmxFR2lLaGNzUk5NcEZrSml2Q1l4Yi1jMVJ4SjFWVlJqa1JXLVBDR0NLU2tHSm9ISlcxVmx5c2JLVGhodXRiOUdZNEFoSmJ1TkNCbmxjbldBbkN6M0pi?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-04-20",
+     "collected": false
+    },
+    {
+     "title": "Caldas e Poços de Caldas recebem estudos individualizados para atração de investimentos e desenvolvimento regional",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWVp3N2ZpaWU1cGxkRlQ0MVJ5akV0Y2czRTRROUxEdzJXT0ZpNnQtbDAwNVdPcFpPRms3TjRPOWxPdDVmRmdxUVRidldIOFBZRkZ6WHFNSVdkVW1oWDVBMUlBVmRyYUlGNFUtYVRyeFhCUlljNXM5VjdTSHpOQUxDVHVjelc4bVhZLWs4R2tHYndmaWhqcnVSQ3I3eDU4Q2k4dmJWQ2dPd2VuNTRQdkJ5TTVFRWdpNW9TTlJDTzFwMA?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-03-31",
+     "collected": false
+    },
+    {
+     "title": "Mais infraestrutura para a população do bairro Rio Pardo!",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVXVoekIyeENtQ0V3N3hUeWNqNG05TmVLeGpwZ3ZUcVdQeGZnX1E2cWRiWkpHazZ0N1U2NVFpWDBHVnBTVzViSU4yM0RsQmlXS1pacFhhejFrc0ExLS1WZEZvLUx5NjRzd29kbUpraGVnQ2pwejV1c3kwS25Hb2NRSmZsWko4RXl5WkFHRkxGbDBjS0ctdmtyU1F4WQ?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-03-24",
+     "collected": false
+    },
+    {
+     "title": "Caldas avança no turismo religioso e pode ganhar nova rota do Caminho da Fé passando por Pocinhos do Rio Verde",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOZG1VeGdKVF9qb3ZlRkJmd0hzSmI2Mmh0c1RnXzR5NlppQ09CNEtyemJuM28zay00eVBPNlQxRDRXRmJIcW1kSXhNOTFiMjgzZ0x4V04xSF9EZVJiOVpLNXFremFCX3NvUnBwNnozY2hmdVFNOC1SdFR4bTR5NjRCYzhQYnUxX0NEcEZ1WDdLd3Q5cFA1N0xvRTRiZWNoaEN1TURWMGltc0xJQ3BIYlloVnJ1RFRwdTdYY0c5bnhxdFN2S0E1YzM0WGlQY2l1WlpHa2c?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-03-19",
+     "collected": false
+    },
+    {
+     "title": "Mercado Municipal de Caldas passa por reforma completa com recursos do Fundo do Patrimônio",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONXd6eWNLYllEV3NpODZPLTIwQWNGbTJtWUEyMDRoSW1md0NENE9CejlzUGxBN3NObXNJZEdIY0ZvcU5FaXV1SUpUcExmbG4wSlI1QXlWTmd2d0h5dzhsVEtCc1BvVHZfLXMtcHBzX0R5d3RjQnpFUVBTcnVZX19fa0pXWU1OZjdVMkVEUmN6MXROZHRQZmJRNDdQNEc3aWplNkljYUIyVXFVZzl1MWRIYnhXME5IVmM?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-03-04",
+     "collected": false
+    },
+    {
+     "title": "Programa Territórios Empreendedores do Sebrae trouxe reconhecimento e valorização para os municípios da Região Vulcânica",
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQVEQ4OEMzY21Ib002WGF4Mmo1SEdXWGtXVk5jeFJ2SDZIM0lMN1pCSFJHcm03OFMwRjhmNzM5VE9EUFJIdjJDRm5RMkFjZG9LOUsyaUJldC1RWW1nal9FTnp0YWJ0UXpLQXM2Q3ZhZmE3Q3NGdUpuZVNGenVvam9JQXlSTXZHRExJdC1fTVN2OUQxUV93WGZmS2JzamhXUlpkdHlHM2s5Y2p0Wk5CV2hHY2VtQWpTcWFmUThOZHpIdFkyNmFpcnF2YWgwdlZJLTIycEl4UU1kWVpjcTlRZDNj?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-03-03",
+     "collected": false
+    },
+    {
+     "title": "Caldas lança Calendário Turístico 2026 e estrutura novos produtos para fortalecer o turismo regional e a economia local",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNRkJtYk5jLVpkNFl6VnBnb2V5cGQ4WkNHXzNjZWxlTnU4TFM3RTJTQTNWY3g5NzhyOHRxWWRIaWZWbEstOXhJRXA2SUI2R3ViN1BpWExST2tzaGlhZkZUTHpjMlVfeUttOGtQTXExNkU5V0tVSkFsNkp4czJpYW9fcUJrbXBWSHVudkVtX0o3ejVqT1pnaVBEeVl0TzlYTW8xX0x5QlpiV1VnOFZ5MmozWHRxTzNITHBoOVV5MUlfT1BlSG1tNm1vdXNnYjUzX3VPTG9rRGlfTWU1SkNtS1E?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-02-13",
+     "collected": false
+    },
+    {
+     "title": "Balneário de Pocinhos do Rio Verde – SERVIÇOS, PREÇOS E HORÁRIOS",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOaXE4YUZZVXNnQ1UteE9MbXNYUWdiUnc2d1BBRDJfYnR2SjJHTmthMkZBSlp1S2VGQVV6NW9Hdmt1YlBnbnlpT1YteXItTTNpeWdXNjhXQkZiM1Fxa1JoeHl0ZDBFNWNHdTRoeDFlSGZQM2Z6Y2YtdkFqVncxZ1FabGR2MU0?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-02-11",
      "collected": false
     },
     {
@@ -939,48 +1087,41 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "wikidata",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "photos",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "inat",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "camara",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "culture",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "munic",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "pnab",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "osm",
-   "ok": true,
-   "kept": true
+   "ok": false,
+   "error": "overpass: unavailable (all attempts failed)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",
@@ -988,8 +1129,7 @@
   },
   {
    "id": "ibge",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "heritage",
@@ -1001,23 +1141,19 @@
   },
   {
    "id": "osmplaces",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "visit",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "cnuc",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "news",
-   "ok": true,
-   "kept": true
+   "ok": true
   }
  ]
 }
