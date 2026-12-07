@@ -8,3 +8,4 @@ dist
 .env.*
 public/data/municipios/_places.json
 jornal/out/
+scripts/.cache
