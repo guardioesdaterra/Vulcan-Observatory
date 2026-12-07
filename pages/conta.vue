@@ -24,6 +24,7 @@
             <label class="ct-ck" :class="{ on: p.weekly }"><input v-model="p.weekly" type="checkbox" />{{ L('Semanal, todo domingo', 'Weekly, every Sunday') }}</label>
             <label class="ct-ck" :class="{ on: p.monthly }"><input v-model="p.monthly" type="checkbox" />{{ L('Mensal, todo dia 1º', 'Monthly, on the 1st') }}</label>
           </fieldset>
+          <label v-if="p.weekly || p.monthly" class="ct-cons"><input v-model="p.email_consent" type="checkbox" /><span>{{ L('Quero receber o boletim por e-mail (semanal aos domingos, mensal no dia 1) no e-mail da minha conta Google. Uso o e-mail só para isso. Posso cancelar a qualquer momento em Conta ou pelo link no fim de cada e-mail.', 'I want to receive the bulletin by e-mail (weekly on Sundays, monthly on the 1st) at my Google account e-mail. It is used only for this. I can cancel anytime in Account or with the link at the end of each e-mail.') }}</span></label>
           <div class="ct-act"><button type="submit" class="btn" :disabled="!p.home">{{ L('Salvar', 'Save') }}</button><NuxtLink :to="{ path: '/boletim' }" class="btn line">{{ L('Ver o meu boletim', 'See my bulletin') }} →</NuxtLink></div>
           <p v-if="msg" class="mono ct-m" role="status">{{ msg }}</p>
         </form>
@@ -40,7 +41,7 @@ const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 useHead(() => ({ title: L('Entrar e montar o boletim · Vulcan Observatory', 'Sign in and set up the bulletin · Vulcan Observatory') }))
 const me = ref<VulcanMe | null>(null)
-const p = reactive<BoletimPrefs>({ home: '', visits: [], weekly: true, monthly: false })
+const p = reactive<BoletimPrefs>({ home: '', visits: [], weekly: true, monthly: false, email_consent: false })
 const msg = ref('')
 async function init() {
   const r = await fetchVulcanMe(true); me.value = r.kind === 'me' ? r.me : null
@@ -64,4 +65,5 @@ async function save() {
 .ct-ck { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding:0 1rem; border:1.5px solid var(--ink); border-radius:99px; cursor:pointer; font-size:.95rem } .ct-ck.on { background:var(--acc); border-color:var(--acc); color:#fff }
 .ct-ck input { accent-color:#fff; width:1rem; height:1rem } .ct-ck:focus-within { outline:2px solid var(--acc); outline-offset:2px }
 .ct-act { display:flex; flex-wrap:wrap; gap:.6rem } .ct-m { margin:0; font-size:.8rem }
+.ct-cons { display:flex; gap:.7rem; align-items:flex-start; max-width:52ch; line-height:1.45; font-size:.92rem; cursor:pointer } .ct-cons input { width:1.2rem; height:1.2rem; margin-top:.15rem; flex:none; accent-color:var(--acc) }
 </style>

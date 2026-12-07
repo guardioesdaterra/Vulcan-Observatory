@@ -48,7 +48,7 @@ const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 useHead(() => ({ title: L('Boletim por cidade · Vulcan Observatory', 'City bulletin · Vulcan Observatory') }))
 const base = useRuntimeConfig().app.baseURL
 const kind = ref<'weekly' | 'monthly'>('weekly')
-const prefs = reactive<BoletimPrefs>({ home: '', visits: [], weekly: true, monthly: false })
+const prefs = reactive<BoletimPrefs>({ home: '', visits: [], weekly: true, monthly: false, email_consent: false })
 const ready = ref(false)
 const data = reactive<Record<string, { news: It[]; camara: It[] }>>({})
 const allQ = ref<Q[]>([])

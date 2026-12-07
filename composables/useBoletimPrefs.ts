@@ -1,13 +1,14 @@
 // Bulletin preferences: city of residence, cities visited, weekly and monthly. Saved in this browser and, when signed in, on the account via PUT /api/me/prefs.
 import { fetchVulcanMe, vulcanApi } from '~/composables/useVulcanAuth'
-export type BoletimPrefs = { home: string; visits: string[]; weekly: boolean; monthly: boolean }
+export type BoletimPrefs = { home: string; visits: string[]; weekly: boolean; monthly: boolean; email_consent: boolean }
 const KEY = 'vo-boletim-prefs'
-const EMPTY: BoletimPrefs = { home: '', visits: [], weekly: true, monthly: false }
+const EMPTY: BoletimPrefs = { home: '', visits: [], weekly: true, monthly: false, email_consent: false }
 const clean = (p: any): BoletimPrefs => ({
   home: typeof p?.home === 'string' ? p.home : '',
   visits: Array.isArray(p?.visits) ? p.visits.filter((x: any) => typeof x === 'string') : [],
   weekly: p?.weekly !== false,
   monthly: !!p?.monthly,
+  email_consent: !!p?.email_consent,
 })
 export const loadLocalPrefs = (): BoletimPrefs => { try { return clean(JSON.parse(localStorage.getItem(KEY) || 'null')) } catch { return { ...EMPTY } } }
 export async function loadPrefs(): Promise<{ prefs: BoletimPrefs; signedIn: boolean; synced: boolean }> {
