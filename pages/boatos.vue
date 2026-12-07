@@ -1,6 +1,7 @@
 <template>
   <main class="bt">
     <PageHead :kicker="L('Checagem viva', 'Live fact check')" :title="L('Boatos e fatos', 'Rumors and facts')" :lede="L('As 15 afirmações mais repetidas sobre a mineração de terras raras no Planalto de Poços de Caldas, cada uma com quem diz que sim, quem contesta, o link e a data.', 'The 15 most repeated claims about rare earth mining on the Poços de Caldas plateau, each with who says yes, who disputes it, the link and the date.')" />
+    <p class="bt-intro">{{ L('Esta página lista o que se diz sobre a mineração de terras raras no planalto e mostra quem confirma e quem contesta cada afirmação, com o documento e a data.', 'This page lists what is being said about rare earth mining on the plateau and shows who confirms and who disputes each claim, with the document and the date.') }}</p>
     <p class="mono bt-note">{{ L(`Fontes lidas em ${BOATOS_READ}. O status vale para a afirmação como está escrita. Afirmações de empresas e movimentos aparecem como deles, com a fonte que as publicou.`, `Sources read on ${BOATOS_READ}. The status applies to the claim as worded. Statements by companies and movements appear as theirs, with the outlet that published them.`) }}</p>
 
     <section class="bt-key" :aria-label="L('Legenda dos status', 'Status key')">
@@ -77,6 +78,7 @@ const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]
 </script>
 
 <style scoped>
+main.bt .bt-intro { max-width:62ch; margin:1.2rem 0 .4rem; font-size:1.1rem }
 main.bt .bt-note { max-width:70ch; margin:.4rem 0 1.2rem; padding:.6rem .9rem; border:2px solid var(--acc); border-radius:14px; text-transform:none; letter-spacing:.02em }
 main.bt .bt-key ul { list-style:none; margin:0 0 1.4rem; padding:0; display:grid; gap:.8rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)) }
 main.bt .bt-key li { min-width:0; display:grid; gap:.4rem; align-content:start; border-top:2px solid var(--ink); padding-top:.6rem; font-size:.9rem }

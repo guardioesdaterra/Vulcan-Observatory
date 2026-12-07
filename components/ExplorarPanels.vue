@@ -30,6 +30,7 @@
           <p>{{ t(`processos com água mineral na lista. Por fase:`) }} <span v-for="(c, k) in water.phases" :key="k" class="mono">{{ k }} {{ n(c) }}; </span></p>
         </div>
         <p class="mono xp-src">{{ t(`Fonte`) }}: <a href="https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0" target="_blank" rel="noopener">ANM/SIGMINE</a> · {{ t(`mesmo registro da seção abaixo`) }}</p>
+        <NuxtLink to="/boatos" class="mun-open mono">{{ locale === 'en' ? 'Rumors and facts: who confirms, who disputes' : 'Boatos e fatos: quem confirma, quem contesta' }} →</NuxtLink>
       </template>
 
       <template v-else-if="id === 'agua'">
