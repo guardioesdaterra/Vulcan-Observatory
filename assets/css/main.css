@@ -117,7 +117,7 @@ html.has-dock body { padding-bottom:var(--dock-h) }
 :root { --nf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.3 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --ns:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --pile:radial-gradient(130% 90% at 50% -10%, rgba(255,255,255,.12), transparent 62%), linear-gradient(115deg, rgba(255,255,255,.07), transparent 38%, rgba(0,0,0,.07) 70%, rgba(255,255,255,.05)), linear-gradient(rgba(0,0,0,0) 50%, rgba(0,0,0,.13)) }
 html.dark { --nf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .62 0 0 0 0 .62 0 0 0 .36 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --ns:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .62 0 0 0 0 .62 0 0 0 .2 -.07'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --pile:radial-gradient(130% 90% at 50% -10%, rgba(255,255,255,.1), transparent 62%), linear-gradient(115deg, rgba(255,255,255,.06), transparent 38%, rgba(0,0,0,.18) 70%, rgba(255,255,255,.04)), linear-gradient(rgba(0,0,0,0) 50%, rgba(0,0,0,.2)) }
 body { background-image:var(--nf), var(--ns); background-size:160px 160px, 220px 220px }
-.dark, .vbg.dark, .vbg.dam, .dm, .foot, .hs-card, .hs-bg.reelmode, .btn.lava, .cb.solid, .chip.on, .man-l.c1, .man-l.c2, .dm-board li, .st-grid > div { background-image:var(--nf), var(--ns), var(--pile); background-size:160px 160px, 220px 220px, 100% 100% }
+.dark, .vbg.dark, .vbg.dam, .dm, .hs-card, .hs-bg.reelmode, .btn.lava, .cb.solid, .chip.on, .man-l.c1, .man-l.c2, .dm-board li, .st-grid > div { background-image:var(--nf), var(--ns), var(--pile); background-size:160px 160px, 220px 220px, 100% 100% }
 
 /* Bottom bars (dock, sections pill and sheet, long-press submenu, sound toggle) are black glass in every theme. */
 .dock, .dk-sub, .sn-dock, .sn-sheet, .snd { --g-bg:rgba(8,8,8,.88); --g-br:rgba(255,255,255,.16); --g-ink:#efeae2; --g-sh:0 10px 34px rgba(0,0,0,.5); --acc-t:var(--acc); --bg:#0b0a08; --ink:#efeae2; --mut:#a79f92; --hair:rgba(255,255,255,.18); --surface:rgba(255,255,255,.06) }
@@ -134,3 +134,15 @@ body { background-image:var(--nf), var(--ns); background-size:160px 160px, 220px
   html.has-dock .fab { bottom:calc(var(--dock-h) + 2px) }
 }
 @media (max-width:800px) { html.has-dock .snd { bottom:calc(var(--dock-h) + 2px) } }
+
+/* editorial footer: one flat ink card, no grain or gradient layers, rounded, clear of the dock and the Contribute button */
+footer.foot { background:var(--dk) !important; background-image:none !important; color:var(--dk-ink); margin:clamp(40px,8vh,96px) clamp(10px,2vw,28px) calc(var(--dock-h,0px) + 84px); border-radius:28px; padding:clamp(28px,6vw,72px) clamp(20px,4vw,64px) 24px; overflow:hidden; border:1px solid var(--dk-hair); --acc-t:var(--acc) }
+footer.foot .fs-row.fs-foot { color:var(--dk-ink); padding:0 0 .5rem }
+footer.foot .big { font:400 clamp(44px,9vw,148px)/.92 var(--serif); letter-spacing:-.03em; color:var(--dk-ink) }
+footer.foot .big i { color:var(--acc) }
+footer.foot .mono { color:var(--dk-mut); margin-top:clamp(24px,5vh,56px) !important }
+footer.foot a { color:var(--dk-ink); text-decoration:none; border-bottom:1px solid var(--dk-hair); transition:border-color .2s, color .2s }
+footer.foot a:hover { color:var(--acc); border-color:var(--acc) }
+footer.foot .fdata { margin-top:clamp(20px,4vh,40px); padding:1.4rem 0 0; border-top:1px solid var(--dk-hair) }
+footer.foot .fdata p { color:var(--dk-mut); font-size:14px; font-weight:400 }
+html.cur-foot .cur { mix-blend-mode:difference; color:inherit } html.cur-foot .cur-dot { background:currentColor } html.cur-foot .cur-ring { border-color:currentColor }
