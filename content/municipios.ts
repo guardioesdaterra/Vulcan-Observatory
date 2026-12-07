@@ -49,4 +49,5 @@ export const MUN_SLUGS = [
   { slug: 'andradas', name: 'Andradas' }, { slug: 'santa-rita-de-caldas', name: 'Santa Rita de Caldas' }, { slug: 'sao-joao-da-boa-vista', name: 'São João da Boa Vista' },
   { slug: 'ibitiura-de-minas', name: 'Ibitiúra de Minas' },
 ]
-export const munSlug = (city: string) => MUN_SLUGS.find((c) => c.name === city)?.slug ?? ''
+const _n = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+export const munSlug = (city: string) => MUN_SLUGS.find((c) => _n(c.name) === _n(city))?.slug ?? ''

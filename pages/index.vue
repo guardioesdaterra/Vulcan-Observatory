@@ -102,7 +102,7 @@
       <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
       <CatRail :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar#xp-regiao">
         <div v-for="(c, i) in CITY_ORDER" :key="c" class="city-w">
-        <NuxtLink :to="{ path: '/explorar', query: { cidade: c }, hash: '#dir' }" class="city" data-cursor="ver">
+        <NuxtLink :to="'/municipio/' + munSlug(c)" class="city" data-cursor="ver">
           <img :src="img(CITY_PHOTOS[c]?.file || CITY_IMG[c]!)" :alt="t('Foto de') + ' ' + c" :class="{ diagram: CITY_PHOTOS[c]?.diagram }" loading="lazy" decoding="async" width="900" height="1100" draggable="false" />
           <span class="mono city-n">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="city-b"><b class="display">{{ c }}</b><span class="mono">{{ cityCount[c] ?? 0 }} {{ t('itens') }}</span></span>
@@ -256,6 +256,7 @@ import { applyHero } from '~/content/hero-defaults'
 import { postTitle, postExcerpt } from '~/composables/usePosts'
 import { DEMANDS12, DEMANDS_SRC } from '~/content/demands'
 import { CALDERA_STEPS, LAYERS, CITY_ORDER, CITY_IMG, CITY_PHOTOS } from '~/content/home'
+import { munSlug } from '~/content/municipios'
 const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
 const { t, locale } = useLocale()
 const img = useImg()
