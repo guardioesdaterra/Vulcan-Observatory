@@ -9,6 +9,7 @@
         <NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to">{{ t(l.l) }}</NuxtLink>
       </nav>
       <div class="vh-tools">
+        <NuxtLink to="/conta" class="vh-cta" data-cursor="html">{{ t('Entrar · Boletim') }}</NuxtLink>
         <a :href="legacy" class="vh-more" data-cursor="html">More Info</a>
         <div class="vh-lang" role="group" aria-label="Idioma / Language">
           <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
@@ -114,6 +115,8 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 .vh.hero .vh-nav a[aria-current=page] { color:#ffb199; background:rgba(255,75,31,.28) }
 .vh-tools { display:flex; align-items:center; gap:.45rem; white-space:nowrap }
 .vh-more { display:inline-flex; align-items:center; min-height:36px; padding:0 .9rem; border-radius:99px; border:1px solid color-mix(in srgb, currentColor 35%, transparent); font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; transition:background .25s, color .25s, border-color .25s }
+.vh-cta { display:inline-flex; align-items:center; min-height:36px; padding:0 1rem; border-radius:99px; background:var(--acc); border:1px solid var(--acc); color:#fff; font:600 13px/1 var(--mono, monospace); white-space:nowrap; text-decoration:none }
+.vh-cta:hover { filter:brightness(1.1) }
 .vh-more:hover { background:var(--acc); border-color:var(--acc); color:#fff }
 .vh-lang { display:inline-flex; padding:3px; border-radius:99px; background:color-mix(in srgb, currentColor 10%, transparent) }
 .vh-lang button { all:unset; box-sizing:border-box; cursor:pointer; min-width:34px; min-height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:99px; font:600 13px/1 var(--sans); letter-spacing:.08em; opacity:.75; transition:background .25s, color .25s, opacity .25s } .vh-lang button:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
