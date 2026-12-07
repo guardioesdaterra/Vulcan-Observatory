@@ -28,8 +28,9 @@ export async function handlePublic(c) {
     if (!place) return err(404, 'not_found');
     const geo = ((await sbJson(env, `vulcan_place_geo?place_id=eq.${id}&select=${GEO_COLS}`)) || [])[0] || null;
     const axes = (await sbJson(env, `vulcan_entity_axes_public?place_id=eq.${id}&select=kind,label,description,ord&order=ord.asc,label.asc`).catch(() => [])) || [];
+    const blocks = (await sbJson(env, `vulcan_entity_blocks_public?owner_type=eq.place&owner_id=eq.${id}&select=id,position,type,config,theme&order=position.asc`).catch(() => [])) || [];
     const lay = await layoutRow(c, id);
-    return json({ place, geo, axes, layout: lay && lay.published ? { doc: lay.published, version: lay.version } : null }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+    return json({ place, geo, axes, blocks, layout: lay && lay.published ? { doc: lay.published, version: lay.version } : null }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   }
   if (path === '/api/suggest' && m === 'POST') {
     if (!sbReady(env) || !env.TURNSTILE_SECRET) return err(503, 'not_configured');

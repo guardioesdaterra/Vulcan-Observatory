@@ -60,7 +60,8 @@ export async function peoplePublic(c) {
     const cv = (await sbJson(env, `vulcan_person_cv_public?person_id=eq.${person.id}&select=area,title,org,start_year,end_year,description,source&order=area.asc,start_year.desc.nullslast`).catch(() => [])) || [];
     const areas = [...new Set(cv.map((x) => x.area).filter(Boolean))];
     const area_settings = (await sbJson(env, `vulcan_person_area_settings_public?person_id=eq.${person.id}&select=area,theme,showcase_projects,ord&order=ord.asc,area.asc`).catch(() => [])) || [];
-    return json({ person, cv, areas, area_settings, layout: lay && lay.published ? { doc: lay.published, version: lay.version } : null }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+    const blocks = (await sbJson(env, `vulcan_entity_blocks_public?owner_type=eq.person&owner_id=eq.${person.id}&select=id,position,type,config,theme&order=position.asc`).catch(() => [])) || [];
+    return json({ person, cv, areas, area_settings, blocks, layout: lay && lay.published ? { doc: lay.published, version: lay.version } : null }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   }
   if (path === '/api/people/suggest' && m === 'POST') {
     if (!sbReady(env) || !env.TURNSTILE_SECRET) return err(503, 'not_configured');

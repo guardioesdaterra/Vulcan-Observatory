@@ -18,7 +18,12 @@ globalThis.fetch = async (u, init = {}) => {
   if (u.includes('googleapis')) return j({ keys: [jwk] });
   const q = (k) => decodeURIComponent((u.match(new RegExp('[?&]' + k + '=eq\\.([^&]+)')) || [])[1] || '');
   if (u.includes('/vulcan_people_public')) return j([{ id: P1.id, slug: P1.slug, display_name: P1.display_name }]);
-  if (u.includes('/vulcan_people')) { const id = q('id'); return j(id === P1.id ? [P1] : []); }
+  if (u.includes('/vulcan_people')) {
+    if (method === 'PATCH') { Object.assign(P1, body); return j([P1]); }
+    const id = q('id'); if (id === P1.id) return j([P1]);
+    if (u.includes('id=in.') && u.includes(P1.id)) return j([{ id: P1.id, display_name: P1.display_name }]);
+    return j([]);
+  }
   if (u.includes('/vulcan_projects') && !u.includes('/vulcan_projects_public')) {
     if (method === 'POST') { const r = { id: crypto.randomUUID(), status: 'pending', ...body[0] }; return j([r], 201); }
     if (method === 'PATCH') return j([body]);
@@ -30,6 +35,22 @@ globalThis.fetch = async (u, init = {}) => {
   if (u.includes('/vulcan_person_area_settings')) { if (method === 'POST') return j([body[0]], 201); return j([]); }
   if (u.includes('/vulcan_entity_axes_public')) return j([{ place_id: 'pl-1', kind: 'frente', label: 'Agua', ord: 0 }, { place_id: 'pl-2', kind: 'frente', label: 'Agua', ord: 1 }]);
   if (u.includes('/vulcan_places_public')) return j([{ id: 'pl-1', name: 'Espaço Rizoma', city: 'Águas da Prata' }, { id: 'pl-2', name: 'Casa Ninja', city: 'Poços de Caldas' }]);
+  const claims = globalThis.__claims || (globalThis.__claims = new Map());
+  if (u.includes('/vulcan_entity_claims')) {
+    if (method === 'POST') { const r = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...body[0] }; claims.set(r.id, r); return j([r], 201); }
+    if (method === 'PATCH') { const c2 = claims.get(q('id')); if (c2) Object.assign(c2, body); return j(c2 ? [c2] : []); }
+    let rows = [...claims.values()]; const id = q('id'), st = q('status'), em = (u.match(/claimant_email=ilike\.([^&]+)/) || [])[1];
+    if (id) rows = rows.filter((x) => x.id === id); if (st) rows = rows.filter((x) => x.status === st); if (em) rows = rows.filter((x) => x.claimant_email === decodeURIComponent(em).toLowerCase());
+    return j(rows);
+  }
+  const blocks = globalThis.__blocks || (globalThis.__blocks = new Map());
+  if (u.includes('/vulcan_entity_blocks_public')) return j([...blocks.values()].filter((x) => x.visible));
+  if (u.includes('/vulcan_entity_blocks')) {
+    if (method === 'POST') { const r = { id: crypto.randomUUID(), ...body[0] }; blocks.set(r.id, r); return j([r], 201); }
+    if (method === 'PATCH') { const b2 = blocks.get(q('id')); if (b2) Object.assign(b2, body); return j(b2 ? [b2] : []); }
+    if (method === 'DELETE') { blocks.delete(q('id')); return j([]); }
+    const id = q('id'); return j(id && blocks.has(id) ? [blocks.get(id)] : [...blocks.values()]);
+  }
   if (u.includes('/vulcan_entity_messages')) {
     if (method === 'POST') { const r = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...body[0] }; messages.set(r.id, r); return j([r], 201); }
     if (method === 'PATCH') { const m2 = messages.get(q('id')); if (m2) Object.assign(m2, body); return j(m2 ? [m2] : []); }
@@ -84,6 +105,35 @@ t('fan cannot set area settings', (await call('/api/my/area-settings', 'POST', {
 t('bad theme falls back to padrao', (await (await call('/api/my/area-settings', 'POST', { person_id: P1.id, area: 'Arte', theme: '<script>' }, ana)).json()).setting.theme === 'padrao');
 r = await call('/api/my/default-area', 'POST', { person_id: P1.id, area: 'Arte' }, ana);
 t('owner sets default area', r.status === 200 && (await r.json()).default_area === 'Arte');
+
+// claims
+r = await call('/api/claims', 'POST', { entity_type: 'person', entity_id: P1.id, relationship: 'gestor do espaço', evidence_url: 'https://org.br/prova', message: '<b>sou eu</b>' }, fan);
+t('user submits claim, sanitized', r.status === 201 && [...globalThis.__claims.values()][0].status === 'pending' && [...globalThis.__claims.values()][0].message === 'sou eu');
+t('duplicate pending claim 409', (await call('/api/claims', 'POST', { entity_type: 'person', entity_id: P1.id, relationship: 'x' }, fan)).status === 409);
+r = await call('/api/my/claims', 'GET', undefined, fan); pj = await r.json();
+t('claimant sees own claim', r.status === 200 && pj.count === 1);
+const claimId = [...globalThis.__claims.keys()][0];
+t('non-admin cannot review', (await call('/api/admin/claims/review', 'POST', { id: claimId, decision: 'approve' }, fan)).status === 403);
+r = await call('/api/admin/claims', 'GET', undefined, boss); pj = await r.json();
+t('admin lists claims with entity name', r.status === 200 && pj.count === 1 && pj.claims[0].entity_name === 'Ana Raiz');
+r = await call('/api/admin/claims/review', 'POST', { id: claimId, decision: 'approve', note: 'ok' }, boss);
+t('approve sets claimed_by on entity', r.status === 200 && P1.claimed_by === 'fan@example.org');
+t('double review 409', (await call('/api/admin/claims/review', 'POST', { id: claimId, decision: 'reject' }, boss)).status === 409);
+P1.claimed_by = 'ana@example.org';
+
+// entity blocks
+r = await call('/api/my/entity-blocks', 'POST', { owner_type: 'person', owner_id: P1.id, type: 'gallery', position: 0, config: { title: '<i>Fotos</i>', url: 'javascript:x', items: [{ alt: 'a', url: 'https://x.org/a.jpg' }] }, theme: 'neon' }, ana);
+pj = await r.json();
+const blkId = pj.block && pj.block.id;
+t('owner adds block, config sanitized', r.status === 201 && pj.block.config.title === 'Fotos' && pj.block.config.url === '' && pj.block.config.items[0].url === 'https://x.org/a.jpg' && pj.block.theme === 'neon');
+t('fan cannot add block', (await call('/api/my/entity-blocks', 'POST', { owner_type: 'person', owner_id: P1.id, type: 'text' }, fan)).status === 403);
+t('bad block type 400', (await call('/api/my/entity-blocks', 'POST', { owner_type: 'person', owner_id: P1.id, type: 'evil' }, ana)).status === 400);
+r = await call('/api/my/entity-blocks/reorder', 'POST', { owner_type: 'person', owner_id: P1.id, order: [blkId] }, ana);
+t('reorder ok', r.status === 200 && (await r.json()).reordered === 1);
+r = await call('/api/entity-blocks?owner_type=person&owner_id=' + P1.id); pj = await r.json();
+t('public blocks list', r.status === 200 && pj.count === 1 && pj.blocks[0].type === 'gallery');
+r = await call('/api/my/entity-blocks/delete', 'POST', { id: blkId }, ana);
+t('owner deletes block', r.status === 200 && globalThis.__blocks.size === 0);
 r = await call('/api/admin/projects?status=pending', 'GET', undefined, boss); pj = await r.json();
 t('admin projects list shape', r.status === 200 && Array.isArray(pj.projects) && typeof pj.total === 'number');
 t('non-admin blocked from admin lists', (await call('/api/admin/opportunities?status=draft&kind=fomento_resultado&q=funarte', 'GET', undefined, fan)).status === 403);
