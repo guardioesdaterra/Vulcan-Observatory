@@ -3,7 +3,7 @@
 // only from sourced memberships (verified @minasninja caravan posts, Mídia NINJA Clímax
 // especial, local news, editor approval of 07/12/2026).
 export type ComitivaEvidence = { label: string; url: string }
-export type ComitivaPerson = { slug: string; name: string; city: string | null; basis: 'verified' | 'editor'; evidence: ComitivaEvidence[] }
+export type ComitivaPerson = { slug: string; name: string; city: string | null; basis: 'verified' | 'card' | 'editor'; evidence: ComitivaEvidence[] }
 export type ComitivaPlace = { id: string; kind: string; name: string; city: string | null; role_pt: string; role_en: string; evidence: ComitivaEvidence[] }
 export type ComitivaDoc = {
   generated_at: string

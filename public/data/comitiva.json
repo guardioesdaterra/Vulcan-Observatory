@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T21:28:47.177Z",
+  "generated_at": "2026-12-07T21:40:53.686Z",
   "label_pt": "Comitiva do Vulcão",
   "label_en": "Volcano delegation",
   "event": {
@@ -68,10 +68,10 @@
       "slug": "fernanda-caravana",
       "name": "Fernanda Lorena",
       "city": "Poços de Caldas",
-      "basis": "verified",
+      "basis": "card",
       "evidence": [
         {
-          "label": "Post @minasninja, 19/11/2026 (Instagram)",
+          "label": "Aparece em card do post @minasninja de 19/11/2026 (Instagram; marcações não verificadas)",
           "url": "https://www.instagram.com/p/Df64y_lEdZj/"
         }
       ]
@@ -96,10 +96,10 @@
       "slug": "giulianne-caravana",
       "name": "Giulianne Martins",
       "city": "Poços de Caldas",
-      "basis": "verified",
+      "basis": "card",
       "evidence": [
         {
-          "label": "Post @minasninja, 19/11/2026 (Instagram)",
+          "label": "Aparece em card do post @minasninja de 19/11/2026 (Instagram; marcações não verificadas)",
           "url": "https://www.instagram.com/p/Df64y_lEdZj/"
         }
       ]
@@ -140,10 +140,10 @@
       "slug": "rose-caravana",
       "name": "Rose Nascimento",
       "city": "Poços de Caldas",
-      "basis": "verified",
+      "basis": "card",
       "evidence": [
         {
-          "label": "Post @minasninja, 19/11/2026 (Instagram)",
+          "label": "Aparece em card do post @minasninja de 19/11/2026 (Instagram; marcações não verificadas)",
           "url": "https://www.instagram.com/p/Df64y_lEdZj/"
         }
       ]

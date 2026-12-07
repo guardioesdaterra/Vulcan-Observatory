@@ -32,8 +32,11 @@ const EVENT = {
   partner: 'Minas Ninja'
 }
 
-// IG posts by @minasninja verified on 2026-12-06 (migration 012): tagged-member lists confirmed.
-const CARAVAN_POSTS = ['Df2Z8AyGhtR', 'Df5IeyImrn9', 'Df64y_lEdZj']
+// IG posts by @minasninja verified on 2026-12-06 (migration 012): tagged-member lists confirmed
+// for 17/11 and 18/11. The 19/11 post shows NO visible tagged users, so appearing in its card
+// set is source-stated only (cards produced by @minasninja), NOT a verified tag.
+const VERIFIED_POSTS = ['Df2Z8AyGhtR', 'Df5IeyImrn9']
+const CARD_ONLY_POST = 'Df64y_lEdZj'
 const CLIMAX_HOST = 'midianinja.org/especial/climax'
 
 // Editor-approved comitiva (migration 036, featured_rank 5-14, 07/12/2026).
@@ -86,10 +89,12 @@ for (const slug of MEMBERS) {
   const p = people.find((x) => x.slug === slug)
   if (!p) { console.warn('member not in /api/people:', slug); continue }
   const urls = (p.sources || []).map((s) => s && s.url).filter(Boolean)
-  const posts = CARAVAN_POSTS.filter((c) => urls.some((u) => u.includes(c)))
+  const posts = VERIFIED_POSTS.filter((c) => urls.some((u) => u.includes(c)))
+  const cardOnly = urls.some((u) => u.includes(CARD_ONLY_POST))
   const climax = urls.some((u) => u.includes(CLIMAX_HOST))
   const evidence = []
-  for (const c of posts) evidence.push({ label: `Post @minasninja, ${c === 'Df2Z8AyGhtR' ? '17' : c === 'Df5IeyImrn9' ? '18' : '19'}/11/2026 (Instagram)`, url: `https://www.instagram.com/p/${c}/` })
+  for (const c of posts) evidence.push({ label: `Post @minasninja, ${c === 'Df2Z8AyGhtR' ? '17' : '18'}/11/2026 (Instagram)`, url: `https://www.instagram.com/p/${c}/` })
+  if (!posts.length && cardOnly) evidence.push({ label: 'Aparece em card do post @minasninja de 19/11/2026 (Instagram; marcações não verificadas)', url: `https://www.instagram.com/p/${CARD_ONLY_POST}/` })
   if (climax) evidence.push({ label: 'Especial Clímax (Mídia NINJA)', url: 'https://midianinja.org/especial/climax/climax-1/' })
   for (const l of p.links || []) if (l && l.url && /instagram\.com/.test(l.url) && evidence.length < 3) evidence.push({ label: l.label || 'Instagram', url: l.url })
   // no caravan post/especial: keep the cited public profiles as evidence of who the person is
@@ -98,8 +103,10 @@ for (const slug of MEMBERS) {
     slug: p.slug,
     name: p.display_name,
     city: p.city || null,
-    // verified: a public source ties the person to the caravan; editor: editor approval (07/12/2026) plus the cited profiles
-    basis: posts.length || climax ? 'verified' : 'editor',
+    // verified: a tag list confirmed in the 17-18/11 posts or the Mídia NINJA especial;
+    // card: appears in the 19/11 post card set (source-stated, tag list not verified);
+    // editor: editor approval (07/12/2026) plus the cited profiles
+    basis: posts.length || climax ? 'verified' : cardOnly ? 'card' : 'editor',
     evidence: evidence.slice(0, 3)
   })
 }
@@ -124,4 +131,4 @@ const doc = {
   places: outPlaces
 }
 writeFileSync(OUT, JSON.stringify(doc, null, 2) + '\n')
-console.log(`comitiva.json: ${outPeople.length} people (${outPeople.filter((p) => p.basis === 'verified').length} verified), ${outPlaces.length} places`)
+console.log(`comitiva.json: ${outPeople.length} people (${outPeople.filter((p) => p.basis === 'verified').length} verified, ${outPeople.filter((p) => p.basis === 'card').length} card-only), ${outPlaces.length} places`)
