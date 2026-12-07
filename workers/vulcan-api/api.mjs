@@ -6,6 +6,7 @@ import { postsPublic, postsAdmin } from './posts.mjs';
 import { likesPublic } from './likes.mjs';
 import { coveragePublic, coverageAdmin } from './coverage.mjs';
 import { eventsPublic, eventsAdmin } from './events.mjs';
+import { questionsPublic, questionsAdmin } from './questions.mjs';
 import { peoplePublic, peopleSession, peopleAdmin } from './people.mjs';
 import { expansionPublic, expansionSession } from './expansion.mjs';
 import { nodesPublic, nodesSession } from './nodes.mjs';
@@ -194,6 +195,7 @@ async function route(req, env) {
   if (path === '/api/contribute' && m === 'POST') return contribute(req, env);
   if (path === '/api/place' || path === '/api/suggest') { const r = await suggestPublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, placeAudit }); if (r) return r; }
   if (path === '/api/events' || path.startsWith('/api/events/')) { const r = await eventsPublic({ req, env, path, m, url, json, err, sbReady, sb, sbJson }); if (r) return r; }
+  if (path === '/api/questions') { const r = await questionsPublic({ req, env, path, m, url, json, err, sbReady, sbJson }); if (r) return r; }
   if (path === '/api/coverage' || path === '/api/coverage/config') { const r = await coveragePublic({ req, env, path, m, url, json, err, sbReady, sb, sbJson, readJson, turnstileOk }); if (r) return r; }
   if (path.startsWith('/api/likes/')) { const r = await likesPublic({ req, env, path, m, url, json, err, sbReady, sb, readJson }); if (r) return r; }
   if (path === '/api/posts' && m === 'GET') return postsPublic({ env, json, err, sbReady, sbAll });
@@ -454,6 +456,7 @@ async function patchPlace(env, id, patch) {
 
 async function adminPlaces(req, env, path, m, url, actor) {
   if (path.startsWith('/api/admin/hero-images')) return sbReady(env) ? heroImages(req, env, path, m, actor, { sb, sbJson, placeAudit, json, err, clean, esc }) : err(503, 'not_configured');
+  if (path === '/api/admin/questions') return questionsAdmin({ req, env, path, m, url, actor, json, err, readJson, sbJson, sbReady, placeAudit });
   if (path === '/api/admin/events') return eventsAdmin({ req, env, path, m, url, actor, json, err, readJson, sbJson, sbReady, placeAudit });
   if (path.startsWith('/api/admin/coverage')) return coverageAdmin({ req, env, path, m, url, actor, json, err, readJson, sb, sbJson, sbReady, placeAudit });
   if (path.startsWith('/api/admin/posts')) return postsAdmin({ url, req, env, path, m, actor, json, err, readJson, sbJson, sbReady, placeAudit });
