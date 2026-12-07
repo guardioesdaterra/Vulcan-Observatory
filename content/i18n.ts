@@ -380,6 +380,8 @@ export const EN: Record<string, string> = {
  "Abrir": "Open",
  "Adicionar um coletivo ou espaço": "Add a collective or space",
  "As nascentes do planalto e as cidades que dependem delas.": "The springs of the plateau and the cities that depend on them.",
+ "Atualizado em": "Updated on",
+ "Atenção, dados parados há mais de 3 dias": "Warning, data not updated for over 3 days",
  "Barragens em Caldas": "Dams in Caldas",
  "Boletim da ANM, dados até": "ANM bulletin, data up to",
  "Só o que tem fonte pública, com link e data. Nada aqui é acusação.": "Only what has a public source, with link and date. Nothing here is an accusation.",

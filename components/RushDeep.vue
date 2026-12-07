@@ -19,7 +19,7 @@
         <li v-if="!mun" class="rd-note mono">{{ t('Carregando…') }}</li>
         <template v-else>
           <li v-for="r in munRows" :key="r.slug"><div class="rd-l"><span>{{ r.name }}</span><b class="mono">{{ n(r.total) }}</b></div><div class="rd-bar"><i :style="{ width: pct(r.total, munMax) }" /><i class="r" :style="{ width: pct(r.ree, munMax) }" /></div></li>
-          <li class="rd-note mono">{{ t('Fora das sete cidades') }}: {{ n(mun.fora.principal.total) }} · {{ t('total') }} {{ n(mun.totals.processes) }}. {{ t('Cada processo conta uma vez, no município com a maior área de sobreposição. Processos de divisa podem tocar mais de um município. Malha municipal generalizada, divisas aproximadas.') }} {{ t('Fonte') }}: <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener">IBGE, malhas territoriais</a> + ANM/SIGMINE, {{ mun.generated_at }}.</li>
+          <li class="rd-note mono">{{ t('Atualizado em') }} {{ mun.generated_at }}. {{ t('Fora das sete cidades') }}: {{ n(mun.fora.principal.total) }} · {{ t('total') }} {{ n(mun.totals.processes) }}. {{ t('Cada processo conta uma vez, no município com a maior área de sobreposição. Processos de divisa podem tocar mais de um município. Malha municipal generalizada, divisas aproximadas.') }} {{ t('Fonte') }}: <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener">IBGE, malhas territoriais</a> + ANM/SIGMINE, {{ mun.generated_at }}.</li>
         </template>
       </ul>
       <ul v-else-if="tab === 'substancia'" class="rd-bars">
