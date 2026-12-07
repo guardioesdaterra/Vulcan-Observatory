@@ -1,0 +1,32 @@
+name: Boletim por e-mail
+# Sunday = weekly, day 1 = monthly. Runs as a DRY RUN (sends nothing) until the repository variable BOLETIM_SEND is set to "true".
+on:
+  schedule:
+    - cron: '41 11 * * 0'
+    - cron: '41 11 1 * *'
+  workflow_dispatch:
+    inputs: { kind: { description: 'weekly or monthly', default: 'weekly' } }
+permissions: { contents: read }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Send (or dry-run)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_FROM_NAME: Vulcan Observatory
+          VULCAN_API: ${{ vars.VULCAN_API }}
+          SEND: ${{ vars.BOLETIM_SEND }}
+          KIND: ${{ github.event.inputs.kind }}
+          SCHED: ${{ github.event.schedule }}
+        run: |
+          kind="${KIND:-}"
+          if [ -z "$kind" ]; then case "$SCHED" in *" 1 * *") kind=monthly;; *) kind=weekly;; esac; fi
+          flag=""; [ "$SEND" = "true" ] && flag="--send"
+          node scripts/send-boletim.mjs --kind "$kind" $flag

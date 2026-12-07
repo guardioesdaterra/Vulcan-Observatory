@@ -4,7 +4,7 @@ import { layoutsPublic, layoutsAdmin } from './layouts.mjs';
 import { handlePublic as suggestPublic, handleAdmin as suggestAdmin } from './suggestions.mjs';
 import { postsPublic, postsAdmin } from './posts.mjs';
 import { likesPublic } from './likes.mjs';
-import { prefsSession } from './prefs.mjs';
+import { prefsSession, unsubscribePublic } from './prefs.mjs';
 import { coveragePublic, coverageAdmin } from './coverage.mjs';
 import { leitorPublic, leitorAdmin } from './leitor.mjs';
 import { eventsPublic, eventsAdmin } from './events.mjs';
@@ -159,6 +159,7 @@ async function route(req, env) {
   const m = req.method;
   const mutating = m === 'POST' || m === 'DELETE' || m === 'PATCH' || m === 'PUT';
   if (path === '/api/ingest/municipios' || path.startsWith('/api/municipios')) { const r = await handleMunicipios(req, env, url, path); if (r) return r; }
+  if (path === '/api/me/unsubscribe') { const r = await unsubscribePublic({ req, env, path, m, url, err, sbJson, sbReady }); if (r) return r; }
   if (mutating && !originOk(req, env)) return err(403, 'bad_origin');
 
   // Public client config (Google client id is a public identifier). Both key spellings are

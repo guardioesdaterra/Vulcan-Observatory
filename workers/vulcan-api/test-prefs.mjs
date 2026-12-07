@@ -14,7 +14,9 @@ globalThis.fetch = async (u, init = {}) => {
   u = String(u); const method = init.method || 'GET';
   if (u.includes('googleapis')) return j({ keys: [jwk] });
   if (u.includes('vulcan_user_prefs')) {
-    if (method === 'POST') { const r = JSON.parse(init.body)[0]; rows.set(r.email, r); return new Response(null, { status: 201 }); }
+    if (method === 'POST') { const r = JSON.parse(init.body)[0]; rows.set(r.email, { unsub_token: 'f'.repeat(64), ...(rows.get(r.email) || {}), ...r }); return new Response(null, { status: 201 }); }
+    if (method === 'PATCH') { const tk = (u.match(/unsub_token=eq\.([^&]+)/) || [])[1]; for (const r of rows.values()) if (r.unsub_token === tk) Object.assign(r, JSON.parse(init.body)); return new Response(null, { status: 204 }); }
+    const tk = (u.match(/unsub_token=eq\.([^&]+)/) || [])[1]; if (tk) return j([...rows.values()].filter((r) => r.unsub_token === tk));
     const e = decodeURIComponent((u.match(/email=eq\.([^&]+)/) || [])[1] || ''); return j(rows.has(e) ? [rows.get(e)] : []);
   }
   return j({}, 404);
@@ -35,4 +37,13 @@ t('bad home 400', (await call('/api/me/prefs', 'PUT', { home: 'x;drop' }, A)).st
 t('bad visit 400', (await call('/api/me/prefs', 'PUT', { home: '', visits: ['nope'] }, A)).status === 400);
 t('foreign origin 403', (await call('/api/me/prefs', 'PUT', { home: 'caldas' }, A, 'https://evil.test')).status === 403);
 t('delete 405', (await call('/api/me/prefs', 'DELETE', undefined, A)).status === 405);
+r = await call('/api/me/prefs', 'PUT', { home: 'caldas', visits: [], weekly: true, monthly: false, email_consent: true }, A); b = await r.json(); t('consent saved', b.email_consent === true && !!rows.get('ana@example.org').consent_at);
+r = await call('/api/me/prefs', 'PUT', { home: 'caldas', visits: [], weekly: true, monthly: false }, A); t('omitted consent unchanged', rows.get('ana@example.org').email_consent === true);
+r = await call('/api/me/prefs', 'GET', undefined, A); b = await r.json(); t('GET never leaks token', !JSON.stringify(b).includes('ffff') && b.email_consent === true);
+const TK = 'f'.repeat(64);
+r = await call('/api/me/unsubscribe?t=' + TK); t('unsub GET confirm page, no change', r.status === 200 && (await r.text()).includes('<form') && rows.get('ana@example.org').email_consent === true);
+t('unsub bad token 400', (await call('/api/me/unsubscribe?t=zz')).status === 400);
+t('unsub unknown token 404', (await call('/api/me/unsubscribe?t=' + 'a'.repeat(64))).status === 404);
+r = await handleApi(new Request(O + '/api/me/unsubscribe?t=' + TK, { method: 'POST', headers: { 'cf-connecting-ip': '8.8.8.8' }, body: 'List-Unsubscribe=One-Click' }), env);
+t('unsub POST without Origin works', r.status === 200 && rows.get('ana@example.org').email_consent === false && rows.get('ana@example.org').weekly === false);
 console.log(fails ? fails + ' FAILED' : 'all passed'); process.exit(fails ? 1 : 0);
