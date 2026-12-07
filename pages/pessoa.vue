@@ -11,7 +11,8 @@
         <div class="ps-id">
           <h1 class="display">{{ person.display_name }}</h1>
           <p class="mono ps-meta"><span v-for="r in person.roles" :key="r" class="role">{{ r }}</span><span v-if="person.city">{{ person.city }}</span></p>
-          <p v-if="bio" class="ps-bio">{{ bio }}</p>
+          <div v-if="bio" class="ps-biow"><p id="ps-bio" class="ps-bio" :class="{ clamp: longBio && !bioOpen }">{{ bio }}</p>
+            <button v-if="longBio" type="button" class="ps-more mono" :aria-expanded="bioOpen" aria-controls="ps-bio" @click="bioOpen = !bioOpen">{{ bioOpen ? t('Ler menos') : t('Ler mais') }}</button></div>
           <p v-if="linkList.length" class="ps-links">
             <a v-for="l in linkList" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="mono">{{ l.label }} ↗</a>
           </p>
@@ -102,6 +103,8 @@ const editor = ref(false), pendingDoc = ref<LayoutDoc | null>(null), publishing 
 const me = ref<VulcanMe | null>(null), meState = ref<'me' | 'out' | 'offline'>('offline')
 
 const en = computed(() => locale.value === 'en')
+const bioOpen = ref(false)
+const longBio = computed(() => (bio.value || "").length > 420)
 const bio = computed(() => (person.value ? (en.value ? person.value.bio_en || person.value.bio_pt : person.value.bio_pt) : ''))
 const coverFn = usePostCover()
 const photoSrc = computed(() => (person.value ? coverFn(person.value.photo) : ''))
@@ -149,7 +152,7 @@ useHead(() => {
 </script>
 
 <style scoped>
-main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem); max-width: 900px; margin: 0 auto }
+main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) calc(clamp(6rem, 10vw, 7rem) + var(--dock-h, 0px) + 1.5rem); max-width: 900px; margin: 0 auto }
 .ps-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.5rem }
 .ps-back { display: flex; gap: 1.2rem; flex-wrap: wrap } .ps-back a, .ps-nav a:not(.apb) { min-height: 44px; display: inline-flex; align-items: center }
 .ps-nav a:not(.apb) { color: inherit; text-decoration: none; opacity: .75 } .ps-nav a:hover { opacity: 1 }
@@ -159,7 +162,8 @@ main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem); 
 .ps-id h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: .95; margin: 0 0 .8rem }
 .ps-meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin: 0 0 1rem }
 .ps-meta .role { color: var(--acc-t) }
-.ps-bio { line-height: 1.6; max-width: 60ch }
+.ps-bio { line-height: 1.6; max-width: 60ch; margin: 0 } .ps-bio.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden }
+.ps-more { margin-top: .3rem; min-height: 44px; padding: 0 .2rem; background: none; border: 0; color: var(--acc-t); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
 .ps-links { display: flex; flex-wrap: wrap; gap: 1rem }
 .ps-projects { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .45rem; max-width: 60ch } .ps-projects b { font-weight: 500 } .ps-projects a { margin-left: .5rem } .ps-links a { color: inherit; font-size: 11px; letter-spacing: .08em; text-transform: uppercase }
 .ps-stage { position: relative; aspect-ratio: 16/9; border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; margin-bottom: 2rem; background: #0b0a08 }

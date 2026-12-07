@@ -101,7 +101,7 @@ function afterLayoutSent() { /* the dialog stays open with the thank-you message
 </script>
 
 <style scoped>
-main.lg { max-width:1080px; margin:0 auto; padding:clamp(7rem,14vw,9rem) var(--pad) clamp(4rem,8vw,7rem) }
+main.lg { max-width:1080px; margin:0 auto; padding:clamp(7rem,14vw,9rem) var(--pad) calc(clamp(6rem,10vw,7rem) + var(--dock-h, 0px) + 1.5rem) }
 .lg-nav { display:flex; gap:1.4rem; margin-bottom:1.6rem; font-size:12px; text-transform:uppercase; letter-spacing:.1em } .lg-nav a { color:var(--mut); text-decoration:none } .lg-nav a:hover { color:var(--acc-t) }
 .mut { color:var(--mut) }
 .pen { flex:none; width:52px; height:52px; border-radius:50%; border:1.5px solid var(--ink); background:var(--surface); color:var(--ink); cursor:pointer; display:grid; place-items:center; transition:background .2s var(--ease), color .2s var(--ease), transform .2s var(--ease) }

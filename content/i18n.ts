@@ -989,4 +989,6 @@ export const EN: Record<string, string> = {
  "Terra": "Earth",
  "Escolha qual área abre primeiro, a ordem das abas e, para cada área, o tema e os projetos em destaque.": "Choose which area opens first, the tab order and, for each area, the theme and featured projects.",
  "Esta pessoa ainda não tem projetos publicados.": "This person has no published projects yet.",
+ "Ler mais": "Read more",
+ "Ler menos": "Read less",
 }
