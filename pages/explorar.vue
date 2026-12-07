@@ -2,7 +2,7 @@
   <main>
     <PageHead kicker="Diretório" title="Explorar" lede="Dados públicos do planalto em painéis, cada um com fonte e data. Abaixo, tudo o que a coleta diária junta de fontes públicas sobre o planalto: notícias, pesquisas, órgãos e registros. Cada item mostra a fonte, a licença e a data." />
     <div class="xp-body">
-    <p class="xp-people"><NuxtLink to="/pessoas" class="btn line sm">{{ t('Ver perfis de pessoas') }} →</NuxtLink> <NuxtLink to="/oportunidades" class="btn line sm">{{ t('Ver oportunidades') }} →</NuxtLink> <NuxtLink to="/projetos" class="btn line sm">{{ t('Ver projetos') }} →</NuxtLink></p>
+    <p class="xp-people"><NuxtLink to="/pessoas" class="btn line sm">{{ t('Ver perfis de pessoas') }} →</NuxtLink> <NuxtLink to="/oportunidades" class="btn line sm">{{ t('Ver oportunidades') }} →</NuxtLink> <NuxtLink to="/projetos" class="btn line sm">{{ t('Ver projetos') }} →</NuxtLink> <NuxtLink to="/perguntas" class="btn line sm">{{ t('Perguntas sem resposta') }} →</NuxtLink> <NuxtLink to="/boatos" class="btn line sm">{{ t('Boatos e fatos') }} →</NuxtLink> <NuxtLink to="/quem-bebe" class="btn line sm">{{ t('Quem bebe daqui') }} →</NuxtLink> <NuxtLink to="/agua-em-numeros" class="btn line sm">{{ t('Água em números') }} →</NuxtLink> <NuxtLink to="/evento-12-dez" class="btn line sm">{{ t('Passeata de 12 de dezembro') }} →</NuxtLink> <NuxtLink to="/leitor" class="btn line sm">{{ t('Leitor de estudos') }} →</NuxtLink></p>
     <ExplorarPanels />
     <AnmProcessos />
     <FilmStatements />

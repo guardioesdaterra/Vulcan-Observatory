@@ -1145,4 +1145,10 @@ export const EN: Record<string, string> = {
  "Da Agenda de Reivindicações Terras Raras no Planalto Vulcânico, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026. Resumo do site, a íntegra está na fonte.": "From the Agenda of Demands on Rare Earths in the Volcanic Plateau, Terra Viva / Água Rara, Poços de Caldas, 25 June 2026. Site summary, the full text is at the source.",
  "Agenda de Reivindicações, 25 de junho de 2026": "Agenda of Demands, 25 June 2026",
  "acesso em": "accessed",
+ "Perguntas sem resposta": "Unanswered questions",
+ "Boatos e fatos": "Rumors and facts",
+ "Quem bebe daqui": "Who drinks from here",
+ "Água em números": "Water in numbers",
+ "Passeata de 12 de dezembro": "12 December march",
+ "Leitor de estudos": "Study reader",
 }

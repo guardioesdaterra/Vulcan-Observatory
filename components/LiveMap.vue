@@ -28,16 +28,16 @@ const layers = reactive([
 const ENT_COLOR: Record<string, string> = { nascente: '#00b8ff', espaco_cultural: '#ff3b30', ponto_turistico: '#ffb000', pomar: '#7cff4d' }
 let map: MlMap | undefined
 const fetchJson = (p: string) => fetch(base + 'data/' + p).then((r) => r.json())
-const tiles = (s: string) => ['a', 'b', 'c'].map((x) => `https://${x}.basemaps.cartocdn.com/${s}/{z}/{x}/{y}.png`)
+const OSM = ['https://tile.openstreetmap.org/{z}/{x}/{y}.png']
 
 onMounted(async () => {
   const ml = await import('maplibre-gl')
   map = new ml.Map({
     container: el.value!, center: [-46.55, -21.95], zoom: props.zoom, interactive: props.interactive, attributionControl: { compact: true },
     style: { version: 8, glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf', sources: {
-      dark: { type: 'raster', tiles: tiles('dark_all'), tileSize: 256, attribution: '© OpenStreetMap contributors © CARTO' },
-      light: { type: 'raster', tiles: tiles('light_all'), tileSize: 256, attribution: '© OpenStreetMap contributors © CARTO' },
-    }, layers: [{ id: 'dark', type: 'raster', source: 'dark' }, { id: 'light', type: 'raster', source: 'light', layout: { visibility: 'none' } }] },
+      dark: { type: 'raster', tiles: OSM, tileSize: 256, maxzoom: 19, attribution: '© OpenStreetMap contributors' },
+      light: { type: 'raster', tiles: OSM, tileSize: 256, maxzoom: 19, attribution: '© OpenStreetMap contributors' },
+    }, layers: [{ id: 'dark', type: 'raster', source: 'dark', paint: { 'raster-brightness-max': 0.34, 'raster-saturation': -0.75, 'raster-contrast': 0.15 } }, { id: 'light', type: 'raster', source: 'light', layout: { visibility: 'none' } }] },
   })
   const [claims, prot, agents] = await Promise.all([fetchJson('eg-claims.geojson'), fetchJson('eg-protected.geojson'), fetchJson('eg-agents.json')])
   layers[0]!.count = claims.features.length; layers[1]!.count = claims.features.filter((f: any) => f.properties.ree).length; layers[2]!.count = prot.features.length; layers[3]!.count = agents.length
