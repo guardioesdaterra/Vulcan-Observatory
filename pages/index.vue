@@ -64,17 +64,12 @@
     <!-- 08 TERRAS RARAS -->
     <section id="terras-raras" class="vbg sec dark rush">
       <div class="chap mono"><b>04</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
-      <div class="rush-grid">
-        <div class="rush-l">
-          <div class="rush-num display"><span>{{ eg?.claims ?? 2047 }}</span></div>
-          <p class="mono">{{ t(`processos minerários ativos na ANM no recorte do planalto. Um processo é um direito ou pedido, não uma licença.`) }}</p>
-          <p v-if="eg?.anm" class="mono rush-src">{{ eg.claims_ree }} {{ t(`com substâncias de terras raras ou associadas`) }} · {{ t(`Fonte`) }}: <a :href="eg.anm.source_url" target="_blank" rel="noopener">ANM/SIGMINE</a> · {{ t(`consulta em`) }} {{ new Date(eg.anm.fetched_at).toLocaleDateString(locale === 'en' ? 'en-GB' : 'pt-BR') }}</p>
-        </div>
-        <div class="rush-r">
-          <div class="r-blk rv"><div class="mono">{{ t(`Poços de Caldas · Viridis`) }}</div><h3 class="display">Colossus</h3><p>{{ t(`Licença prévia aprovada pelo Copam em 19 de dezembro de 2025, depois de duas votações adiadas. Preocupações: mineração na zona de recarga do Aquífero Alcalino e 93 nascentes na área do projeto, segundo o movimento (98 segundo o MPF).`) }}</p></div>
-        <div class="r-blk rv"><div class="mono">{{ t(`Caldas · Meteoric`) }}</div><h3 class="display">Caldeira</h3><p>{{ t(`Licença prévia aprovada em 19 de dezembro de 2025. A menos de 2 km da unidade de descomissionamento da INB, que produziu urânio de 1982 a 1995.`) }}</p></div>
-          <figure class="r-fig"><img :src="img('fig-rare-earth-map')" :alt="t(`Mapa de processos de terras raras ao redor do planalto, por titular`)" loading="lazy" width="1800" height="1300" /></figure>
-        </div>
+      <RushDeep />
+      <div class="rush-cases">
+        <div class="r-blk rv"><div class="mono">{{ t(`Poços de Caldas · Viridis`) }}</div><h3 class="display">Colossus</h3><p>{{ t(`Licença prévia aprovada pelo Copam em 19 de dezembro de 2025, depois de duas votações adiadas. Preocupações: mineração na zona de recarga do Aquífero Alcalino e 93 nascentes na área do projeto, segundo o movimento (98 segundo o MPF).`) }}</p><p class="mono rush-src"><a href="https://g1.globo.com/mg/sul-de-minas/noticia/2025/12/19/copam-aprova-licenciamento-ambiental-para-exploracao-de-terras-raras-em-mg.ghtml" target="_blank" rel="noopener">g1, 19/12/2025</a> · <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-mg/noticias/mpf-recomenda-a-retirada-de-pauta-de-votacao-de-processos-de-licenciamento-sobre-terras-raras-em-mg" target="_blank" rel="noopener">MPF, 25/11/2025</a></p></div>
+        <div class="r-blk rv"><div class="mono">{{ t(`Caldas · Meteoric`) }}</div><h3 class="display">Caldeira</h3><p>{{ t(`Licença prévia aprovada em 19 de dezembro de 2025. A menos de 2 km da unidade de descomissionamento da INB, que produziu urânio de 1982 a 1995.`) }}</p><p class="mono rush-src"><a href="https://g1.globo.com/mg/sul-de-minas/noticia/2025/12/19/copam-aprova-licenciamento-ambiental-para-exploracao-de-terras-raras-em-mg.ghtml" target="_blank" rel="noopener">g1, 19/12/2025</a> · <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-mg/noticias/mpf-recomenda-a-retirada-de-pauta-de-votacao-de-processos-de-licenciamento-sobre-terras-raras-em-mg" target="_blank" rel="noopener">MPF, 25/11/2025</a></p></div>
+        <div class="r-blk rv"><div class="mono">{{ t(`Na Justiça · setembro de 2026`) }}</div><h3 class="display">{{ t(`Ação civil pública`) }}</h3><p>{{ t(`Entidades civis questionam o licenciamento dos dois projetos. O MPF defende suspender o licenciamento até a ANSN concluir parecer sobre os riscos radiológicos. A juíza determinou que a ANSN reavalie os riscos.`) }}</p><p class="mono rush-src"><a href="https://pocosja.com.br/noticia/cidade/2026/09/10/acao-civil-publica-questiona-licenciamento-de-terras-raras-em-pocos-e-regiao/" target="_blank" rel="noopener">PoçosJá, 10/09/2026</a></p></div>
+        <figure class="r-fig"><img :src="img('fig-rare-earth-map')" :alt="t(`Mapa de processos de terras raras ao redor do planalto, por titular`)" loading="lazy" width="1800" height="1300" /></figure>
       </div>
       <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<i class="o">{{ t(`6 delas aqui`) }}</i></h3>
       <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ t(d) }}</p></li></ol>
@@ -478,6 +473,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 }
 @media (min-width:901px) and (max-width:1100px) { .layer:not(.on) .ly-h { font-size:1.3rem } }
 @media (prefers-reduced-motion:reduce) { .layer, .ly-img img, .ly-go { transition:none !important } }
+.rush-cases { min-width:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1.25rem; margin-top:1.5rem } .rush-cases .r-fig { grid-column:1/-1; margin:0 }
 .rush-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:clamp(1.5rem,4vw,4rem); margin-top:1rem; align-items:start }
 .rush-num { font-size:clamp(7rem,20vw,18rem); line-height:.8; color:var(--acc) } .rush-l p { max-width:30ch; color:var(--dk-mut) } .rush-src a { color:var(--acc-t) }
 .r-blk { border-top:1px solid var(--dk-hair); padding:1.2rem 0 1.6rem } .r-blk h3 { font-size:clamp(2.5rem,5vw,4.5rem); margin:.3rem 0 .6rem } .r-blk p { font:400 1.15rem/1.35 var(--serif); max-width:46ch; color:var(--dk-ink) }
