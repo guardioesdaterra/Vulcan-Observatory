@@ -92,7 +92,8 @@ export async function expansionPublic(c) {
   return null;
 }
 
-const SESSION_PATHS = new Set(['/api/entity-messages', '/api/my/messages', '/api/my/messages/decide', '/api/admin/entity-messages', '/api/admin/cv', '/api/admin/axes', '/api/admin/opportunities', '/api/admin/projects']);
+const SESSION_PATHS = new Set(['/api/entity-messages', '/api/my/messages', '/api/my/messages/decide', '/api/admin/entity-messages', '/api/admin/cv', '/api/admin/axes', '/api/admin/opportunities', '/api/admin/projects', '/api/my/area-settings', '/api/my/default-area']);
+const THEMES = new Set(['padrao', 'neo-brutal', 'editorial', 'velvet', 'neon', 'terra']);
 // (the /api/admin/* GET list variants share these same paths)
 
 export async function expansionSession(c) {
@@ -155,6 +156,33 @@ export async function expansionSession(c) {
     if (!allowed) return err(403, 'forbidden');
     const out = await sbJson(env, 'vulcan_entity_messages?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify({ status: st, decided_by: actor, decided_at: new Date().toISOString(), decision_note: cleanT(b.decision_note, 500) || null, updated_at: new Date().toISOString() }) });
     return json({ message: out && out[0] });
+  }
+
+  // Owner (claimed_by) or admin: personalize the area switcher of a person profile.
+  if ((path === '/api/my/area-settings' || path === '/api/my/default-area') && m === 'POST') {
+    const b = await readJson(req, 6000);
+    if (!b) return err(400, 'bad_request');
+    const personId = String(b.person_id || '');
+    if (!UUID.test(personId)) return err(400, 'bad_person');
+    const p = ((await sbJson(env, 'vulcan_people?id=eq.' + personId + '&select=id,claimed_by,status')) || [])[0];
+    if (!p) return err(404, 'not_found');
+    if (!isAdmin && (p.claimed_by || '').toLowerCase() !== actor.toLowerCase()) return err(403, 'forbidden');
+    if (path === '/api/my/default-area') {
+      const area = cleanT(b.area, 80) || null;
+      await sbJson(env, 'vulcan_people?id=eq.' + personId, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ default_area: area, updated_at: new Date().toISOString() }) });
+      return json({ person_id: personId, default_area: area });
+    }
+    const area = cleanT(b.area, 80);
+    if (!area) return err(400, 'missing_fields');
+    const row = {
+      person_id: personId, area,
+      theme: THEMES.has(b.theme) ? b.theme : 'padrao',
+      showcase_projects: (Array.isArray(b.showcase_projects) ? b.showcase_projects : []).filter((x) => UUID.test(String(x))).slice(0, 12),
+      ord: Number.isInteger(Number(b.ord)) ? Number(b.ord) : 0,
+      updated_at: new Date().toISOString(),
+    };
+    const out = await sbJson(env, 'vulcan_person_area_settings?on_conflict=person_id,area', { method: 'POST', headers: { prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([row]) });
+    return json({ setting: out && out[0] });
   }
 
   // Admin list endpoints (drafts included, for the admin tabs).

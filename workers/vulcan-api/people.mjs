@@ -12,7 +12,7 @@ import { plain } from './suggest-core.mjs';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const SLUG = /^[a-z0-9-]{1,80}$/;
 const esc = (s) => encodeURIComponent(String(s));
-const PUB_COLS = 'id,slug,display_name,bio_pt,bio_en,photo,roles,city,links,sources,projects,featured_rank,updated_at';
+const PUB_COLS = 'id,slug,display_name,bio_pt,bio_en,photo,roles,city,links,sources,projects,featured_rank,default_area,updated_at';
 const MAX_PENDING = 100;
 
 export const cleanText = (v, n) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n) : '');
@@ -59,7 +59,8 @@ export async function peoplePublic(c) {
     const lay = ((await sbJson(env, `vulcan_layouts?scope=eq.${esc(scopeOf(person.id))}&select=published,version,published_at`)) || [])[0] || null;
     const cv = (await sbJson(env, `vulcan_person_cv_public?person_id=eq.${person.id}&select=area,title,org,start_year,end_year,description,source&order=area.asc,start_year.desc.nullslast`).catch(() => [])) || [];
     const areas = [...new Set(cv.map((x) => x.area).filter(Boolean))];
-    return json({ person, cv, areas, layout: lay && lay.published ? { doc: lay.published, version: lay.version } : null }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+    const area_settings = (await sbJson(env, `vulcan_person_area_settings_public?person_id=eq.${person.id}&select=area,theme,showcase_projects,ord&order=ord.asc,area.asc`).catch(() => [])) || [];
+    return json({ person, cv, areas, area_settings, layout: lay && lay.published ? { doc: lay.published, version: lay.version } : null }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   }
   if (path === '/api/people/suggest' && m === 'POST') {
     if (!sbReady(env) || !env.TURNSTILE_SECRET) return err(503, 'not_configured');

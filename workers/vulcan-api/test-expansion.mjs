@@ -27,6 +27,7 @@ globalThis.fetch = async (u, init = {}) => {
   if (u.includes('/vulcan_projects_public')) { const slug = q('slug'), id = q('id'); let rows = [PRJ].filter((p) => p.status === 'approved'); if (slug) rows = rows.filter((p) => p.slug === slug); if (id) rows = rows.filter((p) => p.id === id); return j(rows); }
   if (u.includes('/vulcan_opportunities_public')) return j([OPP]);
   if (u.includes('/vulcan_person_cv_public')) return j([]);
+  if (u.includes('/vulcan_person_area_settings')) { if (method === 'POST') return j([body[0]], 201); return j([]); }
   if (u.includes('/vulcan_entity_axes_public')) return j([{ place_id: 'pl-1', kind: 'frente', label: 'Agua', ord: 0 }, { place_id: 'pl-2', kind: 'frente', label: 'Agua', ord: 1 }]);
   if (u.includes('/vulcan_places_public')) return j([{ id: 'pl-1', name: 'Espaço Rizoma', city: 'Águas da Prata' }, { id: 'pl-2', name: 'Casa Ninja', city: 'Poços de Caldas' }]);
   if (u.includes('/vulcan_entity_messages')) {
@@ -77,6 +78,12 @@ t('admin gate on opportunities upsert', (await call('/api/admin/opportunities', 
 r = await call('/api/admin/projects', 'POST', { title: 'Novo <i>Projeto</i>', owner_type: 'person', owner_id: P1.id, areas: ['arte'], blocks: [{ type: 'ficha_tecnica', items: [{ role: 'Direção', name: 'Ana' }] }, { type: 'bogus' }] }, boss);
 pj = await r.json();
 t('admin creates project, slug made, blocks filtered', r.status === 201 && pj.project.slug === 'novo-projeto' && pj.project.blocks.length === 1 && pj.project.blocks[0].items[0].name === 'Ana');
+r = await call('/api/my/area-settings', 'POST', { person_id: P1.id, area: 'Arte', theme: 'neo-brutal', showcase_projects: [PRJ.id, 'not-a-uuid'], ord: 1 }, ana);
+t('owner sets area theme + showcase, bad uuid dropped', r.status === 200 && (await r.clone().json()).setting.theme === 'neo-brutal' && (await r.json()).setting.showcase_projects.length === 1);
+t('fan cannot set area settings', (await call('/api/my/area-settings', 'POST', { person_id: P1.id, area: 'Arte', theme: 'neon' }, fan)).status === 403);
+t('bad theme falls back to padrao', (await (await call('/api/my/area-settings', 'POST', { person_id: P1.id, area: 'Arte', theme: '<script>' }, ana)).json()).setting.theme === 'padrao');
+r = await call('/api/my/default-area', 'POST', { person_id: P1.id, area: 'Arte' }, ana);
+t('owner sets default area', r.status === 200 && (await r.json()).default_area === 'Arte');
 r = await call('/api/admin/projects?status=pending', 'GET', undefined, boss); pj = await r.json();
 t('admin projects list shape', r.status === 200 && Array.isArray(pj.projects) && typeof pj.total === 'number');
 t('non-admin blocked from admin lists', (await call('/api/admin/opportunities?status=draft&kind=fomento_resultado&q=funarte', 'GET', undefined, fan)).status === 403);
