@@ -21,7 +21,7 @@ function items(doc) {
   for (const m of B.munic?.items ?? []) if (!m.error) add('munic', String(m.table), m.label, m.url, null, { year: m.year, answers: m.answers }, 'ibge_munic', null, m.url, at('munic'))
   for (const u of B.cnuc?.items ?? []) add('protected', 'cnuc:' + h(u.name), u.name, B.cnuc.source_url, null, u, 'mma_cnuc', 'CC-BY', B.cnuc.source_url, at('cnuc'))
   if (B.ibge?.population) add('summary', 'ibge', 'IBGE', B.ibge.url, null, { population: B.ibge.population, estimate: B.ibge.estimate, area_km2: B.ibge.area_km2, density: B.ibge.density }, 'ibge_sidra', null, B.ibge.url, at('ibge'))
-  for (const w of B.wikisections?.items ?? []) add('summary', 'wikisec:' + h(w.url), w.title, w.url, null, { text: w.text, article: B.wikisections.article, license: B.wikisections.license }, 'wikipedia', 'CC BY-SA 4.0', w.url, at('wikisections'))
+  for (const w of B.wikisections?.items ?? []) add('summary', 'wikisec:' + h(w.url), w.title, w.url, null, { text: w.text, article: B.wikisections.article, license: B.wikisections.license, photo: w.photo ?? undefined }, 'wikipedia', 'CC BY-SA 4.0', w.url, at('wikisections'))
   for (const u of B.cnuc?.extra ?? []) add('protected', 'extra:' + h(u.name), u.name, u.url, day(u.date), u, u.source || 'lei municipal', null, u.url, at('cnuc'))
   for (const x of B.heritage?.items ?? []) add('culture_ref', 'heritage:' + h(x.url), x.title, x.url, day(x.date), { source: x.source, kind: x.kind }, 'heritage', null, x.url, at('heritage'))
   for (const [i, x] of (B.geopark?.facts ?? []).entries()) add('summary', 'geopark:fact:' + i, x.pt.slice(0, 80), B.geopark.paper.url, null, { pt: x.pt, en: x.en, page: x.page }, 'arcanjo_2021', 'CC BY 4.0', B.geopark.paper.url, at('geopark'))

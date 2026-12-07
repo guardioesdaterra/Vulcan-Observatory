@@ -31,7 +31,7 @@
         <template v-if="B.wikisections?.items?.length">
           <h3 class="display mp-h3">{{ t('Do artigo da Wikipédia') }}</h3>
           <MoreList tag="ul" :n="3" class="mp-list">
-            <li v-for="x in B.wikisections.items" :key="x.url"><b>{{ x.title }}</b><span class="mp-sub">{{ x.text }}</span><a class="mono" :href="x.url" target="_blank" rel="noopener">{{ t('ver mais na Wikipédia') }}</a></li>
+            <li v-for="x in B.wikisections.items" :key="x.url"><b>{{ x.title }}</b><span class="mp-sub">{{ x.text }}</span><figure v-if="x.photo" class="mp-sph"><a :href="x.photo.page" target="_blank" rel="noopener"><img :src="x.photo.url" :alt="x.photo.title.replace(/\.[a-z]+$/i, '').replace(/_/g, ' ')" loading="lazy" decoding="async" /></a><figcaption class="mono mut">{{ x.photo.author }} · <a :href="x.photo.license_url || x.photo.page" target="_blank" rel="noopener">{{ x.photo.license }}</a> · Wikimedia Commons</figcaption></figure><a class="mono" :href="x.url" target="_blank" rel="noopener">{{ t('ver mais na Wikipédia') }}</a></li>
           </MoreList>
           <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.wikisections.url" target="_blank" rel="noopener">Wikipédia</a> · <a :href="B.wikisections.license_url" target="_blank" rel="noopener">{{ B.wikisections.license }}</a> · {{ t('autoria: colaboradores da Wikipédia') }} · {{ t('coletado em') }} {{ d(B.wikisections.fetched_at) }}</p>
         </template>
@@ -275,6 +275,7 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-h { font-size:clamp(1.9rem,4.5vw,3.4rem); font-weight:400; line-height:1.02; margin:0 0 1rem; max-width:22ch }
 .mp-h3 { font-size:clamp(1.4rem,2.6vw,2rem); font-weight:400; margin:2.4rem 0 .6rem; scroll-margin-top:130px }
 .mp-lede, .mp-src, .mp-note { color:var(--mut); max-width:70ch; margin:.4rem 0 }
+.mp-sph { margin:.6rem 0 .4rem; max-width:420px } .mp-sph img { width:100%; height:auto; display:block; border-radius:6px } .mp-sph figcaption { font-size:.68rem; margin-top:.3rem; overflow-wrap:anywhere } .mp-sph a { color:inherit }
 .mp-h4 { font-size:1.15rem; font-weight:400; margin:1.4rem 0 .4rem }
 .mp-fig { margin:1.4rem 0; max-width:100% } .mp-fig img { width:100%; height:auto; display:block; background:#fff; border:1px solid var(--line,#8884) } .mp-fig figcaption { margin-top:.4rem }
 .mp-extract { max-width:70ch; font-size:1.05rem; line-height:1.55 }

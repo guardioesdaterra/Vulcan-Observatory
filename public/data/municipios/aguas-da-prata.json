@@ -5,7 +5,7 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-06T21:26:24.106Z",
+ "generated_at": "2026-12-07T06:03:25.546Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:24:05.661Z",
@@ -728,7 +728,7 @@
    "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-07T06:03:25.546Z",
    "items": [
     {
      "title": "Estância hidromineral",
@@ -746,7 +746,15 @@
      "title": "História",
      "level": 2,
      "text": "A formação natural, geológica, mineral e social da cidade é resultado de fatos históricos de grande relevância nacional, como: o extinto ciclo do ouro, a proximidade física com antiga atividade vulcânica, a evolução do ciclo do café e a Revolução de 1932.Tudo isso conduziu ao surgimento de estradas de ferro e ferrovias, e ao comércio e terapias das águas minero medicinais. A descoberta da primeira fonte de “Águas da Prata” é atribuída ao acaso.",
-     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Hist%C3%B3ria"
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Hist%C3%B3ria",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Esta%C3%A7%C3%A3o_de_Prata_-_1%2C_Acervo_do_Museu_Paulista_da_USP_%28cropped%29.jpg/960px-Esta%C3%A7%C3%A3o_de_Prata_-_1%2C_Acervo_do_Museu_Paulista_da_USP_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_de_Prata_-_1,_Acervo_do_Museu_Paulista_da_USP_(cropped).jpg",
+      "title": "Estação de Prata - 1, Acervo do Museu Paulista da USP (cropped).jpg",
+      "author": "José Rosael/Hélio Nobre/Museu Paulista da USP",
+      "license": "Public domain",
+      "license_url": null
+     }
     },
     {
      "title": "Formação territorial-administrativa",
@@ -758,13 +766,29 @@
      "title": "Clima",
      "level": 3,
      "text": "O clima do município é do tipo Cwb na classificação climática de Köppen.[carece de fontes]? Apresenta verões quentes e chuvosos e invernos secos e frios. A temperatura média anual é de 19,3 °C, sendo 23,8 °C a média das temperaturas máximas e 14,7 °C a das mínimas. Janeiro, fevereiro, março e dezembro são os meses mais chuvosos, e maio, junho, julho e agosto os mais secos. Outono e primavera são estações de transição.",
-     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Clima"
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Clima",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/%C3%81guas_da_Prata._-_panoramio_%281%29.jpg/960px-%C3%81guas_da_Prata._-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:%C3%81guas_da_Prata._-_panoramio_(1).jpg",
+      "title": "Águas da Prata. - panoramio (1).jpg",
+      "author": "joao batista Shimoto",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
     },
     {
      "title": "Topografia",
      "level": 3,
      "text": "Em sua topografia conta com dois picos: O Mirante da Lajinha tem em seu topo várias torres de retransmissores de televisão, bem como atendimento de suporte da Cesp, Telesp, Polícia Militar, entre outros O Pico do Gavião é utilizado para a prática de esportes como asa delta e paraglider. A sede do município está situada no sopé da Serra da Mantiqueira, a uma altitude de 840 m.",
-     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Topografia"
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Topografia",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/No_Pico_do_Gavi%C3%A3o_2016-07-03_-_panoramio_%285%29.jpg/960px-No_Pico_do_Gavi%C3%A3o_2016-07-03_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:No_Pico_do_Gavi%C3%A3o_2016-07-03_-_panoramio_(5).jpg",
+      "title": "No Pico do Gavião 2016-07-03 - panoramio (5).jpg",
+      "author": "Isack Ryuji Minowa",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
     },
     {
      "title": "Hidrografia",
@@ -794,7 +818,15 @@
      "title": "Ferrovias",
      "level": 3,
      "text": "A cidade foi servida por ferrovia a partir de 1886 quando foi aberto o Ramal de Caldas da Companhia Mogiana de Estradas de Ferro que tinha Caldas, atual Poços de Caldas, como estação final da linha. A cidade teve a sua origem a partir da estação ferroviária, que também era conhecida como Raiz da Serra, por ser a última antes de uma subida de serra. Os trens de passageiros regulares circularam até 1976. Pelo ramal, também circularam os trens turísticos interestaduais da antiga Fepasa até 1998 e em 2016 ainda passavam pelo local trens cargueiros com minério de bauxita destinados para a fábrica da Companhia Brasileira de Alumínio.",
-     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Ferrovias"
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Ferrovias",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/%C3%81guas_da_Prata_009.jpg/960px-%C3%81guas_da_Prata_009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:%C3%81guas_da_Prata_009.jpg",
+      "title": "Águas da Prata 009.jpg",
+      "author": "Sturm",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
     },
     {
      "title": "Comunicações",
@@ -1240,8 +1272,7 @@
   },
   {
    "id": "wikisections",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "ibge",
@@ -1260,7 +1291,8 @@
   },
   {
    "id": "osmplaces",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "visit",

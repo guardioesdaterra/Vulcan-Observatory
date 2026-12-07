@@ -5,7 +5,7 @@
  "ibge": 3159209,
  "lat": -22.0289,
  "lon": -46.3311,
- "generated_at": "2026-12-06T19:33:06.898Z",
+ "generated_at": "2026-12-07T06:03:29.315Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:24:05.661Z",
@@ -582,7 +582,7 @@
    "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-07T06:03:29.315Z",
    "items": [
     {
      "title": "História",
@@ -769,41 +769,48 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikisections",
@@ -811,7 +818,8 @@
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
@@ -825,19 +833,23 @@
   },
   {
    "id": "osmplaces",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

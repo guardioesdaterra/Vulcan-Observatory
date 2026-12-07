@@ -5,7 +5,7 @@
  "ibge": 3102605,
  "lat": -22.0711,
  "lon": -46.5703,
- "generated_at": "2026-12-06T19:30:11.866Z",
+ "generated_at": "2026-12-07T06:03:21.558Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:24:05.661Z",
@@ -705,7 +705,7 @@
    "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-07T06:03:21.558Z",
    "items": [
     {
      "title": "História",
@@ -723,13 +723,29 @@
      "title": "Geografia",
      "level": 2,
      "text": "O município de Andradas está situado no sul do Estado de Minas Gerais, integrando a mesorregião Sul/Sudoeste de Minas e a microrregião de Poços de Caldas. A cidade de Andradas está a uma altitude de 920m e tem sua posição marcada pelas coordenadas geográficas 22º04'05\" de latitude Sul e 46º34'04\" de longitude Oeste, no ponto situado na Igreja Matriz. Os municípios limítrofes são Poços de Caldas a noroeste e norte; Caldas a nordeste; Ibitiúra de Minas e Santa Rita de Caldas a leste; Ouro Fino a sudeste; Jacutinga e Albertina a sul; e os paulistas Santo Antônio do Jardim a sudoeste; e Espírito Santo do Pinhal, São João da Boa Vista e Águas da Prata a oeste.",
-     "url": "https://pt.wikipedia.org/wiki/Andradas#Geografia"
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Geografia",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/AndradasvistadoPanorama.JPG/960px-AndradasvistadoPanorama.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:AndradasvistadoPanorama.JPG",
+      "title": "AndradasvistadoPanorama.JPG",
+      "author": "Alexandre Pastre Gonçalves",
+      "license": "Public domain",
+      "license_url": null
+     }
     },
     {
      "title": "Relevo",
      "level": 3,
      "text": "São encontradas três tipos de relevo: o primeira na porção norte, situada entre a Serra do Caracol e o limite norte do município onde predominam planaltos, com altitude entre 1 350 e 1 500 m; o segundo compreende toda a porção central do município, limitada ao norte pelas Serras do Caracol, ao sul pela do Bebedouro e a sudeste, pela Serra do Pau d'Alho, corresponde a um relevo de colinas. Os topos são planos e ligeiramente inclinados e sua altitude situa-se entre 900 e 970 m, aproximadamente; o terceira parte compreende as áreas serranas. Ao norte da cidade, localiza-se a Serra do Caracol, que se prolonga para oeste através da Serra do Gavião.",
-     "url": "https://pt.wikipedia.org/wiki/Andradas#Relevo"
+     "url": "https://pt.wikipedia.org/wiki/Andradas#Relevo",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Serradocaracol.jpg/960px-Serradocaracol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Serradocaracol.jpg",
+      "title": "Serradocaracol.jpg",
+      "author": "Alexandrepastre",
+      "license": "Public domain",
+      "license_url": null
+     }
     },
     {
      "title": "Vegetação",
@@ -1159,41 +1175,48 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikisections",
@@ -1201,7 +1224,8 @@
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
@@ -1215,19 +1239,23 @@
   },
   {
    "id": "osmplaces",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

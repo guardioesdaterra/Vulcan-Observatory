@@ -5,7 +5,7 @@
  "ibge": 3549102,
  "lat": -21.9697,
  "lon": -46.7939,
- "generated_at": "2026-12-06T19:31:21.697Z",
+ "generated_at": "2026-12-07T06:03:30.972Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:24:05.661Z",
@@ -829,7 +829,7 @@
    "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-07T06:03:30.972Z",
    "items": [
     {
      "title": "História",
@@ -871,7 +871,15 @@
      "title": "Topografia",
      "level": 3,
      "text": "A cidade ocupa as primeiras colinas dessa área, que, se elevam, gradativamente, até o rebordo do também chamado de planalto de Poços de Caldas. As colinas da parte urbana possuem altitudes de 730 metros, em média, e tendo como ponto mais alto o Morro do Mirante, com 1663 metros. Este sítio urbano, acidentado, explica a irregular malha urbana de São João da Boa Vista: algumas ruas, em ladeiras, não retilíneas, sem saídas ou praças parcialmente fechadas (Joaquim José). Tudo isto oferece ao habitante paisagens belíssimas, mesmo estando em meio aos edifícios.",
-     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Topografia"
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista#Topografia",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Topografia_sao_joao_da_boa_vista.jpg/960px-Topografia_sao_joao_da_boa_vista.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Topografia_sao_joao_da_boa_vista.jpg",
+      "title": "Topografia sao joao da boa vista.jpg",
+      "author": "Leonardo Beraldo",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
     },
     {
      "title": "Clima",
@@ -1111,41 +1119,48 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikisections",
@@ -1153,7 +1168,8 @@
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
@@ -1167,19 +1183,23 @@
   },
   {
    "id": "osmplaces",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

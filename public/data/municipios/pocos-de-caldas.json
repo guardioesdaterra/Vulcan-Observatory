@@ -5,7 +5,7 @@
  "ibge": 3151800,
  "lat": -21.7878,
  "lon": -46.5619,
- "generated_at": "2026-12-06T19:31:42.450Z",
+ "generated_at": "2026-12-07T06:03:17.127Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-06T19:24:05.661Z",
@@ -1648,13 +1648,21 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-06T19:24:05.661Z",
+   "fetched_at": "2026-12-07T06:03:17.127Z",
    "items": [
     {
      "title": "História",
      "level": 2,
      "text": "A região onde hoje está o município de Poços de Caldas era originalmente habitada pelos indígenas cataguases. O primeiro registro mencionando a região é datado de 1765, quando lá alcançaram Manuel Velho e Pedro Franco Quaresma, conforme foi relatado pelo sargento Jerônimo Dias Ribeiro ao então Governador da Capitania de São Paulo, o Morgado de Mateus. Na década de 1780, uma carta do Capitão João de Almeida da Fonseca para o então governador da Capitania de Minas Gerais, Luís da Cunha Meneses, relata a descoberta de águas termais na região, com cheiro de ovo podre, mas com propriedades terapêuticas para tratar doenças de pele.",
-     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Hist%C3%B3ria"
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Hist%C3%B3ria",
+     "photo": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Po%C3%A7os_de_Caldas%2C_1870_%28Marc_Ferrez%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "page": "https://commons.wikimedia.org/wiki/File:Po%C3%A7os_de_Caldas,_1870_(Marc_Ferrez).jpg",
+      "title": "Poços de Caldas, 1870 (Marc Ferrez).jpg",
+      "author": "Marc Ferrez",
+      "license": "Public domain",
+      "license_url": null
+     }
     },
     {
      "title": "Bandeira",
@@ -1666,7 +1674,15 @@
      "title": "Geografia",
      "level": 2,
      "text": "Sua população em julho de 2017 foi estimada em 166 085 habitantes. O município fica situado em uma região vulcânica já extinta, no sopé da Serra de São Domingos. Os municípios limítrofes são os mineiros Botelhos e Bandeira do Sul a nordeste, Campestre a leste, Caldas a sudeste e Andradas a sul e os paulistas Águas da Prata a sudoeste, São Sebastião da Grama e Divinolândia a oeste e Caconde a norte. O município localiza-se numa área de transição entre dois biomas: o Cerrado e a Mata Atlântica, entretanto, predomina o bioma Mata Atlântica.[carece de fontes]?",
-     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Geografia"
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Geografia",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Neblina_cobre_o_Portal_de_Po%C3%A7os_de_Caldas._-_panoramio.jpg/960px-Neblina_cobre_o_Portal_de_Po%C3%A7os_de_Caldas._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Neblina_cobre_o_Portal_de_Po%C3%A7os_de_Caldas._-_panoramio.jpg",
+      "title": "Neblina cobre o Portal de Poços de Caldas. - panoramio.jpg",
+      "author": "joao batista Shimoto",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
     },
     {
      "title": "Relevo",
@@ -1678,7 +1694,15 @@
      "title": "Clima",
      "level": 3,
      "text": "Poços de Caldas apresenta um clima temperado oceânico (Cfb), com temperatura média anual de 17 °C. O verão é morno, com precipitação, e o inverno é fresco, com pouca precipitação. Ao longo do ano, normalmente, a temperatura mínima nos meses mais frios é de 6 °C e a temperatura máxima nos meses mais quentes é de 25 °C e raramente são inferiores a 1 °C ou superiores a 29 °C.",
-     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Clima"
+     "url": "https://pt.wikipedia.org/wiki/Po%C3%A7os_de_Caldas#Clima",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Neblina_cobre_o_Portal_de_Po%C3%A7os_de_Caldas._-_panoramio.jpg/960px-Neblina_cobre_o_Portal_de_Po%C3%A7os_de_Caldas._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Neblina_cobre_o_Portal_de_Po%C3%A7os_de_Caldas._-_panoramio.jpg",
+      "title": "Neblina cobre o Portal de Poços de Caldas. - panoramio.jpg",
+      "author": "joao batista Shimoto",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
     },
     {
      "title": "Aéreo",
@@ -2807,39 +2831,48 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikisections",
@@ -2847,7 +2880,8 @@
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
@@ -2861,19 +2895,23 @@
   },
   {
    "id": "osmplaces",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }

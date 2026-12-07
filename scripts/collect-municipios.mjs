@@ -250,6 +250,25 @@ async function wikisections(c) {
     items.push({ title, level, text, url: `${page.fullurl}#${encodeURIComponent(title.replace(/ /g, '_'))}` })
   }
   if (!items.length) throw new Error('wikipedia sections: none usable')
+  // One freely licensed image per section when the section embeds one (Commons file, with author and licence from Commons).
+  try {
+    const sec = await get(`https://pt.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(page.title)}&prop=sections&format=json&formatversion=2`)
+    const idx = new Map((sec.parse?.sections ?? []).map((x) => [x.line.replace(/<[^>]+>/g, '').trim(), x.index]))
+    for (const it of items.slice(0, 12)) {
+      const i = idx.get(it.title); if (!i) continue
+      const pr = await get(`https://pt.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(page.title)}&section=${i}&prop=images&format=json&formatversion=2`).catch(() => null)
+      const files = (pr?.parse?.images ?? []).filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !/^(Flag|Bandeira|Brasão|Brasao|Coat|Commons|Wiki|Question|Ambox|Symbol|Padlock|Icon|Ícone)/i.test(f)).slice(0, 3)
+      if (!files.length) continue
+      const ij = await get(`https://commons.wikimedia.org/w/api.php?action=query&titles=${files.map((f) => encodeURIComponent('File:' + f)).join('|')}&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=640&format=json&formatversion=2`).catch(() => null)
+      for (const pg of ij?.query?.pages ?? []) {
+        const ii = pg.imageinfo?.[0], m = ii?.extmetadata
+        const lic = strip(m?.LicenseShortName?.value ?? ''), au = strip(m?.Artist?.value ?? '')
+        if (!ii || !/^image\/(jpeg|png|webp)/.test(ii.mime) || !au || !/^(CC BY|CC0|Public domain|PD)/i.test(lic)) continue
+        it.photo = { url: ii.thumburl || ii.url, page: ii.descriptionurl, title: pg.title.replace(/^File:/, ''), author: au, license: lic, license_url: m?.LicenseUrl?.value ?? null }
+        break
+      }
+    }
+  } catch (e) { console.error(`wikisections photos ${c.slug}: ${e.message}`) }
   return { items: items.slice(0, 12), article: page.title, url: page.fullurl, license: 'CC BY-SA 4.0', license_url: 'https://creativecommons.org/licenses/by-sa/4.0/', note: 'Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link).' }
 }
 // Where to look for places to visit and stay. Only links out: nothing is copied from commercial sites (no reviews, photos or descriptions).
