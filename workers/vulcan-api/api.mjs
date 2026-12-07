@@ -155,9 +155,11 @@ async function route(req, env) {
   if (path === '/api/ingest/municipios' || path.startsWith('/api/municipios')) { const r = await handleMunicipios(req, env, url, path); if (r) return r; }
   if (mutating && !originOk(req, env)) return err(403, 'bad_origin');
 
+  // Public client config (Google client id is a public identifier). Both key spellings are
+  // returned: the Nuxt front reads clientId, the standalone admin app reads googleClientId.
   if (path === '/api/auth/config' && m === 'GET') {
     if (!env.GOOGLE_CLIENT_ID) return err(503, 'not_configured');
-    return json({ clientId: env.GOOGLE_CLIENT_ID });
+    return json({ clientId: env.GOOGLE_CLIENT_ID, googleClientId: env.GOOGLE_CLIENT_ID }, 200, { 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*' });
   }
 
   if (path === '/api/auth/session' && m === 'POST') {
@@ -186,8 +188,6 @@ async function route(req, env) {
   if (path === '/api/hero' && m === 'GET') return heroPublic(env);
   if (path === '/api/layouts' && m === 'GET') return layoutsPublic(layoutCtx(req, env, path, m, url, null));
   if (path === '/api/contribute/config' && m === 'GET') return json({ siteKey: env.TURNSTILE_SITE_KEY || '', ready: !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET && sbReady(env)) }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
-  // Public client config for external fronts (e.g. the standalone admin app): Google client id is a public identifier.
-  if (path === '/api/auth/config' && m === 'GET') return json({ googleClientId: env.GOOGLE_CLIENT_ID || '' }, 200, { 'cache-control': 'public, max-age=300', 'access-control-allow-origin': '*' });
   if (path === '/api/contribute' && m === 'POST') return contribute(req, env);
   if (path === '/api/place' || path === '/api/suggest') { const r = await suggestPublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, placeAudit }); if (r) return r; }
   if (path === '/api/posts' && m === 'GET') return postsPublic({ env, json, err, sbReady, sbAll });

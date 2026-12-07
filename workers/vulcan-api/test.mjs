@@ -18,7 +18,7 @@ const O = 'https://site.test';
 const call = (path, method = 'GET', body, cookie, origin = O) => handleApi(new Request(O + path, { method, headers: { origin, 'content-type': 'application/json', ...(cookie ? { cookie } : {}) }, body: body ? JSON.stringify(body) : undefined }), env);
 let fails = 0; const t = (n, c) => { console.log(c ? 'PASS' : 'FAIL', n); if (!c) fails++; };
 async function login(email) { const r = await call('/api/auth/session', 'POST', { credential: await mk({ email }) }); const c = r.headers.get('set-cookie'); return { r, cookie: c && c.split(';')[0] }; }
-t('config returns client id', (await (await call('/api/auth/config')).json()).clientId === env.GOOGLE_CLIENT_ID);
+{ const cfg = await (await call('/api/auth/config')).json(); t('config returns client id (both spellings)', cfg.clientId === env.GOOGLE_CLIENT_ID && cfg.googleClientId === env.GOOGLE_CLIENT_ID); }
 const saved = env.GOOGLE_CLIENT_ID; delete env.GOOGLE_CLIENT_ID; t('config 503 when unset', (await call('/api/auth/config')).status === 503); env.GOOGLE_CLIENT_ID = saved;
 const wrong = await crypto.subtle.generateKey({ name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' }, true, ['sign']);
 t('forged signature rejected', (await call('/api/auth/session', 'POST', { credential: await mk({ email: 'boss@example.org' }, { key: wrong.privateKey }) })).status === 401);
