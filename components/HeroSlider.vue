@@ -1,5 +1,5 @@
 <template>
-  <div class="hs" role="region" aria-roledescription="carousel" :aria-label="t('Destaques da Região')" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false" @touchstart.passive="onTs" @touchend.passive="onTe">
+  <div ref="rootEl" class="hs" role="region" aria-roledescription="carousel" :aria-label="t('Destaques da Região')" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false" @touchstart.passive="onTs" @touchend.passive="onTe">
     <div class="hs-bg" :class="{ reelmode: isReel }" aria-hidden="true">
       <template v-if="isReel"><i v-for="(f, k) in sils" :key="k" class="hs-sil" :class="'s' + k" :style="{ '-webkit-mask-image': `url(${baseURL}/fauna/${f}.svg)`, 'mask-image': `url(${baseURL}/fauna/${f}.svg)` }" /></template>
       <img v-for="(s, i) in (isReel ? [] : slides)" :key="s.id" :src="bgSrc(s)" alt="" :class="{ on: i === cur }" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" width="1800" height="1200" />
@@ -51,6 +51,7 @@ const sils = ['plant-grass', 'puma', 'plant-tree', 'sagui', 'libelula', 'plant-l
 const reelSrc = (u: string) => u.startsWith('/videos/') ? baseURL + u : (u.startsWith('/media/') && location.pathname.startsWith('/Vulcan-Observatory/') ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '') + u
 // A reel at /videos/name.mp4 uses /videos/name.jpg as its poster when present; otherwise the slide image.
 const reelPoster = (s: HeroSlide) => (s.reel?.startsWith('/videos/') && /\.mp4$/.test(s.reel) ? baseURL + s.reel.replace(/\.mp4$/, '.jpg') : bgSrc(s))
+const rootEl = ref<HTMLElement>(), heroOn = useOnScreen(rootEl, '0px')
 const cur = ref(0), hold = ref(false), paused = ref(false), auto = ref(false)
 const isReel = computed(() => !!(props.slides[cur.value]?.layout === 'reel' && props.slides[cur.value]?.reel))
 const go = (i: number) => { const n = props.slides.length; cur.value = ((i % n) + n) % n }
@@ -60,7 +61,7 @@ const onTe = (e: TouchEvent) => { const dx = (e.changedTouches[0]?.clientX ?? x0
 onMounted(() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   auto.value = true
-  timer = setInterval(() => { if (!hold.value && !paused.value && !document.hidden) go(cur.value + 1) }, 7000)
+  timer = setInterval(() => { if (heroOn.value && !hold.value && !paused.value && !document.hidden) go(cur.value + 1) }, 7000)
 })
 onBeforeUnmount(() => timer && clearInterval(timer))
 </script>

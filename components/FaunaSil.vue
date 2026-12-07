@@ -1,5 +1,5 @@
 <template>
-  <span ref="root" class="fs" :class="[{ open, big, frog }]" :style="{ '--hd': hopDelay, '--o': off + 'vw', '--sz': sz }">
+  <span ref="root" class="fs" :class="[{ open, big, frog, vis }]" :style="{ '--hd': hopDelay, '--o': off + 'vw', '--sz': sz }">
     <button ref="btn" type="button" class="fs-b" :aria-label="label" :aria-expanded="open" :aria-controls="uid" aria-haspopup="dialog" @click.stop="toggle">
       <span class="fs-i" :style="mask" aria-hidden="true" />
     </button>
@@ -72,14 +72,12 @@ function key(e: KeyboardEvent) { if (open.value && e.key === 'Escape') close(tru
 function re() { if (open.value) place() }
 watch(fz, () => nextTick(re))
 watch(locale, () => nextTick(re))
-onMounted(() => {
-  document.addEventListener('click', outside); document.addEventListener('keydown', key)
-  window.addEventListener('scroll', re, { passive: true, capture: true }); window.addEventListener('resize', re)
-})
-onBeforeUnmount(() => {
-  document.removeEventListener('click', outside); document.removeEventListener('keydown', key)
-  window.removeEventListener('scroll', re, { capture: true } as any); window.removeEventListener('resize', re)
-})
+// Global listeners exist only while the card is open (31 silhouettes used to keep 4 each on window/document at all times).
+const vis = useOnScreen(root)
+const on = computed(() => open.value)
+const ev = (t: string, f: any, o?: any) => watch(on, (v, _p, clean) => { if (!v) return; document.addEventListener(t, f, o); clean(() => document.removeEventListener(t, f, o)) })
+ev('click', outside); ev('keydown', key)
+watch(on, (v, _p, clean) => { if (!v) return; window.addEventListener('scroll', re, { passive: true, capture: true }); window.addEventListener('resize', re, { passive: true }); clean(() => { window.removeEventListener('scroll', re, { capture: true } as any); window.removeEventListener('resize', re) }) })
 </script>
 
 <style scoped>
@@ -101,7 +99,8 @@ onBeforeUnmount(() => {
 .fs-x:hover, .fs-x:focus-visible { background:var(--acc); color:#0e0e0c; outline:none }
 @media (max-width:640px) { .fs-c { grid-template-columns:1fr; gap:.7rem; padding:14px 16px } .fs-side { display:grid; grid-template-columns:auto 1fr; column-gap:.8rem; align-items:center } .fs-side > * { grid-column:2 } .fs-pic { grid-column:1; grid-row:1 / span 3; width:64px } .fs-side :deep(.fz) { grid-column:1 / -1 } }
 /* Frogs hop in place: crouch, spring up stretched, land squashed, settle, then rest. Transform only, always back to the same spot. */
-.fs.frog .fs-i { transform-origin:50% 100%; animation:fs-hop 5s cubic-bezier(.3,.1,.3,1) var(--hd, 0s) infinite; will-change:transform }
+.fs.frog .fs-i { transform-origin:50% 100%; animation:fs-hop 5s cubic-bezier(.3,.1,.3,1) var(--hd, 0s) infinite; animation-play-state:paused }
+.fs.frog.vis .fs-i { animation-play-state:running; will-change:transform }
 .fs.frog.open .fs-i, .fs.frog .fs-b:hover .fs-i { animation:none; transform:none }
 @keyframes fs-hop {
   0%, 62%, 100% { transform:translateY(0) scale(1, 1) }

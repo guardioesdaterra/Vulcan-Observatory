@@ -146,3 +146,6 @@ footer.foot a:hover { color:var(--acc); border-color:var(--acc) }
 footer.foot .fdata { margin-top:clamp(20px,4vh,40px); padding:1.4rem 0 0; border-top:1px solid var(--dk-hair) }
 footer.foot .fdata p { color:var(--dk-mut); font-size:14px; font-weight:400 }
 html.cur-foot .cur { mix-blend-mode:difference; color:inherit } html.cur-foot .cur-dot { background:currentColor } html.cur-foot .cur-ring { border-color:currentColor }
+
+/* home perf: long below-the-fold sections skip style/layout/paint until they near the viewport (size is remembered once seen) */
+main.home > #biblioteca, main.home > #cidades, main.home > #news, main.home > #diretorio, main.home > #ciencia, main.home > #historia, main.home > #canais { content-visibility:auto; contain-intrinsic-size:auto 1600px }

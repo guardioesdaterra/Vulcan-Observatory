@@ -6,7 +6,7 @@
   </div>
   <div v-if="bubble" class="bgv-rail" aria-hidden="true">
     <div class="bgv-bub" :class="['sh-' + shape, side]" :style="{ '--bd': (idx % 5) * -3 + 'rem' }">
-      <canvas ref="cv" width="560" height="560" />
+      <canvas ref="cv" width="420" height="420" />
     </div>
   </div>
 </template>
@@ -107,7 +107,7 @@ onMounted(() => {
   const c = (navigator as any).connection
   if (c?.saveData) return
   io = new IntersectionObserver(async (es) => {
-    const on = es[0]?.isIntersecting
+    const on = es[es.length - 1]?.isIntersecting
     inView = !!on
     if (on && !enabled.value && !vid.value) { await waitGate(); if (!inView || enabled.value) return; enabled.value = true; await nextTick(); const v = vid.value as HTMLVideoElement | null; if (v) { v.src = clipUrl(props.bg); v.muted = true; register(props.bg, v) } }
     const v = vid.value
@@ -116,9 +116,14 @@ onMounted(() => {
     kick()
   }, { rootMargin: '25% 0px' })
   io.observe(box.value!)
-  // visibility ratio decides which clip owns the sound
-  io2 = new IntersectionObserver((es) => report(props.bg, es[0]?.intersectionRatio ?? 0), { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] })
-  io2.observe(box.value!)
+  // The visibility ratio decides which clip owns the sound, so the fine-grained observer only runs while sound is on
+  // (before: 11 thresholds on every clip, each crossing rebuilt the shared ratios object and woke every clip's watcher).
+  watch(soundOn, (v) => {
+    io2?.disconnect(); io2 = undefined
+    if (!v) return
+    io2 = new IntersectionObserver((es) => report(props.bg, es[es.length - 1]?.intersectionRatio ?? 0), { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] })
+    io2.observe(box.value!)
+  }, { immediate: true })
 })
 onBeforeUnmount(() => { cancelAnimationFrame(raf); io?.disconnect(); io2?.disconnect(); forget(props.bg); vid.value?.pause() })
 </script>
