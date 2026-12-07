@@ -5,6 +5,7 @@ import { handlePublic as suggestPublic, handleAdmin as suggestAdmin } from './su
 import { postsPublic, postsAdmin } from './posts.mjs';
 import { likesPublic } from './likes.mjs';
 import { coveragePublic, coverageAdmin } from './coverage.mjs';
+import { leitorPublic, leitorAdmin } from './leitor.mjs';
 import { eventsPublic, eventsAdmin } from './events.mjs';
 import { questionsPublic, questionsAdmin } from './questions.mjs';
 import { peoplePublic, peopleSession, peopleAdmin } from './people.mjs';
@@ -197,6 +198,7 @@ async function route(req, env) {
   if (path === '/api/events' || path.startsWith('/api/events/')) { const r = await eventsPublic({ req, env, path, m, url, json, err, sbReady, sb, sbJson }); if (r) return r; }
   if (path === '/api/questions') { const r = await questionsPublic({ req, env, path, m, url, json, err, sbReady, sbJson }); if (r) return r; }
   if (path === '/api/coverage' || path === '/api/coverage/config') { const r = await coveragePublic({ req, env, path, m, url, json, err, sbReady, sb, sbJson, readJson, turnstileOk }); if (r) return r; }
+  if (path === '/api/leitor' || path === '/api/leitor/config') { const r = await leitorPublic({ req, env, path, m, url, json, err, sbReady, sb, sbJson, readJson, turnstileOk }); if (r) return r; }
   if (path.startsWith('/api/likes/')) { const r = await likesPublic({ req, env, path, m, url, json, err, sbReady, sb, readJson }); if (r) return r; }
   if (path === '/api/posts' && m === 'GET') return postsPublic({ env, json, err, sbReady, sbAll });
   { const r = await peoplePublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, sbAll, me: async () => { const s = await readSession(req, env).catch(() => null); if (!s) return null; const ro = await roleOf(env, s.email); return { email: s.email, isAdmin: !!ro.isAdmin }; } }); if (r) return r; }
@@ -459,6 +461,7 @@ async function adminPlaces(req, env, path, m, url, actor) {
   if (path === '/api/admin/questions') return questionsAdmin({ req, env, path, m, url, actor, json, err, readJson, sbJson, sbReady, placeAudit });
   if (path === '/api/admin/events') return eventsAdmin({ req, env, path, m, url, actor, json, err, readJson, sbJson, sbReady, placeAudit });
   if (path.startsWith('/api/admin/coverage')) return coverageAdmin({ req, env, path, m, url, actor, json, err, readJson, sb, sbJson, sbReady, placeAudit });
+  if (path.startsWith('/api/admin/leitor')) return leitorAdmin({ req, env, path, m, url, actor, json, err, readJson, sb, sbJson, sbReady, placeAudit });
   if (path.startsWith('/api/admin/posts')) return postsAdmin({ url, req, env, path, m, actor, json, err, readJson, sbJson, sbReady, placeAudit });
   { const r = await peopleAdmin({ req, env, path, m, url, actor, json, err, readJson, sb, sbJson, sbReady }); if (r) return r; }
   if (path.startsWith('/api/admin/hero')) return adminHero(req, env, path, m, actor);
