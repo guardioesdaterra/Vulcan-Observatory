@@ -21,8 +21,8 @@ export function normalizeShowcase(person: any, settings?: unknown): Showcase {
   return { default_area: person?.default_area ? String(person.default_area) : undefined, areas }
 }
 // Visual key (CSS data-th) for a theme. "padrao" cycles through flat colour blocks so neighbouring areas differ.
-const CYCLE = ['brut', 'lime', 'paper', 'ink']
-const VIS: Record<string, string> = { 'neo-brutal': 'brut', editorial: 'paper', velvet: 'ink', neon: 'lime', terra: 'terra' }
+const CYCLE = ['paper', 'sand', 'ink', 'bone']
+const VIS: Record<string, string> = { 'neo-brutal': 'paper', editorial: 'sand', velvet: 'ink', neon: 'bone', terra: 'umber' }
 export function themeFor(sc: Showcase, area: string, i: number): string {
   const t = sc.areas?.[area]?.theme
   return t && t !== 'padrao' ? VIS[t]! : CYCLE[i % CYCLE.length]!

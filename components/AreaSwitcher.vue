@@ -47,11 +47,11 @@ function projectsFor(area: string): Pj[] {
 
 <style scoped>
 .sw { --sw-ink: var(--ink); display: grid; gap: 1.4rem }
-[data-th="brut"] { --bg: #ff5a1f; --fg: #0b0b0b } [data-th="ink"] { --bg: #101010; --fg: #f4efe6 } [data-th="paper"] { --bg: #f4efe6; --fg: #0b0b0b } [data-th="lime"] { --bg: #d7ff3a; --fg: #0b0b0b } [data-th="terra"] { --bg: #c8643a; --fg: #0b0b0b }
+[data-th="paper"] { --bg: #f4efe6; --fg: #14120f } [data-th="sand"] { --bg: #e6dfd0; --fg: #14120f } [data-th="bone"] { --bg: #d8d0bf; --fg: #14120f } [data-th="ink"] { --bg: #14120f; --fg: #f4efe6 } [data-th="umber"] { --bg: #2e2820; --fg: #f4efe6 }
 .sw-tabs { display: flex; flex-wrap: wrap; gap: .7rem .6rem; padding: 0 6px 6px 0 }
 .sw-tab { min-height: 44px; padding: 0 1.1rem; font: 700 12px/1 var(--mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; background: var(--bg); color: var(--fg); border: 2.5px solid var(--sw-ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--sw-ink); cursor: pointer; transition: transform .12s, box-shadow .12s }
 .sw-tab:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--sw-ink) }
-.sw-tab.on { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--sw-ink); outline: 0 } .sw-tab:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px }
+.sw-tab.on { background: var(--fg); color: var(--bg); transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--sw-ink); outline: 0 } .sw-tab:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px }
 .sw-panel { background: var(--bg); color: var(--fg); border: 2.5px solid var(--sw-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--sw-ink); padding: 1.3rem 1.3rem 1.2rem; margin: 0 6px 6px 0; display: grid; gap: 1rem; min-width: 0 }
 .sw-ph h3 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: .95; font-weight: 400; margin: 0 } .sw-hl { margin: .6rem 0 0; font-size: 1.05rem; line-height: 1.45; font-weight: 500; max-width: 52ch }
 .sw-en { list-style: none; margin: 0; padding: 0; display: grid } .sw-en li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 2px solid currentColor }

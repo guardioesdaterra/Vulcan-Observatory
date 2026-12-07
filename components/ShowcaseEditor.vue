@@ -31,7 +31,7 @@ const { t } = useLocale()
 const open = ref(false), busy = ref(false), msg = ref(''), cur = ref(''), defaultArea = ref('')
 const draft = reactive<Record<string, AreaShow>>({})
 const order = ref<string[]>([])
-const VIS: Record<string, string> = { padrao: 'paper', 'neo-brutal': 'brut', editorial: 'paper', velvet: 'ink', neon: 'lime', terra: 'terra' }
+const VIS: Record<string, string> = { padrao: 'paper', 'neo-brutal': 'paper', editorial: 'sand', velvet: 'ink', neon: 'bone', terra: 'umber' }
 const vis = (k: ThemeKey) => VIS[k]
 function init() {
   const s = props.showcase || { areas: {} }
@@ -70,5 +70,5 @@ async function save() {
 .se-th { display: flex; flex-wrap: wrap; gap: .6rem }
 .se-sw { min-height: 44px; padding: 0 1rem; border: 2.5px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); font: 700 12px/1 var(--mono, monospace); text-transform: uppercase; letter-spacing: .08em; cursor: pointer }
 .se-sw.on { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); outline: 3px solid var(--acc); outline-offset: 2px }
-[data-th="brut"] { background: #ff5a1f; color: #0b0b0b } [data-th="ink"] { background: #101010; color: #f4efe6 } [data-th="paper"] { background: #f4efe6; color: #0b0b0b } [data-th="lime"] { background: #d7ff3a; color: #0b0b0b } [data-th="terra"] { background: #c8643a; color: #0b0b0b }
+[data-th="paper"] { background: #f4efe6; color: #14120f } [data-th="sand"] { background: #e6dfd0; color: #14120f } [data-th="bone"] { background: #d8d0bf; color: #14120f } [data-th="ink"] { background: #14120f; color: #f4efe6 } [data-th="umber"] { background: #2e2820; color: #f4efe6 }
 </style>
