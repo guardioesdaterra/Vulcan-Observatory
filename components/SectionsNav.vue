@@ -28,8 +28,8 @@
         </button>
       </div>
       <div v-for="g in groups" :key="g.g" class="sn-g">
-        <p class="sn-gh mono">{{ t(g.g) }}</p>
-        <div class="sn-gi">
+        <button type="button" class="sn-gh sn-gb mono" :aria-expanded="isOpen(g)" @click="forced.set(g.g, !isOpen(g))">{{ t(g.g) }}<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+        <div v-show="isOpen(g)" class="sn-gi">
           <NuxtLink v-for="it in g.items" :key="it.id" :to="{ hash: '#' + it.id }" class="sn-i mono" :class="{ on: active === it.id, sub: it.sub }" :title="t(it.l)" :aria-label="t(it.l)" :aria-current="active === it.id ? 'location' : undefined" @click="go($event, it.id)">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="it.icon" /></svg>
             <span>{{ t(it.l) }}</span>
@@ -55,6 +55,8 @@ const groups = computed(() => {
   const p = present.value
   return all.map((g) => ({ ...g, items: g.items.filter((i) => p.has(i.id)) })).filter((g) => g.items.length)
 })
+const forced = reactive(new Map<string, boolean>())
+const isOpen = (g: { g: string; items: { id: string }[] }) => (forced.has(g.g) ? !!forced.get(g.g) : g.items.some((i) => i.id === active.value) || (!active.value && groups.value[0] === g))
 const flat = computed(() => groups.value.flatMap((g) => g.items))
 const cur = computed(() => flat.value.find((i) => i.id === active.value) ?? flat.value[0] ?? { id: '', l: 'Seções', icon: 'M4 7h16M4 12h10M4 17h16' })
 const nuxt = useNuxtApp() as any
@@ -127,7 +129,8 @@ onMounted(() => { setTimeout(() => { scan(); measure() }, 1500); setTimeout(() =
 .sn-sh { position:sticky; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.55rem .4rem .5rem .8rem; margin:0 -.7rem; background:color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) }
 .sn-sh b { font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; font-weight:500 }
 .sn-sheet .sn-i { min-height:46px; font-size:.82rem; color:var(--g-ink); padding:.35rem .8rem }
-.sn-sheet .sn-gh { margin:.7rem 0 .2rem; padding:0 .8rem }
+.sn-sheet .sn-gh { margin:.2rem 0; padding:0 .8rem }
+.sn-gb { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:46px; background:none; border:0; border-bottom:1px solid var(--g-br, var(--hair)); color:inherit; font-family:inherit; cursor:pointer; text-align:left } .sn-gb svg { transition:transform .25s } .sn-gb[aria-expanded=true] svg { transform:rotate(180deg) } .sn-gb:focus-visible { outline:2px solid var(--acc); outline-offset:-2px }
 .sn-sheet.compact .sn-gi { display:grid; grid-template-columns:repeat(auto-fill, minmax(56px, 1fr)); gap:6px; padding:.2rem .4rem }
 .sn-sheet.compact .sn-i { justify-content:center; padding:0; min-height:52px; border-color:var(--g-br) }
 .sn-sheet.compact .sn-i span { display:none }
