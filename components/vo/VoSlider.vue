@@ -2,6 +2,7 @@
 // Large snap slider for project cards: name + area on every slide. Plain CSS scroll-snap, arrows and keyboard, no per-frame JS.
 type Item = { id: string; title: string; area?: string; city?: string; to: any }
 const props = defineProps<{ items: Item[]; label?: string }>()
+const { t } = useLocale()
 const el = ref<HTMLElement | null>(null)
 const step = () => { const c = el.value?.querySelector('li') as HTMLElement | null; return c ? c.offsetWidth + 16 : 320 }
 const go = (d: number) => el.value?.scrollBy({ left: d * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
@@ -20,8 +21,8 @@ const onKey = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') { e.preventDef
       </li>
     </ul>
     <div class="vsl-b">
-      <button type="button" class="vsl-x" :aria-label="'←'" @click="go(-1)">←</button>
-      <button type="button" class="vsl-x" :aria-label="'→'" @click="go(1)">→</button>
+      <button type="button" class="vsl-x" :aria-label="t('Anterior')" @click="go(-1)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="vsl-x" :aria-label="t('Próximo')" @click="go(1)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </section>
 </template>

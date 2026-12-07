@@ -41,7 +41,7 @@
         <line x1="0" y1="0" :x2="scalePx" y2="0" /><line x1="0" y1="-3" x2="0" y2="3" /><line :x1="scalePx" y1="-3" :x2="scalePx" y2="3" />
         <text :x="scalePx / 2" y="-5" text-anchor="middle" class="hm-lbl">{{ scaleKm }} km</text>
       </g>
-      <text :x="W - 8" :y="H - 8" text-anchor="end" class="hm-lbl hm-n">N ↑</text>
+      <text :x="W - 8" :y="H - 8" text-anchor="end" class="hm-lbl hm-n">N</text>
     </svg>
     <figcaption class="mono hm-cap">
       <span v-if="d.springs_official"><i class="hm-dot" /> {{ n(d.springs_official.count) }} {{ t('nascentes (FBDS/IDE-Sisema)') }} · </span>

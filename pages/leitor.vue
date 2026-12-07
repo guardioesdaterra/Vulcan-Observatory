@@ -5,7 +5,7 @@
       <div class="lt-tabs" role="tablist" :aria-label="L('Documento', 'Document')">
         <button v-for="d in docs" :key="d.id" type="button" role="tab" :aria-selected="doc === d.id" class="lt-tab" :class="{ on: doc === d.id }" @click="doc = d.id">{{ d.short }}</button>
       </div>
-      <p class="mono lt-meta">{{ cur.title }} · {{ cur.by }} · {{ fmtDate(cur.date) }} · <a :href="cur.url" target="_blank" rel="noopener">{{ L('Abrir o documento', 'Open the document') }} ↗</a></p>
+      <p class="mono lt-meta">{{ cur.title }} · {{ cur.by }} · {{ fmtDate(cur.date) }} · <a :href="cur.url" target="_blank" rel="noopener" class="ext-ind">{{ L('Abrir o documento', 'Open the document') }}</a></p>
       <div class="lt-filters" role="group" :aria-label="L('Filtrar por situação', 'Filter by status')">
         <button v-for="f in filters" :key="f.id" type="button" class="lt-f" :class="{ on: st === f.id }" :aria-pressed="st === f.id" @click="st = f.id">{{ f.label }} <span class="mono">{{ f.n }}</span></button>
       </div>
@@ -21,11 +21,11 @@
             <p class="lt-claim">{{ c.claim }}</p>
             <p v-if="c.note" class="lt-note">{{ c.note }}</p>
             <p class="lt-how"><b class="mono">{{ L('Como conferir', 'How to check') }}</b><br />{{ c.check }}</p>
-            <p class="lt-lk"><a v-for="(l, i) in c.links" :key="i" :href="l.url" target="_blank" rel="noopener noreferrer" class="btn line sm">{{ l.label }} ↗</a><a :href="docUrl(c)" target="_blank" rel="noopener" class="btn line sm">{{ L('Fonte', 'Source') }}, p. {{ c.page }} ↗</a></p>
+            <p class="lt-lk"><a v-for="(l, i) in c.links" :key="i" :href="l.url" target="_blank" rel="noopener noreferrer" class="btn line sm ext-ind">{{ l.label }}</a><a :href="docUrl(c)" target="_blank" rel="noopener" class="btn line sm ext-ind">{{ L('Fonte', 'Source') }}, p. {{ c.page }}</a></p>
             <div class="lt-rp">
               <b class="mono">{{ L('Resposta da empresa ou do órgão', 'Reply from the company or agency') }}</b>
               <template v-if="c.replies.length">
-                <blockquote v-for="(r, i) in c.replies" :key="i" class="lt-rq"><p>“{{ r.quote }}”</p><p class="mono">{{ r.by }} · {{ fmtDate(r.date) }} · <a :href="r.url" target="_blank" rel="noopener noreferrer">{{ L('fonte', 'source') }} ↗</a></p></blockquote>
+                <blockquote v-for="(r, i) in c.replies" :key="i" class="lt-rq"><p>“{{ r.quote }}”</p><p class="mono">{{ r.by }} · {{ fmtDate(r.date) }} · <a :href="r.url" target="_blank" rel="noopener noreferrer" class="ext-ind">{{ L('fonte', 'source') }}</a></p></blockquote>
               </template>
               <p v-else class="mut lt-none">{{ L('Nenhuma resposta registrada até agora.', 'No reply recorded so far.') }}</p>
             </div>

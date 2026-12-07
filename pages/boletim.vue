@@ -9,7 +9,7 @@
       <NuxtLink to="/conta" class="btn line">{{ ready && cities.length ? L('Mudar cidades', 'Change cities') : L('Escolher cidades', 'Choose cities') }}</NuxtLink>
     </div>
     <p v-if="!ready" class="mono bl-note" role="status">{{ L('Montando o boletim…', 'Building the bulletin…') }}</p>
-    <div v-else-if="!cities.length" class="bl-empty"><p>{{ L('Escolha a cidade onde você mora e as que frequenta para montar o boletim.', 'Choose the city you live in and the ones you visit to build the bulletin.') }}</p><NuxtLink to="/conta" class="btn">{{ L('Entrar e escolher', 'Sign in and choose') }} →</NuxtLink></div>
+    <div v-else-if="!cities.length" class="bl-empty"><p>{{ L('Escolha a cidade onde você mora e as que frequenta para montar o boletim.', 'Choose the city you live in and the ones you visit to build the bulletin.') }}</p><NuxtLink to="/conta" class="btn">{{ L('Entrar e escolher', 'Sign in and choose') }}</NuxtLink></div>
     <template v-else>
       <section v-for="c in blocks" :key="c.slug" class="bl-c" :aria-labelledby="'bl-' + c.slug">
         <h2 :id="'bl-' + c.slug" class="display">{{ cityLabel(c.name) }}<small v-if="c.slug === prefs.home" class="mono">{{ L('onde você mora', 'where you live') }}</small></h2>
@@ -21,7 +21,7 @@
       <section v-if="qs.length" class="bl-c" aria-labelledby="bl-q">
         <h2 id="bl-q" class="display">{{ L('Perguntas enviadas', 'Questions sent') }}</h2>
         <ul class="bl-l"><li v-for="q in qs" :key="q.slug + q.asked_on"><a :href="q.source_url" target="_blank" rel="noopener">{{ locale === 'en' && q.question_en ? q.question_en : q.question_pt }}</a><span class="mono">{{ q.source_label }} · {{ fmt(q.asked_on) }}</span></li></ul>
-        <NuxtLink to="/perguntas" class="btn line">{{ L('Todas as perguntas', 'All questions') }} →</NuxtLink>
+        <NuxtLink to="/perguntas" class="btn line">{{ L('Todas as perguntas', 'All questions') }}</NuxtLink>
       </section>
       <section class="bl-c" aria-labelledby="bl-d">
         <h2 id="bl-d" class="display">{{ L('O que a população pede', 'What the population asks for') }}</h2>
@@ -31,7 +31,7 @@
       <section v-if="issue" class="bl-c" aria-labelledby="bl-j">
         <h2 id="bl-j" class="display">{{ L('Jornal do Vulcão', 'Volcano Journal') }}</h2>
         <p class="bl-p">{{ issue.label }}</p>
-        <a class="btn" :href="base + 'jornal/' + issue.file" target="_blank" rel="noopener">{{ L('Ler o PDF', 'Read the PDF') }} →</a>
+        <a class="btn" :href="base + 'jornal/' + issue.file" target="_blank" rel="noopener">{{ L('Ler o PDF', 'Read the PDF') }}</a>
       </section>
     </template>
   </main>

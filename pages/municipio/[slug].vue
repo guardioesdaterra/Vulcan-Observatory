@@ -4,7 +4,7 @@
     <div class="fs-row fs-pg fs-r"><FaunaSil id="libelula" /></div>
     <div class="mp-cap" :class="{ on: stuck }" aria-hidden="true" />
     <nav ref="navEl" class="mp-nav" :aria-label="t('Seções desta cidade')">
-      <NuxtLink to="/explorar#xp-municipios" class="mono mp-back">← {{ t('Por município') }}</NuxtLink>
+      <NuxtLink to="/explorar#xp-municipios" class="mono mp-back">{{ t('Por município') }}</NuxtLink>
       <a v-for="s in sections" :key="s.id" :href="'#' + s.id" class="mono" :class="{ on: active === s.id }" :aria-current="active === s.id ? 'location' : undefined" @click.prevent="go(s.id)">{{ t(s.l) }}</a>
     </nav>
 

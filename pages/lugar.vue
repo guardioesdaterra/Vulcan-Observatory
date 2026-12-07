@@ -1,6 +1,6 @@
 <template>
   <main class="lg">
-    <nav class="lg-nav"><NuxtLink to="/explorar" class="mono">← {{ t('Explorar') }}</NuxtLink><NuxtLink v-if="cityLink" :to="cityLink" class="mono">{{ detail?.place.city }}</NuxtLink></nav>
+    <nav class="lg-nav"><NuxtLink to="/explorar" class="mono">{{ t('Explorar') }}</NuxtLink><NuxtLink v-if="cityLink" :to="cityLink" class="mono">{{ detail?.place.city }}</NuxtLink></nav>
     <p v-if="state === 'loading'" class="mono mut" role="status">{{ t('Carregando…') }}</p>
     <p v-else-if="state === 'missing'" class="mono mut" role="status">{{ t('Esta página não existe ou ainda não foi publicada.') }}</p>
     <p v-else-if="state === 'error'" class="mono mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>

@@ -18,7 +18,7 @@ html.light ul.gl.gl, html:not(.dark) ul.gl.gl, html.light ol.gl.gl, html:not(.da
 .gl.gl:not(.gl-panel) > li:first-child { border-top-color: transparent }
 .gl.gl:not(.gl-panel) > li:hover, .gl.gl > li:focus-within { background: rgba(var(--gl-ice), .1) }
 .gl.gl:not(.gl-panel) > li > a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .45rem; padding: .35rem 0; justify-self: start; font-weight: 500; overflow-wrap: anywhere }
-.gl.gl:not(.gl-panel) > li > a::after { content: '↗'; font-size: .8em; opacity: .55; transition: transform .18s ease, opacity .18s ease }
+.gl.gl:not(.gl-panel) > li > a::after { content:''; display:inline-block; width:.62em; height:.62em; margin-left:.32em; background:currentColor; -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>') center/contain no-repeat; mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>') center/contain no-repeat; opacity:.55; transition:transform .18s ease, opacity .18s ease }
 .gl.gl:not(.gl-panel) > li > a:hover { color: rgb(var(--gl-ice)) } .gl.gl > li > a:hover::after { opacity: 1; transform: translate(2px, -2px) }
 html.light .gl.gl > li > a:hover, html:not(.dark) .gl.gl > li > a:hover { color: var(--acc-t) }
 .gl.gl:not(.gl-panel) > li:has(a:focus-visible) { outline: 2px solid var(--acc); outline-offset: -2px }

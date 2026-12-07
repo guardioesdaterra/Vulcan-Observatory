@@ -10,7 +10,7 @@
     </div>
     <div class="dc-bar mono">
       <button v-if="on" type="button" class="dc-b" @click="run++">{{ t('Rever o trecho') }}</button>
-      <a class="dc-b" :href="FILM_URL + '?t=840'" target="_blank" rel="noopener">{{ t('Filme completo, a partir de 14:00') }} ↗</a>
+      <a class="dc-b ext-ind" :href="FILM_URL + '?t=840'" target="_blank" rel="noopener">{{ t('Filme completo, a partir de 14:00') }}</a>
     </div>
     <figcaption class="mono dc-c">{{ t('Crédito') }}: {{ FILM_TITLE }}, Bhumisparsha School. {{ t('O vídeo é carregado do YouTube só quando você aperta play. O player do YouTube traz play/pause, barra de progresso e som.') }}</figcaption>
     <details class="dc-q">

@@ -18,14 +18,14 @@
         <h2 class="display hs-h">{{ s.title }}</h2>
         <p class="hs-p">{{ s.text }}</p>
         <p class="hs-act">
-          <component :is="s.ext ? 'a' : NuxtLink" v-bind="s.ext ? { href: s.to, target: '_blank', rel: 'noopener' } : { to: s.to }" class="hs-go mono" :tabindex="i === cur ? 0 : -1">{{ s.cta || t('Abrir') }} <span aria-hidden="true">→</span></component>
+          <component :is="s.ext ? 'a' : NuxtLink" v-bind="s.ext ? { href: s.to, target: '_blank', rel: 'noopener' } : { to: s.to }" class="hs-go mono" :tabindex="i === cur ? 0 : -1">{{ s.cta || t('Abrir') }}</component>
           <ContributeBtn :kind="s.kind" :city="s.city" :note="s.title" :tabindex="i === cur ? 0 : -1" solid />
         </p>
       </div>
       <div class="hs-ctl">
-        <button type="button" class="hs-b" :aria-label="t('Anterior')" @click="go(cur - 1)"><span aria-hidden="true">←</span></button>
+        <button type="button" class="hs-b" :aria-label="t('Anterior')" @click="go(cur - 1)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button v-for="(s, i) in slides" :key="s.id" type="button" class="hs-d" :class="{ on: i === cur }" :aria-label="`${t('Destaque')} ${i + 1}: ${s.title}`" :aria-current="i === cur" @click="go(i)"><i /></button>
-        <button type="button" class="hs-b" :aria-label="t('Próximo')" @click="go(cur + 1)"><span aria-hidden="true">→</span></button>
+        <button type="button" class="hs-b" :aria-label="t('Próximo')" @click="go(cur + 1)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <button v-if="auto" type="button" class="hs-b hs-p2" :aria-label="paused ? t('Retomar') : t('Pausar')" :aria-pressed="paused" @click="paused = !paused"><svg v-if="paused" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor" /></svg><svg v-else viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" /></svg></button>
       </div>
     </div>

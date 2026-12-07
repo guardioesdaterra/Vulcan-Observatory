@@ -17,8 +17,8 @@
         <button v-if="preview" type="button" class="btn sm line" @click="replay++">{{ t('Repetir animações') }}</button>
       </div>
       <div class="tb-r">
-        <button type="button" class="ib" :disabled="hi <= 0" :title="t('Desfazer (Ctrl+Z)')" :aria-label="t('Desfazer')" @click="undo">↶</button>
-        <button type="button" class="ib" :disabled="hi >= hist.length - 1" :title="t('Refazer (Ctrl+Shift+Z)')" :aria-label="t('Refazer')" @click="redo">↷</button>
+        <button type="button" class="ib" :disabled="hi <= 0" :title="t('Desfazer (Ctrl+Z)')" :aria-label="t('Desfazer')" @click="undo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+        <button type="button" class="ib" :disabled="hi >= hist.length - 1" :title="t('Refazer (Ctrl+Shift+Z)')" :aria-label="t('Refazer')" @click="redo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
         <span class="pill mono" :class="status">{{ statusText }}</span>
         <template v-if="!suggest">
           <button type="button" class="btn sm line" :disabled="!hasDraft || busy" @click="askDiscard = true">{{ t('Descartar rascunho') }}</button>
@@ -41,9 +41,9 @@
         <ol class="layers">
           <li v-for="e in layerList" :key="e.id" :class="{ on: sel === e.id, off: boxOf(e, bp).hide }">
             <button type="button" class="ln" @click="sel = e.id"><b class="mono">{{ tag(e.type) }}</b> {{ e.name || e.type }}</button>
-            <button type="button" class="ib sm" :title="t('Para frente')" :aria-label="t('Para frente')" @click="reorder(e.id, 1)">↑</button>
-            <button type="button" class="ib sm" :title="t('Para trás')" :aria-label="t('Para trás')" @click="reorder(e.id, -1)">↓</button>
-            <button type="button" class="ib sm" :title="e.locked ? t('Destravar') : t('Travar')" :aria-pressed="e.locked" @click="patch(e.id, (x) => (x.locked = !x.locked))">{{ e.locked ? '⚿' : '○' }}</button>
+            <button type="button" class="ib sm" :title="t('Para frente')" :aria-label="t('Para frente')" @click="reorder(e.id, 1)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+            <button type="button" class="ib sm" :title="t('Para trás')" :aria-label="t('Para trás')" @click="reorder(e.id, -1)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <button type="button" class="ib sm" :title="e.locked ? t('Destravar') : t('Travar')" :aria-pressed="e.locked" @click="patch(e.id, (x) => (x.locked = !x.locked))"></button>
           </li>
           <li v-if="!layerList.length" class="empty mono">{{ t('Nenhum elemento. Clique ou arraste um item para o canvas.') }}</li>
         </ol>
@@ -62,7 +62,7 @@
       <section ref="wrap" class="stagewrap">
         <div ref="frame" class="frame" :class="bp" :style="frameStyle">
           <div class="back" aria-hidden="true"><img v-if="ctx.img || (ctx.blank && doc.bg.img)" :src="ctx.blank && doc.bg.img ? resolveSrc(doc.bg.img, { img, api: apiBase, site: cfg.app.baseURL }) : bgUrl" alt="" /><i v-if="!ctx.blank" class="shade" /><i v-if="doc.bg.shade" class="shade2" :style="{ opacity: doc.bg.shade }" /></div>
-          <div v-if="!ctx.blank && (!doc.bg.hideCard || ctx.isShell)" class="ghost" :class="bp" aria-hidden="true"><p class="mono gk">{{ ctx.kicker }}</p><p class="gt">{{ ctx.title }}</p><p class="gx">{{ ctx.text }}</p><span class="gb mono">{{ ctx.cta }} →</span><em class="mono">{{ t('Cartão do destaque (texto na aba Destaques)') }}</em></div>
+          <div v-if="!ctx.blank && (!doc.bg.hideCard || ctx.isShell)" class="ghost" :class="bp" aria-hidden="true"><p class="mono gk">{{ ctx.kicker }}</p><p class="gt">{{ ctx.title }}</p><p class="gx">{{ ctx.text }}</p><span class="gb mono">{{ ctx.cta }}</span><em class="mono">{{ t('Cartão do destaque (texto na aba Destaques)') }}</em></div>
           <LayoutStage :doc="doc" :bp="bp" :lang="lang" :editing="!preview" :replay="replay" />
           <!-- interaction layer -->
           <div v-if="!preview" class="hits" @pointerdown.self="sel = null" @dragover.prevent @drop.prevent="onDrop">

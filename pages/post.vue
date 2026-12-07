@@ -1,6 +1,6 @@
 <template>
   <main class="post">
-    <nav class="pnav"><NuxtLink to="/posts" class="mono">← {{ t('Posts') }}</NuxtLink></nav>
+    <nav class="pnav"><NuxtLink to="/posts" class="mono">{{ t('Posts') }}</NuxtLink></nav>
     <p v-if="!post" class="mono mut" role="status">{{ t('Post não encontrado ou ainda não publicado.') }}</p>
     <article v-else class="particle">
       <header class="phead">
@@ -24,7 +24,7 @@
       <section v-if="(post.gallery || []).length" class="pgal" :aria-label="t('Galeria')">
         <figure v-for="g in post.gallery" :key="g.src">
           <img :src="coverFn(g.src)" :alt="g.alt_pt || ''" loading="lazy" />
-          <figcaption class="mono">{{ g.credit }}<a v-if="g.post" :href="g.post" target="_blank" rel="noopener"> · {{ t('Ver post original') }} ↗</a></figcaption>
+          <figcaption class="mono">{{ g.credit }}<a v-if="g.post" :href="g.post" target="_blank" rel="noopener" class="ext-ind"> · {{ t('Ver post original') }}</a></figcaption>
         </figure>
       </section>
       <section v-if="(post.sources || []).length" class="psrc">

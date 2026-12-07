@@ -25,7 +25,7 @@
             <label class="ct-ck" :class="{ on: p.monthly }"><input v-model="p.monthly" type="checkbox" />{{ L('Mensal, todo dia 1º', 'Monthly, on the 1st') }}</label>
           </fieldset>
           <label v-if="p.weekly || p.monthly" class="ct-cons"><input v-model="p.email_consent" type="checkbox" /><span>{{ L('Quero receber o boletim por e-mail (semanal aos domingos, mensal no dia 1) no e-mail da minha conta Google. Uso o e-mail só para isso. Posso cancelar a qualquer momento em Conta ou pelo link no fim de cada e-mail.', 'I want to receive the bulletin by e-mail (weekly on Sundays, monthly on the 1st) at my Google account e-mail. It is used only for this. I can cancel anytime in Account or with the link at the end of each e-mail.') }}</span></label>
-          <div class="ct-act"><button type="submit" class="btn" :disabled="!p.home">{{ L('Salvar', 'Save') }}</button><NuxtLink :to="{ path: '/boletim' }" class="btn line">{{ L('Ver o meu boletim', 'See my bulletin') }} →</NuxtLink></div>
+          <div class="ct-act"><button type="submit" class="btn" :disabled="!p.home">{{ L('Salvar', 'Save') }}</button><NuxtLink :to="{ path: '/boletim' }" class="btn line">{{ L('Ver o meu boletim', 'See my bulletin') }}</NuxtLink></div>
           <p v-if="msg" class="mono ct-m" role="status">{{ msg }}</p>
         </form>
       </section>

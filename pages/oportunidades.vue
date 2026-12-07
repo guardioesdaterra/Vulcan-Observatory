@@ -23,7 +23,7 @@
           <p class="mono op-meta"><span v-if="o.org">{{ o.org }}</span><span v-if="o.city">{{ cityLabel(o.city) }}</span><span v-if="o.deadline" class="op-dl">{{ t('prazo') }} {{ fmt(o.deadline) }}</span><span v-if="o.amount">{{ o.amount }}</span></p>
           <p v-if="o.description" class="op-d">{{ o.description }}</p>
           <p v-if="o.areas?.length" class="mono op-ar"><i v-for="a in o.areas" :key="a">{{ a }}</i></p>
-          <a v-if="link(o)" :href="link(o)" target="_blank" rel="noopener" class="btn line sm">{{ t('Link oficial') }} ↗</a>
+          <a v-if="link(o)" :href="link(o)" target="_blank" rel="noopener" class="btn line sm ext-ind">{{ t('Link oficial') }}</a>
           <span v-else class="mono mut small">{{ t('Sem link oficial registrado') }}</span>
         </li>
       </ul>

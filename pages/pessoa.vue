@@ -1,6 +1,6 @@
 <template>
   <main class="ps">
-    <nav class="ps-nav"><span class="ps-back"><NuxtLink to="/pessoas" class="mono">← {{ t('Pessoas') }}</NuxtLink><NuxtLink to="/explorar" class="mono">{{ t('Explorar') }}</NuxtLink></span><AddPersonBtn sm :text="t('Adicionar Pessoa')" /></nav>
+    <nav class="ps-nav"><span class="ps-back"><NuxtLink to="/pessoas" class="mono">{{ t('Pessoas') }}</NuxtLink><NuxtLink to="/explorar" class="mono">{{ t('Explorar') }}</NuxtLink></span><AddPersonBtn sm :text="t('Adicionar Pessoa')" /></nav>
     <p v-if="state === 'loading'" class="mono mut" role="status" aria-busy="true">{{ t('Carregando…') }}</p>
     <p v-else-if="state === 'missing'" class="mono mut" role="status">{{ t('Este perfil não existe ou ainda não foi aprovado.') }}</p>
     <p v-else-if="state === 'error'" class="mono mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
@@ -11,19 +11,19 @@
         <div class="ps-id">
           <h1 class="display">{{ person.display_name }}</h1>
           <p class="mono ps-meta"><span v-for="r in person.roles" :key="r" class="role">{{ r }}</span><span v-if="person.city">{{ cityLabel(person.city) }}</span></p>
-          <p v-if="com" class="ps-com"><NuxtLink to="/evento-12-dez" class="mono ps-com-b">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><template v-if="com.evidence?.length"><span class="mono mut small"> · {{ t('fonte') }}: </span><a v-for="e in com.evidence" :key="e.url" :href="e.url" target="_blank" rel="noopener" class="mono small">{{ e.label }} ↗</a></template></p>
+          <p v-if="com" class="ps-com"><NuxtLink to="/evento-12-dez" class="mono ps-com-b">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><template v-if="com.evidence?.length"><span class="mono mut small"> · {{ t('fonte') }}: </span><a v-for="e in com.evidence" :key="e.url" :href="e.url" target="_blank" rel="noopener" class="mono small ext-ind">{{ e.label }}</a></template></p>
           <div v-if="bio" class="ps-biow"><p id="ps-bio" class="ps-bio" :class="{ clamp: longBio && !bioOpen }">{{ bio }}</p>
             <button v-if="longBio" type="button" class="ps-more mono" :aria-expanded="bioOpen" aria-controls="ps-bio" @click="bioOpen = !bioOpen">{{ bioOpen ? t('Ler menos') : t('Ler mais') }}</button></div>
           <p v-if="linkList.length" class="ps-links">
-            <a v-for="l in linkList" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="mono">{{ l.label }} ↗</a>
+            <a v-for="l in linkList" :key="l.url" :href="l.url" target="_blank" rel="noopener" class="mono ext-ind">{{ l.label }}</a>
           </p>
           <ul v-if="person.projects?.length" class="ps-projects">
             <li v-for="pr in person.projects" :key="pr.name">
               <b>{{ pr.name }}</b><span v-if="pr.role" class="mono mut"> · {{ pr.role }}</span>
-              <a v-if="pr.source && pr.source.startsWith('https://')" :href="pr.source" target="_blank" rel="noopener" class="mono small">{{ t('fonte') }} ↗</a>
+              <a v-if="pr.source && pr.source.startsWith('https://')" :href="pr.source" target="_blank" rel="noopener" class="mono small ext-ind">{{ t('fonte') }}</a>
             </li>
           </ul>
-          <p v-if="igPost" class="ps-credit mono">{{ t('Card') }}: @minasninja · <a :href="igPost" target="_blank" rel="noopener">{{ t('Ver post original') }} ↗</a></p>
+          <p v-if="igPost" class="ps-credit mono">{{ t('Card') }}: @minasninja · <a :href="igPost" target="_blank" rel="noopener" class="ext-ind">{{ t('Ver post original') }}</a></p>
         </div>
       </header>
 

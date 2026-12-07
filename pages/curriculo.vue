@@ -1,6 +1,6 @@
 <template>
   <main class="cv">
-    <nav class="cv-nav no-print"><NuxtLink :to="{ path: '/pessoa', query: { slug } }" class="mono">← {{ t('Perfil') }}</NuxtLink></nav>
+    <nav class="cv-nav no-print"><NuxtLink :to="{ path: '/pessoa', query: { slug } }" class="mono">{{ t('Perfil') }}</NuxtLink></nav>
     <p v-if="state === 'loading'" class="mono mut" role="status">{{ t('Carregando…') }}</p>
     <p v-else-if="state === 'missing'" class="mono mut" role="status">{{ t('Este perfil não existe ou ainda não foi aprovado.') }}</p>
     <p v-else-if="state === 'error'" class="mono mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>

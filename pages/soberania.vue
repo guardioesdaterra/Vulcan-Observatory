@@ -8,7 +8,7 @@
       <p class="mono sob-n"><b>01</b><i /><span>{{ t('Por que existe') }}</span></p>
       <h2 id="sob-why" class="display">{{ t('Hoje a pergunta é séria') }}</h2>
       <p class="sob-q display">{{ t('Seremos “Zona de Sacrifício” colonial ou “Reserva Federal” com institutos de pesquisa e meio ambiente?') }}</p>
-      <p class="sob-p">{{ t('Num vulcão milenar colapsado de 33 km, a 1.300 metros de altitude, estão águas medicinais e riquezas do futuro. O observatório existe para que o que é público sobre esse território esteja num só lugar, com fonte e data, e a água possa ser defendida.') }} <NuxtLink to="/explorar#xp-prata" class="mono">{{ t('Fonte das medidas') }} →</NuxtLink></p>
+      <p class="sob-p">{{ t('Num vulcão milenar colapsado de 33 km, a 1.300 metros de altitude, estão águas medicinais e riquezas do futuro. O observatório existe para que o que é público sobre esse território esteja num só lugar, com fonte e data, e a água possa ser defendida.') }} <NuxtLink to="/explorar#xp-prata" class="mono">{{ t('Fonte das medidas') }}</NuxtLink></p>
     </section>
 
     <section class="sob-s" aria-labelledby="sob-val">

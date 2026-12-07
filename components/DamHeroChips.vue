@@ -4,7 +4,7 @@
       <span class="mono dhc-s"><i />{{ en ? b.stEn : b.st }}</span>
       <span class="dhc-n">{{ b.name }}</span>
     </a>
-    <p class="mono dhc-src"><template v-if="data">{{ t(`Fonte: boletim mensal da ANM, dados até`) }} {{ until }}.</template> <a href="#barragem-inb">{{ t(`Ver fontes e detalhes`) }} ↓</a></p>
+    <p class="mono dhc-src"><template v-if="data">{{ t(`Fonte: boletim mensal da ANM, dados até`) }} {{ until }}.</template> <a href="#barragem-inb">{{ t(`Ver fontes e detalhes`) }}</a></p>
   </div>
 </template>
 

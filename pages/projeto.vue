@@ -1,6 +1,6 @@
 <template>
   <main class="pr">
-    <nav class="pr-nav"><NuxtLink to="/projetos" class="mono">← {{ t('Projetos') }}</NuxtLink></nav>
+    <nav class="pr-nav"><NuxtLink to="/projetos" class="mono">{{ t('Projetos') }}</NuxtLink></nav>
     <p v-if="state === 'loading'" class="mono mut" role="status" aria-busy="true">{{ t('Carregando…') }}</p>
     <p v-else-if="state === 'missing'" class="mono mut" role="status">{{ t('Este projeto não existe ou ainda não foi aprovado.') }}</p>
     <p v-else-if="state === 'error'" class="mono mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
@@ -9,20 +9,20 @@
         <h1 class="display">{{ p.title }}</h1>
         <p v-if="p.summary" class="pr-sum">{{ p.summary }}</p>
         <p class="mono pr-meta"><span v-if="p.city">{{ cityLabel(p.city) }}</span><span v-for="a in p.areas || []" :key="a">{{ a }}</span>
-          <NuxtLink v-if="p.owner_type === 'place'" :to="{ path: '/lugar', query: { id: p.owner_id } }">{{ t('Ver o lugar') }} →</NuxtLink></p>
+          <NuxtLink v-if="p.owner_type === 'place'" :to="{ path: '/lugar', query: { id: p.owner_id } }">{{ t('Ver o lugar') }}</NuxtLink></p>
       </header>
       <section v-for="(b, i) in p.blocks || []" :key="i" class="pr-b" :class="'t-' + b.type">
         <h2 class="mono">{{ b.title || t(TYPE[b.type] || '') }}</h2>
         <p v-if="b.body" class="pr-body">{{ b.body }}</p>
         <ul v-if="b.type === 'ficha_tecnica' && b.items?.length" class="pr-dl"><li v-for="(it, k) in b.items" :key="k"><span class="mono">{{ it.role || it.label }}</span><b>{{ it.name || it.detail }}</b></li></ul>
         <ol v-else-if="b.type === 'cronograma' && b.items?.length" class="pr-tl"><li v-for="(it, k) in b.items" :key="k"><span class="mono">{{ it.when }}</span><div><b>{{ it.what || it.name }}</b><em v-if="it.status" class="mono">{{ it.status }}</em></div></li></ol>
-        <ul v-else-if="b.type === 'contribuicao' && b.items?.length" class="pr-ct"><li v-for="(it, k) in b.items" :key="k"><span class="mono">{{ it.kind }}</span><b>{{ it.label || it.what }}</b><span v-if="it.detail">{{ it.detail }}</span><a v-if="it.url" :href="it.url" target="_blank" rel="noopener" class="btn line sm">{{ t('Abrir') }} ↗</a></li></ul>
-        <ul v-else-if="b.type === 'links' && b.items?.length" class="pr-ln"><li v-for="(it, k) in b.items" :key="k"><a v-if="it.url" :href="it.url" :target="it.url.startsWith('/') ? undefined : '_blank'" rel="noopener">{{ it.label || it.url }} <span aria-hidden="true">↗</span></a><span v-else>{{ it.label }}</span></li></ul>
+        <ul v-else-if="b.type === 'contribuicao' && b.items?.length" class="pr-ct"><li v-for="(it, k) in b.items" :key="k"><span class="mono">{{ it.kind }}</span><b>{{ it.label || it.what }}</b><span v-if="it.detail">{{ it.detail }}</span><a v-if="it.url" :href="it.url" target="_blank" rel="noopener" class="btn line sm ext-ind">{{ t('Abrir') }}</a></li></ul>
+        <ul v-else-if="b.type === 'links' && b.items?.length" class="pr-ln"><li v-for="(it, k) in b.items" :key="k"><a v-if="it.url" :href="it.url" :target="it.url.startsWith('/') ? undefined : '_blank'" rel="noopener">{{ it.label || it.url }}</a><span v-else>{{ it.label }}</span></li></ul>
         <ul v-else-if="b.type === 'galeria' && b.items?.length" class="pr-gl"><li v-for="(it, k) in b.items" :key="k"><img v-if="it.url" :src="it.url" :alt="it.alt || ''" loading="lazy" decoding="async"><span v-if="it.credit" class="mono">{{ t('Foto') }}: {{ it.credit }}</span></li></ul>
         <ul v-else-if="b.items?.length" class="pr-ln"><li v-for="(it, k) in b.items" :key="k">{{ Object.values(it).filter((x) => x && typeof x === 'string' && !x.startsWith('http')).join(' · ') }}</li></ul>
       </section>
       <section v-if="p.sources?.length" class="pr-b pr-src"><h2 class="mono">{{ t('Fontes') }}</h2>
-        <ul class="pr-ln"><li v-for="(s, i) in p.sources" :key="i"><a v-if="s.url" :href="s.url" target="_blank" rel="noopener">{{ s.system }} ↗</a><span v-else>{{ s.system }}</span><span v-if="s.license" class="mono mut"> · {{ s.license }}</span></li></ul></section>
+        <ul class="pr-ln"><li v-for="(s, i) in p.sources" :key="i"><a v-if="s.url" :href="s.url" target="_blank" rel="noopener" class="ext-ind">{{ s.system }}</a><span v-else>{{ s.system }}</span><span v-if="s.license" class="mono mut"> · {{ s.license }}</span></li></ul></section>
     </article>
   </main>
 </template>

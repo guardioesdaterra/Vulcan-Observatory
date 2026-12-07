@@ -22,7 +22,7 @@
           <p v-if="i.diff" class="jn-s">{{ summary(i) }}</p>
           <p class="mono jn-d">{{ i.pages }} {{ t('páginas') }} · {{ size(i.bytes) }}</p>
           <div class="jn-a">
-            <a class="btn" :href="pdf(i)" target="_blank" rel="noopener">{{ t('Ler PDF') }} →</a>
+            <a class="btn" :href="pdf(i)" target="_blank" rel="noopener">{{ t('Ler PDF') }}</a>
             <a class="btn" :href="pdf(i)" download>{{ t('Baixar') }}</a>
           </div>
         </div>

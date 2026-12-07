@@ -63,7 +63,7 @@
           </ul>
           <p class="rd-note mono">{{ t('Em fase de pesquisa') }}: {{ n(d.phase_ree.pesquisa) }} · {{ t('pedido de pesquisa') }}: {{ n(d.phase_ree.pedido_pesquisa) }} · {{ t('concessão de lavra') }}: {{ n(d.phase_ree.lavra) }}</p>
         </template>
-        <div class="rd-go"><NuxtLink class="mono" to="/mapa">{{ t('Ver no mapa') }} →</NuxtLink><NuxtLink class="mono" to="/explorar#xp-regiao">{{ t('Explorar os dados') }} →</NuxtLink></div>
+        <div class="rd-go"><NuxtLink class="mono" to="/mapa">{{ t('Ver no mapa') }}</NuxtLink><NuxtLink class="mono" to="/explorar#xp-regiao">{{ t('Explorar os dados') }}</NuxtLink></div>
       </div>
     </div>
   </div>

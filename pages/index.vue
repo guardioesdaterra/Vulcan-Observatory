@@ -17,7 +17,7 @@
       <p class="mono bl-cta-k">{{ t(`Boletim por cidade`) }}</p>
       <h2 id="bl-cta-h" class="display">{{ t(`Receba o que acontece na sua cidade`) }}</h2>
       <p class="bl-cta-p">{{ t(`Entre, diga onde você mora e quais cidades frequenta. Toda semana ou todo mês, um boletim com notícias, Câmara e pedidos da população, cada item com fonte e data.`) }}</p>
-      <div class="bl-cta-a"><NuxtLink to="/conta" class="btn lava">{{ t(`Entrar e montar o meu boletim`) }} →</NuxtLink><NuxtLink to="/boletim" class="btn line">{{ t(`Ver um boletim`) }}</NuxtLink></div>
+      <div class="bl-cta-a"><NuxtLink to="/conta" class="btn lava">{{ t(`Entrar e montar o meu boletim`) }}</NuxtLink><NuxtLink to="/boletim" class="btn line">{{ t(`Ver um boletim`) }}</NuxtLink></div>
     </section>
 
     <!-- 01 MANIFESTO -->
@@ -62,7 +62,7 @@
         <NuxtLink v-for="(p, i) in LAYERS" :key="p.n" :to="p.to" class="layer" :class="{ on: i === lActive }" data-cursor="ver" @mouseenter="lActive = i" @focus="lActive = i">
           <span class="display ly-n">{{ p.n }}</span>
           <figure class="ly-img"><img :src="img(p.img)" :alt="t(p.y)" loading="lazy" width="1200" height="800" /></figure>
-          <span class="ly-b"><span class="display ly-h">{{ t(p.y) }}</span><span class="ly-t">{{ t(p.t) }}</span><span class="mono ly-go">{{ t(`Abrir camada`) }} →</span></span>
+          <span class="ly-b"><span class="display ly-h">{{ t(p.y) }}</span><span class="ly-t">{{ t(p.t) }}</span><span class="mono ly-go">{{ t(`Abrir camada`) }}</span></span>
         </NuxtLink>
       </div>
       <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>

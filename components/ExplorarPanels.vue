@@ -30,7 +30,7 @@
           <p>{{ t(`processos com água mineral na lista. Por fase:`) }} <span v-for="(c, k) in water.phases" :key="k" class="mono">{{ k }} {{ n(c) }}; </span></p>
         </div>
         <p class="mono xp-src">{{ t(`Fonte`) }}: <a href="https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0" target="_blank" rel="noopener">ANM/SIGMINE</a> · {{ t(`mesmo registro da seção abaixo`) }}</p>
-        <NuxtLink to="/boatos" class="mun-open mono">{{ locale === 'en' ? 'Rumors and facts: who confirms, who disputes' : 'Boatos e fatos: quem confirma, quem contesta' }} →</NuxtLink>
+        <NuxtLink to="/boatos" class="mun-open mono">{{ locale === 'en' ? 'Rumors and facts: who confirms, who disputes' : 'Boatos e fatos: quem confirma, quem contesta' }}</NuxtLink>
       </template>
 
       <template v-else-if="id === 'agua'">
@@ -52,7 +52,7 @@
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <p v-if="res" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="res.source_url" target="_blank" rel="noopener">{{ res.source }}</a> · {{ t(`coleta em`) }} {{ d(res.fetched_at) }}</p>
         <p class="xp-note">{{ t(`Sem dado público legível por máquina sobre nascentes, outorgas de água, licenças ambientais da SEMAD e dados do DMAE. Se você tem um, use o botão.`) }}</p>
-        <NuxtLink to="/agua-em-numeros" class="mun-open mono">{{ t('Água em números: projetos e abastecimento') }} →</NuxtLink>
+        <NuxtLink to="/agua-em-numeros" class="mun-open mono">{{ t('Água em números: projetos e abastecimento') }}</NuxtLink>
         <ContributeBtn kind="noticia" note="Dado sobre água e nascentes" :text="t('Enviar dado sobre nascentes')" sm />
       </template>
 
@@ -121,7 +121,7 @@
             <h3 class="display">{{ cityLabel(r.city) }}</h3>
             <template v-if="r.geo && r.hid"><p><b class="mono">{{ t('Geologia') }}</b> {{ pl(r.geo) }} <RefLinks :refs="r.geo.ref!" /></p><p><b class="mono">{{ t('Hidrografia') }}</b> {{ pl(r.hid) }} <RefLinks :refs="r.hid.ref!" /></p></template>
             <p v-else class="mut">{{ t('Sem estudo municipal específico encontrado na revisão.') }}</p>
-            <NuxtLink :to="'/municipio/' + munSlug(r.city)" class="mun-open mono">{{ t('Abrir a página da cidade') }} →</NuxtLink>
+            <NuxtLink :to="'/municipio/' + munSlug(r.city)" class="mun-open mono">{{ t('Abrir a página da cidade') }}</NuxtLink>
             <ContributeBtn kind="noticia" :city="r.city === 'Ibitiúra de Minas' ? 'Ibitiura de Minas' : r.city" :note="'Estudo sobre ' + cityLabel(r.city)" :text="t('Enviar um estudo')" sm />
           </article>
         </MoreList>

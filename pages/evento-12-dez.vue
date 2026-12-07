@@ -9,7 +9,7 @@
       <p class="ev-cd display" role="timer" aria-live="off">{{ countdown }}</p>
       <ul class="ev-info">
         <li><span class="mono">{{ L('Concentração', 'Meeting point') }}</span><b>{{ L('16h30, Alameda Poços', '4:30 pm, Alameda Poços') }}</b></li>
-        <li><span class="mono">{{ L('Trajeto', 'Route') }}</span><b>Alameda Poços → Arena Cascatinha</b></li>
+        <li><span class="mono">{{ L('Trajeto', 'Route') }}</span><b>Alameda Poços – Arena Cascatinha</b></li>
         <li><span class="mono">{{ L('Organização', 'Organized by') }}</span><b>Rara é a Vida Zona Sul, Terra Viva Água Rara</b></li>
         <li><span class="mono">{{ L('Em parceria com', 'In partnership with') }}</span><b>Minas Ninja</b></li>
       </ul>

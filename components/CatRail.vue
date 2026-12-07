@@ -3,9 +3,9 @@
     <header class="rail-h">
       <div><span class="mono rail-k">{{ kicker }}</span><h3 class="display">{{ title }}</h3></div>
       <div class="rail-ctl">
-        <NuxtLink v-if="to" :to="to" class="mono rail-all">{{ t('Ver todos') }} →</NuxtLink>
-        <button type="button" class="rail-b" :aria-label="t('Anterior')" @click="step(-1)">←</button>
-        <button type="button" class="rail-b" :aria-label="t('Próximo')" @click="step(1)">→</button>
+        <NuxtLink v-if="to" :to="to" class="mono rail-all">{{ t('Ver todos') }}</NuxtLink>
+        <button type="button" class="rail-b" :aria-label="t('Anterior')" @click="step(-1)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="rail-b" :aria-label="t('Próximo')" @click="step(1)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </header>
     <div

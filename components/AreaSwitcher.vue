@@ -14,7 +14,7 @@
             <span class="mono sw-p">{{ cvPeriod(e, t('atual')) }}</span>
             <div><b>{{ e.title }}</b><span v-if="e.org" class="mono sw-org"> · {{ e.org }}</span>
               <p v-if="e.description">{{ e.description }}</p>
-              <a v-if="safeHttp(e.source)" :href="safeHttp(e.source)" target="_blank" rel="noopener" class="mono sw-src">{{ t('fonte') }} ↗</a>
+              <a v-if="safeHttp(e.source)" :href="safeHttp(e.source)" target="_blank" rel="noopener" class="mono sw-src ext-ind">{{ t('fonte') }}</a>
               <span v-else-if="e.source" class="mono sw-src">{{ t('fonte') }}: {{ e.source }}</span></div>
           </li>
         </ul>
