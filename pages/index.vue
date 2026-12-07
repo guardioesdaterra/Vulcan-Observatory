@@ -6,7 +6,7 @@
       <div class="hero-in">
         <p class="mono hero-meta"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>21°47′S 46°33′O · {{ t(`ALT. 1300 M`) }}</span></p>
         <h1 class="display hero-h">{{ t(`Observatório do Vulcão`) }}</h1>
-        <p class="hero-p">{{ t(`Uma caldera, sete cidades e a água que sai dela. Evidência pública para defender as nascentes.`) }}</p>
+        <p class="hero-p">{{ t(`Uma caldera, sete cidades e a água que sai dela.`) }} {{ t(`Evidência pública para defender`) }} <VoRotatingText :words="[t(`as nascentes`), t(`a água`), t(`o território`)]" suffix="." /></p>
         <div class="fs-row fs-hero"><FaunaSil id="lobo" big /></div>
       </div>
     </section>
@@ -71,9 +71,17 @@
         <div class="r-blk rv"><div class="mono">{{ t(`Na Justiça · setembro de 2026`) }}</div><h3 class="display">{{ t(`Ação civil pública`) }}</h3><p>{{ t(`Entidades civis questionam o licenciamento dos dois projetos. O MPF defende suspender o licenciamento até a ANSN concluir parecer sobre os riscos radiológicos. A juíza determinou que a ANSN reavalie os riscos.`) }}</p><p class="mono rush-src"><a href="https://pocosja.com.br/noticia/cidade/2026/09/10/acao-civil-publica-questiona-licenciamento-de-terras-raras-em-pocos-e-regiao/" target="_blank" rel="noopener">PoçosJá, 10/09/2026</a></p></div>
         <figure class="r-fig"><img :src="img('fig-rare-earth-map')" :alt="t(`Mapa de processos de terras raras ao redor do planalto, por titular`)" loading="lazy" width="1800" height="1300" /></figure>
       </div>
-      <h3 class="display demands-h big">{{ t(`12 demandas, `) }}<i class="o">{{ t(`6 delas aqui`) }}</i></h3>
-      <ol class="demands"><li v-for="(d, i) in DEMANDS" :key="i"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><p>{{ t(d) }}</p></li></ol>
-      <p class="mono mut cap">{{ t(`Resumo da Agenda de Reivindicações, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026.`) }}</p>
+      <h3 id="demandas" class="display demands-h big">{{ t(`12 demandas`) }}</h3>
+      <p class="mono mut dm-intro">{{ t(`Da Agenda de Reivindicações Terras Raras no Planalto Vulcânico, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026. Resumo do site, a íntegra está na fonte.`) }}</p>
+      <ol class="demands">
+        <li v-for="(d, i) in DEMANDS12" :key="i">
+          <details :open="i === 0">
+            <summary><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><b class="dm-t">{{ locale === 'en' ? d.en : d.pt }}</b><i class="dm-i" aria-hidden="true" /></summary>
+            <p>{{ locale === 'en' ? d.den : d.dpt }}</p>
+          </details>
+        </li>
+      </ol>
+      <p class="mono mut cap">{{ t(`Fonte`) }}: <a :href="DEMANDS_SRC" target="_blank" rel="noopener">terravivaaguarara.org/reivindicacoes</a> · {{ t(`Agenda de Reivindicações, 25 de junho de 2026`) }} · {{ t(`acesso em`) }} 07/12/2026</p>
       <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
     </section>
 
@@ -246,7 +254,8 @@
 import type { HeroSlide } from '~/components/HeroSlider.vue'
 import { applyHero } from '~/content/hero-defaults'
 import { postTitle, postExcerpt } from '~/composables/usePosts'
-import { CALDERA_STEPS, LAYERS, DEMANDS, CITY_ORDER, CITY_IMG, CITY_PHOTOS } from '~/content/home'
+import { DEMANDS12, DEMANDS_SRC } from '~/content/demands'
+import { CALDERA_STEPS, LAYERS, CITY_ORDER, CITY_IMG, CITY_PHOTOS } from '~/content/home'
 const KIND_LABEL: Record<string, string> = { artist_group: 'Coletivo artístico', cultural_center: 'Espaço cultural', rural: 'Rural e agroecologia' }
 const { t, locale } = useLocale()
 const img = useImg()
@@ -481,7 +490,9 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 @media (max-width:800px) { .rush-grid { grid-template-columns:1fr } }
 .two-vid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,3vw,3rem) } @media (max-width:800px) { .two-vid { grid-template-columns:1fr } }
 .demands-h { margin-top:clamp(3rem,6vw,6rem) } .demands { list-style:none; padding:0; margin:0; border-top:1px solid var(--dk-hair) }
-.demands li { display:grid; grid-template-columns:3rem 1fr; gap:1rem; padding:1.1rem 0; border-bottom:1px solid var(--dk-hair) } .demands p { margin:0; font:400 clamp(1.2rem,2vw,1.7rem)/1.2 var(--serif); max-width:50ch }
+.demands li { border-bottom:1px solid var(--dk-hair) } .demands summary { display:grid; grid-template-columns:3rem 1fr 2.75rem; align-items:center; gap:.5rem; min-height:56px; padding:.7rem 0; cursor:pointer; list-style:none } .demands summary::-webkit-details-marker { display:none }
+.dm-t { font:400 clamp(1.15rem,2vw,1.6rem)/1.2 var(--serif,Georgia,serif); font-weight:400 } .dm-i { width:1rem; height:1rem; justify-self:center; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg) scale(.7); transition:transform .25s } details[open] .dm-i { transform:rotate(225deg) scale(.7) } .demands summary:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
+.demands details p { margin:0 0 1.1rem 3.5rem; max-width:62ch; color:var(--dk-mut); line-height:1.55; font-size:.98rem } .dm-intro { max-width:70ch; margin:.5rem 0 1.25rem } .cap a { color:var(--acc-t) }
 .sc { all:unset; box-sizing:border-box; cursor:pointer; width:clamp(220px,26vw,340px); display:flex; flex-direction:column; gap:.5rem } .sc img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:16px; border:2px solid transparent; transition:transform .4s var(--ease) } .sc:hover img { transform:scale(1.03) } .sc.on img { border-color:var(--acc) } .sc b { font-weight:400; font-size:1.5rem; line-height:1.05 } .sc:focus-visible img { outline:2px solid var(--acc) }
 .n-list { list-style:none; padding:0; margin:2rem 0 0; border-top:1px solid var(--ink) } .n-item a:not(.cb) { display:grid; grid-template-columns:7rem 1fr 12rem; gap:1rem; align-items:baseline; padding:1.1rem 0; border-bottom:1px solid var(--hair); color:inherit; text-decoration:none; transition:padding .4s var(--ease), color .3s } .n-item a:not(.cb):hover { padding-left:1rem; color:var(--acc) } .n-t { font-size:clamp(1.4rem,2.6vw,2.3rem); line-height:1.05 }
 .n-item { display:flex; align-items:center; gap:1rem; border-bottom:1px solid var(--hair) } .n-item a:not(.cb) { flex:1; border-bottom:0 !important }

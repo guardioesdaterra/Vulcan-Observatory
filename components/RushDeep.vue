@@ -1,10 +1,10 @@
 <template>
   <div class="rd">
-    <div v-if="d" class="rd-stats">
-      <div class="rd-s"><b class="display">{{ n(d.total) }}</b><span class="mono">{{ t('processos minerários no recorte') }}</span></div>
-      <div class="rd-s"><b class="display">{{ n(d.phase.lavra) }}</b><span class="mono">{{ t('com concessão de lavra') }}</span></div>
-      <div class="rd-s"><b class="display">{{ n(d.phase.pesquisa) }}</b><span class="mono">{{ t('em fase de pesquisa') }}</span></div>
-      <div class="rd-s hot"><b class="display">{{ n(d.ree) }}</b><span class="mono">{{ t('com terras raras ou associadas') }}</span></div>
+    <div v-if="d" ref="statsEl" class="rd-stats">
+      <div class="rd-s"><b class="display"><VoCounter :value="seen ? d.total : 0" :locale="loc" :duration="1.1" :stagger="0.06" /></b><span class="mono">{{ t('processos minerários no recorte') }}</span></div>
+      <div class="rd-s"><b class="display"><VoCounter :value="seen ? d.phase.lavra : 0" :locale="loc" :duration="1.1" :stagger="0.06" /></b><span class="mono">{{ t('com concessão de lavra') }}</span></div>
+      <div class="rd-s"><b class="display"><VoCounter :value="seen ? d.phase.pesquisa : 0" :locale="loc" :duration="1.1" :stagger="0.06" /></b><span class="mono">{{ t('em fase de pesquisa') }}</span></div>
+      <div class="rd-s hot"><b class="display"><VoCounter :value="seen ? d.ree : 0" :locale="loc" :duration="1.1" :stagger="0.06" /></b><span class="mono">{{ t('com terras raras ou associadas') }}</span></div>
     </div>
     <p v-if="d" class="mono rd-src">{{ t('Fonte') }}: <a :href="d.source_url" target="_blank" rel="noopener">ANM / SIGMINE</a> · {{ t('dados até') }} {{ asOf }} · {{ t('Um processo é um direito ou um pedido, não uma licença. A marcação "terras raras ou associadas" é o agrupamento usado pelo EG-Maps.') }}</p>
 
@@ -14,6 +14,13 @@
       </div>
       <ul v-if="tab === 'fase'" class="rd-bars">
         <li v-for="r in phaseRows" :key="r.k"><div class="rd-l"><span>{{ t(PH[r.k]) }}</span><b class="mono">{{ n(r.n) }}</b></div><div class="rd-bar"><i :style="{ width: pct(r.n, phaseMax) }" /><i class="r" :style="{ width: pct(r.ree, phaseMax) }" /></div></li>
+      </ul>
+      <ul v-else-if="tab === 'municipio'" class="rd-bars">
+        <li v-if="!mun" class="rd-note mono">{{ t('Carregando…') }}</li>
+        <template v-else>
+          <li v-for="r in munRows" :key="r.slug"><div class="rd-l"><span>{{ r.name }}</span><b class="mono">{{ n(r.total) }}</b></div><div class="rd-bar"><i :style="{ width: pct(r.total, munMax) }" /><i class="r" :style="{ width: pct(r.ree, munMax) }" /></div></li>
+          <li class="rd-note mono">{{ t('Fora das sete cidades') }}: {{ n(mun.fora.principal.total) }} · {{ t('total') }} {{ n(mun.totals.processes) }}. {{ t('Cada processo conta uma vez, no município com a maior área de sobreposição. Processos de divisa podem tocar mais de um município. Malha municipal generalizada, divisas aproximadas.') }} {{ t('Fonte') }}: <a href="https://servicodados.ibge.gov.br/api/docs/malhas?versao=3" target="_blank" rel="noopener">IBGE, malhas territoriais</a> + ANM/SIGMINE, {{ mun.generated_at }}.</li>
+        </template>
       </ul>
       <ul v-else-if="tab === 'substancia'" class="rd-bars">
         <li v-for="r in d.substances" :key="r.k"><div class="rd-l"><span>{{ cap(r.k) }}<em v-if="r.ree" class="mono"> · {{ t('terras raras ou associada') }}</em></span><b class="mono">{{ n(r.n) }}</b></div><div class="rd-bar"><i :class="{ r: r.ree }" :style="{ width: pct(r.n, subMax) }" /></div></li>
@@ -66,12 +73,18 @@
 const { t, locale } = useLocale()
 const base = useRuntimeConfig().app.baseURL
 const { data: d } = await useFetch<any>(`${base}data/terras-raras.json`, { server: false, default: () => null })
-const TABS = ['fase', 'substancia', 'titular', 'tempo'] as const
-const LBL: Record<string, string> = { fase: 'Fase', substancia: 'Substância', titular: 'Titular', tempo: 'Linha do tempo' }
+const TABS = ['fase', 'municipio', 'substancia', 'titular', 'tempo'] as const
+const LBL: Record<string, string> = { fase: 'Fase', substancia: 'Substância', titular: 'Titular', tempo: 'Linha do tempo', municipio: 'Município' }
 const PH: Record<string, string> = { pedido_pesquisa: 'Pedido de pesquisa', pesquisa: 'Pesquisa', pedido_lavra: 'Pedido de lavra', lavra: 'Concessão de lavra', disponibilidade: 'Área disponível', licenciamento: 'Licenciamento e extração' }
+const seen = ref(false), statsEl = ref<HTMLElement | null>(null)
+onMounted(() => { const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { seen.value = true; io.disconnect() } }, { threshold: 0.3 }); watch(statsEl, (el) => el && io.observe(el), { immediate: true }); onBeforeUnmount(() => io.disconnect()) })
+const mun = ref<any>(null)
+const munRows = computed(() => (mun.value?.municipios ?? []).map((m: any) => ({ slug: m.slug, name: m.name, total: m.principal.total, ree: m.principal.ree })).sort((a: any, b: any) => b.total - a.total))
+const munMax = computed(() => Math.max(1, ...munRows.value.map((r: any) => r.total)))
 const tab = ref<(typeof TABS)[number]>('fase')
 const loc = computed(() => (locale.value === 'en' ? 'en-GB' : 'pt-BR'))
 const n = (x: number) => x.toLocaleString(loc.value)
+watch(tab, async (v) => { if (v === 'municipio' && !mun.value) { try { mun.value = await $fetch(`${base}data/terras-raras-municipios.json`) } catch { mun.value = null } } })
 const asOf = computed(() => (d.value ? new Date(d.value.as_of).toLocaleDateString(loc.value) : ''))
 const pct = (v: number, m: number) => `${Math.max(v > 0 ? 1.5 : 0, (v / (m || 1)) * 100).toFixed(1)}%`
 const cap = (s: string) => s.charAt(0) + s.slice(1).toLowerCase()
@@ -92,7 +105,7 @@ const ree2223 = computed(() => (d.value?.years_ree_since_2020 ?? []).filter((r: 
 .rd-s.hot b { color:var(--acc) }
 .rd-src, .rd-note, .rd-leg { color:var(--dk-mut); font-size:.72rem; line-height:1.5; max-width:70ch } .rd-src a, .rd-refs a { color:var(--acc-t) }
 .rd-ex, .rd-card { border:1px solid var(--dk-hair); border-radius:16px; padding:clamp(.9rem,3vw,1.5rem); background:rgba(255,255,255,.04) }
-.rd-tabs { display:flex; gap:.4rem; overflow-x:auto; padding-bottom:.4rem; margin-bottom:.9rem }
+.rd-tabs { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.9rem }
 .rd-tabs button { flex:0 0 auto; min-height:44px; padding:0 1rem; border-radius:999px; border:1px solid var(--dk-hair); background:transparent; color:var(--dk-ink); font-size:.75rem; cursor:pointer }
 .rd-tabs button.on { background:var(--acc); border-color:var(--acc); color:#1a0a02 }
 .rd-bars { list-style:none; margin:0; padding:0; display:grid; gap:.75rem }

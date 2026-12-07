@@ -1,6 +1,7 @@
 <template>
   <main>
     <PageHead kicker="O projeto" title="Sobre" lede="O Vulcan Observatory reúne informação pública do Planalto Alcalino: Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiúra de Minas." />
+    <div class="sb-loop" aria-hidden="true"><VoTextLoop text="Terra viva ✦ Água rara" shape="wave" :speed="60" :font-size="40" :ribbon="false" :uppercase="false" :scroll-boost="0" /></div>
     <div class="fs-row fs-pg fs-r"><FaunaSil id="sagui" /></div>
     <ul class="rules">
       <li>Só fontes públicas e permitidas. Não coletamos Facebook, Instagram nem Google Maps.</li>
@@ -16,10 +17,15 @@
 
 <script setup lang="ts">
 const base = useRuntimeConfig().app.baseURL
+const img = useImg()
 useHead({ title: 'Sobre · Vulcan Observatory' })
 </script>
 
 <style scoped>
+.sb-mask { display:block; width:100%; min-height:clamp(7rem,22vw,14rem); margin:0 0 1rem }
+.sb-se { height:auto; margin:2rem 0 }
+.sb-wall { height:clamp(18rem,60vh,32rem); margin:2rem 0; border-radius:16px; overflow:hidden; background:var(--paper) }
+.sb-loop { margin:0 0 1rem; max-height:9rem; overflow:hidden; color:var(--ink) }
 .rules { list-style: none; padding: 0; margin: calc(var(--px)*8) 0 calc(var(--px)*12); display: grid; gap: calc(var(--px)*5); max-width: 72ch }
 .rules li { position: relative; padding-left: calc(var(--px)*7) }
 .rules li::before { content: ''; position: absolute; left: 0; top: .4em; width: calc(var(--px)*2); height: calc(var(--px)*2); background: var(--accent-2); box-shadow: var(--px) var(--px) 0 var(--shadow) }

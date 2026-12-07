@@ -15,6 +15,7 @@
               <span class="display ptitle">{{ postTitle(p, en) }}</span>
               <span class="pex">{{ postExcerpt(p, en) }}</span>
               <span class="ptags mono"><span v-for="tg in (p.tags || [])" :key="tg">{{ tg }}</span></span>
+              <span class="plike"><VoLike kind="story" :id="p.slug" :label="t('Curtir')" /></span>
             </span>
           </NuxtLink>
         </li>

@@ -3,6 +3,7 @@
     <PageHead :kicker="t('Soberania local comunitária')" :title="t('Soberania do vulcão')" :lede="t('Este observatório junta o que é público no vulcão, para a água ser defendida. Aqui estão o motivo, o jeito de trabalhar, como o conteúdo entra no site e onde os dados aparecem.')" />
     <div class="fs-row fs-pg fs-r"><FaunaSil id="lobo" /></div>
 
+    <VoBranch class="sob-nav" :label="t('Nesta página')" :items="NAV" />
     <section class="sob-s" aria-labelledby="sob-why">
       <p class="mono sob-n"><b>01</b><i /><span>{{ t('Por que existe') }}</span></p>
       <h2 id="sob-why" class="display">{{ t('Hoje a pergunta é séria') }}</h2>
@@ -73,6 +74,10 @@
 
 <script setup lang="ts">
 const { t } = useLocale()
+const NAV = [
+  { label: t('Por quê e no que acreditamos'), children: [{ value: 'sob-why', label: t('Hoje a pergunta é séria') }, { value: 'sob-val', label: t('No que a gente acredita') }, { value: 'sob-obj', label: t('O que o projeto se compromete a fazer') }] },
+  { label: t('Como funciona'), children: [{ value: 'sob-how', label: t('Regras que o site já cumpre') }, { value: 'sob-gov', label: t('Quem decide o que entra') }, { value: 'sob-use', label: t('Para onde vão os dados') }, { value: 'sob-fix', label: t('Algo errado, ou quer que saia?') }] }
+]
 useHead({ title: 'Soberania · Vulcan Observatory' })
 const VALUES = [
   { l: 'Água é bem comum', d: 'A água do planalto é de todo mundo que vive dela, e a defesa dela é um trabalho coletivo.' },
@@ -105,6 +110,7 @@ const USES = [
 </script>
 
 <style scoped>
+.sob-nav { margin:1.5rem 0 }
 .sob-s { max-width: 1100px; margin: clamp(3rem, 8vw, 6rem) 0 }
 .sob-n { display:flex; gap:1rem; align-items:center; margin:0 0 1.2rem } .sob-n b { color:var(--acc-t); font-weight:500 } .sob-n i { width:clamp(2rem,8vw,5rem); height:1px; background:currentColor; opacity:.5 }
 .sob-s h2 { font-size:clamp(2.2rem, 6vw, 4.6rem); line-height:.98; margin:0 0 1.4rem; font-weight:400 }
