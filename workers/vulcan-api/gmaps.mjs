@@ -1,4 +1,5 @@
 // Admin review of Google Maps candidates (public/data/gmaps-candidates.json, scraped weekly).
+// GET  /api/admin/gmaps/candidates           -> the weekly gmaps-candidates.json relayed
 // GET  /api/admin/gmaps/decisions            -> [{place_id, decision, vulcan_place_id, decided_by, decided_at}]
 // POST /api/admin/gmaps/approve  {place_id, name, kind, city, lat, lon, url}  -> creates the place (source Google Maps, link kept)
 // POST /api/admin/gmaps/discard  {place_id}
@@ -10,6 +11,10 @@ export async function gmapsAdmin({ req, env, path, m, actor, json, err, readJson
   if (!path.startsWith('/api/admin/gmaps/')) return null;
   if (!sbReady(env)) return err(503, 'not_configured');
   const act = path.slice('/api/admin/gmaps/'.length);
+  if (act === 'candidates' && m === 'GET') { // the admin page can't reach raw.githubusercontent.com (CSP), so the Worker relays the generated file
+    const r = await fetch('https://raw.githubusercontent.com/guardioesdaterra/Vulcan-Observatory/platform/public/data/gmaps-candidates.json', { cf: { cacheTtl: 300 } }).catch(() => null)
+    return r?.ok ? json(await r.json()) : err(502, 'candidates unavailable')
+  }
   if (act === 'decisions' && m === 'GET') return json({ rows: await sbJson(env, 'vulcan_gmaps_decisions?select=place_id,decision,vulcan_place_id,decided_by,decided_at&limit=5000') });
   if (m !== 'POST' || !['approve', 'discard', 'undo'].includes(act)) return err(404, 'not_found');
   const b = await readJson(req, 4000);
