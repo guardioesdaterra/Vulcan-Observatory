@@ -79,9 +79,9 @@ void main(){
   w = ringI + spokeI*.5 + petal + node + v1 + v2 + tip1 + tip2;
   }
   vec3 col = c / max(w, .001);
-  float al = clamp(fa*w*.8, 0., 1.);  // a little sparse on purpose: the page stays readable under the linework
+  float al = clamp(fa*w*.6, 0., 1.);  // sparse on purpose: the page stays readable under the linework
   col = mix(col, uLine, clamp(rim*.7, 0., 1.));
-  al = clamp(al + rim*.9, 0., 1.);
+  al = clamp(al + rim*.72, 0., 1.);
   float th = bayer4(fc);
   float on = step(th*.9 + .05, al);
   gl_FragColor = vec4(col*on, on);
@@ -101,6 +101,12 @@ export default defineNuxtPlugin((nuxtApp) => {
     const m = getComputedStyle(d).color.match(/[\d.]+/g) || ['20', '18', '15']; d.remove()
     return [Number(m[0]) / 255, Number(m[1]) / 255, Number(m[2]) / 255]
   }
+
+  // theme colours are read once and cached: re-reading them at nav time forces a sync style pass in the middle of the transition
+  let colLine: [number, number, number] | null = null, colAcc: [number, number, number] | null = null
+  const readCols = () => { colLine = rgb('--ink'); colAcc = rgb('--acc') }
+  new MutationObserver(() => { colLine = colAcc = null }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+  let pausedVids: HTMLVideoElement[] = []
 
   function init(): boolean {
     if (gl) return true
@@ -123,6 +129,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     cv.width = cv.height = 2; gl.viewport(0, 0, 2, 2)
     gl.uniform2f(U.uRes!, 2, 2); gl.uniform2f(U.uOrigin!, 1, 1); gl.uniform1f(U.uRM!, 1); gl.uniform1f(U.uP!, 0.5); gl.uniform1f(U.uT!, 0)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
+    readCols()
     return true
   }
   function setup() {
@@ -133,13 +140,14 @@ export default defineNuxtPlugin((nuxtApp) => {
     const cx = origin[0] * CW, cy = (1 - origin[1]) * CH
     gl.uniform2f(U.uRes!, CW, CH); gl.uniform2f(U.uOrigin!, cx, cy)
     gl.uniform1f(U.uRM!, Math.max(Math.hypot(cx, cy), Math.hypot(CW - cx, cy), Math.hypot(cx, CH - cy), Math.hypot(CW - cx, CH - cy)) / CH)
-    const line = rgb('--ink'), acc = rgb('--acc')
-    gl.uniform3fv(U.uLine!, line); gl.uniform3fv(U.uAccent!, acc); gl.uniform3fv(U.uNode!, acc)
+    if (!colLine || !colAcc) readCols()
+    gl.uniform3fv(U.uLine!, colLine!); gl.uniform3fv(U.uAccent!, colAcc!); gl.uniform3fv(U.uNode!, colAcc!)
   }
   function stop() {
     cancelAnimationFrame(raf); clearTimeout(safety); playing = false; phase = 'idle'; pendingReveal = false
     cv?.classList.remove('on'); document.documentElement.classList.remove('bloom-busy')
     if (gl) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT) }
+    const vids = pausedVids; pausedVids = []; vids.forEach((v) => { try { v.play().catch(() => {}) } catch {} })
   }
   function draw(p: number, now: number) { if (!gl) return; gl.uniform1f(U.uP!, p); gl.uniform1f(U.uT!, now / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3) }
 
@@ -149,6 +157,9 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (reduce || !init()) return ok()
       stop(); playing = true; phase = 'grow'
       setup(); cv!.classList.add('on')
+      // background videos keep decoding under the transition and steal frames from it; they resume when it ends
+      pausedVids = [...document.querySelectorAll('video')].filter((v) => !v.paused)
+      pausedVids.forEach((v) => { try { v.pause() } catch {} })
       document.documentElement.classList.add('bloom-busy')   // CSS loops on the page (frogs, marquee, bubbles) pause while the web plays
       safety = setTimeout(stop, 7000)
       let vt = 0, tg = 0, tr = 0, last = performance.now(), n = 0, sum = 0
@@ -186,6 +197,21 @@ export default defineNuxtPlugin((nuxtApp) => {
     origin = [(r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight]; lastPress = performance.now()
   }, { capture: true, passive: true })
 
+  // hover gives the prefetch a head start before the press lands (desktop)
+  addEventListener('pointerover', (e) => {
+    if ((e as PointerEvent).pointerType !== 'mouse') return
+    const href = ((e.target as Element | null)?.closest?.('a') as HTMLAnchorElement | null)?.getAttribute?.('href')
+    if (href && href.startsWith('/') && !href.startsWith('//')) preloadRouteComponents(href.split('#')[0]!).catch(() => {})
+  }, { passive: true })
+
+  // compile the shader and warm the canvas while the page is idle, not in the middle of the first navigation
+  nuxtApp.hook('app:mounted', () => {
+    if (reduce) return
+    const warm = () => { try { init() } catch {} }
+    if ('requestIdleCallback' in window) (window as any).requestIdleCallback(warm, { timeout: 2000 })
+    else setTimeout(warm, 900)
+  })
+
   router.beforeEach(async (to, from) => {
     if (!from.matched.length || to.path === from.path) return
     if (performance.now() - lastPress > 2500) origin = [0.5, 0.5]
@@ -196,8 +222,18 @@ export default defineNuxtPlugin((nuxtApp) => {
   nuxtApp.hook('page:finish', () => {
     if (!playing) return
     ;(nuxtApp as any).$lenis?.scrollTo(0, { immediate: true }); window.scrollTo(0, 0)
-    // the new page's mount work (hydration, observers, data parse) runs while the web is still fully grown; the reveal starts once the main thread is idle
-    const go = () => { pendingReveal = true }
-    requestAnimationFrame(() => requestAnimationFrame(() => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(go, { timeout: 300 }) : setTimeout(go, 120))))
+    // the new page's mount work (hydration, observers, data parse) runs while the web is still fully grown.
+    // the reveal starts only once the main thread is actually calm (two smooth frames in a row, capped),
+    // so it never plays its first frames into a blocked thread and stutters.
+    const t0 = performance.now()
+    let calm = 0, last = t0
+    const tick = () => {
+      if (!playing || pendingReveal) return
+      const now = performance.now(), dt = now - last; last = now
+      calm = dt < 34 ? calm + 1 : 0
+      if (calm >= 2 || now - t0 > 1200) { pendingReveal = true; return }
+      requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
   })
 })

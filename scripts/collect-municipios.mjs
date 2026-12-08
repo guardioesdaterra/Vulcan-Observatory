@@ -2,6 +2,7 @@
 // Every item keeps its source, URL and a date. A source that fails keeps the city's previous data for that block
 // (marked stale) and is listed in "status", so the page never shows invented or silently missing data.
 // Usage: node scripts/collect-municipios.mjs [slug ...]
+import { gunzipSync } from 'node:zlib'
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { decodeEntities, parseFeed, isExcluded } from './lib.mjs'
 
@@ -22,12 +23,20 @@ async function get(url, { as = 'json', headers = {}, timeout = 40000, tries = 2 
     try {
       const r = await fetch(url, { headers: { 'user-agent': UA, accept: '*/*', ...headers }, signal: AbortSignal.timeout(timeout), redirect: 'follow' })
       if (!r.ok) throw new Error(`HTTP ${r.status}`)
-      return as === 'json' ? await r.json() : as === 'buf' ? Buffer.from(await r.arrayBuffer()) : await r.text()
+      if (as === 'json') return await r.json()
+      const buf = Buffer.from(await r.arrayBuffer())
+      if (as === 'buf') return buf
+      // Some feeds (Plone) send gzip bytes without a usable header, or declare latin-1: decode explicitly.
+      const raw = buf[0] === 0x1f && buf[1] === 0x8b ? gunzipSync(buf) : buf
+      const cs = ((r.headers.get('content-type') || '').match(/charset=([\w-]+)/i) || raw.subarray(0, 200).toString('latin1').match(/encoding="([\w-]+)"/i) || [])[1] || 'utf-8'
+      return new TextDecoder(/^(iso-8859-1|latin1|windows-1252)$/i.test(cs) ? 'windows-1252' : 'utf-8').decode(raw)
     } catch (e) { err = e; await sleep(1200) }
   }
   throw new Error(`${err.message} ${url.slice(0, 120)}`)
 }
 const strip = (s) => decodeEntities(String(s ?? '')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+// Feed dates are instants; the city reads them in Brasília time (an item at 23:00 BRT is 02:00Z the next day).
+const isoBR = (d) => (d ? new Date(d).toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' }) : null)
 const iso = (d) => (d ? new Date(d).toISOString().slice(0, 10) : null)
 const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
@@ -124,11 +133,12 @@ async function camara(c) {
     out.what = 'matérias legislativas mais recentes (SAPL, API aberta da Câmara)'
   } else if (k.kind === 'wp') {
     const xml = await get(k.feed, { as: 'text' })
-    out.items = parseFeed(xml).slice(0, 15).map((i) => ({ title: i.title, date: iso(i.date), url: i.link }))
+    out.items = parseFeed(xml).slice(0, 15).map((i) => ({ title: i.title, date: isoBR(i.date), url: i.link }))
     out.what = 'notícias do site da Câmara (feed RSS)'
   } else if (k.kind === 'rss') {
     const xml = await get(k.feed, { as: 'text' })
-    out.items = parseFeed(xml).slice(0, 15).map((i) => ({ title: i.title, date: iso(i.date), url: i.link }))
+    const desc = new Map([...xml.matchAll(/<item[\s\S]*?<\/item>/g)].map((m) => [(m[0].match(/<link>([^<]+)<\/link>/) || [])[1], strip(decodeEntities((m[0].match(/<description>([\s\S]*?)<\/description>/) || [])[1] || ''))]))
+    out.items = parseFeed(xml).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 15).map((i) => ({ title: i.title, ...(desc.get(i.link) ? { text: desc.get(i.link).slice(0, 240) } : {}), date: isoBR(i.date), url: i.link }))
     out.what = 'notícias do site da Câmara (feed RSS)'
   } else if (k.kind === 'ds') {
     out.items = await dsNews(k.site, 8)
