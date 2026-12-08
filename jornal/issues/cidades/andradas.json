@@ -3,6 +3,31 @@
  "city_name": "Andradas",
  "issues": [
   {
+   "id": "andradas-weekly-2026-12-08",
+   "kind": "weekly",
+   "number": 2,
+   "city": "andradas",
+   "city_name": "Andradas",
+   "label": "2 de dezembro a 8 de dezembro de 2026",
+   "start": "2026-12-02",
+   "end": "2026-12-08",
+   "complete": true,
+   "data_as_of": "2026-12-07",
+   "pages": 3,
+   "headline": {
+    "noticias": 40,
+    "noticias_periodo": 5,
+    "camara": 15,
+    "cultura": 8
+   },
+   "file": "jornal-vulcao-andradas-weekly-2026-12-08.pdf",
+   "bytes": 350139,
+   "html": "jornal-vulcao-andradas-weekly-2026-12-08.html",
+   "data_json": "jornal-vulcao-andradas-weekly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-andradas-weekly-2026-12-08.csv",
+   "generated_at": "2026-12-08T08:17:39.649Z"
+  },
+  {
    "id": "andradas-monthly-2026-12-07",
    "kind": "monthly",
    "number": 1,

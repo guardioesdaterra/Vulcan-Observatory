@@ -3,6 +3,31 @@
  "city_name": "Águas da Prata",
  "issues": [
   {
+   "id": "aguas-da-prata-weekly-2026-12-08",
+   "kind": "weekly",
+   "number": 2,
+   "city": "aguas-da-prata",
+   "city_name": "Águas da Prata",
+   "label": "2 de dezembro a 8 de dezembro de 2026",
+   "start": "2026-12-02",
+   "end": "2026-12-08",
+   "complete": true,
+   "data_as_of": "2026-12-07",
+   "pages": 3,
+   "headline": {
+    "noticias": 15,
+    "noticias_periodo": 0,
+    "camara": 6,
+    "cultura": 12
+   },
+   "file": "jornal-vulcao-aguas-da-prata-weekly-2026-12-08.pdf",
+   "bytes": 359943,
+   "html": "jornal-vulcao-aguas-da-prata-weekly-2026-12-08.html",
+   "data_json": "jornal-vulcao-aguas-da-prata-weekly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-aguas-da-prata-weekly-2026-12-08.csv",
+   "generated_at": "2026-12-08T08:17:38.889Z"
+  },
+  {
    "id": "aguas-da-prata-monthly-2026-12-07",
    "kind": "monthly",
    "number": 1,

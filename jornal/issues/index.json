@@ -1,6 +1,35 @@
 {
  "issues": [
   {
+   "id": "weekly-2026-12-08",
+   "kind": "weekly",
+   "number": 2,
+   "label": "5 de dezembro a 8 de dezembro de 2026",
+   "start": "2026-12-05",
+   "window_start": "2026-12-02",
+   "end": "2026-12-08",
+   "complete": true,
+   "base": "2026-12-05",
+   "compare_since": "2026-12-05",
+   "partial_window": true,
+   "data_as_of": "2026-12-08",
+   "pages": 7,
+   "headline_metrics": {
+    "processos": 2047,
+    "terras_raras": 236,
+    "noticias": 145
+   },
+   "diff": {
+    "processos_novos": 0,
+    "processos_saidas": 0,
+    "fase_mudou": 0,
+    "noticias_novas": 142
+   },
+   "file": "jornal-vulcao-weekly-2026-12-08.pdf",
+   "bytes": 3659261,
+   "generated_at": "2026-12-08T08:17:36.329Z"
+  },
+  {
    "id": "weekly-2026-12-07",
    "kind": "weekly",
    "number": 1,
