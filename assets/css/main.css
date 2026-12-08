@@ -118,6 +118,11 @@ html:has(.fab):not(.has-dock) body { padding-bottom:110px }
 
 .fs-row.fs-r .fs { left:calc(var(--o, 0vw) * -1) } .fs-row.fs-l .fs { left:var(--o, 0vw) }
 .fs-row.fs-hero .fs, .fs-row.fs-foot .fs { left:0 }
+/* home mobile: lobo maior e respiro distribuído entre o bloco de texto e o cartão de destaques (telas altas) */
+@media (max-width:800px) and (min-height:761px) {
+  main.home .hero .fs-row.fs-hero { margin-top:clamp(2rem, 7vh, 4.5rem) }
+  main.home .hero .fs-row.fs-hero .fs.big .fs-b { width:clamp(140px, 38vw, 190px) }
+}
 
 /* Velvet: a fine pile (layered noise) plus a soft inner light on every solid surface. Pure CSS, one tiny tiled SVG, no images to load. */
 :root { --nf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.3 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --ns:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --pile:radial-gradient(130% 90% at 50% -10%, rgba(255,255,255,.12), transparent 62%), linear-gradient(115deg, rgba(255,255,255,.07), transparent 38%, rgba(0,0,0,.07) 70%, rgba(255,255,255,.05)), linear-gradient(rgba(0,0,0,0) 50%, rgba(0,0,0,.13)) }
