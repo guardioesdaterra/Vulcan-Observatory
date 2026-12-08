@@ -8,6 +8,35 @@
       </div>
       <NuxtLink to="/conta" class="btn line">{{ ready && cities.length ? L('Mudar cidades', 'Change cities') : L('Escolher cidades', 'Choose cities') }}</NuxtLink>
     </div>
+    <section class="bl-c bl-ed" aria-labelledby="bl-ed">
+      <h2 id="bl-ed" class="display">{{ L('Edições em PDF e dados abertos', 'PDF editions and open data') }}</h2>
+      <p class="bl-p">{{ L('Toda semana (domingo) e todo dia 1º, o Jornal do Vulcão fecha uma edição por cidade. Cada edição sai em PDF, em página web e com os dados brutos (JSON e CSV), tudo aberto para ler e baixar sem login.', 'Every week (Sunday) and every 1st of the month, the Jornal do Vulcão closes one edition per city. Each edition comes out as a PDF, a web page and the raw data (JSON and CSV), all open to read and download without login.') }}</p>
+      <p v-if="!edCities.length" class="mono bl-note" role="status">{{ L('Carregando edições…', 'Loading editions…') }}</p>
+      <div v-else class="bl-m">
+        <h3 class="mono bl-h">{{ L('Um PDF só, das cidades que você escolher', 'One merged PDF, for the cities you choose') }}</h3>
+        <div class="bl-mc" role="group" :aria-label="L('Cidades do PDF único', 'Cities for the merged PDF')">
+          <button v-for="c in edCities" :key="c.slug" type="button" class="chip" :class="{ on: mergeSel.includes(c.slug) }" :aria-pressed="mergeSel.includes(c.slug)" @click="mergeToggle(c.slug)">{{ cityLabel(c.name) }}</button>
+        </div>
+        <p class="bl-mb"><button type="button" class="btn" :disabled="merging || !mergeItems.length" @click="mergePdf">{{ merging ? L('Montando o PDF…', 'Building the PDF…') : L('Baixar um PDF só', 'Download one merged PDF') + ' · ' + (kind === 'weekly' ? L('Semanal', 'Weekly') : L('Mensal', 'Monthly')) + (mergeItems.length ? ' · ' + mergeItems.length + ' ' + (mergeItems.length === 1 ? L('cidade', 'city') : L('cidades', 'cities')) : '') }}</button></p>
+        <p v-if="mergeMsg" class="mono bl-note" role="status">{{ mergeMsg }}</p>
+      </div>
+      <div v-for="c in edCities" :key="c.slug" class="bl-ec">
+        <h3 class="display">{{ cityLabel(c.name) }}</h3>
+        <div v-for="i in [edLatest(c, 'weekly'), edLatest(c, 'monthly')]" :key="i.kind" class="bl-ee">
+          <template v-if="i">
+            <span class="mono bl-ek">{{ (i.kind === 'weekly' ? L('Semanal', 'Weekly') : L('Mensal', 'Monthly')) }} · nº {{ i.number }} · {{ i.label }}</span>
+            <span class="bl-eb">
+              <a class="btn line" :href="edUrl(c, i.file)" target="_blank" rel="noopener">PDF</a>
+              <a class="btn line" :href="edUrl(c, i.html)" target="_blank" rel="noopener">{{ L('Web', 'Web') }}</a>
+              <a class="btn line" :href="edUrl(c, i.data_json)" target="_blank" rel="noopener">JSON</a>
+              <a class="btn line" :href="edUrl(c, i.data_csv)" download>CSV</a>
+            </span>
+          </template>
+        </div>
+        <NuxtLink class="mono bl-src" :to="'/municipio/' + c.slug + '#mp-jornal'">{{ L('Arquivo de edições de', 'Edition archive of') }} {{ cityLabel(c.name) }}</NuxtLink>
+      </div>
+      <p class="mono bl-src">{{ L('Fonte', 'Source') }}: Jornal do Vulcão · {{ L('só fontes públicas, cada item com fonte e data', 'public sources only, every item with source and date') }} · <NuxtLink to="/jornal">{{ L('Todas as edições', 'All editions') }}</NuxtLink></p>
+    </section>
     <p v-if="!ready" class="mono bl-note" role="status">{{ L('Montando o boletim…', 'Building the bulletin…') }}</p>
     <div v-else-if="!cities.length" class="bl-empty"><p>{{ L('Escolha a cidade onde você mora e as que frequenta para montar o boletim.', 'Choose the city you live in and the ones you visit to build the bulletin.') }}</p><NuxtLink to="/conta" class="btn">{{ L('Entrar e escolher', 'Sign in and choose') }}</NuxtLink></div>
     <template v-else>
@@ -34,27 +63,6 @@
         <a class="btn" :href="base + 'jornal/' + issue.file" target="_blank" rel="noopener">{{ L('Ler o PDF', 'Read the PDF') }}</a>
       </section>
     </template>
-    <section class="bl-c bl-ed" aria-labelledby="bl-ed">
-      <h2 id="bl-ed" class="display">{{ L('Edições em PDF e dados abertos', 'PDF editions and open data') }}</h2>
-      <p class="bl-p">{{ L('Toda semana (domingo) e todo dia 1º, o Jornal do Vulcão fecha uma edição por cidade. Cada edição sai em PDF, em página web e com os dados brutos (JSON e CSV), tudo aberto para ler e baixar sem login.', 'Every week (Sunday) and every 1st of the month, the Jornal do Vulcão closes one edition per city. Each edition comes out as a PDF, a web page and the raw data (JSON and CSV), all open to read and download without login.') }}</p>
-      <p v-if="!edCities.length" class="mono bl-note" role="status">{{ L('Carregando edições…', 'Loading editions…') }}</p>
-      <div v-for="c in edCities" :key="c.slug" class="bl-ec">
-        <h3 class="display">{{ cityLabel(c.name) }}</h3>
-        <div v-for="i in [edLatest(c, 'weekly'), edLatest(c, 'monthly')]" :key="i.kind" class="bl-ee">
-          <template v-if="i">
-            <span class="mono bl-ek">{{ (i.kind === 'weekly' ? L('Semanal', 'Weekly') : L('Mensal', 'Monthly')) }} · nº {{ i.number }} · {{ i.label }}</span>
-            <span class="bl-eb">
-              <a class="btn line" :href="edUrl(c, i.file)" target="_blank" rel="noopener">PDF</a>
-              <a class="btn line" :href="edUrl(c, i.html)" target="_blank" rel="noopener">{{ L('Web', 'Web') }}</a>
-              <a class="btn line" :href="edUrl(c, i.data_json)" target="_blank" rel="noopener">JSON</a>
-              <a class="btn line" :href="edUrl(c, i.data_csv)" download>CSV</a>
-            </span>
-          </template>
-        </div>
-        <NuxtLink class="mono bl-src" :to="'/municipio/' + c.slug + '#mp-jornal'">{{ L('Arquivo de edições de', 'Edition archive of') }} {{ cityLabel(c.name) }}</NuxtLink>
-      </div>
-      <p class="mono bl-src">{{ L('Fonte', 'Source') }}: Jornal do Vulcão · {{ L('só fontes públicas, cada item com fonte e data', 'public sources only, every item with source and date') }} · <NuxtLink to="/jornal">{{ L('Todas as edições', 'All editions') }}</NuxtLink></p>
-    </section>
   </main>
 </template>
 <script setup lang="ts">
@@ -83,6 +91,7 @@ onMounted(async () => {
   allQ.value = (await get('data/perguntas.json'))?.questions || []
   issues.value = (await get('jornal/index.json'))?.issues || []
   edCities.value = (await get('jornal/cidades/index.json'))?.cities || []
+  mergeSel.value = cities.value.filter((s) => edCities.value.some((c) => c.slug === s))
   ready.value = true
 })
 type Ed = { id: string; kind: 'weekly' | 'monthly'; number: number; label: string; end: string; file: string; html: string; data_json: string; data_csv: string }
@@ -90,6 +99,37 @@ type EdCity = { slug: string; name: string; issues: Ed[] }
 const edCities = ref<EdCity[]>([])
 const edLatest = (c: EdCity, k: string) => c.issues.filter((i) => i.kind === k && i.file).sort((a, b) => b.end.localeCompare(a.end))[0]
 const edUrl = (c: EdCity, f: string) => `${base}jornal/cidades/${c.slug}/${f}`
+// Merged PDF: one download with the latest edition (weekly/monthly, follows the period toggle) of each chosen city.
+const mergeSel = ref<string[]>([])
+const merging = ref(false)
+const mergeMsg = ref('')
+const mergeToggle = (s: string) => { mergeSel.value = mergeSel.value.includes(s) ? mergeSel.value.filter((x) => x !== s) : [...mergeSel.value, s] }
+const mergeItems = computed(() => mergeSel.value.map((s) => { const c = edCities.value.find((x) => x.slug === s); const i = c ? edLatest(c, kind.value) : null; return c && i ? { c, i } : null }).filter((x): x is { c: EdCity; i: Ed } => !!x))
+async function mergePdf() {
+  if (merging.value || !mergeItems.value.length) return
+  merging.value = true; mergeMsg.value = ''
+  try {
+    const { PDFDocument } = await import('pdf-lib')
+    const out = await PDFDocument.create()
+    out.setTitle(L('Jornal do Vulcão, edições das cidades escolhidas', 'Volcano Journal, editions of the chosen cities'))
+    let n = 0
+    for (const { c, i } of mergeItems.value) {
+      try {
+        const r = await fetch(edUrl(c, i.file))
+        if (!r.ok) continue
+        const src = await PDFDocument.load(await r.arrayBuffer(), { ignoreEncryption: true })
+        for (const p of await out.copyPages(src, src.getPageIndices())) out.addPage(p)
+        n++
+      } catch { /* skip a broken edition */ }
+    }
+    if (!n) { mergeMsg.value = L('Nenhuma edição deste período nas cidades escolhidas.', 'No edition of this period in the chosen cities.'); return }
+    const bytes = await out.save()
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
+    const a = document.createElement('a')
+    a.href = url; a.download = `jornal-vulcao-${kind.value}-${new Date().toISOString().slice(0, 10)}.pdf`; a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 8000)
+  } catch { mergeMsg.value = L('Não consegui montar o PDF agora.', 'Could not build the PDF right now.') } finally { merging.value = false }
+}
 const days = computed(() => (kind.value === 'weekly' ? 7 : 30))
 const cut = computed(() => { const d = new Date(); d.setDate(d.getDate() - days.value); return d.toISOString().slice(0, 10) })
 const byDate = (a: It, b: It) => (a.date < b.date ? 1 : -1)
@@ -113,7 +153,11 @@ const lede = computed(() => L(`Notícias, itens da Câmara, perguntas e pedidos 
 .bl-h { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; margin:1.2rem 0 .4rem; font-weight:600 }
 .bl-l { list-style:none; margin:0 0 1rem; padding:0 } .bl-l li { display:grid; gap:.2rem; padding:.8rem 0; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); line-height:1.4 } .bl-l li span { font-size:.78rem; opacity:.75 }
 .bl-l a { color:inherit; text-underline-offset:3px; overflow-wrap:anywhere } .bl-src, .bl-p { margin:0 0 1rem } .bl-src { font-size:.8rem }
-.bl-ed { margin-top:3.4rem; padding-top:2.2rem; border-top:1.5px solid var(--ink) }
+.bl-ed { margin:0 0 3rem }
+.bl-m { margin:0 0 1.6rem; padding:1rem 1.1rem; border:1.5px solid var(--ink); border-radius:20px }
+.bl-mc { display:flex; flex-wrap:wrap; gap:.45rem; margin:.2rem 0 1rem }
+.bl-mb { margin:0 }
+.bl-mb .btn:disabled { opacity:.55; cursor:default }
 .bl-ec { margin:0 0 1.6rem; padding:1rem 1.1rem; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:20px }
 .bl-ec h3 { font-size:1.6rem; margin:0 0 .6rem; font-weight:400 }
 .bl-ee { display:grid; gap:.45rem; padding:.7rem 0; border-top:1px dashed color-mix(in srgb,currentColor 25%,transparent) }
