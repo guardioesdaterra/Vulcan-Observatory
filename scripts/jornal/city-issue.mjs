@@ -88,7 +88,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const fp = posts.find((x) => x.slug === fslug)
   const fextra = featsExtra.find((x) => x.slug === fslug) || null
   const fimg = fp && fp.credit && (fp.cover || fp.poster) && existsSync(join(resolve(dataDir, '..'), (fp.cover || fp.poster).replace(/^\//, ''))) ? 'file://' + join(resolve(dataDir, '..'), (fp.cover || fp.poster).replace(/^\//, '')) : null
-  const tot = fp ? 4 : 3
+  const tot = fp && fextra ? 5 : fp ? 4 : 3
   const folio = (n, sec) => `<div class="folio"><span>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</span><span>${esc(sec)}</span><span>${n}/${tot}</span></div>`
 
   // ====== CAPA ======
@@ -106,7 +106,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     <div class="abs anton" style="left:20px;top:106px;font-size:${Math.min(128, Math.floor(730 / (doc.name.length * 0.5)))}px;white-space:nowrap;line-height:1;color:#0e0e0c;z-index:3;transform:rotate(-1.8deg);letter-spacing:-.005em;text-transform:uppercase">${esc(doc.name)}</div>
     <div class="abs ital" style="left:30px;top:330px;font-size:23px;width:440px;line-height:1.08;z-index:4">O que a cidade viveu no período: imprensa, Câmara, cultura e território, cada item com fonte e data.</div>
     <div class="abs" style="left:34px;top:470px;width:724px;z-index:6">${scrap(`<div class="lbl" style="margin-bottom:8px">A cidade em números · dados de ${dBR(dataAsOf)}</div><div style="display:flex;flex-wrap:wrap;gap:18px 34px">${stats.map((s) => `<div><div class="anton" style="font-size:64px;line-height:.95">${s.k}</div><div class="lbl" style="margin-top:3px;max-width:180px">${esc(s.l)}</div></div>`).join('')}</div>`, { seed: 21, rot: -1.2, bg: '#f6f2ea', tape: 2, pad: 18, shadow: 7 })}</div>
-    <div class="abs" style="left:34px;top:830px;width:340px;z-index:7">${scrap(`<div class="lbl" style="margin-bottom:5px">Nesta edição</div><div class="serif" style="font-size:16px;line-height:1.25">2 · Imprensa e Câmara no período<br>${fp ? '3 · Destaque: ' + esc(fp.title_pt) + '<br>4' : '3'} · Cultura, território e fontes</div>`, { seed: 55, rot: 1.4, bg: '#ffd23f', tape: 1, pad: 12, shadow: 5 })}</div>
+    <div class="abs" style="left:34px;top:830px;width:340px;z-index:7">${scrap(`<div class="lbl" style="margin-bottom:5px">Nesta edição</div><div class="serif" style="font-size:16px;line-height:1.25">2 · Imprensa e Câmara no período<br>${fp ? '3 · Destaque: ' + esc(fp.title_pt) + '<br>' : ''}${fp && fextra ? '4 · A comitiva no encontro<br>5' : fp ? '4' : '3'} · Cultura, território e fontes</div>`, { seed: 55, rot: 1.4, bg: '#ffd23f', tape: 1, pad: 12, shadow: 5 })}</div>
     <div class="abs" style="left:466px;top:846px;width:292px;z-index:7"><div class="stamp acc" style="font-size:22px;transform:rotate(5deg)">Dados abertos<br>com fonte</div><div class="lbl" style="margin-top:12px;line-height:1.5">Toda ${kindTxt === 'semanal' ? 'semana, no domingo' : 'edição mensal, no dia 1º'}, uma edição nova de cada cidade.</div></div>
     <div class="abs lbl" style="left:28px;right:28px;bottom:16px;z-index:9;line-height:1.5;font-size:7.5px">Fontes: imprensa regional (títulos e links), sites oficiais da Câmara e da prefeitura, IBGE, iNaturalist, Wikipédia, OpenStreetMap. Detalhes e licenças na última página.</div>
   </section>`)
@@ -125,13 +125,23 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     const pf = fp.published_at ? String(fp.published_at).slice(0, 10) : ''
     const paras = String(fp.body_pt || '').split(/\n\n+/).map((x) => `<p style="margin:0 0 8px">${esc(x)}</p>`).join('')
     const fsrc = (fp.sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''} · ${esc(x.license || '')} · coletado em ${dBR(x.collected_at)}`).join('<br>')
-    const xsrc = (fextra && fextra.extra_sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''}`).join('<br>')
     pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(doc.name)} · destaque · ${dBR(pf)}</div><div class="anton" style="font-size:40px;line-height:1.02">${esc(fp.title_pt).toUpperCase()}</div>`, { seed: 401, rot: -1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
-    ${fimg ? `<div class="abs" style="left:34px;top:190px;width:700px">${scrap(`<div class="ht color" style="height:${fextra ? 330 : 430}px"><img src="@@FIMG@@"></div><div class="cap">${esc(fp.credit)}</div>`, { seed: 402, rot: -1.2, bg: '#f6f2ea', tape: 2, pad: 10, shadow: 6 })}</div>` : ''}
-    <div class="abs" style="left:28px;top:${fimg ? (fextra ? 570 : 690) : 190}px;width:738px">${scrap(`<div class="serif" style="font-size:19px;line-height:1.15;margin-bottom:8px">${esc(fp.excerpt_pt || '')}</div><div style="font-size:10.5px;line-height:1.45">${paras}</div><div class="cap">Fontes: ${fsrc}</div>`, { seed: 403, rot: .3, bg: '#ffd23f', pad: 14, shadow: 5, tape: 1 })}</div>
-    ${fextra ? `<div class="abs" style="left:28px;top:830px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">A comitiva no encontro</div><div style="font-size:10px;line-height:1.45">${esc(fextra.relato_pt || '')}</div><div class="cap">Fontes: ${xsrc}</div>`, { seed: 404, rot: -.4, bg: '#f6f2ea', pad: 12, shadow: 5, tape: 1 })}</div>` : ''}
+    ${fimg ? `<div class="abs" style="left:34px;top:190px;width:700px">${scrap(`<div class="ht color" style="height:430px"><img src="@@FIMG@@"></div><div class="cap">${esc(fp.credit)}</div>`, { seed: 402, rot: -1.2, bg: '#f6f2ea', tape: 2, pad: 10, shadow: 6 })}</div>` : ''}
+    <div class="abs" style="left:28px;top:${fimg ? 690 : 190}px;width:738px">${scrap(`<div class="serif" style="font-size:19px;line-height:1.15;margin-bottom:8px">${esc(fp.excerpt_pt || '')}</div><div style="font-size:10.5px;line-height:1.45">${paras}</div><div class="cap">Fontes: ${fsrc}</div>`, { seed: 403, rot: .3, bg: '#ffd23f', pad: 14, shadow: 5, tape: 1 })}</div>
     ${folio(3, 'Destaque')}</section>`)
+  }
+  // ====== A COMITIVA NO ENCONTRO (destaques com relato do editor / comitiva) ======
+  if (fp && fextra) {
+    const pf = fp.published_at ? String(fp.published_at).slice(0, 10) : ''
+    const xsrc = ((fextra && fextra.extra_sources) || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''}`).join('<br>')
+    const parl = (fextra.parlamentares || [])
+    const parlRows = parl.map((x) => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.mandato)}</td><td>${esc(x.tipo)}</td></tr>`).join('')
+    pages.push(`<section class="page">
+    <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(doc.name)} · destaque · ${dBR(pf)}</div><div class="anton" style="font-size:40px;line-height:1.02">A COMITIVA NO ENCONTRO</div>`, { seed: 451, rot: 1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
+    <div class="abs" style="left:28px;top:170px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Relato do editor / comitiva</div><div style="font-size:10.5px;line-height:1.5">${esc(fextra.relato_pt || '')}</div><div class="cap">Registro, álbum e perfis: ${xsrc}</div>`, { seed: 452, rot: -.4, bg: '#f6f2ea', pad: 12, shadow: 5, tape: 1 })}</div>
+    ${parl.length ? `<div class="abs" style="left:28px;top:560px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Parlamentares</div><table class="t" style="font-size:10px"><tr><th>Nome</th><th>Mandato</th><th>Participação</th></tr>${parlRows}</table><div class="cap">Presença e apoio informados pelo editor, não verificados. Mandatos conforme ALMG e Câmara dos Deputados.</div>`, { seed: 453, rot: .4, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>` : ''}
+    ${folio(4, 'A comitiva')}</section>`)
   }
 
   // ====== CULTURA, TERRITÓRIO E FONTES ======
@@ -177,7 +187,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
 
   return {
     makeHtml: (faces, imgSrc) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</title><style>${CSS(faces, grainPng())}${BACKDROP_CSS(grainPng())}</style></head><body>${decorate(pages, [...`${city.slug}${kind}${end}`].reduce((a, c) => a + c.charCodeAt(0), 0)).join('\n').replace(/@@FIMG@@/g, imgSrc || fimg || '')}</body></html>`,
-    raw: { id, kind, number, city: city.slug, city_name: doc.name, label, start: per.start, end: per.end, complete: per.complete, generated_at: new Date().toISOString(), data_as_of: dataAsOf, featured: fp ? { slug: fp.slug, title: fp.title_pt, date: String(fp.published_at || '').slice(0, 10), photo_credit: fp.credit, sources: fp.sources } : null, items, sources },
+    raw: { id, kind, number, city: city.slug, city_name: doc.name, label, start: per.start, end: per.end, complete: per.complete, generated_at: new Date().toISOString(), data_as_of: dataAsOf, featured: fp ? { slug: fp.slug, title: fp.title_pt, date: String(fp.published_at || '').slice(0, 10), photo_credit: fp.credit, sources: fp.sources, relato: fextra ? fextra.relato_pt || null : null, parlamentares: fextra ? fextra.parlamentares || [] : [] } : null, items, sources },
     csv,
     feat: fimg ? { path: fimg.replace('file://', ''), name: fimg.split('/').pop() } : null,
     meta: { id, kind, number, city: city.slug, city_name: doc.name, label, start: per.start, end: per.end, complete: per.complete, data_as_of: dataAsOf, pages: pages.length, headline: { noticias: newsAll.length, noticias_periodo: newsWin.length, camara: camAll.length, cultura: cultura.length } },

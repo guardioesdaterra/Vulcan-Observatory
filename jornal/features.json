@@ -1,16 +1,70 @@
 {
-  "features": [
+ "features": [
+  {
+   "slug": "encontro-estadual-climax-mg",
+   "cities": [
+    "pocos-de-caldas",
+    "aguas-da-prata"
+   ],
+   "relato_pt": "A comitiva do Planalto Vulcânico esteve nos três dias do encontro, ao lado de povos indígenas, comunidades tradicionais e pessoas atingidas por desastres socioambientais, como os de Mariana e Brumadinho. A delegação de Águas da Prata levou o alerta da comunidade sobre o risco radioativo da unidade da INB em Caldas (MG) e a urgência de soluções construídas com a comunidade: transição agroecológica, monitoramento comunitário da água e o lançamento do Observatório do Vulcão. A comitiva também visitou o Museu de Mineração e do Ferro com a comunidade diretamente atingida, para sessões de gravação, e articulou com o movimento indígena, o movimento negro e dos quilombos, o hip hop, a mídia independente regional e parlamentares governistas. Relato do editor / comitiva.",
+   "extra_sources": [
     {
-      "slug": "encontro-estadual-climax-mg",
-      "cities": ["pocos-de-caldas", "aguas-da-prata"],
-      "relato_pt": "A comitiva do Planalto Vulcânico esteve nos três dias do encontro, ao lado de povos indígenas, comunidades tradicionais e pessoas atingidas por desastres socioambientais, como os de Mariana e Brumadinho. A delegação de Águas da Prata levou o alerta da comunidade sobre o risco radioativo da unidade da INB em Caldas (MG) e a urgência de soluções construídas com a comunidade: transição agroecológica, monitoramento comunitário da água e o lançamento do Observatório do Vulcão. A comitiva também visitou o Museu de Mineração e do Ferro com a comunidade diretamente atingida, para sessões de gravação, e articulou com o movimento indígena, o movimento negro e dos quilombos, o hip hop, a mídia independente regional e parlamentares governistas. Relato do editor / comitiva.",
-      "extra_sources": [
-        { "name": "Álbum da cobertura colaborativa (Google Fotos)", "url": "https://photos.app.goo.gl/i8D47XkAsqBquKLw7", "license": "álbum colaborativo", "collected_at": "2026-12-08" },
-        { "name": "Clímax (@climax.now) · Instagram", "url": "https://instagram.com/climax.now", "license": "perfil público", "collected_at": "2026-12-08" },
-        { "name": "Mídia NINJA (@midianinja) · Instagram", "url": "https://instagram.com/midianinja", "license": "perfil público", "collected_at": "2026-12-08" },
-        { "name": "Minas NINJA (@minasninja) · Instagram", "url": "https://instagram.com/minasninja", "license": "perfil público", "collected_at": "2026-12-08" },
-        { "name": "Casa Semifusa (@casasemifusa) · festa do Dia da Consciência Negra, 20/11 · Instagram", "url": "https://instagram.com/casasemifusa", "license": "perfil público", "collected_at": "2026-12-08" }
-      ]
+     "name": "Álbum da cobertura colaborativa (Google Fotos)",
+     "url": "https://photos.app.goo.gl/i8D47XkAsqBquKLw7",
+     "license": "álbum colaborativo",
+     "collected_at": "2026-12-08"
+    },
+    {
+     "name": "Clímax (@climax.now) · Instagram",
+     "url": "https://instagram.com/climax.now",
+     "license": "perfil público",
+     "collected_at": "2026-12-08"
+    },
+    {
+     "name": "Mídia NINJA (@midianinja) · Instagram",
+     "url": "https://instagram.com/midianinja",
+     "license": "perfil público",
+     "collected_at": "2026-12-08"
+    },
+    {
+     "name": "Minas NINJA (@minasninja) · Instagram",
+     "url": "https://instagram.com/minasninja",
+     "license": "perfil público",
+     "collected_at": "2026-12-08"
+    },
+    {
+     "name": "Casa Semifusa (@casasemifusa) · festa do Dia da Consciência Negra, 20/11 · Instagram",
+     "url": "https://instagram.com/casasemifusa",
+     "license": "perfil público",
+     "collected_at": "2026-12-08"
     }
-  ]
+   ],
+   "parlamentares": [
+    {
+     "name": "Bella Gonçalves",
+     "mandato": "deputada estadual (ALMG)",
+     "tipo": "presença",
+     "fonte_mandato": "https://www.almg.gov.br"
+    },
+    {
+     "name": "Andreia de Jesus",
+     "mandato": "deputada estadual (ALMG)",
+     "tipo": "presença",
+     "fonte_mandato": "https://www.almg.gov.br/a-assembleia/deputados/deputado/?id=26143"
+    },
+    {
+     "name": "Duda Salabert",
+     "mandato": "deputada federal (Câmara dos Deputados)",
+     "tipo": "apoio",
+     "fonte_mandato": "https://www.camara.leg.br/deputados/220623"
+    },
+    {
+     "name": "Célia Xakriabá",
+     "mandato": "deputada federal (Câmara dos Deputados)",
+     "tipo": "apoio",
+     "fonte_mandato": "https://www.camara.leg.br/deputados/206018"
+    }
+   ]
+  }
+ ]
 }
