@@ -93,7 +93,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   let cv: HTMLCanvasElement | null = null, gl: WebGLRenderingContext | null = null, U: Record<string, WebGLUniformLocation | null> = {}
   let raf = 0, safety: ReturnType<typeof setTimeout> | undefined, playing = false, scale = 0.4 * (matchMedia('(pointer: coarse)').matches ? 0.8 : 1)
   let CW = 0, CH = 0, origin: [number, number] = [0.5, 0.5], lastPress = 0, phase: 'idle' | 'grow' | 'hold' | 'reveal' = 'idle', pendingReveal = false
-  const GROW = 675, REVEAL = 825
+  const GROW = 400, REVEAL = 500
 
   // colours come from the site's own tokens (editorial palette, light and dark): ink for the line, the accent for details
   const rgb = (v: string): [number, number, number] => {
