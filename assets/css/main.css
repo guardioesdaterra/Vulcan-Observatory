@@ -202,3 +202,12 @@ main h2 { text-wrap:balance }
 /* /mapa: Contribute button sits inside the reserved strip below the map frame */
 html.mapa-pg .fab { bottom: calc(var(--dock-h) + 10px) }
 html.mapa-pg body { padding-bottom: 0 !important }
+
+/* perf: no live blur during the page transition (the curtain covers the swap) */
+html.bloom-busy * { -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
+/* perf: on phones the glass chrome uses a near-solid tint instead of a 24px live blur */
+@media (max-width:800px) {
+  .dock, .dk-sub, .sn-fab, .sn-top, .sn-sheet { -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
+  .dock, .dk-sub, .sn-dock, .sn-sheet, .snd { --g-bg:rgba(8,8,8,.94) }
+  main .filters.filters { -webkit-backdrop-filter:none; backdrop-filter:none }
+}
