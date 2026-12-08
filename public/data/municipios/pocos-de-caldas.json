@@ -5,10 +5,10 @@
  "ibge": 3151800,
  "lat": -21.7878,
  "lon": -46.5619,
- "generated_at": "2026-12-07T06:41:43.702Z",
+ "generated_at": "2026-12-07T22:00:02.862Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "title": "Poços de Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Poços de Caldas é um município brasileiro do estado de Minas Gerais, na Região Sudeste do país. Está localizado na Região Imediata de Poços de Caldas e na Região Geográfica Intermediária de Pouso Alegre. Segundo a estimativa do IBGE para 2024, possui 171 533 habitantes, sendo o 15º município mais populoso do estado e o mais populoso do Sul de Minas.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "qid": "Q817216",
    "url": "https://www.wikidata.org/wiki/Q817216",
    "population": {
@@ -223,10 +223,11 @@
     }
    ],
    "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
-   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7878,-46.5619"
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7878,-46.5619",
+   "stale": true
   },
   "inat": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "place_id": 22254,
    "place": "Poços de Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=22254&quality_grade=research",
@@ -358,15 +359,91 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "name": "Câmara Municipal de Poços de Caldas",
    "site": "https://www.pocosdecaldas.mg.leg.br/",
-   "items": [],
-   "method": "link",
-   "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
+   "items": [
+    {
+     "title": "Câmara de Poços elege nova Mesa Diretora para o biênio 2027/2028",
+     "date": "2026-12-07",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/camara-de-pocos-elege-nova-mesa-diretora-para-o-bienio-2027-2028"
+    },
+    {
+     "title": "3. Guarulhos-SP: o bloco que entrou no calendário",
+     "date": "2026-12-07",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada/guarulhos-sp-o-bloco-que-entrou-no-calendario"
+    },
+    {
+     "title": "Cerimônia de inauguração da TV Câmara acontece na próxima sexta-feira",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/cerimonia-de-inauguracao-da-tv-camara-acontece-na-proxima-sexta-feira"
+    },
+    {
+     "title": "Dofu questiona andamento de programa de cidadania e sustentabilidade nas escolas",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/dofu-questiona-andamento-de-programa-de-cidadania-e-sustentabilidade-nas-escolas"
+    },
+    {
+     "title": "Audiência vai debater desafios e propostas para o fortalecimento do turismo em Poços",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/audiencia-vai-debater-desafios-e-propostas-para-o-fortalecimento-do-turismo-em-pocos"
+    },
+    {
+     "title": "Flavinho aciona MP por atrasos nos pagamentos às instituições e falta de transporte rural",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/flavinho-aciona-mp-por-atrasos-nos-pagamentos-as-instituicoes-e-falta-de-transporte-rural"
+    },
+    {
+     "title": "Escola SESI e PUC Minas são destaques no Câmara em Visita de novembro",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/escola-sesi-e-puc-minas-sao-destaques-no-camara-em-visita-de-novembro"
+    },
+    {
+     "title": "2 . Ribeirão Preto-SP: um dia contra o estigma",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada/2-ribeirao-preto-sp-um-dia-contra-o-estigma"
+    },
+    {
+     "title": "Câmara realiza Sessão Comemorativa pelos 20 anos do SAMU em Poços de Caldas",
+     "date": "2026-12-03",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/camara-realiza-sessao-comemorativa-pelos-20-anos-do-samu-em-pocos-de-caldas"
+    },
+    {
+     "title": "Mafra questiona suspensão de licitação do Plano de Saneamento e seus impactos após chuvas",
+     "date": "2026-12-03",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/mafra-questiona-suspensao-de-licitacao-do-plano-de-saneamento-e-seus-impactos-apos-chuvas"
+    },
+    {
+     "title": "Álvaro Cagnani recebe resposta sobre prevenção e atendimento de pneumonia infantil",
+     "date": "2026-12-03",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/alvaro-cagnani-recebe-resposta-sobre-prevencao-e-atendimento-de-pneumonia-infantil"
+    },
+    {
+     "title": "1. Minas Gerais: o caminho de Guimarães Rosa",
+     "date": "2026-12-03",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada/1-minas-gerais-o-caminho-de-guimaraes-rosa"
+    },
+    {
+     "title": "1ª temporada",
+     "date": "2026-12-02",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada"
+    },
+    {
+     "title": "Dose Legal",
+     "date": "2026-12-02",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal"
+    },
+    {
+     "title": "Biblioteca do Poder Legislativo",
+     "date": "2026-12-02",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas"
+    }
+   ],
+   "method": "rss",
+   "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "counts": {
     "agente_cultural": 61,
     "ponto_turistico": 29,
@@ -1531,7 +1608,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -1618,7 +1695,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "links": [
     {
      "status": "official: resultado preliminar da habilitação (edital de oportunidades)",
@@ -1681,7 +1758,7 @@
    "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "items": [
     {
      "title": "História",
@@ -1787,7 +1864,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "population": {
     "value": 163742,
     "year": 2022
@@ -1809,7 +1886,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "items": [
     {
      "title": "Tombamentos: bens tombados no município",
@@ -1829,7 +1906,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "intro_pt": "O município fica sobre o Maciço Alcalino de Poços de Caldas. O artigo não atribui cada geossítio a um município; os abaixo estão no maciço.",
    "intro_en": "The municipality sits on the Poços de Caldas Alkaline Massif. The paper does not assign each geosite to a municipality; those below are in the massif.",
    "facts": [
@@ -1972,7 +2049,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-06T19:31:42.450Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "see": [
     {
      "name": "Balneário Doutor Mário Mourão",
@@ -2453,18 +2530,18 @@
      "lon": -46.5568138
     },
     {
-     "name": "Ibis",
-     "category": "hotel",
-     "url": "https://www.openstreetmap.org/way/754556592",
-     "lat": -21.7891633,
-     "lon": -46.5677072
-    },
-    {
      "name": "Joia Hotel",
      "category": "hotel",
      "url": "https://www.openstreetmap.org/way/838252895",
      "lat": -21.7893246,
      "lon": -46.5649406
+    },
+    {
+     "name": "Lieto",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/754556592",
+     "lat": -21.7891633,
+     "lon": -46.5677072
     },
     {
      "name": "Palace Hotel",
@@ -2512,11 +2589,10 @@
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
-   "stale": true
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "items": [
     {
      "kind": "guia",
@@ -2559,7 +2635,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "items": [
     {
      "name": "PARQUE NATURAL MUNICIPAL DA SERRA DE SÃO DOMINGOS",
@@ -2577,19 +2653,33 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "items": [
+    {
+     "title": "3. Guarulhos-SP: o bloco que entrou no calendário",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada/guarulhos-sp-o-bloco-que-entrou-no-calendario",
+     "source": "Câmara Municipal de Poços de Caldas",
+     "date": "2026-12-07",
+     "collected": false
+    },
+    {
+     "title": "Entidades assistenciais cobram regularização de repasses financeiros da Prefeitura de Poços de Caldas, MG",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/07/entidades-assistenciais-cobram-regularizacao-de-repasses-financeiros-da-prefeitura-de-pocos-de-caldas-mg.ghtml",
+     "source": "g1 Sul de Minas",
+     "date": "2026-12-07",
+     "collected": false
+    },
+    {
+     "title": "Previsão do tempo com segunda-feira com cara de chuva em Poços de Caldas-MG",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPcmNCcmJjZzZpQ21HTjhlaWxoWEJyU3hBd0JZR01YWk5IYzQ0eFpzTXg3QWt1VE0ybzBVSHhPQ0NkMXdLR3FmeHhza29ISE9zM2NJN3JYaUJjcXVZTUVLaTVmTVE4d3hNRUU5QjdLOERfcG05OWNEbUxpWUIzS2dnckZ4Mk9MQXIxUHJBV3hFaFNhRkluVzFGQ0FudDhkUQ?oc=5",
+     "source": "PocosCom",
+     "date": "2026-12-07",
+     "collected": false
+    },
     {
      "title": "Inmet alerta para chuva forte em Poços de Caldas neste domingo",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPVF9RMFl6SHpOdjdLMlZJYlJRcERvblBKeXB2N3U5cGFxUHJnVzBzdjc5cF9rZ1ZObFI5LWRFZHhzZzJwamFLb0w0eHlQSURYV0tKeFBORF9uVWVMMlBNTHlpN09lTmJxUG1tcjZUVnlPSlhUMHBXejh6X3ZxNzNzZV81M3NsRERCMFIzRV9uWQ?oc=5",
      "source": "TV Poços",
-     "date": "2026-12-05",
-     "collected": false
-    },
-    {
-     "title": "Temporal alaga Poços de Caldas, produção de helicóptero encerrada e casos de Mpox: veja as mais lidas da semana no g1 Sul de Minas",
-     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/05/top-3-as-mais-lidas-da-semana-em-dezembro.ghtml",
-     "source": "g1 Sul de Minas",
      "date": "2026-12-05",
      "collected": false
     },
@@ -2601,9 +2691,16 @@
      "collected": false
     },
     {
-     "title": "Poços de Caldas tem previsão de chuva forte para sábado e domingo",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSmtlY05wemlOQmVpYndJQVRpbER2MFFSZlVMNFNFWHBpeTBGSFhPYTdkQXNnUVRldDhoc0szd0I3QnBLX3VNTHZWRlVxNE9CSjhjUjcxdGFSSlRSZ3hSRVl6T3hkTlhjaW5wYUVlcEt1SUQ1RHpfZzVmYUJ1aUVhOEhUSHNSeG9JRHo0LTdocDRLeE94a2FNODJJZ2ZQOXdBcXdWTjhwT21ia0E?oc=5",
-     "source": "Prefeitura de Poços de Caldas",
+     "title": "Temporal alaga Poços de Caldas, produção de helicóptero encerrada e casos de Mpox: veja as mais lidas da semana no g1 Sul de Minas",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/05/top-3-as-mais-lidas-da-semana-em-dezembro.ghtml",
+     "source": "g1 Sul de Minas",
+     "date": "2026-12-05",
+     "collected": false
+    },
+    {
+     "title": "Audiência vai debater desafios e propostas para o fortalecimento do turismo em Poços",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/audiencia-vai-debater-desafios-e-propostas-para-o-fortalecimento-do-turismo-em-pocos",
+     "source": "Câmara Municipal de Poços de Caldas",
      "date": "2026-12-04",
      "collected": false
     },
@@ -2615,24 +2712,17 @@
      "collected": false
     },
     {
-     "title": "Audiência vai debater desafios e propostas para o fortalecimento do turismo em Poços",
-     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/audiencia-vai-debater-desafios-e-propostas-para-o-fortalecimento-do-turismo-em-pocos",
-     "source": "Câmara Municipal de Poços de Caldas",
+     "title": "Justiça Federal nega suspensão de licenças de terras raras",
+     "url": "https://pocosja.com.br/noticia/cidade/2026/12/04/justica-federal-nega-suspensao-de-licencas-de-terras-raras/",
+     "source": "Poços Já",
      "date": "2026-12-04",
      "collected": false
     },
     {
-     "title": "Saúde realiza ações de orientação nos bairros para prevenir riscos em situações de FORTES CHUVAS",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTTVjSXBkajlNVnJHOGt2dTQyWldHRnVpZ2hkUnNfRWVWRXhVNGdaUjVmRWI3bmQ2cXA0VmRpcVV1N3ZPUnhWN0NhUjhjbDRlaUl6aWlxVlhUY2ZYSk5JT25Jb08xYTUyVmVvVFh5amItMmhxS1BIRHMzbVJGaDVwbkxrOWszSHljbkYtb21QV0ZjbGc2R1pwYWxyaUh5RHp6LXloY20tZDBWNDYyVWZRc3VfRm5GOXk1UElyOXBJU0V1aW5wcGZHeHVyZ3ZaM1k5UW1xLQ?oc=5",
+     "title": "Poços de Caldas tem previsão de chuva forte para sábado e domingo",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSmtlY05wemlOQmVpYndJQVRpbER2MFFSZlVMNFNFWHBpeTBGSFhPYTdkQXNnUVRldDhoc0szd0I3QnBLX3VNTHZWRlVxNE9CSjhjUjcxdGFSSlRSZ3hSRVl6T3hkTlhjaW5wYUVlcEt1SUQ1RHpfZzVmYUJ1aUVhOEhUSHNSeG9JRHo0LTdocDRLeE94a2FNODJJZ2ZQOXdBcXdWTjhwT21ia0E?oc=5",
      "source": "Prefeitura de Poços de Caldas",
-     "date": "2026-12-03",
-     "collected": false
-    },
-    {
-     "title": "Prefeitura de Poços de Caldas",
-     "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNcW5oUW45YXp5TTAxeFRkTDhCVWRpdWZVclZQaFd4aGRmU1VTRzVobWNHOXlmRV9hUk9FZEVRcHhhNVhlb0N0cy0wV3lPSFFJU3p5RlU1Sl9kcmRESGplTWpjUHo1RDhQRmJvRXh3UWlSUWdPc2ZQVlNTcHo0U3B4NzlydDdVdzFoa0pzQnR4bFNnZ0pLUWhWNWFKY1VLNzdtNDA1VUZDNDdrQW9VTkQ0UGFiNHZjaGZjb2J1SjBINFVOV29XZXpXOFhUZThzNlY1OWlIZHpYRXZmczJPX29ZS2tZSnRmU0NfcTJhVTdaakN1aTNsNDMw?oc=5",
-     "source": "Prefeitura de Poços de Caldas",
-     "date": "2026-12-03",
+     "date": "2026-12-04",
      "collected": false
     },
     {
@@ -2650,9 +2740,9 @@
      "collected": false
     },
     {
-     "title": "Chuva provoca queda de duas árvores em Poços de Caldas",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNFVEYnNtREpTdVJSRHRmaE9lckJnV0EtUjY0alJLc2ZaWW12UWJnTFVMQXF6RWJrSEhIM1NBSFp0R25XdVVoWEtiRmdiWXMzMkNnN1RzVEY4eThnQzBkLWlibXRIS2NlR3dBckcyam1SZWM5SmxVbEtoR1VFbUpiMzRmY1hVMjNpOHMxdzlzRXBBbUF3?oc=5",
-     "source": "Jornal Panorama Minas",
+     "title": "Bombeiros usam drone no Jardim Kennedy e Defesa Civil alerta para novas chuvas em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOV1B5a3RZYlNBc1J5YmQxLUR3Y2xVNkZ4ZWFJTzFlbFp5R052dnVmeG5pWFBYTUxKdFhnMWp1aVJuS0FMbzZMNzVEWVlLUkhfLURkVDVKcE5LTW1Wdk92WFpqb1lVcDlvWHVVSmRDeVk2RGhwX2pNTnZtWmtUTzBTMzNMcDF4amN4NW0wb005T3l4TVJVTnJqUFl3?oc=5",
+     "source": "Poços Já",
      "date": "2026-12-02",
      "collected": false
     },
@@ -2664,23 +2754,16 @@
      "collected": false
     },
     {
-     "title": "Lucas Arruda e Tiago Braz levam preocupações sobre terras raras a debate nacional",
-     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/lucas-arruda-e-tiago-braz-levam-preocupacoes-sobre-terras-raras-a-debate-nacional",
-     "source": "Câmara Municipal de Poços de Caldas",
-     "date": "2026-12-01",
+     "title": "Chuva provoca queda de duas árvores em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNFVEYnNtREpTdVJSRHRmaE9lckJnV0EtUjY0alJLc2ZaWW12UWJnTFVMQXF6RWJrSEhIM1NBSFp0R25XdVVoWEtiRmdiWXMzMkNnN1RzVEY4eThnQzBkLWlibXRIS2NlR3dBckcyam1SZWM5SmxVbEtoR1VFbUpiMzRmY1hVMjNpOHMxdzlzRXBBbUF3?oc=5",
+     "source": "Jornal Panorama Minas",
+     "date": "2026-12-02",
      "collected": false
     },
     {
-     "title": "Políticas culturais e desafios do setor pautam audiência pública na Câmara de Poços",
-     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/politicas-culturais-e-desafios-do-setor-pautam-audiencia-publica-na-camara-de-pocos",
-     "source": "Câmara Municipal de Poços de Caldas",
-     "date": "2026-12-01",
-     "collected": false
-    },
-    {
-     "title": "Prefeitura recebe representantes do comércio no Sistema de Comando de Operações após fortes chuvas",
-     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxORVZ0SEdfNXYwQzVNZlI1TGtkUHNvaEhuUTZUVDhZZU0yUFplMmk5LVNITk1GQlNVZTROUURGakF1VjVCUE9HQk02UGxKbjlpRm1yU21CelFrX0xfYlZ6b1l4elFVMDNYNDZpbTZIX0VRUExOQkxtOVd5Q0dKZ2tIR2NwOE85RWt2eXdPOGQ4M1J3NkZqTzMzanhFaFFQaERNcVd3ajhCQjZTT1k2NXl6YzdsdkhWQ2MzOWQ1YnJybzA3ajJMTXFsdGMxRXJ0SnY3elNiR1RFMA?oc=5",
-     "source": "Prefeitura de Poços de Caldas",
+     "title": "Empresas DME abrem inscrições para novo edital de incentivo cultural – DME Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNUUJKM2JqS3oxTktfRVlpYmdZX2hfLWx1Qk5jNElyYk9veVlQVDdUbWNncUhfbmZzQjdnNU9rS1ZFTjVRX2twRnFHZ1F3eXFfQ1FsMHc0YTI2SGFLVDcxNDZHXzJsTW9acW9fVTE2QTdXX1hweEl3RG9BbGg0QXQ5X19DelBiMFRFTDFJYm1XZU4tVFo0YTdjMl9iSkhwUlIxUUQ2eTQwcw?oc=5",
+     "source": "DME Poços de Caldas",
      "date": "2026-12-01",
      "collected": false
     },
@@ -2699,9 +2782,9 @@
      "collected": false
     },
     {
-     "title": "Secretaria Municipal de Meio Ambiente e Sustentabilidade",
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1PUENBMU9YcHBWSUlIUEdfQmZVRjg0NXNHMHVucElkUE8tLXRXWE4tUHlqRHFWSUs2Z1RxSGdIc3dNUFRjNlpqYVFZT1E1NVUxRENsOEozZW1kZjd5OUp5dVF0TEFDNXlBZWc?oc=5",
-     "source": "Prefeitura de Poços de Caldas",
+     "title": "Lucas Arruda e Tiago Braz levam preocupações sobre terras raras a debate nacional",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/lucas-arruda-e-tiago-braz-levam-preocupacoes-sobre-terras-raras-a-debate-nacional",
+     "source": "Câmara Municipal de Poços de Caldas",
      "date": "2026-12-01",
      "collected": false
     },
@@ -2713,6 +2796,13 @@
      "collected": false
     },
     {
+     "title": "Políticas culturais e desafios do setor pautam audiência pública na Câmara de Poços",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/politicas-culturais-e-desafios-do-setor-pautam-audiencia-publica-na-camara-de-pocos",
+     "source": "Câmara Municipal de Poços de Caldas",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
      "title": "Prefeitura monitora deslizamento de terra na Avenida Dr. Edmundo Cardillo durante a noite",
      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPYzhmUzY0ZUxpcElXcnJWYTd3V2lFdFBuOHM0MFQ1anJqaGxnTHlDUE9TWndNSWg3M2JfbENkWHJ4NnBzbndzT3RhaHNxZmtYeEZHS0tRWjdCdTNMUDZhNGhzWVZCOVFLVWs2MUJYaFJuU3VEbzRJbW1iY3IyMUI1QlFpdzU0Tm9UU0tlSndpQTUyMzMxVG9KTW9Cb0RWVklkSERJQVd6b25tME9DckNGLThLdE5ROFlxX0dKbDQwRG04ZllpSGlHbU1B?oc=5",
      "source": "Prefeitura de Poços de Caldas",
@@ -2720,16 +2810,23 @@
      "collected": false
     },
     {
-     "title": "Prefeitura reforça cuidados com a saúde e segurança dos servidores que atuam nos atendimentos e nas ações de recuperação após as chuvas",
-     "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPZlZzYjRvYl9yU19ZNHNPeWdKbzdlb0ZEOHRteGtOWFMzcHA3Y2NIYjJLQnNiaUJjVHRnVHowSjhNbE5faEJ1dlFTYzlMM2Juckowdkl6d2dDdnNjc2tTUk5aT0VxZURoZmVSWXhPNngybVgwd3FDZ0xBUldzS3JzUFRPXy1LaVZXaTM4Y0EzaUdzY1BMTzJOZzRFU0RjV1MtdFpPcUtfQXpaM1FkS0V4b0FjYXNrOHZrRHJ0X3hiLVUySFVHRVE5ZlVWWHZzaDNjUVRlSTNLYi02OHhZM3pTMWc2OUd6LVRpVjd4NFFfdXBIQ0tSZXdlVW5NbTgwSS1ZLW5OZmtzZFI?oc=5",
+     "title": "Prefeitura recebe representantes do comércio no Sistema de Comando de Operações após fortes chuvas",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxORVZ0SEdfNXYwQzVNZlI1TGtkUHNvaEhuUTZUVDhZZU0yUFplMmk5LVNITk1GQlNVZTROUURGakF1VjVCUE9HQk02UGxKbjlpRm1yU21CelFrX0xfYlZ6b1l4elFVMDNYNDZpbTZIX0VRUExOQkxtOVd5Q0dKZ2tIR2NwOE85RWt2eXdPOGQ4M1J3NkZqTzMzanhFaFFQaERNcVd3ajhCQjZTT1k2NXl6YzdsdkhWQ2MzOWQ1YnJybzA3ajJMTXFsdGMxRXJ0SnY3elNiR1RFMA?oc=5",
      "source": "Prefeitura de Poços de Caldas",
-     "date": "2026-11-30",
+     "date": "2026-12-01",
      "collected": false
     },
     {
-     "title": "Poços de Caldas decreta emergência após temporal com 120 mm de chuva",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOXzJ1MU9qRl9BUGlNY1drSzBLZXdMbUpPeGpZY0c1UGN6SWdBbVk4MWVoTmRqVWVQbVlfNTJtQmdEbnBjNWd1OU1COEFURjh4bG5HOWR6a1E5NE1mU0xEUkhfbmNPTjduX25QUFFwdGJsREZRdHRNeWlOREZaN2FpcWI2LTJZQkEzR29TWWZsLTdXVzNSVW9fcURtSG5fa2liZzVCTUJVbw?oc=5",
-     "source": "Jornal Panorama Minas",
+     "title": "Secretaria Municipal de Meio Ambiente e Sustentabilidade",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1PUENBMU9YcHBWSUlIUEdfQmZVRjg0NXNHMHVucElkUE8tLXRXWE4tUHlqRHFWSUs2Z1RxSGdIc3dNUFRjNlpqYVFZT1E1NVUxRENsOEozZW1kZjd5OUp5dVF0TEFDNXlBZWc?oc=5",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "22 desalojados e 25 mil afetados: Poços de Caldas decreta situação de emergência após forte chuva",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/11/30/pocos-de-caldas-mg-situacao-de-emergencia-e-medidas-apos-fortes-chuvas.ghtml",
+     "source": "g1 Sul de Minas",
      "date": "2026-11-30",
      "collected": false
     },
@@ -2741,43 +2838,15 @@
      "collected": false
     },
     {
-     "title": "Poços de Caldas decreta emergência após chuva de 120 mm que afetou mais de 25 mil pessoas",
-     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNFh1S3FmWGFxNF83WnVVSUtsQ052N3duNzUzQUpLeGl1ZkZTMTl0TF9XcnNjUEpBblRqamVvbVFyUWZBeV8xd1dTOXJONkJiYTZnVEdSZWdBY3lZME9qNS1ZajctdWx5cE9zWm9Oc05KRnVfdENkd0RkeEM3WXJoMkF0SU4wZUNNbjBKUG5xeFZpenNkZndnNExvcmgzS0FIMDd0aUQyMXEzM1FJaThRVm16ZUJJTFU1ejI3VFpXbFJiaVJrYnhPOE9OTQ?oc=5",
-     "source": "WebTV Paracatu",
-     "date": "2026-11-30",
-     "collected": false
-    },
-    {
-     "title": "Prefeitura de Poços de Caldas decreta estado de emergência devido estragos da chuva",
-     "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOSDBaTWNSaFNrajlJb0h3NXB5MHVha1RvN3RxYm1VRGlWS2hhYjltTmRETzJIeS11MjdUbkpaQi1vMUwzaUNGcmI4b0oyMy1KVWFCZ1E5V3pGY2RRTXZBbXRydDYwa1lpQlJGNko3Nkp5MlpnQjd4U3R5U3JQazBWdTdfXzlKYkZiNnF6ekdiQVl6S2Y4MjFDMFJfcnhnS3RrVHNITjFTdEgxNFpFa2FRM01sS0Z0V2poTlJrX0RESFJpOXRpMi1XZHE3M3JHdHdXOS15dlc0MkZ5blY1eTVLY1laU2xhbC1CODIycEtrc1FVXzV0XzVTRVIyb1pzMGQ5U0HSAZACQVVfeXFMT3VsMklWN2VuSUI5eXF6OVQ2eldzdWxyeFN6ZkxOZ0FjczdMWmx2TVBYbFpzQWVrX0QtYmRkTUhmaUotdWlLZVdLeWxSMXJxYThqNGtWZmhwZW9pUmVKdFhzT1c5aEJyOFZpb2NrcVVLcnFaWUNLdzR0Wm94d1c4alFld3NjRl8zX2RHSklOT21LbktXUnFMY3dFZi1kTjM5U0wwX1AyamJiTFl6Sk44ekNYWWdYaUkzOC1oYzNOdDZJR2tYYUlxd0tOa3pWVHV1Yjh2VFZXaWttRUo1bXFmZzBOQlNOUFQzZERCeDZqTzVydE1nTkItUkkzMUk2V2RESXFieG5PV20tT1ppQjNpUUk?oc=5",
+     "title": "Chuva afeta cidades do Sul de Minas; Poços de Caldas está em situação de emergência",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTWtUOHJKUE5kY1l6S21tRVY2TE9EbHdrbkRmNHUzeU94SEhhQmxKNzN1T0NoUF9Wd2NnYXFheXVYS1g5V01IQmtXRWNlc2Z6eldKbTB5NHEzb3VEb3oxYy1ocjJIdjF5VUwzNmQ5UUk5aHh1Vm9XMndHdWtLNXpHcWZDNFk3dmxzY21hWXFuRTQ5UG5IUzNsSGxBZXlTRlNseTlnNmhMMm5ybHVxcFAxS0xSUVE5Z282LUJKcUpnaEtTOXlLYUJ3Yk5sS2o3QVBtaUHSAeABQVVfeXFMTUlXX3hpZFdzUE1vb0w5Mk45MkpOdV9hQUhla2RuQUFxekxxN0dzSHRBNnR2VjNjV0lYVkd2VU4xM05LdGMyWFZWam9STjNsNWJNZ0cxWlhrX2RFbE41NWI5eHRoLVpIZFNJNzhTUUk1bFhnbmJ5N2xUQkJJdnlRdlMzbW9CaHhZM05WcTRIRjR3cThxRzNfTllWdDNxTl9MQ2FyMmhyaVU5bDQxOEVJdXd1bm9fUDkybC1ZNXVkSE5jNk9hckJzTFhaNWlsdWlQd1RxZUk3U0JzRlhMNWpvbng?oc=5",
      "source": "G1",
-     "date": "2026-11-30",
-     "collected": false
-    },
-    {
-     "title": "Saúde orienta profissionais de saúde sobre cuidados com doenças após alagamentos em Poços de Caldas",
-     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPS2lxQ1F0bVZSbkt2NWVIc2hPMUoxVWNDMTlBVWpDTXlocEZWNWhhODN1dW5Ga1U1akduN2tzN1VzaUJ3QjlhOTJucWN1QWt5SXdfZW9CazNyblhHNGtTbDNjLWx0bWlWSGFpUnk5RkI3ZVU4c1JZWFNKR2EyWnZnRlUwQTZPdGw5LVp3bVFSR3RFeVNNTHVtd0tYT2hlM0NvX3ZWWmJFUnBReFZXTTFyWURXOUNKSFpsbHIyeTlFaElpZ18xOHQxUDVrNlNGdWhRYU12UnRhUTA?oc=5",
-     "source": "Prefeitura de Poços de Caldas",
-     "date": "2026-11-30",
-     "collected": false
-    },
-    {
-     "title": "Temporal atinge 25 mil pessoas em Poços de Caldas e leva cidade a decretar emergência",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQbjZhckZRRnhVSU9XejhJWnZ2SS03ODZ3WG1wMmJ6R3lUcVNmamtxUWdORkFDeUt2WHIxXzBfb1B1OHlIbzlkeUE4VElfUXBTYTJsMkRVUlhxZFNaZlFpQVIwdnJUMWItMVJwWlJkeGpTWHgzZ1lRM2pTamQzcmhFSjBKd2lBajRsTHZrUFlDOXVnN0NnZWdzMzBBNmFmU0lFRW9aekpIemw1RmhEZmEydmNjdE1wR1N0MklqdlBJYW9xdXZXWE5fTk1WbFM1VGZ1T0E?oc=5",
-     "source": "Mercado e Eventos",
      "date": "2026-11-30",
      "collected": false
     },
     {
      "title": "Chuva de 110 milímetros causou vários pontos de alagamento em Poços de Caldas",
      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNcXhMOFZVZGlab044a2NGRW9SU0gzSE84Q20tRWlvMGxsZFdVQVFXdC1OVXg3Qk5yUUtXSHNBOTNKNWVMQnFTUmxFWlB6bnYycDNMUWhvR1pWMzhLX29DVlNzUGhqMGpNYWxOZlozS3llX2lyaUhYNjQ0WVg3ejc0Q1V2N0ZlVzRER3VYU0kwcEczQUFDUWVLLWYzYU9yRTFKeHdfekVqUU14M19ILW9UNmxwSzZIWWhOMVp0eG5nNU9wc0E2WEVXX2NwdWFodko3QnZsN1dVU0hHck5fbTRZUXZNODVDdlRiNEdwRE5YRmtDTExoajN6Y2lB0gGIAkFVX3lxTE9qLWMyek9Bb28xd2lTazhMQlZwdmVzX0VKMmxaZmtfOENjSm1XQVF4bFQxTkVMOUo1LWY1dndJOGNRaEYycGh0ODZVdFVEUjFua2pUb1R2RFdxOEFSeWttNUtONUF0Xy13T25abUtRbDJIb255NEtfU1REdE9ZcXY1RC1SRWVybk5VVG5yNU1zZU5LV1RWa0Y4NFBEYXdUck5iaUlrYTNfaUpXTnBJRlRPY1JkLTdQMXU4ZURVSEw4YVdiR011N1M2MkZFUE1oYXMza0IzUERRcm12YUkzMXU3QXp4bWlIVFVXZ3JaekkwbW9TcUlXREZoeTFvcUktZUFCZXZ0bWZpcQ?oc=5",
-     "source": "G1",
-     "date": "2026-11-30",
-     "collected": false
-    },
-    {
-     "title": "Chuva afeta cidades do Sul de Minas; Poços de Caldas está em situação de emergência",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTWtUOHJKUE5kY1l6S21tRVY2TE9EbHdrbkRmNHUzeU94SEhhQmxKNzN1T0NoUF9Wd2NnYXFheXVYS1g5V01IQmtXRWNlc2Z6eldKbTB5NHEzb3VEb3oxYy1ocjJIdjF5VUwzNmQ5UUk5aHh1Vm9XMndHdWtLNXpHcWZDNFk3dmxzY21hWXFuRTQ5UG5IUzNsSGxBZXlTRlNseTlnNmhMMm5ybHVxcFAxS0xSUVE5Z282LUJKcUpnaEtTOXlLYUJ3Yk5sS2o3QVBtaUHSAeABQVVfeXFMTUlXX3hpZFdzUE1vb0w5Mk45MkpOdV9hQUhla2RuQUFxekxxN0dzSHRBNnR2VjNjV0lYVkd2VU4xM05LdGMyWFZWam9STjNsNWJNZ0cxWlhrX2RFbE41NWI5eHRoLVpIZFNJNzhTUUk1bFhnbmJ5N2xUQkJJdnlRdlMzbW9CaHhZM05WcTRIRjR3cThxRzNfTllWdDNxTl9MQ2FyMmhyaVU5bDQxOEVJdXd1bm9fUDkybC1ZNXVkSE5jNk9hckJzTFhaNWlsdWlQd1RxZUk3U0JzRlhMNWpvbng?oc=5",
      "source": "G1",
      "date": "2026-11-30",
      "collected": false
@@ -2790,9 +2859,30 @@
      "collected": false
     },
     {
-     "title": "Chuva afeta 25 mil pessoas em Poços de Caldas (MG); VÍDEO",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVGxHdmZac3QtQy1hNXNZWjF5UFR2aGE1TUNKQm5uWEEydTNFSjJrYlpGYkNyU2lwMF9hWFFMN1hsWGZyTkxfUk5COTM4bWpTM3ZfYmNIb1JkMnA5SmRjUVFGQlJTdTltLWotUkFYMEFoNVU2aDRMSGFybExaZWVxQWM0UkQ0M3VNdlQzaVFwU2N6RnFYN2NGUVRsX2RCeHZwN0NoLUtLcHdSa1VvVC1IUW9VdUV1M3pQVVkwOW9ydUR6dw?oc=5",
-     "source": "sampi.net.br",
+     "title": "Poços de Caldas (MG) decreta emergência após temporal",
+     "url": "https://www.cartacapital.com.br/sociedade/pocos-de-caldas-mg-decreta-emergencia-apos-temporal/",
+     "source": "CartaCapital",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas (MG) decreta situação de emergência após fortes chuvas",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMkpuXzhCSlJZOTRvbE1iUjVzZC1uYTdPYXBkbWNIenQxS3Y1amE4UUZxeVVqVVE5UEpMVUM3QWl0djhfanBONDZqUm1TSFUxR2RrcmxCWmllVUhNNlZzMW5kd19VU0Z6RkVYY2F3WEFfVWRZcWZwMEVZNC02V1hfcWYzajllVjNrTGtuRFZiODJPNi1EWHM5LVd0c3JCRXlhX1VVelM0cV8yeHFKWmNqaVUyUGdyWXRQeEE?oc=5",
+     "source": "CNN Brasil",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas decreta emergência após chuva de 120 mm que afetou mais de 25 mil pessoas",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNFh1S3FmWGFxNF83WnVVSUtsQ052N3duNzUzQUpLeGl1ZkZTMTl0TF9XcnNjUEpBblRqamVvbVFyUWZBeV8xd1dTOXJONkJiYTZnVEdSZWdBY3lZME9qNS1ZajctdWx5cE9zWm9Oc05KRnVfdENkd0RkeEM3WXJoMkF0SU4wZUNNbjBKUG5xeFZpenNkZndnNExvcmgzS0FIMDd0aUQyMXEzM1FJaThRVm16ZUJJTFU1ejI3VFpXbFJiaVJrYnhPOE9OTQ?oc=5",
+     "source": "WebTV Paracatu",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Poços de Caldas decreta emergência após temporal com 120 mm de chuva",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOXzJ1MU9qRl9BUGlNY1drSzBLZXdMbUpPeGpZY0c1UGN6SWdBbVk4MWVoTmRqVWVQbVlfNTJtQmdEbnBjNWd1OU1COEFURjh4bG5HOWR6a1E5NE1mU0xEUkhfbmNPTjduX25QUFFwdGJsREZRdHRNeWlOREZaN2FpcWI2LTJZQkEzR29TWWZsLTdXVzNSVW9fcURtSG5fa2liZzVCTUJVbw?oc=5",
+     "source": "Jornal Panorama Minas",
      "date": "2026-11-30",
      "collected": false
     },
@@ -2800,27 +2890,6 @@
      "title": "Poços de Caldas decreta emergência após temporal severo",
      "url": "https://agoralitoral.com.br/2026/11/30/pocos-de-caldas-decreta-emergencia-apos-temporal-severo/",
      "source": "Agora Litoral",
-     "date": "2026-11-30",
-     "collected": false
-    },
-    {
-     "title": "Prefeitura estrutura atuação integrada pelo Sistema de Comando de Operações e intensifica ações após chuvas em Poços de Caldas",
-     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQLXRlLUYwaUtRTk9yMXFtR3dFeGJTcS1qTmhFb2dCcHpyYlBfWUkxRUphS2tHUXNSRVJreDM4YkFUUm9kZmJGd2tKQ180Nlp5ZkZvaG00U0I2cks0VlhISEtSaExrSEZlSENSM2I1YlRRMjhvampETEIxZUF6STg0dUpXTmhzV2o5blJBR2F5Z19Ya2hCWUhlb2tzdlNmR2pKMGJFUVc1WjVFckp5cWpxdm1CbmZMbUo1RU5TNHlDY1lLaDBIWXZocVNRc1VxRjdveXJKRFRPay1LVGJPZTJXR1ByRXBUbUl6RWNuYm5DNHItUFYxQzFrVEpvRGE?oc=5",
-     "source": "Prefeitura de Poços de Caldas",
-     "date": "2026-11-30",
-     "collected": false
-    },
-    {
-     "title": "Enxurrada devasta Poços de Caldas e reacende embate sobre impactos de mineradoras de terras raras na drenagem",
-     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQbEtkN1hYRzUyM0ZUQkxOaUJBOTB2ZGNxT290V2U3bFQxQjBiSjZHdTlQeDNVXzFfcE1VZXN4TzQwRFpJd1JvV0sxaUJROWFvM3lKbmFaODJEVW9INGNnTGNleV9sdlZ3RlZ1SFJacHRxUzBBMmF4cTljd2UwOUotbFg1NkRWUHpZQnJNcWxBRkg0X20zM3JUN2EwXzR6b3JLelFjUEpZeEU5cldfWHRVUUtPTTliNV9ESWx4c29zZmh3d0Y0TWpSMVhsWldHOF9VQ0dZQXl0S1l0cFFLdXVmUkoxaw?oc=5",
-     "source": "Jornal GGN",
-     "date": "2026-11-30",
-     "collected": false
-    },
-    {
-     "title": "Temporal em Poços de Caldas leva prefeitura a decretar emergência",
-     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0zUDNFZjRkcFFkY0Z3Y0JLS1ItUGV1TzFnaG01a3VwcUswYTJVazUzbDE0Ti05Rm94Y3pjN1AzZTEtV0RqckUtYi03Zy1KeTVNR19fcG9QTUtWVF94WTQ2ZXd0OFF3V3dYLXVqZ3YyWUR3MnFNeHhBY2dmaw?oc=5",
-     "source": "Agenda do Poder",
      "date": "2026-11-30",
      "collected": false
     },
@@ -2846,16 +2915,23 @@
      "collected": false
     },
     {
-     "title": "Poços de Caldas (MG) decreta situação de emergência após fortes chuvas",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMkpuXzhCSlJZOTRvbE1iUjVzZC1uYTdPYXBkbWNIenQxS3Y1amE4UUZxeVVqVVE5UEpMVUM3QWl0djhfanBONDZqUm1TSFUxR2RrcmxCWmllVUhNNlZzMW5kd19VU0Z6RkVYY2F3WEFfVWRZcWZwMEVZNC02V1hfcWYzajllVjNrTGtuRFZiODJPNi1EWHM5LVd0c3JCRXlhX1VVelM0cV8yeHFKWmNqaVUyUGdyWXRQeEE?oc=5",
-     "source": "CNN Brasil",
+     "title": "Prefeitura de Poços de Caldas decreta estado de emergência devido estragos da chuva",
+     "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOSDBaTWNSaFNrajlJb0h3NXB5MHVha1RvN3RxYm1VRGlWS2hhYjltTmRETzJIeS11MjdUbkpaQi1vMUwzaUNGcmI4b0oyMy1KVWFCZ1E5V3pGY2RRTXZBbXRydDYwa1lpQlJGNko3Nkp5MlpnQjd4U3R5U3JQazBWdTdfXzlKYkZiNnF6ekdiQVl6S2Y4MjFDMFJfcnhnS3RrVHNITjFTdEgxNFpFa2FRM01sS0Z0V2poTlJrX0RESFJpOXRpMi1XZHE3M3JHdHdXOS15dlc0MkZ5blY1eTVLY1laU2xhbC1CODIycEtrc1FVXzV0XzVTRVIyb1pzMGQ5U0HSAZACQVVfeXFMT3VsMklWN2VuSUI5eXF6OVQ2eldzdWxyeFN6ZkxOZ0FjczdMWmx2TVBYbFpzQWVrX0QtYmRkTUhmaUotdWlLZVdLeWxSMXJxYThqNGtWZmhwZW9pUmVKdFhzT1c5aEJyOFZpb2NrcVVLcnFaWUNLdzR0Wm94d1c4alFld3NjRl8zX2RHSklOT21LbktXUnFMY3dFZi1kTjM5U0wwX1AyamJiTFl6Sk44ekNYWWdYaUkzOC1oYzNOdDZJR2tYYUlxd0tOa3pWVHV1Yjh2VFZXaWttRUo1bXFmZzBOQlNOUFQzZERCeDZqTzVydE1nTkItUkkzMUk2V2RESXFieG5PV20tT1ppQjNpUUk?oc=5",
+     "source": "G1",
      "date": "2026-11-30",
      "collected": false
     },
     {
-     "title": "22 desalojados e 25 mil afetados: Poços de Caldas decreta situação de emergência após forte chuva",
-     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/11/30/pocos-de-caldas-mg-situacao-de-emergencia-e-medidas-apos-fortes-chuvas.ghtml",
-     "source": "g1 Sul de Minas",
+     "title": "Prefeitura estrutura atuação integrada pelo Sistema de Comando de Operações e intensifica ações após chuvas em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQLXRlLUYwaUtRTk9yMXFtR3dFeGJTcS1qTmhFb2dCcHpyYlBfWUkxRUphS2tHUXNSRVJreDM4YkFUUm9kZmJGd2tKQ180Nlp5ZkZvaG00U0I2cks0VlhISEtSaExrSEZlSENSM2I1YlRRMjhvampETEIxZUF6STg0dUpXTmhzV2o5blJBR2F5Z19Ya2hCWUhlb2tzdlNmR2pKMGJFUVc1WjVFckp5cWpxdm1CbmZMbUo1RU5TNHlDY1lLaDBIWXZocVNRc1VxRjdveXJKRFRPay1LVGJPZTJXR1ByRXBUbUl6RWNuYm5DNHItUFYxQzFrVEpvRGE?oc=5",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": "2026-11-30",
+     "collected": false
+    },
+    {
+     "title": "Situação de emergência: chuvas em Poços de Caldas afetam 25 mil pessoas e deixa 22 desabrigados",
+     "url": "https://oglobo.globo.com/brasil/noticia/2026/11/30/situacao-de-emergencia-chuvas-em-pocos-de-caldas-afetam-25-mil-pessoas-e-deixa-22-desabrigados.ghtml",
+     "source": "O GLOBO",
      "date": "2026-11-30",
      "collected": false
     }
@@ -2873,7 +2949,9 @@
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": false,
+   "error": "commons: no licensed images with author near the city",
+   "kept_previous": true
   },
   {
    "id": "inat",
@@ -2898,7 +2976,7 @@
   {
    "id": "osm",
    "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "error": "overpass: unavailable (all attempts failed)",
    "kept_previous": true
   },
   {
@@ -2914,14 +2992,17 @@
    "ok": true
   },
   {
+   "id": "spots",
+   "ok": true,
+   "skipped": true
+  },
+  {
    "id": "geopark",
    "ok": true
   },
   {
    "id": "osmplaces",
-   "ok": false,
-   "error": "osmplaces: overpass unavailable",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "visit",
