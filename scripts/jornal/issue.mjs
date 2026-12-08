@@ -18,7 +18,7 @@ const flag = (n) => process.argv.includes('--' + n)
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
 const MES3 = MESES.map((m) => m.slice(0, 3).toUpperCase())
-const dBR = (s) => { const [y, m, d] = s.split('-'); return `${d}/${m}/${y}` }
+const dBR = (s) => { const [y, m, d] = String(s || '').slice(0, 10).split('-'); return y ? `${d}/${m}/${y}` : '' }
 const dLong = (s) => { const [y, m, d] = s.split('-').map(Number); return `${d} de ${MESES[m - 1]} de ${y}` }
 const dShort = (s) => { const [, m, d] = s.split('-').map(Number); return `${d} ${MES3[m - 1]}` }
 function isoWeek(s) { const d = new Date(s + 'T12:00:00Z'); const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); const n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y0) / 864e5 + 1) / 7) }

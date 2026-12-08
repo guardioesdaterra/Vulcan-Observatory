@@ -23,6 +23,43 @@ window.addEventListener('load', () => {
       for (const k of el.children) if (txt(k)) return false
       return true
     }).map((el) => ({ el, r: el.getBoundingClientRect(), cls: (typeof el.className === 'string' ? el.className : '') || el.tagName, t: (el.textContent || '').trim().slice(0, 40) }))
+    // caixas de linha renderizadas (Range.getClientRects por nó de texto): pega texto impresso
+    // por cima de outro texto mesmo quando as caixas dos elementos não se intersectam
+    const lines = []
+    els.forEach((e, ei) => {
+      const tw = document.createTreeWalker(e.el, NodeFilter.SHOW_TEXT)
+      let n
+      const clips = []
+      for (let a = e.el; a && a !== pg; a = a.parentElement) {
+        const co = getComputedStyle(a)
+        if (/(hidden|clip)/.test(co.overflow + co.overflowX + co.overflowY)) clips.push(a.getBoundingClientRect())
+      }
+      while ((n = tw.nextNode())) {
+        if (!n.textContent.trim()) continue
+        const rg = document.createRange(); rg.selectNodeContents(n)
+        for (let q of rg.getClientRects()) {
+          for (const c of clips) { // texto visível = caixa de linha cortada pelos ancestrais com overflow oculto
+            q = { left: Math.max(q.left, c.left), right: Math.min(q.right, c.right), top: Math.max(q.top, c.top), bottom: Math.min(q.bottom, c.bottom) }
+          }
+          // erode 2.5px top/bottom: glyph boxes, not line-leading boxes (ignores slivers from line-height edges)
+          const r = { left: q.left, right: q.right, top: q.top + 2.5, bottom: q.bottom - 2.5 }
+          if (r.right - r.left > 1 && r.bottom - r.top > 1) lines.push({ ei, r, t: n.textContent.trim().slice(0, 30) })
+        }
+      }
+    })
+    const seenPair = new Set()
+    for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length; j++) {
+      const L = lines[i], M = lines[j]; if (L.ei === M.ei) continue
+      const key = L.ei + '-' + M.ei; if (seenPair.has(key)) continue
+      const ov = inter(L.r, M.r); if (!ov) continue
+      const a = els[L.ei], b = els[M.ei]
+      if (a.el.contains(b.el) || b.el.contains(a.el)) continue
+      if (/^(TD|TH)/.test(a.cls) && /^(TD|TH)/.test(b.cls)) continue
+      if (a.el.parentElement === b.el.parentElement && !/\babs\b/.test(a.cls) && !/\babs\b/.test(b.cls)) continue
+      if ((/ptag/.test(a.cls) && /mega/.test(b.cls)) || (/mega/.test(a.cls) && /ptag/.test(b.cls))) continue // pill acima do título: verificado visualmente, a caixa de linha do Anton sobe além dos glifos
+      seenPair.add(key)
+      out.push({ page: pi + 1, kind: 'line-line', a: a.cls, b: b.cls, ta: L.t, tb: M.t, ov: Math.round(ov.area) })
+    }
     const imgs = [...pg.querySelectorAll('img')].map((el) => ({ el, r: el.getBoundingClientRect() }))
     for (let i = 0; i < els.length; i++) for (let j = i + 1; j < els.length; j++) {
       const a = els[i], b = els[j]
