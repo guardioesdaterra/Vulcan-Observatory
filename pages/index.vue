@@ -71,7 +71,7 @@
     <!-- 08 TERRAS RARAS -->
     <section id="terras-raras" class="vbg sec dark rush">
       <div class="chap mono"><b>04</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
-      <RushDeep />
+      <Defer><LazyRushDeep hydrate-on-visible /></Defer>
       <div class="rush-cases">
         <div class="r-blk rv"><div class="mono">{{ t(`Poços de Caldas · Viridis`) }}</div><h3 class="display">Colossus</h3><p>{{ t(`Licença prévia aprovada pela Câmara de Atividades Minerárias do Copam em 19 de dezembro de 2025, por 10 votos a favor e nenhum contra. O MPF aponta que a área é de recarga do Aquífero Alcalino de Poços de Caldas e que o projeto prevê a supressão de 98 nascentes.`) }}</p><p class="mono rush-src"><a href="https://g1.globo.com/mg/sul-de-minas/noticia/2025/12/19/copam-aprova-licenciamento-ambiental-para-exploracao-de-terras-raras-em-mg.ghtml" target="_blank" rel="noopener">g1, 19/12/2025</a> · <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-mg/noticias/mpf-recomenda-a-retirada-de-pauta-de-votacao-de-processos-de-licenciamento-sobre-terras-raras-em-mg" target="_blank" rel="noopener">MPF, 25/11/2025</a></p></div>
         <div class="r-blk rv"><div class="mono">{{ t(`Caldas · Meteoric`) }}</div><h3 class="display">Caldeira</h3><p>{{ t(`Licença prévia aprovada em 19 de dezembro de 2025. Segundo o MPF, a mineração fica a 1,83 km da barragem de rejeitos da unidade da INB em Caldas, que trata minério de urânio e operou de 1982 a 1995.`) }}</p><p class="mono rush-src"><a href="https://g1.globo.com/mg/sul-de-minas/noticia/2025/12/19/copam-aprova-licenciamento-ambiental-para-exploracao-de-terras-raras-em-mg.ghtml" target="_blank" rel="noopener">g1, 19/12/2025</a> · <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-mg/noticias/mpf-recomenda-a-retirada-de-pauta-de-votacao-de-processos-de-licenciamento-sobre-terras-raras-em-mg" target="_blank" rel="noopener">MPF, 25/11/2025</a> · <a href="https://www.inb.gov.br/Detalhe/Conteudo/-nota-de-esclarecimento/Origem/394" target="_blank" rel="noopener">INB</a></p></div>
@@ -97,8 +97,8 @@
       <div class="chap mono"><b>05</b><i /><span>{{ t(`Barragem`) }}</span></div>
       <h2 class="display big">{{ t(`Barragens em Caldas`) }}{{ damLevels ? ': ' + damLevels : '' }}</h2>
       <p class="dam-l">{{ t(`Boletim da ANM, dados até`) }} {{ damUntil }}. {{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
-      <DamClip />
-      <DamBlock />
+      <Defer><LazyDamClip hydrate-on-visible /></Defer>
+      <Defer><LazyDamBlock hydrate-on-visible /></Defer>
     </section>
 
     <!-- 03 CIDADES -->
@@ -107,7 +107,7 @@
       <div class="chap mono"><b>06</b><i /><span>{{ t(`Sete cidades`) }}</span></div>
       <h2 class="display big">{{ t(`Sete cidades,`) }}<br /><i class="o">{{ t(`uma caldera`) }}</i></h2>
       <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
-      <CatRail :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar#xp-regiao">
+      <Defer><LazyCatRail hydrate-on-visible :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar#xp-regiao">
         <div v-for="(c, i) in CITY_ORDER" :key="c" class="city-w">
         <NuxtLink :to="'/municipio/' + munSlug(c)" class="city" data-cursor="ver">
           <img :src="img(CITY_PHOTOS[c]?.file || CITY_IMG[c]!)" :alt="t('Foto de') + ' ' + cityLabel(c)" :class="{ diagram: CITY_PHOTOS[c]?.diagram }" loading="lazy" decoding="async" width="900" height="1100" draggable="false" />
@@ -121,7 +121,7 @@
         </p>
         <ContributeBtn class="city-c" :city="c" kind="agente_cultural" :text="t('Contribuir em') + ' ' + cityLabel(c)" sm />
         </div>
-      </CatRail>
+      </LazyCatRail></Defer>
       <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
     </section>
 
@@ -144,7 +144,7 @@
           <p class="mono cap">{{ t(`Mapa do EG-Maps incorporado. Processos da ANM, áreas protegidas e agentes culturais.`) }}</p>
         </div>
         <div ref="msMap" class="ms-map" :class="{ act: mapAct, fsx: mapFx }" @mouseleave="mapAct = false" @keydown.esc="mapFx && toggleMapFs()">
-          <EgMapFrame />
+          <Defer><LazyEgMapFrame hydrate-on-visible /></Defer>
           <button v-if="!mapAct" type="button" class="ms-act mono" @click="mapAct = true">{{ t(`Clique para mover o mapa`) }}</button>
           <button type="button" class="ms-x mono" :aria-label="mapFs ? t('Sair da tela cheia') : t('Ver em tela cheia')" @click="toggleMapFs">{{ mapFs ? t(`Sair`) : t(`Tela cheia`) }}</button>
         </div>
@@ -161,16 +161,16 @@
         <li v-for="(r, i) in LIB" :key="r.l"><NuxtLink :to="r.to" class="lib-row" data-cursor="ver"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display lib-n">{{ t(r.l) }}</span><span class="mono lib-c">{{ r.c }}</span></NuxtLink></li>
       </ul>
 
-      <CatRail :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar?tipo=espaco_cultural#dir">
+      <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar?tipo=espaco_cultural#dir">
         <NuxtLink v-for="e in espacos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
-      </CatRail>
+      </LazyCatRail></Defer>
       <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
-      <CatRail :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar?tipo=ponto_turistico#dir">
+      <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar?tipo=ponto_turistico#dir">
         <NuxtLink v-for="e in pontos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
-      </CatRail>
-      <CatRail :kicker="t('Acervo')" :title="t('Agentes culturais')" to="#diretorio">
+      </LazyCatRail></Defer>
+      <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Agentes culturais')" to="#diretorio">
         <a v-for="a in agentsRail" :key="a[4] + a[2]" :href="a[4]" target="_blank" rel="noopener" class="cc"><span class="cc-ph" :style="{ '--h': hue(a[2]) }"><b class="display">{{ initials(a[2]) }}</b></span><span class="mono cc-k">{{ t(labelOf(a[5])) }}</span><span class="cc-t display">{{ a[2] }}</span></a>
-      </CatRail>
+      </LazyCatRail></Defer>
       <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
     </section>
 
@@ -179,9 +179,9 @@
       <div class="chap mono"><b>09</b><i /><span>{{ t(`Agora na região`) }}</span></div>
       <h2 class="display big">{{ t(`Manchetes`) }}</h2>
       <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
-      <VoGlassList variant="panel" tag="ul" class="n-list" :n="4" :step="8" lazy>
+      <Defer><LazyVoGlassList hydrate-on-visible variant="panel" tag="ul" class="n-list" :n="4" :step="8" lazy>
         <li v-for="n in news" :key="n.id" class="n-item"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ (n.published_at || n.source.collected_at).slice(0, 10) }}</span><span class="n-t display">{{ n.title }}</span><span class="mono mut">{{ n.city }} · {{ n.source.name }}</span></a><ContributeBtn :city="n.city" kind="noticia" :note="n.title" :text="t('Sugerir fonte')" sm /></li>
-      </VoGlassList>
+      </LazyVoGlassList></Defer>
       <p class="mono mut cap">{{ t(`Só título e link, com cidade, fonte e data de publicação. Filtrado por município e tema (água, mineração, terras raras, radioatividade, ambiente). Coleta a cada 6 horas.`) }}</p>
       <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
     </section>
@@ -216,9 +216,9 @@
       <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
       <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
       <p class="lede">{{ t(`Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.`) }}</p>
-      <CatRail :kicker="t('Figuras')" :title="t('Figuras científicas')" to="/fontes">
+      <Defer><LazyCatRail hydrate-on-visible :kicker="t('Figuras')" :title="t('Figuras científicas')" to="/fontes">
         <figure v-for="f in figs" :key="f" class="fig"><img :src="img(f)" :alt="'Figura científica ' + f" loading="lazy" height="520" width="780" /></figure>
-      </CatRail>
+      </LazyCatRail></Defer>
       <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
     </section>
 
@@ -227,7 +227,7 @@
       <div class="chap mono"><b>12</b><i /><span>{{ t(`História das águas`) }}</span></div>
       <h2 class="display big">{{ t(`Um fio d'água,`) }}<br /><i class="o">{{ t(`cinco séculos`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
-      <MoreList tag="ol" class="tl" :n="5" :step="5">
+      <Defer><LazyMoreList hydrate-on-visible tag="ol" class="tl" :n="5" :step="5">
         <li class="rv"><span class="badge">{{ t(`Antes de Minas`) }}</span><p>{{ t(`Povos indígenas, como os Caiapó em Poços de Caldas, viviam neste território com outras ocupações e outras visões de mundo, muito antes do ouro e da mineração.`) }}</p></li>
         <li class="rv"><span class="badge">{{ t(`Séc. XV em diante`) }}</span><p>{{ t(`Bandeirantes paulistas descobrem ouro no território. Para escoar a riqueza nascem os caminhos do ouro, com postos militares e de controle fiscal — um deles entre o atual Bairro do Marco e o centro de Águas da Prata, com uma tranqueira de troncos documentada em registros da época.`) }}</p></li>
         <li class="rv"><span class="badge">1823</span><p>{{ t(`Nasce em Cabo Verde (MG) Rufino Luiz de Castro Gavião. Negro em tempo pré-Abolição, viveu e trabalhou em São João da Boa Vista como alfaiate, dentista, curador, secretário e vereador.`) }}</p></li>
@@ -236,7 +236,7 @@
         <li class="rv"><span class="badge">1913</span><p>{{ t(`As nascentes de Águas da Prata são arrendadas para a iniciativa privada.`) }}</p></li>
         <li class="rv"><span class="badge warn">1982–1995</span><p>{{ t(`A unidade da INB em Caldas tratou minério de urânio de 1982 a 1995 e está em descomissionamento. Segundo o MPF, o projeto Caldeira fica a 1,83 km da barragem de rejeitos.`) }}</p></li>
         <li class="rv"><span class="badge warn">2025</span><p>{{ t(`Copam aprova, em 19 de dezembro, as licenças prévias Colossus (Viridis, Poços de Caldas) e Caldeira (Meteoric, Caldas).`) }}</p></li>
-      </MoreList>
+      </LazyMoreList></Defer>
       <p class="mono mut cap">{{ t(`Fonte: documentário PRATA ATIVA (Bhumisparsha School, 2024), citando a pesquisa do historiador Rodrigo Falcone.`) }}</p>
       <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
     </section>
@@ -248,9 +248,9 @@
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
       <p class="dir-stats"><LiveStat :value="stChannels" :label="t(`canais oficiais`)" :stale="liveStale" /></p>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
-      <VoGlassList variant="panel" tag="ul" class="dir-list" :n="6" :step="12" lazy :key="ctipo">
+      <Defer><LazyVoGlassList hydrate-on-visible variant="panel" tag="ul" class="dir-list" :n="6" :step="12" lazy :key="ctipo">
         <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial' : 'Site oficial (confirmar)') }}</span></a></li>
-      </VoGlassList>
+      </LazyVoGlassList></Defer>
       <p class="mono dir-c">{{ t('Só canais institucionais públicos, sem telefones pessoais. Verificado em') }} {{ canais?.checked_at }}. {{ t('Números só quando publicados na página oficial.') }}</p>
       <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
     </section>

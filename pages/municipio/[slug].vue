@@ -203,7 +203,7 @@
         <p class="mp-lede">{{ t('Mapa montado a partir de bases oficiais abertas: limites do IBGE, cursos d’água e ottobacias da ANA (BHO 2017) e, em Minas Gerais, nascentes da base estadual (FBDS/IDE-Sisema). O que não tem fonte oficial aparece marcado como complemento.') }}</p>
         <template v-if="hydro">
           <p v-if="hydro.ugrh" class="mp-lede">{{ t('Pela divisão hidrográfica de Minas Gerais, o município está na') }} <b>{{ hydro.ugrh.sigla }} — {{ hydro.ugrh.nome }}</b><template v-if="hydro.ugrh.sede"> ({{ t('sede do comitê') }}: {{ hydro.ugrh.sede }})</template>.</p>
-          <HydroMap :slug="slug" />
+          <Defer><LazyHydroMap hydrate-on-visible :slug="slug" /></Defer>
           <p v-if="hydro.rivers_named?.length" class="mp-lede">{{ t('Cursos d’água com nome na base oficial da ANA') }}: {{ hydro.rivers_named.join(', ') }}.</p>
           <p v-if="hydro.springs_official" class="mp-lede">{{ n(hydro.springs_official.count) }} {{ t('nascentes registradas na base estadual (FBDS/IDE-Sisema, posições aproximadas)') }}.</p>
           <p v-else-if="doc?.uf === 'SP' || hydro.otto_note" class="mp-lede mut">{{ t(hydro.otto_note ?? 'Sem base oficial de nascentes em pontos para este município nesta coleta.') }}</p>

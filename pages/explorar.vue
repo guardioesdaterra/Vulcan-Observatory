@@ -4,8 +4,8 @@
     <div class="xp-body">
     <p class="xp-people"><NuxtLink to="/pessoas" class="btn line sm">{{ t('Ver perfis de pessoas') }}</NuxtLink> <NuxtLink to="/oportunidades" class="btn line sm">{{ t('Ver oportunidades') }}</NuxtLink> <NuxtLink to="/projetos" class="btn line sm">{{ t('Ver projetos') }}</NuxtLink> <NuxtLink to="/perguntas" class="btn line sm">{{ t('Perguntas sem resposta') }}</NuxtLink> <NuxtLink to="/boatos" class="btn line sm">{{ t('Boatos e fatos') }}</NuxtLink> <NuxtLink to="/quem-bebe" class="btn line sm">{{ t('Quem bebe daqui') }}</NuxtLink> <NuxtLink to="/agua-em-numeros" class="btn line sm">{{ t('Água em números') }}</NuxtLink> <NuxtLink to="/leitor" class="btn line sm">{{ t('Leitor de estudos') }}</NuxtLink> <NuxtLink to="/isso-me-afeta" class="btn line sm">{{ t('Isso me afeta?') }}</NuxtLink></p>
     <CityRing />
-    <ExplorarPanels />
-    <AnmProcessos />
+    <Defer><LazyExplorarPanels hydrate-on-visible /></Defer>
+    <Defer><LazyAnmProcessos hydrate-on-visible /></Defer>
     <FilmStatements />
     <div class="chap mono dir-chap"><b>—</b><i /><span>{{ t('Diretório') }}</span></div>
     <h2 id="dir" class="display dir-h" style="font-size:clamp(2rem,5vw,4rem);line-height:1.02;margin:0 0 1.5rem;max-width:20ch">{{ t('Diretório de notícias, pesquisas e órgãos') }}</h2>
