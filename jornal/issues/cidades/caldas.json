@@ -3,14 +3,14 @@
  "city_name": "Caldas",
  "issues": [
   {
-   "id": "caldas-monthly-2026-12-07",
+   "id": "caldas-monthly-2026-12-08",
    "kind": "monthly",
    "number": 2,
    "city": "caldas",
    "city_name": "Caldas",
-   "label": "dezembro de 2026 (até 7 de dezembro)",
+   "label": "1 a 8 de dezembro de 2026 (até hoje)",
    "start": "2026-12-01",
-   "end": "2026-12-07",
+   "end": "2026-12-08",
    "complete": false,
    "data_as_of": "2026-12-07",
    "pages": 3,
@@ -20,37 +20,37 @@
     "camara": 0,
     "cultura": 4
    },
-   "file": "jornal-vulcao-caldas-monthly-2026-12-07.pdf",
-   "bytes": 545450,
-   "html": "jornal-vulcao-caldas-monthly-2026-12-07.html",
-   "data_json": "jornal-vulcao-caldas-monthly-2026-12-07.json",
-   "data_csv": "jornal-vulcao-caldas-monthly-2026-12-07.csv",
-   "generated_at": "2026-12-08T08:57:37.677Z"
+   "file": "jornal-vulcao-caldas-monthly-2026-12-08.pdf",
+   "bytes": 554875,
+   "html": "jornal-vulcao-caldas-monthly-2026-12-08.html",
+   "data_json": "jornal-vulcao-caldas-monthly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-caldas-monthly-2026-12-08.csv",
+   "generated_at": "2026-12-08T11:16:52.348Z"
   },
   {
-   "id": "caldas-weekly-2026-12-07",
+   "id": "caldas-weekly-2026-12-08",
    "kind": "weekly",
    "number": 1,
    "city": "caldas",
    "city_name": "Caldas",
-   "label": "1 de dezembro a 7 de dezembro de 2026",
-   "start": "2026-12-01",
-   "end": "2026-12-07",
+   "label": "2 de dezembro a 8 de dezembro de 2026 (semana)",
+   "start": "2026-12-02",
+   "end": "2026-12-08",
    "complete": true,
    "data_as_of": "2026-12-07",
    "pages": 3,
    "headline": {
     "noticias": 35,
-    "noticias_periodo": 4,
+    "noticias_periodo": 3,
     "camara": 0,
     "cultura": 4
    },
-   "file": "jornal-vulcao-caldas-weekly-2026-12-07.pdf",
-   "bytes": 546879,
-   "html": "jornal-vulcao-caldas-weekly-2026-12-07.html",
-   "data_json": "jornal-vulcao-caldas-weekly-2026-12-07.json",
-   "data_csv": "jornal-vulcao-caldas-weekly-2026-12-07.csv",
-   "generated_at": "2026-12-08T08:57:46.180Z"
+   "file": "jornal-vulcao-caldas-weekly-2026-12-08.pdf",
+   "bytes": 544541,
+   "html": "jornal-vulcao-caldas-weekly-2026-12-08.html",
+   "data_json": "jornal-vulcao-caldas-weekly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-caldas-weekly-2026-12-08.csv",
+   "generated_at": "2026-12-08T11:16:53.280Z"
   },
   {
    "id": "caldas-monthly-2026-11-30",
@@ -58,7 +58,7 @@
    "number": 2,
    "city": "caldas",
    "city_name": "Caldas",
-   "label": "novembro de 2026",
+   "label": "1 a 30 de novembro de 2026",
    "start": "2026-11-01",
    "end": "2026-11-30",
    "complete": true,
@@ -71,11 +71,11 @@
     "cultura": 4
    },
    "file": "jornal-vulcao-caldas-monthly-2026-11-30.pdf",
-   "bytes": 545319,
+   "bytes": 550229,
    "html": "jornal-vulcao-caldas-monthly-2026-11-30.html",
    "data_json": "jornal-vulcao-caldas-monthly-2026-11-30.json",
    "data_csv": "jornal-vulcao-caldas-monthly-2026-11-30.csv",
-   "generated_at": "2026-12-08T08:57:30.726Z"
+   "generated_at": "2026-12-08T11:16:51.352Z"
   }
  ]
 }

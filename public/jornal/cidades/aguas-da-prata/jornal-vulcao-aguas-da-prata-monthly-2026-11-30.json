@@ -4,11 +4,11 @@
  "number": 2,
  "city": "aguas-da-prata",
  "city_name": "Águas da Prata",
- "label": "novembro de 2026",
+ "label": "1 a 30 de novembro de 2026",
  "start": "2026-11-01",
  "end": "2026-11-30",
  "complete": true,
- "generated_at": "2026-12-08T08:57:31.863Z",
+ "generated_at": "2026-12-08T11:15:36.932Z",
  "data_as_of": "2026-12-07",
  "featured": {
   "slug": "encontro-estadual-climax-mg",
@@ -78,10 +78,34 @@
  "items": [
   {
    "section": "noticias",
-   "date": "2026-11-30",
-   "title": "Chuva interdita rodovias, forma cachoeira em Águas da Prata",
-   "source": "G1",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOUElwZGRuZU9nN0tOLVRiMlBfSWdURkpKb0ZEZTdfVHFFbkdDVmxFUmVxd3BydS0wQndzUVFFWHJFSjQxSTVMRTJ6WjhGckNIVy0wZVBWTjcweVlZdnBhUGoyVmFrOFlKdzJfX0NMZGExM0E4TFQ1LUM1Y0Q1T3JCS3ZjUGxZQzBNaWN0U0ZNcFdLVktpSkoxbkNCWW1DLWdfOUE5cHBZR0FqbVhjcE12THN6MnBNR3owNFFqaXVjbl9EZy1JQ2JfV0lRUExUNzdUR0MtZjdXQ0tRU3PSAeoBQVVfeXFMTnA2dVpMOEx0c092TnpyUi10ZHhDbkpXaVcyYWpDQWpONmhrUDBoNlZrSDlhTlljVkZKSHRBNXF2YTR5OGh2b001R0JkSjFhNE10c1BKbWQ3OEZyY09jc0VIMVU3Z2U4TXN3QWM1dGZnbDFSUDhfdVQ1VU1lRUFaeGRmSnNLS1BFa3ZlN3pSbC1pSlJuQkZ3NjZpRkZEa3U5dzlmLWg1eVpJWHBVcHJ4ZVk4bTZfUW5mMHhySUFPNmpoeXo5TFd6MkNHZGhQcExCTmJCYVpwQ29yYkFpTDNBM1RZMmsyZUlxTmNR?oc=5",
+   "date": "2026-11-13",
+   "title": "Legislação - Regulamenta a Lei Municipal nº 2.652, de 22 de outubro de 2026, que cria o Conselho do Plano Dire...",
+   "source": "Prefeitura de Águas da Prata",
+   "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxOZnIxNC1qSkpYM3VWdnZRX0NvRDU5cURGb1FpcGIxV24tR2JQd3BITDlDNF9jc2Z4a0hFWUdwMGJZVFlrM1hMTm4tUEVVbnlyeXVqSXp4eEVieE9OVVYzeXJaVTJoQlc1dXhLNEEyZnJPQ3ZndXBYVy0xVnhmSUlEaDlBaGhkV1JuMVJxWVBycjhXQUc3TTdySVhoajItQ1o1UEtkZUVJV2hFVGo1OENsM0NMNE50N0RYZlVPZldGR3lSQUxXbXAtRWtfMUNzV2RybHBJc2RzMXNoUzN0SGFRS014QUREWGQ1NzM1V3M5T0xmR2ZDUTVsRFZ3ajhOSDFDZVhJLTFUVTZKTFZtQms2bkdxTmpZeTJ0dHVTekJwN1RrUkV2eEI1RktTWVJEM3Jyb21ja0FuZThWN05I?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-24",
+   "title": "Águas da Prata proíbe banho na Cascatinha devido ao alto nível da água",
+   "source": "Jornal do Parabrisa",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Jekp3QU9vX21OUFRWaVVMRFlIUTh3ZUVERGo4RVI4RlJzSmRZa3RXQmM3N1ZPZ0hoaTA4VzJ4Mmd1NjcyNEVwQ1liQV9Fd3hzVTVhS1NhLW1xajA?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-25",
+   "title": "Rota Mogiana prevê contorno viário em Águas da Prata",
+   "source": "diario.dopovo",
+   "url": "https://diario.dopovo.com.br/2026/11/25/rota-mogiana-preve-contorno-viario-na-sp-342-em-aguas-da-prata/",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-25",
+   "title": "Governo de SP prevê contorno viário em Águas da Prata para dar mais segurança e melhorar conexões rodoviárias na região",
+   "source": "agenciasp.sp.gov.br",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRHFaWVhWXzFFc2d0N3dKUlhJMWNxNkFPNTN0c3ctU3FSZ1Q3NW9YQ2JXOWFDVjhTTkNicExIMHlPaWRhWkF3SVQySUpWOHBvU2dPMThBSlJPNExUZW45aG1nU1RwUGVnM3BKQjh2aVJKOW1HRXd0YnNjZ1FITS0zaFNn?oc=5",
    "license": ""
   },
   {
@@ -110,34 +134,10 @@
   },
   {
    "section": "noticias",
-   "date": "2026-11-25",
-   "title": "Rota Mogiana prevê contorno viário em Águas da Prata",
-   "source": "diario.dopovo",
-   "url": "https://diario.dopovo.com.br/2026/11/25/rota-mogiana-preve-contorno-viario-na-sp-342-em-aguas-da-prata/",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-25",
-   "title": "Governo de SP prevê contorno viário em Águas da Prata para dar mais segurança e melhorar conexões rodoviárias na região",
-   "source": "agenciasp.sp.gov.br",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRHFaWVhWXzFFc2d0N3dKUlhJMWNxNkFPNTN0c3ctU3FSZ1Q3NW9YQ2JXOWFDVjhTTkNicExIMHlPaWRhWkF3SVQySUpWOHBvU2dPMThBSlJPNExUZW45aG1nU1RwUGVnM3BKQjh2aVJKOW1HRXd0YnNjZ1FITS0zaFNn?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-24",
-   "title": "Águas da Prata proíbe banho na Cascatinha devido ao alto nível da água",
-   "source": "Jornal do Parabrisa",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Jekp3QU9vX21OUFRWaVVMRFlIUTh3ZUVERGo4RVI4RlJzSmRZa3RXQmM3N1ZPZ0hoaTA4VzJ4Mmd1NjcyNEVwQ1liQV9Fd3hzVTVhS1NhLW1xajA?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-13",
-   "title": "Legislação - Regulamenta a Lei Municipal nº 2.652, de 22 de outubro de 2026, que cria o Conselho do Plano Dire...",
-   "source": "Prefeitura de Águas da Prata",
-   "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxOZnIxNC1qSkpYM3VWdnZRX0NvRDU5cURGb1FpcGIxV24tR2JQd3BITDlDNF9jc2Z4a0hFWUdwMGJZVFlrM1hMTm4tUEVVbnlyeXVqSXp4eEVieE9OVVYzeXJaVTJoQlc1dXhLNEEyZnJPQ3ZndXBYVy0xVnhmSUlEaDlBaGhkV1JuMVJxWVBycjhXQUc3TTdySVhoajItQ1o1UEtkZUVJV2hFVGo1OENsM0NMNE50N0RYZlVPZldGR3lSQUxXbXAtRWtfMUNzV2RybHBJc2RzMXNoUzN0SGFRS014QUREWGQ1NzM1V3M5T0xmR2ZDUTVsRFZ3ajhOSDFDZVhJLTFUVTZKTFZtQms2bkdxTmpZeTJ0dHVTekJwN1RrUkV2eEI1RktTWVJEM3Jyb21ja0FuZThWN05I?oc=5",
+   "date": "2026-11-30",
+   "title": "Chuva interdita rodovias, forma cachoeira em Águas da Prata",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOUElwZGRuZU9nN0tOLVRiMlBfSWdURkpKb0ZEZTdfVHFFbkdDVmxFUmVxd3BydS0wQndzUVFFWHJFSjQxSTVMRTJ6WjhGckNIVy0wZVBWTjcweVlZdnBhUGoyVmFrOFlKdzJfX0NMZGExM0E4TFQ1LUM1Y0Q1T3JCS3ZjUGxZQzBNaWN0U0ZNcFdLVktpSkoxbkNCWW1DLWdfOUE5cHBZR0FqbVhjcE12THN6MnBNR3owNFFqaXVjbl9EZy1JQ2JfV0lRUExUNzdUR0MtZjdXQ0tRU3PSAeoBQVVfeXFMTnA2dVpMOEx0c092TnpyUi10ZHhDbkpXaVcyYWpDQWpONmhrUDBoNlZrSDlhTlljVkZKSHRBNXF2YTR5OGh2b001R0JkSjFhNE10c1BKbWQ3OEZyY09jc0VIMVU3Z2U4TXN3QWM1dGZnbDFSUDhfdVQ1VU1lRUFaeGRmSnNLS1BFa3ZlN3pSbC1pSlJuQkZ3NjZpRkZEa3U5dzlmLWg1eVpJWHBVcHJ4ZVk4bTZfUW5mMHhySUFPNmpoeXo5TFd6MkNHZGhQcExCTmJCYVpwQ29yYkFpTDNBM1RZMmsyZUlxTmNR?oc=5",
    "license": ""
   },
   {

@@ -1,1 +1,92 @@
-{"issues":[{"id":"weekly-2026-12-07","kind":"weekly","number":1,"label":"5 de dezembro a 7 de dezembro de 2026","start":"2026-12-05","window_start":"2026-12-01","end":"2026-12-07","complete":true,"base":"2026-12-05","compare_since":"2026-12-05","partial_window":true,"data_as_of":"2026-12-07","pages":7,"headline_metrics":{"processos":2047,"terras_raras":236,"noticias":93},"diff":{"processos_novos":0,"processos_saidas":0,"fase_mudou":0,"noticias_novas":86},"file":"jornal-vulcao-weekly-2026-12-07.pdf","bytes":2903317,"generated_at":"2026-12-08T08:59:47.828Z"},{"id":"monthly-2026-12-07","kind":"monthly","number":2,"label":"dezembro de 2026 (até 7 de dezembro)","start":"2026-12-05","window_start":"2026-12-01","end":"2026-12-07","complete":false,"base":"2026-12-05","compare_since":"2026-12-05","partial_window":true,"data_as_of":"2026-12-07","pages":8,"headline_metrics":{"processos":2047,"terras_raras":236,"noticias":93},"diff":{"processos_novos":0,"processos_saidas":0,"fase_mudou":0,"noticias_novas":86},"file":"jornal-vulcao-monthly-2026-12-07.pdf","bytes":3046011,"generated_at":"2026-12-08T08:59:49.507Z"},{"id":"monthly-2026-11-30","kind":"monthly","number":2,"label":"novembro de 2026","start":"2026-11-01","window_start":"2026-11-01","end":"2026-11-30","complete":true,"retrospective":true,"data_as_of":"2026-12-07","pages":8,"headline_metrics":{"noticias_mes":47,"cidades":7},"file":"jornal-vulcao-monthly-2026-11-30.pdf","bytes":1749950,"html":"jornal-vulcao-monthly-2026-11-30.html","data_json":"jornal-vulcao-monthly-2026-11-30.json","data_csv":"jornal-vulcao-monthly-2026-11-30.csv","generated_at":"2026-12-08T08:54:23.063Z","photos":["foto-climax-plenaria-pb.jpg","foto-caravana-eloa-souza.jpg","foto-climax-grupo-tela-pb.jpg","foto-climax-roda-alegria.jpg","foto-climax-territorios-vivos.jpg"]}]}
+{
+ "issues": [
+  {
+   "id": "weekly-2026-12-08",
+   "kind": "weekly",
+   "number": 2,
+   "label": "2 de dezembro a 8 de dezembro de 2026 (semana)",
+   "start": "2026-12-05",
+   "window_start": "2026-12-02",
+   "end": "2026-12-08",
+   "complete": true,
+   "base": "2026-12-05",
+   "compare_since": "2026-12-05",
+   "partial_window": true,
+   "data_as_of": "2026-12-07",
+   "pages": 7,
+   "headline_metrics": {
+    "processos": 2047,
+    "terras_raras": 236,
+    "noticias": 93
+   },
+   "diff": {
+    "processos_novos": 0,
+    "processos_saidas": 0,
+    "fase_mudou": 0,
+    "noticias_novas": 86
+   },
+   "file": "jornal-vulcao-weekly-2026-12-08.pdf",
+   "bytes": 3020036,
+   "generated_at": "2026-12-08T11:15:30.649Z"
+  },
+  {
+   "id": "monthly-2026-12-08",
+   "kind": "monthly",
+   "number": 2,
+   "label": "1 a 8 de dezembro de 2026 (até hoje)",
+   "start": "2026-12-05",
+   "window_start": "2026-12-01",
+   "end": "2026-12-08",
+   "complete": false,
+   "base": "2026-12-05",
+   "compare_since": "2026-12-05",
+   "partial_window": true,
+   "data_as_of": "2026-12-07",
+   "pages": 8,
+   "headline_metrics": {
+    "processos": 2047,
+    "terras_raras": 236,
+    "noticias": 93
+   },
+   "diff": {
+    "processos_novos": 0,
+    "processos_saidas": 0,
+    "fase_mudou": 0,
+    "noticias_novas": 86
+   },
+   "file": "jornal-vulcao-monthly-2026-12-08.pdf",
+   "bytes": 3171194,
+   "generated_at": "2026-12-08T11:15:32.238Z"
+  },
+  {
+   "id": "monthly-2026-11-30",
+   "kind": "monthly",
+   "number": 2,
+   "label": "1 a 30 de novembro de 2026",
+   "start": "2026-11-01",
+   "window_start": "2026-11-01",
+   "end": "2026-11-30",
+   "complete": true,
+   "retrospective": true,
+   "data_as_of": "2026-12-07",
+   "pages": 8,
+   "headline_metrics": {
+    "noticias_mes": 39,
+    "cidades": 7
+   },
+   "file": "jornal-vulcao-monthly-2026-11-30.pdf",
+   "bytes": 1776319,
+   "html": "jornal-vulcao-monthly-2026-11-30.html",
+   "data_json": "jornal-vulcao-monthly-2026-11-30.json",
+   "data_csv": "jornal-vulcao-monthly-2026-11-30.csv",
+   "generated_at": "2026-12-08T11:15:28.912Z",
+   "photos": [
+    "foto-climax-plenaria-pb.jpg",
+    "foto-caravana-eloa-souza.jpg",
+    "foto-climax-grupo-tela-pb.jpg",
+    "foto-climax-roda-alegria.jpg",
+    "foto-climax-territorios-vivos.jpg"
+   ]
+  }
+ ]
+}

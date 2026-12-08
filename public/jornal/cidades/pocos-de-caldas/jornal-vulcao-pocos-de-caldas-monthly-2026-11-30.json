@@ -4,11 +4,11 @@
  "number": 2,
  "city": "pocos-de-caldas",
  "city_name": "Poços de Caldas",
- "label": "novembro de 2026",
+ "label": "1 a 30 de novembro de 2026",
  "start": "2026-11-01",
  "end": "2026-11-30",
  "complete": true,
- "generated_at": "2026-12-08T08:57:30.756Z",
+ "generated_at": "2026-12-08T11:16:47.090Z",
  "data_as_of": "2026-12-07",
  "featured": {
   "slug": "encontro-estadual-climax-mg",
@@ -87,7 +87,7 @@
   {
    "section": "noticias",
    "date": "2026-11-30",
-   "title": "Poços de Caldas decreta emergência após temporal com 120 mm de chuva",
+   "title": "Poços de Caldas decreta emergência após chuva de 120 mm que afetou mais de 25 mil pessoas",
    "source": "Jornal Panorama Minas",
    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOXzJ1MU9qRl9BUGlNY1drSzBLZXdMbUpPeGpZY0c1UGN6SWdBbVk4MWVoTmRqVWVQbVlfNTJtQmdEbnBjNWd1OU1COEFURjh4bG5HOWR6a1E5NE1mU0xEUkhfbmNPTjduX25QUFFwdGJsREZRdHRNeWlOREZaN2FpcWI2LTJZQkEzR29TWWZsLTdXVzNSVW9fcURtSG5fa2liZzVCTUJVbw?oc=5",
    "license": ""
@@ -98,14 +98,6 @@
    "title": "Avenida Santo Antônio: Diney pede informações sobre danos em obra no Ribeirão",
    "source": "Câmara Municipal de Poços de Caldas",
    "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/avenida-santo-antonio-diney-pede-informacoes-sobre-danos-em-obra-no-ribeirao",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-30",
-   "title": "Poços de Caldas decreta emergência após chuva de 120 mm que afetou mais de 25 mil pessoas",
-   "source": "WebTV Paracatu",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNFh1S3FmWGFxNF83WnVVSUtsQ052N3duNzUzQUpLeGl1ZkZTMTl0TF9XcnNjUEpBblRqamVvbVFyUWZBeV8xd1dTOXJONkJiYTZnVEdSZWdBY3lZME9qNS1ZajctdWx5cE9zWm9Oc05KRnVfdENkd0RkeEM3WXJoMkF0SU4wZUNNbjBKUG5xeFZpenNkZndnNExvcmgzS0FIMDd0aUQyMXEzM1FJaThRVm16ZUJJTFU1ejI3VFpXbFJiaVJrYnhPOE9OTQ?oc=5",
    "license": ""
   },
   {
@@ -167,14 +159,6 @@
   {
    "section": "noticias",
    "date": "2026-11-30",
-   "title": "Poços de Caldas decreta emergência após temporal severo",
-   "source": "Agora Litoral",
-   "url": "https://agoralitoral.com.br/2026/11/30/pocos-de-caldas-decreta-emergencia-apos-temporal-severo/",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-30",
    "title": "Prefeitura estrutura atuação integrada pelo Sistema de Comando de Operações e intensifica ações após chuvas em Poços de Caldas",
    "source": "Prefeitura de Poços de Caldas",
    "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQLXRlLUYwaUtRTk9yMXFtR3dFeGJTcS1qTmhFb2dCcHpyYlBfWUkxRUphS2tHUXNSRVJreDM4YkFUUm9kZmJGd2tKQ180Nlp5ZkZvaG00U0I2cks0VlhISEtSaExrSEZlSENSM2I1YlRRMjhvampETEIxZUF6STg0dUpXTmhzV2o5blJBR2F5Z19Ya2hCWUhlb2tzdlNmR2pKMGJFUVc1WjVFckp5cWpxdm1CbmZMbUo1RU5TNHlDY1lLaDBIWXZocVNRc1VxRjdveXJKRFRPay1LVGJPZTJXR1ByRXBUbUl6RWNuYm5DNHItUFYxQzFrVEpvRGE?oc=5",
@@ -191,22 +175,6 @@
   {
    "section": "noticias",
    "date": "2026-11-30",
-   "title": "Temporal em Poços de Caldas leva prefeitura a decretar emergência",
-   "source": "Agenda do Poder",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE0zUDNFZjRkcFFkY0Z3Y0JLS1ItUGV1TzFnaG01a3VwcUswYTJVazUzbDE0Ti05Rm94Y3pjN1AzZTEtV0RqckUtYi03Zy1KeTVNR19fcG9QTUtWVF94WTQ2ZXd0OFF3V3dYLXVqZ3YyWUR3MnFNeHhBY2dmaw?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-30",
-   "title": "Poços de Caldas decreta emergência por 180 dias após chuva de 120 mm",
-   "source": "tmc.com.br",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNcFF2WjlsYXhzV3pmSFA5UzI3c2VBRXJaTjhNc3d5NXlmRUdpemV5SW4wLUhRVTFTTElwUmdTbXFIaUtGNnJHUllxR1FXUW83T3R5VkVFcXY1SkN1US1STXk0WWhvTGtXcTUxLUZQblNKM0FiRlkzWVd1Z0hUWkIwVmRCN2pELXlDcjNaS2w1dEsxQTJPWkVWUEJtVQ?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-30",
    "title": "Poços de Caldas decreta situação de emergência após forte chuva deixar 22 pessoas desalojadas e 25 mil afetadas",
    "source": "Terra",
    "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPN3ZCRi1tQkQ4YVg2UVpwbWg2ZHlfekZ2aWo0SF9Cc1dFRkNUaEl4dlBTUVVlRjFvM3BOMTFENWVEaHJNVE16YW92Um9ESjJYMklxWTh2WV9rUjQ1VDgxUUdWZWVHTVE1OTdJT3phZGdrX0hDcnNaNUtYT3FUcnFFX3pHQ1NKcEFhakdwS19KazFfWHJjcFg1NjhlMnNLM0VGQjNWSXR3OVhsXzdFM3RFSTdPU082Rk13RUFhbTNkcFRNeDJhX2xRUUF4WElPWXB5R3dpZW9FU2Rtb3Z0U21XSzNreEZId0ZIV1BDai1NWVVpWWVBMEo3S3RpSmR1UUVBM05PMkd3NElJYkNqd1BDR0FvV2ZCWndjX3N6X1h1UUdZWUZRU3BPeXFZWDhBU1k?oc=5",
@@ -215,25 +183,9 @@
   {
    "section": "noticias",
    "date": "2026-11-30",
-   "title": "Poços de Caldas decreta situação de emergência após temporal de sábado",
-   "source": "Agência Brasil",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQTzIwdmlqX0tyZHpaSzJnSE5DS0s4Qk1qMFE3QUI5RUU4d29NbHlVMXVhSW1iQ19WQkFzUk9vLVczLWlJMXBDVW81VGRlaE1xWjg4WUlhLUpVc1EzVDU4YVZVMEk1SWtmMFdjeWNWUnZMLW5aVk5LMVdvMVFjcHpBZW5FS3g4ZmVCdXRLS0RjMmdNWUlxN3RycV8xS01PWVZ3THNJUUhNUTlOSG84enRxUWs5aUFYcV91Nl92bUdMNklHcjdzUjhBQzRzZkk3Zw?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-30",
    "title": "Poços de Caldas (MG) decreta situação de emergência após fortes chuvas",
    "source": "CNN Brasil",
    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMkpuXzhCSlJZOTRvbE1iUjVzZC1uYTdPYXBkbWNIenQxS3Y1amE4UUZxeVVqVVE5UEpMVUM3QWl0djhfanBONDZqUm1TSFUxR2RrcmxCWmllVUhNNlZzMW5kd19VU0Z6RkVYY2F3WEFfVWRZcWZwMEVZNC02V1hfcWYzajllVjNrTGtuRFZiODJPNi1EWHM5LVd0c3JCRXlhX1VVelM0cV8yeHFKWmNqaVUyUGdyWXRQeEE?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-30",
-   "title": "22 desalojados e 25 mil afetados: Poços de Caldas decreta situação de emergência após forte chuva",
-   "source": "g1 Sul de Minas",
-   "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/11/30/pocos-de-caldas-mg-situacao-de-emergencia-e-medidas-apos-fortes-chuvas.ghtml",
    "license": ""
   },
   {
