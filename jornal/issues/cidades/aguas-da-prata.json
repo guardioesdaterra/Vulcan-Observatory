@@ -23,7 +23,9 @@
    "file": "jornal-vulcao-aguas-da-prata-monthly-2026-12-07.pdf",
    "bytes": 332080,
    "html": "jornal-vulcao-aguas-da-prata-monthly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:30:00.868Z"
+   "data_json": "jornal-vulcao-aguas-da-prata-monthly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-aguas-da-prata-monthly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:42.805Z"
   },
   {
    "id": "aguas-da-prata-weekly-2026-12-07",
@@ -46,7 +48,9 @@
    "file": "jornal-vulcao-aguas-da-prata-weekly-2026-12-07.pdf",
    "bytes": 330950,
    "html": "jornal-vulcao-aguas-da-prata-weekly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:29:55.214Z"
+   "data_json": "jornal-vulcao-aguas-da-prata-weekly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-aguas-da-prata-weekly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:37.038Z"
   }
  ]
 }

@@ -23,7 +23,9 @@
    "file": "jornal-vulcao-pocos-de-caldas-monthly-2026-12-07.pdf",
    "bytes": 350848,
    "html": "jornal-vulcao-pocos-de-caldas-monthly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:30:00.060Z"
+   "data_json": "jornal-vulcao-pocos-de-caldas-monthly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-pocos-de-caldas-monthly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:41.988Z"
   },
   {
    "id": "pocos-de-caldas-weekly-2026-12-07",
@@ -46,7 +48,9 @@
    "file": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-07.pdf",
    "bytes": 349697,
    "html": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:29:54.405Z"
+   "data_json": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:36.186Z"
   }
  ]
 }

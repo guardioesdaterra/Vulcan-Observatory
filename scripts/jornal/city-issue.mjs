@@ -129,8 +129,30 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     <div class="abs" style="left:408px;top:790px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Expediente</div><div style="font-size:9.5px;line-height:1.4">Jornal do Vulcão · Observatório do Planalto Alcalino, Earth Guardians<br>Edição ${kindTxt} nº ${number} de ${esc(doc.name)} · ${esc(label)}<br>Dados fechados em ${dBR(dataAsOf)}.<br>Site: guardioesdaterra.github.io/Vulcan-Observatory</div>`, { seed: 306, rot: -.6, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
     ${folio(3, 'Fontes')}</section>`)
 
+  // ---- dados brutos da edição (JSON + CSV públicos, ao lado do PDF) ----
+  const rawNews = newsWin.length ? newsWin : newsAll.slice().sort(byDate)
+  const rawCam = camWin.length ? camWin : camAll.slice().sort(byDate)
+  const items = [
+    ...rawNews.map((i) => ({ section: 'noticias', date: String(i.date || '').slice(0, 10), title: i.title || '', source: i.source || '', url: i.url || '', license: '' })),
+    ...rawCam.map((i) => ({ section: 'camara', date: String(i.date || '').slice(0, 10), title: i.title || '', source: (B.camara && B.camara.name) || 'Câmara municipal', url: i.url || '', license: '' })),
+    ...cultura.map((c) => ({ section: 'cultura', date: '', title: c.name || '', source: 'Mapa da Cultura / OpenStreetMap', url: c.url || '', license: 'ODbL' })),
+  ]
+  const sources = [
+    B.news && { name: 'Imprensa (Google News, Bing News, feeds oficiais)', collected: String(B.news.fetched_at || '').slice(0, 10), license: 'títulos e links' },
+    B.camara && { name: B.camara.name || 'Câmara municipal', collected: String(B.camara.fetched_at || '').slice(0, 10), license: B.camara.method || 'coleta', url: B.camara.site || '' },
+    B.culture && { name: 'Mapa da Cultura / OpenStreetMap', collected: String(B.culture.fetched_at || '').slice(0, 10), license: 'ODbL' },
+    inat && { name: 'iNaturalist', collected: String(inat.fetched_at || '').slice(0, 10), license: 'CC0/CC BY-NC por observador', url: inat.url || '' },
+    B.wikipedia && { name: 'Wikipédia', collected: String(B.wikipedia.fetched_at || '').slice(0, 10), license: B.wikipedia.license || 'CC BY-SA 4.0', url: B.wikipedia.url || '' },
+    B.munic && { name: 'IBGE · MUNIC', collected: String(B.munic.fetched_at || '').slice(0, 10), license: 'pesquisa pública' },
+    B.pnab && { name: 'PNAB / SNIC', collected: B.pnab.checked || '', license: 'links oficiais e de imprensa' },
+  ].filter(Boolean)
+  const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
+  const csv = ['section,date,title,source,url,license', ...items.map((i) => [i.section, i.date, i.title, i.source, i.url, i.license].map(csvEsc).join(','))].join('\n') + '\n'
+
   return {
     makeHtml: (faces) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</title><style>${CSS(faces, grainPng())}</style></head><body>${pages.join('\n')}</body></html>`,
+    raw: { id, kind, number, city: city.slug, city_name: doc.name, label, start: per.start, end: per.end, complete: per.complete, generated_at: new Date().toISOString(), data_as_of: dataAsOf, items, sources },
+    csv,
     meta: { id, kind, number, city: city.slug, city_name: doc.name, label, start: per.start, end: per.end, complete: per.complete, data_as_of: dataAsOf, pages: pages.length, headline: { noticias: newsAll.length, noticias_periodo: newsWin.length, camara: camAll.length, cultura: cultura.length } },
   }
 }
@@ -157,7 +179,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
   const results = []
   for (const city of cities) {
-    const { makeHtml, meta } = buildCityIssue({ kind, end, city, dataDir, root })
+    const { makeHtml, meta, raw, csv } = buildCityIssue({ kind, end, city, dataDir, root })
     const baseName = `jornal-vulcao-${city.slug}-${kind}-${end}`
     const printHtml = makeHtml(fontFaces((p) => 'file://' + p))
     assertClean(printHtml, `jornal-cidade-${city.slug}-${kind}-${end}`)
@@ -168,6 +190,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       meta.file = `${baseName}.pdf`; meta.bytes = statSync(base + '.pdf').size
     }
     meta.html = `${baseName}.html`
+    meta.data_json = `${baseName}.json`
+    meta.data_csv = `${baseName}.csv`
     meta.generated_at = new Date().toISOString()
     if (pub) {
       const dir = join(pub, 'cidades', city.slug); mkdirSync(dir, { recursive: true })
@@ -175,6 +199,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const webHtml = makeHtml(fontFaces((p, file) => '../fonts/' + file))
       assertClean(webHtml, `jornal-cidade-web-${city.slug}-${kind}-${end}`)
       writeFileSync(join(dir, meta.html), webHtml)
+      assertClean(JSON.stringify(raw), `jornal-cidade-raw-${city.slug}-${kind}-${end}`)
+      writeFileSync(join(dir, meta.data_json), JSON.stringify(raw, null, 1))
+      writeFileSync(join(dir, meta.data_csv), csv)
       // índice da cidade (git + publicado)
       const idxPath = join(root, 'issues/cidades', city.slug + '.json')
       mkdirSync(dirname(idxPath), { recursive: true })

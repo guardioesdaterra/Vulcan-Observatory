@@ -23,7 +23,9 @@
    "file": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-12-07.pdf",
    "bytes": 307719,
    "html": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:30:02.599Z"
+   "data_json": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:44.424Z"
   },
   {
    "id": "santa-rita-de-caldas-weekly-2026-12-07",
@@ -46,7 +48,9 @@
    "file": "jornal-vulcao-santa-rita-de-caldas-weekly-2026-12-07.pdf",
    "bytes": 306575,
    "html": "jornal-vulcao-santa-rita-de-caldas-weekly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:29:56.775Z"
+   "data_json": "jornal-vulcao-santa-rita-de-caldas-weekly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-santa-rita-de-caldas-weekly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:38.678Z"
   }
  ]
 }

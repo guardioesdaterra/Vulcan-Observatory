@@ -23,7 +23,9 @@
    "file": "jornal-vulcao-andradas-monthly-2026-12-07.pdf",
    "bytes": 349674,
    "html": "jornal-vulcao-andradas-monthly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:30:01.711Z"
+   "data_json": "jornal-vulcao-andradas-monthly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-andradas-monthly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:43.643Z"
   },
   {
    "id": "andradas-weekly-2026-12-07",
@@ -46,7 +48,9 @@
    "file": "jornal-vulcao-andradas-weekly-2026-12-07.pdf",
    "bytes": 348531,
    "html": "jornal-vulcao-andradas-weekly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:29:56.006Z"
+   "data_json": "jornal-vulcao-andradas-weekly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-andradas-weekly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:37.887Z"
   }
  ]
 }

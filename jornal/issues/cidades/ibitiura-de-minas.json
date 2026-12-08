@@ -23,7 +23,9 @@
    "file": "jornal-vulcao-ibitiura-de-minas-monthly-2026-12-07.pdf",
    "bytes": 307601,
    "html": "jornal-vulcao-ibitiura-de-minas-monthly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:30:04.189Z"
+   "data_json": "jornal-vulcao-ibitiura-de-minas-monthly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-ibitiura-de-minas-monthly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:46.091Z"
   },
   {
    "id": "ibitiura-de-minas-weekly-2026-12-07",
@@ -46,7 +48,9 @@
    "file": "jornal-vulcao-ibitiura-de-minas-weekly-2026-12-07.pdf",
    "bytes": 306460,
    "html": "jornal-vulcao-ibitiura-de-minas-weekly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:29:58.363Z"
+   "data_json": "jornal-vulcao-ibitiura-de-minas-weekly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-ibitiura-de-minas-weekly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:40.267Z"
   }
  ]
 }

@@ -23,7 +23,9 @@
    "file": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-07.pdf",
    "bytes": 322686,
    "html": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:30:03.411Z"
+   "data_json": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:45.259Z"
   },
   {
    "id": "sao-joao-da-boa-vista-weekly-2026-12-07",
@@ -46,7 +48,9 @@
    "file": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-07.pdf",
    "bytes": 321540,
    "html": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-07.html",
-   "generated_at": "2026-12-08T07:29:57.564Z"
+   "data_json": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-07.json",
+   "data_csv": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-07.csv",
+   "generated_at": "2026-12-08T08:04:39.460Z"
   }
  ]
 }

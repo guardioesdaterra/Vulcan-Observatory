@@ -34,6 +34,27 @@
         <a class="btn" :href="base + 'jornal/' + issue.file" target="_blank" rel="noopener">{{ L('Ler o PDF', 'Read the PDF') }}</a>
       </section>
     </template>
+    <section class="bl-c bl-ed" aria-labelledby="bl-ed">
+      <h2 id="bl-ed" class="display">{{ L('Edições em PDF e dados abertos', 'PDF editions and open data') }}</h2>
+      <p class="bl-p">{{ L('Toda semana (domingo) e todo dia 1º, o Jornal do Vulcão fecha uma edição por cidade. Cada edição sai em PDF, em página web e com os dados brutos (JSON e CSV), tudo aberto para ler e baixar sem login.', 'Every week (Sunday) and every 1st of the month, the Jornal do Vulcão closes one edition per city. Each edition comes out as a PDF, a web page and the raw data (JSON and CSV), all open to read and download without login.') }}</p>
+      <p v-if="!edCities.length" class="mono bl-note" role="status">{{ L('Carregando edições…', 'Loading editions…') }}</p>
+      <div v-for="c in edCities" :key="c.slug" class="bl-ec">
+        <h3 class="display">{{ cityLabel(c.name) }}</h3>
+        <div v-for="i in [edLatest(c, 'weekly'), edLatest(c, 'monthly')]" :key="i.kind" class="bl-ee">
+          <template v-if="i">
+            <span class="mono bl-ek">{{ (i.kind === 'weekly' ? L('Semanal', 'Weekly') : L('Mensal', 'Monthly')) }} · nº {{ i.number }} · {{ i.label }}</span>
+            <span class="bl-eb">
+              <a class="btn line" :href="edUrl(c, i.file)" target="_blank" rel="noopener">PDF</a>
+              <a class="btn line" :href="edUrl(c, i.html)" target="_blank" rel="noopener">{{ L('Web', 'Web') }}</a>
+              <a class="btn line" :href="edUrl(c, i.data_json)" target="_blank" rel="noopener">JSON</a>
+              <a class="btn line" :href="edUrl(c, i.data_csv)" download>CSV</a>
+            </span>
+          </template>
+        </div>
+        <NuxtLink class="mono bl-src" :to="'/municipio/' + c.slug + '#mp-jornal'">{{ L('Arquivo de edições de', 'Edition archive of') }} {{ cityLabel(c.name) }}</NuxtLink>
+      </div>
+      <p class="mono bl-src">{{ L('Fonte', 'Source') }}: Jornal do Vulcão · {{ L('só fontes públicas, cada item com fonte e data', 'public sources only, every item with source and date') }} · <NuxtLink to="/jornal">{{ L('Todas as edições', 'All editions') }}</NuxtLink></p>
+    </section>
   </main>
 </template>
 <script setup lang="ts">
@@ -61,8 +82,14 @@ onMounted(async () => {
   await Promise.all(cities.value.map(async (s) => { const j = await get(`data/municipios/${s}.json`); data[s] = { news: j?.blocks?.news?.items || [], camara: j?.blocks?.camara?.items || [] } }))
   allQ.value = (await get('data/perguntas.json'))?.questions || []
   issues.value = (await get('jornal/index.json'))?.issues || []
+  edCities.value = (await get('jornal/cidades/index.json'))?.cities || []
   ready.value = true
 })
+type Ed = { id: string; kind: 'weekly' | 'monthly'; number: number; label: string; end: string; file: string; html: string; data_json: string; data_csv: string }
+type EdCity = { slug: string; name: string; issues: Ed[] }
+const edCities = ref<EdCity[]>([])
+const edLatest = (c: EdCity, k: string) => c.issues.filter((i) => i.kind === k && i.file).sort((a, b) => b.end.localeCompare(a.end))[0]
+const edUrl = (c: EdCity, f: string) => `${base}jornal/cidades/${c.slug}/${f}`
 const days = computed(() => (kind.value === 'weekly' ? 7 : 30))
 const cut = computed(() => { const d = new Date(); d.setDate(d.getDate() - days.value); return d.toISOString().slice(0, 10) })
 const byDate = (a: It, b: It) => (a.date < b.date ? 1 : -1)
@@ -86,4 +113,10 @@ const lede = computed(() => L(`Notícias, itens da Câmara, perguntas e pedidos 
 .bl-h { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; margin:1.2rem 0 .4rem; font-weight:600 }
 .bl-l { list-style:none; margin:0 0 1rem; padding:0 } .bl-l li { display:grid; gap:.2rem; padding:.8rem 0; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); line-height:1.4 } .bl-l li span { font-size:.78rem; opacity:.75 }
 .bl-l a { color:inherit; text-underline-offset:3px; overflow-wrap:anywhere } .bl-src, .bl-p { margin:0 0 1rem } .bl-src { font-size:.8rem }
+.bl-ed { margin-top:3.4rem; padding-top:2.2rem; border-top:1.5px solid var(--ink) }
+.bl-ec { margin:0 0 1.6rem; padding:1rem 1.1rem; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:20px }
+.bl-ec h3 { font-size:1.6rem; margin:0 0 .6rem; font-weight:400 }
+.bl-ee { display:grid; gap:.45rem; padding:.7rem 0; border-top:1px dashed color-mix(in srgb,currentColor 25%,transparent) }
+.bl-ek { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-t) }
+.bl-eb { display:flex; flex-wrap:wrap; gap:.45rem }
 </style>
