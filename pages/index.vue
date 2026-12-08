@@ -144,7 +144,7 @@
           <p class="mono cap">{{ t(`Mapa do EG-Maps incorporado. Processos da ANM, áreas protegidas e agentes culturais.`) }}</p>
         </div>
         <div ref="msMap" class="ms-map" :class="{ act: mapAct, fsx: mapFx }" @mouseleave="mapAct = false" @keydown.esc="mapFx && toggleMapFs()">
-          <Defer><LazyEgMapFrame hydrate-on-visible /></Defer>
+          <Defer><LazyEgMapFrame hydrate-on-visible :gate="false" /></Defer>
           <button v-if="!mapAct" type="button" class="ms-act mono" @click="mapAct = true">{{ t(`Clique para mover o mapa`) }}</button>
           <button type="button" class="ms-x mono" :aria-label="mapFs ? t('Sair da tela cheia') : t('Ver em tela cheia')" @click="toggleMapFs">{{ mapFs ? t(`Sair`) : t(`Tela cheia`) }}</button>
         </div>

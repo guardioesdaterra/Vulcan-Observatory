@@ -2,7 +2,7 @@
   <div class="egm">
     <iframe v-if="on" ref="frame" :src="src" :title="t('Mapa EG-Maps do Planalto Vulcânico')" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; geolocation" />
     <div v-else ref="ph" class="egm-ph mono">{{ t('Carregando o mapa…') }}</div>
-    <button v-if="on && !active" type="button" class="egm-veil" :aria-label="t('Tocar para interagir')" @click="active = true">
+    <button v-if="on && gate && !active" type="button" class="egm-veil" :aria-label="t('Tocar para interagir')" @click="active = true">
       <span class="egm-veil-label mono">{{ t('Tocar para interagir') }}</span>
     </button>
     <a v-if="!bare" class="egm-open btn line" :href="src" target="_blank" rel="noopener">{{ t('Abrir o mapa em outra aba') }} <span></span></a>
@@ -11,7 +11,8 @@
 
 <script setup lang="ts">
 import { EG_MAP_URL } from '~/content/home'
-const props = withDefaults(defineProps<{ eager?: boolean; bare?: boolean }>(), { eager: false, bare: false })
+// gate: tap-to-activate veil (off on home, which has its own activation pill)
+const props = withDefaults(defineProps<{ eager?: boolean; bare?: boolean; gate?: boolean }>(), { eager: false, bare: false, gate: true })
 const { t } = useLocale()
 // Lean embed: no header/dock/controls (hideAll), the rest is configured in EG-Maps docs/embed-mode.md.
 const src = `${EG_MAP_URL}?embed=true&hideAll=true`
