@@ -1,10 +1,10 @@
 <template>
   <div class="rd">
     <div v-if="d" class="rd-stats">
-      <div class="rd-s"><b class="display"><VoNum :value="d.total" :locale="loc" :duration="1.1" /></b><span class="mono">{{ t('processos minerários no recorte') }}</span></div>
-      <div class="rd-s"><b class="display"><VoNum :value="d.phase.lavra" :locale="loc" :duration="1.1" /></b><span class="mono">{{ t('com concessão de lavra') }}</span></div>
-      <div class="rd-s"><b class="display"><VoNum :value="d.phase.pesquisa" :locale="loc" :duration="1.1" /></b><span class="mono">{{ t('em fase de pesquisa') }}</span></div>
-      <div class="rd-s hot"><b class="display"><VoNum :value="d.ree" :locale="loc" :duration="1.1" /></b><span class="mono">{{ t('com terras raras ou associadas') }}</span></div>
+      <div class="rd-s"><b class="display">{{ n(d.total) }}</b><span class="mono">{{ t('processos minerários no recorte') }}</span></div>
+      <div class="rd-s"><b class="display">{{ n(d.phase.lavra) }}</b><span class="mono">{{ t('com concessão de lavra') }}</span></div>
+      <div class="rd-s"><b class="display">{{ n(d.phase.pesquisa) }}</b><span class="mono">{{ t('em fase de pesquisa') }}</span></div>
+      <div class="rd-s hot"><b class="display">{{ n(d.ree) }}</b><span class="mono">{{ t('com terras raras ou associadas') }}</span></div>
     </div>
     <p v-if="d" class="mono rd-src">{{ t('Fonte') }}: <a :href="d.source_url" target="_blank" rel="noopener">ANM / SIGMINE</a> · {{ t('dados até') }} {{ asOf }} · {{ t('Um processo é um direito ou um pedido, não uma licença. A marcação "terras raras ou associadas" é o agrupamento usado pelo EG-Maps.') }}</p>
 
