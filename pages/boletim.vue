@@ -63,6 +63,31 @@
         <a class="btn" :href="base + 'jornal/' + issue.file" target="_blank" rel="noopener">{{ L('Ler o PDF', 'Read the PDF') }}</a>
       </section>
     </template>
+    <section v-if="hasGeral" class="bl-c" aria-labelledby="bl-g">
+      <h2 id="bl-g" class="display">{{ L('Relatórios e boletins oficiais', 'Official reports and bulletins') }}<small class="mono">{{ L('Geral da região', 'Region-wide') }}</small></h2>
+      <p class="bl-p">{{ L('Uma anomalia na região afeta as 7 cidades. Aqui ficam os relatórios, comunicados e páginas oficiais de órgãos como INB, CNEN, LAPOC, ANSN e ANM. Cada item mostra órgão, data e o link para o original.', 'An anomaly in the region affects all 7 cities. Here are the reports, announcements and official pages from bodies such as INB, CNEN, LAPOC, ANSN and ANM. Each item shows its body, date and a link to the original.') }}</p>
+      <div v-if="dams.length" class="bl-dam">
+        <h3 class="mono bl-h">{{ L('Barragens da região em alerta ou emergência', 'Region dams in alert or emergency') }} · ANM</h3>
+        <ul class="bl-daml">
+          <li v-for="x in dams" :key="x.name"><span class="bl-damn">{{ x.name }} · {{ x.city }}</span><span class="mono bl-lvl" :class="'l' + x.lvl">{{ x.level }}</span></li>
+        </ul>
+        <p class="mono bl-src">{{ L('Boletim mensal de barragens da ANM', 'ANM monthly dam bulletin') }} · {{ L('dados até', 'data until') }} {{ fmt(damBoard?.data_until) }} · <a :href="damBoard?.source?.url" target="_blank" rel="noopener">{{ L('PDF do boletim', 'Bulletin PDF') }}</a></p>
+      </div>
+      <template v-if="gReports.length">
+        <h3 class="mono bl-h">{{ L('Relatórios', 'Reports') }}</h3>
+        <ul class="bl-l"><li v-for="n in gReports" :key="n.id"><a :href="n.url" target="_blank" rel="noopener">{{ n.title }}</a><span class="mono">{{ n.org }} · {{ fmt(n.date) }}<template v-if="n.link_label"> · {{ n.link_label }}</template></span></li></ul>
+      </template>
+      <template v-if="gNews.length">
+        <h3 class="mono bl-h">{{ L('Notícias e comunicados', 'News and announcements') }}</h3>
+        <ul class="bl-l"><li v-for="n in gNewsShown" :key="n.id"><a :href="n.url" target="_blank" rel="noopener">{{ n.title }}</a><span class="mono">{{ n.org }} · {{ fmt(n.date) }}</span></li></ul>
+        <p v-if="gNews.length > 5"><button type="button" class="btn line" @click="gNewsAll = !gNewsAll">{{ gNewsAll ? L('Ver menos', 'See less') : L('Ver mais', 'See more') + ' (' + (gNews.length - 5) + ')' }}</button></p>
+      </template>
+      <template v-if="gRefs.length">
+        <h3 class="mono bl-h">{{ L('Páginas oficiais', 'Official pages') }}</h3>
+        <ul class="bl-l"><li v-for="r in gRefs" :key="r.url"><a :href="r.url" target="_blank" rel="noopener">{{ r.org }} · {{ r.title }}</a></li></ul>
+      </template>
+      <p class="mono bl-src">{{ L('A INB não publica os resultados do monitoramento de Caldas e não há dados de radiação em tempo real. Quando um órgão publicar, entra aqui com data e link.', 'INB does not publish the Caldas monitoring results and there is no real-time radiation data. When a body publishes, it appears here with a date and link.') }}</p>
+    </section>
   </main>
 </template>
 <script setup lang="ts">
@@ -82,6 +107,16 @@ const ready = ref(false)
 const data = reactive<Record<string, { news: It[]; camara: It[] }>>({})
 const allQ = ref<Q[]>([])
 const issues = ref<any[]>([])
+const inst = ref<any>(null)
+const damBoard = ref<any>(null)
+const gNewsAll = ref(false)
+const gByDate = (a: any, b: any) => String(b.date || '').localeCompare(String(a.date || ''))
+const gReports = computed(() => (inst.value?.items ?? []).filter((i: any) => i && i.kind === 'relatorio' && i.title && i.url).sort(gByDate))
+const gNews = computed(() => (inst.value?.items ?? []).filter((i: any) => i && i.kind === 'noticia' && i.title && i.url).sort(gByDate))
+const gNewsShown = computed(() => (gNewsAll.value ? gNews.value : gNews.value.slice(0, 5)))
+const gRefs = computed(() => (inst.value?.references ?? []).filter((r: any) => r && r.url && r.title))
+const dams = computed(() => damBoard.value?.region_dams ?? [])
+const hasGeral = computed(() => !!(gReports.value.length || gNews.value.length || gRefs.value.length || dams.value.length))
 const cities = computed(() => [...new Set([prefs.home, ...prefs.visits].filter(Boolean))])
 onMounted(async () => {
   const x = await loadPrefs(); Object.assign(prefs, x.prefs)
@@ -89,6 +124,8 @@ onMounted(async () => {
   const get = async (u: string) => { try { return await $fetch<any>(base + u) } catch { return null } }
   await Promise.all(cities.value.map(async (s) => { const j = await get(`data/municipios/${s}.json`); data[s] = { news: j?.blocks?.news?.items || [], camara: j?.blocks?.camara?.items || [] } }))
   allQ.value = (await get('data/perguntas.json'))?.questions || []
+  inst.value = await get('data/institucional.json')
+  damBoard.value = await get('data/dam-board.json')
   issues.value = (await get('jornal/index.json'))?.issues || []
   edCities.value = (await get('jornal/cidades/index.json'))?.cities || []
   mergeSel.value = cities.value.filter((s) => edCities.value.some((c) => c.slug === s))
@@ -163,4 +200,9 @@ const lede = computed(() => L(`Notícias, itens da Câmara, perguntas e pedidos 
 .bl-ee { display:grid; gap:.45rem; padding:.7rem 0; border-top:1px dashed color-mix(in srgb,currentColor 25%,transparent) }
 .bl-ek { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-t) }
 .bl-eb { display:flex; flex-wrap:wrap; gap:.45rem }
+.bl-dam { border:1.5px solid var(--ink); border-radius:14px; padding:1.1rem 1.2rem; margin:1.2rem 0 .6rem } .bl-dam .bl-h { margin-top:0 } :global(html.dark) .bl-dam { border-color:var(--acc) }
+.bl-daml { list-style:none; margin:0 0 .8rem; padding:0; display:grid; gap:.5rem } .bl-daml li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .8rem; justify-content:space-between } .bl-damn { font-weight:600 }
+.bl-lvl { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; border:1px solid var(--acc-t); color:var(--acc-t); border-radius:99px; padding:.18rem .6rem; white-space:nowrap } .bl-lvl.l2 { background:var(--acc); border-color:var(--acc); color:#fff }
+.bl-dam .bl-src { margin-bottom:0 }
+@media (max-width:600px) { .bl-daml li { display:grid; gap:.3rem; justify-items:start } }
 </style>

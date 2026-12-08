@@ -84,8 +84,42 @@
         <ContributeBtn kind="noticia" :city="cityKey" :note="'Câmara de ' + doc.name" :text="t('Sugerir fonte')" sm />
       </section>
 
+      <section id="mp-geral" v-if="hasGeral" class="mp-s" aria-labelledby="mp-h-geral">
+        <div class="chap mono"><b>04</b><i /><span>{{ t('Geral da região') }}</span></div>
+        <h2 id="mp-h-geral" class="display mp-h">{{ t('Relatórios e boletins oficiais') }}</h2>
+        <p class="mp-lede">{{ t('Uma anomalia na região afeta as 7 cidades. Aqui ficam os relatórios, comunicados e páginas oficiais de órgãos como INB, CNEN, LAPOC, ANSN e ANM. Cada item mostra órgão, data e o link para o original.') }}</p>
+        <div v-if="dams.length" class="mp-dam">
+          <h3 class="mono mp-gh">{{ t('Barragens da região em alerta ou emergência') }} · ANM</h3>
+          <ul class="mp-daml">
+            <li v-for="x in dams" :key="x.name"><span class="mp-damn">{{ x.name }} · {{ x.city }}</span><span class="mono mp-lvl" :class="'l' + x.lvl">{{ x.level }}</span></li>
+          </ul>
+          <p class="mono mp-src">{{ t('Boletim mensal de barragens da ANM') }} · {{ t('dados até') }} {{ d(damBoard?.data_until) }} · <a :href="damBoard?.source?.url" target="_blank" rel="noopener">{{ t('PDF do boletim') }}</a></p>
+        </div>
+        <template v-if="gReports.length">
+          <h3 class="mono mp-gh">{{ t('Relatórios') }}</h3>
+          <VoGlassList :n="5">
+            <li v-for="i in gReports" :key="i.id"><a :href="i.url" target="_blank" rel="noopener">{{ i.title }}</a><span class="mono mut">{{ i.org }} · {{ d(i.date) }}<template v-if="i.link_label"> · {{ i.link_label }}</template></span></li>
+          </VoGlassList>
+        </template>
+        <template v-if="gNews.length">
+          <h3 class="mono mp-gh">{{ t('Notícias e comunicados') }}</h3>
+          <VoGlassList :n="5">
+            <li v-for="i in gNewsShown" :key="i.id"><a :href="i.url" target="_blank" rel="noopener">{{ i.title }}</a><span class="mono mut">{{ i.org }} · {{ d(i.date) }}</span></li>
+          </VoGlassList>
+          <p v-if="gNews.length > 5"><button type="button" class="btn line" @click="gNewsAll = !gNewsAll">{{ gNewsAll ? t('Ver menos') : t('Ver mais') + ' (' + (gNews.length - 5) + ')' }}</button></p>
+        </template>
+        <template v-if="gRefs.length">
+          <h3 class="mono mp-gh">{{ t('Páginas oficiais') }}</h3>
+          <ul class="mp-refs">
+            <li v-for="r in gRefs" :key="r.url"><a :href="r.url" target="_blank" rel="noopener">{{ r.org }} · {{ r.title }}</a></li>
+          </ul>
+        </template>
+        <p class="mono mp-src">{{ t('A INB não publica os resultados do monitoramento de Caldas e não há dados de radiação em tempo real. Quando um órgão publicar, entra aqui com data e link.') }} {{ t('Páginas verificadas em') }} {{ d(gChecked) }}.</p>
+        <ContributeBtn kind="noticia" :city="cityKey" :note="'Publicação oficial sobre a região'" :text="t('Sugerir fonte')" sm />
+      </section>
+
       <section id="mp-fotos" class="mp-s" aria-labelledby="mp-h-fotos">
-        <div class="chap mono"><b>04</b><i /><span>{{ t('Fotos') }}</span></div>
+        <div class="chap mono"><b>05</b><i /><span>{{ t('Fotos') }}</span></div>
         <h2 id="mp-h-fotos" class="display mp-h">{{ t('Fotos do Wikimedia Commons perto da cidade') }}</h2>
         <p class="mp-lede">{{ t('Fotos com licença livre feitas num raio de 10 km do centro. Cada foto mostra autor e licença e leva à página original. Podem ser de um município vizinho.') }}</p>
         <MoreList v-if="B.photos?.items?.length" tag="ul" :n="4" lazy class="mp-photos">
@@ -97,7 +131,7 @@
       </section>
 
       <section id="mp-vida" class="mp-s" aria-labelledby="mp-h-vida">
-        <div class="chap mono"><b>05</b><i /><span>{{ t('Biodiversidade') }}</span></div>
+        <div class="chap mono"><b>06</b><i /><span>{{ t('Biodiversidade') }}</span></div>
         <h2 id="mp-h-vida" class="display mp-h">{{ t('Espécies registradas no iNaturalist') }}</h2>
         <template v-if="B.inat">
           <p class="mp-lede">{{ n(B.inat.species_total) }} {{ t('espécies e') }} {{ n(B.inat.observations_total ?? 0) }} {{ t('observações em') }} {{ B.inat.place }}. {{ t('Só entram registros de grau pesquisa, com identificação confirmada pela comunidade. Isso é registro de observação, não inventário científico completo.') }}</p>
@@ -112,7 +146,7 @@
       </section>
 
       <section id="mp-cultura" class="mp-s" aria-labelledby="mp-h-cultura">
-        <div class="chap mono"><b>06</b><i /><span>{{ t('Cultura') }}</span></div>
+        <div class="chap mono"><b>07</b><i /><span>{{ t('Cultura') }}</span></div>
         <h2 id="mp-h-cultura" class="display mp-h">{{ t('Artistas, espaços culturais e pontos') }}</h2>
         <p class="mp-lede">{{ cultureRows.length }} {{ t('lugares no banco do Vulcan para esta cidade') }} ({{ cultureSummary }}). {{ t('Vêm do Mapa da Cultura, do OpenStreetMap e de contribuições aprovadas. Não são verificados um a um.') }}</p>
         <VoGlassList v-if="cultureRows.length" :n="5">
@@ -198,7 +232,7 @@
       </section>
 
       <section id="mp-aguas" class="mp-s" aria-labelledby="mp-h-aguas">
-        <div class="chap mono"><b>07</b><i /><span>{{ t('Águas') }}</span></div>
+        <div class="chap mono"><b>08</b><i /><span>{{ t('Águas') }}</span></div>
         <h2 id="mp-h-aguas" class="display mp-h">{{ t('Rios, nascentes e microbacias') }}</h2>
         <p class="mp-lede">{{ t('Mapa montado a partir de bases oficiais abertas: limites do IBGE, cursos d’água e ottobacias da ANA (BHO 2017) e, em Minas Gerais, nascentes da base estadual (FBDS/IDE-Sisema). O que não tem fonte oficial aparece marcado como complemento.') }}</p>
         <template v-if="hydro">
@@ -217,7 +251,7 @@
       </section>
 
       <section id="mp-protegidas" class="mp-s" aria-labelledby="mp-h-protegidas">
-        <div class="chap mono"><b>08</b><i /><span>{{ t('Áreas protegidas') }}</span></div>
+        <div class="chap mono"><b>09</b><i /><span>{{ t('Áreas protegidas') }}</span></div>
         <h2 id="mp-h-protegidas" class="display mp-h">{{ t('Unidades de conservação, áreas mapeadas e APPs') }}</h2>
         <h3 class="display mp-h3">{{ t('Unidades de conservação (CNUC)') }}</h3>
         <VoGlassList v-if="B.cnuc?.items?.length" :n="5">
@@ -248,7 +282,7 @@
       </section>
 
       <section id="mp-jornal" class="mp-s" aria-labelledby="mp-h-jornal">
-        <div class="chap mono"><b>09</b><i /><span>{{ t('Jornal') }}</span></div>
+        <div class="chap mono"><b>10</b><i /><span>{{ t('Jornal') }}</span></div>
         <h2 id="mp-h-jornal" class="display mp-h">{{ t('Jornal da cidade: edição semanal e mensal') }}</h2>
         <p class="mp-lede">{{ t('Toda semana (domingo) e todo dia 1º, o Jornal do Vulcão fecha uma edição só desta cidade, com o que saiu na imprensa, na Câmara e nos dados públicos do período. Aberta para qualquer pessoa ler, sem login.') }}</p>
         <p v-if="jrPending" class="mono mut" role="status">{{ t('Carregando…') }}</p>
@@ -267,7 +301,7 @@
       </section>
 
       <section id="mp-fontes" class="mp-s">
-        <div class="chap mono"><b>10</b><i /><span>{{ t('Coleta') }}</span></div>
+        <div class="chap mono"><b>11</b><i /><span>{{ t('Coleta') }}</span></div>
         <p class="mp-lede">{{ t('Esta página é montada por uma coleta automática diária (GitHub Actions) que lê fontes públicas e grava um arquivo por cidade. Fontes que falham mantêm o dado anterior, marcado.') }} {{ t('Última coleta') }}: {{ d(doc.generated_at) }}.</p>
         <ul class="mp-status mono"><li v-for="s in doc.status" :key="s.id" :class="{ bad: !s.ok }">{{ s.id }}: {{ s.ok ? 'ok' : (s.kept_previous ? t('falhou, dado anterior mantido') : t('falhou')) }}</li></ul>
       </section>
@@ -296,7 +330,7 @@ function spy() {
     const hit = es.filter((e) => e.isIntersecting).sort((a, b) => b.boundingClientRect.top - a.boundingClientRect.top)[0]
     if (hit) active.value = hit.target.id
   }, { rootMargin: '-140px 0px -55% 0px' })
-  for (const sec of sections) { const el = document.getElementById(sec.id); if (el) io.observe(el) }
+  for (const sec of sections.value) { const el = document.getElementById(sec.id); if (el) io.observe(el) }
 }
 const onScroll = () => {
   const r = navEl.value?.getBoundingClientRect(); stuck.value = !!r && r.top <= 73 && r.bottom > 0
@@ -326,14 +360,26 @@ const d = (s?: string | null) => (s ? s.slice(0, 10).split('-').reverse().join('
 const host = (u: string) => { try { return new URL(u).hostname } catch { return '' } }
 const GROUP: Record<string, string> = { Aves: 'aves', Mammalia: 'mamíferos', Reptilia: 'répteis', Amphibia: 'anfíbios', Insecta: 'insetos', Plantae: 'plantas', Fungi: 'fungos', Arachnida: 'aracnídeos', Actinopterygii: 'peixes' }
 const KIND: Record<string, string> = { agente_cultural: 'Agente cultural', espaco_cultural: 'Espaço cultural', ponto_turistico: 'Ponto turístico', nascente: 'Nascente' }
-const sections = [
-  { id: 'mp-resumo', l: 'Resumo' }, { id: 'mp-noticias', l: 'Notícias' }, { id: 'mp-camara', l: 'Câmara' }, { id: 'mp-fotos', l: 'Fotos' },
+const sections = computed(() => [
+  { id: 'mp-resumo', l: 'Resumo' }, { id: 'mp-noticias', l: 'Notícias' }, { id: 'mp-camara', l: 'Câmara' }, ...(hasGeral.value ? [{ id: 'mp-geral', l: 'Geral da região' }] : []), { id: 'mp-fotos', l: 'Fotos' },
   { id: 'mp-vida', l: 'Biodiversidade' }, { id: 'mp-cultura', l: 'Cultura' }, { id: 'mp-pnab', l: 'PNAB' }, { id: 'mp-aguas', l: 'Águas' }, { id: 'mp-protegidas', l: 'Áreas protegidas' },
   { id: 'mp-jornal', l: 'Jornal' },
-]
+])
+const { data: inst } = await useFetch<any>(() => `${base}data/institucional.json`, { server: false, default: () => null })
+const { data: damBoard } = await useFetch<any>(() => `${base}data/dam-board.json`, { server: false, default: () => null })
+const gNewsAll = ref(false)
+const gByDate = (a: any, b: any) => String(b.date || '').localeCompare(String(a.date || ''))
+const gReports = computed(() => (inst.value?.items ?? []).filter((i: any) => i && i.kind === 'relatorio' && i.title && i.url).sort(gByDate))
+const gNews = computed(() => (inst.value?.items ?? []).filter((i: any) => i && i.kind === 'noticia' && i.title && i.url).sort(gByDate))
+const gNewsShown = computed(() => (gNewsAll.value ? gNews.value : gNews.value.slice(0, 5)))
+const gRefs = computed(() => (inst.value?.references ?? []).filter((r: any) => r && r.url && r.title))
+const dams = computed(() => damBoard.value?.region_dams ?? [])
+const hasGeral = computed(() => !!(gReports.value.length || gNews.value.length || gRefs.value.length || dams.value.length))
+const gChecked = computed(() => (gRefs.value[0]?.checked_at) || String(inst.value?.generated_at ?? '').slice(0, 10))
 const { data: jr, pending: jrPending } = await useFetch<any>(() => `${base}jornal/cidades/${slug.value}/index.json`, { server: false, default: () => null })
 const jrIssues = computed(() => (jr.value?.issues ?? []).slice().sort((a: any, b: any) => String(b.end).localeCompare(String(a.end)) || String(a.kind).localeCompare(String(b.kind))))
 watch(doc, (v) => { if (v) nextTick(spy) })
+watch(hasGeral, (v) => { if (v) nextTick(spy) })
 const go = (id: string) => { active.value = id; history.replaceState(null, '', '#' + id); document.getElementById(id)?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }) }
 const cityNames = computed(() => [doc.value?.name, cityKey.value])
 // Live rows from the Vulcan API replace the static snapshot when the API answers.
@@ -385,4 +431,14 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-like { display:flex; align-items:center; gap:.6rem; margin:1rem 0 0; min-height:44px } .mp-like .mono { font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; opacity:.8 }
 .mp-jk { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-t) }
 .mp-jb { display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; margin-top:.3rem } .mp-jb a { color:var(--acc-t); font-size:.75rem; display:inline-block; padding-block:6px; text-underline-offset:3px }
+.mp-gh { margin:1.8rem 0 .8rem; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-t) }
+.mp-dam { border:1.5px solid var(--ink); border-radius:14px; padding:1.1rem 1.2rem; margin:1.4rem 0 .4rem } .mp-dam .mp-gh { margin-top:0 }
+:global(html.dark) .mp-dam { border-color:var(--acc) }
+.mp-daml { list-style:none; margin:0 0 .8rem; padding:0; display:grid; gap:.5rem } .mp-daml li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .8rem; justify-content:space-between }
+.mp-damn { font-weight:600 }
+.mp-lvl { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; border:1px solid var(--acc-t); color:var(--acc-t); border-radius:99px; padding:.18rem .6rem; white-space:nowrap }
+.mp-lvl.l2 { background:var(--acc); border-color:var(--acc); color:#fff }
+.mp-dam .mp-src { margin-bottom:0 }
+@media (max-width:600px) { .mp-daml li { display:grid; gap:.3rem; justify-items:start } }
+.mp-refs { list-style:none; margin:0 0 1rem; padding:0; display:grid; gap:.4rem } .mp-refs a { color:var(--ink); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere } .mp-refs a:hover { color:var(--acc-t) }
 </style>
