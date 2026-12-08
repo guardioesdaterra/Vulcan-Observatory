@@ -5,10 +5,10 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-07T06:41:43.702Z",
+ "generated_at": "2026-12-07T22:00:02.862Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "title": "Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Caldas é um município brasileiro do interior do estado de Minas Gerais, localizado na Região Geográfica Imediata de Poços de Caldas, no Sul de Minas. De acordo com o censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE) em 2022, sua população é de 14 217 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "qid": "-1",
    "url": "https://www.wikidata.org/wiki/-1",
    "population": null,
@@ -220,10 +220,11 @@
     }
    ],
    "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
-   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833"
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833",
+   "stale": true
   },
   "inat": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "place_id": 21758,
    "place": "Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research",
@@ -355,7 +356,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "name": "Câmara Municipal de Caldas",
    "site": "https://camaracaldas.mg.gov.br/",
    "items": [],
@@ -363,7 +364,7 @@
    "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
   },
   "culture": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "counts": {
     "agente_cultural": 4
    },
@@ -422,7 +423,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -509,7 +510,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "links": [
     {
      "status": "news: 33 projetos contemplados, termos assinados",
@@ -524,7 +525,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "areas": [],
    "rivers": [
     {
@@ -551,11 +552,10 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/314816",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
-   "stale": true
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "items": [
     {
      "title": "História",
@@ -607,7 +607,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "population": {
     "value": 14217,
     "year": 2022
@@ -629,7 +629,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "items": [
     {
      "title": "Descubra Caldas: pontos de visita do município",
@@ -642,7 +642,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "intro_pt": "O artigo trata de um geossítio descrito com o nome Pedra Branca, e cita uma tese sobre a Pedra Branca em Caldas (MG).",
    "intro_en": "The paper covers a geosite named Pedra Branca and cites a thesis on Pedra Branca in Caldas (MG).",
    "facts": [
@@ -696,7 +696,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "see": [
     {
      "name": "Gruta",
@@ -763,7 +763,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "items": [
     {
      "kind": "guia",
@@ -806,7 +806,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "items": [],
    "extra": [
     {
@@ -834,12 +834,12 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-07T22:00:02.862Z",
    "items": [
     {
      "title": "Unidade da INB em Caldas (MG) recebe Ibama e ANSN em nova vistoria",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWGVnNk44NXZOSUpXc0dIVlkyUmNvZjBoM3dSNHJMS1JNY2d3SlZtaG5nS3lZVXpYNlZPVTJRdjdhZ0w4UFM4WURuM2tfLXN3X0swZ2hBbHdGbFBad0dDN05idHdmSzhGVWQ5WUY3eVFkYzNSZTNEQmhJV29GcFJCTXZETUVvNGYxS29pOHN2empxYkZx?oc=5",
-     "source": "onda poços",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOc1BFYkE1WGs4dlJIZXRoQWpVRmJGdVE3ZDcwMzY2cm90NWd3YUFiOVVtbkw4VWc4bnl0QTBDeWJkTl9lNzJLUDVJMENRV1pWcm5WVnpyMVBCR3BCQ1VQVHVEWjh0YnI5cEEzM1BpeDFnMmM4SlZJdUFlUlE4U3RmeTBiYlQ4THpHYjF5elZlX2JQVi01UmtOYllHWjlNUDVLNnM3TjM1a2tfbmlJSllZV2dQM3p0UQ?oc=5",
+     "source": "INB",
      "date": "2026-12-04",
      "collected": false
     },
@@ -1095,7 +1095,9 @@
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": false,
+   "error": "commons: no licensed images with author near the city",
+   "kept_previous": true
   },
   {
    "id": "inat",
@@ -1119,9 +1121,7 @@
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (all attempts failed)",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "wikisections",
@@ -1134,6 +1134,11 @@
   {
    "id": "heritage",
    "ok": true
+  },
+  {
+   "id": "spots",
+   "ok": true,
+   "skipped": true
   },
   {
    "id": "geopark",
