@@ -33,6 +33,10 @@
 </template>
 
 <script setup lang="ts">
+// Full-bleed highlights carousel behind the home hero. Mobile-first fit: the fixed header and the bottom dock
+// overlay the hero, so measureChrome publishes their live sizes as --hh (header bottom) and --dh (dock clearance)
+// on the hero section; the mobile CSS parks the title below the header and this card with its controls above the
+// dock, with svh/dvh units and safe-area insets as the pre-JS fallback.
 import { NuxtLink } from '#components'
 import { resolveSrc } from '~/composables/layoutDoc'
 export interface HeroSlide { id: string; img: string; kicker: string; title: string; text: string; to: string; ext?: boolean; cta?: string; kind?: string; city?: string; layout?: string; reel?: string }
@@ -52,6 +56,15 @@ const reelSrc = (u: string) => u.startsWith('/videos/') ? baseURL + u : (u.start
 // A reel at /videos/name.mp4 uses /videos/name.jpg as its poster when present; otherwise the slide image.
 const reelPoster = (s: HeroSlide) => (s.reel?.startsWith('/videos/') && /\.mp4$/.test(s.reel) ? baseURL + s.reel.replace(/\.mp4$/, '.jpg') : bgSrc(s))
 const rootEl = ref<HTMLElement>(), heroOn = useOnScreen(rootEl, '0px')
+const measureChrome = () => {
+  const hero = rootEl.value?.closest('.hero') as HTMLElement | null
+  if (!hero) return
+  const vh = document.querySelector('.vh') as HTMLElement | null
+  const dk = document.querySelector('.dock') as HTMLElement | null
+  hero.style.setProperty('--hh', (vh ? Math.ceil(vh.getBoundingClientRect().bottom) : 0) + 'px')
+  hero.style.setProperty('--dh', (dk ? Math.ceil(window.innerHeight - dk.getBoundingClientRect().top) : 0) + 'px')
+}
+let ro: ResizeObserver | undefined, mo: MutationObserver | undefined
 const cur = ref(0), hold = ref(false), paused = ref(false), auto = ref(false)
 const isReel = computed(() => !!(props.slides[cur.value]?.layout === 'reel' && props.slides[cur.value]?.reel))
 const go = (i: number) => { const n = props.slides.length; cur.value = ((i % n) + n) % n }
@@ -59,11 +72,16 @@ let timer: ReturnType<typeof setInterval> | undefined, x0 = 0
 const onTs = (e: TouchEvent) => { x0 = e.touches[0]!.clientX; hold.value = true }
 const onTe = (e: TouchEvent) => { const dx = (e.changedTouches[0]?.clientX ?? x0) - x0; if (Math.abs(dx) > 50) go(cur.value + (dx < 0 ? 1 : -1)); setTimeout(() => (hold.value = false), 4000) }
 onMounted(() => {
+  measureChrome()
+  nextTick(measureChrome)
+  ro = new ResizeObserver(measureChrome); ro.observe(document.documentElement)
+  mo = new MutationObserver(measureChrome); mo.observe(document.body, { childList: true })
+  addEventListener('resize', measureChrome, { passive: true })
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
   auto.value = true
   timer = setInterval(() => { if (heroOn.value && !hold.value && !paused.value && !document.hidden) go(cur.value + 1) }, 7000)
 })
-onBeforeUnmount(() => timer && clearInterval(timer))
+onBeforeUnmount(() => { timer && clearInterval(timer); ro?.disconnect(); mo?.disconnect(); removeEventListener('resize', measureChrome) })
 </script>
 
 <style scoped>
@@ -95,6 +113,15 @@ onBeforeUnmount(() => timer && clearInterval(timer))
 .hs-d { width:28px; height:44px; border:0; background:transparent; cursor:pointer; display:grid; place-items:center } .hs-d i { display:block; width:18px; height:3px; background:rgba(255,255,255,.4); transition:background .2s, width .2s } .hs-d.on i { background:#ff4b1f; width:26px }
 .hs-p2 { margin-left:auto; font-size:0.8125rem }
 @media (min-width:1101px) { .hs-card.has-reel { right:calc(max(0px, (100vw - 1440px) / 2) + var(--pad) + min(76svh, 780px) * .5625 + 24px); width:min(380px, calc(100vw - 2 * var(--pad))) } }
-@media (max-width:800px) { .hs-card { background:rgba(14,11,8,.58); border-radius:24px } .hs-card.has-reel .hs-p { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden } .hs-card { left:12px; right:12px; width:auto; bottom:12px; padding:1rem } .hs-p { min-height:0 } .hs-d { width:22px } }
+@media (max-width:800px) {
+  .hs-card { left:12px; right:12px; width:auto; max-width:520px; margin-inline:auto; bottom:calc(var(--dh, 72px + env(safe-area-inset-bottom)) + 10px); padding:.9rem 1rem .45rem; background:rgba(14,11,8,.58); -webkit-backdrop-filter:blur(16px) saturate(1.25); backdrop-filter:blur(16px) saturate(1.25); border-radius:22px }
+  .hs-k { margin-bottom:.5rem }
+  .hs-h { font-size:clamp(1.35rem,5.6vw,1.75rem) }
+  .hs-p { min-height:0; margin:.5rem 0 .7rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden }
+  .hs-act { margin-bottom:.55rem }
+  .hs-d { width:22px }
+  .hs-shade { background:linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.1) 30%, rgba(0,0,0,.5) 62%, rgba(0,0,0,.88)) }
+}
+@media (max-width:800px) and (max-height:560px) { .hs-p { display:none } .hs-card { padding-block:.7rem .35rem } }
 @media (prefers-reduced-motion: reduce) { .hs-bg img.on { animation:none } .hs-bg img { transition:none } }
 </style>

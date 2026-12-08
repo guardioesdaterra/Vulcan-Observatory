@@ -18,6 +18,7 @@
 <script setup lang="ts">
 // Vertical 9:16 clip inside the hero. Muted autoplay only when the slide is the current one, the hero is on screen, the tab is visible and the user has not asked for reduced motion.
 // With reduced motion, data saver or an error it stays a poster and the play button starts it on request. Sound is off until the user turns it on.
+// On phones the clip goes full-bleed behind the hero and its controls park just under the measured header height (--hh), clear of the title and the highlights card.
 const props = defineProps<{ src: string; poster: string; fallback?: string; active: boolean; label?: string }>()
 const { t } = useLocale()
 const vid = ref<HTMLVideoElement | null>(null), load = ref(false), playing = ref(false), muted = ref(true)
@@ -55,6 +56,6 @@ onMounted(() => {
 .reel-b { width:40px; height:40px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(10,9,7,.55); color:#fff; cursor:pointer; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) }
 .reel-b:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 @media (max-width:1100px) and (min-width:801px) { .reel { height:min(34svh, 300px); bottom:auto; top:96px } }
-@media (max-width:800px) { .reel { inset:0; width:100%; height:100%; aspect-ratio:auto; z-index:1; border:0; border-radius:0; box-shadow:none; transform:none } .reel::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.12) 26%, rgba(0,0,0,.05) 45%, rgba(0,0,0,.72) 100%) } .reel-ctl { z-index:2; flex-direction:column; left:auto; right:12px; bottom:auto; top:84px; gap:8px } .reel-b { width:42px; height:42px } }
+@media (max-width:800px) { .reel { inset:0; width:100%; height:100%; aspect-ratio:auto; z-index:1; border:0; border-radius:0; box-shadow:none; transform:none } .reel::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.12) 26%, rgba(0,0,0,.05) 45%, rgba(0,0,0,.72) 100%) } .reel-ctl { z-index:2; flex-direction:column; left:auto; right:10px; bottom:auto; top:calc(var(--hh, 76px) + 8px); gap:8px } .reel-b { width:42px; height:42px } }
 @media (prefers-reduced-motion:reduce) { .reel { transition:none } }
 </style>
