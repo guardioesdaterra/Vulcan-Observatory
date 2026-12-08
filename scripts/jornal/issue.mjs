@@ -9,6 +9,7 @@ import { createRequire } from 'node:module'
 import { loadData, listSnapshots, loadDiff, readJson, fmt, sign, addDays, ymd, assertClean, diffBreakdown } from './lib.mjs'
 import { lineChart, barsH, diffBars, dumbbell, dotMap, columns, C } from './charts.mjs'
 import { scrap, CSS, grainPng, rng } from './collage.mjs'
+import { decorate, BACKDROP_CSS } from './backdrop.mjs'
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d }
 const flag = (n) => process.argv.includes('--' + n)
@@ -134,7 +135,7 @@ export function buildIssue({ kind, end, root, dataDir, publishDir }) {
   pages.push(`<section class="page">
     <div class="abs" style="left:0;top:0;right:0;height:34px;background:#0e0e0c;color:#efeae2;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:5" class="lbl"><span class="lbl">Edição ${kind === 'weekly' ? 'semanal' : 'mensal'} nº ${number}</span><span class="lbl">${esc(range)}</span><span class="lbl">Planalto Alcalino · MG</span></div>
     <div class="abs" style="left:-6px;top:78px;width:830px;height:276px;background:#ff4b1f;transform:rotate(-2.2deg);box-shadow:0 8px 0 #0e0e0c"></div>
-    <div class="abs anton" style="left:26px;top:58px;font-size:30px;letter-spacing:.18em;color:#0e0e0c;z-index:4">JORNAL DO</div>
+    <div class="abs anton" style="left:26px;top:58px;font-size:30px;letter-spacing:.18em;color:#efeae2;z-index:4">JORNAL DO</div>
     <div class="abs anton" style="left:14px;top:86px;font-size:272px;line-height:1;color:#0e0e0c;z-index:3;transform:rotate(-2.2deg);letter-spacing:-.005em">VULCÃO</div>
     <div class="abs ital" style="left:30px;top:392px;font-size:25px;width:400px;line-height:1.05;z-index:4">Observatório do Planalto Alcalino: o que mudou nos dados, no mapa e nas notícias.</div>
     <div class="abs" style="left:446px;top:384px;width:330px;z-index:4">${ransom(headline.split(' '))}</div>
@@ -270,7 +271,7 @@ export function buildIssue({ kind, end, root, dataDir, publishDir }) {
     <div class="abs" style="left:28px;top:820px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Glossário rápido</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;font-size:10px;line-height:1.4"><div><b>ANM</b>: Agência Nacional de Mineração, que registra os processos minerários.</div><div><b>SIGMINE</b>: base geográfica pública da ANM com os polígonos dos processos.</div><div><b>Autorização de pesquisa</b>: fase em que a empresa pode pesquisar a área.</div><div><b>Concessão de lavra</b>: fase em que a lavra (extração) é autorizada.</div><div><b>Requerimento</b>: pedido feito, ainda não decidido pela ANM.</div><div><b>Snapshot</b>: retrato diário dos números do site, guardado para comparar com o dia seguinte.</div></div><div class="rule thin"></div><div class="cap" style="font-size:9px">Arquivo aberto: retratos, diffs e registro diário ficam em jornal/ no repositório (snapshots, diffs, CHANGELOG.md).</div>`, { seed: 705, rot: .3, bg: '#f6f2ea', pad: 14, shadow: 5, tape: 1 })}</div>
     ${folio(tot, 'Fontes')}</section>`)
 
-  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Jornal do Vulcão · ${esc(label)}</title><style>${CSS(fontFaces(), grainPng())}</style></head><body>${pages.join('\n')}</body></html>`
+  const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jornal do Vulcão · ${esc(label)}</title><style>${CSS(fontFaces(), grainPng())}${BACKDROP_CSS(grainPng())}</style></head><body>${decorate(pages, [...`${kind}${end}`].reduce((a, c) => a + c.charCodeAt(0), 0)).join('\n')}</body></html>`
   assertClean(html, `jornal-${kind}-${end}`)
   return { html, meta: { id: `${kind}-${end}`, kind, number, label, start: effStart, window_start: per.start, end: per.end, complete: per.complete, base: baseSnap.as_of, compare_since: baseSnap.as_of, partial_window: partialBase, data_as_of: cur.as_of, pages: pages.length, headline_metrics: { processos: cur.metrics.processos, terras_raras: cur.metrics.terras_raras, noticias: cur.metrics.noticias }, diff: { processos_novos: nNew, processos_saidas: nOut, fase_mudou: nCh, noticias_novas: D.noticias.added.size } } }
 }

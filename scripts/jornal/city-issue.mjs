@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { readJson, fmt, addDays, ymd, assertClean } from './lib.mjs'
 import { scrap, CSS, grainPng } from './collage.mjs'
+import { decorate, BACKDROP_CSS } from './backdrop.mjs'
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d }
 const flag = (n) => process.argv.includes('--' + n)
@@ -61,7 +62,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const newsAll = (B.news && B.news.items) || []
   const newsWin = inWindow(newsAll, per)
   const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''))
-  const newsList = (newsWin.length ? newsWin : newsAll.slice().sort(byDate)).slice(0, 14)
+  const newsList = (newsWin.length ? newsWin : newsAll.slice().sort(byDate)).slice(0, 9)
   const newsLabel = newsWin.length ? `${newsWin.length} no período` : 'as mais recentes coletadas'
 
   const camAll = (B.camara && B.camara.items) || []
@@ -95,8 +96,8 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   pages.push(`<section class="page">
     <div class="abs" style="left:0;top:0;right:0;height:34px;background:#0e0e0c;color:#efeae2;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:5"><span class="lbl">Edição ${kindTxt} nº ${number}</span><span class="lbl">${esc(label).toUpperCase()}</span><span class="lbl">${esc(doc.name)} · ${esc(doc.uf)}</span></div>
     <div class="abs" style="left:-6px;top:96px;width:830px;height:210px;background:#ff4b1f;transform:rotate(-1.8deg);box-shadow:0 8px 0 #0e0e0c"></div>
-    <div class="abs anton" style="left:26px;top:70px;font-size:26px;letter-spacing:.18em;color:#0e0e0c;z-index:4">JORNAL DO VULCÃO · REPORT DA CIDADE</div>
-    <div class="abs anton" style="left:20px;top:106px;font-size:${doc.name.length > 16 ? 92 : 128}px;line-height:1;color:#0e0e0c;z-index:3;transform:rotate(-1.8deg);letter-spacing:-.005em;text-transform:uppercase">${esc(doc.name)}</div>
+    <div class="abs anton" style="left:26px;top:70px;font-size:26px;letter-spacing:.18em;color:#efeae2;z-index:4">JORNAL DO VULCÃO · REPORT DA CIDADE</div>
+    <div class="abs anton" style="left:20px;top:106px;font-size:${Math.min(128, Math.floor(730 / (doc.name.length * 0.5)))}px;white-space:nowrap;line-height:1;color:#0e0e0c;z-index:3;transform:rotate(-1.8deg);letter-spacing:-.005em;text-transform:uppercase">${esc(doc.name)}</div>
     <div class="abs ital" style="left:30px;top:330px;font-size:23px;width:440px;line-height:1.08;z-index:4">O que a cidade viveu no período: imprensa, Câmara, cultura e território, cada item com fonte e data.</div>
     <div class="abs" style="left:34px;top:470px;width:724px;z-index:6">${scrap(`<div class="lbl" style="margin-bottom:8px">A cidade em números · dados de ${dBR(dataAsOf)}</div><div style="display:flex;flex-wrap:wrap;gap:18px 34px">${stats.map((s) => `<div><div class="anton" style="font-size:64px;line-height:.95">${s.k}</div><div class="lbl" style="margin-top:3px;max-width:180px">${esc(s.l)}</div></div>`).join('')}</div>`, { seed: 21, rot: -1.2, bg: '#f6f2ea', tape: 2, pad: 18, shadow: 7 })}</div>
     <div class="abs" style="left:34px;top:830px;width:340px;z-index:7">${scrap(`<div class="lbl" style="margin-bottom:5px">Nesta edição</div><div class="serif" style="font-size:16px;line-height:1.25">2 · Imprensa e Câmara no período<br>${fp ? '3 · Destaque: ' + esc(fp.title_pt) + '<br>4' : '3'} · Cultura, território e fontes</div>`, { seed: 55, rot: 1.4, bg: '#ffd23f', tape: 1, pad: 12, shadow: 5 })}</div>
@@ -110,7 +111,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(doc.name)} · ${esc(label)}</div><div class="anton" style="font-size:44px">IMPRENSA E CÂMARA</div>`, { seed: 101, rot: -1.1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
     <div class="abs" style="left:28px;top:150px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Notícias sobre a cidade (${esc(newsLabel)})</div>${newsRows ? `<table class="t" style="font-size:10px"><tr><th>Data</th><th>Manchete</th><th>Veículo</th></tr>${newsRows}</table>` : '<div style="font-size:11px">Nenhuma manchete coletada até o fechamento desta edição.</div>'}<div class="cap">Fonte: Google News, Bing News e feeds oficiais · coletado em ${dBR(B.news && B.news.fetched_at)}. Só título, veículo e link; a matéria completa está no veículo.</div>`, { seed: 202, rot: -.3, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>
-    <div class="abs" style="left:28px;top:${newsList.length ? 520 : 320}px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">${esc((B.camara && B.camara.name) || 'Câmara municipal')}${camLabel ? ` (${esc(camLabel)})` : ''}</div>${camRows ? `<table class="t" style="font-size:10px"><tr><th>Data</th><th>Item</th><th>Tipo</th></tr>${camRows}</table>` : `<div style="font-size:11px">${esc((B.camara && B.camara.what) || 'Sem coleta automática disponível no momento.')}</div>`}<div class="cap">Fonte: <a href="${esc((B.camara && B.camara.site) || '')}">${esc((B.camara && B.camara.site) || '')}</a> · coletado em ${dBR(B.camara && B.camara.fetched_at)}.</div>`, { seed: 203, rot: .4, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
+    <div class="abs" style="left:28px;top:${newsList.length ? 150 + 56 + newsList.length * 31 + 30 : 320}px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">${esc((B.camara && B.camara.name) || 'Câmara municipal')}${camLabel ? ` (${esc(camLabel)})` : ''}</div>${camRows ? `<table class="t" style="font-size:10px"><tr><th>Data</th><th>Item</th><th>Tipo</th></tr>${camRows}</table>` : `<div style="font-size:11px">${esc((B.camara && B.camara.what) || 'Sem coleta automática disponível no momento.')}</div>`}<div class="cap">Fonte: <a href="${esc((B.camara && B.camara.site) || '')}">${esc((B.camara && B.camara.site) || '')}</a> · coletado em ${dBR(B.camara && B.camara.fetched_at)}.</div>`, { seed: 203, rot: .4, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
     ${folio(2, 'Imprensa e Câmara')}</section>`)
 
   // ====== DESTAQUE ======
@@ -167,7 +168,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const csv = ['section,date,title,source,url,license', ...items.map((i) => [i.section, i.date, i.title, i.source, i.url, i.license].map(csvEsc).join(','))].join('\n') + '\n'
 
   return {
-    makeHtml: (faces, imgSrc) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</title><style>${CSS(faces, grainPng())}</style></head><body>${pages.join('\n').replace(/@@FIMG@@/g, imgSrc || fimg || '')}</body></html>`,
+    makeHtml: (faces, imgSrc) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</title><style>${CSS(faces, grainPng())}${BACKDROP_CSS(grainPng())}</style></head><body>${decorate(pages, [...`${city.slug}${kind}${end}`].reduce((a, c) => a + c.charCodeAt(0), 0)).join('\n').replace(/@@FIMG@@/g, imgSrc || fimg || '')}</body></html>`,
     raw: { id, kind, number, city: city.slug, city_name: doc.name, label, start: per.start, end: per.end, complete: per.complete, generated_at: new Date().toISOString(), data_as_of: dataAsOf, featured: fp ? { slug: fp.slug, title: fp.title_pt, date: String(fp.published_at || '').slice(0, 10), photo_credit: fp.credit, sources: fp.sources } : null, items, sources },
     csv,
     feat: fimg ? { path: fimg.replace('file://', ''), name: fimg.split('/').pop() } : null,
