@@ -17,10 +17,7 @@
     <Teleport to="body">
       <p class="vdock-tip mono" :style="{ opacity: tipShown ? 1 : 0 }" aria-hidden="true">{{ tipText }}</p>
       <div class="vdock-veil" :style="{ opacity: hold * 0.4 }" aria-hidden="true" />
-      <p v-if="hintOn" class="vdock-hint mono" aria-hidden="true">
-        <svg class="vdock-hint-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v11m0 0-4.5-4.5M12 16l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        {{ L('Pressione e segure!', 'Hold me!') }}
-      </p>
+      <p v-if="hintOn" class="vdock-hint mono" aria-hidden="true">Hold me! - Pressione e segure!</p>
       <div class="vdock-list mono" :class="{ on: listOn }" aria-hidden="true">
         <div v-for="(sct, i) in SECTIONS" :key="sct.l" class="vdock-li" :class="{ a: secHi === i }">
           <span class="vdock-li-n">{{ L(sct.l, sct.en) }}</span>
@@ -363,8 +360,7 @@ onBeforeUnmount(() => {
 .vdock-ic { fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
 .vdock-tip { position:fixed; left:50%; bottom:calc(var(--vdock-full-h, 160px) + 10px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:91; margin:0; padding:8px 14px; background:#000; color:#ffc24a; font:700 15px ui-monospace, Menlo, monospace; white-space:nowrap; border:2px solid #fff; box-shadow:3px 3px 0 #ff4b1f; pointer-events:none; transition:opacity .15s }
 .vdock-veil { position:fixed; inset:0; z-index:89; background:#000; pointer-events:none }
-.vdock-hint { position:fixed; left:50%; bottom:calc(var(--vdock-full-h, 160px) + 12px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:91; display:flex; align-items:center; gap:8px; margin:0; padding:8px 14px; background:#000; color:#ffc24a; font:700 15px ui-monospace, Menlo, monospace; white-space:nowrap; border:2px solid #fff; box-shadow:3px 3px 0 #ff4b1f; pointer-events:none; animation:vdock-hint-bob 1.8s ease-in-out infinite }
-.vdock-hint-ic { width:17px; height:17px; flex:none }
+.vdock-hint { position:fixed; left:50%; bottom:calc(var(--dock-h, 96px) - 20px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:91; margin:0; padding:7px 13px; background:#000; color:#ffc24a; font:700 13px ui-monospace, Menlo, monospace; white-space:nowrap; border:2px solid #fff; box-shadow:3px 3px 0 #ff4b1f; pointer-events:none; animation:vdock-hint-bob 1.8s ease-in-out infinite }
 @keyframes vdock-hint-bob { 0%, 100% { transform:translateX(-50%) translateY(0) } 50% { transform:translateX(-50%) translateY(-6px) } }
 html.menu-open .vdock-hint, html.cm-lock .vdock-hint { display:none }
 .vdock-list { position:fixed; left:50%; bottom:calc(var(--vdock-full-h, 160px) + 58px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%) translateY(8px); z-index:91; width:min(92vw, 430px); max-height:calc(100dvh - var(--vdock-full-h, 160px) - 140px); overflow:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:2px; margin:0; padding:10px; background:#000; color:#fff; border:2px solid #fff; box-shadow:4px 4px 0 #ff4b1f; opacity:0; pointer-events:none; transition:opacity .18s, transform .18s }
