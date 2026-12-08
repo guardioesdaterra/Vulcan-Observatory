@@ -324,19 +324,20 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 </script>
 
 <style scoped>
-.mp-nav, main.mp .mp-nav { position:sticky; top:72px; z-index:20; display:flex; gap:.5rem; overflow-x:auto; padding:.4rem .5rem; margin:.4rem 0; background:var(--bg); border:1.5px solid var(--ink); border-radius:99px; scrollbar-width:none; -webkit-overflow-scrolling:touch }
+.mp-nav, main.mp .mp-nav { position:sticky; top:var(--stk-top, 82px); z-index:20; transition:top .45s var(--ease); display:flex; gap:.5rem; overflow-x:auto; padding:.4rem .5rem; margin:.4rem 0; background:var(--bg); border:1.5px solid var(--ink); border-radius:99px; scrollbar-width:none; -webkit-overflow-scrolling:touch }
 :global(html.dark) .mp-nav, :global(html.dark) main.mp .mp-nav { background:#000; border-color:var(--acc) }
 .mp-nav::-webkit-scrollbar { display:none }
-.mp-cap { display:none; position:fixed; top:0; left:0; right:0; height:72px; background:var(--bg); z-index:19; pointer-events:none } .mp-cap.on { display:block }
+.mp-cap { display:none; position:fixed; top:0; left:0; right:0; height:var(--stk-top, 82px); transition:height .45s var(--ease); background:var(--bg); z-index:19; pointer-events:none } .mp-cap.on { display:block }
+@media (prefers-reduced-motion:reduce) { .mp-nav, .mp-cap { transition:none } }
 :global(html.dark) .mp-cap { background:#000 }
 .mp-nav a { flex:none; display:inline-flex; align-items:center; min-height:40px; padding:0 1rem; border:1px solid var(--ink); border-radius:99px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); text-decoration:none }
 .mp-nav a:hover { border-color:var(--acc) }
 .mp-nav a.on { border-color:var(--acc); color:var(--acc-t) }
 @media (prefers-reduced-motion: reduce) { .mp-nav a { transition:none } }
 .mp-nav .mp-back { color:var(--acc-t) }
-.mp-s { padding-top:clamp(2.5rem,6vw,5rem); scroll-margin-top:130px }
+.mp-s { padding-top:clamp(2.5rem,6vw,5rem); scroll-margin-top:calc(var(--stk-top, 82px) + 48px) }
 .mp-h { font-size:clamp(1.9rem,4.5vw,3.4rem); font-weight:400; line-height:1.02; margin:0 0 1rem; max-width:22ch }
-.mp-h3 { font-size:clamp(1.4rem,2.6vw,2rem); font-weight:400; margin:2.4rem 0 .6rem; scroll-margin-top:130px }
+.mp-h3 { font-size:clamp(1.4rem,2.6vw,2rem); font-weight:400; margin:2.4rem 0 .6rem; scroll-margin-top:calc(var(--stk-top, 82px) + 48px) }
 .mp-lede, .mp-src, .mp-note { color:var(--mut); max-width:70ch; margin:.4rem 0 }
 .mp-sph { margin:.6rem 0 .4rem; max-width:420px } .mp-sph img { width:100%; height:auto; display:block; border-radius:6px } .mp-sph figcaption { font-size:.68rem; margin-top:.3rem; overflow-wrap:anywhere } .mp-sph a { color:inherit }
 .mp-spot { margin:1.2rem 0 2rem; padding-top:.4rem; border-top:1px solid var(--line,#8884) } .mp-badge { display:inline-block; font-size:.7rem; letter-spacing:.08em; padding:.15rem .55rem; border:1px solid var(--acc-t); color:var(--acc-t); border-radius:999px; vertical-align:middle; margin-left:.4rem } .mp-h5 { font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--mut); margin:1.2rem 0 .4rem; font-weight:400 } .mp-spot a { color:inherit; overflow-wrap:anywhere }
