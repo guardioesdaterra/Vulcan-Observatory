@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T06:41:43.702Z",
+ "generated_at": "2026-12-07T22:00:02.862Z",
  "cities": [
   {
    "slug": "caldas",
@@ -16,7 +16,7 @@
     "osm_areas": 0
    },
    "failed": [
-    "osm"
+    "photos"
    ]
   },
   {
@@ -25,7 +25,7 @@
    "uf": "MG",
    "counts": {
     "news": 40,
-    "camara": 0,
+    "camara": 15,
     "photos": 18,
     "species": 574,
     "culture": 96,
@@ -34,8 +34,8 @@
     "osm_areas": 2
    },
    "failed": [
-    "osm",
-    "osmplaces"
+    "photos",
+    "osm"
    ]
   },
   {
@@ -43,17 +43,18 @@
    "name": "Águas da Prata",
    "uf": "SP",
    "counts": {
-    "news": 16,
+    "news": 15,
     "camara": 6,
     "photos": 18,
     "species": 294,
-    "culture": 13,
+    "culture": 12,
     "pnab_links": 2,
     "ucs": 1,
     "osm_areas": 1
    },
    "failed": [
-    "osm"
+    "osm",
+    "osmplaces"
    ]
   },
   {
@@ -71,6 +72,7 @@
     "osm_areas": 0
    },
    "failed": [
+    "photos",
     "osm",
     "osmplaces"
    ]
@@ -127,8 +129,7 @@
     "osm_areas": 0
    },
    "failed": [
-    "osm",
-    "osmplaces"
+    "osm"
    ]
   }
  ]
