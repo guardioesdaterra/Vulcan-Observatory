@@ -1,6 +1,8 @@
 // Observatório do Vulcão service worker. Scope = the folder it is served from (works under /Vulcan-Observatory/ and at the root).
 // Never touches: /api, /admin, other origins, non-GET, Range requests (video seeking), audio/video.
-const V = 'vo-v1', PAGES = V + '-pages', ASSETS = V + '-assets'
+// Cache prefix comes from the registration query (?v=<build id>, set in plugins/pwa.client.ts): a new deploy means a new prefix,
+// and activate below deletes every cache that does not start with it, so old deploys' pages/assets are purged.
+const V = 'vo-' + (new URL(self.location).searchParams.get('v') || 'v1'), PAGES = V + '-pages', ASSETS = V + '-assets'
 const SCOPE = self.registration.scope, SCOPE_PATH = new URL(SCOPE).pathname
 const PRE = ['offline.html', 'favicon.svg', 'icons/icon-192.png']
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(PRE.map((p) => SCOPE + p))).then(() => self.skipWaiting())) })

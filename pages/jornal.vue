@@ -28,6 +28,27 @@
         </div>
       </li>
     </ul>
+    <h2 class="display jn-ct">{{ t('Edições por cidade') }}</h2>
+    <p class="jn-m">{{ t('Toda semana (domingo) e todo dia 1º, cada cidade ganha uma edição própria, em PDF e em página web, aberta para ler sem login.') }}</p>
+    <p v-if="cstate === 'loading'" class="mono jn-m">{{ t('Carregando…') }}</p>
+    <ul v-else class="jn-cg">
+      <li v-for="c in cities" :key="c.slug" class="jn-cc">
+        <h3 class="display">{{ c.name }}</h3>
+        <div class="jn-ca">
+          <template v-for="i in [latest(c, 'weekly'), latest(c, 'monthly')]" :key="i.kind">
+            <div v-if="i" class="jn-ce">
+              <span class="mono jn-ck">{{ t(i.kind === 'weekly' ? 'Semanal' : 'Mensal') }} · nº {{ i.number }}</span>
+              <span class="jn-cl">{{ i.label }}</span>
+              <span class="jn-cb">
+                <a class="btn" :href="cpdf(c, i)" target="_blank" rel="noopener">{{ t('Ler PDF') }}</a>
+                <a class="btn" :href="chtml(c, i)" target="_blank" rel="noopener">{{ t('Ler na web') }}</a>
+              </span>
+            </div>
+          </template>
+        </div>
+        <NuxtLink class="mono jn-cm" :to="'/municipio/' + c.slug + '#mp-jornal'">{{ t('Todas as edições de') }} {{ c.name }}</NuxtLink>
+      </li>
+    </ul>
     <p class="mono jn-m">{{ t('Dados coletados até') }} {{ asOf }}. {{ t('Só fontes públicas, sem contatos pessoais.') }}</p>
   </main>
 </template>
@@ -41,10 +62,19 @@ const FILTERS = [{ k: 'all', l: 'Todas' }, { k: 'weekly', l: 'Semanais' }, { k: 
 const kind = ref('all')
 const issues = ref<Issue[]>([])
 const state = ref<'loading' | 'ok'>('loading')
+type CIssue = { id: string; kind: 'weekly' | 'monthly'; number: number; label: string; end: string; file?: string; html?: string; bytes?: number }
+type CCity = { slug: string; name: string; issues: CIssue[] }
+const cities = ref<CCity[]>([])
+const cstate = ref<'loading' | 'ok'>('loading')
 onMounted(async () => {
   try { issues.value = ((await $fetch<{ issues: Issue[] }>(`${base}jornal/index.json`)).issues || []).slice().sort((a, b) => b.end.localeCompare(a.end)) } catch { issues.value = [] }
   state.value = 'ok'
+  try { cities.value = ((await $fetch<{ cities: CCity[] }>(`${base}jornal/cidades/index.json`)).cities || []) } catch { cities.value = [] }
+  cstate.value = 'ok'
 })
+const latest = (c: CCity, k: string) => c.issues.filter((i) => i.kind === k).sort((a, b) => b.end.localeCompare(a.end))[0]
+const cpdf = (c: CCity, i: CIssue) => `${base}jornal/cidades/${c.slug}/${i.file}`
+const chtml = (c: CCity, i: CIssue) => `${base}jornal/cidades/${c.slug}/${i.html}`
 const list = computed(() => issues.value.filter((i) => kind.value === 'all' || i.kind === kind.value))
 const asOf = computed(() => { const d = issues.value[0]?.data_as_of; return d ? dd(d) : '-' })
 const loc = () => (locale.value === 'en' ? 'en-US' : 'pt-BR')
@@ -73,4 +103,14 @@ const summary = (i: Issue) => { const d = i.diff!; const p = locale.value === 'e
 .jn-i h2 { font-size:1.9rem; line-height:1; margin:0 0 .4rem; font-weight:400 }
 .jn-d { margin:.2rem 0; color:var(--mut); font-size:.78rem } .jn-s { margin:.6rem 0; line-height:1.5; font-size:.95rem }
 .jn-a { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem } .jn-m { margin:1.6rem 0; color:var(--mut) }
+.jn-ct { font-size:clamp(2rem,6vw,3.2rem); margin:3rem 0 .4rem; font-weight:400 }
+.jn-cg { list-style:none; padding:0; margin:1.2rem 0 0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap:1.2rem }
+.jn-cc { display:grid; gap:.9rem; align-content:start; padding:1.1rem 1.2rem; border:1px solid var(--hair); border-radius:26px; background:var(--surface) }
+.jn-cc h3 { font-size:1.8rem; line-height:1; margin:0; font-weight:400 }
+.jn-ca { display:grid; gap:.7rem }
+.jn-ce { display:grid; gap:.25rem; padding-top:.7rem; border-top:1px dashed var(--hair) }
+.jn-ck { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--acc) }
+.jn-cl { font-size:1.02rem; line-height:1.25 }
+.jn-cb { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.35rem }
+.jn-cm { color:var(--mut); font-size:.78rem; text-decoration:underline; text-underline-offset:3px }
 </style>

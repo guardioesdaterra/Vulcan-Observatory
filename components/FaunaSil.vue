@@ -1,6 +1,6 @@
 <template>
   <span ref="root" class="fs" :class="[{ open, big, frog, vis }]" :style="{ '--hd': hopDelay, '--o': off + 'vw', '--sz': sz }">
-    <button ref="btn" type="button" class="fs-b" :aria-label="label" :aria-expanded="open" :aria-controls="uid" aria-haspopup="dialog" @click.stop="toggle">
+    <button ref="btn" type="button" class="fs-b" :aria-label="label" :aria-expanded="open" :aria-controls="uid" aria-haspopup="dialog" @click.stop="toggle" @mouseenter="tipShow" @mouseleave="tipHide" @focus="tipShow" @blur="tipHide">
       <span class="fs-i" :style="mask" aria-hidden="true" />
     </button>
     <Teleport to="body">
@@ -21,6 +21,9 @@
           <button type="button" class="fs-x mono" @click="close(true)">{{ en ? 'Close' : 'Fechar' }}</button>
         </div>
       </div>
+    </Teleport>
+    <Teleport to="body">
+      <p v-if="tip && a && !open" class="fs-tip" role="tooltip" :style="tipPos"><b>{{ a.namePt }} / {{ a.nameEn }}</b><i>{{ a.sci }}</i></p>
     </Teleport>
   </span>
 </template>
@@ -64,7 +67,27 @@ function place() {
   else top = Math.round(Math.min(Math.max(below >= above ? r.bottom + 8 : r.top - 8 - h, m), vh - h - m))
   pos.value = { left: left + 'px', top: Math.round(top) + 'px', width: w + 'px', maxHeight: vh - 2 * m + 'px', visibility: 'visible' }
 }
-function show() { open.value = true; pos.value = { ...pos.value, visibility: 'hidden' }; nextTick(() => { place(); requestAnimationFrame(place) }) }
+const tip = ref(false)
+const tipPos = ref<Record<string, string>>({ left: '0px', top: '0px', visibility: 'hidden' })
+function tipPlace() {
+  const b = btn.value, el = document.querySelector('.fs-tip') as HTMLElement | null
+  if (!b || !el) return
+  const m = 10, vw = document.documentElement.clientWidth, vh = window.innerHeight
+  const r = b.getBoundingClientRect()
+  const h = el.offsetHeight
+  const w = Math.min(el.offsetWidth, vw - 2 * m)
+  const left = Math.round(Math.min(Math.max(r.left + r.width / 2 - w / 2, m), vw - w - m))
+  const above = r.top - h - 9, below = r.bottom + 9
+  const fitsAbove = above >= m, fitsBelow = below + h <= vh - m
+  // big (hero wolf) prefers below: the hero tagline sits right above the silhouette
+  let top: number
+  if (props.big) top = fitsBelow ? below : fitsAbove ? above : Math.max(m, Math.min(below, vh - h - m))
+  else top = fitsAbove ? above : fitsBelow ? below : Math.max(m, Math.min(above, vh - h - m))
+  tipPos.value = { left: left + 'px', top: Math.round(top) + 'px', visibility: 'visible' }
+}
+function tipShow() { if (open.value) return; tip.value = true; tipPos.value = { ...tipPos.value, visibility: 'hidden' }; nextTick(() => { tipPlace(); requestAnimationFrame(tipPlace) }) }
+function tipHide() { tip.value = false }
+function show() { tip.value = false; open.value = true; pos.value = { ...pos.value, visibility: 'hidden' }; nextTick(() => { place(); requestAnimationFrame(place) }) }
 function close(refocus = false) { open.value = false; if (refocus) btn.value?.focus() }
 function toggle() { if (open.value) close(); else show() }
 function outside(e: Event) { if (open.value && !card.value?.contains(e.target as Node) && !root.value?.contains(e.target as Node)) close() }
@@ -87,6 +110,9 @@ watch(on, (v, _p, clean) => { if (!v) return; window.addEventListener('scroll', 
 .fs-b:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .fs-i { display:block; width:100%; height:100%; background:currentColor; opacity:.5; mask-repeat:no-repeat; mask-position:center; mask-size:contain; -webkit-mask-repeat:no-repeat; -webkit-mask-position:center; -webkit-mask-size:contain; transition:opacity .25s, transform .25s, background-color .25s }
 .fs.open .fs-i, .fs-b:hover .fs-i { opacity:1; background:var(--acc); transform:translateY(-2px) }
+.fs-tip { position:fixed; z-index:2147483000; box-sizing:border-box; margin:0; padding:6px 12px; max-width:min(72vw, 300px); background:#0e0e0c; color:#f6f2ea; border:1.5px solid rgba(255,255,255,.85); border-radius:10px; font-size:13px; line-height:1.3; text-align:center; pointer-events:none }
+.fs-tip b { display:block; font-weight:600 }
+.fs-tip i { display:block; font-size:12px; opacity:.8 }
 .fs-c { position:fixed; z-index:2147483000; box-sizing:border-box; overflow:auto; overscroll-behavior:contain; display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr); gap:1.2rem 1.6rem; padding:16px 20px; border:1px solid var(--hair); border-radius:14px; background:var(--surface); color:var(--ink); line-height:1.5; font-size:var(--fz, 17px); text-align:left; text-transform:none; letter-spacing:0; box-shadow:0 14px 40px var(--shadow) }
 .fs-side, .fs-body { display:flex; flex-direction:column; gap:.4rem; min-width:0 }
 .fs-pic { display:block; width:clamp(64px,30%,110px); aspect-ratio:1.25; background:var(--acc); mask-repeat:no-repeat; mask-position:left center; mask-size:contain; -webkit-mask-repeat:no-repeat; -webkit-mask-position:left center; -webkit-mask-size:contain }

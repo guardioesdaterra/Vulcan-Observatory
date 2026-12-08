@@ -31,6 +31,9 @@ jobs:
       - name: Gerar PDF
         run: node scripts/jornal/issue.mjs --kind "${{ steps.p.outputs.kind }}" --end "${{ steps.p.outputs.end }}" --publish public/jornal
         env: { CHROME_BIN: google-chrome }
+      - name: Gerar edições por cidade (PDF + página web pública)
+        run: node scripts/jornal/city-issue.mjs --kind "${{ steps.p.outputs.kind }}" --end "${{ steps.p.outputs.end }}" --publish public/jornal
+        env: { CHROME_BIN: google-chrome }
       - uses: actions/upload-artifact@v4
         with: { name: jornal-pdf, path: jornal/out/*.pdf }
       - name: Commit

@@ -4,7 +4,7 @@
     <section class="hero">
       <HeroSlider :slides="slides" />
       <div class="hero-in">
-        <p class="mono hero-meta"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>21°47′S 46°33′O · {{ t(`ALT. 1300 M`) }}</span></p>
+        <p class="mono hero-meta"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>{{ t(`21°47′S 46°33′O`) }} · {{ t(`ALT. 1300 M`) }}</span></p>
         <h1 class="display hero-h">{{ t(`Observatório do Vulcão`) }}</h1>
         <p class="hero-p">{{ t(`Uma caldera, sete cidades e a água que sai dela.`) }}<span class="hero-p2"> {{ t(`Evidência pública para defender`) }} <VoRotatingText :words="[t(`as nascentes`), t(`a água`), t(`o território`)]" suffix="." /></span></p>
         <div class="fs-row fs-hero"><FaunaSil id="lobo" big /></div>
@@ -100,7 +100,7 @@
       <BgVideo clip="scene-11" bg="bg-11" :bubble="false" />
       <div class="chap mono"><b>05</b><i /><span>{{ t(`Barragem`) }}</span></div>
       <h2 class="display big">{{ t(`Barragens em Caldas`) }}{{ damLevels ? ': ' + damLevels : '' }}</h2>
-      <p class="dam-l">{{ t(`Boletim da ANM, dados até`) }} {{ damUntil }}. {{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
+      <p class="dam-l">{{ damUntil ? t(`Boletim da ANM, dados até`) + ' ' + damUntil + '.' : t(`Boletim da ANM.`) }} {{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
       <Defer><LazyDamClip hydrate-on-visible /></Defer>
       <Defer><LazyDamBlock hydrate-on-visible /></Defer>
     </section>
@@ -167,17 +167,25 @@
         <li v-for="(r, i) in LIB" :key="r.l"><NuxtLink :to="r.to" class="lib-row" data-cursor="ver"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display lib-n">{{ t(r.l) }}</span><span class="mono lib-c">{{ r.c }}</span></NuxtLink></li>
       </ul>
 
-      <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar?tipo=espaco_cultural#dir">
-        <NuxtLink v-for="e in espacos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
-      </LazyCatRail></Defer>
-      <div class="fs-row fs-l"><FaunaSil id="sagui" /></div>
-      <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar?tipo=ponto_turistico#dir">
-        <NuxtLink v-for="e in pontos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
-      </LazyCatRail></Defer>
-      <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Agentes culturais')" to="#diretorio">
-        <a v-for="a in agentsRail" :key="a[4] + a[2]" :href="a[4]" target="_blank" rel="noopener" class="cc"><span class="cc-ph" :style="{ '--h': hue(a[2]) }"><b class="display">{{ initials(a[2]) }}</b></span><span class="mono cc-k">{{ t(labelOf(a[5])) }}</span><span class="cc-t display">{{ a[2] }}</span></a>
-      </LazyCatRail></Defer>
-      <div class="fs-row fs-r"><FaunaSil id="libelula" /></div>
+      <div class="lib-bento">
+        <div class="lb-cell" :class="{ 'lb-full': railCells.espacos?.span === 6 }" :style="railCell('espacos')">
+          <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar?tipo=espaco_cultural#dir">
+            <NuxtLink v-for="e in espacos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
+          </LazyCatRail></Defer>
+        </div>
+        <div class="lb-cell" :class="{ 'lb-full': railCells.pontos?.span === 6 }" :style="railCell('pontos')">
+          <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar?tipo=ponto_turistico#dir">
+            <NuxtLink v-for="e in pontos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
+          </LazyCatRail></Defer>
+        </div>
+        <div class="lb-cell" :class="{ 'lb-full': railCells.agentes?.span === 6 }" :style="railCell('agentes')">
+          <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Agentes culturais')" to="#diretorio">
+            <a v-for="a in agentsRail" :key="a[4] + a[2]" :href="a[4]" target="_blank" rel="noopener" class="cc"><span class="cc-ph" :style="{ '--h': hue(a[2]) }"><b class="display">{{ initials(a[2]) }}</b></span><span class="mono cc-k">{{ t(labelOf(a[5])) }}</span><span class="cc-t display">{{ a[2] }}</span></a>
+          </LazyCatRail></Defer>
+        </div>
+        <div class="fs-row fs-l lb-sep"><FaunaSil id="sagui" /></div>
+        <div class="fs-row fs-r lb-sep"><FaunaSil id="libelula" /></div>
+      </div>
     </section>
 
     <!-- 10 NEWS -->
@@ -304,6 +312,25 @@ const eg = await useEgSummary()
 const ents = (ty: string) => entities.value.entities.filter((e) => e.type === ty)
 const espacos = computed(() => ents('espaco_cultural').slice(0, 15))
 const pontos = computed(() => ents('ponto_turistico').slice(0, 20))
+
+// Acervo bento: built-in defaults, overridden per rail by the admin (order + width on the 6-column grid).
+const RAIL_DEFS = [
+  { id: 'espacos', position: 1, span: 6 },
+  { id: 'pontos', position: 2, span: 3 },
+  { id: 'agentes', position: 3, span: 3 },
+]
+const homeRails = useHomeRails()
+const railCells = computed(() => {
+  const rows = homeRails.value || {}
+  const cells = RAIL_DEFS.map((d) => {
+    const r = rows[d.id]
+    return { id: d.id, position: r && r.position !== null ? r.position : d.position, span: r && r.span ? r.span : d.span }
+  }).sort((a, b) => a.position - b.position)
+  const out: Record<string, { order: number; span: number }> = {}
+  cells.forEach((c, i) => { out[c.id] = { order: i + 1, span: c.span } })
+  return out
+})
+function railCell(id: string) { const c = railCells.value[id] || { order: 0, span: 6 }; return { order: c.order, '--span': c.span } }
 const cityCount = computed(() => entities.value.entities.reduce<Record<string, number>>((a, e) => ((a[e.city] = (a[e.city] ?? 0) + 1), a), {}))
 // Newest first, at most two per city so one town does not fill the list.
 const news = computed(() => {
@@ -460,6 +487,13 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .lib-row { display:grid; grid-template-columns:3rem 1fr auto; align-items:baseline; gap:1rem; padding:1.1rem 0; border-bottom:1px solid var(--dk-hair); color:inherit; text-decoration:none; transition:padding .4s var(--ease), color .3s }
 .lib-row:hover { padding-left:1.2rem; color:var(--acc) }
 .lib-n { font-size:clamp(2.2rem,6vw,5.5rem); line-height:1 }
+.lib-bento { display:grid; grid-template-columns:repeat(6, 1fr); column-gap:clamp(.8rem, 2vw, 1.6rem); align-items:start }
+.lb-cell { grid-column:span var(--span, 6); min-width:0 }
+.lb-cell :deep(.rail-row) { margin:0; padding-left:0; padding-right:0; scroll-padding-left:0 }
+.lb-cell.lb-full :deep(.rail-row) { margin:0 calc(var(--pad) * -1); padding-left:var(--pad); padding-right:var(--pad); scroll-padding-left:var(--pad) }
+.lib-bento > .lb-sep { grid-column:1 / -1; order:10 }
+@media (min-width:901px) { .lb-cell:not(.lb-full) :deep(.rail-h) { flex-wrap:wrap; row-gap:.6rem } .lb-cell:not(.lb-full) :deep(.rail-h h3) { font-size:clamp(1.7rem, 2.4vw, 2.5rem); line-height:1.05 } }
+@media (max-width:900px) { .lb-cell { grid-column:1 / -1 } .lb-cell :deep(.rail-row) { margin:0 calc(var(--pad) * -1); padding-left:var(--pad); padding-right:var(--pad); scroll-padding-left:var(--pad) } }
 .cc { width:clamp(190px,22vw,280px); text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:.5rem }
 .cc-ph { aspect-ratio:4/5; border-radius:var(--r); display:grid; place-items:center; background:hsl(var(--h) 28% 24%); color:hsl(var(--h) 60% 80%); transition:transform .5s var(--ease) }
 .cc-ph b { font-weight:400; font-size:clamp(3rem,6vw,5rem) }

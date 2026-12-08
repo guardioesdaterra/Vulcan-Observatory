@@ -39,7 +39,7 @@ ${fontFaces}
 @page { size: 210mm 297mm; margin: 0 }
 * { box-sizing: border-box; margin: 0 }
 html, body { background: #d9d3c7 }
-body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: 'Inter Tight Variable', 'Inter Tight', sans-serif; color: #0e0e0c; font-size: 11px; line-height: 1.38 }
+body { text-rendering: geometricPrecision; font-kerning: normal; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: 'Inter Tight Variable', 'Inter Tight', sans-serif; color: #0e0e0c; font-size: 11px; line-height: 1.38 }
 .page { width: 794px; height: 1123px; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: #efeae2 url(data:image/png;base64,${grain}); }
 .page:last-child { page-break-after: auto; break-after: auto }
 .page::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 49.7%, rgba(14,14,12,.07) 50%, transparent 50.4%), linear-gradient(0deg, transparent 66.5%, rgba(14,14,12,.05) 66.7%, transparent 67.2%); pointer-events: none; z-index: 50 }
@@ -63,12 +63,12 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family
 .ht { position: relative; overflow: hidden; background: #0e0e0c }
 .ht img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.35) brightness(1.05); mix-blend-mode: normal }
 .ht::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, #ff4b1f 0 38%, transparent 40%) 0 0/5px 5px; mix-blend-mode: multiply; opacity: .55 }
-.ht.color img { filter: contrast(1.08) saturate(1.1) } .ht.color::after { opacity: .0 }
+.ht.color img { filter: none } .ht.color::after { opacity: .0 }
 .cap { font-size: 7.5px; letter-spacing: .04em; line-height: 1.3; color: #3a3731; margin-top: 3px }
 table.t { width: 100%; border-collapse: collapse; font-size: 9.5px }
 table.t th { text-align: left; font: 700 7.5px/1 'Inter Tight Variable'; letter-spacing: .13em; text-transform: uppercase; padding: 4px 4px 5px; border-bottom: 2px solid #0e0e0c }
 table.t td { padding: 3.5px 4px; border-bottom: 1px solid rgba(14,14,12,.22); vertical-align: top }
 a { color: inherit; text-decoration: none }
-.rule { height: 3px; background: #0e0e0c; margin: 6px 0 } .rule.thin { height: 1px }
+.rule { height: 4px; background: #0e0e0c; margin: 6px 0; border-radius: 4px } .rule.thin { height: 1.5px; border-radius: 2px }
 .folio { position: absolute; bottom: 16px; left: 28px; right: 28px; display: flex; justify-content: space-between; font: 700 8px/1 'Inter Tight Variable'; letter-spacing: .14em; text-transform: uppercase; z-index: 60 }
 `

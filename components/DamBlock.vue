@@ -1,7 +1,7 @@
 <template>
   <div class="dm">
     <section class="sec dm-sec dm-stats" aria-label="Status">
-      <h3 class="mono dm-tl-h dm-ofi">{{ t(`O quadro hoje, nos dados oficiais`) }} · ANM, {{ t(`dados até`) }} {{ until }}</h3>
+      <h3 class="mono dm-tl-h dm-ofi">{{ t(`O quadro hoje, nos dados oficiais`) }} · ANM<template v-if="until">, {{ t(`dados até`) }} {{ until }}</template></h3>
       <ul class="dm-board">
         <li v-for="b in items" :key="b.name" :class="'l' + b.lvl">
           <span class="dm-chip mono"><i />{{ en ? b.stEn : b.st }}</span>

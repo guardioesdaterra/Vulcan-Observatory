@@ -1,0 +1,81 @@
+{
+ "city": "caldas",
+ "city_name": "Caldas",
+ "issues": [
+  {
+   "id": "caldas-monthly-2026-12-08",
+   "kind": "monthly",
+   "number": 2,
+   "city": "caldas",
+   "city_name": "Caldas",
+   "label": "1 a 8 de dezembro de 2026 (até hoje)",
+   "start": "2026-12-01",
+   "end": "2026-12-08",
+   "complete": false,
+   "data_as_of": "2026-12-07",
+   "pages": 3,
+   "headline": {
+    "noticias": 35,
+    "noticias_periodo": 4,
+    "camara": 0,
+    "cultura": 4
+   },
+   "file": "jornal-vulcao-caldas-monthly-2026-12-08.pdf",
+   "bytes": 574176,
+   "html": "jornal-vulcao-caldas-monthly-2026-12-08.html",
+   "data_json": "jornal-vulcao-caldas-monthly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-caldas-monthly-2026-12-08.csv",
+   "generated_at": "2026-12-08T11:44:16.389Z"
+  },
+  {
+   "id": "caldas-weekly-2026-12-08",
+   "kind": "weekly",
+   "number": 1,
+   "city": "caldas",
+   "city_name": "Caldas",
+   "label": "2 de dezembro a 8 de dezembro de 2026 (semana)",
+   "start": "2026-12-02",
+   "end": "2026-12-08",
+   "complete": true,
+   "data_as_of": "2026-12-07",
+   "pages": 3,
+   "headline": {
+    "noticias": 35,
+    "noticias_periodo": 3,
+    "camara": 0,
+    "cultura": 4
+   },
+   "file": "jornal-vulcao-caldas-weekly-2026-12-08.pdf",
+   "bytes": 563762,
+   "html": "jornal-vulcao-caldas-weekly-2026-12-08.html",
+   "data_json": "jornal-vulcao-caldas-weekly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-caldas-weekly-2026-12-08.csv",
+   "generated_at": "2026-12-08T11:44:09.984Z"
+  },
+  {
+   "id": "caldas-monthly-2026-11-30",
+   "kind": "monthly",
+   "number": 2,
+   "city": "caldas",
+   "city_name": "Caldas",
+   "label": "1 a 30 de novembro de 2026",
+   "start": "2026-11-01",
+   "end": "2026-11-30",
+   "complete": true,
+   "data_as_of": "2026-12-07",
+   "pages": 3,
+   "headline": {
+    "noticias": 35,
+    "noticias_periodo": 4,
+    "camara": 0,
+    "cultura": 4
+   },
+   "file": "jornal-vulcao-caldas-monthly-2026-11-30.pdf",
+   "bytes": 573097,
+   "html": "jornal-vulcao-caldas-monthly-2026-11-30.html",
+   "data_json": "jornal-vulcao-caldas-monthly-2026-11-30.json",
+   "data_csv": "jornal-vulcao-caldas-monthly-2026-11-30.csv",
+   "generated_at": "2026-12-08T11:44:22.961Z"
+  }
+ ]
+}

@@ -257,8 +257,8 @@ The photo on this page was sent by the Observatory editor, who attended the part
    '',
    'Grupo de artistas e ativistas reunido na festa de um ano da Casa Ninja',
    'Group of artists and activists gathered at the Casa Ninja first anniversary party',
-   'Foto: Tupã Levi (arquivo pessoal, enviada pelo editor)',
+   'Foto: Eloá (Minas Ninja, enviada pelo editor)',
    '{cultura,casa-ninja,poços-de-caldas}',
-   '[{"name":"Tupã Levi (envio próprio)","url":"","license":"arquivo pessoal","collected_at":"2026-12-06"},{"name":"PoçosCom","url":"https://pocoscom.com/casa-ninja-recebe-oficina-de-producao-musical-neste-sabado/","license":"referência jornalística","collected_at":"2026-12-06"},{"name":"Floresta Ativista","url":"https://florestaativista.org/minas-ninja-promove-encontros-culturais-no-sul-de-minas/","license":"referência jornalística","collected_at":"2026-12-06"}]'::jsonb,
+   '[{"name":"Eloá, Minas Ninja (envio do editor)","url":"","license":"arquivo pessoal","collected_at":"2026-12-06"},{"name":"PoçosCom","url":"https://pocoscom.com/casa-ninja-recebe-oficina-de-producao-musical-neste-sabado/","license":"referência jornalística","collected_at":"2026-12-06"},{"name":"Floresta Ativista","url":"https://florestaativista.org/minas-ninja-promove-encontros-culturais-no-sul-de-minas/","license":"referência jornalística","collected_at":"2026-12-06"}]'::jsonb,
    true, '2026-12-06T20:00:00-03:00', 'instinct')
 on conflict (slug) do nothing;

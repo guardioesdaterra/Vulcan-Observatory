@@ -31,6 +31,7 @@ a { color:inherit } img { display:block; max-width:100% }
 }
 /* Layout */
 .sec { position:relative; padding:clamp(5rem,12vw,11rem) var(--pad) }
+main.home .sec::after { content:''; display:block; height:22px; width:min(34rem,80%); margin:clamp(3.5rem,8vw,6rem) auto 0; background:color-mix(in srgb, currentColor 32%, transparent); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 22'%3E%3Cpath d='M0 11 Q37.5 2 75 11 T150 11' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/150px 22px repeat-x; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 22'%3E%3Cpath d='M0 11 Q37.5 2 75 11 T150 11' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/150px 22px repeat-x }
 .chap { display:flex; gap:1rem; align-items:center; margin-bottom:2rem } .chap b { color:var(--acc-t); font-weight:500 } .chap i { flex:0 0 clamp(2rem,8vw,6rem); height:1px; background:currentColor; opacity:.5 }
 .fx { position:absolute; inset:0; overflow:hidden; pointer-events:none } .fx > * { position:absolute; inset:0; width:100%; height:100% }
 .btn { display:inline-flex; align-items:center; gap:.7rem; padding:14px 26px; border-radius:99px; background:transparent; color:var(--ink); text-decoration:none; font:500 0.875rem/1 var(--sans); letter-spacing:.04em; border:1px solid currentColor; cursor:pointer; transition:background .3s,color .3s,border-color .3s }
@@ -62,7 +63,7 @@ table.velvet { width:100%; border-collapse:collapse }
 table.velvet th { font:500 0.8125rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--mut); padding:18px 12px; text-align:left }
 table.velvet td { padding:20px 12px; border-top:1px solid var(--hair) }
 table.velvet tbody tr:hover td { background:color-mix(in srgb,var(--acc) 7%,transparent) }
-.divider-pixel { height:1px; margin:clamp(2rem,5vw,4rem) 0; background:var(--hair) }
+.divider-pixel { height:14px; margin:clamp(2rem,5vw,4rem) 0; background:var(--hair); -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='14' viewBox='0 0 96 14'><path d='M0 7C16 1.5 32 1.5 48 7S80 12.5 96 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/></svg>") repeat-x center/96px 14px; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='14' viewBox='0 0 96 14'><path d='M0 7C16 1.5 32 1.5 48 7S80 12.5 96 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/></svg>") repeat-x center/96px 14px }
 
 /* Background-video veil: beige in light mode, black in dark mode and in always-dark sections */
 .bgv-scrim { position:absolute; inset:0; background:linear-gradient(rgba(239,234,226,.88), rgba(239,234,226,.8) 50%, rgba(239,234,226,.9)) }
@@ -85,10 +86,16 @@ a[target="_blank"]:not(.fab):not(.hs-go):not(.cb):not(.btn):not(.dhc-i)::after {
 
 .fs-row { display:flex; padding:clamp(1rem,3vw,2rem) var(--pad) 0; pointer-events:auto; position:relative; z-index:3 }
 .fs-row.fs-r { justify-content:flex-end } .fs-row.fs-l { justify-content:flex-start }
-.fs-row.fs-hero { padding:0 0 1rem; justify-content:flex-start } .fs-row.fs-foot { padding:0 0 1rem; color:#0e0e0c }
+.fs-row.fs-hero { padding:0 0 1rem; justify-content:flex-start }
+/* Hero tagline: pages/index.vue (hero agent's file) inlines .hero-p2 after the first sentence and the template compiler condenses its leading space away; restore the separation here instead of editing that file. */
+.hero .hero-p2 { margin-left:.32ch } .fs-row.fs-foot { padding:0 0 1rem; color:#0e0e0c }
 .xp-s .fs-row { padding-left:0; padding-right:0 }
 .hero-in:has(.fs.open), .fs-row:has(.fs.open) { z-index:60 }
 @media (max-width:700px) { .fs-row.fs-r .fs { left:calc(var(--o, 0vw) * -.7) } .fs-row.fs-l .fs { left:calc(var(--o, 0vw) * .7) } }
+
+/* Hero meta vs reel: an active reel panel covers the coordinates span (its right edge stuck a few px past the panel). Hide the span the instant a panel turns on (.reel.on / reelmode), and only let it return .7s after the panel starts fading out (its opacity transition is .6s), so the label never sits on the panel, even mid-transition. pages/index.vue owns the hero; this mirrors the .hero-h reel rule there. */
+.hero-meta span:last-child { transition:visibility 0s .7s }
+.hero:has(.hs-bg.reelmode) .hero-meta span:last-child, .hero:has(.reel.on) .hero-meta span:last-child { visibility:hidden; transition:none }
 
 /* Anchor targets sit below the fixed header and flash briefly when reached by a link. */
 .xp-s, .film, .anm, .ff, #dir, #xp-municipios-biota, [id^="film-"], [id^="xp-h-"] { scroll-margin-top: 96px }
@@ -118,6 +125,11 @@ html:has(.fab):not(.has-dock) body { padding-bottom:110px }
 
 .fs-row.fs-r .fs { left:calc(var(--o, 0vw) * -1) } .fs-row.fs-l .fs { left:var(--o, 0vw) }
 .fs-row.fs-hero .fs, .fs-row.fs-foot .fs { left:0 }
+/* home mobile: lobo maior e respiro distribuído entre o bloco de texto e o cartão de destaques (telas altas) */
+@media (max-width:800px) and (min-height:761px) {
+  main.home .hero .fs-row.fs-hero { margin-top:clamp(2rem, 7vh, 4.5rem) }
+  main.home .hero .fs-row.fs-hero .fs.big .fs-b { width:clamp(140px, 38vw, 190px) }
+}
 
 /* Velvet: a fine pile (layered noise) plus a soft inner light on every solid surface. Pure CSS, one tiny tiled SVG, no images to load. */
 :root { --nf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.3 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --ns:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --pile:radial-gradient(130% 90% at 50% -10%, rgba(255,255,255,.12), transparent 62%), linear-gradient(115deg, rgba(255,255,255,.07), transparent 38%, rgba(0,0,0,.07) 70%, rgba(255,255,255,.05)), linear-gradient(rgba(0,0,0,0) 50%, rgba(0,0,0,.13)) }
