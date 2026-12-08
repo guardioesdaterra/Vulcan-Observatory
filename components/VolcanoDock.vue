@@ -6,6 +6,7 @@ const route = useRoute()
 const router = useRouter()
 const nuxtApp = useNuxtApp()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
+const LL = L // o protótipo tem seu próprio L (geometria)
 const reduced = import.meta.client ? matchMedia('(prefers-reduced-motion: reduce)').matches : false
 
 type Sub = { to: string; l: string; en: string }
@@ -234,7 +235,7 @@ function drawHint(){
  const r=Rmax*REST,w=Math.ceil(r*2.6),h=Math.ceil(r*1.2+40),base=h-12*REST,y=base-r*.5;
  const rx=Math.max(r*.95,118),ry=r*.68+4;
  hint.setAttribute("width",w);hint.setAttribute("height",h);
- hint.innerHTML=`<defs><path id="arc" d="M${w/2-rx} ${y}A${rx} ${ry} 0 0 1 ${w/2+rx} ${y}"/></defs><g><text text-anchor="middle"><textPath href="#arc" startOffset="50%">${L("SEGURE E ARRASTE","CLICK AND HOLD")}</textPath></text></g>`;
+ hint.innerHTML=`<defs><path id="arc" d="M${w/2-rx} ${y}A${rx} ${ry} 0 0 1 ${w/2+rx} ${y}"/></defs><g><text text-anchor="middle"><textPath href="#arc" startOffset="50%">${LL("SEGURE E ARRASTE","CLICK AND HOLD")}</textPath></text></g>`;
 }
 
 // ---------- Estado: categoria G (A/B/C), opção S (1/2/3) ----------
@@ -274,7 +275,7 @@ function mark(){
  sel.forEach(p=>p.setAttribute("d",vis>=0?els[3+vis].getAttribute("d"):""));
  const off=drag&&G<0;
  tip.classList.toggle("x",off);
- const msg=off?L("✕ Solte para cancelar","✕ Release to cancel"):drag?L("Solte para abrir · arraste para cima cancela","Release to open · drag up to cancel"):L("Clique para abrir · segure para explorar","Click to open · hold to explore");
+ const msg=off?LL("✕ Solte para cancelar","✕ Release to cancel"):drag?LL("Solte para abrir · arraste para cima cancela","Release to open · drag up to cancel"):LL("Clique para abrir · segure para explorar","Click to open · hold to explore");
  tip.innerHTML=`<b><svg viewBox="0 0 24 24"><path d="${GI[w]}"/></svg>${D[w][0]}</b><div>${D[w][1].map((n,j)=>`<span class="o${w*3+j===vis?" a":""}${w*3+j===cur?" u":""}"><i>${j+1}</i>${n}</span>`).join("")}</div><em>${msg}</em>`;
 }
 function hover(ev){
