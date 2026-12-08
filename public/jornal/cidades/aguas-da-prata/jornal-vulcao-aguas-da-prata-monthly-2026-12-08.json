@@ -8,7 +8,7 @@
  "start": "2026-12-01",
  "end": "2026-12-08",
  "complete": false,
- "generated_at": "2026-12-08T11:44:17.453Z",
+ "generated_at": "2026-12-08T16:40:56.143Z",
  "data_as_of": "2026-12-07",
  "featured": null,
  "items": [
@@ -23,17 +23,17 @@
   {
    "section": "noticias",
    "date": "2026-12-01",
-   "title": "TURISMO CONSCIENTE EM DEZEMBRO: PREFEITURA REFORÇA ORIENT...",
-   "source": "Prefeitura de Águas da Prata",
-   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNM1V0OHlEVTZxY3U1aUF3YjlNWWsxV0QtUHN6R0NKSGxGdGpoaWxuNldUY05zT0xySFBYMmpaNFVUYVZCQUVwNEFYWUtxSXJnYVkyc0hKU0VaYUVpQTE4aERvanRwQk1CTFJQczhnVGtPMVVkQVZxZ1Q0RDVBdHlqOGZNcUtOVHdEcFRMR1RLeWtKMlNpTkNaUkNrb2R2eGhuUDZSOGRTYTBJaWVWTkxkcTFVSWVQTExfSWRieXpVRDhLaTZLVTduSS1Dc256WHJEU1JBT196XzNkbEtXX0E4b0RVNFF5VXd2R0JyX2FfWDNlcFlWOURzUC1B?oc=5",
+   "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/contorno-viario-aguas-da-prata/",
    "license": ""
   },
   {
    "section": "noticias",
    "date": "2026-12-01",
-   "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
-   "source": "Poços Já",
-   "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/contorno-viario-aguas-da-prata/",
+   "title": "TURISMO CONSCIENTE EM DEZEMBRO: PREFEITURA REFORÇA ORIENT...",
+   "source": "Prefeitura de Águas da Prata",
+   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNM1V0OHlEVTZxY3U1aUF3YjlNWWsxV0QtUHN6R0NKSGxGdGpoaWxuNldUY05zT0xySFBYMmpaNFVUYVZCQUVwNEFYWUtxSXJnYVkyc0hKU0VaYUVpQTE4aERvanRwQk1CTFJQczhnVGtPMVVkQVZxZ1Q0RDVBdHlqOGZNcUtOVHdEcFRMR1RLeWtKMlNpTkNaUkNrb2R2eGhuUDZSOGRTYTBJaWVWTkxkcTFVSWVQTExfSWRieXpVRDhLaTZLVTduSS1Dc256WHJEU1JBT196XzNkbEtXX0E4b0RVNFF5VXd2R0JyX2FfWDNlcFlWOURzUC1B?oc=5",
    "license": ""
   },
   {
@@ -58,14 +58,6 @@
    "title": "Biblioteca Municipal",
    "source": "Mapa da Cultura / OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/477737175",
-   "license": "ODbL"
-  },
-  {
-   "section": "cultura",
-   "date": "",
-   "title": "Carro do seriado \"O Vigilante Rodoviário\"",
-   "source": "Mapa da Cultura / OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/4719734960",
    "license": "ODbL"
   },
   {
