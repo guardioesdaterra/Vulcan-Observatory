@@ -78,9 +78,15 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
 
   const pages = []
   // destaque da cidade (post do site com foto e crédito)
+  // destaque da cidade: post do site cuja data cai dentro da janela da edição
   const FEATURED = { 'pocos-de-caldas': 'casa-ninja-1-ano' }
   const posts = (readJson(dataDir, 'posts.json', {}) || {}).posts || []
-  const fp = posts.find((x) => x.slug === FEATURED[city.slug])
+  const featsExtra = (readJson(root, 'features.json', { features: [] }).features || []).filter((x) => (x.cities || []).includes(city.slug))
+  const inPer = (p) => { const d = String(p && p.published_at || '').slice(0, 10); return d >= per.start && d <= per.end }
+  const candidates = [...featsExtra.map((x) => x.slug), FEATURED[city.slug]].filter(Boolean)
+  const fslug = candidates.find((sl) => inPer(posts.find((p) => p.slug === sl)))
+  const fp = posts.find((x) => x.slug === fslug)
+  const fextra = featsExtra.find((x) => x.slug === fslug) || null
   const fimg = fp && fp.credit && (fp.cover || fp.poster) && existsSync(join(resolve(dataDir, '..'), (fp.cover || fp.poster).replace(/^\//, ''))) ? 'file://' + join(resolve(dataDir, '..'), (fp.cover || fp.poster).replace(/^\//, '')) : null
   const tot = fp ? 4 : 3
   const folio = (n, sec) => `<div class="folio"><span>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</span><span>${esc(sec)}</span><span>${n}/${tot}</span></div>`
@@ -119,10 +125,12 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     const pf = fp.published_at ? String(fp.published_at).slice(0, 10) : ''
     const paras = String(fp.body_pt || '').split(/\n\n+/).map((x) => `<p style="margin:0 0 8px">${esc(x)}</p>`).join('')
     const fsrc = (fp.sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''} · ${esc(x.license || '')} · coletado em ${dBR(x.collected_at)}`).join('<br>')
+    const xsrc = (fextra && fextra.extra_sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''}`).join('<br>')
     pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(doc.name)} · destaque · ${dBR(pf)}</div><div class="anton" style="font-size:40px;line-height:1.02">${esc(fp.title_pt).toUpperCase()}</div>`, { seed: 401, rot: -1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
-    ${fimg ? `<div class="abs" style="left:34px;top:190px;width:700px">${scrap(`<div class="ht color" style="height:430px"><img src="@@FIMG@@"></div><div class="cap">${esc(fp.credit)}</div>`, { seed: 402, rot: -1.2, bg: '#f6f2ea', tape: 2, pad: 10, shadow: 6 })}</div>` : ''}
-    <div class="abs" style="left:28px;top:${fimg ? 690 : 190}px;width:738px">${scrap(`<div class="serif" style="font-size:19px;line-height:1.15;margin-bottom:8px">${esc(fp.excerpt_pt || '')}</div><div style="font-size:10.5px;line-height:1.45">${paras}</div><div class="cap">Fontes: ${fsrc}</div>`, { seed: 403, rot: .3, bg: '#ffd23f', pad: 14, shadow: 5, tape: 1 })}</div>
+    ${fimg ? `<div class="abs" style="left:34px;top:190px;width:700px">${scrap(`<div class="ht color" style="height:${fextra ? 330 : 430}px"><img src="@@FIMG@@"></div><div class="cap">${esc(fp.credit)}</div>`, { seed: 402, rot: -1.2, bg: '#f6f2ea', tape: 2, pad: 10, shadow: 6 })}</div>` : ''}
+    <div class="abs" style="left:28px;top:${fimg ? (fextra ? 570 : 690) : 190}px;width:738px">${scrap(`<div class="serif" style="font-size:19px;line-height:1.15;margin-bottom:8px">${esc(fp.excerpt_pt || '')}</div><div style="font-size:10.5px;line-height:1.45">${paras}</div><div class="cap">Fontes: ${fsrc}</div>`, { seed: 403, rot: .3, bg: '#ffd23f', pad: 14, shadow: 5, tape: 1 })}</div>
+    ${fextra ? `<div class="abs" style="left:28px;top:830px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">A comitiva no encontro</div><div style="font-size:10px;line-height:1.45">${esc(fextra.relato_pt || '')}</div><div class="cap">Fontes: ${xsrc}</div>`, { seed: 404, rot: -.4, bg: '#f6f2ea', pad: 12, shadow: 5, tape: 1 })}</div>` : ''}
     ${folio(3, 'Destaque')}</section>`)
   }
 
@@ -231,7 +239,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       writeFileSync(idxPath, JSON.stringify(cur, null, 1))
       writeFileSync(join(dir, 'index.json'), JSON.stringify(cur))
       // índice geral das cidades
-      const all = { updated: end, cities: [] }
+      const prevAll = readJson(pub, 'cidades/index.json', { updated: '' })
+      const all = { updated: prevAll.updated > end ? prevAll.updated : end, cities: [] }
       for (const c of muniIdx.cities || []) {
         const ci = readJson(root, 'issues/cidades/' + c.slug + '.json', null)
         if (ci && ci.issues && ci.issues.length) all.cities.push({ slug: c.slug, name: ci.city_name, issues: ci.issues })
