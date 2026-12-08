@@ -8,8 +8,34 @@
  "start": "2026-12-01",
  "end": "2026-12-07",
  "complete": false,
- "generated_at": "2026-12-08T08:04:41.144Z",
+ "generated_at": "2026-12-08T08:12:47.970Z",
  "data_as_of": "2026-12-07",
+ "featured": {
+  "slug": "casa-ninja-1-ano",
+  "title": "Festa de 1 ano da Casa Ninja Poços de Caldas",
+  "date": "2026-12-06",
+  "photo_credit": "Foto: Eloá (Minas Ninja, enviada pelo editor)",
+  "sources": [
+   {
+    "name": "Eloá, Minas Ninja (envio do editor)",
+    "url": "",
+    "license": "arquivo pessoal",
+    "collected_at": "2026-12-06"
+   },
+   {
+    "name": "PoçosCom",
+    "url": "https://pocoscom.com/casa-ninja-recebe-oficina-de-producao-musical-neste-sabado/",
+    "license": "referência jornalística",
+    "collected_at": "2026-12-06"
+   },
+   {
+    "name": "Floresta Ativista",
+    "url": "https://florestaativista.org/minas-ninja-promove-encontros-culturais-no-sul-de-minas/",
+    "license": "referência jornalística",
+    "collected_at": "2026-12-06"
+   }
+  ]
+ },
  "items": [
   {
    "section": "noticias",

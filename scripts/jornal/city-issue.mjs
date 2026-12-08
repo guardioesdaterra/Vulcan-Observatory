@@ -76,7 +76,12 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const pnab = ((B.pnab && B.pnab.links) || []).length
 
   const pages = []
-  const tot = 3
+  // destaque da cidade (post do site com foto e crédito)
+  const FEATURED = { 'pocos-de-caldas': 'casa-ninja-1-ano' }
+  const posts = (readJson(dataDir, 'posts.json', {}) || {}).posts || []
+  const fp = posts.find((x) => x.slug === FEATURED[city.slug])
+  const fimg = fp && fp.credit && (fp.cover || fp.poster) && existsSync(join(resolve(dataDir, '..'), (fp.cover || fp.poster).replace(/^\//, ''))) ? 'file://' + join(resolve(dataDir, '..'), (fp.cover || fp.poster).replace(/^\//, '')) : null
+  const tot = fp ? 4 : 3
   const folio = (n, sec) => `<div class="folio"><span>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</span><span>${esc(sec)}</span><span>${n}/${tot}</span></div>`
 
   // ====== CAPA ======
@@ -94,7 +99,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     <div class="abs anton" style="left:20px;top:106px;font-size:${doc.name.length > 16 ? 92 : 128}px;line-height:1;color:#0e0e0c;z-index:3;transform:rotate(-1.8deg);letter-spacing:-.005em;text-transform:uppercase">${esc(doc.name)}</div>
     <div class="abs ital" style="left:30px;top:330px;font-size:23px;width:440px;line-height:1.08;z-index:4">O que a cidade viveu no período: imprensa, Câmara, cultura e território, cada item com fonte e data.</div>
     <div class="abs" style="left:34px;top:470px;width:724px;z-index:6">${scrap(`<div class="lbl" style="margin-bottom:8px">A cidade em números · dados de ${dBR(dataAsOf)}</div><div style="display:flex;flex-wrap:wrap;gap:18px 34px">${stats.map((s) => `<div><div class="anton" style="font-size:64px;line-height:.95">${s.k}</div><div class="lbl" style="margin-top:3px;max-width:180px">${esc(s.l)}</div></div>`).join('')}</div>`, { seed: 21, rot: -1.2, bg: '#f6f2ea', tape: 2, pad: 18, shadow: 7 })}</div>
-    <div class="abs" style="left:34px;top:830px;width:340px;z-index:7">${scrap(`<div class="lbl" style="margin-bottom:5px">Nesta edição</div><div class="serif" style="font-size:16px;line-height:1.25">2 · Imprensa e Câmara no período<br>3 · Cultura, território e fontes</div>`, { seed: 55, rot: 1.4, bg: '#ffd23f', tape: 1, pad: 12, shadow: 5 })}</div>
+    <div class="abs" style="left:34px;top:830px;width:340px;z-index:7">${scrap(`<div class="lbl" style="margin-bottom:5px">Nesta edição</div><div class="serif" style="font-size:16px;line-height:1.25">2 · Imprensa e Câmara no período<br>${fp ? '3 · Destaque: ' + esc(fp.title_pt) + '<br>4' : '3'} · Cultura, território e fontes</div>`, { seed: 55, rot: 1.4, bg: '#ffd23f', tape: 1, pad: 12, shadow: 5 })}</div>
     <div class="abs" style="left:466px;top:846px;width:292px;z-index:7"><div class="stamp acc" style="font-size:22px;transform:rotate(5deg)">Dados abertos<br>com fonte</div><div class="lbl" style="margin-top:12px;line-height:1.5">Toda ${kindTxt === 'semanal' ? 'semana, no domingo' : 'edição mensal, no dia 1º'}, uma edição nova de cada cidade.</div></div>
     <div class="abs lbl" style="left:28px;right:28px;bottom:16px;z-index:9;line-height:1.5;font-size:7.5px">Fontes: imprensa regional (títulos e links), sites oficiais da Câmara e da prefeitura, IBGE, iNaturalist, Wikipédia, OpenStreetMap. Detalhes e licenças na última página.</div>
   </section>`)
@@ -107,6 +112,18 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     <div class="abs" style="left:28px;top:150px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Notícias sobre a cidade (${esc(newsLabel)})</div>${newsRows ? `<table class="t" style="font-size:10px"><tr><th>Data</th><th>Manchete</th><th>Veículo</th></tr>${newsRows}</table>` : '<div style="font-size:11px">Nenhuma manchete coletada até o fechamento desta edição.</div>'}<div class="cap">Fonte: Google News, Bing News e feeds oficiais · coletado em ${dBR(B.news && B.news.fetched_at)}. Só título, veículo e link; a matéria completa está no veículo.</div>`, { seed: 202, rot: -.3, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>
     <div class="abs" style="left:28px;top:${newsList.length ? 520 : 320}px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">${esc((B.camara && B.camara.name) || 'Câmara municipal')}${camLabel ? ` (${esc(camLabel)})` : ''}</div>${camRows ? `<table class="t" style="font-size:10px"><tr><th>Data</th><th>Item</th><th>Tipo</th></tr>${camRows}</table>` : `<div style="font-size:11px">${esc((B.camara && B.camara.what) || 'Sem coleta automática disponível no momento.')}</div>`}<div class="cap">Fonte: <a href="${esc((B.camara && B.camara.site) || '')}">${esc((B.camara && B.camara.site) || '')}</a> · coletado em ${dBR(B.camara && B.camara.fetched_at)}.</div>`, { seed: 203, rot: .4, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
     ${folio(2, 'Imprensa e Câmara')}</section>`)
+
+  // ====== DESTAQUE ======
+  if (fp) {
+    const pf = fp.published_at ? String(fp.published_at).slice(0, 10) : ''
+    const paras = String(fp.body_pt || '').split(/\n\n+/).map((x) => `<p style="margin:0 0 8px">${esc(x)}</p>`).join('')
+    const fsrc = (fp.sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''} · ${esc(x.license || '')} · coletado em ${dBR(x.collected_at)}`).join('<br>')
+    pages.push(`<section class="page">
+    <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(doc.name)} · destaque · ${dBR(pf)}</div><div class="anton" style="font-size:40px;line-height:1.02">${esc(fp.title_pt).toUpperCase()}</div>`, { seed: 401, rot: -1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
+    ${fimg ? `<div class="abs" style="left:34px;top:190px;width:700px">${scrap(`<div class="ht color" style="height:430px"><img src="@@FIMG@@"></div><div class="cap">${esc(fp.credit)}</div>`, { seed: 402, rot: -1.2, bg: '#f6f2ea', tape: 2, pad: 10, shadow: 6 })}</div>` : ''}
+    <div class="abs" style="left:28px;top:${fimg ? 690 : 190}px;width:738px">${scrap(`<div class="serif" style="font-size:19px;line-height:1.15;margin-bottom:8px">${esc(fp.excerpt_pt || '')}</div><div style="font-size:10.5px;line-height:1.45">${paras}</div><div class="cap">Fontes: ${fsrc}</div>`, { seed: 403, rot: .3, bg: '#ffd23f', pad: 14, shadow: 5, tape: 1 })}</div>
+    ${folio(3, 'Destaque')}</section>`)
+  }
 
   // ====== CULTURA, TERRITÓRIO E FONTES ======
   const culRows = cultura.slice(0, 10).map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.kind || c.type || '')}</td></tr>`).join('')
@@ -127,7 +144,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     <div class="abs" style="left:28px;top:520px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Fontes desta edição</div><table class="t" style="font-size:10px"><tr><th>Fonte</th><th>Coletado em</th><th>Licença / tipo</th></tr>${srcRows}</table><div class="cap">Cada número desta edição vem de uma das fontes acima, com data de coleta. Nada entra sem fonte pública.</div>`, { seed: 304, rot: -.3, bg: '#f6f2ea', pad: 12, shadow: 5, tape: 1 })}</div>
     <div class="abs" style="left:28px;top:790px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Método</div><div style="font-size:10px;line-height:1.45">Toda semana (domingo) e todo mês (dia 1º) o observatório fecha uma edição por cidade com o que as fontes públicas publicaram no período. Rascunhos e dados sem fonte não entram. O histórico de edições fica aberto no site, na página da cidade e no Jornal.</div>`, { seed: 305, rot: .6, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>
     <div class="abs" style="left:408px;top:790px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Expediente</div><div style="font-size:9.5px;line-height:1.4">Jornal do Vulcão · Observatório do Planalto Alcalino, Earth Guardians<br>Edição ${kindTxt} nº ${number} de ${esc(doc.name)} · ${esc(label)}<br>Dados fechados em ${dBR(dataAsOf)}.<br>Site: guardioesdaterra.github.io/Vulcan-Observatory</div>`, { seed: 306, rot: -.6, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
-    ${folio(3, 'Fontes')}</section>`)
+    ${folio(tot, 'Fontes')}</section>`)
 
   // ---- dados brutos da edição (JSON + CSV públicos, ao lado do PDF) ----
   const rawNews = newsWin.length ? newsWin : newsAll.slice().sort(byDate)
@@ -150,9 +167,10 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const csv = ['section,date,title,source,url,license', ...items.map((i) => [i.section, i.date, i.title, i.source, i.url, i.license].map(csvEsc).join(','))].join('\n') + '\n'
 
   return {
-    makeHtml: (faces) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</title><style>${CSS(faces, grainPng())}</style></head><body>${pages.join('\n')}</body></html>`,
-    raw: { id, kind, number, city: city.slug, city_name: doc.name, label, start: per.start, end: per.end, complete: per.complete, generated_at: new Date().toISOString(), data_as_of: dataAsOf, items, sources },
+    makeHtml: (faces, imgSrc) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</title><style>${CSS(faces, grainPng())}</style></head><body>${pages.join('\n').replace(/@@FIMG@@/g, imgSrc || fimg || '')}</body></html>`,
+    raw: { id, kind, number, city: city.slug, city_name: doc.name, label, start: per.start, end: per.end, complete: per.complete, generated_at: new Date().toISOString(), data_as_of: dataAsOf, featured: fp ? { slug: fp.slug, title: fp.title_pt, date: String(fp.published_at || '').slice(0, 10), photo_credit: fp.credit, sources: fp.sources } : null, items, sources },
     csv,
+    feat: fimg ? { path: fimg.replace('file://', ''), name: fimg.split('/').pop() } : null,
     meta: { id, kind, number, city: city.slug, city_name: doc.name, label, start: per.start, end: per.end, complete: per.complete, data_as_of: dataAsOf, pages: pages.length, headline: { noticias: newsAll.length, noticias_periodo: newsWin.length, camara: camAll.length, cultura: cultura.length } },
   }
 }
@@ -179,7 +197,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
   const results = []
   for (const city of cities) {
-    const { makeHtml, meta, raw, csv } = buildCityIssue({ kind, end, city, dataDir, root })
+    const { makeHtml, meta, raw, csv, feat } = buildCityIssue({ kind, end, city, dataDir, root })
     const baseName = `jornal-vulcao-${city.slug}-${kind}-${end}`
     const printHtml = makeHtml(fontFaces((p) => 'file://' + p))
     assertClean(printHtml, `jornal-cidade-${city.slug}-${kind}-${end}`)
@@ -196,7 +214,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (pub) {
       const dir = join(pub, 'cidades', city.slug); mkdirSync(dir, { recursive: true })
       if (meta.file) copyFileSync(base + '.pdf', join(dir, meta.file))
-      const webHtml = makeHtml(fontFaces((p, file) => '../fonts/' + file))
+      if (feat) { meta.photo = 'destaque-' + feat.name; copyFileSync(feat.path, join(dir, meta.photo)) }
+      const webHtml = makeHtml(fontFaces((p, file) => '../fonts/' + file), meta.photo ? meta.photo : '')
       assertClean(webHtml, `jornal-cidade-web-${city.slug}-${kind}-${end}`)
       writeFileSync(join(dir, meta.html), webHtml)
       assertClean(JSON.stringify(raw), `jornal-cidade-raw-${city.slug}-${kind}-${end}`)
