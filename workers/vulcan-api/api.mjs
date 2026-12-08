@@ -5,6 +5,7 @@ import { handlePublic as suggestPublic, handleAdmin as suggestAdmin } from './su
 import { postsPublic, postsAdmin } from './posts.mjs';
 import { likesPublic } from './likes.mjs';
 import { prefsSession, unsubscribePublic } from './prefs.mjs';
+import { gmapsAdmin } from './gmaps.mjs';
 import { coveragePublic, coverageAdmin } from './coverage.mjs';
 import { leitorPublic, leitorAdmin } from './leitor.mjs';
 import { eventsPublic, eventsAdmin } from './events.mjs';
@@ -506,6 +507,7 @@ async function adminPlaces(req, env, path, m, url, actor) {
   if (path.startsWith('/api/admin/posts')) return postsAdmin({ url, req, env, path, m, actor, json, err, readJson, sbJson, sbReady, placeAudit });
   { const r = await peopleAdmin({ req, env, path, m, url, actor, json, err, readJson, sb, sbJson, sbReady }); if (r) return r; }
   if (path.startsWith('/api/admin/hero')) return adminHero(req, env, path, m, actor);
+  if (path.startsWith('/api/admin/gmaps/')) return gmapsAdmin({ req, env, path, m, actor, json, err, readJson, sbJson, sbReady, placeAudit, mirror, clean, esc });
   if (path.startsWith('/api/admin/home-rails')) return adminHomeRails(req, env, path, m, actor);
   if (path === '/api/admin/layout' || path.startsWith('/api/admin/layout/')) return layoutsAdmin(layoutCtx(req, env, path, m, url, actor));
   if (path.startsWith('/api/admin/suggestions')) return suggestAdmin({ ...layoutCtx(req, env, path, m, url, actor), mirror, patchPlace, getPlace });
