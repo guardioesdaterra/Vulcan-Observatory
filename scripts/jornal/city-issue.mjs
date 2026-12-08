@@ -109,8 +109,15 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     if (pbRel !== rel && addFoto('@@S1@@', pbRel)) { splashTok = '@@S1@@'; splashPb = true } else splashTok = '@@S1RAW@@'
     splashCap = `${fp.cover_alt_pt || ''} · ${fp.credit}`
   }
+  // Geral da região: mesma seção do site, igual em todas as cidades (uma anomalia afeta as 7)
+  const inst = readJson(dataDir, 'institucional.json', null), dam = readJson(dataDir, 'dam-board.json', null)
+  const gItems = ((inst && inst.items) || []).filter((i) => i && i.title && i.url && i.date).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+  const gRep = gItems.filter((i) => i.kind === 'relatorio').slice(0, 4), gNews = gItems.filter((i) => i.kind === 'noticia').slice(0, 8)
+  const gRefs = ((inst && inst.references) || []).filter((r) => r && r.url && r.title)
+  const gDams = (dam && dam.region_dams) || []
+  const G = gRep.length || gNews.length || gRefs.length || gDams.length ? 1 : 0
   const hasCom = !!(fextra && (fextra.relato_pt || (fextra.parlamentares || []).length))
-  const tot = 3 + (fp ? 2 : 0) + (hasCom ? 1 : 0)
+  const tot = 3 + G + (fp ? 2 : 0) + (hasCom ? 1 : 0)
   const folio = (n, sec) => `<div class="folio"><span>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</span><span>${esc(sec)}</span><span>${n}/${tot}</span></div>`
 
   // ====== CAPA (cartaz) ======
@@ -126,7 +133,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const nomeUp = esc(doc.name).toUpperCase()
   const nomeSz = nomeUp.length > 17 ? 82 : nomeUp.length > 12 ? 104 : 128
   const nomeLines = Math.ceil(nomeUp.length / Math.floor(690 / (nomeSz * 0.48)))
-  const toc = `2 · Imprensa e Câmara no período<br>${fp ? '3 · Destaque: ' + esc(fp.title_pt) + '<br>4 · O destaque em texto<br>' : ''}${fp && fextra ? '5 · A comitiva no encontro<br>6' : fp ? '5' : '3'} · Cultura, território e fontes`
+  const toc = `2 · Imprensa e Câmara no período<br>${G ? '3 · Geral da região<br>' : ''}${fp ? `${3 + G} · Destaque: ` + esc(fp.title_pt) + `<br>${4 + G} · O destaque em texto<br>` : ''}${fp && hasCom ? `${5 + G} · A comitiva no encontro<br>${6 + G}` : fp ? `${5 + G}` : `${3 + G}`} · Cultura, território e fontes`
   pages.push(`<section class="page post">
     <div class="abs" style="left:12px;top:10px;right:12px;height:36px;background:#000;border-radius:14px;color:#efeae2;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:5"><span class="lbl">Edição ${kindTxt} nº ${number}</span><span class="lbl">${esc(label).toUpperCase()}</span><span class="lbl">${esc(doc.name)} · ${esc(doc.uf)}</span></div>
     ${vside(`${esc(doc.name)} · ${esc(doc.uf)} · Jornal do Vulcão`, 'left:16px;top:70px;bottom:150px')}
@@ -170,6 +177,27 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     ${ritmoTop < 896 ? `<div class="abs" style="left:28px;top:${ritmoTop}px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:6px">Ritmo do período · publicações por dia</div><div style="display:flex;align-items:flex-end;gap:3px;height:64px">${dayBars}</div><div class="cap" style="margin-top:5px">${dLab(per.start)} a ${dLab(end)} · ${pubsWin} ${pubsWin === 1 ? 'publicação' : 'publicações'}${antes.length ? ` · manchetes anteriores ao período: ` : ''}</div>${antes.map((i) => `<div style="font-size:10px;margin-top:3px"><b>${dBR(String(i.published_at || i.date).slice(0, 10)).slice(0, 5)}</b> <a href="${esc(i.url)}">${esc(String(i.title).length > 110 ? String(i.title).slice(0, 107) + '…' : i.title)}</a> · ${esc(i.source && i.source.name ? i.source.name : (i.source || ''))}</div>`).join('')}`, { seed: 207, rot: -.2, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>` : ''}
     ${folio(2, 'Imprensa e Câmara')}</section>`)
 
+
+  // ====== GERAL DA REGIÃO (INB, CNEN, LAPOC, ANSN, ANM): igual em todas as cidades, em fluxo para nunca sobrepor ======
+  if (G) {
+    const clip = (t, n) => (t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t)
+    const rowsOf = (list) => list.map((i) => `<tr><td style="white-space:nowrap">${esc(dBR(i.date))}</td><td><a href="${esc(i.url)}"><b>${esc(clip(i.title, 120))}</b></a></td><td>${esc(i.org)}</td></tr>`).join('')
+    const damRows = gDams.map((x) => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.city)}</td><td><b>${esc(x.level)}</b></td></tr>`).join('')
+    const refChecked = (gRefs[0] && gRefs[0].checked_at) || String((inst && inst.generated_at) || '').slice(0, 10)
+    const blocks = [
+      gDams.length && scrap(`<div class="lbl" style="margin-bottom:5px">Barragens da região em alerta ou emergência · ANM</div><table class="t" style="font-size:12px"><tr><th>Barragem</th><th>Cidade</th><th>Nível</th></tr>${damRows}</table><div class="cap" style="font-size:9.5px;margin-top:5px">${esc((dam.source && dam.source.name) || 'ANM')} · dados até ${esc(dBR(dam.data_until))} · <a href="${esc(dam.source && dam.source.url)}">PDF do boletim</a></div>`, { seed: 21, rot: -0.2 }),
+      gRep.length && scrap(`<div class="lbl" style="margin-bottom:5px">Relatórios</div><table class="t" style="font-size:11.5px"><tr><th>Data</th><th>Relatório</th><th>Órgão</th></tr>${rowsOf(gRep)}</table>`, { seed: 22, rot: 0.15 }),
+      gNews.length && scrap(`<div class="lbl" style="margin-bottom:5px">Notícias e comunicados oficiais</div><table class="t" style="font-size:11.5px"><tr><th>Data</th><th>Título</th><th>Órgão</th></tr>${rowsOf(gNews)}</table>`, { seed: 23, rot: -0.15 }),
+      gRefs.length && scrap(`<div class="lbl" style="margin-bottom:5px">Páginas oficiais</div><div style="font-size:11.5px;line-height:1.7">${gRefs.map((r) => `<div><b>${esc(r.org)}</b> · <a href="${esc(r.url)}">${esc(r.title)}</a></div>`).join('')}</div><div class="cap" style="font-size:9.5px;margin-top:4px">Páginas verificadas em ${esc(dBR(refChecked))}.</div>`, { seed: 24, rot: 0.1 }),
+      scrap(`<div style="font-size:11px;line-height:1.5">A INB não publica os resultados do monitoramento de Caldas e não há dados de radiação em tempo real. Quando um órgão publicar, entra aqui com data e link. Uma anomalia na região afeta as 7 cidades, por isso esta página é igual em todas as edições.</div>`, { seed: 25, rot: 0 }),
+    ].filter(Boolean)
+    pages.push(`<section class="page">
+    <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(doc.name)} · todas as cidades da região</div><div class="anton" style="font-size:44px">GERAL DA REGIÃO</div>`, { seed: 20 })}</div>
+    ${vside(esc(doc.name) + ' · relatórios e boletins oficiais', 'right:10px;top:70px;bottom:110px;opacity:.85')}
+    <div class="abs" style="left:28px;top:150px;width:738px;bottom:90px;display:flex;flex-direction:column;gap:18px;overflow:hidden">${blocks.map((b) => `<div style="flex:none">${b}</div>`).join('')}</div>
+    ${folio(3, 'Geral da região')}</section>`)
+  }
+
   // ====== DESTAQUE (cartaz) ======
   if (fp) {
     const pf = fp.published_at ? String(fp.published_at).slice(0, 10) : ''
@@ -184,14 +212,14 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     ${vside(esc(doc.name) + ' · destaque da edição', 'right:16px;top:80px;bottom:560px')}
     <div class="abs" style="left:56px;top:${splashTok ? 630 : 120}px;width:690px;z-index:6"><div class="anton" style="font-size:${tSz}px;line-height:.96;color:${ACC2};text-transform:uppercase">${tit}</div><div class="serif" style="margin-top:14px;width:630px;font-size:19px;line-height:1.3;color:#efeae2">${esc(fp.excerpt_pt || '')}</div></div>
     ${splashTok ? `<div class="abs pcap" style="left:60px;right:60px;bottom:46px;z-index:7">${esc(splashCap)}</div>` : ''}
-    ${folio(3, 'Destaque')}</section>`)
+    ${folio(3 + G, 'Destaque')}</section>`)
 
     // ====== O DESTAQUE EM TEXTO (colagem) ======
     pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(doc.name)} · destaque · ${dBR(pf)}</div><div class="anton" style="font-size:40px">O DESTAQUE EM TEXTO</div>`, { seed: 411, rot: -1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
     ${vside(esc(doc.name) + ' · ' + esc(fp.title_pt), 'right:10px;top:70px;bottom:110px;opacity:.85')}
     <div class="abs" style="left:28px;top:170px;width:738px">${scrap(`<div style="font-size:12.5px;line-height:1.58">${paras}</div><div class="rule thin"></div><div class="cap" style="font-size:8.5px">Fontes: ${fsrc}</div>`, { seed: 412, rot: .3, bg: '#f6f2ea', pad: 20, shadow: 5, tape: 1 })}</div>
-    ${folio(4, 'Destaque em texto')}</section>`)
+    ${folio(4 + G, 'Destaque em texto')}</section>`)
   }
   // ====== A COMITIVA NO ENCONTRO (destaques com relato do editor / comitiva) ======
   if (hasCom) {
@@ -205,7 +233,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     <div class="abs" style="left:28px;top:170px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:6px">Relato do editor / comitiva</div><div style="font-size:12.5px;line-height:1.58">${esc(fextra.relato_pt || '')}</div><div class="cap" style="font-size:8.5px">Registro, álbum e perfis: ${xsrc}</div>`, { seed: 452, rot: -.4, bg: '#f6f2ea', pad: 18, shadow: 5, tape: 1 })}</div>
     ${isClimaxFeat(fextra) && addFoto('@@S2@@', CENA[hsh % 4]) ? `<div class="abs" style="left:28px;top:556px;width:738px">${scrap(`<div class="ht color" style="height:196px"><img src="@@S2@@"></div><div class="cap">Registro do encontro · ${CREDX}</div>`, { seed: 454, rot: -.8, bg: '#f6f2ea', tape: 2, pad: 9, shadow: 6 })}</div>` : ''}
     ${parl.length ? `<div class="abs" style="left:28px;top:830px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:6px">Parlamentares</div><table class="t" style="font-size:11.5px"><tr><th>Nome</th><th>Mandato</th><th>Participação</th></tr>${parlRows}</table><div class="cap" style="font-size:8.5px">Presença e apoio informados pelo editor, não verificados. Mandatos conforme ALMG e Câmara dos Deputados.</div>`, { seed: 453, rot: .4, bg: '#ffd23f', pad: 16, shadow: 5, tape: 1 })}</div>` : ''}
-    ${folio(5, 'A comitiva')}</section>`)
+    ${folio(5 + G, 'A comitiva')}</section>`)
   }
 
   // ====== CULTURA, TERRITÓRIO E FONTES ======

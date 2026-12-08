@@ -121,6 +121,6 @@ for (const p of prevItems) if (!items.has(p.url) && !okOrgs.has(srcId(p))) list.
 function srcId(p) { return { INB: 'inb-noticias', CNEN: 'cnen', ANSN: 'ansn', 'IRD/CNEN': 'ird', 'LAPOC/CNEN': p.kind === 'relatorio' ? 'lapoc-relatorios' : 'lapoc', Ibama: 'ibama' }[p.org] }
 list.sort((a, b) => b.date.localeCompare(a.date))
 const cutoff = new Date(Date.now() - 3 * 365 * 864e5).toISOString().slice(0, 10)
-const final = list.filter((i) => i.date >= cutoff).slice(0, 80)
+const final = list.filter((i) => i.kind === 'relatorio' || i.date >= cutoff).slice(0, 80)
 writeFileSync(OUT, JSON.stringify({ generated_at: new Date().toISOString(), scope: 'all_cities', note: 'Seção geral para todas as cidades (uma anomalia afeta a região inteira). Itens lidos dos sites oficiais; cada um traz órgão, título, data e link.', sources, references: refs, items: final }))
 console.log(sources.map((s) => `${s.id}: ${s.status} ${s.items}`).join('\n'), '\nreferences', refs.map((r) => r.status).join(','), '\nitems', final.length)
