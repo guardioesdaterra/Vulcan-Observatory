@@ -1,0 +1,36 @@
+name: Collect Google Maps candidates (weekly)
+# Modest volume on purpose: 7 cities x 9 queries, one request at a time, once a week. Output is a candidate list, not published.
+on:
+  schedule: [{ cron: '37 6 * * 1' }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Install gosom/google-maps-scraper (pinned release)
+        run: |
+          curl -sL -o /tmp/gms https://github.com/gosom/google-maps-scraper/releases/download/v1.30.1/google_maps_scraper-1.30.1-linux-amd64
+          chmod +x /tmp/gms
+      - name: Collect
+        env: { GMAPS_BIN: /tmp/gms }
+        run: node scripts/collect-gmaps.mjs
+      - name: Commit when changed
+        run: |
+          git config user.name guardioesdaterra
+          git config user.email guardioesdaterra@users.noreply.github.com
+          git add public/data/gmaps-candidates.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: google maps candidates"
+            for i in 1 2 3 4 5; do
+              git fetch -q origin "$GITHUB_REF_NAME"
+              git rebase -X theirs "origin/$GITHUB_REF_NAME" || { git rebase --abort; exit 1; }
+              git push && break
+              [ "$i" = 5 ] && exit 1
+              sleep $((i * 5))
+            done
+          fi
