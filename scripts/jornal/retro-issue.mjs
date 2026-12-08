@@ -11,6 +11,7 @@ import { readJson, fmt, assertClean } from './lib.mjs'
 import { scrap, CSS, grainPng } from './collage.mjs'
 import { decorate, BACKDROP_CSS } from './backdrop.mjs'
 import { duo, vside, ptag, POSTER_CSS } from './poster.mjs'
+import { dedupeNews } from './dedupe.mjs'
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d }
 const flag = (n) => process.argv.includes('--' + n)
@@ -36,14 +37,15 @@ function chromeBin() { for (const c of [process.env.CHROME_BIN, '/opt/google/chr
 export function buildRetro({ end, root = 'jornal', dataDir = 'public/data' }) {
   const start = end.slice(0, 8) + '01'
   const mesTxt = MESES[+end.slice(5, 7) - 1]
-  const label = `${mesTxt} de ${end.slice(0, 4)}`
+  const label = `1 a ${+end.slice(8, 10)} de ${mesTxt} de ${end.slice(0, 4)}`
   const idx = readJson(root, 'issues/index.json', { issues: [] }).issues
   const number = idx.filter((i) => i.kind === 'monthly' && i.id !== `monthly-${end}`).length + 1
 
   const ents = readJson(dataDir, 'entities.json', [])
   const list = Array.isArray(ents) ? ents : (ents.entities || [])
-  const news = list.filter((e) => e.type === 'noticia' && String(e.published_at || '').slice(0, 10) >= start && String(e.published_at || '').slice(0, 10) <= end)
-    .sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')))
+  const newsRaw = list.filter((e) => e.type === 'noticia' && String(e.published_at || '').slice(0, 10) >= start && String(e.published_at || '').slice(0, 10) <= end)
+  const news = dedupeNews(newsRaw).sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')))
+  const pubCount = newsRaw.length
   const cities = [...new Set(news.map((e) => e.city).filter(Boolean))].sort()
 
   const posts = (readJson(dataDir, 'posts.json', {}) || {}).posts || []
@@ -73,14 +75,14 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data' }) {
   // ====== CAPA (cartaz) ======
   pages.push(`<section class="page post">
     <div class="abs" style="left:12px;top:10px;right:12px;height:36px;background:#000;border-radius:14px;color:#efeae2;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:5"><span class="lbl">Edição mensal nº ${number} · retrospectiva</span><span class="lbl">${esc(label).toUpperCase()}</span><span class="lbl">PLANALTO ALCALINO · MG</span></div>
-    ${vside('Retrospectiva · Planalto Alcalino · Minas Gerais', 'left:16px;top:64px;bottom:120px')}
+    ${vside('Retrospectiva · Planalto Alcalino · Minas Gerais', 'left:16px;top:64px;bottom:470px')}
     <div class="abs" style="right:56px;top:56px;z-index:6">${ptag('Retrospectiva', ACC0)}</div>
     <div class="abs lbl" style="left:60px;top:64px;letter-spacing:.3em;color:#efeae2;z-index:6">JORNAL DO VULCÃO</div>
     <div class="abs mega" style="left:54px;top:100px;font-size:146px;color:${ACC0};z-index:6">NOVEMBRO</div>
     <div class="abs mega" style="left:54px;top:232px;font-size:146px;color:#efeae2;z-index:6">2026</div>
     <div class="abs serif" style="left:60px;top:400px;width:500px;font-size:21px;line-height:1.15;color:#efeae2;z-index:6">O mês que a região viveu: imprensa das sete cidades, o encontro Clímax MG em Belo Horizonte e o relato da comitiva, cada item com fonte e data.</div>
     <div class="abs pnum" style="left:60px;top:516px;display:flex;gap:30px;z-index:6">
-      <div><div class="anton" style="font-size:52px;color:${ACC0}">${fmt(news.length)}</div><div class="lbl" style="color:#b9b3a6">notícias de novembro, com fonte e data</div></div>
+      <div><div class="anton" style="font-size:52px;color:${ACC0}">${fmt(news.length)}</div><div class="lbl" style="color:#b9b3a6">histórias no mês (${fmt(pubCount)} publicações), com fonte e data</div></div>
       <div><div class="anton" style="font-size:52px;color:#efeae2">${cities.length}</div><div class="lbl" style="color:#b9b3a6">cidades com notícia no mês</div></div>
       <div><div class="anton" style="font-size:52px;color:#efeae2">3</div><div class="lbl" style="color:#b9b3a6">dias de encontro Clímax MG (19 a 21/11)</div></div>
     </div>
@@ -91,13 +93,14 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data' }) {
   </section>`)
 
   // ====== NOTÍCIAS DO MÊS (2 páginas) ======
-  const rows = (xs) => xs.map((e) => `<tr><td style="white-space:nowrap">${dBR(String(e.published_at).slice(0, 10)).slice(0, 5)}</td><td><a href="${esc(e.url)}"><b>${esc(e.title || e.name)}</b></a></td><td>${esc((e.source && e.source.name) || '')}</td><td>${esc(e.city || '')}</td></tr>`).join('')
+  const tCut = (t) => { t = String(t || ''); return t.length > 150 ? t.slice(0, 147) + '…' : t }
+  const rows = (xs) => xs.map((e) => `<tr><td style="white-space:nowrap">${dBR(String(e.published_at).slice(0, 10)).slice(0, 5)}</td><td><a href="${esc(e.url)}"><b>${esc(tCut(e.title || e.name))}</b></a>${e.merged_count > 1 ? `<div style="font-weight:400;font-size:8px;color:#555">${e.merged_count} veículos noticiaram este fato</div>` : ''}</td><td>${(e.outlets || [{ name: (e.source && e.source.name) || '', url: e.url }]).map((o) => (o.url ? `<a href="${esc(o.url)}">${esc(o.name)}</a>` : esc(o.name))).join(', ')}</td><td>${esc(e.city || '')}</td></tr>`).join('')
   const chunks = [news.slice(0, 21), news.slice(21)]
   chunks.forEach((ck, i) => {
     pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(label)} · retrospectiva</div><div class="anton" style="font-size:44px">O MÊS EM NOTÍCIAS${chunks.length > 1 ? ` (${i + 1}/2)` : ''}</div>`, { seed: 101 + i, rot: i ? 1.1 : -1.1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
     ${vside('Imprensa das sete cidades · ' + esc(label), 'right:10px;top:70px;bottom:110px;opacity:.85')}
-    <div class="abs" style="left:28px;top:150px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Imprensa das sete cidades · ${fmt(news.length)} no mês</div><table class="t" style="font-size:11px"><tr><th>Data</th><th>Manchete</th><th>Veículo</th><th>Cidade</th></tr>${rows(ck)}</table><div class="cap">Fonte: Google News, Bing News e feeds oficiais · coletado pelo Observatório até 07/12/2026. Só título, veículo e link; a matéria completa está no veículo.</div>`, { seed: 202 + i, rot: i ? .4 : -.3, bg: '#f6f2ea', pad: 14, shadow: 5 })}</div>
+    <div class="abs" style="left:28px;top:150px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Imprensa das sete cidades · ${fmt(news.length)} histórias · ${fmt(pubCount)} publicações no mês</div><table class="t" style="font-size:11px"><tr><th>Data</th><th>Manchete</th><th>Veículo</th><th>Cidade</th></tr>${rows(ck)}</table><div class="cap">Fonte: Google News, Bing News e feeds oficiais · coletado pelo Observatório até 07/12/2026. Só título, veículo e link; a matéria completa está no veículo.</div>`, { seed: 202 + i, rot: i ? .4 : -.3, bg: '#f6f2ea', pad: 14, shadow: 5 })}</div>
     ${folio(2 + i, 'O mês em notícias')}</section>`)
   })
 
@@ -106,7 +109,7 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data' }) {
   const fsrc = fp ? (fp.sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''} · ${esc(x.license || '')} · coletado em ${dBR(x.collected_at)}`).join('<br>') : ''
   const pf0 = fp ? String(fp.published_at || '').slice(0, 10) : ''
   pages.push(`<section class="page post">
-    ${hasSplash ? duo('@@P2@@', ACC1, 'left:0;right:0;top:0;height:630px', true) : ''}
+    ${hasSplash ? duo('@@P2@@', ACC1, 'left:0;right:44px;top:64px;height:566px', true) : ''}
     <div class="abs" style="left:28px;top:26px;z-index:6">${ptag('Destaque · ' + dBR(pf0), ACC1)}</div>
     ${vside('Clímax MG · 19 a 21 de novembro · Belo Horizonte', 'right:16px;top:80px;bottom:540px')}
     <div class="abs mega" style="left:54px;top:668px;font-size:130px;color:${ACC1};z-index:6">CLÍMAX MG</div>

@@ -11,6 +11,7 @@ import { readJson, fmt, addDays, ymd, assertClean } from './lib.mjs'
 import { scrap, CSS, grainPng } from './collage.mjs'
 import { decorate, BACKDROP_CSS } from './backdrop.mjs'
 import { duo, vside, ptag, pal, POSTER_CSS } from './poster.mjs'
+import { dedupeNews } from './dedupe.mjs'
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d }
 const flag = (n) => process.argv.includes('--' + n)
@@ -56,19 +57,21 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const id = `${city.slug}-${kind}-${end}`
   const number = idx.filter((i) => i.kind === kind && i.id !== id).length + 1
 
-  const label = kind === 'weekly' ? `${dLab(per.start)} a ${dLab(end)} de ${end.slice(0, 4)}` : `${MESES[+end.slice(5, 7) - 1]} de ${end.slice(0, 4)}${per.complete ? '' : ` (até ${dLab(end)})`}`
+  const label = kind === 'weekly' ? `${dLab(per.start)} a ${dLab(end)} de ${end.slice(0, 4)} (semana)` : `1 a ${+end.slice(8, 10)} de ${MESES[+end.slice(5, 7) - 1]} de ${end.slice(0, 4)}${per.complete ? '' : ' (até hoje)'}`
   const kindTxt = kind === 'weekly' ? 'semanal' : 'mensal'
 
   // ---- conteúdo (cada item com fonte e data) ----
   const newsAll = (B.news && B.news.items) || []
-  const newsWin = inWindow(newsAll, per)
+  const newsWinRaw = inWindow(newsAll, per)
+  const newsWin = dedupeNews(newsWinRaw)
+  const pubsWin = newsWinRaw.length
   const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || ''))
-  const newsList = (newsWin.length ? newsWin : newsAll.slice().sort(byDate)).slice(0, 9)
-  const newsLabel = newsWin.length ? `${newsWin.length} no período` : 'as mais recentes coletadas'
+  const newsList = (newsWin.length ? newsWin : newsAll.slice().sort(byDate)).slice(0, 7)
+  const newsLabel = newsWin.length ? `${newsWin.length} ${newsWin.length === 1 ? 'história' : 'histórias'} · ${pubsWin} ${pubsWin === 1 ? 'publicação' : 'publicações'} no período` : 'as mais recentes coletadas'
 
   const camAll = (B.camara && B.camara.items) || []
   const camWin = inWindow(camAll, per)
-  const camList = (camWin.length ? camWin : camAll.slice().sort(byDate)).slice(0, 10)
+  const camList = (camWin.length ? camWin : camAll.slice().sort(byDate)).slice(0, 6)
   const camLabel = camWin.length ? `${camWin.length} no período` : (camAll.length ? 'os mais recentes coletados' : '')
 
   const cultura = (B.culture && B.culture.items) || []
@@ -138,13 +141,14 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   </section>`)
 
   // ====== IMPRENSA + CÂMARA ======
-  const newsRows = newsList.map((i) => `<tr><td style="white-space:nowrap">${dBR(i.date).slice(0, 5) || '-'}</td><td><a href="${esc(i.url)}"><b>${esc(i.title)}</b></a></td><td>${esc(i.source || '')}</td></tr>`).join('')
-  const camRows = camList.map((i) => `<tr><td style="white-space:nowrap">${dBR(i.date).slice(0, 5) || '-'}</td><td><a href="${esc(i.url)}"><b>${esc(i.title)}</b></a>${i.text ? `<div style="font-weight:400;font-size:8.5px">${esc(String(i.text).slice(0, 140))}</div>` : ''}</td><td>${esc(i.type || '')}</td></tr>`).join('')
+  const vehCell = (i) => (i.outlets || [{ name: i.source || '', url: i.url }]).map((o) => (o.url ? `<a href="${esc(o.url)}">${esc(o.name)}</a>` : esc(o.name))).join(', ')
+  const newsRows = newsList.map((i) => `<tr><td style="white-space:nowrap">${dBR(String(i.published_at || i.date).slice(0, 10)).slice(0, 5) || '-'}</td><td><a href="${esc(i.url)}"><b>${esc(i.title.length > 150 ? i.title.slice(0, 147) + '…' : i.title)}</b></a>${i.merged_count > 1 ? `<div style="font-weight:400;font-size:8px;color:#555">${i.merged_count} veículos noticiaram este fato</div>` : ''}</td><td>${vehCell(i)}</td></tr>`).join('')
+  const camRows = camList.map((i) => `<tr><td style="white-space:nowrap">${dBR(i.date).slice(0, 5) || '-'}</td><td><a href="${esc(i.url)}"><b>${esc(i.title)}</b></a>${i.text ? `<div style="font-weight:400;font-size:8.5px">${esc(String(i.text).slice(0, 100))}</div>` : ''}</td><td>${esc(i.type || '')}</td></tr>`).join('')
   pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(doc.name)} · ${esc(label)}</div><div class="anton" style="font-size:44px">IMPRENSA E CÂMARA</div>`, { seed: 101, rot: -1.1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
     ${vside(esc(doc.name) + ' · imprensa e Câmara', 'right:10px;top:70px;bottom:110px;opacity:.85')}
     <div class="abs" style="left:28px;top:150px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Notícias sobre a cidade (${esc(newsLabel)})</div>${newsRows ? `<table class="t" style="font-size:10.5px"><tr><th>Data</th><th>Manchete</th><th>Veículo</th></tr>${newsRows}</table>` : '<div style="font-size:11px">Nenhuma manchete coletada até o fechamento desta edição.</div>'}<div class="cap">Fonte: Google News, Bing News e feeds oficiais · coletado em ${dBR(B.news && B.news.fetched_at)}. Só título, veículo e link; a matéria completa está no veículo.</div>`, { seed: 202, rot: -.3, bg: '#f6f2ea', pad: 13, shadow: 5 })}</div>
-    <div class="abs" style="left:28px;top:${newsList.length ? 150 + 56 + newsList.length * 33 + 30 : 320}px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">${esc((B.camara && B.camara.name) || 'Câmara municipal')}${camLabel ? ` (${esc(camLabel)})` : ''}</div>${camRows ? `<table class="t" style="font-size:10.5px"><tr><th>Data</th><th>Item</th><th>Tipo</th></tr>${camRows}</table>` : `<div style="font-size:11px">${esc((B.camara && B.camara.what) || 'Sem coleta automática disponível no momento.')}</div>`}<div class="cap">Fonte: <a href="${esc((B.camara && B.camara.site) || '')}">${esc((B.camara && B.camara.site) || '')}</a> · coletado em ${dBR(B.camara && B.camara.fetched_at)}.</div>`, { seed: 203, rot: .4, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
+    <div class="abs" style="left:28px;top:${newsList.length ? 150 + 60 + newsList.length * 48 + 24 : 320}px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">${esc((B.camara && B.camara.name) || 'Câmara municipal')}${camLabel ? ` (${esc(camLabel)})` : ''}</div>${camRows ? `<table class="t" style="font-size:10.5px"><tr><th>Data</th><th>Item</th><th>Tipo</th></tr>${camRows}</table>` : `<div style="font-size:11px;margin-bottom:6px">${esc((B.camara && B.camara.what) || 'Sem coleta automática disponível no momento.')}</div>`}<div class="cap" style="margin-top:4px">Fonte: <a href="${esc((B.camara && B.camara.site) || '')}">${esc((B.camara && B.camara.site) || '')}</a> · coletado em ${dBR(B.camara && B.camara.fetched_at)}.</div>`, { seed: 203, rot: .4, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
     ${folio(2, 'Imprensa e Câmara')}</section>`)
 
   // ====== DESTAQUE (cartaz) ======
@@ -154,13 +158,12 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     const fsrc = (fp.sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''} · ${esc(x.license || '')} · coletado em ${dBR(x.collected_at)}`).join('<br>')
     const tit = esc(fp.title_pt).toUpperCase()
     const tSz = tit.length > 62 ? 40 : tit.length > 44 ? 48 : tit.length > 30 ? 58 : 68
-    const tLines = Math.ceil(tit.length / Math.floor(690 / (tSz * 0.48)))
+
     pages.push(`<section class="page post">
-    ${splashTok ? duo(splashTok, ACC2, 'left:0;right:0;top:0;height:600px', splashPb) : ''}
+    ${splashTok ? duo(splashTok, ACC2, 'left:0;right:44px;top:64px;height:536px', splashPb) : ''}
     <div class="abs" style="left:28px;top:26px;z-index:6">${ptag('Destaque · ' + dBR(pf), ACC2)}</div>
     ${vside(esc(doc.name) + ' · destaque da edição', 'right:16px;top:80px;bottom:560px')}
-    <div class="abs anton" style="left:56px;top:${splashTok ? 646 : 120}px;width:690px;font-size:${tSz}px;line-height:.96;color:${ACC2};z-index:6;text-transform:uppercase">${tit}</div>
-    <div class="abs serif" style="left:60px;top:${(splashTok ? 660 : 134) + tLines * tSz * 1.0}px;width:640px;font-size:19px;line-height:1.3;color:#efeae2;z-index:6">${esc(fp.excerpt_pt || '')}</div>
+    <div class="abs" style="left:56px;top:${splashTok ? 630 : 120}px;width:690px;z-index:6"><div class="anton" style="font-size:${tSz}px;line-height:.96;color:${ACC2};text-transform:uppercase">${tit}</div><div class="serif" style="margin-top:14px;width:630px;font-size:19px;line-height:1.3;color:#efeae2">${esc(fp.excerpt_pt || '')}</div></div>
     ${splashTok ? `<div class="abs pcap" style="left:60px;right:60px;bottom:46px;z-index:7">${esc(splashCap)}</div>` : ''}
     ${folio(3, 'Destaque')}</section>`)
 
