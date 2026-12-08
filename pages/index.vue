@@ -492,6 +492,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .lb-cell :deep(.rail-row) { margin:0; padding-left:0; padding-right:0; scroll-padding-left:0 }
 .lb-cell.lb-full :deep(.rail-row) { margin:0 calc(var(--pad) * -1); padding-left:var(--pad); padding-right:var(--pad); scroll-padding-left:var(--pad) }
 .lib-bento > .lb-sep { grid-column:1 / -1; order:10 }
+@media (min-width:901px) { .lb-cell:not(.lb-full) :deep(.rail-h) { flex-wrap:wrap; row-gap:.6rem } .lb-cell:not(.lb-full) :deep(.rail-h h3) { font-size:clamp(1.7rem, 2.4vw, 2.5rem); line-height:1.05 } }
 @media (max-width:900px) { .lb-cell { grid-column:1 / -1 } .lb-cell :deep(.rail-row) { margin:0 calc(var(--pad) * -1); padding-left:var(--pad); padding-right:var(--pad); scroll-padding-left:var(--pad) } }
 .cc { width:clamp(190px,22vw,280px); text-decoration:none; color:inherit; display:flex; flex-direction:column; gap:.5rem }
 .cc-ph { aspect-ratio:4/5; border-radius:var(--r); display:grid; place-items:center; background:hsl(var(--h) 28% 24%); color:hsl(var(--h) 60% 80%); transition:transform .5s var(--ease) }
