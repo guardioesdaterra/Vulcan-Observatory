@@ -5,7 +5,7 @@
   {
    "id": "sao-joao-da-boa-vista-monthly-2026-12-07",
    "kind": "monthly",
-   "number": 1,
+   "number": 2,
    "city": "sao-joao-da-boa-vista",
    "city_name": "São João da Boa Vista",
    "label": "dezembro de 2026 (até 7 de dezembro)",
@@ -21,11 +21,11 @@
     "cultura": 17
    },
    "file": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-07.pdf",
-   "bytes": 646250,
+   "bytes": 547794,
    "html": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-07.html",
    "data_json": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-07.json",
    "data_csv": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-07.csv",
-   "generated_at": "2026-12-08T08:26:02.853Z"
+   "generated_at": "2026-12-08T08:57:42.526Z"
   },
   {
    "id": "sao-joao-da-boa-vista-weekly-2026-12-07",
@@ -46,11 +46,11 @@
     "cultura": 17
    },
    "file": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-07.pdf",
-   "bytes": 642766,
+   "bytes": 545901,
    "html": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-07.html",
    "data_json": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-07.json",
    "data_csv": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-07.csv",
-   "generated_at": "2026-12-08T08:25:54.424Z"
+   "generated_at": "2026-12-08T08:57:51.233Z"
   },
   {
    "id": "sao-joao-da-boa-vista-monthly-2026-11-30",
@@ -71,11 +71,11 @@
     "cultura": 17
    },
    "file": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-11-30.pdf",
-   "bytes": 665551,
+   "bytes": 566826,
    "html": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-11-30.html",
    "data_json": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-11-30.json",
    "data_csv": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-11-30.csv",
-   "generated_at": "2026-12-08T08:43:07.398Z"
+   "generated_at": "2026-12-08T08:57:35.714Z"
   }
  ]
 }

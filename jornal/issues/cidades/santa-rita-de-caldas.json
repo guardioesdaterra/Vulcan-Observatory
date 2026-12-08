@@ -5,7 +5,7 @@
   {
    "id": "santa-rita-de-caldas-monthly-2026-12-07",
    "kind": "monthly",
-   "number": 1,
+   "number": 2,
    "city": "santa-rita-de-caldas",
    "city_name": "Santa Rita de Caldas",
    "label": "dezembro de 2026 (até 7 de dezembro)",
@@ -21,11 +21,11 @@
     "cultura": 2
    },
    "file": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-12-07.pdf",
-   "bytes": 628844,
+   "bytes": 537177,
    "html": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-12-07.html",
    "data_json": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-12-07.json",
    "data_csv": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-12-07.csv",
-   "generated_at": "2026-12-08T08:26:01.896Z"
+   "generated_at": "2026-12-08T08:57:41.600Z"
   },
   {
    "id": "santa-rita-de-caldas-weekly-2026-12-07",
@@ -46,11 +46,11 @@
     "cultura": 2
    },
    "file": "jornal-vulcao-santa-rita-de-caldas-weekly-2026-12-07.pdf",
-   "bytes": 629647,
+   "bytes": 539537,
    "html": "jornal-vulcao-santa-rita-de-caldas-weekly-2026-12-07.html",
    "data_json": "jornal-vulcao-santa-rita-de-caldas-weekly-2026-12-07.json",
    "data_csv": "jornal-vulcao-santa-rita-de-caldas-weekly-2026-12-07.csv",
-   "generated_at": "2026-12-08T08:25:53.395Z"
+   "generated_at": "2026-12-08T08:57:50.317Z"
   },
   {
    "id": "santa-rita-de-caldas-monthly-2026-11-30",
@@ -71,11 +71,11 @@
     "cultura": 2
    },
    "file": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-11-30.pdf",
-   "bytes": 630337,
+   "bytes": 538061,
    "html": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-11-30.html",
    "data_json": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-11-30.json",
    "data_csv": "jornal-vulcao-santa-rita-de-caldas-monthly-2026-11-30.csv",
-   "generated_at": "2026-12-08T08:43:06.424Z"
+   "generated_at": "2026-12-08T08:57:34.736Z"
   }
  ]
 }

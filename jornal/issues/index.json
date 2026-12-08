@@ -26,13 +26,13 @@
     "noticias_novas": 86
    },
    "file": "jornal-vulcao-weekly-2026-12-07.pdf",
-   "bytes": 3338692,
-   "generated_at": "2026-12-08T08:25:48.651Z"
+   "bytes": 2903317,
+   "generated_at": "2026-12-08T08:59:47.828Z"
   },
   {
    "id": "monthly-2026-12-07",
    "kind": "monthly",
-   "number": 1,
+   "number": 2,
    "label": "dezembro de 2026 (até 7 de dezembro)",
    "start": "2026-12-05",
    "window_start": "2026-12-01",
@@ -55,8 +55,8 @@
     "noticias_novas": 86
    },
    "file": "jornal-vulcao-monthly-2026-12-07.pdf",
-   "bytes": 3478834,
-   "generated_at": "2026-12-08T08:25:57.082Z"
+   "bytes": 3046011,
+   "generated_at": "2026-12-08T08:59:49.507Z"
   },
   {
    "id": "monthly-2026-11-30",
@@ -69,18 +69,24 @@
    "complete": true,
    "retrospective": true,
    "data_as_of": "2026-12-07",
-   "pages": 6,
+   "pages": 8,
    "headline_metrics": {
     "noticias_mes": 47,
     "cidades": 7
    },
    "file": "jornal-vulcao-monthly-2026-11-30.pdf",
-   "bytes": 1260239,
+   "bytes": 1749950,
    "html": "jornal-vulcao-monthly-2026-11-30.html",
    "data_json": "jornal-vulcao-monthly-2026-11-30.json",
    "data_csv": "jornal-vulcao-monthly-2026-11-30.csv",
-   "generated_at": "2026-12-08T08:43:01.474Z",
-   "photo": "destaque-caravana-eloa-souza.jpg"
+   "generated_at": "2026-12-08T08:54:23.063Z",
+   "photos": [
+    "foto-climax-plenaria-pb.jpg",
+    "foto-caravana-eloa-souza.jpg",
+    "foto-climax-grupo-tela-pb.jpg",
+    "foto-climax-roda-alegria.jpg",
+    "foto-climax-territorios-vivos.jpg"
+   ]
   }
  ]
 }

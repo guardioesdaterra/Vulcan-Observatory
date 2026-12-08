@@ -8,7 +8,7 @@
  "start": "2026-12-01",
  "end": "2026-12-07",
  "complete": true,
- "generated_at": "2026-12-08T08:25:49.653Z",
+ "generated_at": "2026-12-08T08:57:46.215Z",
  "data_as_of": "2026-12-07",
  "featured": {
   "slug": "casa-ninja-1-ano",
@@ -34,7 +34,9 @@
     "license": "referência jornalística",
     "collected_at": "2026-12-06"
    }
-  ]
+  ],
+  "relato": null,
+  "parlamentares": []
  },
  "items": [
   {

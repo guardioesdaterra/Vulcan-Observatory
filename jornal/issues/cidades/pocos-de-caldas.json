@@ -5,7 +5,7 @@
   {
    "id": "pocos-de-caldas-monthly-2026-12-07",
    "kind": "monthly",
-   "number": 1,
+   "number": 2,
    "city": "pocos-de-caldas",
    "city_name": "Poços de Caldas",
    "label": "dezembro de 2026 (até 7 de dezembro)",
@@ -13,7 +13,7 @@
    "end": "2026-12-07",
    "complete": false,
    "data_as_of": "2026-12-07",
-   "pages": 4,
+   "pages": 5,
    "headline": {
     "noticias": 40,
     "noticias_periodo": 20,
@@ -21,12 +21,15 @@
     "cultura": 96
    },
    "file": "jornal-vulcao-pocos-de-caldas-monthly-2026-12-07.pdf",
-   "bytes": 889470,
+   "bytes": 810872,
    "html": "jornal-vulcao-pocos-de-caldas-monthly-2026-12-07.html",
    "data_json": "jornal-vulcao-pocos-de-caldas-monthly-2026-12-07.json",
    "data_csv": "jornal-vulcao-pocos-de-caldas-monthly-2026-12-07.csv",
-   "generated_at": "2026-12-08T08:25:59.062Z",
-   "photo": "destaque-casa-ninja-1ano.jpg"
+   "generated_at": "2026-12-08T08:57:38.838Z",
+   "photo": "foto-casa-ninja-1ano-pb.jpg",
+   "photos": [
+    "foto-casa-ninja-1ano-pb.jpg"
+   ]
   },
   {
    "id": "pocos-de-caldas-weekly-2026-12-07",
@@ -39,7 +42,7 @@
    "end": "2026-12-07",
    "complete": true,
    "data_as_of": "2026-12-07",
-   "pages": 4,
+   "pages": 5,
    "headline": {
     "noticias": 40,
     "noticias_periodo": 20,
@@ -47,12 +50,15 @@
     "cultura": 96
    },
    "file": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-07.pdf",
-   "bytes": 887313,
+   "bytes": 808710,
    "html": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-07.html",
    "data_json": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-07.json",
    "data_csv": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-07.csv",
-   "generated_at": "2026-12-08T08:25:50.599Z",
-   "photo": "destaque-casa-ninja-1ano.jpg"
+   "generated_at": "2026-12-08T08:57:47.300Z",
+   "photo": "foto-casa-ninja-1ano-pb.jpg",
+   "photos": [
+    "foto-casa-ninja-1ano-pb.jpg"
+   ]
   },
   {
    "id": "pocos-de-caldas-monthly-2026-11-30",
@@ -65,7 +71,7 @@
    "end": "2026-11-30",
    "complete": true,
    "data_as_of": "2026-12-07",
-   "pages": 5,
+   "pages": 6,
    "headline": {
     "noticias": 40,
     "noticias_periodo": 20,
@@ -73,12 +79,16 @@
     "cultura": 96
    },
    "file": "jornal-vulcao-pocos-de-caldas-monthly-2026-11-30.pdf",
-   "bytes": 1119146,
+   "bytes": 1060073,
    "html": "jornal-vulcao-pocos-de-caldas-monthly-2026-11-30.html",
    "data_json": "jornal-vulcao-pocos-de-caldas-monthly-2026-11-30.json",
    "data_csv": "jornal-vulcao-pocos-de-caldas-monthly-2026-11-30.csv",
-   "generated_at": "2026-12-08T08:43:03.578Z",
-   "photo": "destaque-caravana-eloa-souza.jpg"
+   "generated_at": "2026-12-08T08:57:31.828Z",
+   "photo": "foto-climax-roda-alegria-pb.jpg",
+   "photos": [
+    "foto-climax-roda-alegria-pb.jpg",
+    "foto-climax-plenaria.jpg"
+   ]
   }
  ]
 }

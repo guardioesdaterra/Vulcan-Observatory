@@ -1,14 +1,14 @@
 {
  "id": "caldas-monthly-2026-12-07",
  "kind": "monthly",
- "number": 1,
+ "number": 2,
  "city": "caldas",
  "city_name": "Caldas",
  "label": "dezembro de 2026 (até 7 de dezembro)",
  "start": "2026-12-01",
  "end": "2026-12-07",
  "complete": false,
- "generated_at": "2026-12-08T08:25:57.142Z",
+ "generated_at": "2026-12-08T08:57:36.714Z",
  "data_as_of": "2026-12-07",
  "featured": null,
  "items": [
