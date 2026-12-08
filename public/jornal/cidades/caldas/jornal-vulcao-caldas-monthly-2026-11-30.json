@@ -1,0 +1,120 @@
+{
+ "id": "caldas-monthly-2026-11-30",
+ "kind": "monthly",
+ "number": 2,
+ "city": "caldas",
+ "city_name": "Caldas",
+ "label": "novembro de 2026",
+ "start": "2026-11-01",
+ "end": "2026-11-30",
+ "complete": true,
+ "generated_at": "2026-12-08T08:32:11.855Z",
+ "data_as_of": "2026-12-07",
+ "featured": null,
+ "items": [
+  {
+   "section": "noticias",
+   "date": "2026-11-29",
+   "title": "Chuva De Aproximadamente 110 MM Causa Alagamento Em Poço De Caldas – MG.",
+   "source": "soumaispop.com.br",
+   "url": "https://soumaispop.com.br/2026/11/29/chuva-de-aproximadamente-110-mm-causa-alagamento-em-poco-de-caldas-mg/",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-26",
+   "title": "Caldas, no Sul de Minas, busca evitar erros do passado com a chegada das terras-raras",
+   "source": "Diário do Comércio",
+   "url": "https://diariodocomercio.com.br/economia/caldas-sul-minas-terras-raras/",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-09",
+   "title": "CALDAS ATUALIZA O INVENTÁRIO DO PATRIMÔNIO CULTURAL E AMPLIA O REGISTRO DE SUA HISTÓRIA E IDENTIDADE",
+   "source": "Prefeitura Municipal de Caldas",
+   "url": "https://caldas.mg.gov.br/caldas-atualiza-o-inventario-do-patrimonio-cultural-e-amplia-o-registro-de-sua-historia-e-identidade/",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-07",
+   "title": "PREFEITURA DE CALDAS ABRE PROCESSO PARA COMPOSIÇÃO DO CONSELHO DE ALIMENTAÇÃO ESCOLAR (CAE)",
+   "source": "Prefeitura de Caldas",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQb04zTnYxbWJubDQ0aE9nUENEZXVwYUFWSWd0NmZWUUtHSEROMHo0aURKM092Tkd0cEFoYUZJSGlEdlktUFhGQU5tRTRpRlJoMHZZbWZ3T1BlVzVFNE1SZWVwWE5FVE56bktfcXB0UE5qXzFkaHhuVVRMUlB0TWFSdktDSmF2QVFxblo3NVkwTVhOd1N2aUdPX1lfVzIxZ21VUjV5NGN2My1HYW9KY1N4bXpxRmFCdw?oc=5",
+   "license": ""
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Barracão da Tomiko - artes e criatividade",
+   "source": "Mapa da Cultura / OpenStreetMap",
+   "url": "https://mapa.cultura.gov.br/agente/1730197/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Casa da Cultura Caldas",
+   "source": "Mapa da Cultura / OpenStreetMap",
+   "url": "https://mapa.cultura.gov.br/agente/251356/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Juliana De Almeida",
+   "source": "Mapa da Cultura / OpenStreetMap",
+   "url": "https://mapa.cultura.gov.br/agente/287789/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Rafael Melo Ferreira",
+   "source": "Mapa da Cultura / OpenStreetMap",
+   "url": "https://mapa.cultura.gov.br/agente/274016/",
+   "license": "ODbL"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Imprensa (Google News, Bing News, feeds oficiais)",
+   "collected": "2026-12-07",
+   "license": "títulos e links"
+  },
+  {
+   "name": "Câmara Municipal de Caldas",
+   "collected": "2026-12-07",
+   "license": "link",
+   "url": "https://camaracaldas.mg.gov.br/"
+  },
+  {
+   "name": "Mapa da Cultura / OpenStreetMap",
+   "collected": "2026-12-07",
+   "license": "ODbL"
+  },
+  {
+   "name": "iNaturalist",
+   "collected": "2026-12-07",
+   "license": "CC0/CC BY-NC por observador",
+   "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research"
+  },
+  {
+   "name": "Wikipédia",
+   "collected": "2026-12-07",
+   "license": "CC BY-SA 4.0",
+   "url": "https://pt.wikipedia.org/wiki/Caldas"
+  },
+  {
+   "name": "IBGE · MUNIC",
+   "collected": "2026-12-07",
+   "license": "pesquisa pública"
+  },
+  {
+   "name": "PNAB / SNIC",
+   "collected": "2026-12-05",
+   "license": "links oficiais e de imprensa"
+  }
+ ]
+}

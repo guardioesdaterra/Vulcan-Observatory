@@ -1,0 +1,515 @@
+{
+ "id": "monthly-2026-11-30",
+ "kind": "monthly",
+ "number": 2,
+ "label": "novembro de 2026",
+ "start": "2026-11-01",
+ "end": "2026-11-30",
+ "complete": true,
+ "retrospective": true,
+ "generated_at": "2026-12-08T08:32:10.748Z",
+ "featured": {
+  "slug": "encontro-estadual-climax-mg",
+  "title": "Encontro Estadual Clímax MG: cultura, comunicação e clima em Belo Horizonte",
+  "date": "2026-11-21",
+  "credit": "Cards: Minas NINJA (@minasninja), com Clímax (@climax.now)",
+  "relato": true,
+  "sources": [
+   {
+    "name": "Post da caravana 1 — Instagram @minasninja (co-criação @climax.now)",
+    "url": "https://www.instagram.com/p/Df2Z8AyGhtR/",
+    "license": "post público",
+    "collected_at": "2026-12-06"
+   },
+   {
+    "name": "Post da caravana 2 — Instagram @minasninja",
+    "url": "https://www.instagram.com/p/Df5IeyImrn9/",
+    "license": "post público",
+    "collected_at": "2026-12-06"
+   },
+   {
+    "name": "Post da caravana 3 — Instagram @minasninja",
+    "url": "https://www.instagram.com/p/Df64y_lEdZj/",
+    "license": "post público",
+    "collected_at": "2026-12-06"
+   },
+   {
+    "name": "Clímax MG chega ao fim e transforma um ano de articulações em carta-manifesto — Mídia NINJA",
+    "url": "https://midianinja.org/climax-mg-chega-ao-fim-e-transforma-um-ano-de-articulacoes-em-carta-manifesto-pela-cultura-viva-e-pela-justica-climatica/",
+    "license": "editorial",
+    "collected_at": "2026-12-06"
+   },
+   {
+    "name": "Clímax abre espaço para ouvir comunidade afetada por mineração em Poços de Caldas — Mídia NINJA",
+    "url": "https://midianinja.org/climax-abre-espaco-para-ouvir-comunidade-afetada-por-mineracao-em-pocos-de-caldas/",
+    "license": "editorial",
+    "collected_at": "2026-12-06"
+   },
+   {
+    "name": "Álbum da cobertura colaborativa (Google Fotos)",
+    "url": "https://photos.app.goo.gl/i8D47XkAsqBquKLw7",
+    "license": "álbum colaborativo",
+    "collected_at": "2026-12-08"
+   },
+   {
+    "name": "Clímax (@climax.now) · Instagram",
+    "url": "https://instagram.com/climax.now",
+    "license": "perfil público",
+    "collected_at": "2026-12-08"
+   },
+   {
+    "name": "Mídia NINJA (@midianinja) · Instagram",
+    "url": "https://instagram.com/midianinja",
+    "license": "perfil público",
+    "collected_at": "2026-12-08"
+   },
+   {
+    "name": "Minas NINJA (@minasninja) · Instagram",
+    "url": "https://instagram.com/minasninja",
+    "license": "perfil público",
+    "collected_at": "2026-12-08"
+   },
+   {
+    "name": "Casa Semifusa (@casasemifusa) · festa do Dia da Consciência Negra, 20/11 · Instagram",
+    "url": "https://instagram.com/casasemifusa",
+    "license": "perfil público",
+    "collected_at": "2026-12-08"
+   }
+  ]
+ },
+ "items": [
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Prefeitura e Honda oferecem curso gratuito de pilotagem s...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcGFRdFRmX1pjdFZXU0F5WlhqYUh5djZKLWhleWhvQTdsbHBNcXRGQ1B6S09hQ09xTllJbWVLOVZNUVZWc0xJR1FDNC1SanNqZTRnVFN5emNycU94VmZfc0NrMTZlUjVkbk1WRExJampCUkRsdm1aVENSd1RFd3FhUWlaNksyWHRnNFZTX3M4bXU1WDM5d3FtMzVBNjhxT09GY2lpU3MxV05FR1dpaGN1Nko1ZC1USXV5VV9j?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Andradas já registra mais de 650 mm de chuva desde setemb...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPaWh3V1ROTjVPZGhrbzNfXzVEV2ZnS2hxaE92UWNCaEJfSWp2QTVzNlBVZEd0U0RIQ1NrckdaRndnb0kyMmVHOXVaaTZJek83SHp4bUo5VkhCQjBib2JxNzJmYzhkN0w3TGV1T255Y1NyM3BzU3RvSXEzeUdFNF92b08tU0dCZTJXci0wZ3laRlBZT0o1V0FuQnUyN1BKR216cjNjOGJHcUI3QWp6MWtFMklQV19GOTgzNU5ZQ0F1WWpScGxZeXZZS1o3OWpWbmtLS2Jqd05RSUpxYWFsRHVXSmZLUWQ?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Poços de Caldas decreta emergência após temporal com 120 mm de chuva",
+   "source": "Jornal Panorama Minas",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOXzJ1MU9qRl9BUGlNY1drSzBLZXdMbUpPeGpZY0c1UGN6SWdBbVk4MWVoTmRqVWVQbVlfNTJtQmdEbnBjNWd1OU1COEFURjh4bG5HOWR6a1E5NE1mU0xEUkhfbmNPTjduX25QUFFwdGJsREZRdHRNeWlOREZaN2FpcWI2LTJZQkEzR29TWWZsLTdXVzNSVW9fcURtSG5fa2liZzVCTUJVbw?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Avenida Santo Antônio: Diney pede informações sobre danos em obra no Ribeirão",
+   "source": "Câmara Municipal de Poços de Caldas",
+   "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/avenida-santo-antonio-diney-pede-informacoes-sobre-danos-em-obra-no-ribeirao",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Poços de Caldas decreta emergência após chuva de 120 mm que afetou mais de 25 mil pessoas",
+   "source": "WebTV Paracatu",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQNFh1S3FmWGFxNF83WnVVSUtsQ052N3duNzUzQUpLeGl1ZkZTMTl0TF9XcnNjUEpBblRqamVvbVFyUWZBeV8xd1dTOXJONkJiYTZnVEdSZWdBY3lZME9qNS1ZajctdWx5cE9zWm9Oc05KRnVfdENkd0RkeEM3WXJoMkF0SU4wZUNNbjBKUG5xeFZpenNkZndnNExvcmgzS0FIMDd0aUQyMXEzM1FJaThRVm16ZUJJTFU1ejI3VFpXbFJiaVJrYnhPOE9OTQ?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Prefeitura Municipal de Ibitiúra de Minas",
+   "source": "Prefeitura Municipal de Ibitiúra de Minas",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNlVQeDdwOU02Y3BLZ2x6aG1fS2hLUUo3UTJ5M3QxNXdOMXE5TktGbUZKUzZ2T2N6ejd2SmhzWEZaS2tYY244SEZHMFNpcjRLT0Q0MmRtdDI0R0FVSVhDR3N2cU1nV19TZWRNZ2tjaVFhSlJRUlJsTTBLUWJqVjc5RkNRRXdCSnFBaHF3Y2FnYk5vV2hCZVRxaTlEcnRSak9Hb1FMNmo1ejczUDNOeGRzY2VMcjdvZGx5T3d0eA?oc=5",
+   "license": "",
+   "city": "Ibitiura de Minas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Prefeitura de Poços de Caldas decreta estado de emergência devido estragos da chuva",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOSDBaTWNSaFNrajlJb0h3NXB5MHVha1RvN3RxYm1VRGlWS2hhYjltTmRETzJIeS11MjdUbkpaQi1vMUwzaUNGcmI4b0oyMy1KVWFCZ1E5V3pGY2RRTXZBbXRydDYwa1lpQlJGNko3Nkp5MlpnQjd4U3R5U3JQazBWdTdfXzlKYkZiNnF6ekdiQVl6S2Y4MjFDMFJfcnhnS3RrVHNITjFTdEgxNFpFa2FRM01sS0Z0V2poTlJrX0RESFJpOXRpMi1XZHE3M3JHdHdXOS15dlc0MkZ5blY1eTVLY1laU2xhbC1CODIycEtrc1FVXzV0XzVTRVIyb1pzMGQ5U0HSAZACQVVfeXFMT3VsMklWN2VuSUI5eXF6OVQ2eldzdWxyeFN6ZkxOZ0FjczdMWmx2TVBYbFpzQWVrX0QtYmRkTUhmaUotdWlLZVdLeWxSMXJxYThqNGtWZmhwZW9pUmVKdFhzT1c5aEJyOFZpb2NrcVVLcnFaWUNLdzR0Wm94d1c4alFld3NjRl8zX2RHSklOT21LbktXUnFMY3dFZi1kTjM5U0wwX1AyamJiTFl6Sk44ekNYWWdYaUkzOC1oYzNOdDZJR2tYYUlxd0tOa3pWVHV1Yjh2VFZXaWttRUo1bXFmZzBOQlNOUFQzZERCeDZqTzVydE1nTkItUkkzMUk2V2RESXFieG5PV20tT1ppQjNpUUk?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Chuva de 110 milímetros causou vários pontos de alagamento em Poços de Caldas",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNcXhMOFZVZGlab044a2NGRW9SU0gzSE84Q20tRWlvMGxsZFdVQVFXdC1OVXg3Qk5yUUtXSHNBOTNKNWVMQnFTUmxFWlB6bnYycDNMUWhvR1pWMzhLX29DVlNzUGhqMGpNYWxOZlozS3llX2lyaUhYNjQ0WVg3ejc0Q1V2N0ZlVzRER3VYU0kwcEczQUFDUWVLLWYzYU9yRTFKeHdfekVqUU14M19ILW9UNmxwSzZIWWhOMVp0eG5nNU9wc0E2WEVXX2NwdWFodko3QnZsN1dVU0hHck5fbTRZUXZNODVDdlRiNEdwRE5YRmtDTExoajN6Y2lB0gGIAkFVX3lxTE9qLWMyek9Bb28xd2lTazhMQlZwdmVzX0VKMmxaZmtfOENjSm1XQVF4bFQxTkVMOUo1LWY1dndJOGNRaEYycGh0ODZVdFVEUjFua2pUb1R2RFdxOEFSeWttNUtONUF0Xy13T25abUtRbDJIb255NEtfU1REdE9ZcXY1RC1SRWVybk5VVG5yNU1zZU5LV1RWa0Y4NFBEYXdUck5iaUlrYTNfaUpXTnBJRlRPY1JkLTdQMXU4ZURVSEw4YVdiR011N1M2MkZFUE1oYXMza0IzUERRcm12YUkzMXU3QXp4bWlIVFVXZ3JaekkwbW9TcUlXREZoeTFvcUktZUFCZXZ0bWZpcQ?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Chuva afeta cidades do Sul de Minas; Poços de Caldas está em situação de emergência",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOTWtUOHJKUE5kY1l6S21tRVY2TE9EbHdrbkRmNHUzeU94SEhhQmxKNzN1T0NoUF9Wd2NnYXFheXVYS1g5V01IQmtXRWNlc2Z6eldKbTB5NHEzb3VEb3oxYy1ocjJIdjF5VUwzNmQ5UUk5aHh1Vm9XMndHdWtLNXpHcWZDNFk3dmxzY21hWXFuRTQ5UG5IUzNsSGxBZXlTRlNseTlnNmhMMm5ybHVxcFAxS0xSUVE5Z282LUJKcUpnaEtTOXlLYUJ3Yk5sS2o3QVBtaUHSAeABQVVfeXFMTUlXX3hpZFdzUE1vb0w5Mk45MkpOdV9hQUhla2RuQUFxekxxN0dzSHRBNnR2VjNjV0lYVkd2VU4xM05LdGMyWFZWam9STjNsNWJNZ0cxWlhrX2RFbE41NWI5eHRoLVpIZFNJNzhTUUk1bFhnbmJ5N2xUQkJJdnlRdlMzbW9CaHhZM05WcTRIRjR3cThxRzNfTllWdDNxTl9MQ2FyMmhyaVU5bDQxOEVJdXd1bm9fUDkybC1ZNXVkSE5jNk9hckJzTFhaNWlsdWlQd1RxZUk3U0JzRlhMNWpvbng?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Defesa Civil emite alerta de risco muito alto de deslizamentos para Poços",
+   "source": "Prefeitura de Poços de Caldas",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMXh2d0tVb2lXSDFiUTdUNEdNV2N2TjdXVS1POWk4aEtDME9sWkQ0X2wtZVhHWUlRR282bEFuQVZvbzZSYXJRYmstTzV6eEkzTW1WajFvWFJVUVM0ckFpMjZEMmxBZWZjWHVKQkI5R1NaWURZLWplTkV4MXYyYzc0aVVHNTVScjJZR0pFVHlRam5KMjQ1VGE5eVo1cnA3VF9wMmZVajFYdXRwTGdHTU04cnBJdWRsQQ?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Poços de Caldas decreta emergência após temporal severo",
+   "source": "Agora Litoral",
+   "url": "https://agoralitoral.com.br/2026/11/30/pocos-de-caldas-decreta-emergencia-apos-temporal-severo/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Prefeitura estrutura atuação integrada pelo Sistema de Comando de Operações e intensifica ações após chuvas em Poços de Caldas",
+   "source": "Prefeitura de Poços de Caldas",
+   "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQLXRlLUYwaUtRTk9yMXFtR3dFeGJTcS1qTmhFb2dCcHpyYlBfWUkxRUphS2tHUXNSRVJreDM4YkFUUm9kZmJGd2tKQ180Nlp5ZkZvaG00U0I2cks0VlhISEtSaExrSEZlSENSM2I1YlRRMjhvampETEIxZUF6STg0dUpXTmhzV2o5blJBR2F5Z19Ya2hCWUhlb2tzdlNmR2pKMGJFUVc1WjVFckp5cWpxdm1CbmZMbUo1RU5TNHlDY1lLaDBIWXZocVNRc1VxRjdveXJKRFRPay1LVGJPZTJXR1ByRXBUbUl6RWNuYm5DNHItUFYxQzFrVEpvRGE?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Poços de Caldas decreta emergência por 180 dias após chuva de 120 mm",
+   "source": "tmc.com.br",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNcFF2WjlsYXhzV3pmSFA5UzI3c2VBRXJaTjhNc3d5NXlmRUdpemV5SW4wLUhRVTFTTElwUmdTbXFIaUtGNnJHUllxR1FXUW83T3R5VkVFcXY1SkN1US1STXk0WWhvTGtXcTUxLUZQblNKM0FiRlkzWVd1Z0hUWkIwVmRCN2pELXlDcjNaS2w1dEsxQTJPWkVWUEJtVQ?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Poços de Caldas decreta situação de emergência após forte chuva deixar 22 pessoas desalojadas e 25 mil afetadas",
+   "source": "Terra",
+   "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPN3ZCRi1tQkQ4YVg2UVpwbWg2ZHlfekZ2aWo0SF9Cc1dFRkNUaEl4dlBTUVVlRjFvM3BOMTFENWVEaHJNVE16YW92Um9ESjJYMklxWTh2WV9rUjQ1VDgxUUdWZWVHTVE1OTdJT3phZGdrX0hDcnNaNUtYT3FUcnFFX3pHQ1NKcEFhakdwS19KazFfWHJjcFg1NjhlMnNLM0VGQjNWSXR3OVhsXzdFM3RFSTdPU082Rk13RUFhbTNkcFRNeDJhX2xRUUF4WElPWXB5R3dpZW9FU2Rtb3Z0U21XSzNreEZId0ZIV1BDai1NWVVpWWVBMEo3S3RpSmR1UUVBM05PMkd3NElJYkNqd1BDR0FvV2ZCWndjX3N6X1h1UUdZWUZRU3BPeXFZWDhBU1k?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Poços de Caldas decreta situação de emergência após temporal de sábado",
+   "source": "Agência Brasil",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQTzIwdmlqX0tyZHpaSzJnSE5DS0s4Qk1qMFE3QUI5RUU4d29NbHlVMXVhSW1iQ19WQkFzUk9vLVczLWlJMXBDVW81VGRlaE1xWjg4WUlhLUpVc1EzVDU4YVZVMEk1SWtmMFdjeWNWUnZMLW5aVk5LMVdvMVFjcHpBZW5FS3g4ZmVCdXRLS0RjMmdNWUlxN3RycV8xS01PWVZ3THNJUUhNUTlOSG84enRxUWs5aUFYcV91Nl92bUdMNklHcjdzUjhBQzRzZkk3Zw?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Poços de Caldas (MG) decreta situação de emergência após fortes chuvas",
+   "source": "CNN Brasil",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNMkpuXzhCSlJZOTRvbE1iUjVzZC1uYTdPYXBkbWNIenQxS3Y1amE4UUZxeVVqVVE5UEpMVUM3QWl0djhfanBONDZqUm1TSFUxR2RrcmxCWmllVUhNNlZzMW5kd19VU0Z6RkVYY2F3WEFfVWRZcWZwMEVZNC02V1hfcWYzajllVjNrTGtuRFZiODJPNi1EWHM5LVd0c3JCRXlhX1VVelM0cV8yeHFKWmNqaVUyUGdyWXRQeEE?oc=5",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "22 desalojados e 25 mil afetados: Poços de Caldas decreta situação de emergência após forte chuva",
+   "source": "g1 Sul de Minas",
+   "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/11/30/pocos-de-caldas-mg-situacao-de-emergencia-e-medidas-apos-fortes-chuvas.ghtml",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Vereadores de Andradas destinam à Saúde recursos acima do mínimo obrigatório",
+   "source": "Portal da Cidade - Andradas",
+   "url": "https://andradas.portaldacidade.com/noticias/saude/vereadores-de-andradas-destinam-a-saude-recursos-acima-do-minimo-obrigatorio-0538",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Situação de emergência: chuvas em Poços de Caldas afetam 25 mil pessoas e deixa 22 desabrigados",
+   "source": "O GLOBO",
+   "url": "https://oglobo.globo.com/brasil/noticia/2026/11/30/situacao-de-emergencia-chuvas-em-pocos-de-caldas-afetam-25-mil-pessoas-e-deixa-22-desabrigados.ghtml",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-30",
+   "title": "Poços de Caldas (MG) decreta emergência após temporal",
+   "source": "CartaCapital",
+   "url": "https://www.cartacapital.com.br/sociedade/pocos-de-caldas-mg-decreta-emergencia-apos-temporal/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-29",
+   "title": "Chuva provoca desabamento de casa, arrasta homem e destrói ponte em Andradas (MG)",
+   "source": "Terra Brasil Notícias",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcXNuckxmVndtdUZjZGxiQ191ZWE4TFRzTVJWaVJJWlpZaF8zNklkbGphUkFva2M4QTlKaXg5bnBrV25zZ1NBTWhIRnhYQkVDMjRNS2doUHV2clBQTnNUaVVSeFg0cDlzcS00RWhydXhzV1N0dW0tUnc2U19hZmRuOGROQkNGOE1SWi00el9QaHNWbXBsLUtGV0d2bjFLM1JrQ0pyYkxoUDM4bVNDbU1VVGdCelNpR2paMWVR?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-29",
+   "title": "Homem é levado pela enxurrada durante chuva em Andradas",
+   "source": "Estado de Minas",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTmVXcXh3d2VVdFVZamdEOFZxLW56eEhELTRiLThKTWR2MEFTeWRPWU9wRTBSTVJBR0NjRm9IcDBOZjBla2FMM0tMejZJZUtmUGt5cE1qeUZWMTlwbVRwZTItZm12YVd4em9vWXYxbVZDZV9UNHVGdFZGdkJVYzlGNGRGb0lzLWV1cUFvdEN0VEFQR0lTejNWOTdjSTg0aU81Vk5CcS1RVF_SAa4BQVVfeXFMUFBwZE5pTzk2SmdOUXdxM3lUaWNvSWpCdWVuM0hiMUwtMmdhSkpJdW1hZmhjLUlveTduaGJ1T3VNczhDc1pPV19CQ0lXLWhnUXAzNUgteS1HQjEwRXBCVDJRZjVOT0NZVHRPUUlxYzBLSUQ2ZTVTV2E2aGFLcDFJZ1k2TW81Y2tkM2FhUGVJbUtzRnFtTWF4TUJ4SGJuNW9ZTzFMUFA3Z2dvTDJJZFNR?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-29",
+   "title": "Chuva De Aproximadamente 110 MM Causa Alagamento Em Poço De Caldas – MG.",
+   "source": "soumaispop.com.br",
+   "url": "https://soumaispop.com.br/2026/11/29/chuva-de-aproximadamente-110-mm-causa-alagamento-em-poco-de-caldas-mg/",
+   "license": "",
+   "city": "Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-29",
+   "title": "Chuva causa desabamento de casa, arrasta homem em enxurrada e destrói ponte em Andradas, MG",
+   "source": "g1",
+   "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/11/29/chuva-causa-desabamento-de-casa-arrasta-homem-em-enxurrada-e-destroi-ponte-em-andradas-mg.ghtml",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-29",
+   "title": "Homem é arrastado pela enxurrada em Andradas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/andradas/2026/11/29/homem-arrastado-enxurrada-andradas/",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-27",
+   "title": "Secretaria de Agricultura",
+   "source": "Prefeitura de Águas da Prata",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRThWNUJhVmc5a2dCZ0ZuWHk2VWRyNDZ0aVZ0RlhZempiUml2VFFpdFFpMFYzbTE5SGdMZUdsVUowcXBQM0hQQzVxaHdqU204TG5ndEpkaUFOSU8xck5VOVpKSExsSzBtdEJZZk95TUkwb1pDUUltNGxMQVBQbDZSeDdkRWFlV01WTEE?oc=5",
+   "license": "",
+   "city": "Águas da Prata"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-27",
+   "title": "Águas da Prata participa da 7ª Pesquisa de Percepção do T...",
+   "source": "Prefeitura de Águas da Prata",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQaXdMZWxoRXlYd2FodDZzTW4zOENpMFg3WXo1Tmo1cnBNcDdCNWVaRFBkRHZkU2hmbDJCOXI4ekk4c0xIbHBDU25ob0xfT1pxOFliQ1NZdnJFNEFJNUxBU2E2aUl3RFRmOWhzSUI4UUhHbHl2UzNKcHJLaVVwTEd3a0E1dnEta21wLUVMQi1mbnBLY19RN2YwbEZXQzdVQ1lyaWhwMGJzbVVNb1Q2WFV1Nm02S18zaFN2V0FjVjU0a1FhSUxXb2RR?oc=5",
+   "license": "",
+   "city": "Águas da Prata"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-27",
+   "title": "Prefeitura Municipal de Águas da Prata",
+   "source": "Prefeitura de Águas da Prata",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOak1RUWtQY0RsM3FPMjFwc0dHZ1hVWExCeDdjSi1kc09NY0M4dlNvSkwwQThCbzFyU2NHSW9IZE1JM280cy1CNTExT0wyNWl1MW1LUXN0QTY3bTdlUnZlaER6OFRnWjJaRG0ySkVBN2JJZkNNNExYVkRIRnNNOUY2MW5Rdm5BRVE1Zmt6SnpJRE1FM015ZXEwTk1NLUZ6MjUyUVFUUGdURjk5cFRER2R6YjhyOGNkTkFP?oc=5",
+   "license": "",
+   "city": "Águas da Prata"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-26",
+   "title": "Prefeitura de Andradas prepara decoração natalina com o t...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOU3pENWMtaDlhSmZLMU50QXFQMjk2OGNPQWdTSDBGYmZBZDZuWVRJV0xKaWJlSXVRN0FCSnVwUFptOGFUQzktemVsd2hkOXJaMGtOMUFpZGhEYTJESnVwdFlHQ0pVeGNWN180ekNtM3RCbVhyeWdMZFpZRmJDMWpHckJ6S2ozT2xlTUNGaEhfdU1VWmh3d21BaTMybUpwaWV3TFphdzZHclJkNTZaTG8ybC1SUFFDZnN1TG5yVjZyd2tVWWV3ZklDbG8tUQ?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-26",
+   "title": "Caldas, no Sul de Minas, busca evitar erros do passado com a chegada das terras-raras",
+   "source": "Diário do Comércio",
+   "url": "https://diariodocomercio.com.br/economia/caldas-sul-minas-terras-raras/",
+   "license": "",
+   "city": "Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-25",
+   "title": "Rota Mogiana prevê contorno viário em Águas da Prata",
+   "source": "diario.dopovo",
+   "url": "https://diario.dopovo.com.br/2026/11/25/rota-mogiana-preve-contorno-viario-na-sp-342-em-aguas-da-prata/",
+   "license": "",
+   "city": "Águas da Prata"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-25",
+   "title": "Governo de SP prevê contorno viário em Águas da Prata para dar mais segurança e melhorar conexões rodoviárias na região",
+   "source": "Jornal de Uberaba",
+   "url": "https://www.jornaldeuberaba.com.br/noticia/172285/governo-de-sp-preve-contorno-viario-em-aguas-da-prata-para-dar-mais-seguranca-e-melhorar-conexoes-rodoviarias-na-regiao",
+   "license": "",
+   "city": "Águas da Prata"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-25",
+   "title": "Prefeitura de Andradas promove palestra sobre resgate e p...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1kSFJvWjk3WlBnYWEwOU1ERFdmbE03M3ZsWXhpdjdHUjc5WlZxc1ZJd0pkdzZpUlNIU09naVJuRzdvRWtaaXF5NkJ0cUhpQWxV?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-24",
+   "title": "Águas da Prata proíbe banho na Cascatinha devido ao alto nível da água",
+   "source": "Jornal do Parabrisa",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Jekp3QU9vX21OUFRWaVVMRFlIUTh3ZUVERGo4RVI4RlJzSmRZa3RXQmM3N1ZPZ0hoaTA4VzJ4Mmd1NjcyNEVwQ1liQV9Fd3hzVTVhS1NhLW1xajA?oc=5",
+   "license": "",
+   "city": "Águas da Prata"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-24",
+   "title": "Ibitiúra de Minas sediou neste mês, mais uma etapa do Circuito Mineiro de Cafeicultura",
+   "source": "ANTV",
+   "url": "https://www.tvandradas.com.br/2026/11/24/ibitiura-de-minas-sediou-neste-mes-mais-uma-etapa-do-circuito-mineiro-de-cafeicultura/",
+   "license": "",
+   "city": "Ibitiura de Minas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-21",
+   "title": "Denúncia de injúria racial termina em briga generalizada em bar de Andradas, em Minas Gerais",
+   "source": "Plox",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE85c0ZSX1ZGRHBEM2JiVTA5ZWxCTVN0MlFCOFFiTThybUp0aDUxM1RBaER5aGNoU1VHTm15NUgteGkxRjJhcjdtbktGMWxubU5oaU15Sl9qMGdIb3gyRmd1Znd5STRfOTVtY2NEaUJtRmZuRndZeFRRZzRycGc?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-19",
+   "title": "[VÍDEO] Chuva provoca alagamentos, enxurradas e deixa veículos atolados em Andradas",
+   "source": "Portal da Cidade - Andradas / MG",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMVUyM1ZxU2p0VmFPOWdKVFNOek92LUVIVllsZXRZVDBBZ3BhNXBCSy1hUzdkcmt6VUhZVE5naEtfR3daSmVMNXRpWlFfNkQ4Yjg3OVRoaHlPaHVYRmVieVFsN1pUSGllRkEzeWVUVkVnLTRMdkhHbnFrRFB4WUxydGp2S3laNndwdXVPSno4VUtxTjRfUE5xY3FpQ3lUcWFrNHdMb1BSa2k4UmVjeU1lR3VfRHpFa052TE51OXd2Y2djYkszaTJCS3lLbU1HTGZuQ1Yw?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-19",
+   "title": "PREFEITURA MUNICIPAL DE ANDRADAS, MINAS GERAIS 240510 –DIVISAO MUNICIPAL DE TRÂNSITO Edital de Notificação da Autuação da",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPQVktS3hWVi1iVFdBRVVtQzVHeWc0X01OOEtKN0JEei1NOWRnV0x6QzRwVllxWWt0WThZT0hHVUFFV09xVHZ6ZDEwaEVycFQ4QzlMZzEwWDlJb2lNLTdfY3RxOE1qX01ud2U1WXVrQkNvbFVYOTNRVjFjSDc5MC11d2xNWXVzV285TGdFaGdCb1N3LXktMXc0XzVnVkFhWVhkWTFkX1JBT1ZCREpTVnNiRXhPd1BfSklGeGdXd3dqbzZKRGllWFphMmd6YVFya1lqN1l0ZTBMOVhqcE0w?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-16",
+   "title": "Prefeitura de Andradas promove palestra sobre resgate e proteção de animais em situações de desastres",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQeFRYQTFGcTJGeXFiV0s1bnI3TjF4emNwRjlNLUtZWFZGRTFDaE51RkpSemxHRWwzLXRKVWtYSHo2QWEwYzNKeDkzNFU4RUppSi1GdmFGLVU4ZFFvZS1xS3FJQWlOSy02dEVCWHJvQkV5MlZVaTdVUXF1ZEY2VmpaTl8wYTF2ZmVOSHRjVEMzNXNNY0ZFNkRpQUE2Y0lWTnVDRWh3VVkyTHpfUFZwbi1oQkxaQUVVT2JHZHNXTC14MlJ5MzB4NDZyV1pmSUd2akxxYkVtUFJDMlZxQjRmUTJKSE50aXg5QTZYRjNxdA?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-16",
+   "title": "Recurso na Justiça impede transferência de serviços de saneamento de Andradas",
+   "source": "PocosCom",
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOR1lYcDB6ZmlqdlktYi1ZeTE1UkNBSXloY0NPNXRrNHQycktOVFBzc1hjNjY5cVlNWlVya0xLcDljTldaTjJ3bzRxUnhHY0FUVWtJbjNHaElLdjRfaW5QNHM5S2ozWllpR3U3bHIxVlluLXVEdlJsUXdDSjFsZF92ZzBfN3RxNnM4VkpDNklhTWxOem94ZmZGX2tNa1JfLW85?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-16",
+   "title": "Defesa Civil de Santa Rita de Caldas monitora áreas após granizo",
+   "source": "Jornal Panorama Minas",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQalpkZ2VqNEx1ak9TTy1YT3lMZXExZzNvNFRmNWRTQlNNeFBrM2dOQWd6Z3lWVjk2SEl3ZVVNVE5sTU9oSjlPSEVsaEJlLW43b3hBckdCaHpyNVF3YjNGRmdaZUIyek5FS2V6Nnl5MFRHM0NXMGpXLW5mSmpsZ01tQ3BqNUdpd0dUd29QQTZuNEFQMVhmN0ZoZnNHbWdSS2lhMUE?oc=5",
+   "license": "",
+   "city": "Santa Rita de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-14",
+   "title": "Copasa recorre à Justiça neste sábado, 14, e impede, por ...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNaGZmVi03NkpRaXBFeHo0VEFvMHdEbHBzc1pmUW9Yd3hsRlRkbXpmd1hITGsteFVIUTA4S3RuWHQ1am5QVGMxUjV4eE1DOFUtcnh5LTV1NzRyLWdkaXlwYVpfZjRzelNGUGgxNEtpeWxpT1JESVdqd29weWN0LUpSYzVQc3JLdm9CUmVVZ29VQWdfOUhJdFB4blpLQy1vU3RfOUwzQzBiR1FIRGpuTkpuMFBhdEdza3ItblA3LWxaaTIzTVNVY1E?oc=5",
+   "license": "",
+   "city": "Andradas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-13",
+   "title": "Legislação - Regulamenta a Lei Municipal nº 2.652, de 22 de outubro de 2026, que cria o Conselho do Plano Dire...",
+   "source": "Prefeitura de Águas da Prata",
+   "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxOZnIxNC1qSkpYM3VWdnZRX0NvRDU5cURGb1FpcGIxV24tR2JQd3BITDlDNF9jc2Z4a0hFWUdwMGJZVFlrM1hMTm4tUEVVbnlyeXVqSXp4eEVieE9OVVYzeXJaVTJoQlc1dXhLNEEyZnJPQ3ZndXBYVy0xVnhmSUlEaDlBaGhkV1JuMVJxWVBycjhXQUc3TTdySVhoajItQ1o1UEtkZUVJV2hFVGo1OENsM0NMNE50N0RYZlVPZldGR3lSQUxXbXAtRWtfMUNzV2RybHBJc2RzMXNoUzN0SGFRS014QUREWGQ1NzM1V3M5T0xmR2ZDUTVsRFZ3ajhOSDFDZVhJLTFUVTZKTFZtQms2bkdxTmpZeTJ0dHVTekJwN1RrUkV2eEI1RktTWVJEM3Jyb21ja0FuZThWN05I?oc=5",
+   "license": "",
+   "city": "Águas da Prata"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-11",
+   "title": "Trabalho preventivo mantém estradas rurais de Ibitiúra de Minas transitáveis durante período de chuvas",
+   "source": "Jornal Panorama Minas",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOOEpEeVR6NzcyZW0zUHpZRW9fOEY4bjNmZHc2VzMzOUpscWJJR0tJRF85Tzg0NjdRWnF1eF92ZUhXWTZibU9zRTVzU2VnaFdZejBibkVTZXpWVk5KMDNMeXZZYVA3bUlwVVVOU294cEdoMGQ1NHdmdXlwTTVBWng2aTN3SXk2aTZucnJiNlVIdTNSbVg3SWNsWjBpODNKdHVTRU9mcXJwUFYtM0hpbDM0UHM0SXhRclo5bW1kQ0c4a1lfMmRiWldXamdBOVk5cEswODNwdQ?oc=5",
+   "license": "",
+   "city": "Ibitiura de Minas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-09",
+   "title": "CALDAS ATUALIZA O INVENTÁRIO DO PATRIMÔNIO CULTURAL E AMPLIA O REGISTRO DE SUA HISTÓRIA E IDENTIDADE",
+   "source": "Prefeitura Municipal de Caldas",
+   "url": "https://caldas.mg.gov.br/caldas-atualiza-o-inventario-do-patrimonio-cultural-e-amplia-o-registro-de-sua-historia-e-identidade/",
+   "license": "",
+   "city": "Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-09",
+   "title": "Ventania destelha vestiários do CIC em São João da Boa Vista",
+   "source": "Jornal do Parabrisa",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1VYmctbzBCaVFxelptOWFkN0p3V292TWJPbm5pLXQ0Vi01MTNCSWt0blBTc0d6SDY5bUJ1WWRHcW02a2xzX2pFazlsSUNOTlczMEJuU1pMdHZtU2s?oc=5",
+   "license": "",
+   "city": "São João da Boa Vista"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-11-07",
+   "title": "PREFEITURA DE CALDAS ABRE PROCESSO PARA COMPOSIÇÃO DO CONSELHO DE ALIMENTAÇÃO ESCOLAR (CAE)",
+   "source": "Prefeitura de Caldas",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQb04zTnYxbWJubDQ0aE9nUENEZXVwYUFWSWd0NmZWUUtHSEROMHo0aURKM092Tkd0cEFoYUZJSGlEdlktUFhGQU5tRTRpRlJoMHZZbWZ3T1BlVzVFNE1SZWVwWE5FVE56bktfcXB0UE5qXzFkaHhuVVRMUlB0TWFSdktDSmF2QVFxblo3NVkwTVhOd1N2aUdPX1lfVzIxZ21VUjV5NGN2My1HYW9KY1N4bXpxRmFCdw?oc=5",
+   "license": "",
+   "city": "Caldas"
+  }
+ ],
+ "sources": [
+  "Imprensa regional (coletas do Observatório)",
+  "Mídia NINJA",
+  "Instagram @minasninja",
+  "Álbum colaborativo (Google Fotos)",
+  "INB (inb.gov.br)",
+  "g1 Minas",
+  "Fiocruz (Rev Bras Med Trab)",
+  "Relato do editor / comitiva"
+ ]
+}
