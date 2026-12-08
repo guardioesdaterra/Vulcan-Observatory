@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "as_of": "2026-12-07",
- "generated_at": "2026-12-07T05:35:15.883Z",
+ "generated_at": "2026-12-07T22:10:00.706Z",
  "data_stamps": {
-  "summary": "2026-12-06T16:13:36.983Z",
+  "summary": "2026-12-07T20:50:27.544Z",
   "entities": null,
   "news": null,
-  "health": "2026-12-05T20:21:10.213Z"
+  "health": "2026-12-07T20:50:30.197Z"
  },
  "metrics": {
   "processos": 2047,
@@ -19,12 +19,12 @@
   "agentes_floresta": 22,
   "areas_protegidas": 6,
   "lugares": 69,
-  "noticias": 93,
+  "noticias": 145,
   "posts": 5,
   "pnab_links": 11,
   "canais": 41,
-  "fontes_ok": 8,
-  "fontes_total": 8
+  "fontes_ok": 19,
+  "fontes_total": 23
  },
  "breakdowns": {
   "processos_por_fase": {
@@ -66,24 +66,24 @@
    "strategic_associated": 1
   },
   "noticias_por_cidade": {
+   "Andradas": 40,
    "Poços de Caldas": 40,
-   "Andradas": 20,
-   "Caldas": 14,
-   "Águas da Prata": 6,
-   "São João da Boa Vista": 5,
+   "Caldas": 36,
+   "Águas da Prata": 15,
+   "São João da Boa Vista": 6,
    "Ibitiura de Minas": 4,
    "Santa Rita de Caldas": 4
   },
   "noticias_por_tema": {
-   "clima": 55,
-   "água": 25,
-   "poder público": 20,
-   "mineração": 8,
-   "radioatividade": 5,
+   "poder público": 54,
+   "clima": 50,
+   "água": 43,
+   "radioatividade": 9,
+   "mineração": 7,
+   "ambiente": 6,
+   "ciência": 6,
    "terras raras": 5,
-   "ambiente": 2,
-   "barragens": 1,
-   "ciência": 1
+   "barragens": 1
   },
   "lugares_por_tipo": {
    "ponto_turistico": 51,
