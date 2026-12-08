@@ -193,6 +193,7 @@ async function route(req, env) {
   // ---- public places (approved only) and public contribution form ----
   if (path === '/api/places' && m === 'GET') return placesPublic(env, url);
   if (path === '/api/hero' && m === 'GET') return heroPublic(env);
+  if (path === '/api/home-rails' && m === 'GET') return homeRailsPublic(env);
   if (path === '/api/layouts' && m === 'GET') return layoutsPublic(layoutCtx(req, env, path, m, url, null));
   if (path === '/api/contribute/config' && m === 'GET') return json({ siteKey: env.TURNSTILE_SITE_KEY || '', ready: !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET && sbReady(env)) }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   if (path === '/api/contribute' && m === 'POST') return contribute(req, env);
@@ -375,6 +376,43 @@ async function adminHero(req, env, path, m, actor) {
   return err(405, 'method_not_allowed');
 }
 
+// ---- home rails (Acervo bento on the home page): order and width per rail, edited in the admin ----
+const RAIL_IDS = ['espacos', 'pontos', 'agentes'];
+const RAIL_COLS = 'id,position,span,updated_at';
+async function homeRailsPublic(env) {
+  if (!sbReady(env)) return json({ rails: [] }, 200, { 'cache-control': 'no-store' });
+  try { return json({ rails: await sbJson(env, `vulcan_home_rails?select=${RAIL_COLS}&order=position.asc.nullslast,id.asc`) || [] }, 200, { 'cache-control': 'public, max-age=60' }); } catch { return json({ rails: [] }, 200, { 'cache-control': 'no-store' }); }
+}
+async function adminHomeRails(req, env, path, m, actor) {
+  if (!sbReady(env)) return err(503, 'not_configured');
+  if (path === '/api/admin/home-rails' && m === 'GET') return json({ rails: await sbJson(env, `vulcan_home_rails?select=${RAIL_COLS},updated_by&order=position.asc.nullslast,id.asc`) || [] });
+  const mm = /^\/api\/admin\/home-rails\/([a-z0-9-]{1,40})(\/reset)?$/.exec(path);
+  if (!mm) return err(404, 'not_found');
+  const id = mm[1];
+  if (!RAIL_IDS.includes(id)) return err(400, 'bad_rail');
+  if (mm[2] && m === 'POST') {
+    const before = await sbJson(env, `vulcan_home_rails?id=eq.${esc(id)}&select=*`);
+    const r = await sb(env, `vulcan_home_rails?id=eq.${esc(id)}`, { method: 'DELETE', headers: { prefer: 'return=minimal' } });
+    if (!r.ok) return err(502, 'upstream');
+    await placeAudit(env, null, actor, 'home_rail_reset:' + id, before && before[0], null);
+    return json({ ok: true });
+  }
+  if (!mm[2] && m === 'PUT') {
+    const b = await readJson(req, 4000);
+    if (!b) return err(400, 'bad_request');
+    const pos = num(b.position);
+    if (Number.isNaN(pos)) return err(400, 'bad_position');
+    const sp = num(b.span);
+    if (Number.isNaN(sp)) return err(400, 'bad_span');
+    const row = { id, position: pos === null ? null : Math.round(pos), span: sp === null ? 6 : Math.min(6, Math.max(1, Math.round(sp))), updated_by: actor, updated_at: new Date().toISOString() };
+    const before = await sbJson(env, `vulcan_home_rails?id=eq.${esc(id)}&select=*`);
+    const out = await sbJson(env, 'vulcan_home_rails?on_conflict=id', { method: 'POST', headers: { prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([row]) });
+    await placeAudit(env, null, actor, 'home_rail_save:' + id, before && before[0], row);
+    return json({ rail: out[0] });
+  }
+  return err(405, 'method_not_allowed');
+}
+
 // Context handed to the layout routes (layouts.mjs): the helpers they need, so the module stays free of circular imports.
 function layoutCtx(req, env, path, m, url, actor) { return { req, env, path, m, url, actor, json, err, readJson, sb, sbJson, sbReady, placeAudit }; }
 
@@ -468,6 +506,7 @@ async function adminPlaces(req, env, path, m, url, actor) {
   if (path.startsWith('/api/admin/posts')) return postsAdmin({ url, req, env, path, m, actor, json, err, readJson, sbJson, sbReady, placeAudit });
   { const r = await peopleAdmin({ req, env, path, m, url, actor, json, err, readJson, sb, sbJson, sbReady }); if (r) return r; }
   if (path.startsWith('/api/admin/hero')) return adminHero(req, env, path, m, actor);
+  if (path.startsWith('/api/admin/home-rails')) return adminHomeRails(req, env, path, m, actor);
   if (path === '/api/admin/layout' || path.startsWith('/api/admin/layout/')) return layoutsAdmin(layoutCtx(req, env, path, m, url, actor));
   if (path.startsWith('/api/admin/suggestions')) return suggestAdmin({ ...layoutCtx(req, env, path, m, url, actor), mirror, patchPlace, getPlace });
   const isPlaces = path.startsWith('/api/admin/places') || path.startsWith('/api/admin/candidates') || path === '/api/admin/place-audit';
