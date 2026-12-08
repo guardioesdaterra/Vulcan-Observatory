@@ -14,8 +14,10 @@
   >
     <canvas ref="cvEl" class="vdock-cv" aria-hidden="true" />
     <svg ref="svgEl" class="vdock-svg" aria-hidden="true" />
-    <p class="vdock-tip mono" :style="{ opacity: tipOn ? 1 : 0 }" aria-hidden="true">{{ tipText }}</p>
-    <div class="vdock-veil" :style="{ opacity: hold * 0.4 }" aria-hidden="true" />
+    <Teleport to="body">
+      <p class="vdock-tip mono" :style="{ opacity: tipOn ? 1 : 0 }" aria-hidden="true">{{ tipText }}</p>
+      <div class="vdock-veil" :style="{ opacity: hold * 0.4 }" aria-hidden="true" />
+    </Teleport>
     <ul class="vdock-sr">
       <li v-for="s in SECTIONS" :key="s.l">
         <span>{{ L(s.l, s.en) }}</span>
@@ -53,7 +55,7 @@ type Sub = { to: string; l: string; en: string }
 const SECTIONS: { l: string; en: string; subs: Sub[] }[] = [
   { l: 'Início', en: 'Home', subs: [{ to: '/#manifesto', l: 'Manifesto', en: 'Manifesto' }, { to: '/#mapa-vivo', l: 'Mapa vivo', en: 'Living map' }, { to: '/#diretorio', l: 'Diretório vivo', en: 'Living directory' }] },
   { l: 'Explorar', en: 'Explore', subs: [{ to: '/explorar', l: 'Painéis', en: 'Panels' }, { to: '/pessoas', l: 'Pessoas', en: 'People' }, { to: '/boatos', l: 'Boatos e fatos', en: 'Rumors and facts' }] },
-  { l: 'Mapa', en: 'Map', subs: [{ to: '/mapa', l: 'Claims', en: 'Claims' }, { to: '/isso-me-afeta', l: 'Isso me afeta?', en: 'Does this affect me?' }, { to: '/quem-bebe', l: 'Quem bebe daqui', en: 'Who drinks from here' }] },
+  { l: 'Mapa', en: 'Map', subs: [{ to: '/mapa', l: 'Mapa', en: 'Map' }, { to: '/isso-me-afeta', l: 'Isso me afeta?', en: 'Does this affect me?' }, { to: '/quem-bebe', l: 'Quem bebe daqui', en: 'Who drinks from here' }] },
   { l: 'Água', en: 'Water', subs: [{ to: '/agua-em-numeros', l: 'Água em números', en: 'Water in numbers' }, { to: '/leitor', l: 'Leitor de estudos', en: 'Study reader' }, { to: '/fontes', l: 'Fontes', en: 'Sources' }] },
   { l: 'Cidades', en: 'Cities', subs: [{ to: '/municipio/pocos-de-caldas', l: 'Poços de Caldas', en: 'Poços de Caldas' }, { to: '/municipio/caldas', l: 'Caldas', en: 'Caldas' }, { to: '/municipio/aguas-da-prata', l: 'Águas da Prata', en: 'Águas da Prata' }] },
   { l: 'Projetos', en: 'Projects', subs: [{ to: '/projetos', l: 'Projetos', en: 'Projects' }, { to: '/oportunidades', l: 'Oportunidades', en: 'Opportunities' }, { to: '/soberania', l: 'Soberania', en: 'Sovereignty' }] },
@@ -154,7 +156,8 @@ function size() {
   svgEl.value.setAttribute('viewBox', `0 0 ${W} ${H}`)
   build()
   rect = rootEl.value.getBoundingClientRect()
-  document.documentElement.style.setProperty('--dock-h', H + 'px')
+  document.documentElement.style.setProperty('--dock-h', Math.round(Rmax * 0.5 + 20) + 'px')
+  document.documentElement.style.setProperty('--vdock-full-h', H + 'px')
 }
 
 // seção atual pela rota (hub + célula)
@@ -209,6 +212,8 @@ function down(ev: PointerEvent) {
   rootEl.value?.setPointerCapture(ev.pointerId)
   drag = true; tE = 1; rip = (performance.now() - t0) / 1e3; moved = false; sx = ev.clientX; sy = ev.clientY; upd(ev); ev.preventDefault()
   act = hit(Rc); mark(); tipOn.value = true
+  // origem da escala no ponto do toque (coordenadas da página, não da tela)
+  document.documentElement.style.setProperty('--vdock-oy', (ev.clientY + window.scrollY) + 'px')
   document.documentElement.classList.add('vdock-hold')
   try { navigator.vibrate?.(10) } catch {}
 }
@@ -218,6 +223,7 @@ function end(ok: boolean) {
   if (ok) { if (moved) act = hit(Rc); go(act) }
   drag = false; tE = 0; act = -1; mark(); tipOn.value = false
   document.documentElement.classList.remove('vdock-hold')
+  document.documentElement.style.removeProperty('--vdock-oy')
 }
 function up() { end(true) }
 function cancel() { end(false) }
@@ -275,7 +281,7 @@ function frame(now: number) {
   const k1 = 1 - Math.exp(-dt * 16), k2 = 1 - Math.exp(-dt * 10)
   e += (tE - e) * k1; ps += ((drag ? 1 : 0) - ps) * k2
   hold.value = reduced ? (drag ? 1 : 0) : e
-  const R = Rc = Rmax * (0.6 + 0.4 * e)
+  const R = Rc = Rmax * (0.5 + 0.5 * e)
   if (drag && moved) { const a = hit(R); if (a !== act) { act = a; mark() } }
   const cen = (k: number) => { const a = PI + (((k / 3) | 0) + 0.5) * PI / 8, r = R * prof(a) * (0.3 + 0.7 * ((k % 3) + 0.5) / 3); return { x: r * Math.cos(a), y: -r * Math.sin(a) } }
   const tp = drag ? T : { x: 0, y: R * 0.55 }, ta = cen(act >= 0 ? act : Math.max(cur, 0))
@@ -298,7 +304,7 @@ onMounted(() => {
   size()
   syncCur()
   document.documentElement.classList.add('has-dock')
-  if (reduced) { e = 0; Rc = Rmax * 0.6; drawGl(0, Rmax * 0.6); if (gg) gg.setAttribute('transform', `translate(${cx} ${cy}) scale(0.6)`) }
+  if (reduced) { e = 0; Rc = Rmax * 0.5; drawGl(0, Rmax * 0.5); if (gg) gg.setAttribute('transform', `translate(${cx} ${cy}) scale(0.5)`) }
   else { last = performance.now(); raf = requestAnimationFrame(frame) }
   addEventListener('resize', size)
   document.addEventListener('visibilitychange', onVis)
@@ -311,6 +317,7 @@ onBeforeUnmount(() => {
   document.documentElement.classList.remove('has-dock')
   document.documentElement.classList.remove('vdock-hold')
   document.documentElement.style.removeProperty('--dock-h')
+  document.documentElement.style.removeProperty('--vdock-full-h')
 })
 </script>
 
@@ -324,12 +331,14 @@ onBeforeUnmount(() => {
 .vdock-c.a { fill:rgba(255,194,74,.4); stroke:#ffc24a }
 .vdock-hub { fill:#000; stroke:#ff4b1f; vector-effect:non-scaling-stroke }
 .vdock-ic { fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
-.vdock-tip { position:fixed; left:50%; bottom:calc(100% + 10px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:91; margin:0; padding:8px 14px; background:#000; color:#ffc24a; font:700 15px ui-monospace, Menlo, monospace; white-space:nowrap; border:2px solid #fff; box-shadow:3px 3px 0 #ff4b1f; pointer-events:none; transition:opacity .15s }
-.vdock-veil { position:fixed; inset:0; z-index:-1; background:#000; pointer-events:none }
+.vdock-tip { position:fixed; left:50%; bottom:calc(var(--vdock-full-h, 160px) + 10px + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); z-index:91; margin:0; padding:8px 14px; background:#000; color:#ffc24a; font:700 15px ui-monospace, Menlo, monospace; white-space:nowrap; border:2px solid #fff; box-shadow:3px 3px 0 #ff4b1f; pointer-events:none; transition:opacity .15s }
+.vdock-veil { position:fixed; inset:0; z-index:89; background:#000; pointer-events:none }
 .vdock-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0; padding:0; list-style:none }
 .vdock-sr ul { list-style:none }
-html.vdock-hold .page-wrap { transform:scale(.9); transform-origin:50% 60% }
+html.vdock-hold .page-wrap { transform:scale(.9); transform-origin:50% var(--vdock-oy, 60vh) }
 .page-wrap { transition:transform .35s ease }
 html.menu-open .vdock, html.cm-lock .vdock { display:none }
+/* com o dock vulcão em repouso, o cartão de destaques da home sobe para não ficar embaixo do vulcão */
+@media (max-width: 800px) { html.has-dock .hs-card { bottom: calc(clamp(1.5rem, 4vw, 3rem) + var(--dock-h, 0px)) } }
 @media (prefers-reduced-motion: reduce) { .page-wrap { transition:none } html.vdock-hold .page-wrap { transform:none } }
 </style>
