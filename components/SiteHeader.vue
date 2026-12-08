@@ -52,7 +52,9 @@ const fit = () => {
   const links = [...h.querySelectorAll('.vh-nav a')] as HTMLElement[]
   if (bar && logo && tools && links.length) {
     const cs = getComputedStyle(bar), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 16
-    const nav = links.reduce((a, e) => a + e.offsetWidth, 0) + 3.2 * (links.length - 1)
+    const navEl = h.querySelector('.vh-nav') as HTMLElement | null
+    const ngap = (navEl ? parseFloat(getComputedStyle(navEl).columnGap) : 0) || 0
+    const nav = links.reduce((a, e) => a + e.offsetWidth, 0) + ngap * (links.length - 1)
     const need = logo.offsetWidth + nav + tools.scrollWidth + pad + gap * 2 + 24
     compact.value = need > bar.clientWidth
   }
