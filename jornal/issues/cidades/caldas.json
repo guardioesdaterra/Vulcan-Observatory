@@ -13,7 +13,7 @@
    "end": "2026-12-08",
    "complete": false,
    "data_as_of": "2026-12-07",
-   "pages": 3,
+   "pages": 4,
    "headline": {
     "noticias": 35,
     "noticias_periodo": 4,
@@ -21,11 +21,11 @@
     "cultura": 4
    },
    "file": "jornal-vulcao-caldas-monthly-2026-12-08.pdf",
-   "bytes": 574176,
+   "bytes": 765989,
    "html": "jornal-vulcao-caldas-monthly-2026-12-08.html",
    "data_json": "jornal-vulcao-caldas-monthly-2026-12-08.json",
    "data_csv": "jornal-vulcao-caldas-monthly-2026-12-08.csv",
-   "generated_at": "2026-12-08T11:44:16.389Z"
+   "generated_at": "2026-12-08T16:40:54.607Z"
   },
   {
    "id": "caldas-weekly-2026-12-08",
