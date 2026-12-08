@@ -8,18 +8,10 @@
  "start": "2026-12-01",
  "end": "2026-12-08",
  "complete": false,
- "generated_at": "2026-12-08T11:44:18.343Z",
+ "generated_at": "2026-12-08T16:40:57.109Z",
  "data_as_of": "2026-12-07",
  "featured": null,
  "items": [
-  {
-   "section": "noticias",
-   "date": "2026-12-01",
-   "title": "Notícia - Prefeitura concentra esforços nos pontos mais críticos e já recupera acessos na zona rural",
-   "source": "Prefeitura de Andradas",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNG5YZFN6SDNoZVZaYVgxQTlCYkh6M2Q0YjZGN0E1aGhUYm5kLXhfTkZJbGJSRjZoejcwRU1NMFpaMUdyQURuMmg1YWh2QnF4ZnJOYmVYT1pFZkh0MGlXampGWWdDNjBlSXlJZ2Y3bERHeW9XR2pKeTYyTllmWVpLWEdtdU53aUg2dkxvcHUtQ0hvcjhIWlhhWTJQbXRBLUhmdGUzclpYblBjVEpMYk5mdUdPWEZna0trNkRHc2RNTUxuQkx2OTl4TVkxdmhkeFJu?oc=5",
-   "license": ""
-  },
   {
    "section": "noticias",
    "date": "2026-12-01",
@@ -30,10 +22,10 @@
   },
   {
    "section": "noticias",
-   "date": "2026-12-02",
-   "title": "Prefeitura realiza Dia D de combate à dengue na Gramínea",
+   "date": "2026-12-01",
+   "title": "Notícia - Prefeitura concentra esforços nos pontos mais críticos e já recupera acessos na zona rural",
    "source": "Prefeitura de Andradas",
-   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0yNU1wLVpQWXAtaEZOYWZzdW9LYnk5NXJFRlByYlRmdEx5Vm1QeXhtQm1QOUplRXFuQVViXzBFcXM1SWFXLU9zWmxrdkE3N1Zq?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNNG5YZFN6SDNoZVZaYVgxQTlCYkh6M2Q0YjZGN0E1aGhUYm5kLXhfTkZJbGJSRjZoejcwRU1NMFpaMUdyQURuMmg1YWh2QnF4ZnJOYmVYT1pFZkh0MGlXampGWWdDNjBlSXlJZ2Y3bERHeW9XR2pKeTYyTllmWVpLWEdtdU53aUg2dkxvcHUtQ0hvcjhIWlhhWTJQbXRBLUhmdGUzclpYblBjVEpMYk5mdUdPWEZna0trNkRHc2RNTUxuQkx2OTl4TVkxdmhkeFJu?oc=5",
    "license": ""
   },
   {
@@ -46,10 +38,18 @@
   },
   {
    "section": "noticias",
-   "date": "2026-12-04",
-   "title": "Prefeiturade Andradas",
+   "date": "2026-12-02",
+   "title": "Prefeitura realiza Dia D de combate à dengue na Gramínea",
    "source": "Prefeitura de Andradas",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWEZCdXhnSnlzM2c0TW0zTDZQb3FHVlBJQ2IxakI0NGJCWjg5Rm03QV9YVXUzU3ZKMWV2ZXZzOVJLTEhZVDFuVUhhQ1lxQ19PVzhmUlNVZGUwYWQ0SDdQTWxIZU9RTnJoR0QydWg0T2lXSk5GMndPWkIxOXM3MU9oOUxhV282dXJyT1Z6eldsVENMM051aHRFOU5QSGxPaTQ5eE14SmpTZ3VZUG9xLXc?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE0yNU1wLVpQWXAtaEZOYWZzdW9LYnk5NXJFRlByYlRmdEx5Vm1QeXhtQm1QOUplRXFuQVViXzBFcXM1SWFXLU9zWmxrdkE3N1Zq?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-03",
+   "title": "Festa do Vinho de Andradas recebe reconhecimento de relevância cultural em Minas Gerais",
+   "source": "Portal da Cidade - Andradas",
+   "url": "https://andradas.portaldacidade.com/noticias/cidade/festa-do-vinho-de-andradas-recebe-reconhecimento-de-relevancia-cultural-em-minas-gerais-0200",
    "license": ""
   },
   {
@@ -61,123 +61,131 @@
    "license": ""
   },
   {
-   "section": "camara",
+   "section": "noticias",
    "date": "2026-12-04",
-   "title": "Ofícios do Executivo nº 610 de 2026",
-   "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17592",
+   "title": "Prefeiturade Andradas",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQWEZCdXhnSnlzM2c0TW0zTDZQb3FHVlBJQ2IxakI0NGJCWjg5Rm03QV9YVXUzU3ZKMWV2ZXZzOVJLTEhZVDFuVUhhQ1lxQ19PVzhmUlNVZGUwYWQ0SDdQTWxIZU9RTnJoR0QydWg0T2lXSk5GMndPWkIxOXM3MU9oOUxhV282dXJyT1Z6eldsVENMM051aHRFOU5QSGxPaTQ5eE14SmpTZ3VZUG9xLXc?oc=5",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-04",
-   "title": "Anexos de Projetos nº 74 de 2026",
+   "date": "2026-12-07",
+   "title": "Projeto de Resolução nº 7 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17591",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17608",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-04",
-   "title": "Arquivos do Executivo nº 122 de 2026",
+   "date": "2026-12-07",
+   "title": "Moção nº 39 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17587",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17602",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-04",
-   "title": "Ofícios do Executivo nº 609 de 2026",
+   "date": "2026-12-07",
+   "title": "Requerimento nº 153 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17588",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17599",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-04",
-   "title": "Projeto de Lei Ordinária pelo Executivo nº 103 de 2026",
+   "date": "2026-12-07",
+   "title": "Indicação nº 215 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17589",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17593",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-04",
-   "title": "Arquivos do Executivo nº 123 de 2026",
+   "date": "2026-12-07",
+   "title": "Requerimento nº 154 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17590",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17606",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-04",
-   "title": "Projeto de Lei Ordinária pelo Executivo nº 102 de 2026",
+   "date": "2026-12-07",
+   "title": "Indicação nº 219 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17586",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17604",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-03",
-   "title": "Projeto de Lei Ordinária pelo Legislativo nº 25 de 2026",
+   "date": "2026-12-07",
+   "title": "Moção nº 36 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17585",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17595",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-03",
-   "title": "Ofícios do Executivo nº 607 de 2026",
+   "date": "2026-12-07",
+   "title": "Indicação nº 217 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17583",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17600",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-03",
-   "title": "Ofícios do Executivo nº 606 de 2026",
+   "date": "2026-12-07",
+   "title": "Requerimento nº 152 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17582",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17594",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-03",
-   "title": "Ofícios do Executivo nº 605 de 2026",
+   "date": "2026-12-07",
+   "title": "Moção nº 37 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17581",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17596",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-03",
-   "title": "Ofícios do Executivo nº 608 de 2026",
+   "date": "2026-12-07",
+   "title": "Moção nº 38 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17584",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17597",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-03",
-   "title": "Ofícios do Executivo nº 604 de 2026",
+   "date": "2026-12-07",
+   "title": "Indicação nº 220 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17580",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17605",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-02",
-   "title": "Ofícios do Executivo nº 603 de 2026",
+   "date": "2026-12-07",
+   "title": "Moção nº 40 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17577",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17603",
    "license": ""
   },
   {
    "section": "camara",
-   "date": "2026-12-02",
-   "title": "Matérias Recebidas nº 126 de 2026",
+   "date": "2026-12-07",
+   "title": "Projeto de Lei Ordinária pelo Legislativo nº 26 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17578",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17607",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-07",
+   "title": "Indicação nº 218 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17601",
    "license": ""
   },
   {
