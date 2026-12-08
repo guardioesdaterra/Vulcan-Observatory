@@ -4,7 +4,7 @@
     <section class="hero">
       <HeroSlider :slides="slides" />
       <div class="hero-in">
-        <p class="mono hero-meta"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>21°47′S 46°33′O · {{ t(`ALT. 1300 M`) }}</span></p>
+        <p class="mono hero-meta"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>{{ t(`21°47′S 46°33′O`) }} · {{ t(`ALT. 1300 M`) }}</span></p>
         <h1 class="display hero-h">{{ t(`Observatório do Vulcão`) }}</h1>
         <p class="hero-p">{{ t(`Uma caldera, sete cidades e a água que sai dela.`) }}<span class="hero-p2"> {{ t(`Evidência pública para defender`) }} <VoRotatingText :words="[t(`as nascentes`), t(`a água`), t(`o território`)]" suffix="." /></span></p>
         <div class="fs-row fs-hero"><FaunaSil id="lobo" big /></div>

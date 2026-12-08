@@ -38,6 +38,7 @@ export const EN: Record<string, string> = {
  "Clipe indisponível no momento.": "Clip unavailable right now.",
  "PLANALTO VULCÂNICO": "VOLCANIC PLATEAU",
  "ALT. 1300 M": "ALT. 1300 M",
+ "21°47′S 46°33′O": "21°47′S 46°33′W",
  "Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista e Ibitiúra de Minas. Uma caldera, sete cidades e a água que sai dela.": "Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista and Ibitiúra de Minas. One caldera, seven cities and the water that comes out of it.",
  "Ver o diretório": "See the directory",
  "Role": "Scroll",
