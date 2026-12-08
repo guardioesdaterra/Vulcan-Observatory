@@ -69,6 +69,6 @@ table.t { width: 100%; border-collapse: collapse; font-size: 9.5px }
 table.t th { text-align: left; font: 700 7.5px/1 'Inter Tight Variable'; letter-spacing: .13em; text-transform: uppercase; padding: 4px 4px 5px; border-bottom: 2px solid #0e0e0c }
 table.t td { padding: 3.5px 4px; border-bottom: 1px solid rgba(14,14,12,.22); vertical-align: top }
 a { color: inherit; text-decoration: none }
-.rule { height: 3px; background: #0e0e0c; margin: 6px 0 } .rule.thin { height: 1px }
+.rule { height: 4px; background: #0e0e0c; margin: 6px 0; border-radius: 4px } .rule.thin { height: 1.5px; border-radius: 2px }
 .folio { position: absolute; bottom: 16px; left: 28px; right: 28px; display: flex; justify-content: space-between; font: 700 8px/1 'Inter Tight Variable'; letter-spacing: .14em; text-transform: uppercase; z-index: 60 }
 `

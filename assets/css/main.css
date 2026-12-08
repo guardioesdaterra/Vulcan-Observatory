@@ -62,7 +62,7 @@ table.velvet { width:100%; border-collapse:collapse }
 table.velvet th { font:500 0.8125rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--mut); padding:18px 12px; text-align:left }
 table.velvet td { padding:20px 12px; border-top:1px solid var(--hair) }
 table.velvet tbody tr:hover td { background:color-mix(in srgb,var(--acc) 7%,transparent) }
-.divider-pixel { height:1px; margin:clamp(2rem,5vw,4rem) 0; background:var(--hair) }
+.divider-pixel { height:14px; margin:clamp(2rem,5vw,4rem) 0; background:var(--hair); -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='14' viewBox='0 0 96 14'><path d='M0 7C16 1.5 32 1.5 48 7S80 12.5 96 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/></svg>") repeat-x center/96px 14px; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='14' viewBox='0 0 96 14'><path d='M0 7C16 1.5 32 1.5 48 7S80 12.5 96 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/></svg>") repeat-x center/96px 14px }
 
 /* Background-video veil: beige in light mode, black in dark mode and in always-dark sections */
 .bgv-scrim { position:absolute; inset:0; background:linear-gradient(rgba(239,234,226,.88), rgba(239,234,226,.8) 50%, rgba(239,234,226,.9)) }

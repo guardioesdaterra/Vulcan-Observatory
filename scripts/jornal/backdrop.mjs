@@ -17,14 +17,14 @@ function ringsMandala(cx, cy, R, n, stroke, op, sw = 1.1) {
   return d + `<path d="${rays}" stroke="${stroke}" stroke-opacity="${op * .8}" stroke-width=".7" fill="none"/>`
 }
 
-// faixa geométrica: losangos/triângulos alternados
+// faixa orgânica: ondas arredondadas alternadas (divider integrado, sem corte reto)
 function zigzag(y, h, w, c1, c2, step = 26) {
-  let a = '', b = ''
-  for (let x = -step; x < W + step; x += step) {
-    a += `M${f(x)} ${f(y + h)}L${f(x + step / 2)} ${f(y)}L${f(x + step)} ${f(y + h)}Z`
-    b += `M${f(x + step / 2)} ${f(y + h)}L${f(x + step)} ${f(y)}L${f(x + step * 1.5)} ${f(y + h)}Z`
-  }
-  return `<path d="${a}" fill="${c1}"/><path d="${b}" fill="${c2}"/>`
+  const wave = (dy, ph) => { let d = `M-20 ${f(y + dy)}`; for (let x = -20; x < w + 40; x += step) d += `Q${f(x + step / 2)} ${f(y + dy + (ph ? -h : h) * .9)} ${f(x + step)} ${f(y + dy)}`; return d }
+  return `<path d="${wave(0, 0)}L${w + 20} ${f(y + h + 14)}L-20 ${f(y + h + 14)}Z" fill="${c1}"/><path d="${wave(h * .55, 1)}L${w + 20} ${f(y + h + 14)}L-20 ${f(y + h + 14)}Z" fill="${c2}"/>`
+}
+// barra de rodapé com topo curvo (entra no cenário em vez de cortar)
+function footBar(c) {
+  return `<path d="M0 ${H}L0 ${H - 15}Q${W / 2} ${H - 26} ${W} ${H - 15}L${W} ${H}Z" fill="${c}"/>`
 }
 
 export function darkSky(seed) {
@@ -46,7 +46,7 @@ export function darkSky(seed) {
   <path d="${con}" stroke="${YEL}" stroke-width=".9" stroke-opacity=".7" fill="none" stroke-dasharray="3 4"/>
   <path d="${big}" fill="#efeae2"/>
   ${zigzag(H - 70, 52, W, ORG, '#161224')}
-  <rect y="${H - 18}" width="${W}" height="18" fill="${YEL}"/>
+  ${footBar(YEL)}
 </svg>`
 }
 
@@ -90,13 +90,15 @@ export function dayFields(seed) {
   ${hills}
   <path d="${leaf}" fill="${INK}" opacity=".9"/>
   ${wave}
-  <rect y="${H - 18}" width="${W}" height="18" fill="${ORG}"/>
+  ${footBar(ORG)}
 </svg>`
 }
 
 // aplica o fundo a cada página: índices pares escuros, ímpares claros (metade e metade)
 export function decorate(pages, seed = 1) {
   return pages.map((p, i) => {
+    // página de cartaz (.post): sem cenário vetorial, só o grão por cima do preto
+    if (p.startsWith('<section class="page post">')) return p.replace('<section class="page post">', '<section class="page post"><div class="bd"></div>')
     const dark = i % 2 === 0
     const svg = dark ? darkSky(seed * 31 + i) : dayFields(seed * 31 + i)
     return p.replace('<section class="page">', `<section class="page ${dark ? 'dk' : 'lt'}"><div class="bd">${svg}</div>`)
@@ -104,7 +106,13 @@ export function decorate(pages, seed = 1) {
 }
 
 export const BACKDROP_CSS = (grain) => `
+@media screen {
+  body { padding: 22px 0 }
+  .page { border-radius: 18px; margin: 0 auto 26px; box-shadow: 0 10px 34px rgba(14,14,12,.28) }
+}
 @media screen and (max-width: 820px) {
+  body { padding: 10px 0 }
+  .page { border-radius: 12px; margin-bottom: 16px }
   html, body { overflow-x: hidden }
   .page { transform: scale(calc(100vw / 794px)); transform-origin: top left; margin-bottom: calc((100vw - 794px) * 1.41436); margin-right: calc(100vw - 794px) }
 }

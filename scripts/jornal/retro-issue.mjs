@@ -10,6 +10,7 @@ import { createRequire } from 'node:module'
 import { readJson, fmt, assertClean } from './lib.mjs'
 import { scrap, CSS, grainPng } from './collage.mjs'
 import { decorate, BACKDROP_CSS } from './backdrop.mjs'
+import { duo, vside, ptag, POSTER_CSS } from './poster.mjs'
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d }
 const flag = (n) => process.argv.includes('--' + n)
@@ -51,63 +52,102 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data' }) {
   const fp = fx && posts.find((p) => p.slug === fx.slug)
   const coverRel = fp && (fp.cover || '').replace(/^\//, '')
   const coverAbs = coverRel && existsSync(join(resolve(dataDir, '..'), coverRel)) ? join(resolve(dataDir, '..'), coverRel) : null
+  // fotos do encontro (enviadas pela cobertura): token -> arquivo do repositório
+  const FOTOS = []
+  const addFoto = (token, rel) => { const abs = join(resolve(dataDir, '..'), rel); if (existsSync(abs)) { FOTOS.push({ token, path: abs, name: rel.split('/').pop() }); return true } return false }
+  const CRED = 'Fotos: Minas Ninja (Cobertura Colaborativa)'
+  const hasCapa = addFoto('@@P1@@', 'media/climax/climax-plenaria-pb.jpg')
+  if (coverAbs) FOTOS.push({ token: '@@P5@@', path: coverAbs, name: coverRel.split('/').pop() })
+  const hasSplash = addFoto('@@P2@@', 'media/climax/climax-grupo-tela-pb.jpg')
+  addFoto('@@P3@@', 'media/climax/climax-roda-alegria.jpg')
+  addFoto('@@P4@@', 'media/climax/climax-territorios-vivos.jpg')
 
   const snap = readJson(root, 'snapshots/2026-12-07.json', null)
   const snapNote = snap && snap.metrics ? `O Observatório começou a série diária de processos da ANM em 05/12/2026: por isso esta edição retroativa não traz variações de novembro. Em 07/12/2026 a região tinha ${fmt(snap.metrics.processos)} processos minerários ativos, ${fmt(snap.metrics.terras_raras)} associados a terras raras e ${fmt(snap.metrics.noticias)} notícias no site.` : ''
 
   const pages = []
-  const tot = 6
+  const tot = 8
+  const ACC0 = '#37b06c', ACC1 = '#ff4b1f'
   const folio = (n, sec) => `<div class="folio"><span>Jornal do Vulcão · ${esc(label)} · Planalto Alcalino, MG</span><span>${esc(sec)}</span><span>${n}/${tot}</span></div>`
 
-  // ====== CAPA ======
-  pages.push(`<section class="page">
-    <div class="abs" style="left:0;top:0;right:0;height:34px;background:#0e0e0c;color:#efeae2;display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:5"><span class="lbl">Edição mensal nº ${number} · retrospectiva</span><span class="lbl">${esc(label).toUpperCase()}</span><span class="lbl">PLANALTO ALCALINO · MG</span></div>
-    <div class="abs" style="left:-6px;top:96px;width:830px;height:250px;background:#ff4b1f;transform:rotate(-1.8deg);box-shadow:0 8px 0 #0e0e0c"></div>
-    <div class="abs anton" style="left:26px;top:70px;font-size:30px;letter-spacing:.18em;color:#efeae2;z-index:4">JORNAL DO</div>
-    <div class="abs anton" style="left:20px;top:112px;font-size:118px;line-height:.95;color:#0e0e0c;z-index:3;transform:rotate(-1.8deg)">NOVEMBRO<br>2026</div>
-    <div class="abs ital" style="left:30px;top:380px;font-size:23px;width:470px;line-height:1.1;z-index:4;color:#efeae2">O mês que a região viveu: imprensa das sete cidades, o encontro Clímax MG em Belo Horizonte e o relato da comitiva, cada item com fonte e data.</div>
-    <div class="abs" style="left:34px;top:520px;width:724px;z-index:6">${scrap(`<div class="lbl" style="margin-bottom:8px">O mês em números</div><div style="display:flex;flex-wrap:wrap;gap:18px 34px"><div><div class="anton" style="font-size:64px;line-height:.95">${fmt(news.length)}</div><div class="lbl" style="margin-top:3px;max-width:180px">notícias de novembro, com fonte e data</div></div><div><div class="anton" style="font-size:64px;line-height:.95">${cities.length}</div><div class="lbl" style="margin-top:3px;max-width:180px">cidades com notícia no mês</div></div><div><div class="anton" style="font-size:64px;line-height:.95">3</div><div class="lbl" style="margin-top:3px;max-width:180px">dias de encontro Clímax MG (19 a 21/11)</div></div><div><div class="anton" style="font-size:64px;line-height:.95">57+</div><div class="lbl" style="margin-top:3px;max-width:180px">lideranças de 12 territórios mineiros (Mídia NINJA)</div></div></div>`, { seed: 21, rot: -1.2, bg: '#f6f2ea', tape: 2, pad: 18, shadow: 7 })}</div>
-    <div class="abs" style="left:34px;top:830px;width:352px;z-index:7">${scrap(`<div class="lbl" style="margin-bottom:5px">Nesta edição</div><div class="serif" style="font-size:16px;line-height:1.25">2 e 3 · O mês em notícias<br>4 · Destaque: Encontro Estadual Clímax MG<br>5 · A comitiva no encontro<br>6 · Fontes e expediente</div>`, { seed: 55, rot: 1.4, bg: '#ffd23f', tape: 1, pad: 12, shadow: 5 })}</div>
-    <div class="abs" style="left:466px;top:846px;width:292px;z-index:7"><div class="stamp acc" style="font-size:22px;transform:rotate(5deg)">Dados abertos<br>com fonte</div><div class="lbl" style="margin-top:12px;line-height:1.5;color:#efeae2">Retrospectiva de novembro, fechada com as fontes públicas coletadas pelo Observatório.</div></div>
+  // ====== CAPA (cartaz) ======
+  pages.push(`<section class="page post">
+    <div class="abs" style="left:12px;top:10px;right:12px;height:36px;background:#000;border-radius:14px;color:#efeae2;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:5"><span class="lbl">Edição mensal nº ${number} · retrospectiva</span><span class="lbl">${esc(label).toUpperCase()}</span><span class="lbl">PLANALTO ALCALINO · MG</span></div>
+    ${vside('Retrospectiva · Planalto Alcalino · Minas Gerais', 'left:16px;top:64px;bottom:120px')}
+    <div class="abs" style="right:56px;top:56px;z-index:6">${ptag('Retrospectiva', ACC0)}</div>
+    <div class="abs lbl" style="left:60px;top:64px;letter-spacing:.3em;color:#efeae2;z-index:6">JORNAL DO VULCÃO</div>
+    <div class="abs mega" style="left:54px;top:100px;font-size:146px;color:${ACC0};z-index:6">NOVEMBRO</div>
+    <div class="abs mega" style="left:54px;top:232px;font-size:146px;color:#efeae2;z-index:6">2026</div>
+    <div class="abs serif" style="left:60px;top:400px;width:500px;font-size:21px;line-height:1.15;color:#efeae2;z-index:6">O mês que a região viveu: imprensa das sete cidades, o encontro Clímax MG em Belo Horizonte e o relato da comitiva, cada item com fonte e data.</div>
+    <div class="abs pnum" style="left:60px;top:516px;display:flex;gap:30px;z-index:6">
+      <div><div class="anton" style="font-size:52px;color:${ACC0}">${fmt(news.length)}</div><div class="lbl" style="color:#b9b3a6">notícias de novembro, com fonte e data</div></div>
+      <div><div class="anton" style="font-size:52px;color:#efeae2">${cities.length}</div><div class="lbl" style="color:#b9b3a6">cidades com notícia no mês</div></div>
+      <div><div class="anton" style="font-size:52px;color:#efeae2">3</div><div class="lbl" style="color:#b9b3a6">dias de encontro Clímax MG (19 a 21/11)</div></div>
+    </div>
+    <div class="abs serif" style="right:52px;top:516px;width:172px;font-size:14.5px;line-height:1.35;color:#efeae2;z-index:6">2–3 · O mês em notícias<br>4 · Destaque: Clímax MG<br>5 · O destaque em texto<br>6 · A comitiva<br>7 · O contexto<br>8 · Fontes e expediente</div>
+    ${hasCapa ? duo('@@P1@@', ACC0, 'left:0;right:0;top:690px;bottom:76px', true) : ''}
+    <div class="abs pcap" style="left:60px;right:60px;bottom:46px;z-index:7">Plenária do Encontro Estadual Clímax MG · ${CRED}</div>
     ${folio(1, 'Capa')}
   </section>`)
 
   // ====== NOTÍCIAS DO MÊS (2 páginas) ======
   const rows = (xs) => xs.map((e) => `<tr><td style="white-space:nowrap">${dBR(String(e.published_at).slice(0, 10)).slice(0, 5)}</td><td><a href="${esc(e.url)}"><b>${esc(e.title || e.name)}</b></a></td><td>${esc((e.source && e.source.name) || '')}</td><td>${esc(e.city || '')}</td></tr>`).join('')
-  const chunks = [news.slice(0, 24), news.slice(24)]
+  const chunks = [news.slice(0, 21), news.slice(21)]
   chunks.forEach((ck, i) => {
     pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(label)} · retrospectiva</div><div class="anton" style="font-size:44px">O MÊS EM NOTÍCIAS${chunks.length > 1 ? ` (${i + 1}/2)` : ''}</div>`, { seed: 101 + i, rot: i ? 1.1 : -1.1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
-    <div class="abs" style="left:28px;top:150px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Imprensa das sete cidades · ${fmt(news.length)} no mês</div><table class="t" style="font-size:10px"><tr><th>Data</th><th>Manchete</th><th>Veículo</th><th>Cidade</th></tr>${rows(ck)}</table><div class="cap">Fonte: Google News, Bing News e feeds oficiais · coletado pelo Observatório até 07/12/2026. Só título, veículo e link; a matéria completa está no veículo.</div>`, { seed: 202 + i, rot: i ? .4 : -.3, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>
+    ${vside('Imprensa das sete cidades · ' + esc(label), 'right:10px;top:70px;bottom:110px;opacity:.85')}
+    <div class="abs" style="left:28px;top:150px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Imprensa das sete cidades · ${fmt(news.length)} no mês</div><table class="t" style="font-size:11px"><tr><th>Data</th><th>Manchete</th><th>Veículo</th><th>Cidade</th></tr>${rows(ck)}</table><div class="cap">Fonte: Google News, Bing News e feeds oficiais · coletado pelo Observatório até 07/12/2026. Só título, veículo e link; a matéria completa está no veículo.</div>`, { seed: 202 + i, rot: i ? .4 : -.3, bg: '#f6f2ea', pad: 14, shadow: 5 })}</div>
     ${folio(2 + i, 'O mês em notícias')}</section>`)
   })
 
-  // ====== DESTAQUE: CLÍMAX MG ======
-  const paras = fp ? String(fp.body_pt || '').split(/\n\n+/).map((x) => `<p style="margin:0 0 8px">${esc(x)}</p>`).join('') : ''
+  // ====== DESTAQUE: CLÍMAX MG (cartaz) ======
+  const paras = fp ? String(fp.body_pt || '').split(/\n\n+/).map((x) => `<p style="margin:0 0 10px">${esc(x)}</p>`).join('') : ''
   const fsrc = fp ? (fp.sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''} · ${esc(x.license || '')} · coletado em ${dBR(x.collected_at)}`).join('<br>') : ''
-  pages.push(`<section class="page">
-    <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">Destaque · ${dBR(String(fp.published_at).slice(0, 10))}</div><div class="anton" style="font-size:38px;line-height:1.02">${esc(fp.title_pt).toUpperCase()}</div>`, { seed: 401, rot: -1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
-    ${coverAbs ? `<div class="abs" style="left:34px;top:250px;width:700px">${scrap(`<div class="ht color" style="height:360px"><img src="@@FCOVER@@"></div><div class="cap">${esc(fp.cover_alt_pt || '')} · ${esc(fp.credit || '')}</div>`, { seed: 402, rot: -1.2, bg: '#f6f2ea', tape: 2, pad: 10, shadow: 6 })}</div>` : ''}
-    <div class="abs" style="left:28px;top:${coverAbs ? 700 : 250}px;width:738px">${scrap(`<div class="serif" style="font-size:19px;line-height:1.15;margin-bottom:8px">${esc(fp.excerpt_pt || '')}</div><div style="font-size:10.5px;line-height:1.45">${paras}</div><div class="cap">Fontes: ${fsrc}</div>`, { seed: 403, rot: .3, bg: '#ffd23f', pad: 14, shadow: 5, tape: 1 })}</div>
+  const pf0 = fp ? String(fp.published_at || '').slice(0, 10) : ''
+  pages.push(`<section class="page post">
+    ${hasSplash ? duo('@@P2@@', ACC1, 'left:0;right:0;top:0;height:630px', true) : ''}
+    <div class="abs" style="left:28px;top:26px;z-index:6">${ptag('Destaque · ' + dBR(pf0), ACC1)}</div>
+    ${vside('Clímax MG · 19 a 21 de novembro · Belo Horizonte', 'right:16px;top:80px;bottom:540px')}
+    <div class="abs mega" style="left:54px;top:668px;font-size:130px;color:${ACC1};z-index:6">CLÍMAX MG</div>
+    <div class="abs anton" style="left:58px;top:788px;width:660px;font-size:30px;line-height:1.04;color:#efeae2;z-index:6;text-transform:uppercase">${esc(fp.title_pt)}</div>
+    <div class="abs serif" style="left:60px;top:934px;width:660px;font-size:18px;line-height:1.25;color:#efeae2;z-index:6">${esc(fp.excerpt_pt || '')}</div>
+    <div class="abs pcap" style="left:60px;right:60px;bottom:46px;z-index:7">Participantes do encontro em frente à tela do Clímax MG · ${CRED}</div>
     ${folio(4, 'Destaque')}</section>`)
 
-  // ====== A COMITIVA NO ENCONTRO ======
+  // ====== O DESTAQUE EM TEXTO (colagem) ======
+  pages.push(`<section class="page">
+    <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">Destaque · ${dBR(pf0)}</div><div class="anton" style="font-size:40px">O DESTAQUE EM TEXTO</div>`, { seed: 411, rot: -1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
+    ${vside('Encontro Estadual Clímax MG · Belo Horizonte', 'right:10px;top:70px;bottom:110px;opacity:.85')}
+    <div class="abs" style="left:28px;top:170px;width:474px">${scrap(`<div style="font-size:12.5px;line-height:1.58">${paras}</div><div class="rule thin"></div><div class="cap" style="font-size:8.5px">Fontes: ${fsrc}</div>`, { seed: 412, rot: .3, bg: '#f6f2ea', pad: 20, shadow: 5, tape: 1 })}</div>
+    ${coverAbs ? `<div class="abs" style="left:524px;top:180px;width:242px">${scrap(`<div class="ht color" style="height:270px"><img src="@@P5@@"></div><div class="cap">${esc(fp.cover_alt_pt || '')} · ${esc(fp.credit || '')}</div>`, { seed: 413, rot: 1.6, bg: '#f6f2ea', tape: 2, pad: 9, shadow: 6 })}</div>` : ''}
+    ${folio(5, 'Destaque em texto')}</section>`)
+
+  // ====== A COMITIVA NO ENCONTRO (colagem, com respiro) ======
   const xsrc = (fx.extra_sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''}`).join('<br>')
   pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">Clímax MG · 19 a 21 de novembro · Belo Horizonte</div><div class="anton" style="font-size:44px">A COMITIVA NO ENCONTRO</div>`, { seed: 501, rot: 1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
-    <div class="abs" style="left:28px;top:160px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Relato do editor / comitiva</div><div style="font-size:11px;line-height:1.5">${esc(fx.relato_pt || '')}</div><div class="cap">Registro, álbum e perfis: ${xsrc}</div>`, { seed: 502, rot: -.4, bg: '#f6f2ea', pad: 14, shadow: 5, tape: 1 })}</div>
-    <div class="abs" style="left:28px;top:445px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Parlamentares</div><table class="t" style="font-size:10px"><tr><th>Nome</th><th>Mandato</th><th>Participação</th></tr>${(fx.parlamentares || []).map((x) => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.mandato)}</td><td>${esc(x.tipo)}</td></tr>`).join('')}</table><div class="cap">Presença e apoio informados pelo editor, não verificados. Mandatos conforme ALMG e Câmara dos Deputados.</div>`, { seed: 506, rot: .4, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
-    <div class="abs" style="left:28px;top:600px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">O contexto: Mariana e Brumadinho</div><div style="font-size:10px;line-height:1.5">O rompimento da barragem de Fundão (Mariana, 2015) matou <b>19 pessoas</b> e despejou cerca de <b>50 milhões de m³</b> de rejeitos, que percorreram 650 km da bacia do Rio Doce (Fiocruz, Rev Bras Med Trab, 2020). Em Brumadinho (2019), o rompimento da barragem B1 da Vale matou <b>270 pessoas</b> e despejou <b>12 milhões de m³</b> na bacia do Rio Paraopeba (g1, 11/03/2026). Somadas, <b>289 mortes</b>; as bacias do Doce e do Paraopeba seguem em recuperação.</div><div class="cap">Fontes: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7138502/">Fiocruz · Rev Bras Med Trab 17(1), 2020</a> · <a href="https://g1.globo.com/mg/minas-gerais/noticia/2026/03/11/rompimentos-de-barragem-justica-nega-habeas-corpus-a-reus-de-brumadinho-e-decisao-sobre-recurso-de-mariana-sai-em-junho.ghtml">g1 Minas, 11/03/2026</a>.</div>`, { seed: 503, rot: .5, bg: '#ffd23f', pad: 12, shadow: 5 })}</div>
-    <div class="abs" style="left:408px;top:600px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">O contexto: INB em Caldas</div><div style="font-size:10px;line-height:1.5">A Unidade em Descomissionamento de Caldas, da INB, foi a <b>primeira unidade de extração e beneficiamento de urânio do país</b> (1982–1995). Hoje a empresa mantém na área tratamento de água ácida, gestão de resíduos e rejeitos e monitoramento radiológico e ambiental (inb.gov.br). O alerta levado pela comitiva é o da comunidade local sobre o risco radioativo desses rejeitos e a necessidade de soluções construídas com quem vive no território.</div><div class="cap">Fonte: <a href="https://www.inb.gov.br/A-INB/Onde-estamos/Caldas">INB — Unidade em Descomissionamento de Caldas</a>.</div>`, { seed: 504, rot: -.6, bg: '#f6f2ea', pad: 12, shadow: 5, tape: 1 })}</div>
-    <div class="abs" style="left:28px;top:850px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:4px">Por que isso é assunto daqui</div><div style="font-size:10px;line-height:1.5">A mineração de terras raras em Poços de Caldas foi um dos temas das 12 rodas de escuta que o Clímax MG fez pelos territórios mineiros em 2026 (Mídia NINJA, 11/11/2026). O encontro estadual fechou o ciclo com a Carta-manifesto do Clímax MG, construída em grupo e apresentada a parlamentares e gestores no Parlamento Clímax, no dia 21/11 (Mídia NINJA, 24/11/2026).</div>`, { seed: 505, rot: .3, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>
-    ${folio(5, 'A comitiva')}</section>`)
+    ${vside('Relato do editor / comitiva', 'right:10px;top:70px;bottom:110px;opacity:.85')}
+    <div class="abs" style="left:28px;top:170px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:6px">Relato do editor / comitiva</div><div style="font-size:12.5px;line-height:1.58">${esc(fx.relato_pt || '')}</div><div class="cap" style="font-size:8.5px">Registro, álbum e perfis: ${xsrc}</div>`, { seed: 502, rot: -.4, bg: '#f6f2ea', pad: 18, shadow: 5, tape: 1 })}</div>
+    <div class="abs" style="left:28px;top:596px;width:358px">${scrap(`<div class="ht color" style="height:200px"><img src="@@P3@@"></div><div class="cap">${CRED}</div>`, { seed: 507, rot: -1.4, bg: '#f6f2ea', tape: 2, pad: 9, shadow: 6 })}</div>
+    <div class="abs" style="left:408px;top:590px;width:358px">${scrap(`<div class="ht color" style="height:200px"><img src="@@P4@@"></div><div class="cap">${CRED}</div>`, { seed: 508, rot: 1.2, bg: '#f6f2ea', tape: 2, pad: 9, shadow: 6 })}</div>
+    <div class="abs" style="left:28px;top:860px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:6px">Parlamentares</div><table class="t" style="font-size:11.5px"><tr><th>Nome</th><th>Mandato</th><th>Participação</th></tr>${(fx.parlamentares || []).map((x) => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.mandato)}</td><td>${esc(x.tipo)}</td></tr>`).join('')}</table><div class="cap" style="font-size:8.5px">Presença e apoio informados pelo editor, não verificados. Mandatos conforme ALMG e Câmara dos Deputados.</div>`, { seed: 506, rot: .4, bg: '#ffd23f', pad: 16, shadow: 5, tape: 1 })}</div>
+    ${folio(6, 'A comitiva')}</section>`)
+
+  // ====== O CONTEXTO (colagem) ======
+  pages.push(`<section class="page">
+    <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">Mariana · Brumadinho · INB em Caldas</div><div class="anton" style="font-size:44px">O CONTEXTO</div>`, { seed: 511, rot: -1, bg: '#8f6bd8', tape: 1, pad: 14, shadow: 6 })}</div>
+    ${vside('Por que o Clímax é assunto daqui', 'right:10px;top:70px;bottom:110px;opacity:.85')}
+    <div class="abs" style="left:28px;top:170px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:6px">O contexto: Mariana e Brumadinho</div><div style="font-size:11px;line-height:1.55">O rompimento da barragem de Fundão (Mariana, 2015) matou <b>19 pessoas</b> e despejou cerca de <b>50 milhões de m³</b> de rejeitos, que percorreram 650 km da bacia do Rio Doce (Fiocruz, Rev Bras Med Trab, 2020). Em Brumadinho (2019), o rompimento da barragem B1 da Vale matou <b>270 pessoas</b> e despejou <b>12 milhões de m³</b> na bacia do Rio Paraopeba (g1, 11/03/2026). Somadas, <b>289 mortes</b>; as bacias do Doce e do Paraopeba seguem em recuperação.</div><div class="cap" style="font-size:8.5px">Fontes: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7138502/">Fiocruz · Rev Bras Med Trab 17(1), 2020</a> · <a href="https://g1.globo.com/mg/minas-gerais/noticia/2026/03/11/rompimentos-de-barragem-justica-nega-habeas-corpus-a-reus-de-brumadinho-e-decisao-sobre-recurso-de-mariana-sai-em-junho.ghtml">g1 Minas, 11/03/2026</a>.</div>`, { seed: 503, rot: .5, bg: '#ffd23f', pad: 16, shadow: 5 })}</div>
+    <div class="abs" style="left:408px;top:170px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:6px">O contexto: INB em Caldas</div><div style="font-size:11px;line-height:1.55">A Unidade em Descomissionamento de Caldas, da INB, foi a <b>primeira unidade de extração e beneficiamento de urânio do país</b> (1982–1995). Hoje a empresa mantém na área tratamento de água ácida, gestão de resíduos e rejeitos e monitoramento radiológico e ambiental (inb.gov.br). O alerta levado pela comitiva é o da comunidade local sobre o risco radioativo desses rejeitos e a necessidade de soluções construídas com quem vive no território.</div><div class="cap" style="font-size:8.5px">Fonte: <a href="https://www.inb.gov.br/A-INB/Onde-estamos/Caldas">INB — Unidade em Descomissionamento de Caldas</a>.</div>`, { seed: 504, rot: -.6, bg: '#f6f2ea', pad: 16, shadow: 5, tape: 1 })}</div>
+    <div class="abs" style="left:28px;top:700px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Por que isso é assunto daqui</div><div style="font-size:11.5px;line-height:1.55">A mineração de terras raras em Poços de Caldas foi um dos temas das 12 rodas de escuta que o Clímax MG fez pelos territórios mineiros em 2026 (Mídia NINJA, 11/11/2026). O encontro estadual fechou o ciclo com a Carta-manifesto do Clímax MG, construída em grupo e apresentada a parlamentares e gestores no Parlamento Clímax, no dia 21/11 (Mídia NINJA, 24/11/2026).</div>`, { seed: 505, rot: .3, bg: '#f6f2ea', pad: 16, shadow: 5, tape: 1 })}</div>
+    ${folio(7, 'O contexto')}</section>`)
 
   // ====== FONTES E EXPEDIENTE ======
   const srcRows = [
     ['Imprensa regional (Google News, Bing News, feeds oficiais)', 'até 07/12/2026', 'títulos e links'],
     ['Mídia NINJA · Encontro Estadual Clímax MG (2 matérias)', '06/12/2026', 'editorial'],
     ['Instagram @minasninja · cards da caravana (3 posts)', '06/12/2026', 'posts públicos'],
-    ['Álbum da cobertura colaborativa (Google Fotos)', '08/12/2026', 'álbum colaborativo'],
     ['INB — Unidade em Descomissionamento de Caldas (inb.gov.br)', '08/12/2026', 'site oficial'],
     ['g1 Minas — rompimentos de barragem (11/03/2026)', '08/12/2026', 'editorial'],
     ['Fiocruz — Rev Bras Med Trab 17(1), 2020', '08/12/2026', 'artigo científico'],
@@ -115,21 +155,22 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data' }) {
   ].map((s) => `<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join('')
   pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(label)} · retrospectiva</div><div class="anton" style="font-size:44px">FONTES E EXPEDIENTE</div>`, { seed: 601, rot: 1.1, bg: '#ffd23f', tape: 1, pad: 14, shadow: 6 })}</div>
-    <div class="abs" style="left:28px;top:150px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Fontes desta edição</div><table class="t" style="font-size:10px"><tr><th>Fonte</th><th>Coletado em</th><th>Licença / tipo</th></tr>${srcRows}</table><div class="cap">Cada afirmação desta edição vem de uma das fontes acima, com data. O relato da comitiva é identificado como relato próprio.</div>`, { seed: 602, rot: -.3, bg: '#f6f2ea', pad: 12, shadow: 5, tape: 1 })}</div>
-    ${snapNote ? `<div class="abs" style="left:28px;top:470px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:4px">Sobre os números de mineração</div><div style="font-size:10px;line-height:1.5">${esc(snapNote)}</div>`, { seed: 603, rot: .4, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>` : ''}
-    <div class="abs" style="left:28px;top:700px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Método</div><div style="font-size:10px;line-height:1.45">Toda semana (domingo) e todo mês (dia 1º) o Observatório fecha uma edição com o que as fontes públicas publicaram no período. Esta retrospectiva usa o mesmo método para o mês anterior ao início da série diária. Rascunhos e dados sem fonte não entram. O histórico de edições fica aberto no site.</div>`, { seed: 604, rot: .6, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>
-    <div class="abs" style="left:408px;top:700px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Expediente</div><div style="font-size:9.5px;line-height:1.4">Jornal do Vulcão · Observatório do Planalto Alcalino, Earth Guardians<br>Edição mensal nº ${number} · ${esc(label)}<br>Fechada em 08/12/2026.<br>Site: guardioesdaterra.github.io/Vulcan-Observatory</div>`, { seed: 605, rot: -.6, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
-    ${folio(6, 'Fontes')}</section>`)
+    ${vside('De onde vem cada afirmação', 'right:10px;top:70px;bottom:110px;opacity:.85')}
+    <div class="abs" style="left:28px;top:160px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Fontes desta edição</div><table class="t" style="font-size:11px"><tr><th>Fonte</th><th>Coletado em</th><th>Licença / tipo</th></tr>${srcRows}</table><div class="cap">Cada afirmação desta edição vem de uma das fontes acima, com data. O relato da comitiva é identificado como relato próprio.</div>`, { seed: 602, rot: -.3, bg: '#f6f2ea', pad: 14, shadow: 5, tape: 1 })}</div>
+    ${snapNote ? `<div class="abs" style="left:28px;top:520px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:4px">Sobre os números de mineração</div><div style="font-size:11px;line-height:1.5">${esc(snapNote)}</div>`, { seed: 603, rot: .4, bg: '#f6f2ea', pad: 14, shadow: 5 })}</div>` : ''}
+    <div class="abs" style="left:28px;top:730px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Método</div><div style="font-size:10.5px;line-height:1.5">Toda semana (domingo) e todo mês (dia 1º) o Observatório fecha uma edição com o que as fontes públicas publicaram no período. Esta retrospectiva usa o mesmo método para o mês anterior ao início da série diária. Rascunhos e dados sem fonte não entram. O histórico de edições fica aberto no site.</div>`, { seed: 604, rot: .6, bg: '#f6f2ea', pad: 14, shadow: 5 })}</div>
+    <div class="abs" style="left:408px;top:730px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Expediente</div><div style="font-size:10px;line-height:1.45">Jornal do Vulcão · Observatório do Planalto Alcalino, Earth Guardians<br>Edição mensal nº ${number} · ${esc(label)}<br>Fechada em 08/12/2026.<br>Site: guardioesdaterra.github.io/Vulcan-Observatory</div>`, { seed: 605, rot: -.6, bg: '#ffd23f', pad: 14, shadow: 5, tape: 1 })}</div>
+    ${folio(8, 'Fontes')}</section>`)
 
   const rawNews = news.map((e) => ({ section: 'noticias', date: String(e.published_at || '').slice(0, 10), title: e.title || e.name || '', source: (e.source && e.source.name) || '', url: e.url || '', license: '', city: e.city || '' }))
   const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
   const csv = ['section,date,title,source,city,url,license', ...rawNews.map((i) => [i.section, i.date, i.title, i.source, i.city, i.url, i.license].map(csvEsc).join(','))].join('\n') + '\n'
-  const raw = { id: `monthly-${end}`, kind: 'monthly', number, label, start, end, complete: true, retrospective: true, generated_at: new Date().toISOString(), featured: fp ? { slug: fp.slug, title: fp.title_pt, date: String(fp.published_at || '').slice(0, 10), credit: fp.credit, relato: !!(fx && fx.relato_pt), sources: [...(fp.sources || []), ...((fx && fx.extra_sources) || [])] } : null, items: rawNews, sources: ['Imprensa regional (coletas do Observatório)', 'Mídia NINJA', 'Instagram @minasninja', 'Álbum colaborativo (Google Fotos)', 'INB (inb.gov.br)', 'g1 Minas', 'Fiocruz (Rev Bras Med Trab)', 'Relato do editor / comitiva'] }
+  const raw = { id: `monthly-${end}`, kind: 'monthly', number, label, start, end, complete: true, retrospective: true, generated_at: new Date().toISOString(), featured: fp ? { slug: fp.slug, title: fp.title_pt, date: String(fp.published_at || '').slice(0, 10), credit: fp.credit, relato: !!(fx && fx.relato_pt), sources: [...(fp.sources || []), ...((fx && fx.extra_sources) || [])] } : null, items: rawNews, sources: ['Imprensa regional (coletas do Observatório)', 'Mídia NINJA', 'Instagram @minasninja', 'INB (inb.gov.br)', 'g1 Minas', 'Fiocruz (Rev Bras Med Trab)', 'Relato do editor / comitiva'] }
 
   return {
-    makeHtml: (faces, imgSrc) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jornal do Vulcão · ${esc(label)} · retrospectiva</title><style>${CSS(faces, grainPng())}${BACKDROP_CSS(grainPng())}</style></head><body>${decorate(pages, [...`retro${end}`].reduce((a, c) => a + c.charCodeAt(0), 0)).join('\n').replace(/@@FCOVER@@/g, imgSrc || (coverAbs ? 'file://' + coverAbs : ''))}</body></html>`,
+    makeHtml: (faces, imgMap) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jornal do Vulcão · ${esc(label)} · retrospectiva</title><style>${CSS(faces, grainPng())}${BACKDROP_CSS(grainPng())}${POSTER_CSS}</style></head><body>${decorate(pages, [...`retro${end}`].reduce((a, c) => a + c.charCodeAt(0), 0)).join('\n').replace(/@@P\d@@/g, (tk) => { const ph = FOTOS.find((x) => x.token === tk); return ph ? ((imgMap && imgMap[tk]) || 'file://' + ph.path) : '' })}</body></html>`,
     raw, csv,
-    feat: coverAbs ? { path: coverAbs, name: coverAbs.split('/').pop() } : null,
+    fotos: FOTOS,
     meta: { id: `monthly-${end}`, kind: 'monthly', number, label, start, window_start: start, end, complete: true, retrospective: true, data_as_of: '2026-12-07', pages: pages.length, headline_metrics: { noticias_mes: news.length, cidades: cities.length } },
   }
 }
@@ -139,7 +180,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const root = arg('root', 'jornal'), dataDir = arg('data', 'public/data'), out = resolve(arg('out', 'jornal/out'))
   const pub = arg('publish', null)
   mkdirSync(out, { recursive: true })
-  const { makeHtml, meta, raw, csv, feat } = buildRetro({ end, root, dataDir })
+  const { makeHtml, meta, raw, csv, fotos } = buildRetro({ end, root, dataDir })
   const baseName = `jornal-vulcao-monthly-${end}`
   const printHtml = makeHtml(fontFaces((p) => 'file://' + p))
   assertClean(printHtml, `jornal-retro-${end}`)
@@ -156,8 +197,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (pub) {
     mkdirSync(pub, { recursive: true })
     if (meta.file) copyFileSync(base + '.pdf', join(pub, meta.file))
-    if (feat) { meta.photo = 'destaque-' + feat.name; copyFileSync(feat.path, join(pub, meta.photo)) }
-    const webHtml = makeHtml(fontFaces((p, file) => 'fonts/' + file), meta.photo || '')
+    const imgMap = {}
+    for (const f of fotos) { imgMap[f.token] = 'foto-' + f.name; copyFileSync(f.path, join(pub, imgMap[f.token])) }
+    meta.photos = Object.values(imgMap)
+    const webHtml = makeHtml(fontFaces((p, file) => 'fonts/' + file), imgMap)
     assertClean(webHtml, `jornal-retro-web-${end}`)
     writeFileSync(join(pub, meta.html), webHtml)
     writeFileSync(join(pub, meta.data_json), JSON.stringify(raw, null, 1))
