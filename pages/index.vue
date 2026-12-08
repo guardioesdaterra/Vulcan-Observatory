@@ -543,4 +543,6 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .dam .big { font-size:clamp(2.6rem,8vw,7rem); max-width:16ch; margin-bottom:1rem } .dam-l { max-width:62ch; color:#d4cdc0; line-height:1.55; margin:0 0 clamp(1.6rem,4vw,2.6rem) }
 .tl .badge { align-self:start; justify-self:start; white-space:nowrap }
 .dam :deep(.bgv-scrim) { background:rgba(0,0,0,.74) }
+@media (max-width:700px) { .hero-in { padding-bottom:23rem } }
+@media (max-width:800px) { .mapsec .ms-act { top:auto; bottom:1rem; height:auto } }
 </style>

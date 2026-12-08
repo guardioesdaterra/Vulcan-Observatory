@@ -2,13 +2,13 @@
   <div class="egm">
     <iframe v-if="on" :src="EG_MAP_URL" :title="t('Mapa EG-Maps do Planalto Vulcânico')" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; geolocation" />
     <div v-else ref="ph" class="egm-ph mono">{{ t('Carregando o mapa…') }}</div>
-    <a class="egm-open btn line" :href="EG_MAP_URL" target="_blank" rel="noopener">{{ t('Abrir o mapa em outra aba') }} <span></span></a>
+    <a v-if="!bare" class="egm-open btn line" :href="EG_MAP_URL" target="_blank" rel="noopener">{{ t('Abrir o mapa em outra aba') }} <span></span></a>
   </div>
 </template>
 
 <script setup lang="ts">
 import { EG_MAP_URL } from '~/content/home'
-const props = withDefaults(defineProps<{ eager?: boolean }>(), { eager: false })
+const props = withDefaults(defineProps<{ eager?: boolean; bare?: boolean }>(), { eager: false, bare: false })
 const { t } = useLocale()
 const on = ref(false), ph = ref<HTMLElement>()
 // The EG-Maps page loads only when it is near the viewport, so the home stays light.

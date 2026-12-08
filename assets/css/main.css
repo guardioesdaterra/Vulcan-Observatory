@@ -198,3 +198,7 @@ main h2 { text-wrap:balance }
 
 /* external-link cue: inline SVG, no text glyph */
 .ext-ind::after { content:''; display:inline-block; width:.62em; height:.62em; margin-left:.32em; background:currentColor; -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>') center/contain no-repeat; mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>') center/contain no-repeat }
+
+/* /mapa: Contribute button sits inside the reserved strip below the map frame */
+html.mapa-pg .fab { bottom: calc(var(--dock-h) + 10px) }
+html.mapa-pg body { padding-bottom: 0 !important }
