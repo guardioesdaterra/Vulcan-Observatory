@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "as_of": "2026-12-08",
- "generated_at": "2026-12-08T08:30:24.039Z",
+ "generated_at": "2026-12-08T16:39:33.518Z",
  "data_stamps": {
   "summary": "2026-12-07T20:50:27.544Z",
   "entities": null,
@@ -23,7 +23,7 @@
   "posts": 5,
   "pnab_links": 11,
   "canais": 41,
-  "fontes_ok": 19,
+  "fontes_ok": 20,
   "fontes_total": 23
  },
  "breakdowns": {
@@ -68,15 +68,15 @@
   "noticias_por_cidade": {
    "Andradas": 40,
    "Poços de Caldas": 40,
-   "Caldas": 36,
-   "Águas da Prata": 15,
+   "Caldas": 35,
+   "Águas da Prata": 16,
    "São João da Boa Vista": 6,
    "Ibitiura de Minas": 4,
    "Santa Rita de Caldas": 4
   },
   "noticias_por_tema": {
-   "poder público": 54,
-   "clima": 50,
+   "poder público": 55,
+   "clima": 51,
    "água": 43,
    "radioatividade": 9,
    "mineração": 7,
