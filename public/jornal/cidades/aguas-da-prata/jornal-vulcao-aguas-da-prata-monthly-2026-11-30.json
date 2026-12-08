@@ -8,7 +8,7 @@
  "start": "2026-11-01",
  "end": "2026-11-30",
  "complete": true,
- "generated_at": "2026-12-08T08:32:13.767Z",
+ "generated_at": "2026-12-08T08:43:03.613Z",
  "data_as_of": "2026-12-07",
  "featured": {
   "slug": "encontro-estadual-climax-mg",
@@ -45,6 +45,33 @@
     "url": "https://midianinja.org/climax-abre-espaco-para-ouvir-comunidade-afetada-por-mineracao-em-pocos-de-caldas/",
     "license": "editorial",
     "collected_at": "2026-12-06"
+   }
+  ],
+  "relato": "A comitiva do Planalto Vulcânico esteve nos três dias do encontro, ao lado de povos indígenas, comunidades tradicionais e pessoas atingidas por desastres socioambientais, como os de Mariana e Brumadinho. A delegação de Águas da Prata levou o alerta da comunidade sobre o risco radioativo da unidade da INB em Caldas (MG) e a urgência de soluções construídas com a comunidade: transição agroecológica, monitoramento comunitário da água e o lançamento do Observatório do Vulcão. A comitiva também visitou o Museu de Mineração e do Ferro com a comunidade diretamente atingida, para sessões de gravação, e articulou com o movimento indígena, o movimento negro e dos quilombos, o hip hop, a mídia independente regional e parlamentares governistas. Relato do editor / comitiva.",
+  "parlamentares": [
+   {
+    "name": "Bella Gonçalves",
+    "mandato": "deputada estadual (ALMG)",
+    "tipo": "presença",
+    "fonte_mandato": "https://www.almg.gov.br"
+   },
+   {
+    "name": "Andreia de Jesus",
+    "mandato": "deputada estadual (ALMG)",
+    "tipo": "presença",
+    "fonte_mandato": "https://www.almg.gov.br/a-assembleia/deputados/deputado/?id=26143"
+   },
+   {
+    "name": "Duda Salabert",
+    "mandato": "deputada federal (Câmara dos Deputados)",
+    "tipo": "apoio",
+    "fonte_mandato": "https://www.camara.leg.br/deputados/220623"
+   },
+   {
+    "name": "Célia Xakriabá",
+    "mandato": "deputada federal (Câmara dos Deputados)",
+    "tipo": "apoio",
+    "fonte_mandato": "https://www.camara.leg.br/deputados/206018"
    }
   ]
  },
