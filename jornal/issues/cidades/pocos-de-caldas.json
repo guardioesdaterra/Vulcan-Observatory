@@ -13,7 +13,7 @@
    "end": "2026-12-08",
    "complete": true,
    "data_as_of": "2026-12-07",
-   "pages": 3,
+   "pages": 4,
    "headline": {
     "noticias": 40,
     "noticias_periodo": 15,
@@ -21,11 +21,12 @@
     "cultura": 96
    },
    "file": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-08.pdf",
-   "bytes": 373746,
+   "bytes": 913135,
    "html": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-08.html",
    "data_json": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-08.json",
    "data_csv": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-08.csv",
-   "generated_at": "2026-12-08T08:17:38.087Z"
+   "generated_at": "2026-12-08T08:30:40.544Z",
+   "photo": "destaque-casa-ninja-1ano.jpg"
   },
   {
    "id": "pocos-de-caldas-monthly-2026-12-07",
