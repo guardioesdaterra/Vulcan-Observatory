@@ -3,6 +3,29 @@
  "city_name": "Caldas",
  "issues": [
   {
+   "id": "caldas-weekly-2026-12-08",
+   "kind": "weekly",
+   "number": 2,
+   "city": "caldas",
+   "city_name": "Caldas",
+   "label": "2 de dezembro a 8 de dezembro de 2026",
+   "start": "2026-12-02",
+   "end": "2026-12-08",
+   "complete": true,
+   "data_as_of": "2026-12-07",
+   "pages": 3,
+   "headline": {
+    "noticias": 35,
+    "noticias_periodo": 3,
+    "camara": 0,
+    "cultura": 4
+   },
+   "file": "jornal-vulcao-caldas-weekly-2026-12-08.pdf",
+   "bytes": 303695,
+   "html": "jornal-vulcao-caldas-weekly-2026-12-08.html",
+   "generated_at": "2026-12-08T07:38:18.560Z"
+  },
+  {
    "id": "caldas-monthly-2026-12-07",
    "kind": "monthly",
    "number": 1,

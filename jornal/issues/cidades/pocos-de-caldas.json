@@ -3,6 +3,29 @@
  "city_name": "Poços de Caldas",
  "issues": [
   {
+   "id": "pocos-de-caldas-weekly-2026-12-08",
+   "kind": "weekly",
+   "number": 2,
+   "city": "pocos-de-caldas",
+   "city_name": "Poços de Caldas",
+   "label": "2 de dezembro a 8 de dezembro de 2026",
+   "start": "2026-12-02",
+   "end": "2026-12-08",
+   "complete": true,
+   "data_as_of": "2026-12-07",
+   "pages": 3,
+   "headline": {
+    "noticias": 40,
+    "noticias_periodo": 15,
+    "camara": 15,
+    "cultura": 96
+   },
+   "file": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-08.pdf",
+   "bytes": 373746,
+   "html": "jornal-vulcao-pocos-de-caldas-weekly-2026-12-08.html",
+   "generated_at": "2026-12-08T07:38:19.494Z"
+  },
+  {
    "id": "pocos-de-caldas-monthly-2026-12-07",
    "kind": "monthly",
    "number": 1,
