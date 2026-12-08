@@ -16,13 +16,13 @@ const show = computed(() => Object.keys(present.value).length > 0)
 </script>
 
 <style scoped>
-.snd { position:fixed; left:16px; bottom:calc(16px + var(--dock-h)); z-index:70; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
+.snd { position:fixed; left:16px; top:calc(var(--stk-top, 82px) + 8px); z-index:70; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; cursor:pointer;
   color:#fff; background:rgba(12,10,8,.62); border:1px solid rgba(255,255,255,.35); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
-  transition:background .2s, transform .2s, color .2s }
+  transition:background .2s, transform .2s, color .2s, top .45s var(--ease) }
 .snd:hover { transform:scale(1.06) }
 .snd.on { background:var(--acc); border-color:var(--acc) }
 .snd:focus-visible { outline:2px solid #fff; outline-offset:3px }
-.snd.cc { left:72px; font:700 0.8125rem var(--sans); letter-spacing:.04em } .snd.cc:not(.on) { background:rgba(12,10,8,.62) }
-@media (max-width:800px) { .snd.cc { left:68px } }
-@media (max-width:800px) { .snd { left:12px; bottom:12px } }
+.snd.cc { top:calc(var(--stk-top, 82px) + 64px); font:700 0.8125rem var(--sans); letter-spacing:.04em } .snd.cc:not(.on) { background:rgba(12,10,8,.62) }
+@media (max-width:800px) { .snd { left:12px } }
+@media (prefers-reduced-motion:reduce) { .snd { transition:none } }
 </style>

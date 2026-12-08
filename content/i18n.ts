@@ -369,8 +369,6 @@ export const EN: Record<string, string> = {
  "terras raras": "rare earths",
  "associada a terras raras": "rare-earth associated",
  "O filtro Terras raras inclui substâncias associadas, como zircônio e minério de urânio, pela classificação do EG-Maps.": "The Rare earths filter includes associated substances, such as zircon and uranium ore, following the EG-Maps classification.",
- "Legenda corrigida a partir da automática do documentário. Pode conter erros.": "Subtitles corrected from the documentary's automatic ones. May contain errors.",
- "Legenda corrigida a partir da automática do documentário PRATA ATIVA (2024). Pode conter erros.": "Subtitles corrected from the automatic ones of the documentary PRATA ATIVA (2024). May contain errors.",
  "Ocultar legendas": "Hide subtitles",
  "Mostrar legendas": "Show subtitles",
  "O quadro hoje, nos dados oficiais": "The picture today, in the official data",

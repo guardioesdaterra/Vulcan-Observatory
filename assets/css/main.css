@@ -139,7 +139,6 @@ body { background-color:transparent; background-image:var(--vn); background-size
 @media (max-width:800px) {
   html.has-dock .fab { bottom:calc(var(--dock-h) + 2px) }
 }
-@media (max-width:800px) { html.has-dock .snd { bottom:calc(var(--dock-h) + 2px) } }
 
 /* editorial footer: one flat ink card, no grain or gradient layers, rounded, clear of the dock and the Contribute button */
 footer.foot { background:var(--dk) !important; background-image:none !important; color:var(--dk-ink); margin:clamp(40px,8vh,96px) clamp(10px,2vw,28px) calc(var(--dock-h,0px) + 84px); border-radius:28px; padding:clamp(28px,6vw,72px) clamp(20px,4vw,64px) 24px; overflow:hidden; border:1px solid var(--dk-hair); --acc-t:var(--acc) }
