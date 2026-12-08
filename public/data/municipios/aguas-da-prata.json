@@ -5,10 +5,10 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-07T22:00:02.862Z",
+ "generated_at": "2026-12-08T20:39:27.092Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "title": "Águas da Prata",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Águas da Prata é um município brasileiro do estado de São Paulo, localizado a 238 km da capital, na encosta do planalto do vulcão de Poços de Caldas. Suas atrações naturais atraem turistas de todo país. O município é formado pela sede e pelo distrito de São Roque da Fartura.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "qid": "Q1647805",
    "url": "https://www.wikidata.org/wiki/Q1647805",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "ParqueestadualAguasdaPrataPessoabsurda 12.jpg",
@@ -226,20 +226,20 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9319,-46.7178"
   },
   "inat": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "place_id": 24751,
    "place": "Águas da Prata, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research",
    "species_url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research&view=species",
-   "species_total": 294,
-   "observations_total": 562,
+   "species_total": 295,
+   "observations_total": 564,
    "by_group": {
     "Aves": 68,
     "Mammalia": 10,
     "Reptilia": 21,
     "Amphibia": 4,
     "Insecta": 128,
-    "Plantae": 38,
+    "Plantae": 39,
     "Fungi": 5,
     "Arachnida": 17,
     "Actinopterygii": 1
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "name": "Câmara Municipal de Águas da Prata",
    "site": "https://www.cmaguasdaprata.sp.gov.br/",
    "items": [
@@ -397,7 +397,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "counts": {
     "espaco_cultural": 3,
     "ponto_turistico": 4,
@@ -555,7 +555,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -642,7 +642,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "links": [
     {
      "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)",
@@ -661,7 +661,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "areas": [
     {
      "name": "Reserva Estadual de Águas da Prata",
@@ -724,11 +724,10 @@
    "springs_total": 3,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298075",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
-   "stale": true
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "Estância hidromineral",
@@ -842,7 +841,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "population": {
     "value": 7369,
     "year": 2022
@@ -864,7 +863,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "A cidade: história e estância hidromineral",
@@ -891,7 +890,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "spots": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "name": "Cristo Redentor (Complexo do Cristo)",
@@ -1065,7 +1064,7 @@
    "note": "Situação dos pontos turísticos segundo a Prefeitura e fontes citadas. Cada item mostra fonte e data. Ideias de uso aparecem separadas e marcadas como sugestões."
   },
   "geopark": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "intro_pt": "O artigo situa o fim do Vale do Quartel um pouco a nordeste de Águas da Prata.",
    "intro_en": "The paper places the end of the Vale do Quartel a little north-east of Águas da Prata.",
    "facts": [
@@ -1097,17 +1096,10 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "see": [
     {
-     "name": "Carro do seriado \"O Vigilante Rodoviário\"",
-     "category": "atração",
-     "url": "https://www.openstreetmap.org/node/4719734960",
-     "lat": -21.94893,
-     "lon": -46.7207054
-    },
-    {
-     "name": "Cristo Redentor",
+     "name": "Cristo Redentor de Águas da Prata",
      "category": "atração",
      "url": "https://www.openstreetmap.org/node/3980755524",
      "lat": -21.9395093,
@@ -1147,6 +1139,13 @@
      "url": "https://www.openstreetmap.org/node/9470833031",
      "lat": -22.0022015,
      "lon": -46.6297882
+    },
+    {
+     "name": "Ponte de Pedra",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/14064657162",
+     "lat": -21.9968062,
+     "lon": -46.6356562
     },
     {
      "name": "Placa do Camiho da fé",
@@ -1200,6 +1199,13 @@
      "lon": -46.6975621
     },
     {
+     "name": "Hostel Gaia",
+     "category": "hostel",
+     "url": "https://www.openstreetmap.org/node/14070512407",
+     "lat": -21.9390988,
+     "lon": -46.7146722
+    },
+    {
      "name": "Pousada Anjos do Caminho",
      "category": "hostel",
      "url": "https://www.openstreetmap.org/way/477584614",
@@ -1212,6 +1218,13 @@
      "url": "https://www.openstreetmap.org/way/477582711",
      "lat": -21.9384815,
      "lon": -46.7166252
+    },
+    {
+     "name": "Hotel Panorama",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/1546382907",
+     "lat": -21.9401507,
+     "lon": -46.7181499
     },
     {
      "name": "Pousada casa do Fundador",
@@ -1247,16 +1260,22 @@
      "url": "https://www.openstreetmap.org/node/9375457322",
      "lat": -21.9365972,
      "lon": -46.7164544
+    },
+    {
+     "name": "Pousada Rural Águas da Prata",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/14070536426",
+     "lat": -21.9389262,
+     "lon": -46.6947464
     }
    ],
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
-   "stale": true
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "kind": "guia",
@@ -1299,7 +1318,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
@@ -1317,19 +1336,12 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-07T22:00:02.862Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "DEFESA CIVIL DE ÁGUAS DA PRATA RECEBE NOVA VIATURA 4X4 DO...",
      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOeWFoMWpKLWt6RkZMci1GcEoxeW0ySUF1TDU1bHlfTEMyVndncEM0bmZuS1RxNDB1OWFManJoeUYxbVU4VEJWMHV0ck9Hak1IVm9aR1ZfOFNDZXVEZnQwbkhwMzg3cUVCWTlQT0VHN1ZraGZTWm1GMWRqU3JuTmJ4OEhlUjU4QVlVcVA0M3BpXzFCbnVISUtnWHEyYWxtN0xRVWRScUZZdElSWGVibzJ6ODFRYU4zaDRQMUtxdVducE41ck9BcUN5Mmx0N01BN212QlRLSTFJRzdPS0VKeEdpZ0dZQ1FVX1kw?oc=5",
      "source": "Prefeitura de Águas da Prata",
-     "date": "2026-12-01",
-     "collected": false
-    },
-    {
-     "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
-     "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/contorno-viario-aguas-da-prata/",
-     "source": "Poços Já",
      "date": "2026-12-01",
      "collected": false
     },
@@ -1363,15 +1375,8 @@
     },
     {
      "title": "Governo de SP prevê contorno viário em Águas da Prata para dar mais segurança e melhorar conexões rodoviárias na região",
-     "url": "https://www.jornaldeuberaba.com.br/noticia/172285/governo-de-sp-preve-contorno-viario-em-aguas-da-prata-para-dar-mais-seguranca-e-melhorar-conexoes-rodoviarias-na-regiao",
-     "source": "Jornal de Uberaba",
-     "date": "2026-11-25",
-     "collected": false
-    },
-    {
-     "title": "Rota Mogiana prevê contorno viário em Águas da Prata",
-     "url": "https://diario.dopovo.com.br/2026/11/25/rota-mogiana-preve-contorno-viario-na-sp-342-em-aguas-da-prata/",
-     "source": "diario.dopovo",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRHFaWVhWXzFFc2d0N3dKUlhJMWNxNkFPNTN0c3ctU3FSZ1Q3NW9YQ2JXOWFDVjhTTkNicExIMHlPaWRhWkF3SVQySUpWOHBvU2dPMThBSlJPNExUZW45aG1nU1RwUGVnM3BKQjh2aVJKOW1HRXd0YnNjZ1FITS0zaFNn?oc=5",
+     "source": "agenciasp.sp.gov.br",
      "date": "2026-11-25",
      "collected": false
     },
@@ -1380,13 +1385,6 @@
      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Jekp3QU9vX21OUFRWaVVMRFlIUTh3ZUVERGo4RVI4RlJzSmRZa3RXQmM3N1ZPZ0hoaTA4VzJ4Mmd1NjcyNEVwQ1liQV9Fd3hzVTVhS1NhLW1xajA?oc=5",
      "source": "Jornal do Parabrisa",
      "date": "2026-11-24",
-     "collected": false
-    },
-    {
-     "title": "Legislação - Regulamenta a Lei Municipal nº 2.652, de 22 de outubro de 2026, que cria o Conselho do Plano Dire...",
-     "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxOZnIxNC1qSkpYM3VWdnZRX0NvRDU5cURGb1FpcGIxV24tR2JQd3BITDlDNF9jc2Z4a0hFWUdwMGJZVFlrM1hMTm4tUEVVbnlyeXVqSXp4eEVieE9OVVYzeXJaVTJoQlc1dXhLNEEyZnJPQ3ZndXBYVy0xVnhmSUlEaDlBaGhkV1JuMVJxWVBycjhXQUc3TTdySVhoajItQ1o1UEtkZUVJV2hFVGo1OENsM0NMNE50N0RYZlVPZldGR3lSQUxXbXAtRWtfMUNzV2RybHBJc2RzMXNoUzN0SGFRS014QUREWGQ1NzM1V3M5T0xmR2ZDUTVsRFZ3ajhOSDFDZVhJLTFUVTZKTFZtQms2bkdxTmpZeTJ0dHVTekJwN1RrUkV2eEI1RktTWVJEM3Jyb21ja0FuZThWN05I?oc=5",
-     "source": "Prefeitura de Águas da Prata",
-     "date": "2026-11-13",
      "collected": false
     },
     {
@@ -1462,9 +1460,7 @@
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "wikisections",
@@ -1488,9 +1484,7 @@
   },
   {
    "id": "osmplaces",
-   "ok": false,
-   "error": "osmplaces: overpass unavailable",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "visit",

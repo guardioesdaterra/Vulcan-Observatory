@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-07T22:00:02.862Z",
+ "generated_at": "2026-12-08T20:39:27.092Z",
  "cities": [
   {
    "slug": "caldas",
    "name": "Caldas",
    "uf": "MG",
    "counts": {
-    "news": 35,
+    "news": 34,
     "camara": 0,
     "photos": 18,
     "species": 93,
@@ -15,9 +15,7 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": [
-    "photos"
-   ]
+   "failed": []
   },
   {
    "slug": "pocos-de-caldas",
@@ -33,29 +31,23 @@
     "ucs": 1,
     "osm_areas": 2
    },
-   "failed": [
-    "photos",
-    "osm"
-   ]
+   "failed": []
   },
   {
    "slug": "aguas-da-prata",
    "name": "Águas da Prata",
    "uf": "SP",
    "counts": {
-    "news": 15,
+    "news": 12,
     "camara": 6,
     "photos": 18,
-    "species": 294,
+    "species": 295,
     "culture": 12,
     "pnab_links": 2,
     "ucs": 1,
     "osm_areas": 1
    },
-   "failed": [
-    "osm",
-    "osmplaces"
-   ]
+   "failed": []
   },
   {
    "slug": "andradas",
@@ -65,16 +57,14 @@
     "news": 40,
     "camara": 15,
     "photos": 18,
-    "species": 112,
+    "species": 113,
     "culture": 8,
     "pnab_links": 2,
     "ucs": 0,
     "osm_areas": 0
    },
    "failed": [
-    "photos",
-    "osm",
-    "osmplaces"
+    "osm"
    ]
   },
   {
@@ -85,15 +75,14 @@
     "news": 4,
     "camara": 10,
     "photos": 18,
-    "species": 29,
+    "species": 30,
     "culture": 2,
     "pnab_links": 2,
     "ucs": 0,
     "osm_areas": 0
    },
    "failed": [
-    "osm",
-    "osmplaces"
+    "osm"
    ]
   },
   {
@@ -101,7 +90,7 @@
    "name": "São João da Boa Vista",
    "uf": "SP",
    "counts": {
-    "news": 6,
+    "news": 5,
     "camara": 15,
     "photos": 18,
     "species": 290,
