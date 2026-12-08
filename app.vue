@@ -4,7 +4,8 @@
     <SiteHeader />
     <div class="page-wrap"><NuxtPage :key="locale" :transition="false" /></div>
     <SectionsNav />
-    <BottomDock />
+    <!-- neste branch de teste o dock vira o vulcão do protótipo do usuário -->
+    <VolcanoDock />
     <SoundToggle />
     <BgCaptions />
     <ContributeModal />

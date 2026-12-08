@@ -174,7 +174,10 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   // the web grows from the thing that was pressed (dock, header, any link); otherwise from the centre
   addEventListener('pointerdown', (e) => {
-    const a = (e.target as Element | null)?.closest?.('a, button')
+    const el = e.target as Element | null
+    // dock vulcão (branch de teste): a teia cresce do ponto do toque no vulcão
+    if (el?.closest?.('.vdock')) { origin = [e.clientX / innerWidth, e.clientY / innerHeight]; lastPress = performance.now(); return }
+    const a = el?.closest?.('a, button')
     if (!a) return
     const r = a.getBoundingClientRect()
     // start fetching the destination's code on press, so the swap finds it ready instead of waiting after the web has grown
