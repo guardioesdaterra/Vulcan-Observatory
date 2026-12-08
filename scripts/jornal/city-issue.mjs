@@ -121,6 +121,8 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     { k: fmt(cultura.length), l: 'agentes e espaços de cultura mapeados' },
     { k: fmt(camAll.length), l: 'itens coletados da Câmara' },
   ].filter(Boolean)
+  const recNews = (newsWin.length ? newsWin : newsAll.slice().sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')))).slice(0, 2)
+  const kinds = Object.entries(cultura.reduce((m, c) => { const k = (c.kind || c.type || '').trim(); if (k) m[k] = (m[k] || 0) + 1; return m }, {})).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => `${n} ${k}`).join(' · ')
   const nomeUp = esc(doc.name).toUpperCase()
   const nomeSz = nomeUp.length > 17 ? 82 : nomeUp.length > 12 ? 104 : 128
   const nomeLines = Math.ceil(nomeUp.length / Math.floor(690 / (nomeSz * 0.48)))
@@ -136,19 +138,34 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
       ${stats.map((st, i) => `<div><div class="anton" style="font-size:50px;color:${i % 2 ? '#efeae2' : ACC}">${st.k}</div><div class="lbl" style="color:#b9b3a6">${esc(st.l)}</div></div>`).join('')}
     </div>
     <div class="abs serif" style="right:52px;top:520px;width:168px;font-size:14.5px;line-height:1.4;color:#efeae2;z-index:6"><span class="lbl" style="display:block;margin-bottom:6px;color:#b9b3a6">Nesta edição</span>${toc}</div>
-    <div class="abs" style="left:60px;top:856px;z-index:6"><span class="anton" style="font-size:26px;color:${ACC};text-transform:uppercase">Dados abertos com fonte</span><div class="lbl" style="margin-top:8px;line-height:1.6;color:#b9b3a6">Toda ${kindTxt === 'semanal' ? 'semana, no domingo' : 'edição mensal, no dia 1º'}, uma edição nova de cada cidade.</div></div>
+    <div class="abs" style="left:60px;right:52px;top:744px;z-index:6"><div style="display:flex;gap:26px;border-top:2px solid ${ACC};padding-top:10px">
+      <div style="flex:1.4"><div class="lbl" style="color:#b9b3a6;margin-bottom:7px">${newsWin.length ? 'No período' : 'Manchetes mais recentes'}</div>${recNews.map((i) => `<div style="margin-bottom:7px"><span class="lbl" style="color:${ACC}">${dBR(String(i.published_at || i.date).slice(0, 10)).slice(0, 5)}</span> <span class="serif" style="font-size:12.5px;line-height:1.2;color:#efeae2">${esc(String(i.title).length > 76 ? String(i.title).slice(0, 73) + '…' : i.title)}</span></div>`).join('') || '<div class="lbl" style="color:#b9b3a6">Sem manchetes coletadas.</div>'}</div>
+      <div style="flex:1;border-left:1px solid #3a372f;padding-left:22px"><div class="lbl" style="color:#b9b3a6;margin-bottom:7px">Cultura mapeada</div><div class="anton" style="font-size:34px;color:#efeae2">${fmt(cultura.length)}</div><div class="lbl" style="color:#b9b3a6;line-height:1.7">${kinds || 'sem equipamentos nesta coleta'}</div></div>
+      <div style="flex:1;border-left:1px solid #3a372f;padding-left:22px"><div class="lbl" style="color:#b9b3a6;margin-bottom:7px">Câmara Municipal</div><div class="anton" style="font-size:34px;color:#efeae2">${fmt(camWin.length || camAll.length)}</div><div class="lbl" style="color:#b9b3a6;line-height:1.7">${camWin.length ? 'itens no período' : (camAll.length ? 'itens coletados no total' : 'sem coleta automática')}</div></div>
+    </div></div>
+    <div class="abs" style="left:60px;top:884px;z-index:6"><span class="anton" style="font-size:26px;color:${ACC};text-transform:uppercase">Dados abertos com fonte</span><div class="lbl" style="margin-top:8px;line-height:1.6;color:#b9b3a6">Toda ${kindTxt === 'semanal' ? 'semana, no domingo' : 'edição mensal, no dia 1º'}, uma edição nova de cada cidade.</div></div>
     <div class="abs lbl" style="left:60px;right:52px;bottom:44px;z-index:9;line-height:1.6;font-size:8px;color:#b9b3a6">Fontes: imprensa regional (títulos e links), sites oficiais da Câmara e da prefeitura, IBGE, iNaturalist, Wikipédia, OpenStreetMap. Detalhes e licenças na última página.</div>
   </section>`)
 
   // ====== IMPRENSA + CÂMARA ======
   const vehCell = (i) => (i.outlets || [{ name: i.source || '', url: i.url }]).map((o) => (o.url ? `<a href="${esc(o.url)}">${esc(o.name)}</a>` : esc(o.name))).join(', ')
   const newsRows = newsList.map((i) => `<tr><td style="white-space:nowrap">${dBR(String(i.published_at || i.date).slice(0, 10)).slice(0, 5) || '-'}</td><td><a href="${esc(i.url)}"><b>${esc(i.title.length > 150 ? i.title.slice(0, 147) + '…' : i.title)}</b></a>${i.merged_count > 1 ? `<div style="font-weight:400;font-size:8px;color:#555">${i.merged_count} veículos noticiaram este fato</div>` : ''}</td><td>${vehCell(i)}</td></tr>`).join('')
+  const camTop = newsList.length ? 150 + 60 + newsList.length * 48 + 24 : 320
+  const ritmoTop = camTop + (camList.length ? 62 + camList.length * 48 : 116) + 22
+  const dayCounts = {}
+  newsWinRaw.forEach((i) => { const d = String(i.published_at || i.date).slice(0, 10); if (d) dayCounts[d] = (dayCounts[d] || 0) + 1 })
+  const dayList = []
+  for (let d = per.start; d <= per.end; d = addDays(d, 1)) dayList.push([d, dayCounts[d] || 0])
+  const maxC = Math.max(1, ...dayList.map(([, n]) => n))
+  const dayBars = dayList.map(([d, n]) => `<div title="${dBR(d)}: ${n}" style="flex:1;background:${n ? '#ff4b1f' : '#d8d2c4'};height:${Math.max(6, Math.round(n / maxC * 100))}%"></div>`).join('')
+  const antes = newsAll.filter((i) => String(i.published_at || i.date).slice(0, 10) < per.start).sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || ''))).slice(0, 3)
   const camRows = camList.map((i) => `<tr><td style="white-space:nowrap">${dBR(i.date).slice(0, 5) || '-'}</td><td><a href="${esc(i.url)}"><b>${esc(i.title)}</b></a>${i.text ? `<div style="font-weight:400;font-size:8.5px">${esc(String(i.text).slice(0, 100))}</div>` : ''}</td><td>${esc(i.type || '')}</td></tr>`).join('')
   pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(doc.name)} · ${esc(label)}</div><div class="anton" style="font-size:44px">IMPRENSA E CÂMARA</div>`, { seed: 101, rot: -1.1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
     ${vside(esc(doc.name) + ' · imprensa e Câmara', 'right:10px;top:70px;bottom:110px;opacity:.85')}
     <div class="abs" style="left:28px;top:150px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Notícias sobre a cidade (${esc(newsLabel)})</div>${newsRows ? `<table class="t" style="font-size:10.5px"><tr><th>Data</th><th>Manchete</th><th>Veículo</th></tr>${newsRows}</table>` : '<div style="font-size:11px">Nenhuma manchete coletada até o fechamento desta edição.</div>'}<div class="cap">Fonte: Google News, Bing News e feeds oficiais · coletado em ${dBR(B.news && B.news.fetched_at)}. Só título, veículo e link; a matéria completa está no veículo.</div>`, { seed: 202, rot: -.3, bg: '#f6f2ea', pad: 13, shadow: 5 })}</div>
     <div class="abs" style="left:28px;top:${newsList.length ? 150 + 60 + newsList.length * 48 + 24 : 320}px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">${esc((B.camara && B.camara.name) || 'Câmara municipal')}${camLabel ? ` (${esc(camLabel)})` : ''}</div>${camRows ? `<table class="t" style="font-size:10.5px"><tr><th>Data</th><th>Item</th><th>Tipo</th></tr>${camRows}</table>` : `<div style="font-size:11px;margin-bottom:6px">${esc((B.camara && B.camara.what) || 'Sem coleta automática disponível no momento.')}</div>`}<div class="cap" style="margin-top:4px">Fonte: <a href="${esc((B.camara && B.camara.site) || '')}">${esc((B.camara && B.camara.site) || '')}</a> · coletado em ${dBR(B.camara && B.camara.fetched_at)}.</div>`, { seed: 203, rot: .4, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
+    ${ritmoTop < 896 ? `<div class="abs" style="left:28px;top:${ritmoTop}px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:6px">Ritmo do período · publicações por dia</div><div style="display:flex;align-items:flex-end;gap:3px;height:64px">${dayBars}</div><div class="cap" style="margin-top:5px">${dLab(per.start)} a ${dLab(end)} · ${pubsWin} ${pubsWin === 1 ? 'publicação' : 'publicações'}${antes.length ? ` · manchetes anteriores ao período: ` : ''}</div>${antes.map((i) => `<div style="font-size:10px;margin-top:3px"><b>${dBR(String(i.published_at || i.date).slice(0, 10)).slice(0, 5)}</b> <a href="${esc(i.url)}">${esc(String(i.title).length > 110 ? String(i.title).slice(0, 107) + '…' : i.title)}</a> · ${esc(i.source && i.source.name ? i.source.name : (i.source || ''))}</div>`).join('')}`, { seed: 207, rot: -.2, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>` : ''}
     ${folio(2, 'Imprensa e Câmara')}</section>`)
 
   // ====== DESTAQUE (cartaz) ======
