@@ -247,8 +247,27 @@
         <ContributeBtn kind="noticia" :city="cityKey" :note="'Área protegida em ' + doc.name" :text="t('Sugerir fonte')" sm />
       </section>
 
+      <section id="mp-jornal" class="mp-s" aria-labelledby="mp-h-jornal">
+        <div class="chap mono"><b>09</b><i /><span>{{ t('Jornal') }}</span></div>
+        <h2 id="mp-h-jornal" class="display mp-h">{{ t('Jornal da cidade: edição semanal e mensal') }}</h2>
+        <p class="mp-lede">{{ t('Toda semana (domingo) e todo dia 1º, o Jornal do Vulcão fecha uma edição só desta cidade, com o que saiu na imprensa, na Câmara e nos dados públicos do período. Aberta para qualquer pessoa ler, sem login.') }}</p>
+        <p v-if="jrPending" class="mono mut" role="status">{{ t('Carregando…') }}</p>
+        <p v-else-if="!jrIssues.length" class="mut" role="status">{{ t('Ainda não há edições publicadas.') }}</p>
+        <VoGlassList v-else :n="4">
+          <li v-for="i in jrIssues" :key="i.id">
+            <span class="mono mp-jk">{{ t(i.kind === 'weekly' ? 'Semanal' : 'Mensal') }} · nº {{ i.number }}</span>
+            <b>{{ i.label }}</b>
+            <span class="mp-jb">
+              <a class="mono" :href="base + 'jornal/cidades/' + slug + '/' + i.file" target="_blank" rel="noopener">{{ t('Ler PDF') }}</a>
+              <a class="mono" :href="base + 'jornal/cidades/' + slug + '/' + i.html" target="_blank" rel="noopener">{{ t('Ler na web') }}</a>
+            </span>
+          </li>
+        </VoGlassList>
+        <p class="mono mp-src">{{ t('Fonte') }}: Jornal do Vulcão · {{ t('só fontes públicas, cada item com fonte e data') }} · <NuxtLink to="/jornal">{{ t('Todas as edições') }}</NuxtLink></p>
+      </section>
+
       <section id="mp-fontes" class="mp-s">
-        <div class="chap mono"><b>09</b><i /><span>{{ t('Coleta') }}</span></div>
+        <div class="chap mono"><b>10</b><i /><span>{{ t('Coleta') }}</span></div>
         <p class="mp-lede">{{ t('Esta página é montada por uma coleta automática diária (GitHub Actions) que lê fontes públicas e grava um arquivo por cidade. Fontes que falham mantêm o dado anterior, marcado.') }} {{ t('Última coleta') }}: {{ d(doc.generated_at) }}.</p>
         <ul class="mp-status mono"><li v-for="s in doc.status" :key="s.id" :class="{ bad: !s.ok }">{{ s.id }}: {{ s.ok ? 'ok' : (s.kept_previous ? t('falhou, dado anterior mantido') : t('falhou')) }}</li></ul>
       </section>
@@ -310,7 +329,10 @@ const KIND: Record<string, string> = { agente_cultural: 'Agente cultural', espac
 const sections = [
   { id: 'mp-resumo', l: 'Resumo' }, { id: 'mp-noticias', l: 'Notícias' }, { id: 'mp-camara', l: 'Câmara' }, { id: 'mp-fotos', l: 'Fotos' },
   { id: 'mp-vida', l: 'Biodiversidade' }, { id: 'mp-cultura', l: 'Cultura' }, { id: 'mp-pnab', l: 'PNAB' }, { id: 'mp-aguas', l: 'Águas' }, { id: 'mp-protegidas', l: 'Áreas protegidas' },
+  { id: 'mp-jornal', l: 'Jornal' },
 ]
+const { data: jr, pending: jrPending } = await useFetch<any>(() => `${base}jornal/cidades/${slug.value}/index.json`, { server: false, default: () => null })
+const jrIssues = computed(() => (jr.value?.issues ?? []).slice().sort((a: any, b: any) => String(b.end).localeCompare(String(a.end)) || String(a.kind).localeCompare(String(b.kind))))
 watch(doc, (v) => { if (v) nextTick(spy) })
 const go = (id: string) => { active.value = id; history.replaceState(null, '', '#' + id); document.getElementById(id)?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' }) }
 const cityNames = computed(() => [doc.value?.name, cityKey.value])
@@ -361,4 +383,6 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-others a { display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none } .mp-others a:hover { border-color:var(--acc) }
 .mp-src a { overflow-wrap: anywhere; }
 .mp-like { display:flex; align-items:center; gap:.6rem; margin:1rem 0 0; min-height:44px } .mp-like .mono { font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; opacity:.8 }
+.mp-jk { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-t) }
+.mp-jb { display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; margin-top:.3rem } .mp-jb a { color:var(--acc-t); font-size:.75rem; display:inline-block; padding-block:6px; text-underline-offset:3px }
 </style>

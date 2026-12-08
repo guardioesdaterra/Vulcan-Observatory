@@ -1,0 +1,52 @@
+{
+ "city": "ibitiura-de-minas",
+ "city_name": "Ibitiúra de Minas",
+ "issues": [
+  {
+   "id": "ibitiura-de-minas-monthly-2026-12-07",
+   "kind": "monthly",
+   "number": 1,
+   "city": "ibitiura-de-minas",
+   "city_name": "Ibitiúra de Minas",
+   "label": "dezembro de 2026 (até 7 de dezembro)",
+   "start": "2026-12-01",
+   "end": "2026-12-07",
+   "complete": false,
+   "data_as_of": "2026-12-07",
+   "pages": 3,
+   "headline": {
+    "noticias": 10,
+    "noticias_periodo": 7,
+    "camara": 6,
+    "cultura": 0
+   },
+   "file": "jornal-vulcao-ibitiura-de-minas-monthly-2026-12-07.pdf",
+   "bytes": 307601,
+   "html": "jornal-vulcao-ibitiura-de-minas-monthly-2026-12-07.html",
+   "generated_at": "2026-12-08T07:30:04.189Z"
+  },
+  {
+   "id": "ibitiura-de-minas-weekly-2026-12-07",
+   "kind": "weekly",
+   "number": 1,
+   "city": "ibitiura-de-minas",
+   "city_name": "Ibitiúra de Minas",
+   "label": "1 de dezembro a 7 de dezembro de 2026",
+   "start": "2026-12-01",
+   "end": "2026-12-07",
+   "complete": true,
+   "data_as_of": "2026-12-07",
+   "pages": 3,
+   "headline": {
+    "noticias": 10,
+    "noticias_periodo": 7,
+    "camara": 6,
+    "cultura": 0
+   },
+   "file": "jornal-vulcao-ibitiura-de-minas-weekly-2026-12-07.pdf",
+   "bytes": 306460,
+   "html": "jornal-vulcao-ibitiura-de-minas-weekly-2026-12-07.html",
+   "generated_at": "2026-12-08T07:29:58.363Z"
+  }
+ ]
+}
