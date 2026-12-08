@@ -92,8 +92,9 @@ a[target="_blank"]:not(.fab):not(.hs-go):not(.cb):not(.btn):not(.dhc-i)::after {
 .hero-in:has(.fs.open), .fs-row:has(.fs.open) { z-index:60 }
 @media (max-width:700px) { .fs-row.fs-r .fs { left:calc(var(--o, 0vw) * -.7) } .fs-row.fs-l .fs { left:calc(var(--o, 0vw) * .7) } }
 
-/* Hero meta vs reel: while the reel slide is active its panel covers the coordinates span (right edge sticks a few px past the panel). pages/index.vue owns the hero; hide that span here until the slide rotates, mirroring the .hero-h reel rule there. */
-.hero:has(.hs-bg.reelmode) .hero-meta span:last-child { visibility:hidden }
+/* Hero meta vs reel: an active reel panel covers the coordinates span (its right edge stuck a few px past the panel). Hide the span the instant a panel turns on (.reel.on / reelmode), and only let it return .7s after the panel starts fading out (its opacity transition is .6s), so the label never sits on the panel, even mid-transition. pages/index.vue owns the hero; this mirrors the .hero-h reel rule there. */
+.hero-meta span:last-child { transition:visibility 0s .7s }
+.hero:has(.hs-bg.reelmode) .hero-meta span:last-child, .hero:has(.reel.on) .hero-meta span:last-child { visibility:hidden; transition:none }
 
 /* Anchor targets sit below the fixed header and flash briefly when reached by a link. */
 .xp-s, .film, .anm, .ff, #dir, #xp-municipios-biota, [id^="film-"], [id^="xp-h-"] { scroll-margin-top: 96px }
