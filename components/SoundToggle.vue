@@ -11,8 +11,8 @@
 
 <script setup lang="ts">
 const { t } = useLocale()
-const { on, cc, active } = useBgAudio()
-const show = computed(() => !!active.value)
+const { on, cc, present } = useBgAudio()
+const show = computed(() => Object.keys(present.value).length > 0)
 </script>
 
 <style scoped>

@@ -1,7 +1,7 @@
 <template>
   <div ref="box" class="bgv" aria-hidden="true">
     <img class="bgv-p" :src="poster" alt="" loading="lazy" decoding="async" />
-    <video v-if="enabled" ref="vid" class="bgv-v" :class="{ on: ready }" muted loop playsinline preload="none" :poster="poster" @playing="ready = true" @error="enabled = false" @timeupdate="clamp" @ended="restart" @pause="onPause" />
+    <video v-if="enabled" ref="vid" class="bgv-v" :class="{ on: ready }" muted loop playsinline preload="none" :poster="poster" @playing="ready = true" @error="onErr" @timeupdate="clamp" @ended="restart" @pause="onPause" />
     <div class="bgv-scrim" />
   </div>
   <div v-if="bubble" class="bgv-rail" aria-hidden="true">
@@ -29,6 +29,8 @@ export const waitGate = () => gate ||= new Promise<void>((res) => {
 <script setup lang="ts">
 // Full-bleed background clip behind a section. Muted, looped over its first `limit` seconds so the download stays bounded,
 // started only when the section is near the viewport and paused when it leaves. Poster only for reduced motion / data saver / errors.
+// While the clip is playable and on screen it marks itself present in the shared bg-audio state, which is what makes the
+// global mute/unmute button (SoundToggle) show up over the section.
 const props = withDefaults(defineProps<{ clip: string; bg: string; poster?: string; limit?: number; bubble?: boolean }>(), { limit: 45, bubble: true })
 const { t } = useLocale()
 // Clips are not in the repo: the Cloudflare mirror serves them at /media/doc. GitHub Pages (a sub-path) has no copy, so it points at the mirror.
@@ -45,7 +47,8 @@ const SHAPES = ['blob', 'circle', 'arch', 'leaf', 'pill']
 const shape = computed(() => SHAPES[idx.value % SHAPES.length])
 const side = computed(() => (idx.value % 2 ? 'sd-r' : 'sd-l'))
 
-const { on: soundOn, ratios, report, forget, target, register } = useBgAudio()
+const { on: soundOn, ratios, report, forget, target, register, setPresent } = useBgAudio()
+const onErr = () => { enabled.value = false; setPresent(props.bg, false) }
 let inView = false, withAudio = false, cur = 0, raf = 0
 // Sound: after the user turns it on, every visible clip gets its own volume (crossfade by how much of it is on screen).
 // First time a clip needs sound it swaps to the -a file (same clip with AAC audio) at the same position.
@@ -110,6 +113,7 @@ onMounted(() => {
     const on = es[es.length - 1]?.isIntersecting
     inView = !!on
     if (on && !enabled.value && !vid.value) { await waitGate(); if (!inView || enabled.value) return; enabled.value = true; await nextTick(); const v = vid.value as HTMLVideoElement | null; if (v) { v.src = clipUrl(props.bg); v.muted = true; register(props.bg, v) } }
+    setPresent(props.bg, !!on && enabled.value)
     const v = vid.value
     if (!v) return
     if (on) v.play().catch(() => {}); else v.pause()
