@@ -12,8 +12,10 @@ export default defineNuxtPlugin((nuxtApp) => {
   new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['class'] })
   nuxtApp.hook('page:finish', apply)
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    const base = useRuntimeConfig().app.baseURL
-    const reg = () => navigator.serviceWorker.register(base + 'sw.js', { scope: base }).catch(() => { /* offline support is optional */ })
+    const cfg = useRuntimeConfig().app
+    // The build id versions the SW script URL: each deploy registers a new sw.js?v=<buildId>, and sw.js
+    // names its caches after that v, so a new deploy installs a fresh worker and purges the old caches on activate.
+    const reg = () => navigator.serviceWorker.register(cfg.baseURL + 'sw.js?v=' + encodeURIComponent(cfg.buildId || ''), { scope: cfg.baseURL }).catch(() => { /* offline support is optional */ })
     document.readyState === 'complete' ? reg() : addEventListener('load', reg, { once: true })
   }
 })
