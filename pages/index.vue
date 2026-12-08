@@ -100,7 +100,7 @@
       <BgVideo clip="scene-11" bg="bg-11" :bubble="false" />
       <div class="chap mono"><b>05</b><i /><span>{{ t(`Barragem`) }}</span></div>
       <h2 class="display big">{{ t(`Barragens em Caldas`) }}{{ damLevels ? ': ' + damLevels : '' }}</h2>
-      <p class="dam-l">{{ t(`Boletim da ANM, dados até`) }} {{ damUntil }}. {{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
+      <p class="dam-l">{{ damUntil ? t(`Boletim da ANM, dados até`) + ' ' + damUntil + '.' : t(`Boletim da ANM.`) }} {{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
       <Defer><LazyDamClip hydrate-on-visible /></Defer>
       <Defer><LazyDamBlock hydrate-on-visible /></Defer>
     </section>
