@@ -59,7 +59,7 @@ onMounted(async () => {
 
 // Edite os nomes aqui: 3 categorias (A, B, C) × 3 opções. A ordem dos .panel segue esta lista.
 const $=s=>document.querySelector(s),S=4;
-const dock=rootEl.value,cv=cvEl.value,svg=svgEl.value,tip=document.querySelector(".vdock-tip"),veil=document.querySelector(".vdock-veil"),hint=document.querySelector(".vdock-hint"),REST=.68;
+const dock=rootEl.value,cv=cvEl.value,svg=svgEl.value,tip=document.querySelector(".vdock-tip"),veil=document.querySelector(".vdock-veil"),hint=document.querySelector(".vdock-hint"),REST=innerWidth<800?.46:.4;
 let D=mkD();
 
 // ---------- Geometria (unidades de R, y para cima) ----------
