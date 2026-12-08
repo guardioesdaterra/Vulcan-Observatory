@@ -72,12 +72,17 @@ const tipPos = ref<Record<string, string>>({ left: '0px', top: '0px', visibility
 function tipPlace() {
   const b = btn.value, el = document.querySelector('.fs-tip') as HTMLElement | null
   if (!b || !el) return
-  const m = 10, vw = document.documentElement.clientWidth
+  const m = 10, vw = document.documentElement.clientWidth, vh = window.innerHeight
   const r = b.getBoundingClientRect()
+  const h = el.offsetHeight
   const w = Math.min(el.offsetWidth, vw - 2 * m)
   const left = Math.round(Math.min(Math.max(r.left + r.width / 2 - w / 2, m), vw - w - m))
-  let top = r.top - el.offsetHeight - 9
-  if (top < m) top = r.bottom + 9
+  const above = r.top - h - 9, below = r.bottom + 9
+  const fitsAbove = above >= m, fitsBelow = below + h <= vh - m
+  // big (hero wolf) prefers below: the hero tagline sits right above the silhouette
+  let top: number
+  if (props.big) top = fitsBelow ? below : fitsAbove ? above : Math.max(m, Math.min(below, vh - h - m))
+  else top = fitsAbove ? above : fitsBelow ? below : Math.max(m, Math.min(above, vh - h - m))
   tipPos.value = { left: left + 'px', top: Math.round(top) + 'px', visibility: 'visible' }
 }
 function tipShow() { if (open.value) return; tip.value = true; tipPos.value = { ...tipPos.value, visibility: 'hidden' }; nextTick(() => { tipPlace(); requestAnimationFrame(tipPlace) }) }
