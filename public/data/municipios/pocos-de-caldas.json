@@ -5,7 +5,7 @@
  "ibge": 3151800,
  "lat": -21.7878,
  "lon": -46.5619,
- "generated_at": "2026-12-07T06:41:43.702Z",
+ "generated_at": "2026-12-08T21:15:58.540Z",
  "blocks": {
   "wikipedia": {
    "fetched_at": "2026-12-07T06:41:43.702Z",
@@ -358,12 +358,98 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T21:15:58.540Z",
    "name": "Câmara Municipal de Poços de Caldas",
    "site": "https://www.pocosdecaldas.mg.leg.br/",
-   "items": [],
-   "method": "link",
-   "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
+   "items": [
+    {
+     "title": "4. Rio de Janeiro-RJ: a lei que quase existiu",
+     "date": "2026-12-08",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada/4-rio-de-janeiro-rj-a-lei-que-quase-existiu"
+    },
+    {
+     "title": "Câmara de Poços elege nova Mesa Diretora para o biênio 2027/2028",
+     "text": "Nova composição",
+     "date": "2026-12-07",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/camara-de-pocos-elege-nova-mesa-diretora-para-o-bienio-2027-2028"
+    },
+    {
+     "title": "3. Guarulhos-SP: o bloco que entrou no calendário",
+     "date": "2026-12-07",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada/guarulhos-sp-o-bloco-que-entrou-no-calendario"
+    },
+    {
+     "title": "Cerimônia de inauguração da TV Câmara acontece na próxima sexta-feira",
+     "text": "Rede Legislativa de Rádio e TV",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/cerimonia-de-inauguracao-da-tv-camara-acontece-na-proxima-sexta-feira"
+    },
+    {
+     "title": "Dofu questiona andamento de programa de cidadania e sustentabilidade nas escolas",
+     "text": "Educação cidadã",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/dofu-questiona-andamento-de-programa-de-cidadania-e-sustentabilidade-nas-escolas"
+    },
+    {
+     "title": "Audiência vai debater desafios e propostas para o fortalecimento do turismo em Poços",
+     "text": "Demandas",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/audiencia-vai-debater-desafios-e-propostas-para-o-fortalecimento-do-turismo-em-pocos"
+    },
+    {
+     "title": "Flavinho aciona MP por atrasos nos pagamentos às instituições e falta de transporte rural",
+     "text": "Ofícios",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/flavinho-aciona-mp-por-atrasos-nos-pagamentos-as-instituicoes-e-falta-de-transporte-rural"
+    },
+    {
+     "title": "Escola SESI e PUC Minas são destaques no Câmara em Visita de novembro",
+     "text": "Educação para cidadania",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/escola-sesi-e-puc-minas-sao-destaques-no-camara-em-visita-de-novembro"
+    },
+    {
+     "title": "2 . Ribeirão Preto-SP: um dia contra o estigma",
+     "date": "2026-12-04",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada/2-ribeirao-preto-sp-um-dia-contra-o-estigma"
+    },
+    {
+     "title": "Câmara realiza Sessão Comemorativa pelos 20 anos do SAMU em Poços de Caldas",
+     "text": "Reconhecimento",
+     "date": "2026-12-03",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/camara-realiza-sessao-comemorativa-pelos-20-anos-do-samu-em-pocos-de-caldas"
+    },
+    {
+     "title": "Mafra questiona suspensão de licitação do Plano de Saneamento e seus impactos após chuvas",
+     "text": "Requerimento",
+     "date": "2026-12-03",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/mafra-questiona-suspensao-de-licitacao-do-plano-de-saneamento-e-seus-impactos-apos-chuvas"
+    },
+    {
+     "title": "Álvaro Cagnani recebe resposta sobre prevenção e atendimento de pneumonia infantil",
+     "text": "Pediatria",
+     "date": "2026-12-03",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/alvaro-cagnani-recebe-resposta-sobre-prevencao-e-atendimento-de-pneumonia-infantil"
+    },
+    {
+     "title": "1. Minas Gerais: o caminho de Guimarães Rosa",
+     "date": "2026-12-03",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada/1-minas-gerais-o-caminho-de-guimaraes-rosa"
+    },
+    {
+     "title": "1ª temporada",
+     "date": "2026-12-02",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada"
+    },
+    {
+     "title": "Dose Legal",
+     "text": "Um pouquinho diário de legislação inusitada que surge pelo Brasil",
+     "date": "2026-12-02",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal"
+    }
+   ],
+   "method": "rss",
+   "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
    "fetched_at": "2026-12-07T06:41:43.702Z",
@@ -2865,19 +2951,23 @@
  "status": [
   {
    "id": "wikipedia",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikidata",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "inat",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "camara",
@@ -2885,55 +2975,68 @@
   },
   {
    "id": "culture",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "munic",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "pnab",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "wikisections",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "ibge",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "heritage",
-   "ok": true
+   "ok": true,
+   "kept": true
+  },
+  {
+   "id": "spots",
+   "ok": true,
+   "kept": true
   },
   {
    "id": "geopark",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "osmplaces",
-   "ok": false,
-   "error": "osmplaces: overpass unavailable",
-   "kept_previous": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "visit",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "cnuc",
-   "ok": true
+   "ok": true,
+   "kept": true
   },
   {
    "id": "news",
-   "ok": true
+   "ok": true,
+   "kept": true
   }
  ]
 }
