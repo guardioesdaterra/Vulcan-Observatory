@@ -161,7 +161,7 @@ export default defineNuxtPlugin((nuxtApp) => {
         if (phase === 'grow') {
           tg += step; const g = Math.min(1, tg / GROW); draw(g, now)
           if (g >= 1) { phase = 'hold'; ok(); if (pendingReveal) phase = 'reveal' }
-        } else if (phase === 'hold') { draw(1, now); if (pendingReveal) phase = 'reveal' }
+        } else if (phase === 'hold') { if (pendingReveal) phase = 'reveal'; else { raf = requestAnimationFrame(frame); return } }
         else if (phase === 'reveal') {
           tr += step; const q = Math.min(1, tr / REVEAL); draw(1 + q, now)
           if (q >= 1) return stop()
@@ -195,6 +195,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     ;(nuxtApp as any).$lenis?.scrollTo(0, { immediate: true }); window.scrollTo(0, 0)
     // the new page's mount work (hydration, observers, data parse) runs while the web is still fully grown; the reveal starts once the main thread is idle
     const go = () => { pendingReveal = true }
-    requestAnimationFrame(() => requestAnimationFrame(() => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(go, { timeout: 450 }) : setTimeout(go, 120))))
+    requestAnimationFrame(() => requestAnimationFrame(() => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(go, { timeout: 300 }) : setTimeout(go, 120))))
   })
 })

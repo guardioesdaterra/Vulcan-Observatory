@@ -15,6 +15,11 @@ export default defineNuxtPlugin(() => {
     lenis.on('scroll', ScrollTrigger.update)
     gsap.ticker.add((t) => lenis!.raf(t * 1000))
     gsap.ticker.lagSmoothing(0)
+    // idle: stop the per-frame Lenis tick when nothing scrolls and no tween runs
+    let idleT: ReturnType<typeof setTimeout> | null = null
+    const arm = () => { if (idleT) clearTimeout(idleT); idleT = setTimeout(() => { if (!gsap.globalTimeline.getChildren(true, true, true).length) gsap.ticker.sleep() }, 400) }
+    lenis.on('scroll', () => { gsap.ticker.wake(); arm() })
+    addEventListener('pointerdown', () => gsap.ticker.wake(), { capture: true, passive: true })
   }
   return { provide: { gsap, ScrollTrigger, SplitText, Flip, lenis } }
 })
