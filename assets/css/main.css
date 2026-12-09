@@ -236,3 +236,8 @@ html.bloom-busy * { -webkit-backdrop-filter:none !important; backdrop-filter:non
   .dock, .dk-sub, .sn-dock, .sn-sheet, .snd { --g-bg:rgba(8,8,8,.94) }
   main .filters.filters { -webkit-backdrop-filter:none; backdrop-filter:none }
 }
+
+/* admin "Localizar campo" highlight (plugins/focus-field.client.ts) */
+.ff-hit { outline: 3px solid #ff5a1f !important; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(255,90,31,.28) !important; animation: ffp 1.2s ease-in-out 4 }
+@keyframes ffp { 50% { box-shadow: 0 0 0 11px rgba(255,90,31,.08) } }
+@media (prefers-reduced-motion: reduce) { .ff-hit { animation: none } }
