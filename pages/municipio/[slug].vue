@@ -136,9 +136,11 @@
         <template v-if="B.inat">
           <p class="mp-lede">{{ n(B.inat.species_total) }} {{ t('espécies e') }} {{ n(B.inat.observations_total ?? 0) }} {{ t('observações em') }} {{ B.inat.place }}. {{ t('Só entram registros de grau pesquisa, com identificação confirmada pela comunidade. Isso é registro de observação, não inventário científico completo.') }}</p>
           <ul class="mp-groups mono"><li v-for="(v, k) in B.inat.by_group" :key="k"><b>{{ n(v) }}</b> {{ t(GROUP[k] ?? k) }}</li></ul>
-          <MoreList tag="ul" :n="4" lazy class="mp-spp">
-            <li v-for="s in B.inat.top" :key="s.name"><img v-if="s.photo" :src="s.photo" :alt="s.common || s.name" loading="lazy" /><div><a :href="s.url" target="_blank" rel="noopener">{{ s.common || s.name }}</a><i class="mut"> {{ s.name }}</i><span class="mono mut">{{ n(s.count) }} {{ t('observações') }}<template v-if="s.photo_credit"> · {{ s.photo_credit }}</template></span></div></li>
-          </MoreList>
+          <ul class="mp-spp">
+            <li v-for="s in spShown" :key="s.name"><img v-if="s.photo" :src="s.photo" :alt="s.common || s.name" loading="lazy" /><div><a :href="s.url" target="_blank" rel="noopener">{{ s.common || s.name }}</a><i class="mut"> {{ s.name }}</i><span class="mono mut">{{ n(s.count) }} {{ t('observações') }}<template v-if="s.photo_credit"> · {{ s.photo_credit }}</template></span></div></li>
+          </ul>
+          <p v-if="spCan" class="mp-more"><button type="button" class="btn line" :disabled="spBusy" @click="spMore">{{ spBusy ? t('Carregando…') : t('Ver mais') }}</button><span class="mono mut"> {{ n(spList.length) }} / {{ n(B.inat.species_total) }}</span></p>
+          <p v-if="spErr" class="mono mp-src" role="status">{{ t('Não consegui carregar mais espécies agora (sem conexão com o iNaturalist). Tente de novo ou veja a lista completa no iNaturalist.') }} <a :href="B.inat.species_url" target="_blank" rel="noopener">iNaturalist</a></p>
           <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.inat.url" target="_blank" rel="noopener">iNaturalist</a> · {{ t('coletado em') }} {{ d(B.inat.fetched_at) }}</p>
         </template>
         <p v-else class="mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
@@ -356,6 +358,41 @@ const cityKey = computed(() => (doc.value?.name === 'Ibitiúra de Minas' ? 'Ibit
 const lede = computed(() => t('Notícias, Câmara, fotos, biodiversidade, cultura e áreas protegidas, cada item com fonte e data.'))
 const nf = new Intl.NumberFormat('pt-BR')
 const n = (v: number) => nf.format(v)
+// iNaturalist species: the stored top 12 render first; "Ver mais" loads the next species live (species_counts, research grade, 12 per page) and keeps them for the session.
+const SP_PAGE = 12
+const spCache: Map<number, any[]> = ((globalThis as any).__spCache ??= new Map())
+const spExtra = ref<any[]>([])
+const spPage = ref(1)
+const spBusy = ref(false)
+const spErr = ref(false)
+const spShownN = ref(4)
+const spList = computed<any[]>(() => [...(B.value.inat?.top ?? []), ...spExtra.value])
+const spShown = computed(() => spList.value.slice(0, spShownN.value))
+const spTotal = computed(() => B.value.inat?.species_total ?? 0)
+const spCan = computed(() => !!B.value.inat && (spShownN.value < spList.value.length || (spList.value.length < spTotal.value && !spTotalCap.value)))
+const spNorm = (r: any) => ({ name: r.taxon.name, common: r.taxon.preferred_common_name ?? null, count: r.count, url: `https://www.inaturalist.org/taxa/${r.taxon.id}`, photo: r.taxon.default_photo?.square_url ?? null, photo_credit: r.taxon.default_photo?.attribution ?? null })
+async function spFetch() {
+  const pid = B.value.inat.place_id as number
+  const key = pid * 1000 + spPage.value + 1
+  const hit = spCache.get(key)
+  const rows = hit ?? (await $fetch<any>(`https://api.inaturalist.org/v1/observations/species_counts?place_id=${pid}&quality_grade=research&locale=pt-BR&rank=species&per_page=${SP_PAGE}&page=${spPage.value + 1}`, { timeout: 15000 })).results.map(spNorm)
+  if (!hit) spCache.set(key, rows)
+  const seen = new Set(spList.value.map((x: any) => x.name))
+  spExtra.value = [...spExtra.value, ...rows.filter((x: any) => !seen.has(x.name))]
+  spPage.value++
+  if (!rows.length) spTotalCap.value = true
+}
+const spTotalCap = ref(false)
+async function spMore() {
+  if (spBusy.value) return
+  spErr.value = false
+  const want = spShownN.value + 8
+  spBusy.value = true
+  try {
+    while (spList.value.length < want && spList.value.length < spTotal.value && !spTotalCap.value) await spFetch()
+  } catch { spErr.value = true } finally { spBusy.value = false }
+  spShownN.value = Math.min(want, spList.value.length) || spShownN.value
+}
 const d = (s?: string | null) => (s ? s.slice(0, 10).split('-').reverse().join('/') : '')
 const host = (u: string) => { try { return new URL(u).hostname } catch { return '' } }
 const GROUP: Record<string, string> = { Aves: 'aves', Mammalia: 'mamíferos', Reptilia: 'répteis', Amphibia: 'anfíbios', Insecta: 'insetos', Plantae: 'plantas', Fungi: 'fungos', Arachnida: 'aracnídeos', Actinopterygii: 'peixes' }
@@ -419,7 +456,7 @@ useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory`
 .mp-photos { list-style:none; margin:1rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr)); gap:1rem }
 .mp-photos li { display:grid; gap:.4rem; align-content:start } .mp-photos img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r); display:block; background:var(--surface) }
 .mp-groups { list-style:none; margin:1rem 0; padding:0; display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; font-size:.75rem } .mp-groups b { color:var(--acc-t); font-weight:500 }
-.mp-spp { list-style:none; margin:1rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); gap:.8rem 1.4rem }
+.mp-more { margin:.4rem 0 1.2rem; display:flex; align-items:center; gap:.8rem } .mp-spp { list-style:none; margin:1rem 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)); gap:.8rem 1.4rem }
 .mp-spp li { display:flex; gap:.8rem; align-items:center; border-top:1px solid var(--hair); padding-top:.6rem } .mp-spp img { width:56px; height:56px; object-fit:cover; border-radius:8px; flex:none } .mp-spp div { display:grid; gap:.1rem; font-size:.9rem } .mp-spp a { color:var(--ink) } .mp-spp .mono { font-size:.68rem }
 .mp-cul { display:flex; gap:.7rem; align-items:flex-start } .mp-cul-b { display:grid; gap:.1rem } .mp-av { width:40px; height:40px; object-fit:cover; border-radius:50%; flex:none; background:var(--surface); margin-top:2px }
 .mp-com { color:var(--acc-t); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; width:max-content; border-bottom:1px solid currentColor; padding-bottom:4px }

@@ -368,6 +368,7 @@ export const EN: Record<string, string> = {
  "Buscar titular, substância ou número": "Search holder, substance or number",
  "resultados": "results",
  "Carregando…": "Loading…",
+ "Não consegui carregar mais espécies agora (sem conexão com o iNaturalist). Tente de novo ou veja a lista completa no iNaturalist.": "Could not load more species right now (no connection to iNaturalist). Try again or see the full list on iNaturalist.",
  "terras raras": "rare earths",
  "associada a terras raras": "rare-earth associated",
  "O filtro Terras raras inclui substâncias associadas, como zircônio e minério de urânio, pela classificação do EG-Maps.": "The Rare earths filter includes associated substances, such as zircon and uranium ore, following the EG-Maps classification.",
