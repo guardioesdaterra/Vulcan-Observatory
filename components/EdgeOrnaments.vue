@@ -75,9 +75,9 @@ const serraS = u('serra')
 .orn-peg { position:absolute; width:var(--peg,72px); height:var(--peg,72px); opacity:.88 }
 .orn-peg.casc { top:auto; bottom:0; width:var(--casc,200px); height:var(--casc,200px) }
 .orn-peg.casc.a { left:calc(var(--casc,200px) * var(--casc-bleed,18%) / -100%); right:auto }
-.orn-peg.grove.a { right:0; top:15% }
+.orn-peg.grove.a { right:calc(var(--casc,200px) * .72); top:auto; bottom:0 }
 .orn-peg.casc.b { right:calc(var(--casc,200px) * var(--casc-bleed,18%) / -100%); left:auto }
-.orn-peg.grove.b { left:0; top:62% }
+.orn-peg.grove.b { left:calc(var(--casc,200px) * .72); top:auto; bottom:0 }
 /* flor de ipê: pequena, ao pé da araucária, lendo como flor do bosque */
 .orn-flw { position:absolute; top:var(--ft,14px); opacity:.92; background-size:100% 100%; background-repeat:no-repeat; animation:flwSway 6s ease-in-out infinite alternate; transform-origin:50% 100% }
 @keyframes flwSway { from { translate:0 0 } to { translate:0 2px } }
