@@ -74,7 +74,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const camList = (camWin.length ? camWin : camAll.slice().sort(byDate)).slice(0, 6)
   const camLabel = camWin.length ? `${camWin.length} no período` : (camAll.length ? 'os mais recentes coletados' : '')
 
-  const cultura = (B.culture && B.culture.items) || []
+  const cultura = ((B.culture && B.culture.items) || []).filter((c) => c && c.name && !/sem nome/i.test(c.name))
   const inat = B.inat || null
   const pop = (B.ibge && B.ibge.population) || (B.wikidata && B.wikidata.population) || null
   const munic = (B.munic && B.munic.items) || []
@@ -252,7 +252,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const srcRows = [
     B.news && ['Imprensa (Google News, Bing News, feeds oficiais)', (B.news.fetched_at || '').slice(0, 10), 'títulos e links'],
     B.camara && [B.camara.name || 'Câmara municipal', (B.camara.fetched_at || '').slice(0, 10), B.camara.method || 'coleta'],
-    B.culture && ['Mapa da Cultura / OpenStreetMap (lugares)', (B.culture.fetched_at || '').slice(0, 10), 'ODbL'],
+    B.culture && ['Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap', (B.culture.fetched_at || '').slice(0, 10), 'fonte e data em cada item; ODbL (OSM)'],
     inat && ['iNaturalist', (inat.fetched_at || '').slice(0, 10), 'CC0/CC BY-NC por observador'],
     B.wikipedia && ['Wikipédia', (B.wikipedia.fetched_at || '').slice(0, 10), B.wikipedia.license || 'CC BY-SA 4.0'],
     B.munic && ['IBGE · MUNIC', (B.munic.fetched_at || '').slice(0, 10), 'pesquisa pública'],
@@ -267,8 +267,8 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     <div class="abs" style="left:28px;top:150px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Cultura mapeada (${fmt(cultura.length)})</div>${culRows ? `<table class="t" style="font-size:10px">${culRows}</table>` : '<div style="font-size:11px">Nenhum item nesta coleta.</div>'}<div class="cap">${esc((B.culture && B.culture.note) || '')} · coletado em ${dBR(B.culture && B.culture.fetched_at)}.</div>`, { seed: 302, rot: -.4, bg: '#f6f2ea', pad: 13, shadow: 5 })}</div>
     <div class="abs" style="left:408px;top:150px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Território e natureza</div><div style="font-size:10.5px;line-height:1.5">${inat ? `<b>${fmt(inat.species_total)}</b> espécies e <b>${fmt(inat.observations_total)}</b> observações no <a href="${esc(inat.url)}">iNaturalist</a> (${esc(inat.quality || 'grau pesquisa')}).<br>` : ''}${pnab ? `<b>${fmt(pnab)}</b> links públicos da PNAB acompanhados.<br>` : ''}${B.protegidas && B.protegidas.total != null ? `<b>${fmt(B.protegidas.total)}</b> áreas protegidas no município.<br>` : ''}</div>${municRows ? `<div class="rule thin"></div><div class="lbl" style="margin:6px 0 3px">MUNIC · IBGE</div><table class="t" style="font-size:9.5px">${municRows}</table>` : ''}${fallsHtml}${visitHtml}`, { seed: 303, rot: .5, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>
     <div class="abs" style="left:28px;top:570px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Fontes desta edição</div><table class="t" style="font-size:10px"><tr><th>Fonte</th><th>Coletado em</th><th>Licença / tipo</th></tr>${srcRows}</table><div class="cap">Cada número desta edição vem de uma das fontes acima, com data de coleta. Nada entra sem fonte pública.</div>`, { seed: 304, rot: -.3, bg: '#f6f2ea', pad: 12, shadow: 5, tape: 1 })}</div>
-    <div class="abs" style="left:28px;top:850px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Método</div><div style="font-size:10px;line-height:1.45">Toda semana (domingo) e todo mês (dia 1º) o observatório fecha uma edição por cidade com o que as fontes públicas publicaram no período. Rascunhos e dados sem fonte não entram. O histórico de edições fica aberto no site, na página da cidade e no Jornal.</div>`, { seed: 305, rot: .6, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>
-    <div class="abs" style="left:408px;top:850px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Expediente</div><div style="font-size:9.5px;line-height:1.4">Jornal do Vulcão · Observatório do Planalto Alcalino, Earth Guardians<br>Edição ${kindTxt} nº ${number} de ${esc(doc.name)} · ${esc(label)}<br>Dados fechados em ${dBR(dataAsOf)}.<br>Site: guardioesdaterra.github.io/Vulcan-Observatory</div>`, { seed: 306, rot: -.6, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
+    <div class="abs" style="left:28px;top:915px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Método</div><div style="font-size:10px;line-height:1.45">Toda semana (domingo) e todo mês (dia 1º) o observatório fecha uma edição por cidade com o que as fontes públicas publicaram no período. Rascunhos e dados sem fonte não entram. O histórico de edições fica aberto no site, na página da cidade e no Jornal.</div>`, { seed: 305, rot: .6, bg: '#f6f2ea', pad: 12, shadow: 5 })}</div>
+    <div class="abs" style="left:408px;top:915px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Expediente</div><div style="font-size:9.5px;line-height:1.4">Jornal do Vulcão · Observatório do Planalto Alcalino, Earth Guardians<br>Edição ${kindTxt} nº ${number} de ${esc(doc.name)} · ${esc(label)}<br>Dados fechados em ${dBR(dataAsOf)}.<br>Site: guardioesdaterra.github.io/Vulcan-Observatory</div>`, { seed: 306, rot: -.6, bg: '#ffd23f', pad: 12, shadow: 5, tape: 1 })}</div>
     ${folio(tot, 'Fontes')}</section>`)
 
   // ---- dados brutos da edição (JSON + CSV públicos, ao lado do PDF) ----
@@ -277,12 +277,12 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const items = [
     ...rawNews.map((i) => ({ section: 'noticias', date: String(i.date || '').slice(0, 10), title: i.title || '', source: i.source || '', url: i.url || '', license: '' })),
     ...rawCam.map((i) => ({ section: 'camara', date: String(i.date || '').slice(0, 10), title: i.title || '', source: (B.camara && B.camara.name) || 'Câmara municipal', url: i.url || '', license: '' })),
-    ...cultura.map((c) => ({ section: 'cultura', date: '', title: c.name || '', source: 'Mapa da Cultura / OpenStreetMap', url: c.url || '', license: 'ODbL' })),
+    ...cultura.map((c) => ({ section: 'cultura', date: '', title: c.name || '', source: c.source || 'Mapa da Cultura / OpenStreetMap', url: c.url || '', license: 'ODbL' })),
   ]
   const sources = [
     B.news && { name: 'Imprensa (Google News, Bing News, feeds oficiais)', collected: String(B.news.fetched_at || '').slice(0, 10), license: 'títulos e links' },
     B.camara && { name: B.camara.name || 'Câmara municipal', collected: String(B.camara.fetched_at || '').slice(0, 10), license: B.camara.method || 'coleta', url: B.camara.site || '' },
-    B.culture && { name: 'Mapa da Cultura / OpenStreetMap', collected: String(B.culture.fetched_at || '').slice(0, 10), license: 'ODbL' },
+    B.culture && { name: 'Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap', collected: String(B.culture.fetched_at || '').slice(0, 10), license: 'ODbL' },
     inat && { name: 'iNaturalist', collected: String(inat.fetched_at || '').slice(0, 10), license: 'CC0/CC BY-NC por observador', url: inat.url || '' },
     B.wikipedia && { name: 'Wikipédia', collected: String(B.wikipedia.fetched_at || '').slice(0, 10), license: B.wikipedia.license || 'CC BY-SA 4.0', url: B.wikipedia.url || '' },
     B.munic && { name: 'IBGE · MUNIC', collected: String(B.munic.fetched_at || '').slice(0, 10), license: 'pesquisa pública' },
