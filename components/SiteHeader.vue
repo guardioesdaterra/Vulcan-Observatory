@@ -34,6 +34,9 @@
           <button type="button" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
         </div>
         <FontScale class="vh-fs" />
+        <button type="button" class="vh-ic vh-search" :aria-label="t('Buscar')" :title="t('Buscar') + ' (Ctrl K)'" @click="requestOpen">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
+        </button>
         <button type="button" class="vh-ic" :aria-label="isDark ? t('Tema claro') : t('Tema escuro')" :title="isDark ? t('Tema claro') : t('Tema escuro')" @click="choice = isDark ? 'light' : 'dark'">
           <svg v-if="isDark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" /></svg>
           <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
@@ -46,6 +49,10 @@
     <div id="vh-sheet" class="vh-sheet" :aria-hidden="!open" @click="onNav">
       <nav class="vh-big" :aria-label="t('Principal')"><NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to" :tabindex="open ? 0 : -1">{{ t(l.l) }}</NuxtLink></nav>
       <div class="vh-sheet-row">
+        <button type="button" class="vh-more vh-sheet-search" @click="open = false; requestOpen()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
+          {{ t('Buscar no site') }}
+        </button>
         <a :href="legacy" class="vh-more" :tabindex="open ? 0 : -1">More Info</a>
         <div class="vh-lang" role="group" aria-label="Idioma / Language">
           <button type="button" :tabindex="open ? 0 : -1" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
@@ -139,6 +146,7 @@ const onNav = (e: Event) => { if ((e.target as HTMLElement).closest('a')) open.v
 watch(() => route.fullPath, () => { open.value = false; maisOpen.value = false })
 const { choice, isDark } = useTheme()
 const { t, locale, setLocale } = useLocale()
+const { requestOpen } = useCommandSearch()
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { me.value = r.me; await nextTick(); fit() } })
 </script>
@@ -178,6 +186,7 @@ onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { 
 .vh-cta-ic { flex:none }
 .vh-cta-t { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .vh-more:hover { background:var(--acc); border-color:var(--acc); color:#fff }
+.vh-sheet-search { gap:.45rem; background:none; cursor:pointer; font-family:var(--sans) } .vh-sheet-search svg { flex:none }
 .vh-lang { display:inline-flex; padding:3px; border-radius:99px; background:color-mix(in srgb, currentColor 10%, transparent) }
 .vh-lang button { all:unset; box-sizing:border-box; cursor:pointer; min-width:34px; min-height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:99px; font:600 13px/1 var(--sans); letter-spacing:.08em; opacity:.75; transition:background .25s, color .25s, opacity .25s } .vh-lang button:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
 .vh-lang button.on { opacity:1; background:var(--acc); color:#fff }
@@ -192,7 +201,7 @@ onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { 
   .vh-bar { height:auto; display:flex; justify-content:space-between; background:none; border:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; padding:0; gap:.5rem }
   .vh-logo, .vh-tools { background:var(--vh-bg); border:1px solid var(--vh-br); border-radius:99px; -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s }
   .vh-logo { padding:0 .95rem 0 .8rem; min-height:48px; min-width:0; font-size:13px; letter-spacing:.07em } .vh-v { width:20px; height:20px }
-  .vh-nav, .vh-tools > .vh-lang, .vh-tools > .vh-more, .vh-tools > .vh-fs { display:none }
+  .vh-nav, .vh-tools > .vh-lang, .vh-tools > .vh-more, .vh-tools > .vh-fs, .vh-tools > .vh-search { display:none }
   .vh-tools { padding:2px; gap:0 } .vh-ic { width:44px; height:44px } .vh-burger { display:inline-grid }
   .vh-sheet { display:flex; flex-direction:column; justify-content:center; gap:2rem; position:fixed; inset:0; z-index:-1; padding:96px var(--pad) calc(40px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter:blur(26px) saturate(1.5); backdrop-filter:blur(26px) saturate(1.5); color:var(--ink); opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s; pointer-events:none }
   .vh.open .vh-sheet { opacity:1; visibility:visible; pointer-events:auto }
@@ -206,7 +215,7 @@ onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { 
 .vh.compact .vh-logo, .vh.compact .vh-tools { background:var(--vh-bg); border:1px solid var(--vh-br); border-radius:99px; -webkit-backdrop-filter:blur(20px) saturate(1.7); backdrop-filter:blur(20px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s }
 .vh.compact .vh-logo { padding:0 .95rem 0 .8rem; min-height:48px; min-width:0; font-size:13px; letter-spacing:.07em }
 .vh.compact .vh-v { width:20px; height:20px }
-.vh.compact .vh-nav, .vh.compact .vh-tools > .vh-lang, .vh.compact .vh-tools > .vh-more, .vh.compact .vh-tools > .vh-fs { display:none }
+.vh.compact .vh-nav, .vh.compact .vh-tools > .vh-lang, .vh.compact .vh-tools > .vh-more, .vh.compact .vh-tools > .vh-fs, .vh.compact .vh-tools > .vh-search { display:none }
 .vh.compact .vh-tools { padding:2px; gap:0 }
 .vh.compact .vh-ic { width:44px; height:44px }
 .vh.compact .vh-burger { display:inline-grid }
