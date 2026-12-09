@@ -5,6 +5,7 @@
 import { gunzipSync } from 'node:zlib'
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { decodeEntities, parseFeed, isExcluded } from './lib.mjs'
+import { mapsForCity, writeChecked } from './gmaps-merge.mjs'
 
 const OUT = 'public/data/municipios'
 const UA = 'VulcanObservatoryBot/0.3 (+https://github.com/guardioesdaterra/Vulcan-Observatory; contato via repositorio)'
@@ -373,8 +374,18 @@ async function falls(c, ctx) {
     seen.add(p.name.toLowerCase())
     items.push({ name: p.name, url, source: p.sources?.[0]?.system ?? 'Mapa do Vulcan', lat: p.lat ?? null, lon: p.lon ?? null })
   }
+  for (const m of mapsForCity(c, items).falls) items.push(m)
   items.sort((a, b) => a.name.localeCompare(b.name, 'pt'))
-  return { items, source: 'OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan', license_url: 'https://opendatacommons.org/licenses/odbl/1-0/', note: 'Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa.' }
+  return { items, source: 'OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan', license_url: 'https://opendatacommons.org/licenses/odbl/1-0/', note: 'Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa.' }
+}
+// Google Maps places (tourist spots and cultural spaces) for the city, minus what OSM already lists in osmplaces/falls.
+function gmapsplaces(c) {
+  const prev = existsSync(`${OUT}/${c.slug}.json`) ? JSON.parse(readFileSync(`${OUT}/${c.slug}.json`, 'utf8')) : { blocks: {} }
+  const osm = [...(prev.blocks?.osmplaces?.see ?? []), ...(prev.blocks?.osmplaces?.stay ?? []), ...(prev.blocks?.falls?.items ?? []).filter((i) => i.source !== 'Google Maps')]
+  writeChecked()
+  const items = mapsForCity(c, osm).places
+  if (!items.length) return null
+  return { items, source: 'Google Maps', note: 'Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem.' }
 }
 async function ibge(c) {
   const g = (u) => get(u)
@@ -403,7 +414,7 @@ if (ctx.places.length) writeFileSync(OUT + '/_places.json', JSON.stringify(ctx.p
 if (existsSync('public/data/entities.json')) ctx.entities = JSON.parse(readFileSync('public/data/entities.json', 'utf8')).entities
 for (const f of ['public/data/news.json', 'public/data/noticias.json']) if (existsSync(f)) { const j = JSON.parse(readFileSync(f, 'utf8')); ctx.news = j.items ?? j.entities ?? (Array.isArray(j) ? j : []); break }
 
-const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['spots', spots], ['geopark', geopark], ['osmplaces', osmplaces], ['falls', falls], ['visit', visit], ['cnuc', cnuc], ['news', news]]
+const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['spots', spots], ['geopark', geopark], ['osmplaces', osmplaces], ['falls', falls], ['gmapsplaces', gmapsplaces], ['visit', visit], ['cnuc', cnuc], ['news', news]]
 const index = { generated_at: now, cities: [] }
 let failed = 0
 for (const c of CITIES) {

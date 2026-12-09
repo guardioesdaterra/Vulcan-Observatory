@@ -1077,10 +1077,138 @@
   },
   "falls": {
    "fetched_at": "2026-12-09T00:46:50.255Z",
-   "items": [],
-   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "items": [
+    {
+     "name": "Cachoeira Antônio Monteiro",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Ant%C3%B4nio+Monteiro&query_place_id=ChIJgZUN7wuTyZQRaip0m3DUDRQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.948038,
+     "lon": -46.415969999999994,
+     "place_id": "ChIJgZUN7wuTyZQRaip0m3DUDRQ"
+    },
+    {
+     "name": "Cachoeira Baciao",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Baciao&query_place_id=ChIJD1PWAUmTyZQRcI7bzTosFBo",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.923354999999997,
+     "lon": -46.4226649,
+     "place_id": "ChIJD1PWAUmTyZQRcI7bzTosFBo"
+    },
+    {
+     "name": "Cachoeira dos Duendes",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Dos+Duendes+-+Caldas+MG&query_place_id=ChIJm-z8zCaSyZQRCSSVuK6Cv98",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9771468,
+     "lon": -46.3865857,
+     "place_id": "ChIJm-z8zCaSyZQRCSSVuK6Cv98"
+    },
+    {
+     "name": "Cachoeira dos Peregrinos",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+dos+Peregrinos&query_place_id=ChIJgW4-cgDzyZQRE87bB46sEVI",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8427474,
+     "lon": -46.341288299999995,
+     "place_id": "ChIJgW4-cgDzyZQRE87bB46sEVI"
+    },
+    {
+     "name": "Cachoeira proibida",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=cachoeira+proibida&query_place_id=ChIJuZyLFQCTyZQRlvj_lyK52wQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9518251,
+     "lon": -46.4129777,
+     "place_id": "ChIJuZyLFQCTyZQRlvj_lyK52wQ"
+    }
+   ],
+   "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
+  },
+  "gmapsplaces": {
+   "fetched_at": "2026-12-09T08:36:02.042Z",
+   "items": [
+    {
+     "name": "Aldeia Ibiramã Kiriri",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Aldeia+Ibiram%C3%A3+Kiriri%2C+Caldas+-+MG&query_place_id=ChIJPR1n3JvtyZQRB4iKipWic7s",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8924818,
+     "lon": -46.409816199999995,
+     "place_id": "ChIJPR1n3JvtyZQRB4iKipWic7s"
+    },
+    {
+     "name": "Casa da Cultura de Caldas",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Casa+da+Cultura+de+Caldas&query_place_id=ChIJLe_u_tySyZQRlBMbp-ngZ_c",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9231719,
+     "lon": -46.3890032,
+     "place_id": "ChIJLe_u_tySyZQRlBMbp-ngZ_c"
+    },
+    {
+     "name": "Pedra coração",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pedra+cora%C3%A7%C3%A3o+Caldas+-+MG&query_place_id=ChIJM1YGW7mTyZQRzUusVguDsqo",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9324859,
+     "lon": -46.3940268,
+     "place_id": "ChIJM1YGW7mTyZQRzUusVguDsqo"
+    },
+    {
+     "name": "Pedra do Frade",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pedra+do+Frade&query_place_id=ChIJFUGiOO6TyZQRJ5ctRpdammI",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9461019,
+     "lon": -46.3750438,
+     "place_id": "ChIJFUGiOO6TyZQRJ5ctRpdammI"
+    },
+    {
+     "name": "Pórtico de Caldas",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=P%C3%B3rtico+de+Caldas-MG&query_place_id=ChIJ32lT-5CTyZQRt5UP7NVdOmQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9131416,
+     "lon": -46.3816481,
+     "place_id": "ChIJ32lT-5CTyZQRt5UP7NVdOmQ"
+    },
+    {
+     "name": "Rampa do PAZ - Rampa de Vôo Livre",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Rampa+do+PAZ+-+Rampa+de+V%C3%B4o+Livre&query_place_id=ChIJEdvXxkaTyZQRO_33zvu5Mrk",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9323108,
+     "lon": -46.3948441,
+     "place_id": "ChIJEdvXxkaTyZQRO_33zvu5Mrk"
+    },
+    {
+     "name": "Reserva Biológica da Pedra Branca",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=RESERVA+BIOL%C3%93GICA+DA+PEDRA+BRANCA&query_place_id=ChIJeW-0mveRyZQR1gZM3AdRUCo",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9775129,
+     "lon": -46.3726784,
+     "place_id": "ChIJeW-0mveRyZQR1gZM3AdRUCo"
+    }
+   ],
+   "source": "Google Maps",
+   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   }
  },
  "status": [

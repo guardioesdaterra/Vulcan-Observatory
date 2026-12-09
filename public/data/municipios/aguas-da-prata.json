@@ -1428,6 +1428,96 @@
    "fetched_at": "2026-12-09T00:48:01.409Z",
    "items": [
     {
+     "name": "Cachoeira Cascatinha",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Cascatinha&query_place_id=ChIJK08jTdDIyZQRt3k9xaaZbBo",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.938728899999997,
+     "lon": -46.701209999999996,
+     "place_id": "ChIJK08jTdDIyZQRt3k9xaaZbBo"
+    },
+    {
+     "name": "Cachoeira da Gaia",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Gaia&query_place_id=ChIJj9k0zmzPyZQR2yCG7ivKCUk",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8953532,
+     "lon": -46.691970999999995,
+     "place_id": "ChIJj9k0zmzPyZQR2yCG7ivKCUk"
+    },
+    {
+     "name": "Cachoeira das Três Batalhas",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+das+Tr%C3%AAs+Batalhas&query_place_id=ChIJGcdVwbvRyZQReOqDaIuquog",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8848894,
+     "lon": -46.714681399999996,
+     "place_id": "ChIJGcdVwbvRyZQReOqDaIuquog"
+    },
+    {
+     "name": "Cachoeira do Bugio",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Bugio&query_place_id=ChIJEwZpnt_HyZQRiJAPyttHPoE",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.945029299999998,
+     "lon": -46.6659249,
+     "place_id": "ChIJEwZpnt_HyZQRiJAPyttHPoE"
+    },
+    {
+     "name": "Cachoeira do Coqueiro Torto",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Coqueiro+Torto&query_place_id=ChIJv7Pt7izGyZQRnSvDxlHkHFQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.955882499999998,
+     "lon": -46.664128299999994,
+     "place_id": "ChIJv7Pt7izGyZQRnSvDxlHkHFQ"
+    },
+    {
+     "name": "Cachoeira do Serrote",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Serrote&query_place_id=ChIJD6R1SwDFyZQR7LvRlMRpTCQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8873122,
+     "lon": -46.6590455,
+     "place_id": "ChIJD6R1SwDFyZQR7LvRlMRpTCQ"
+    },
+    {
+     "name": "Cachoeira do Túnel",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+T%C3%BAnel&query_place_id=ChIJoSWNvHXPyZQR16Ud9RxJvsM",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8944194,
+     "lon": -46.6852187,
+     "place_id": "ChIJoSWNvHXPyZQR16Ud9RxJvsM"
+    },
+    {
+     "name": "Cachoeira Pé Vermelho",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+P%C3%A9+Vermelho&query_place_id=ChIJh-XvLczJyZQR5thLeH3YQvQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9487225,
+     "lon": -46.7118847,
+     "place_id": "ChIJh-XvLczJyZQR5thLeH3YQvQ"
+    },
+    {
+     "name": "Cachoeira Queda Livre",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Queda+Livre&query_place_id=ChIJ5YgA0_TPyZQRt8UhK6swKfU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8804272,
+     "lon": -46.7061615,
+     "place_id": "ChIJ5YgA0_TPyZQRt8UhK6swKfU"
+    },
+    {
      "name": "Cachoeira Sete Quedas",
      "url": "https://www.openstreetmap.org/node/14007429572",
      "source": "OpenStreetMap",
@@ -1435,9 +1525,166 @@
      "lon": -46.6803637
     }
    ],
-   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
+  },
+  "gmapsplaces": {
+   "fetched_at": "2026-12-09T08:36:02.042Z",
+   "items": [
+    {
+     "name": "Área de São francisco",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=%C3%81rea+de+S%C3%A3o+francisco&query_place_id=ChIJ8-F6IADJyZQR2XBqz44rzPs",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.943121899999998,
+     "lon": -46.713006799999995,
+     "place_id": "ChIJ8-F6IADJyZQR2XBqz44rzPs"
+    },
+    {
+     "name": "Bosque de Águas da Prata",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Bosque+de+%C3%81guas+da+Prata&query_place_id=ChIJt5v9T9LOyZQRjtsEbEHscXU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9337868,
+     "lon": -46.7158004,
+     "place_id": "ChIJt5v9T9LOyZQRjtsEbEHscXU"
+    },
+    {
+     "name": "Casa da Arte",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Casa+da+Arte&query_place_id=ChIJUXoHSHTJyZQRDbql6xcioAg",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9383969,
+     "lon": -46.7202868,
+     "place_id": "ChIJUXoHSHTJyZQRDbql6xcioAg"
+    },
+    {
+     "name": "Espaç Rizoma",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Espa%C3%A7+Rizoma&query_place_id=ChIJB7qfJADPyZQRkIVgYqOW6Gc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8629258,
+     "lon": -46.6764527,
+     "place_id": "ChIJB7qfJADPyZQRkIVgYqOW6Gc"
+    },
+    {
+     "name": "Estação de Trem",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Esta%C3%A7%C3%A3o+de+Trem+%C3%81guas+da+Prata&query_place_id=ChIJfU2EbNvJyZQRPlwm9P5fiEc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.936857099999997,
+     "lon": -46.715465599999995,
+     "place_id": "ChIJfU2EbNvJyZQRPlwm9P5fiEc"
+    },
+    {
+     "name": "Fonte Água do Padre - Água da Prata",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Fonte+%C3%81gua+do+Padre+-+%C3%81gua+da+Prata&query_place_id=ChIJPVXGFdXOyZQR7f7mT7cYO7g",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.933305,
+     "lon": -46.710620999999996,
+     "place_id": "ChIJPVXGFdXOyZQR7f7mT7cYO7g"
+    },
+    {
+     "name": "Mirante Azul",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=MIRANTE+AZUL.&query_place_id=ChIJGZHm1OLPyZQRxREzeThE2OE",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.876402499999998,
+     "lon": -46.7193158,
+     "place_id": "ChIJGZHm1OLPyZQRxREzeThE2OE"
+    },
+    {
+     "name": "Mirante da Lajinha",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+da+Lajinha&query_place_id=ChIJv4cq0BvOyZQRGRV9aFwxpHU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8728564,
+     "lon": -46.7338101,
+     "place_id": "ChIJv4cq0BvOyZQRGRV9aFwxpHU"
+    },
+    {
+     "name": "Mirante do Gloc",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+do+Gloc&query_place_id=ChIJ9VcbngLJyZQRjv_-DLcOq5A",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9520324,
+     "lon": -46.7155286,
+     "place_id": "ChIJ9VcbngLJyZQRjv_-DLcOq5A"
+    },
+    {
+     "name": "Morro dos Ventos",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Morro+dos+Ventos&query_place_id=ChIJKSgQj0zPyZQRB4YXp8wGpM4",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9244003,
+     "lon": -46.6843636,
+     "place_id": "ChIJKSgQj0zPyZQRB4YXp8wGpM4"
+    },
+    {
+     "name": "Parque Estadual",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Parque+Estadual+%C3%81guas+da+Prata&query_place_id=ChIJY4d-uTDPyZQRx0yva5p186I",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9317733,
+     "lon": -46.7160625,
+     "place_id": "ChIJY4d-uTDPyZQRx0yva5p186I"
+    },
+    {
+     "name": "Pico da Bandeira de Águas da Prata",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pico+da+Bandeira+de+%C3%81guas+da+Prata&query_place_id=ChIJa4Z0sKfPyZQR805XN9-JVxo",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9035942,
+     "lon": -46.6836541,
+     "place_id": "ChIJa4Z0sKfPyZQR805XN9-JVxo"
+    },
+    {
+     "name": "Piscina do Boi",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Piscina+do+Boi&query_place_id=ChIJNaK9GS_JyZQRLzkQTAG_9Ck",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.943984399999998,
+     "lon": -46.7153669,
+     "place_id": "ChIJNaK9GS_JyZQRLzkQTAG_9Ck"
+    },
+    {
+     "name": "Vale do Santo Mato - Centro Cultural - Ecológico",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Vale+do+Santo+Mato+-+Centro+Cultural+-+Ecol%C3%B3gico&query_place_id=ChIJKTbEL0vPyZQRka1PCr2AeiU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.890394699999998,
+     "lon": -46.6852071,
+     "place_id": "ChIJKTbEL0vPyZQRka1PCr2AeiU"
+    },
+    {
+     "name": "Vereda Cultural",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Vereda+Cultural&query_place_id=ChIJn7NL1-rPyZQRH7wvnOQtLjU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9360182,
+     "lon": -46.719406199999995,
+     "place_id": "ChIJn7NL1-rPyZQRH7wvnOQtLjU"
+    }
+   ],
+   "source": "Google Maps",
+   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   }
  },
  "status": [

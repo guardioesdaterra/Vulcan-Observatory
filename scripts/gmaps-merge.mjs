@@ -1,0 +1,51 @@
+// Google Maps places (scripts/collect-gmaps.mjs -> public/data/gmaps-candidates.json) merged into the per-city data.
+// Public fields only: name, category, coordinates, Maps link, collection date. Each item keeps source "Google Maps".
+// De-duplicated against OpenStreetMap items already in the city (same name, or similar name and close by).
+// City check: the point must be nearest to the city it is filed under; otherwise it is left out and reported.
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { km, nearestCity } from './lib.mjs'
+
+const FILE = 'public/data/gmaps-candidates.json'
+export const FALLRE = /cachoeira|cascata|queda|salto |véu da noiva/i
+const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+const STOP = new Set(['de', 'da', 'do', 'dos', 'das', 'e', 'a', 'o', 'municipal', 'cidade', 'parque', 'complexo', 'trilha'])
+const toks = (s) => new Set(norm(s).split(' ').filter((w) => w.length > 2 && !STOP.has(w)))
+const jac = (a, b) => { const A = toks(a), B = toks(b); let i = 0; for (const x of A) if (B.has(x)) i++; return A.size && B.size ? i / (A.size + B.size - i) : 0 }
+const near = (a, b, m) => a.lat != null && b.lat != null && km(a, b) * 1000 <= m
+export const isDup = (m, o) => norm(m.name) === norm(o.name) || (near(m, o, 400) && jac(m.name, o.name) >= 0.5) || (near(m, o, 60) && jac(m.name, o.name) > 0)
+
+const cityKey = (n) => norm(n)
+export function loadMaps(file = FILE) {
+  if (!existsSync(file)) return { items: [], dropped: [] }
+  const j = JSON.parse(readFileSync(file, 'utf8'))
+  const items = [], dropped = []
+  for (const c of j.candidates ?? []) {
+    if (!c.name || !c.place_id || c.lat == null || !c.source?.collected_at) { dropped.push({ name: c.name, why: 'sem nome, id, coordenada ou data' }); continue }
+    const near = nearestCity({ lat: c.lat, lon: c.lon }, 30)
+    if (!near || cityKey(near) !== cityKey(c.city)) { dropped.push({ name: c.name, city: c.city, nearest: near, why: 'cidade não confere com a coordenada' }); continue }
+    items.push(c)
+  }
+  return { items, dropped }
+}
+
+/** For one city: waterfalls and other places from Maps, minus what OSM already lists. */
+export function mapsForCity(city, osmItems = [], maps = loadMaps()) {
+  const mine = maps.items.filter((c) => c.city_slug === city.slug)
+  const toItem = (c) => ({ name: c.name, category: c.category_label, url: c.source.url, source: 'Google Maps', collected_at: c.source.collected_at, lat: c.lat, lon: c.lon, place_id: c.place_id })
+  const falls = [], places = []
+  const pool = [...osmItems]
+  for (const c of mine.sort((a, b) => a.name.localeCompare(b.name, 'pt'))) {
+    const it = toItem(c)
+    if (pool.some((o) => isDup(it, o))) continue
+    pool.push(it)
+    ;(c.kind === 'nascente' && FALLRE.test(c.name) ? falls : places).push(it)
+  }
+  return { falls, places }
+}
+
+/** Candidates that passed the city check, for the client-side Acervo merge (public/data/gmaps-checked.json). */
+export function writeChecked(maps = loadMaps(), out = 'public/data/gmaps-checked.json') {
+  const j = JSON.parse(readFileSync(FILE, 'utf8'))
+  const keep = new Set(maps.items.map((c) => c.place_id))
+  writeFileSync(out, JSON.stringify({ ...j, candidates: (j.candidates ?? []).filter((c) => keep.has(c.place_id)), checked: 'cidade confere com a coordenada' }))
+}

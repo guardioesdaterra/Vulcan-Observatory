@@ -3,7 +3,7 @@
     <div class="fs-row fs-l fs-foot"><FaunaSil id="lobo" big /></div>
     <div class="big">{{ t('A gente vive') }}<br />{{ t('de água,') }} <i>{{ t('não') }}</i><br />{{ t('de minério') }}</div>
     <div class="mono" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:8vh">
-      <span>{{ t('Dados públicos, com fonte e data em cada item. Sem Facebook, Instagram ou Google Maps.') }}</span>
+      <span>{{ t('Dados públicos, com fonte e data em cada item.') }}</span>
       <span><NuxtLink to="/fontes">{{ t('Fontes') }}</NuxtLink> · <NuxtLink to="/perguntas">{{ t('Perguntas') }}</NuxtLink> · <NuxtLink to="/isso-me-afeta">{{ t('Isso me afeta?') }}</NuxtLink> · <NuxtLink to="/soberania">{{ t('Soberania') }}</NuxtLink> · <NuxtLink to="/jornal">{{ t('Jornal') }}</NuxtLink> · <NuxtLink to="/privacidade">{{ t('Privacidade') }}</NuxtLink> · <NuxtLink to="/termos">{{ t('Termos') }}</NuxtLink> · <a href="https://guardioesdaterra.github.io/EG-Maps/vulcan-observatory/">EG-Maps</a> · <a href="https://github.com/guardioesdaterra/Vulcan-Observatory">GitHub</a> · <a :href="legacy">{{ t('Página original') }}</a></span>
     </div>
     <div class="fdata">

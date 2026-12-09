@@ -4,7 +4,7 @@
     <div class="sb-loop" aria-hidden="true"><VoTextLoop text="Terra viva ✦ Água rara" shape="wave" :speed="60" :font-size="40" :ribbon="false" :uppercase="false" :scroll-boost="0" /></div>
     <div class="fs-row fs-pg fs-r"><FaunaSil id="sagui" /></div>
     <ul class="rules">
-      <li>Só fontes públicas e permitidas. Não coletamos Facebook, Instagram nem Google Maps.</li>
+      <li>Só fontes públicas e permitidas.</li>
       <li>Cada item mostra a fonte, a licença quando existe e a data da coleta.</li>
       <li>Dados de pessoas físicas só quando publicados por fonte pública e sem contatos pessoais.</li>
       <li>Em breve: cadastro colaborativo com entrada por Google e lista de e-mails autorizados, gerida por administradores.</li>

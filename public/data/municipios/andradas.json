@@ -1315,16 +1315,183 @@
    "fetched_at": "2026-12-09T00:45:58.587Z",
    "items": [
     {
+     "name": "Cachoeira da Aldeia",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Aldeia&query_place_id=ChIJcWZhnka9yZQRSXbvqn86R7E",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0497148,
+     "lon": -46.5491252,
+     "place_id": "ChIJcWZhnka9yZQRSXbvqn86R7E"
+    },
+    {
      "name": "Cachoeira da Barra",
      "url": "https://www.openstreetmap.org/node/14056790510",
      "source": "OpenStreetMap",
      "lat": -22.1788232,
      "lon": -46.4845932
+    },
+    {
+     "name": "Cachoeira da Caixa d' Água",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Caixa+d%27+%C3%81gua&query_place_id=ChIJO5BPMQ29yZQRT6UGd06qtQM",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0498708,
+     "lon": -46.575252299999995,
+     "place_id": "ChIJO5BPMQ29yZQRT6UGd06qtQM"
+    },
+    {
+     "name": "Cachoeira da Prainha",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Prainha&query_place_id=ChIJr8FkCmK7yZQRPLlU-Sp_JQg",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0720681,
+     "lon": -46.6426327,
+     "place_id": "ChIJr8FkCmK7yZQRPLlU-Sp_JQg"
+    },
+    {
+     "name": "Cachoeira do Canion",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Canion&query_place_id=ChIJR7oSWwC_yZQRyTDxFvgSmSc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0345211,
+     "lon": -46.5713693,
+     "place_id": "ChIJR7oSWwC_yZQRyTDxFvgSmSc"
+    },
+    {
+     "name": "Cachoeira dos Macacos",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+dos+Macacos&query_place_id=ChIJseQmEUi9yZQRixnOqmFJRxQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0333541,
+     "lon": -46.544840099999995,
+     "place_id": "ChIJseQmEUi9yZQRixnOqmFJRxQ"
+    },
+    {
+     "name": "Cachoeira Toca das Andorinhas",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Toca+das+Andorinhas&query_place_id=ChIJQTUntqO-yZQRKirnUZMZjso",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.037106899999998,
+     "lon": -46.5768632,
+     "place_id": "ChIJQTUntqO-yZQRKirnUZMZjso"
+    },
+    {
+     "name": "Cachoeira Três Quedas",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Tr%C3%AAs+Quedas&query_place_id=ChIJpRaGb0y_yZQRgKrisOxKceE",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0311812,
+     "lon": -46.580006499999996,
+     "place_id": "ChIJpRaGb0y_yZQRgKrisOxKceE"
     }
    ],
-   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
+  },
+  "gmapsplaces": {
+   "fetched_at": "2026-12-09T08:36:02.042Z",
+   "items": [
+    {
+     "name": "Área de Lazer Delmiro Bassi",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=%C3%81rea+de+Lazer+Delmiro+Bassi&query_place_id=ChIJHZCR30C8yZQRmJ2qcIJHDn4",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0622704,
+     "lon": -46.5703472,
+     "place_id": "ChIJHZCR30C8yZQRmJ2qcIJHDn4"
+    },
+    {
+     "name": "Coreto",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Coreto+Andradas&query_place_id=ChIJeWZiLUO8yZQREFcgPYjzNJY",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0691623,
+     "lon": -46.5705319,
+     "place_id": "ChIJeWZiLUO8yZQREFcgPYjzNJY"
+    },
+    {
+     "name": "Entrada para o Pedacinho do Céu km 548",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Entrada+para+o+Pedacinho+do+C%C3%A9u+km+548&query_place_id=ChIJcQC9M6m9yZQRSOZIn0B4pxs",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.076034999999997,
+     "lon": -46.5738132,
+     "place_id": "ChIJcQC9M6m9yZQRSOZIn0B4pxs"
+    },
+    {
+     "name": "Garganta do diabo",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Garganta+do+diabo&query_place_id=ChIJYQHcQQC_yZQRXB2lzGabfQY",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0315473,
+     "lon": -46.582986299999995,
+     "place_id": "ChIJYQHcQQC_yZQRXB2lzGabfQY"
+    },
+    {
+     "name": "Gruta do Profeta",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Gruta+do+Profeta&query_place_id=ChIJ3zl8UwC9yZQRY83eSEzDAG8",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0675876,
+     "lon": -46.575657299999996,
+     "place_id": "ChIJ3zl8UwC9yZQRY83eSEzDAG8"
+    },
+    {
+     "name": "Parque Ecológico Olho D'água",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Parque+Ecol%C3%B3gico+Olho+D%27%C3%A1gua&query_place_id=ChIJmfn8MAC9yZQRw-do3yXLhqg",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0351951,
+     "lon": -46.5313193,
+     "place_id": "ChIJmfn8MAC9yZQRw-do3yXLhqg"
+    },
+    {
+     "name": "Pedra Mirante da Contemplação",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pedra+Mirante+da+Contempla%C3%A7%C3%A3o&query_place_id=ChIJCdGtx0-_yZQRZUThszLfQ9M",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.037341299999998,
+     "lon": -46.559880299999996,
+     "place_id": "ChIJCdGtx0-_yZQRZUThszLfQ9M"
+    },
+    {
+     "name": "Pedreira Basalto",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pedreira+Basalto&query_place_id=ChIJm2mFMHa8yZQRKXN_-LUbFxU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0738265,
+     "lon": -46.5925525,
+     "place_id": "ChIJm2mFMHa8yZQRKXN_-LUbFxU"
+    },
+    {
+     "name": "Vale do sol",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Vale+do+sol&query_place_id=ChIJCRd5lFO9yZQRPP1BGyQY0hc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.067296799999998,
+     "lon": -46.5278956,
+     "place_id": "ChIJCRd5lFO9yZQRPP1BGyQY0hc"
+    }
+   ],
+   "source": "Google Maps",
+   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   }
  },
  "status": [
