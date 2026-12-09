@@ -6,8 +6,17 @@
         <button type="button" :class="{ on: kind === 'weekly' }" :aria-pressed="kind === 'weekly'" @click="kind = 'weekly'">{{ L('Semanal', 'Weekly') }}</button>
         <button type="button" :class="{ on: kind === 'monthly' }" :aria-pressed="kind === 'monthly'" @click="kind = 'monthly'">{{ L('Mensal', 'Monthly') }}</button>
       </div>
-      <NuxtLink to="/conta" class="btn line">{{ ready && cities.length ? L('Mudar cidades', 'Change cities') : L('Escolher cidades', 'Choose cities') }}</NuxtLink>
+      <NuxtLink to="/conta" class="btn line">{{ L('Salvar na conta', 'Save to account') }}</NuxtLink>
     </div>
+    <section class="bl-pick" aria-labelledby="bl-pk">
+      <h2 id="bl-pk" class="mono bl-h">{{ L('Cidades do boletim', 'Bulletin cities') }}</h2>
+      <div class="bl-mc" role="group" :aria-label="L('Cidades do boletim', 'Bulletin cities')">
+        <button v-for="m in MUN_SLUGS" :key="m.slug" type="button" class="chip" :class="{ on: cities.includes(m.slug) }" :aria-pressed="cities.includes(m.slug)" @click="pickToggle(m.slug)">{{ cityLabel(m.name) }}</button>
+        <button type="button" class="chip" :class="{ on: cities.length === MUN_SLUGS.length }" @click="pickAll">{{ L('Todas', 'All') }}</button>
+        <button v-if="cities.length" type="button" class="chip" @click="pickNone">{{ L('Limpar', 'Clear') }}</button>
+      </div>
+      <p v-if="!cities.length" class="mono bl-src">{{ L('Escolha ao menos uma cidade para montar o boletim abaixo. A escolha fica salva neste navegador.', 'Choose at least one city to build the bulletin below. The choice is saved in this browser.') }}</p>
+    </section>
     <section class="bl-c bl-ed" aria-labelledby="bl-ed">
       <h2 id="bl-ed" class="display">{{ L('Edições em PDF e dados abertos', 'PDF editions and open data') }}</h2>
       <p class="bl-p">{{ L('Toda semana (domingo) e todo dia 1º, o Jornal do Vulcão fecha uma edição por cidade. Cada edição sai em PDF, em página web e com os dados brutos (JSON e CSV), tudo aberto para ler e baixar sem login.', 'Every week (Sunday) and every 1st of the month, the Jornal do Vulcão closes one edition per city. Each edition comes out as a PDF, a web page and the raw data (JSON and CSV), all open to read and download without login.') }}</p>
@@ -16,6 +25,8 @@
         <h3 class="mono bl-h">{{ L('Um PDF só, das cidades que você escolher', 'One merged PDF, for the cities you choose') }}</h3>
         <div class="bl-mc" role="group" :aria-label="L('Cidades do PDF único', 'Cities for the merged PDF')">
           <button v-for="c in edCities" :key="c.slug" type="button" class="chip" :class="{ on: mergeSel.includes(c.slug) }" :aria-pressed="mergeSel.includes(c.slug)" @click="mergeToggle(c.slug)">{{ cityLabel(c.name) }}</button>
+          <button type="button" class="chip" :class="{ on: mergeSel.length === edCities.length }" @click="mergeSel = edCities.map((x) => x.slug)">{{ L('Todos', 'All') }}</button>
+          <button v-if="mergeSel.length" type="button" class="chip" @click="mergeSel = []">{{ L('Nenhum', 'None') }}</button>
         </div>
         <p class="bl-mb"><button type="button" class="btn" :disabled="merging || !mergeItems.length" @click="mergePdf">{{ merging ? L('Montando o PDF…', 'Building the PDF…') : L('Baixar um PDF só', 'Download one merged PDF') + ' · ' + (kind === 'weekly' ? L('Semanal', 'Weekly') : L('Mensal', 'Monthly')) + (mergeItems.length ? ' · ' + mergeItems.length + ' ' + (mergeItems.length === 1 ? L('cidade', 'city') : L('cidades', 'cities')) : '') }}</button></p>
         <p v-if="mergeMsg" class="mono bl-note" role="status">{{ mergeMsg }}</p>
@@ -38,12 +49,16 @@
       <p class="mono bl-src">{{ L('Fonte', 'Source') }}: Jornal do Vulcão · {{ L('só fontes públicas, cada item com fonte e data', 'public sources only, every item with source and date') }} · <NuxtLink to="/jornal">{{ L('Todas as edições', 'All editions') }}</NuxtLink></p>
     </section>
     <p v-if="!ready" class="mono bl-note" role="status">{{ L('Montando o boletim…', 'Building the bulletin…') }}</p>
-    <div v-else-if="!cities.length" class="bl-empty"><p>{{ L('Escolha a cidade onde você mora e as que frequenta para montar o boletim.', 'Choose the city you live in and the ones you visit to build the bulletin.') }}</p><NuxtLink to="/conta" class="btn">{{ L('Entrar e escolher', 'Sign in and choose') }}</NuxtLink></div>
+    <template v-else-if="!cities.length" />
     <template v-else>
       <section v-for="c in blocks" :key="c.slug" class="bl-c" :aria-labelledby="'bl-' + c.slug">
         <h2 :id="'bl-' + c.slug" class="display">{{ cityLabel(c.name) }}<small v-if="c.slug === prefs.home" class="mono">{{ L('onde você mora', 'where you live') }}</small></h2>
         <h3 class="mono bl-h">{{ L('Notícias', 'News') }}<span v-if="c.recent">{{ L(' · mais recentes', ' · most recent') }}</span></h3>
         <ul class="bl-l"><li v-for="n in c.news" :key="n.url"><a :href="n.url" target="_blank" rel="noopener">{{ n.title }}</a><span class="mono">{{ n.source }} · {{ fmt(n.date) }}</span></li></ul>
+        <h3 class="mono bl-h">{{ L('Cachoeiras', 'Waterfalls') }}</h3>
+        <ul v-if="c.falls.length" class="bl-l"><li v-for="f in c.falls" :key="f.url"><a :href="f.url" target="_blank" rel="noopener">{{ f.name }}</a><span class="mono">{{ f.source }}</span></li></ul>
+        <p v-else class="mono bl-src">{{ c.fallsLoaded ? L('Nenhuma cachoeira com fonte pública cadastrada para esta cidade ainda. Nada foi inventado: quando houver registro com fonte, entra aqui.', 'No waterfall with a public source is on file for this city yet. Nothing is invented: when a sourced record exists it appears here.') : L('Dados de cachoeiras ainda não coletados para esta cidade.', 'Waterfall data not collected for this city yet.') }}</p>
+        <p v-if="c.falls.length" class="mono bl-src">{{ L('Fonte: OpenStreetMap (ODbL) e lugares aprovados no mapa. Pode estar incompleto.', 'Source: OpenStreetMap (ODbL) and approved map places. May be incomplete.') }}</p>
         <template v-if="c.camara.length"><h3 class="mono bl-h">{{ L('Câmara Municipal', 'City Council') }}</h3>
           <ul class="bl-l"><li v-for="n in c.camara" :key="n.url"><a :href="n.url" target="_blank" rel="noopener">{{ n.title }}</a><span class="mono">{{ L('Câmara', 'Council') }} · {{ fmt(n.date) }}</span></li></ul></template>
       </section>
@@ -94,7 +109,7 @@
 import { MUN_SLUGS } from '~/content/municipios'
 import { DEMANDS12, DEMANDS_SRC } from '~/content/demands'
 import { cityLabel } from '~/composables/useCityLabel'
-import { loadPrefs, type BoletimPrefs } from '~/composables/useBoletimPrefs'
+import { loadPrefs, savePrefs, type BoletimPrefs } from '~/composables/useBoletimPrefs'
 type It = { title: string; url: string; source?: string; date: string }
 type Q = { asked_on: string; slug: string; question_pt: string; question_en?: string; source_label: string; source_url: string }
 const { locale } = useLocale()
@@ -104,7 +119,7 @@ const base = useRuntimeConfig().app.baseURL
 const kind = ref<'weekly' | 'monthly'>('weekly')
 const prefs = reactive<BoletimPrefs>({ home: '', visits: [], weekly: true, monthly: false, email_consent: false })
 const ready = ref(false)
-const data = reactive<Record<string, { news: It[]; camara: It[] }>>({})
+const data = reactive<Record<string, { news: It[]; camara: It[]; falls: any[]; fallsLoaded: boolean }>>({})
 const allQ = ref<Q[]>([])
 const issues = ref<any[]>([])
 const inst = ref<any>(null)
@@ -118,11 +133,25 @@ const gRefs = computed(() => (inst.value?.references ?? []).filter((r: any) => r
 const dams = computed(() => damBoard.value?.region_dams ?? [])
 const hasGeral = computed(() => !!(gReports.value.length || gNews.value.length || gRefs.value.length || dams.value.length))
 const cities = computed(() => [...new Set([prefs.home, ...prefs.visits].filter(Boolean))])
+const getJ = async (u: string) => { try { return await $fetch<any>(base + u) } catch { return null } }
+async function loadCities(list: string[]) {
+  await Promise.all(list.filter((s) => !data[s]).map(async (s) => { const j = await getJ(`data/municipios/${s}.json`); data[s] = { news: j?.blocks?.news?.items || [], camara: j?.blocks?.camara?.items || [], falls: j?.blocks?.falls?.items || [], fallsLoaded: !!j?.blocks?.falls } }))
+}
+async function setCities(sel: string[]) {
+  const home = sel.includes(prefs.home) ? prefs.home : (sel[0] || '')
+  prefs.home = home; prefs.visits = sel.filter((x) => x !== home)
+  await loadCities(sel)
+  mergeSel.value = sel.filter((x) => edCities.value.some((c) => c.slug === x))
+  void savePrefs({ ...prefs })
+}
+const pickToggle = (s: string) => setCities(cities.value.includes(s) ? cities.value.filter((x) => x !== s) : [...cities.value, s])
+const pickAll = () => setCities(MUN_SLUGS.map((m) => m.slug))
+const pickNone = () => setCities([])
 onMounted(async () => {
   const x = await loadPrefs(); Object.assign(prefs, x.prefs)
   if (!prefs.weekly && prefs.monthly) kind.value = 'monthly'
   const get = async (u: string) => { try { return await $fetch<any>(base + u) } catch { return null } }
-  await Promise.all(cities.value.map(async (s) => { const j = await get(`data/municipios/${s}.json`); data[s] = { news: j?.blocks?.news?.items || [], camara: j?.blocks?.camara?.items || [] } }))
+  await loadCities(cities.value)
   allQ.value = (await get('data/perguntas.json'))?.questions || []
   inst.value = await get('data/institucional.json')
   damBoard.value = await get('data/dam-board.json')
@@ -172,10 +201,10 @@ const cut = computed(() => { const d = new Date(); d.setDate(d.getDate() - days.
 const byDate = (a: It, b: It) => (a.date < b.date ? 1 : -1)
 const blocks = computed(() => cities.value.map((slug) => {
   const name = MUN_SLUGS.find((m) => m.slug === slug)?.name || slug
-  const d = data[slug] || { news: [], camara: [] }
+  const d = data[slug] || { news: [], camara: [], falls: [], fallsLoaded: false }
   const win = d.news.filter((n) => n.date >= cut.value).sort(byDate)
   const recent = !win.length
-  return { slug, name, recent, news: (recent ? [...d.news].sort(byDate).slice(0, 3) : win.slice(0, 12)), camara: d.camara.filter((n) => n.date >= cut.value).sort(byDate).slice(0, 8) }
+  return { slug, name, recent, news: (recent ? [...d.news].sort(byDate).slice(0, 3) : win.slice(0, 12)), camara: d.camara.filter((n) => n.date >= cut.value).sort(byDate).slice(0, 8), falls: d.falls, fallsLoaded: d.fallsLoaded }
 }))
 const qs = computed(() => allQ.value.filter((q) => q.asked_on >= cut.value).sort((a, b) => (a.asked_on < b.asked_on ? 1 : -1)))
 const issue = computed(() => issues.value.filter((i) => i.kind === kind.value).sort((a, b) => (a.end < b.end ? 1 : -1))[0])
@@ -190,7 +219,7 @@ const lede = computed(() => L(`Notícias, itens da Câmara, perguntas e pedidos 
 .bl-h { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; margin:1.2rem 0 .4rem; font-weight:600 }
 .bl-l { list-style:none; margin:0 0 1rem; padding:0 } .bl-l li { display:grid; gap:.2rem; padding:.8rem 0; border-top:1px solid color-mix(in srgb,currentColor 18%,transparent); line-height:1.4 } .bl-l li span { font-size:.78rem; opacity:.75 }
 .bl-l a { color:inherit; text-underline-offset:3px; overflow-wrap:anywhere } .bl-src, .bl-p { margin:0 0 1rem } .bl-src { font-size:.8rem }
-.bl-ed { margin:0 0 3rem }
+.bl-ed { margin:0 0 3rem } .bl-pick { margin:0 0 2rem }
 .bl-m { margin:0 0 1.6rem; padding:1rem 1.1rem; border:1.5px solid var(--ink); border-radius:20px }
 .bl-mc { display:flex; flex-wrap:wrap; gap:.45rem; margin:.2rem 0 1rem }
 .bl-mb { margin:0 }
