@@ -1,0 +1,361 @@
+{
+ "slug": "sao-sebastiao-da-grama",
+ "name": "São Sebastião da Grama",
+ "uf": "SP",
+ "ibge": 3550803,
+ "lat": -21.7108,
+ "lon": -46.8208,
+ "generated_at": "2026-12-09T13:20:27.380Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "title": "São Sebastião da Grama",
+   "description": "município brasileiro do estado de São Paulo",
+   "extract": "São Sebastião da Grama é um município brasileiro do estado de São Paulo. Sua população estimada em 2026 era de 10.484 habitantes.",
+   "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_da_Grama",
+   "revised": "2026-11-01",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "São Sebastião da Grama is a municipality in the state of São Paulo in Brazil. The population in 2020 was estimated as 12,159 in an area of 252 square kilometres (97 sq mi). The elevation is 945 metres (3,100 ft).",
+    "url": "https://en.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_da_Grama"
+   },
+   "image": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Bandeira_saosebastiaodagrama.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "page": "https://pt.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_da_Grama"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "qid": "Q1648307",
+   "url": "https://www.wikidata.org/wiki/Q1648307",
+   "population": {
+    "value": 10428,
+    "year": 2025
+   },
+   "area_km2": 252.181,
+   "elevation_m": 945,
+   "website": "http://www.ssgrama.sp.gov.br",
+   "ibge": "3550803",
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "items": [
+    {
+     "title": "ISS006-E-38286 - View of Brazil.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/ISS006-E-38286_-_View_of_Brazil.jpg/960px-ISS006-E-38286_-_View_of_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS006-E-38286_-_View_of_Brazil.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2003-03-14 13:55:08",
+     "description": "View of Brazil taken during ISS Expedition 6."
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7108,-46.8208"
+  },
+  "camara": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "name": "Câmara Municipal de São Sebastião da Grama",
+   "site": "https://www.camarassgrama.sp.gov.br/",
+   "items": [],
+   "method": "link",
+   "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
+  },
+  "culture": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "counts": {
+    "agente_cultural": 1
+   },
+   "total": 1,
+   "items": [
+    {
+     "name": "PAOLY ALMEIDA BAPTISTELLA",
+     "kind": "agente_cultural",
+     "subtype": "rural",
+     "url": "https://rede.florestaativista.org/agente/328476/",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": -21.701400929408,
+     "lon": -46.809514045563,
+     "updated": "2026-12-06"
+    }
+   ],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
+  },
+  "munic": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sem Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "links": [],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3550803"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "wikisections": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "Os primeiros povoadores das terras foram que chegaram à região em 1871, com a industrialização de São Paulo. Devido às vastas pastagens dominadas por gramíneas, a área foi denominada \"Pouso da Grama\". Em 1877 foi erigida uma capela no local sob o orago de São Sebastião. Pela Lei Estadual nº. 452 de 12 de novembro de 1896, o povoado foi elevado à categoria de distrito com o nome de \"Grama\" e subordinado ao município de Caconde. Dois anos depois, o distrito de Grama foi transferido para a jurisdição do município de São José do Rio Pardo pela Lei Estadual nº. 558 de 20 de agosto de 1898. Grama recebeu finalmente o status de município com a Lei Estadual nº.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_da_Grama#Hist%C3%B3ria",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Instituto_Astronomico_e_Geogr%C3%A1fico_de_S%C3%A3o_Paulo%2C_Arquivo_P%C3%BAblico_do_Estado_de_S%C3%A3o_Paulo.jpg/960px-Instituto_Astronomico_e_Geogr%C3%A1fico_de_S%C3%A3o_Paulo%2C_Arquivo_P%C3%BAblico_do_Estado_de_S%C3%A3o_Paulo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Instituto_Astronomico_e_Geogr%C3%A1fico_de_S%C3%A3o_Paulo,_Arquivo_P%C3%BAblico_do_Estado_de_S%C3%A3o_Paulo.jpg",
+      "title": "Instituto Astronomico e Geográfico de São Paulo, Arquivo Público do Estado de São Paulo.jpg",
+      "author": "Alypio Leme de Oliveira (diretor)",
+      "license": "Public domain",
+      "license_url": null
+     }
+    },
+    {
+     "title": "Comunicações",
+     "level": 3,
+     "text": "O sistema de telefones automáticos foi inaugurado na cidade em 1981 pela Telecomunicações de São Paulo (TELESP), que também implantou o sistema de discagem direta à distância (DDD) em 1981 com o código de área (0196). Na década de 90 o código DDD da cidade foi alterado para (019), para padronização do sistema telefônico com a telefonia celular que estava sendo implantada em todo o estado.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_da_Grama#Comunica%C3%A7%C3%B5es"
+    },
+    {
+     "title": "Igrejas Evangélicas",
+     "level": 3,
+     "text": "Entre as igrejas protestantes históricas, pentecostais e neopentecostais, encontram-se na cidade: Assembleia de Deus Ministério do Belém. Congregação Cristã no Brasil.",
+     "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_da_Grama#Igrejas_Evang%C3%A9licas"
+    }
+   ],
+   "article": "São Sebastião da Grama",
+   "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_da_Grama",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "population": {
+    "value": 10441,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 252.41,
+    "year": 2022
+   },
+   "density": {
+    "value": 41.37,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 10378,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
+  "heritage": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "items": [],
+   "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "visit": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "items": [
+    {
+     "kind": "guia",
+     "label": "Wikivoyage: guia de viagem",
+     "url": "https://pt.wikivoyage.org/wiki/S%C3%A3o_Sebasti%C3%A3o_da_Grama",
+     "note": "Texto colaborativo, CC BY-SA 4.0.",
+     "source": "Wikivoyage",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=S%C3%A3o%20Sebasti%C3%A3o%20da%20Grama%2C%20S%C3%A3o%20Paulo%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=S%C3%A3o%20Sebasti%C3%A3o%20da%20Grama%2C%20S%C3%A3o%20Paulo%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/S%C3%A3o%20Sebasti%C3%A3o%20da%20Grama--SP--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=S%C3%A3o%20Sebasti%C3%A3o%20da%20Grama%20SP",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "items": [],
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
+  },
+  "news": {
+   "fetched_at": "2026-12-09T13:20:27.380Z",
+   "items": []
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true
+  },
+  {
+   "id": "photos",
+   "ok": true
+  },
+  {
+   "id": "camara",
+   "ok": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true
+  },
+  {
+   "id": "pnab",
+   "ok": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
+   "id": "ibge",
+   "ok": true
+  },
+  {
+   "id": "heritage",
+   "ok": true
+  },
+  {
+   "id": "spots",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "geopark",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "gmapsplaces",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "visit",
+   "ok": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

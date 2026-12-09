@@ -1,0 +1,548 @@
+{
+ "slug": "botelhos",
+ "name": "Botelhos",
+ "uf": "MG",
+ "ibge": 3108404,
+ "lat": -21.6424,
+ "lon": -46.3937,
+ "generated_at": "2026-12-09T13:20:27.356Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "title": "Botelhos",
+   "description": "município brasileiro do estado de Minas Gerais",
+   "extract": "Botelhos é um município brasileiro do sul do estado de Minas Gerais, na Região Sudeste do país. Localiza-se a oeste da capital do estado, distando, desta, cerca de 455 km. Ocupa uma área de 333.666 km² e sua população em 2022 era de 14 828 habitantes.",
+   "url": "https://pt.wikipedia.org/wiki/Botelhos",
+   "revised": "2026-11-24",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "Botelhos is a municipality in the state of Minas Gerais in the Southeast region of Brazil.",
+    "url": "https://en.wikipedia.org/wiki/Botelhos"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Matriz_S%C3%A3o_Jos%C3%A9_Botelhos_MG.png/330px-Matriz_S%C3%A3o_Jos%C3%A9_Botelhos_MG.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://pt.wikipedia.org/wiki/Botelhos"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "qid": "Q1756413",
+   "url": "https://www.wikidata.org/wiki/Q1756413",
+   "population": {
+    "value": 15141,
+    "year": 2025
+   },
+   "area_km2": 333.666,
+   "elevation_m": 956,
+   "website": "http://www.botelhos.mg.gov.br",
+   "ibge": "3108404",
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "items": [
+    {
+     "title": "Fórum de Botelhos 01.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/F%C3%B3rum_de_Botelhos_01.jpg/960px-F%C3%B3rum_de_Botelhos_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:F%C3%B3rum_de_Botelhos_01.jpg",
+     "author": "Ernani Zimmermann Viana",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2017-10-27 15:56:37",
+     "description": "Sede da comarca do município de Botelhos, Minas Gerais."
+    },
+    {
+     "title": "Praça Botelhos 02.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pra%C3%A7a_Botelhos_02.jpg/960px-Pra%C3%A7a_Botelhos_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Botelhos_02.jpg",
+     "author": "Ernani Zimmermann Viana",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2017-11-24 17:14:58",
+     "description": "Praça Gabriel Botelho em Botelhos"
+    },
+    {
+     "title": "Praça Botelhos 01.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Pra%C3%A7a_Botelhos_01.jpg/960px-Pra%C3%A7a_Botelhos_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Botelhos_01.jpg",
+     "author": "Ernani Zimmermann Viana",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2017-11-24 17:15:05",
+     "description": "Praça Gabriel Botelho em Botelhos"
+    },
+    {
+     "title": "Praça Gabriel Botelho 5.png",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Pra%C3%A7a_Gabriel_Botelho_5.png/960px-Pra%C3%A7a_Gabriel_Botelho_5.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Gabriel_Botelho_5.png",
+     "author": "Ernani Zimmermann Viana",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-01-18",
+     "description": "Praça Gabriel Botelho em Botelhos MG"
+    },
+    {
+     "title": "Praça Gabriel Botelho.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Pra%C3%A7a_Gabriel_Botelho.jpg/960px-Pra%C3%A7a_Gabriel_Botelho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Gabriel_Botelho.jpg",
+     "author": "Ernani Zimmermann Viana",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-01-17 16:18:08",
+     "description": "Praça Gabriel Botelho em Botelhos."
+    },
+    {
+     "title": "Igreja Matriz Nossa Senhora Aparecida.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Igreja_Matriz_Nossa_Senhora_Aparecida.jpg/960px-Igreja_Matriz_Nossa_Senhora_Aparecida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_Nossa_Senhora_Aparecida.jpg",
+     "author": "Andrelina Silva",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-10-04",
+     "description": "Igreja Matriz Nossa Senhora Aparecida em Bandeira do Sul."
+    },
+    {
+     "title": "ISS043-E-294550 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/ISS043-E-294550_-_View_of_Earth.jpg/960px-ISS043-E-294550_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS043-E-294550_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2015-06-08 17:11:05",
+     "description": "View of Earth taken during ISS Expedition 43."
+    },
+    {
+     "title": "ISS043-E-294551 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/ISS043-E-294551_-_View_of_Earth.jpg/960px-ISS043-E-294551_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS043-E-294551_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2015-06-08 17:11:05",
+     "description": "View of Earth taken during ISS Expedition 43."
+    },
+    {
+     "title": "ISS043-E-294552 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/ISS043-E-294552_-_View_of_Earth.jpg/960px-ISS043-E-294552_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS043-E-294552_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2015-06-08 17:11:05",
+     "description": "View of Earth taken during ISS Expedition 43."
+    },
+    {
+     "title": "ISS058-E-17333 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/ISS058-E-17333_-_View_of_Earth.jpg/960px-ISS058-E-17333_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17333_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2019-02-17 22:05:04",
+     "description": "View of Earth taken during ISS Expedition 58."
+    },
+    {
+     "title": "ISS058-E-17331 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/ISS058-E-17331_-_View_of_Earth.jpg/960px-ISS058-E-17331_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17331_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2019-02-17 22:05:03",
+     "description": "View of Earth taken during ISS Expedition 58."
+    },
+    {
+     "title": "ISS058-E-17334 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/ISS058-E-17334_-_View_of_Earth.jpg/960px-ISS058-E-17334_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17334_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2019-02-17 22:05:04",
+     "description": "View of Earth taken during ISS Expedition 58."
+    },
+    {
+     "title": "ISS058-E-17332 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/ISS058-E-17332_-_View_of_Earth.jpg/960px-ISS058-E-17332_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17332_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2019-02-17 22:05:03",
+     "description": "View of Earth taken during ISS Expedition 58."
+    },
+    {
+     "title": "ISS065-E-363323 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/ISS065-E-363323_-_View_of_Earth.jpg/960px-ISS065-E-363323_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS065-E-363323_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2021-09-07 22:18:33",
+     "description": "View of Earth taken during ISS Expedition 65."
+    },
+    {
+     "title": "ISS065-E-363324 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/ISS065-E-363324_-_View_of_Earth.jpg/960px-ISS065-E-363324_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS065-E-363324_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2021-09-07 22:18:34",
+     "description": "View of Earth taken during ISS Expedition 65."
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.6424,-46.3937"
+  },
+  "camara": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "name": "Câmara Municipal de Botelhos",
+   "site": "https://www.botelhos.mg.leg.br/",
+   "items": [],
+   "method": "link",
+   "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
+  },
+  "culture": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "counts": {
+    "agente_cultural": 3
+   },
+   "total": 3,
+   "items": [
+    {
+     "name": "ASSOCIACAO DE DESENVOLVIMENTO HUMANO E PROFISSIONAL DE BOTELHOS",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/12983672/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.6500058,
+     "lon": -46.3947355,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "CENTRO CULTURAL DE PALMEIRAL",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/2112828/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.6500058,
+     "lon": -46.3947355,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Sandra Mara Coimbra",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/2096873/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.6379409120959,
+     "lon": -46.5170216887169,
+     "updated": "2026-12-06"
+    }
+   ],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
+  },
+  "munic": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Em elaboração"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Na fase de discussão com a sociedade"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sem Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sim"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio material"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio imaterial"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "links": [],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3108404"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "wikisections": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "O início da povoação que deu origem ao atual município de Botelhos se deu em 1845. Após Antônio Carvalho, construir uma capela em homenagem a São José no cruzamento das estradas das estradas que davam acesso a Cabo Verde, Caldas e Campestre. Joaquim Botelho de Souza, doou por meio de uma escritura pública o terreno onde se construiu uma vila, no povoamento foi construída uma igreja matriz e um grande cruzeiro em 1888. Com o passar do tempo ao redor da capela se formou um povoado que foi elevado a categoria de distrito de Cabo Verde em 30 de outubro de 1886, com a denominação de São José dos Botelhos.",
+     "url": "https://pt.wikipedia.org/wiki/Botelhos#Hist%C3%B3ria"
+    },
+    {
+     "title": "Geografia",
+     "level": 2,
+     "text": "A área do município, segundo o Instituto Brasileiro de Geografia e Estatística (IBGE), é de 334,089 km², sendo que 1,8000 km² constituem a zona urbana e os 332,289 km² restantes constituem a zona rural. Situa-se a 21° 37' 58\" de latitude sul e 46° 23' 42\" de longitude oeste e está a uma distância de 455 quilômetros a sudoeste da capital mineira. Seus municípios limítrofes são Divisa Nova, a nordeste; Cabo Verde, a norte; Campestre, a leste; Bandeira do Sul, a sudeste; Poços de Caldas, a sudoeste e Caconde (SP) a oeste.",
+     "url": "https://pt.wikipedia.org/wiki/Botelhos#Geografia"
+    },
+    {
+     "title": "Relevo e hidrografia",
+     "level": 3,
+     "text": "O relevo do município de Botelhos é predominantemente sinuoso com algumas áreas montanhosas. A altitude máxima encontra-se na Serra do Cristo, que chega aos 1 300 metros, enquanto que a altitude mínima está no leito do Rio Cabo Verde próximo ao distrito de São Gonçalo de Botelhos, com 850 metros. Já o ponto central da cidade está a 1 000 m. Os principais cursos de água que banham o município são o rio Cabo Verde e o rio Pardo, os quais fazem parte da bacia hidrográfica do rio Grande. Com a construção da Usina Hidrelétrica de Caconde em 1961 uma pequena área do município foi alagada pelas águas do lago da Usina.",
+     "url": "https://pt.wikipedia.org/wiki/Botelhos#Relevo_e_hidrografia"
+    },
+    {
+     "title": "Distritos",
+     "level": 3,
+     "text": "O município possui três distritos: Botelhos, São Gonçalo de Botelhos e Palmeiral.",
+     "url": "https://pt.wikipedia.org/wiki/Botelhos#Distritos"
+    },
+    {
+     "title": "Clima",
+     "level": 3,
+     "text": "O clima do município é caracterizado, segundo o IBGE, como um clima tropical de altitude. Chove muito mais no verão que no inverno. Na Classificação climática de Köppen-Geiger o clima de Botelhos é classificado como Cwa.",
+     "url": "https://pt.wikipedia.org/wiki/Botelhos#Clima"
+    },
+    {
+     "title": "Política e administração",
+     "level": 2,
+     "text": "A administração municipal se dá pelos Poderes Executivo e Legislativo. O Executivo é exercido pelo prefeito, auxiliado pelo seu gabinete de secretários. O atual prefeito é Eduardo José Alves de Oliveira, do Partido da Social Democracia Brasileira (PSDB), eleito nas eleições municipais de 2020 com 58,35% dos votos válidos e empossado em 1º de janeiro de 2021, ao lado de Adelson Franco como vice-prefeito. O Poder Legislativo, por sua vez, é constituído pela câmara municipal, composta por nove vereadores. Cabe à casa elaborar e votar leis fundamentais à administração e ao Executivo, especialmente o orçamento participativo (Lei de Diretrizes Orçamentárias).",
+     "url": "https://pt.wikipedia.org/wiki/Botelhos#Pol%C3%ADtica_e_administra%C3%A7%C3%A3o"
+    }
+   ],
+   "article": "Botelhos",
+   "url": "https://pt.wikipedia.org/wiki/Botelhos",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "population": {
+    "value": 14828,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 334.089,
+    "year": 2022
+   },
+   "density": {
+    "value": 44.38,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 15144,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
+  "heritage": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "items": [],
+   "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "visit": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "items": [
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=Botelhos%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=Botelhos%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/Botelhos--MG--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=Botelhos%20MG",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "items": [],
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
+  },
+  "news": {
+   "fetched_at": "2026-12-09T13:20:27.356Z",
+   "items": []
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true
+  },
+  {
+   "id": "photos",
+   "ok": true
+  },
+  {
+   "id": "camara",
+   "ok": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true
+  },
+  {
+   "id": "pnab",
+   "ok": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
+   "id": "ibge",
+   "ok": true
+  },
+  {
+   "id": "heritage",
+   "ok": true
+  },
+  {
+   "id": "spots",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "geopark",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "gmapsplaces",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "visit",
+   "ok": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

@@ -28,14 +28,14 @@ export const DEMANDS = [
 import cityPhotos from './city-photos.json'
 // Wikipedia lead image of each city, with Commons credit data (scripts/cities/fetch-city-images.mjs).
 export const CITY_PHOTOS = cityPhotos as Record<string, { file: string; author: string; license: string; licenseUrl: string; commons: string; wikipedia: string; diagram?: boolean; leadFallback?: boolean }>
-export const CITY_ORDER = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiura de Minas']
-export const CITY_IMG: Record<string, string> = { 'Caldas': 'crew-group', 'Poços de Caldas': 'rara-e-a-nossa', 'Águas da Prata': 'smoke-ceremony', 'Andradas': 'field-sampling', 'Santa Rita de Caldas': 'tree-climb', 'São João da Boa Vista': 'ceremony-joy', 'Ibitiura de Minas': 'cheer-circle' }
+export const CITY_ORDER = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiura de Minas', 'Bandeira do Sul', 'Divinolândia', 'Santo Antônio do Jardim', 'Botelhos', 'São Sebastião da Grama', 'Vargem Grande do Sul']
+export const CITY_IMG: Record<string, string> = { 'Caldas': 'crew-group', 'Poços de Caldas': 'rara-e-a-nossa', 'Águas da Prata': 'smoke-ceremony', 'Andradas': 'field-sampling', 'Santa Rita de Caldas': 'tree-climb', 'São João da Boa Vista': 'ceremony-joy', 'Ibitiura de Minas': 'cheer-circle', 'São Sebastião da Grama': 'crew-group' }
 
 // Layers of the volcano: the platform modules, shown as the horizontal chapter on the home.
 export const LAYERS = [
   { n: '01', y: 'Território', t: 'Processos minerários da ANM, áreas protegidas e sobreposições sobre o maciço alcalino.', img: 'fig-processos-map', to: '/mapa' },
   { n: '02', y: 'Água', t: 'Nascentes, rios e águas minerais entre as mais radioativas das Américas, sob o planalto.', img: 'agua-nao-de-minerio', to: '/explorar#xp-agua' },
-  { n: '03', y: 'Cultura', t: 'Agentes culturais do Mapa Cultura Viva e da Floresta Ativista nas sete cidades.', img: 'smoke-ceremony', to: '/explorar#dir' },
+  { n: '03', y: 'Cultura', t: 'Agentes culturais do Mapa Cultura Viva e da Floresta Ativista nas treze cidades.', img: 'smoke-ceremony', to: '/explorar#dir' },
   { n: '04', y: 'Fauna e flora', t: 'Registros públicos de espécies da região, de fontes abertas de biodiversidade.', img: 'tree-climb', to: '/explorar#fauna' },
   { n: '05', y: 'Ciência', t: 'Geologia, relevo 3D, isóbasas e terras raras: as figuras que explicam a caldeira.', img: 'fig-dem-3d', to: '/fontes' }
 ]

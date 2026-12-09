@@ -1,9 +1,11 @@
 // Lead image of each city's Wikipedia article (pt first, en fallback) + Commons credit data.
 // Usage: node scripts/cities/fetch-city-images.mjs && for f in /tmp/city-*.src; do magick $f -resize '1000x>' -quality 80 public/img/cities/$(basename $f .src | sed 's/city-//').webp; done
 // -> public/img/cities/<slug>.webp and content/city-photos.json (author, license, Commons page per image)
-import { writeFileSync, mkdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs'
+// ONLY="City A,City B" fetches just those cities and merges them into the existing content/city-photos.json.
+const ONLY = (process.env.ONLY || '').split(',').filter(Boolean)
 const UA = { 'user-agent': 'Vulcan-Observatory/1.0 (https://github.com/guardioesdaterra/Vulcan-Observatory; guardioesdaterra@users.noreply.github.com)' }
-const CITIES = { 'Caldas': ['Caldas (Minas Gerais)', 'Caldas, Minas Gerais'], 'Poços de Caldas': ['Poços de Caldas', 'Poços de Caldas'], 'Águas da Prata': ['Águas da Prata', 'Águas da Prata'], 'Andradas': ['Andradas', 'Andradas'], 'Santa Rita de Caldas': ['Santa Rita de Caldas', 'Santa Rita de Caldas'], 'São João da Boa Vista': ['São João da Boa Vista', 'São João da Boa Vista'], 'Ibitiura de Minas': ['Ibitiúra de Minas', 'Ibitiúra de Minas'] }
+const CITIES = { 'Caldas': ['Caldas (Minas Gerais)', 'Caldas, Minas Gerais'], 'Poços de Caldas': ['Poços de Caldas', 'Poços de Caldas'], 'Águas da Prata': ['Águas da Prata', 'Águas da Prata'], 'Andradas': ['Andradas', 'Andradas'], 'Santa Rita de Caldas': ['Santa Rita de Caldas', 'Santa Rita de Caldas'], 'São João da Boa Vista': ['São João da Boa Vista', 'São João da Boa Vista'], 'Ibitiura de Minas': ['Ibitiúra de Minas', 'Ibitiúra de Minas'], 'Bandeira do Sul': ['Bandeira do Sul', 'Bandeira do Sul'], 'Divinolândia': ['Divinolândia', 'Divinolândia'], 'Santo Antônio do Jardim': ['Santo Antônio do Jardim', 'Santo Antônio do Jardim'], 'Botelhos': ['Botelhos', 'Botelhos'], 'São Sebastião da Grama': ['São Sebastião da Grama', 'São Sebastião da Grama'], 'Vargem Grande do Sul': ['Vargem Grande do Sul', 'Vargem Grande do Sul'] }
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const strip = (h) => String(h || '').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim()
 const j = async (u) => (await fetch(u, { headers: UA })).json()
@@ -28,8 +30,9 @@ async function credit(file) {
   return { thumb: ii.thumburl, width: ii.thumbwidth, height: ii.thumbheight, commons: ii.descriptionurl, author: strip(m.Artist?.value) || 'Autor não informado', license: strip(m.LicenseShortName?.value) || '', licenseUrl: strip(m.LicenseUrl?.value) || '', title: strip(m.ObjectName?.value) || file }
 }
 mkdirSync('public/img/cities', { recursive: true })
-const out = {}
+const out = ONLY.length && existsSync('content/city-photos.json') ? JSON.parse(readFileSync('content/city-photos.json', 'utf8')) : {}
 for (const [city, [pt, en]] of Object.entries(CITIES)) {
+  if (ONLY.length && !ONLY.includes(city)) continue
   let l = await lead('pt', pt); if (!l) l = await lead('en', en)
   if (!l) { console.log('NO IMAGE', city); continue }
   if (NOT_PHOTO.test(l.file)) { const f = await firstPhoto(l.lang, l.lang === 'pt' ? pt : en); if (f) l = f }

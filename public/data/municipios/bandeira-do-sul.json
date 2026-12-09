@@ -1,0 +1,516 @@
+{
+ "slug": "bandeira-do-sul",
+ "name": "Bandeira do Sul",
+ "uf": "MG",
+ "ibge": 3105301,
+ "lat": -21.7278,
+ "lon": -46.3858,
+ "generated_at": "2026-12-09T13:20:27.302Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "title": "Bandeira do Sul",
+   "description": "município brasileiro do estado de Minas Gerais",
+   "extract": "Bandeira do Sul é um município brasileiro do estado de Minas Gerais situado inteiramente dentro do bioma da Mata Atlântica. O estabelecimento e a ocupação do território estão diretamente correlacionados à expansão agrícola do Sul de Minas Gerais, confrontando ao norte com Botelhos, ao sul com Caldas, a leste com Campestre e a oeste com Poços de Caldas, a uma latitude 21º 43' 40\" sul e uma longitude 46° 23′ 9″ oeste, estando a uma altitude de 951 metros e possuindo uma área de 46,917km². Sua população estimada pelo IBGE em 2018 é de 5 713 habitantes.",
+   "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul",
+   "revised": "2026-08-28",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "Bandeira do Sul is a municipality in the state of Minas Gerais, Brazil. Its population as of 2020 is estimated to be 5,778 people, living between 660 and 989 meters elevation.",
+    "url": "https://en.wikipedia.org/wiki/Bandeira_do_Sul"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Bandeira_de_Bandeira_do_Sul.jpg/330px-Bandeira_de_Bandeira_do_Sul.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "qid": "Q1756203",
+   "url": "https://www.wikidata.org/wiki/Q1756203",
+   "population": {
+    "value": 6183,
+    "year": 2025
+   },
+   "area_km2": 46.917,
+   "elevation_m": 946,
+   "website": "http://bandeiradosul.mg.gov.br/",
+   "ibge": "3105301",
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "items": [
+    {
+     "title": "Bandeira do Sul - MG, Brazil - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Bandeira_do_Sul_-_MG%2C_Brazil_-_panoramio.jpg/960px-Bandeira_do_Sul_-_MG%2C_Brazil_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Bandeira_do_Sul_-_MG,_Brazil_-_panoramio.jpg",
+     "author": "jose donizetti dias",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 28 September 2014",
+     "description": "Bandeira do Sul - MG, Brazil"
+    },
+    {
+     "title": "Fórum de Botelhos 01.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/F%C3%B3rum_de_Botelhos_01.jpg/960px-F%C3%B3rum_de_Botelhos_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:F%C3%B3rum_de_Botelhos_01.jpg",
+     "author": "Ernani Zimmermann Viana",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2017-10-27 15:56:37",
+     "description": "Sede da comarca do município de Botelhos, Minas Gerais."
+    },
+    {
+     "title": "Praça Botelhos 02.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pra%C3%A7a_Botelhos_02.jpg/960px-Pra%C3%A7a_Botelhos_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Botelhos_02.jpg",
+     "author": "Ernani Zimmermann Viana",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2017-11-24 17:14:58",
+     "description": "Praça Gabriel Botelho em Botelhos"
+    },
+    {
+     "title": "Praça Botelhos 01.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Pra%C3%A7a_Botelhos_01.jpg/960px-Pra%C3%A7a_Botelhos_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Botelhos_01.jpg",
+     "author": "Ernani Zimmermann Viana",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2017-11-24 17:15:05",
+     "description": "Praça Gabriel Botelho em Botelhos"
+    },
+    {
+     "title": "Praça Gabriel Botelho 5.png",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Pra%C3%A7a_Gabriel_Botelho_5.png/960px-Pra%C3%A7a_Gabriel_Botelho_5.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Gabriel_Botelho_5.png",
+     "author": "Ernani Zimmermann Viana",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-01-18",
+     "description": "Praça Gabriel Botelho em Botelhos MG"
+    },
+    {
+     "title": "Praça Gabriel Botelho.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Pra%C3%A7a_Gabriel_Botelho.jpg/960px-Pra%C3%A7a_Gabriel_Botelho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Gabriel_Botelho.jpg",
+     "author": "Ernani Zimmermann Viana",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-01-17 16:18:08",
+     "description": "Praça Gabriel Botelho em Botelhos."
+    },
+    {
+     "title": "Igreja Matriz Nossa Senhora Aparecida.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Igreja_Matriz_Nossa_Senhora_Aparecida.jpg/960px-Igreja_Matriz_Nossa_Senhora_Aparecida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_Nossa_Senhora_Aparecida.jpg",
+     "author": "Andrelina Silva",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2018-10-04",
+     "description": "Igreja Matriz Nossa Senhora Aparecida em Bandeira do Sul."
+    },
+    {
+     "title": "ISS043-E-294550 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/ISS043-E-294550_-_View_of_Earth.jpg/960px-ISS043-E-294550_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS043-E-294550_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2015-06-08 17:11:05",
+     "description": "View of Earth taken during ISS Expedition 43."
+    },
+    {
+     "title": "ISS043-E-294551 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/ISS043-E-294551_-_View_of_Earth.jpg/960px-ISS043-E-294551_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS043-E-294551_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2015-06-08 17:11:05",
+     "description": "View of Earth taken during ISS Expedition 43."
+    },
+    {
+     "title": "ISS043-E-294552 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/ISS043-E-294552_-_View_of_Earth.jpg/960px-ISS043-E-294552_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS043-E-294552_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2015-06-08 17:11:05",
+     "description": "View of Earth taken during ISS Expedition 43."
+    },
+    {
+     "title": "ISS058-E-17335 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/ISS058-E-17335_-_View_of_Earth.jpg/960px-ISS058-E-17335_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17335_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2019-02-17 22:05:05",
+     "description": "View of Earth taken during ISS Expedition 58."
+    },
+    {
+     "title": "ISS058-E-17337 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/ISS058-E-17337_-_View_of_Earth.jpg/960px-ISS058-E-17337_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17337_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2019-02-17 22:05:06",
+     "description": "View of Earth taken during ISS Expedition 58."
+    },
+    {
+     "title": "ISS058-E-17336 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/ISS058-E-17336_-_View_of_Earth.jpg/960px-ISS058-E-17336_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17336_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2019-02-17 22:05:05",
+     "description": "View of Earth taken during ISS Expedition 58."
+    },
+    {
+     "title": "ISS058-E-17338 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/ISS058-E-17338_-_View_of_Earth.jpg/960px-ISS058-E-17338_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17338_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2019-02-17 22:05:06",
+     "description": "View of Earth taken during ISS Expedition 58."
+    },
+    {
+     "title": "ISS015-E-28185 - View of Earth.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/ISS015-E-28185_-_View_of_Earth.jpg/960px-ISS015-E-28185_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS015-E-28185_-_View_of_Earth.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2007-09-15 16:29:29",
+     "description": "View of Earth taken during ISS Expedition 15."
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7278,-46.3858"
+  },
+  "camara": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "name": "Câmara Municipal de Bandeira do Sul",
+   "site": "https://sapl.bandeiradosul.mg.leg.br/",
+   "items": [
+    {
+     "title": "Projeto de Resolução nº 6 de 2022",
+     "text": "Regulamenta a filmagem e disponibilização das imagens das sessões da Câmara Municipal.",
+     "type": "Projeto de Resolução",
+     "date": "2022-11-03",
+     "url": "https://sapl.bandeiradosul.mg.leg.br/materia/2"
+    },
+    {
+     "title": "Projeto de Lei nº 8 de 2022",
+     "text": "Autoriza a participação do Município de Bandeira do Sul ao Consórcio Intermunicipal da Baixa Mogiana - CIMOG.",
+     "type": "Projeto de Lei",
+     "date": "2022-08-12",
+     "url": "https://sapl.bandeiradosul.mg.leg.br/materia/1"
+    }
+   ],
+   "method": "sapl",
+   "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
+  },
+  "culture": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "counts": {},
+   "total": 0,
+   "items": [],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
+  },
+  "munic": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sim"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio material"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "links": [],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3105301"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "wikisections": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "O município de Bandeira do Sul teve como participantes, colaboradores primários de sua fundação José Bandeira de Carvalho, João Vilela de Carvalho, Pedro de Castro Muniz e Salvador Flores. Porém, a ideia de formar uma vila entre as terras de Poços de Caldas e Campestre, em virtude da enorme distância entre as duas cidades, nasceu de José Bandeira de Carvalho. Diante de seu idealismo adquiriu alguns alqueires na região denominada Marambaia, para a futura colonização dos terrenos. A ocupação do território que viria a formar o município surgiu como uma estratégia de expansão local e integração viária no sul de Minas Gerais.",
+     "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul#Hist%C3%B3ria"
+    },
+    {
+     "title": "Construção/Fundação",
+     "level": 2,
+     "text": "A consolidação de Bandeira do Sul como núcleo urbano ocorreu a partir da iniciativa do cidadão José Bandeira de Carvalho, considerado o idealizador da localidade. A evolução político-administrativa da cidade ocorreu sob as seguintes datas documentadas e decretos: 1941: Ocorre o primeiro loteamento oficial das terras, dando origem à pequena comunidade denominada \"Vila Bandeira\". 27 de dezembro de 1948: O distrito de \"Bandeira\" é oficialmente criado por meio da Lei Estadual nº 336. O distrito era subordinado administrativamente ao município de Campestre. 1º de janeiro de 1949: Ocorre a instalação oficial do distrito recém-criado.",
+     "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul#Constru%C3%A7%C3%A3o%2FFunda%C3%A7%C3%A3o"
+    },
+    {
+     "title": "Dados Técnicos/Geográficos",
+     "level": 2,
+     "text": "Os dados censitários e os levantamentos geográficos do Instituto Brasileiro de Geografia e Estatística (IBGE) atestam os seguintes números sobre Bandeira do Sul:",
+     "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul#Dados_T%C3%A9cnicos%2FGeogr%C3%A1ficos"
+    },
+    {
+     "title": "Impacto Atual",
+     "level": 2,
+     "text": "A economia do município consiste basicamente na agricultura e pecuária, e a principal fonte de renda, no passado, eram as indústrias de cerâmicas e olarias. Hoje o cenário mudou, existem inúmeras fábricas de costuras gerando centenas de empregos aos cidadãos bandeira sulenses além de indústrias de laticínios e o setor metalúrgico da cidade vizinha de Poços de Caldas. No que tange à infraestrutura básica de saneamento, os dados da plataforma DataSUS e SNIS indicam que a cidade elaborou seu Plano Municipal de Saneamento Básico, com tarifa média do serviço de esgotamento de R$ 1,01/m³ (2020).",
+     "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul#Impacto_Atual"
+    },
+    {
+     "title": "Curiosidades",
+     "level": 2,
+     "text": "Toponímia: O termo \"Bandeira\", presente tanto na nomenclatura original (Vila Bandeira) quanto no topônimo definitivo, é uma referência direta ao sobrenome do patriarca fundador da cidade, José Bandeira de Carvalho, que também dá nome à principal instituição de ensino estadual da localidade. Feriado Municipal de Emancipação: Embora as leis estaduais apontem a elevação à categoria de município em dezembro de 1962, a emancipação política oficial é festejada no calendário da cidade no dia 1º de março.",
+     "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul#Curiosidades"
+    },
+    {
+     "title": "Cachoeira do Rio Pardo",
+     "level": 3,
+     "text": "O município é cortado por importantes cursos d'água do sul de Minas Gerais, com destaque para a bacia do Rio Pardo e o Ribeirão Marambaia. A Cachoeira do Rio Pardo figura como o principal atrativo hidrológico documentado pelo executivo local. Localizada em uma das áreas de acesso ao perímetro municipal, é frequentada para turismo de contemplação da natureza e trilhas curtas de acesso. O local é formalmente utilizado como cartão-postal natural nas comunicações do município.",
+     "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul#Cachoeira_do_Rio_Pardo"
+    },
+    {
+     "title": "Paróquia Nossa Senhora Aparecida",
+     "level": 3,
+     "text": "A Igreja Matriz atua como o principal marco histórico e arquitetônico no centro urbano da cidade, além de ser o polo congregacional da padroeira do município. Historicamente, a primeira edificação católica no local foi inaugurada em 9 de julho de 1944 (quando a região ainda se denominava Bairro Marambaia). Devido ao crescimento populacional, essa construção inicial foi demolida para dar espaço ao templo maior em sua configuração atual, cuja inauguração oficial ocorreu no ano de 1966.",
+     "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul#Par%C3%B3quia_Nossa_Senhora_Aparecida"
+    }
+   ],
+   "article": "Bandeira do Sul",
+   "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "population": {
+    "value": 5943,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 47.266,
+    "year": 2022
+   },
+   "density": {
+    "value": 125.74,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 6218,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
+  "heritage": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "items": [],
+   "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "visit": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "items": [
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=Bandeira%20do%20Sul%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=Bandeira%20do%20Sul%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/Bandeira%20do%20Sul--MG--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=Bandeira%20do%20Sul%20MG",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "items": [],
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
+  },
+  "news": {
+   "fetched_at": "2026-12-09T13:20:27.302Z",
+   "items": []
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true
+  },
+  {
+   "id": "photos",
+   "ok": true
+  },
+  {
+   "id": "camara",
+   "ok": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true
+  },
+  {
+   "id": "pnab",
+   "ok": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
+   "id": "ibge",
+   "ok": true
+  },
+  {
+   "id": "heritage",
+   "ok": true
+  },
+  {
+   "id": "spots",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "geopark",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "gmapsplaces",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "visit",
+   "ok": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

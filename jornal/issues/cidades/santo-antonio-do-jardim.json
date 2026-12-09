@@ -1,0 +1,56 @@
+{
+ "city": "santo-antonio-do-jardim",
+ "city_name": "Santo Antônio do Jardim",
+ "issues": [
+  {
+   "id": "santo-antonio-do-jardim-monthly-2026-12-08",
+   "kind": "monthly",
+   "number": 1,
+   "city": "santo-antonio-do-jardim",
+   "city_name": "Santo Antônio do Jardim",
+   "label": "1 a 8 de dezembro de 2026 (até hoje)",
+   "start": "2026-12-01",
+   "end": "2026-12-08",
+   "complete": false,
+   "data_as_of": "2026-12-09",
+   "pages": 4,
+   "headline": {
+    "noticias": 0,
+    "noticias_periodo": 0,
+    "camara": 0,
+    "cultura": 1
+   },
+   "file": "jornal-vulcao-santo-antonio-do-jardim-monthly-2026-12-08.pdf",
+   "bytes": 704425,
+   "html": "jornal-vulcao-santo-antonio-do-jardim-monthly-2026-12-08.html",
+   "data_json": "jornal-vulcao-santo-antonio-do-jardim-monthly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-santo-antonio-do-jardim-monthly-2026-12-08.csv",
+   "generated_at": "2026-12-09T13:25:15.756Z"
+  },
+  {
+   "id": "santo-antonio-do-jardim-weekly-2026-12-08",
+   "kind": "weekly",
+   "number": 1,
+   "city": "santo-antonio-do-jardim",
+   "city_name": "Santo Antônio do Jardim",
+   "label": "2 de dezembro a 8 de dezembro de 2026 (semana)",
+   "start": "2026-12-02",
+   "end": "2026-12-08",
+   "complete": true,
+   "data_as_of": "2026-12-09",
+   "pages": 4,
+   "headline": {
+    "noticias": 0,
+    "noticias_periodo": 0,
+    "camara": 0,
+    "cultura": 1
+   },
+   "file": "jornal-vulcao-santo-antonio-do-jardim-weekly-2026-12-08.pdf",
+   "bytes": 702929,
+   "html": "jornal-vulcao-santo-antonio-do-jardim-weekly-2026-12-08.html",
+   "data_json": "jornal-vulcao-santo-antonio-do-jardim-weekly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-santo-antonio-do-jardim-weekly-2026-12-08.csv",
+   "generated_at": "2026-12-09T13:25:14.859Z"
+  }
+ ]
+}

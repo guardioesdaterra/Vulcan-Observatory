@@ -5,6 +5,12 @@ export const PLACES = [
   { name: 'Águas da Prata', re: /[aá]guas da prata/ },
   { name: 'São João da Boa Vista', re: /s[aã]o jo[aã]o da boa vista|\bsjbv\b/ },
   { name: 'Ibitiura de Minas', re: /ibiti[uú]ra( de minas)?/ },
+  { name: 'Santo Antônio do Jardim', re: /santo ant[oô]nio do jardim/ },
+  { name: 'São Sebastião da Grama', re: /s[aã]o sebasti[aã]o da grama/ },
+  { name: 'Vargem Grande do Sul', re: /vargem grande do sul/ },
+  { name: 'Bandeira do Sul', re: /bandeira do sul/ },
+  { name: 'Divinolândia', re: /divinol[aâ]ndia(?! de minas)/ },
+  { name: 'Botelhos', re: /\bbotelhos\b/ },
   { name: 'Andradas', re: /(?<!dos |av\. |avenida dos )\bandradas\b(?! (novas|e silva))|andradense/ },
   // Plain "Caldas" only after the longer names are masked, and not the other Caldas of Brazil and Portugal.
   { name: 'Caldas', re: /projeto caldas|\bcaldas\b(?!\s+(novas|da rainha|country|junior|jr|do jorge|brandao|brand[aã]o))|caldense/ },

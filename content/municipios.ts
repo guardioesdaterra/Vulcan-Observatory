@@ -37,6 +37,12 @@ export const MUN_ROWS: MunRow[] = [
   { city: 'Santa Rita de Caldas', geo: null, hid: null },
   { city: 'São João da Boa Vista', geo: null, hid: null },
   { city: 'Ibitiúra de Minas', geo: null, hid: null },
+  { city: 'Bandeira do Sul', geo: null, hid: null },
+  { city: 'Divinolândia', geo: null, hid: null },
+  { city: 'Santo Antônio do Jardim', geo: null, hid: null },
+  { city: 'Botelhos', geo: null, hid: null },
+  { city: 'São Sebastião da Grama', geo: null, hid: null },
+  { city: 'Vargem Grande do Sul', geo: null, hid: null },
 ]
 export const MUN_BIOTA: PItem[] = [
   { pt: 'Caldas: a Serra da Pedra Branca fica entre 1.100 e 1.780 m, com 502 espécies vasculares em 100 famílias. A vegetação é um mosaico de campo de altitude, floresta estacional semidecidual montana e floresta ombrófila densa alto-montana.', en: 'Caldas: the Serra da Pedra Branca lies between 1,100 and 1,780 m, with 502 vascular species in 100 families. The vegetation is a mosaic of high-altitude field, montane semideciduous seasonal forest and high-montane dense ombrophilous forest.', ref: 'm-rezende' },
@@ -48,6 +54,7 @@ export const MUN_SLUGS = [
   { slug: 'caldas', name: 'Caldas' }, { slug: 'pocos-de-caldas', name: 'Poços de Caldas' }, { slug: 'aguas-da-prata', name: 'Águas da Prata' },
   { slug: 'andradas', name: 'Andradas' }, { slug: 'santa-rita-de-caldas', name: 'Santa Rita de Caldas' }, { slug: 'sao-joao-da-boa-vista', name: 'São João da Boa Vista' },
   { slug: 'ibitiura-de-minas', name: 'Ibitiúra de Minas' },
+  { slug: 'bandeira-do-sul', name: 'Bandeira do Sul' }, { slug: 'divinolandia', name: 'Divinolândia' }, { slug: 'santo-antonio-do-jardim', name: 'Santo Antônio do Jardim' }, { slug: 'botelhos', name: 'Botelhos' }, { slug: 'sao-sebastiao-da-grama', name: 'São Sebastião da Grama' }, { slug: 'vargem-grande-do-sul', name: 'Vargem Grande do Sul' },
 ]
 const _n = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 export const munSlug = (city: string) => MUN_SLUGS.find((c) => _n(c.name) === _n(city))?.slug ?? ''

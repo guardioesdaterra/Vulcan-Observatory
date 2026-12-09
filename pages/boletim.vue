@@ -80,7 +80,7 @@
     </template>
     <section v-if="hasGeral" class="bl-c" aria-labelledby="bl-g">
       <h2 id="bl-g" class="display">{{ L('Relatórios e boletins oficiais', 'Official reports and bulletins') }}<small class="mono">{{ L('Geral da região', 'Region-wide') }}</small></h2>
-      <p class="bl-p">{{ L('Uma anomalia na região afeta as 7 cidades. Aqui ficam os relatórios, comunicados e páginas oficiais de órgãos como INB, CNEN, LAPOC, ANSN e ANM. Cada item mostra órgão, data e o link para o original.', 'An anomaly in the region affects all 7 cities. Here are the reports, announcements and official pages from bodies such as INB, CNEN, LAPOC, ANSN and ANM. Each item shows its body, date and a link to the original.') }}</p>
+      <p class="bl-p">{{ L('Uma anomalia na região afeta as 13 cidades. Aqui ficam os relatórios, comunicados e páginas oficiais de órgãos como INB, CNEN, LAPOC, ANSN e ANM. Cada item mostra órgão, data e o link para o original.', 'An anomaly in the region affects all 13 cities. Here are the reports, announcements and official pages from bodies such as INB, CNEN, LAPOC, ANSN and ANM. Each item shows its body, date and a link to the original.') }}</p>
       <div v-if="dams.length" class="bl-dam">
         <h3 class="mono bl-h">{{ L('Barragens da região em alerta ou emergência', 'Region dams in alert or emergency') }} · ANM</h3>
         <ul class="bl-daml">

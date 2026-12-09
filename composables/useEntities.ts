@@ -9,7 +9,7 @@ export const TYPE_LABEL: Record<string, string> = {
   nascente: 'Nascente', espaco_cultural: 'Espaço cultural', ponto_turistico: 'Ponto turístico', pomar: 'Pomar', noticia: 'Notícia',
 }
 
-export const CITIES = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiura de Minas'] as const
+export const CITIES = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiura de Minas', 'Bandeira do Sul', 'Divinolândia', 'Santo Antônio do Jardim', 'Botelhos', 'São Sebastião da Grama', 'Vargem Grande do Sul'] as const
 
 // Static JSON in public/data (daily Action) is the fallback. When the Vulcan API answers, the places it publishes
 // (approved rows in Supabase) replace the non-news entities, so edits in the admin show on the site.
