@@ -1,5 +1,5 @@
 <template>
-  <nav v-if="show" class="dock" :aria-label="t('Navegação principal')">
+  <nav v-if="show" class="dock" :class="{ away }" :aria-label="t('Navegação principal')">
     <NuxtLink v-for="d in DOCK" :key="d.to" :to="d.to" class="dk" :class="{ on: isOn(d.to), has: !!subs(d.to).length, held: sub === d.to }" :aria-current="isOn(d.to) ? 'page' : undefined" :aria-haspopup="subs(d.to).length ? 'menu' : undefined" :aria-expanded="subs(d.to).length ? sub === d.to : undefined" @pointerdown="down($event, d.to)" @pointerup="cancel" @pointercancel="cancel" @pointerleave="cancel" @pointermove="move" @contextmenu.prevent="openSub(d.to)" @click="click($event)" @keydown="key($event, d.to)">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" v-html="d.i" />
       <span>{{ t(d.l) }}</span>
@@ -46,7 +46,23 @@ const move = (e: PointerEvent) => { if (Math.hypot(e.clientX - sx, e.clientY - s
 const click = (e: Event) => { if (held) { e.preventDefault(); held = false } else sub.value = '' }
 const key = (e: KeyboardEvent, to: string) => { if (e.key === 'ArrowUp' || (e.key === 'F10' && e.shiftKey)) { e.preventDefault(); openSub(to) } else if (e.key === 'Escape') sub.value = '' }
 watch(() => route.fullPath, () => (sub.value = ''))
-const show = computed(() => narrow.value)
+const { mode: dockMode, load: loadDockMode } = useDockMode()
+const show = computed(() => dockMode.value === 'dock' || (dockMode.value === '' && narrow.value))
+// Auto-hide: slides away while scrolling down, returns on scroll up, near the page bottom, or when the pointer reaches the bottom edge
+const away = ref(false)
+let lastY = 0
+const onScroll = () => {
+  const y = scrollY, nearEnd = y + innerHeight >= document.documentElement.scrollHeight - 120
+  if (sub.value) { away.value = false } else if (nearEnd || y < 80 || y < lastY - 4) away.value = false
+  else if (y > lastY + 10) away.value = true
+  lastY = y
+}
+const onMove = (e: PointerEvent) => { if (e.pointerType === 'mouse' && e.clientY > innerHeight - 90) away.value = false }
+onMounted(() => {
+  loadDockMode()
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('pointermove', onMove, { passive: true })
+  onBeforeUnmount(() => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', onMove) })
+})
 onMounted(() => {
   const mq = matchMedia('(max-width: 800px)')
   const f = () => { narrow.value = mq.matches }
@@ -79,5 +95,8 @@ html.menu-open .dock, html.cm-lock .dock, html.menu-open .dk-sub, html.cm-lock .
 .dk-si:active, .dk-si:focus-visible { background:color-mix(in srgb, var(--acc) 16%, transparent); outline:none }
 .dk-si svg { flex:none; opacity:.8 }
 @media (prefers-reduced-motion:reduce) { .dk-sub { animation:none } }
-@media (min-width:801px) { .dock { display:none } }
+.dock { transition:transform .35s var(--ease,ease), opacity .3s }
+.dock.away { transform:translateY(calc(100% + 24px)); opacity:0 }
+@media (prefers-reduced-motion:reduce) { .dock { transition:none } }
+@media (min-width:801px) { .dock { bottom:18px; width:min(520px,70vw) } }
 </style>
