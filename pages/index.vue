@@ -457,7 +457,9 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .man-l.r { align-self:flex-end; text-align:right; padding:.28em .65em .3em 1.9em; clip-path:polygon(.75em 0,100% 0,100% 100%,0 100%) }
 .man-l.c0 { background:var(--acc); color:#0e0e0c }
 .man-l.c1 { background:var(--ink); color:var(--bg) }
-.man-l.c2 { background:var(--paper); color:var(--ink); box-shadow:inset 0 -3px 0 var(--acc) }
+.man-l.c2 { background:#efb3bd; color:#1b1016; box-shadow:inset 0 -3px 0 var(--acc) }
+html.dark .man-l.c2 { background:#3a1a47; color:#fbe9df }
+html.dark .man-l.c1 { background:#8a2f78; color:#fff1e8 } html.dark .man-l.c1 em { color:#ffb48a }
 .man-l.c3 { background:var(--accent-2); color:#0e0e0c }
 .man-t em { font-style:italic; text-decoration:underline; text-decoration-thickness:.05em; text-underline-offset:.12em }
 .man-l.c1 em { color:var(--acc) } .man-l.c1 em { text-decoration:none }
@@ -561,7 +563,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .dir-n { font:400 clamp(1.3rem,2.2vw,1.9rem)/1.1 var(--serif) } .dir-n small { display:block; font:400 .95rem/1.3 var(--sans); color:var(--mut); margin-top:.3rem } .can-t { margin-left:.8rem; color:var(--acc) } .dir-c { margin:1.2rem 0; color:var(--mut) }
 @media (max-width:800px) { .dir-list a:not(.cb) { grid-template-columns:1fr; gap:.2rem } }
 .ig-sec { margin-top:4rem } .ig-h { font-size:clamp(2.5rem,5vw,4.5rem); margin:0 0 .5rem }
-.fig { margin:0 } .fig img { height:clamp(220px,34vw,420px); width:auto; border-radius:var(--r); display:block; background:#fff }
+.fig { margin:0 } .fig img { height:clamp(220px,34vw,420px); width:auto; border-radius:var(--r); display:block; background:var(--paper) }
 .tl { list-style:none; padding:0; margin:2rem 0 0; border-top:1px solid var(--ink) } .tl li { display:grid; grid-template-columns:12rem 1fr; gap:1.5rem; padding:1.3rem 0; border-bottom:1px solid var(--hair) } .tl p { margin:0; font:400 clamp(1.15rem,1.8vw,1.55rem)/1.3 var(--serif); max-width:60ch }
 @media (max-width:800px) { .tl li { grid-template-columns:1fr; gap:.6rem } }
 .vbg { position:relative; overflow:hidden; overflow:clip }

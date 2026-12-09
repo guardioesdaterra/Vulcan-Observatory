@@ -66,6 +66,10 @@
         <label>Velocidade do lobo: {{ orn.wolf.speed_s }}s por travessia<input v-model.number="orn.wolf.speed_s" type="range" min="20" max="180" step="2" /></label>
         <label class="ai-ck"><input v-model="orn.sway.on" type="checkbox" /> Bosques balançando</label>
         <label class="ai-ck"><input v-model="orn.clouds.on" type="checkbox" /> Nuvens à deriva</label>
+        <h4 class="mono">Moldura de padrões ao redor da tela</h4>
+        <label class="ai-ck"><input v-model="orn.frame.on" type="checkbox" /> Mostrar moldura</label>
+        <label>Intensidade: {{ orn.frame.intensity }}x<input v-model.number="orn.frame.intensity" type="range" min="0.25" max="4" step="0.05" /></label>
+        <label>Estilo<select v-model="orn.frame.style"><option value="mix">Xadrez e listras</option><option value="stripes">Listras</option><option value="dots">Meio-tom</option><option value="checker">Xadrez</option></select></label>
         <h4 class="mono">Tamanho e posição</h4>
         <label>Nuvens ficam em<select v-model="orn.place.clouds"><option value="bottom">Embaixo</option><option value="top">No topo</option></select></label>
         <label>Flores ficam em<select v-model="orn.place.flowers"><option value="top">No topo</option><option value="bottom">Embaixo (acima das cachoeiras)</option></select></label>
@@ -106,7 +110,7 @@ const tab = ref<string>('culture-panel')
 const msg = ref('')
 const busy = ref(false)
 const cp = reactive<{ blocks: any[] }>({ blocks: [] })
-const orn = reactive<any>({ enabled: true, wolf: { on: true, speed_s: 64 }, sway: { on: true }, clouds: { on: true }, sprites: {}, place: { clouds: 'bottom', flowers: 'top' }, size: { peg: 1, casc: 1, casc_bleed: 1, wolf: 1 } })
+const orn = reactive<any>({ enabled: true, wolf: { on: true, speed_s: 64 }, sway: { on: true }, clouds: { on: true }, sprites: {}, frame: { on: true, intensity: 1, style: 'mix' }, place: { clouds: 'bottom', flowers: 'top' }, size: { peg: 1, casc: 1, casc_bleed: 1, wolf: 1 } })
 const hd = reactive<any>({ light_style: 'paper' })
 let built: Record<string, any[]> = {}
 
@@ -126,7 +130,7 @@ function loadCp(saved: any) {
     return { key: k, span: o.span || 6, card_w: o.card_w || 0, hidden: o.hidden === true, title_pt: o.title_pt || '', title_en: o.title_en || '', items, extra: (o.extra || []).map((e: any) => ({ name: e.name, city: e.city || '', desc: e.desc || '', href: e.href || '', img: e.img || '', credit: e.credit || '' })) }
   })
 }
-const loadOrn = (o: any) => { orn.place = { clouds: o?.place?.clouds || 'bottom', flowers: o?.place?.flowers || 'top' }; orn.size = { peg: o?.size?.peg || 1, casc: o?.size?.casc || 1, casc_bleed: o?.size?.casc_bleed ?? 1, wolf: o?.size?.wolf || 1 }; orn.enabled = o?.enabled !== false; orn.wolf = { on: o?.wolf?.on !== false, speed_s: o?.wolf?.speed_s || 64 }; orn.sway = { on: o?.sway?.on !== false }; orn.clouds = { on: o?.clouds?.on !== false }; orn.sprites = Object.fromEntries(SPRITES.map((s) => [s.k, o?.sprites?.[s.k] !== false])) }
+const loadOrn = (o: any) => { orn.frame = { on: o?.frame?.on !== false, intensity: o?.frame?.intensity || 1, style: o?.frame?.style || 'mix' }; orn.place = { clouds: o?.place?.clouds || 'bottom', flowers: o?.place?.flowers || 'top' }; orn.size = { peg: o?.size?.peg || 1, casc: o?.size?.casc || 1, casc_bleed: o?.size?.casc_bleed ?? 1, wolf: o?.size?.wolf || 1 }; orn.enabled = o?.enabled !== false; orn.wolf = { on: o?.wolf?.on !== false, speed_s: o?.wolf?.speed_s || 64 }; orn.sway = { on: o?.sway?.on !== false }; orn.clouds = { on: o?.clouds?.on !== false }; orn.sprites = Object.fromEntries(SPRITES.map((s) => [s.k, o?.sprites?.[s.k] !== false])) }
 const loadHd = (o: any) => { hd.light_style = o?.light_style || 'paper' }
 const apply = (key: string, doc: any) => { if (key === 'culture-panel') loadCp(doc); else if (key === 'ornaments') loadOrn(doc); else loadHd(doc) }
 
@@ -136,7 +140,7 @@ const docFor = (key: string) => {
     if (b.title_pt) o.title_pt = b.title_pt; if (b.title_en) o.title_en = b.title_en
     return o
   }) }
-  if (key === 'ornaments') return { enabled: orn.enabled, wolf: { ...orn.wolf }, sway: { ...orn.sway }, clouds: { ...orn.clouds }, sprites: { ...orn.sprites }, size: { ...orn.size }, place: { ...orn.place } }
+  if (key === 'ornaments') return { enabled: orn.enabled, wolf: { ...orn.wolf }, sway: { ...orn.sway }, clouds: { ...orn.clouds }, sprites: { ...orn.sprites }, size: { ...orn.size }, place: { ...orn.place }, frame: { ...orn.frame } }
   return { light_style: hd.light_style }
 }
 

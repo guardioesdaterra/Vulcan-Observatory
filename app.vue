@@ -5,6 +5,7 @@
     <div class="page-wrap"><NuxtPage :key="locale" :transition="false" /></div>
     <SectionsNav />
     <BottomDock />
+    <ViewFrame />
     <EdgeOrnaments />
     <CommandSearch />
     <SoundToggle />
