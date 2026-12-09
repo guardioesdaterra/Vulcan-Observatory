@@ -2,7 +2,7 @@ export type Entity = {
   id: string; type: string; name: string; city: string; lat?: number; lon?: number
   source: { name: string; url: string; license?: string; collected_at: string }
   verified: boolean; tags?: Record<string, string>; title?: string; url?: string; published_at?: string
-  cover?: string; featured_rank?: number | null
+  cover?: string; featured_rank?: number | null; description?: string
 }
 
 export const TYPE_LABEL: Record<string, string> = {
@@ -22,7 +22,7 @@ export async function useEntities() {
     const KIND: Record<string, string> = { espaco_cultural: 'espaco_cultural', ponto_turistico: 'ponto_turistico', nascente: 'nascente' }
     const mapped: Entity[] = places.value.filter((p) => KIND[p.kind]).map((p) => ({
       id: p.id, type: KIND[p.kind]!, name: p.name, city: p.city || 'Região', lat: p.lat ?? undefined, lon: p.lon ?? undefined, verified: p.verified, tags: p.tags as any, url: p.url ?? undefined,
-      cover: p.cover ?? undefined, featured_rank: p.featured_rank ?? null,
+      cover: p.cover ?? undefined, featured_rank: p.featured_rank ?? null, description: p.description ?? undefined,
       source: { name: p.sources?.[0]?.system || 'Vulcan', url: p.sources?.[0]?.url || p.url || '', license: p.sources?.[0]?.license || undefined, collected_at: p.sources?.[0]?.collected_at || p.updated_at },
     }))
     mapped.sort((a, b) => ((a.featured_rank ?? 1e9) - (b.featured_rank ?? 1e9)) || a.name.localeCompare(b.name, 'pt-BR'))
