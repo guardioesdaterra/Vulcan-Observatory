@@ -168,20 +168,8 @@
       </ul>
 
       <div class="lib-bento">
-        <div class="lb-cell" :class="{ 'lb-full': railCells.espacos?.span === 6 }" :style="railCell('espacos')">
-          <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Espaços culturais')" to="/explorar?tipo=espaco_cultural#dir">
-            <NuxtLink v-for="e in espacos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
-          </LazyCatRail></Defer>
-        </div>
-        <div class="lb-cell" :class="{ 'lb-full': railCells.pontos?.span === 6 }" :style="railCell('pontos')">
-          <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Pontos de cultura e turismo')" to="/explorar?tipo=ponto_turistico#dir">
-            <NuxtLink v-for="e in pontos" :key="e.id" to="/explorar#dir" class="cc"><span class="cc-ph" :style="{ '--h': hue(e.name) }"><b class="display">{{ initials(e.name) }}</b></span><span class="mono cc-k">{{ e.city }}</span><span class="cc-t display">{{ e.name }}</span></NuxtLink>
-          </LazyCatRail></Defer>
-        </div>
-        <div class="lb-cell" :class="{ 'lb-full': railCells.agentes?.span === 6 }" :style="railCell('agentes')">
-          <Defer><LazyCatRail hydrate-on-visible :kicker="t('Acervo')" :title="t('Agentes culturais')" to="#diretorio">
-            <a v-for="a in agentsRail" :key="a[4] + a[2]" :href="a[4]" target="_blank" rel="noopener" class="cc"><span class="cc-ph" :style="{ '--h': hue(a[2]) }"><b class="display">{{ initials(a[2]) }}</b></span><span class="mono cc-k">{{ t(labelOf(a[5])) }}</span><span class="cc-t display">{{ a[2] }}</span></a>
-          </LazyCatRail></Defer>
+        <div class="lb-cell lb-full">
+          <Defer><LazyCulturePanel hydrate-on-visible /></Defer>
         </div>
         <div class="fs-row fs-l lb-sep"><FaunaSil id="sagui" /></div>
         <div class="fs-row fs-r lb-sep"><FaunaSil id="libelula" /></div>
@@ -306,12 +294,9 @@ watch([q, kind], () => (limit.value = 8))
 const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
 const filtered = computed(() => agents.value.filter((a) => (!kind.value || a[5] === kind.value) && (!q.value || a[2].toLowerCase().includes(q.value.toLowerCase()))))
 const shown = computed(() => filtered.value.slice(0, limit.value))
-const agentsRail = computed(() => agents.value.slice(0, 24))
 const entities = await useEntities()
 const eg = await useEgSummary()
 const ents = (ty: string) => entities.value.entities.filter((e) => e.type === ty)
-const espacos = computed(() => ents('espaco_cultural').slice(0, 15))
-const pontos = computed(() => ents('ponto_turistico').slice(0, 20))
 
 // Acervo bento: built-in defaults, overridden per rail by the admin (order + width on the 6-column grid).
 const RAIL_DEFS = [
@@ -359,7 +344,7 @@ const figs = ['fig-geology', 'fig-isobase-3d', 'fig-radial', 'fig-charts', 'fig-
 const LIB = computed(() => [
   { l: 'Espaços Culturais', to: '/explorar?tipo=espaco_cultural#dir', c: String(ents('espaco_cultural').length) },
   { l: 'Agentes', to: '#diretorio', c: String(agents.value.length || eg.value?.agents || '') },
-  { l: 'Pontos de Cultura', to: '/explorar?tipo=ponto_turistico#dir', c: String(ents('ponto_turistico').length) },
+  { l: 'Pontos de cultura e turismo', to: '/explorar?tipo=ponto_turistico#dir', c: String(ents('ponto_turistico').length) },
   { l: 'Nascentes', to: '/explorar?tipo=nascente#dir', c: String(ents('nascente').length) },
   { l: 'Manchetes', to: '#news', c: String(ents('noticia').length) },
   { l: 'Posts', to: '/posts', c: String(posts.value.length || '') },
