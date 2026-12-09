@@ -48,6 +48,10 @@
     </div>
     <div id="vh-sheet" class="vh-sheet" :aria-hidden="!open" @click="onNav">
       <nav class="vh-big" :aria-label="t('Principal')"><NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to" :tabindex="open ? 0 : -1">{{ t(l.l) }}</NuxtLink></nav>
+      <div class="vh-tidx" :aria-label="t('Ferramentas')">
+        <span class="vh-tidx-k">{{ t('Ferramentas') }}</span>
+        <NuxtLink v-for="l in TOOLS" :key="l.to" :to="l.to" :tabindex="open ? 0 : -1" class="vh-tidx-a">{{ t(l.l) }}</NuxtLink>
+      </div>
       <div class="vh-sheet-row">
         <button type="button" class="vh-more vh-sheet-search" @click="open = false; requestOpen()">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
@@ -66,6 +70,8 @@
 
 <script setup lang="ts">
 const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/sobre', l: 'Sobre' }]
+// Índice de ferramentas no menu: todas as páginas-ferramenta alcançáveis do burger.
+const TOOLS = [{ to: '/isso-me-afeta', l: 'Isso me afeta?' }, { to: '/agua-em-numeros', l: 'Água em números' }, { to: '/quem-bebe', l: 'Quem bebe?' }, { to: '/boatos', l: 'Boatos e fatos' }, { to: '/oportunidades', l: 'Oportunidades' }, { to: '/perguntas', l: 'Perguntas' }]
 const open = ref(false), solid = ref(false), hidden = ref(false), compact = ref(false), tight = ref(false)
 const visCount = ref(LINKS.length)
 const maisOpen = ref(false)
@@ -74,7 +80,7 @@ const li = (l: { to: string }) => LINKS.findIndex((x) => x.to === l.to)
 const hdr = ref<HTMLElement | null>(null)
 const { locale: loc0 } = useLocale()
 // Progressive collapse: keep the measured fit, but degrade in steps — links move
-// into a \"Mais\" overflow menu one by one; if still tight, PT/EN and A-/A+ move
+// into a 'Mais' overflow menu one by one; if still tight, PT/EN and A-/A+ move
 // into that menu too; the burger is only for small screens.
 let fitting = false
 const fit = async () => {
@@ -208,6 +214,11 @@ onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { 
   .vh.open { --vh-ink:var(--ink); --vh-bg:color-mix(in srgb, var(--bg) 80%, transparent); --vh-br:var(--hair) }
   .vh-big { display:flex; flex-direction:column; align-items:flex-start; gap:.2rem } .vh-big a { font:400 clamp(2.6rem,12vw,4rem)/1.05 var(--serif); letter-spacing:-.01em; color:var(--ink); padding:.15rem 0 } .vh-big a[aria-current=page] { color:var(--acc-t) }
   .vh-sheet-row { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; color:var(--ink) }
+  .vh-tidx { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; max-width:560px }
+  .vh-tidx-k { flex:none; font:600 .72rem/1 var(--mono, monospace); letter-spacing:.14em; text-transform:uppercase; opacity:.6; margin-right:.3rem }
+  .vh-tidx-a { display:inline-flex; align-items:center; min-height:34px; padding:0 .85rem; border-radius:99px; border:1px solid color-mix(in srgb, currentColor 28%, transparent); font:500 .8125rem/1 var(--sans); letter-spacing:.06em; color:var(--ink); text-decoration:none; transition:background .2s, border-color .2s }
+  .vh-tidx-a:hover { background:color-mix(in srgb, currentColor 10%, transparent) }
+  .vh-tidx-a[aria-current=page] { border-color:var(--acc); color:var(--acc-t) }
 }
 /* Measured fit: the script adds .compact whenever the full bar does not fit, at any width and text scale. */
 .vh.compact { padding-top:10px }
