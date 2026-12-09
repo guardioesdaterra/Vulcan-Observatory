@@ -1,13 +1,16 @@
 <template>
-  <div v-if="show" class="orn" :class="{ nowolf: !wolfOn, nosway: !swayOn, noclouds: !cloudsOn }" :style="wolfStyle" aria-hidden="true">
+  <div v-if="show" class="orn" :class="[cloudPos === 'top' ? 'cl-top' : 'cl-bot', flowerPos === 'bottom' ? 'fl-bot' : 'fl-top', { nowolf: !wolfOn, nosway: !swayOn, noclouds: !cloudsOn }]" :style="orn_vars" aria-hidden="true">
     <i class="orn-cloud oc1" :style="nuvem" />
     <i class="orn-cloud oc2" :style="cloud2Style" />
     <i class="orn-cloud oc3" :style="nuvem" />
+    <i class="orn-cloud oc4" :style="nuvem" />
     <i v-if="sp.casc_a" class="orn-peg casc a" :style="casc1" />
     <i v-if="sp.grove_a" class="orn-peg grove a" :style="grove2" />
     <i v-if="sp.casc_b" class="orn-peg casc b" :style="casc2" />
     <i v-if="sp.grove_b" class="orn-peg grove b" :style="grove1" />
     <i v-if="sp.ipe" class="orn-peg ipe" :style="ipeS" />
+    <i v-if="sp.ipe" class="orn-peg ipe ipe2" :style="ipeS" />
+    <i v-if="sp.ipe" class="orn-peg ipe ipe3" :style="ipeS" />
     <i v-if="wolfOn" class="orn-peg lobo" :style="loboS" />
     <i v-if="sp.serra" class="orn-peg serra" :style="serraS" />
   </div>
@@ -24,10 +27,20 @@ const site = useSiteConfig()
 const oc = computed(() => site.value.ornaments || {})
 const show = computed(() => !route.path.startsWith('/mapa') && oc.value.enabled !== false)
 const sp = computed(() => ({ casc_a: true, casc_b: true, grove_a: true, grove_b: true, ipe: true, serra: true, ...(oc.value.sprites || {}) }))
+const cloudPos = computed(() => oc.value.place?.clouds || 'bottom')
+const flowerPos = computed(() => oc.value.place?.flowers || 'top')
 const wolfOn = computed(() => oc.value.wolf?.on !== false)
 const swayOn = computed(() => oc.value.sway?.on !== false)
 const cloudsOn = computed(() => oc.value.clouds?.on !== false)
-const wolfStyle = computed(() => (oc.value.wolf?.speed_s ? { '--wolf-s': oc.value.wolf.speed_s + 's' } : {}))
+const orn_vars = computed(() => {
+  const o: any = oc.value, v: Record<string, string> = {}
+  if (o.wolf?.speed_s) v['--wolf-s'] = o.wolf.speed_s + 's'
+  v['--peg'] = (o.size?.peg || 72) + 'px'
+  v['--casc'] = (o.size?.casc || 180) + 'px'
+  v['--casc-bleed'] = (o.size?.casc_bleed ?? 30) + '%'
+  v['--wolf-w'] = (o.size?.wolf || 84) + 'px'
+  return v
+})
 const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
 const px = 'image-rendering:pixelated;'
 const u = (n: string) => `background-image:url(${base}/ornaments/user/${n}.svg);${px}`
@@ -51,15 +64,26 @@ const serraS = u('serra')
 .orn-cloud.oc3 { top:100px; width:52px; height:26px; opacity:.4; animation-duration:170s; animation-delay:-110s }
 @keyframes ornDrift { from { transform:translateX(-120px) } to { transform:translateX(100vw) } }
 /* vinhetas nas margens de 48px: nunca tocam o conteúdo (padding do site >= 51px) */
-.orn-peg { position:absolute; width:48px; height:48px; opacity:.85 }
-.orn-peg.casc.a { left:0; top:20% }
+.orn-peg { position:absolute; width:var(--peg,72px); height:var(--peg,72px); opacity:.88 }
+.orn-peg.casc { top:auto; bottom:0; width:var(--casc,180px); height:var(--casc,180px) }
+.orn-peg.casc.a { left:calc(var(--casc,180px) * var(--casc-bleed,30%) / -100%); right:auto }
 .orn-peg.grove.a { right:0; top:15% }
-.orn-peg.casc.b { right:0; top:38% }
+.orn-peg.casc.b { right:calc(var(--casc,180px) * var(--casc-bleed,30%) / -100%); left:auto }
 .orn-peg.grove.b { left:0; top:62% }
 /* flor de ipê: pequena, ao pé da araucária, lendo como flor do bosque */
-.orn-peg.ipe { right:0; top:calc(15% + 56px); width:28px; height:28px }
+.orn-peg.ipe { width:calc(var(--peg,72px) * .5); height:calc(var(--peg,72px) * .5); top:14px; right:18%; left:auto }
+.orn-peg.ipe.ipe2 { right:46%; top:22px }
+.orn-peg.ipe.ipe3 { right:auto; left:30%; top:12px }
+.orn.fl-bot .orn-peg.ipe { top:auto; bottom:calc(var(--casc,180px) + 6px) }
+.orn.fl-bot .orn-peg.ipe.ipe2 { bottom:calc(var(--casc,180px) + 20px) }
+.orn.fl-bot .orn-peg.ipe.ipe3 { bottom:calc(var(--casc,180px) + 10px) }
+.orn.cl-bot .orn-cloud { top:auto; bottom:90px }
+.orn.cl-bot .orn-cloud.oc2 { bottom:132px }
+.orn.cl-bot .orn-cloud.oc3 { bottom:176px }
+.orn.cl-bot .orn-cloud.oc4 { bottom:60px }
+.orn-cloud.oc4 { width:64px; height:32px; opacity:.5; animation-duration:150s; animation-delay:-80s }
 /* lobo-guará: atravessa a base da tela a cada minuto, em transform puro */
-.orn-peg.lobo { left:0; top:auto; bottom:10px; width:56px; height:52px; transform:translateX(-20vw); animation:loboRun var(--wolf-s,64s) linear infinite }
+.orn-peg.lobo { left:0; top:auto; bottom:10px; width:var(--wolf-w,84px); height:calc(var(--wolf-w,84px) * .93); transform:translateX(-20vw); animation:loboRun var(--wolf-s,64s) linear infinite }
 @keyframes loboRun {
   0% { transform:translate(-20vw,0) }
   24% { transform:translate(18vw,-4px) }

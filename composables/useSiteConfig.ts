@@ -3,7 +3,7 @@
 export type CpItem = { name: string; hidden?: boolean; order?: number; img?: string; credit?: string; desc?: string; href?: string }
 export type CpExtra = { name: string; city?: string; desc?: string; href?: string; img?: string; credit?: string }
 export type CpBlock = { key: string; hidden?: boolean; order?: number; title_pt?: string; title_en?: string; items?: CpItem[]; extra?: CpExtra[] }
-export type OrnCfg = { enabled?: boolean; wolf?: { on?: boolean; speed_s?: number }; sway?: { on?: boolean }; clouds?: { on?: boolean }; sprites?: Record<string, boolean> }
+export type OrnCfg = { enabled?: boolean; wolf?: { on?: boolean; speed_s?: number }; sway?: { on?: boolean }; clouds?: { on?: boolean }; sprites?: Record<string, boolean>; place?: { clouds?: 'top' | 'bottom'; flowers?: 'top' | 'bottom' }; size?: { peg?: number; casc?: number; casc_bleed?: number; wolf?: number } }
 export type SiteConfig = { 'culture-panel'?: { blocks?: CpBlock[] }; ornaments?: OrnCfg; header?: { light_style?: 'paper' | 'glass' } }
 let started = false
 export function useSiteConfig() {
