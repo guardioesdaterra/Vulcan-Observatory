@@ -1,6 +1,6 @@
 // Layout routes. Public: published documents only. Admin (checked by the caller): draft autosave, publish, history, restore, discard.
 // Every write is validated and rebuilt by cleanDoc, audited with the editor's email, and keeps a numbered version.
-import { cleanDoc, SCOPE_RE } from './layout-core.mjs';
+import { cleanScopeDoc, emptyDocFor, SCOPE_RE } from './layout-core.mjs';
 
 const esc = (s) => encodeURIComponent(String(s));
 
@@ -49,7 +49,7 @@ export async function layoutsAdmin(c) {
   if (sub === 'draft') {
     const b = await readJson(c.req, 300_000);
     if (!b) return err(400, 'bad_request');
-    const v = cleanDoc(b.doc);
+    const v = cleanScopeDoc(scope, b.doc);
     if (v.error) return err(400, v.error);
     const cur = await getRow();
     // Optimistic check: two admins editing the same scope must not overwrite each other silently.
@@ -68,17 +68,17 @@ export async function layoutsAdmin(c) {
     const cur = await getRow();
     let doc, action = sub;
     if (sub === 'publish') { if (!cur || !cur.draft) return err(409, 'no_draft'); doc = cur.draft; }
-    else if (sub === 'unpublish') { doc = { v: 1, els: [], bg: { color: 'none', img: '', shade: 0, replace: false, hideCard: false } }; }
+    else if (sub === 'unpublish') { doc = emptyDocFor(scope); }
     else {
       const n = Number(url.searchParams.get('n'));
       if (!Number.isInteger(n) || n < 1) return err(400, 'bad_version');
       const rows = (await sbJson(env, `vulcan_layout_versions?scope=eq.${esc(scope)}&version=eq.${n}&select=doc`)) || [];
       if (!rows[0]) return err(404, 'not_found');
-      const v = cleanDoc(rows[0].doc);
+      const v = cleanScopeDoc(scope, rows[0].doc);
       if (v.error) return err(409, 'stored_doc_invalid');
       doc = v.doc; action = 'restore';
     }
-    const v = cleanDoc(doc);
+    const v = cleanScopeDoc(scope, doc);
     if (v.error) return err(400, v.error);
     const version = (cur ? cur.version : 0) + 1;
     if (!cur) await upsert({ draft: null });
@@ -95,7 +95,7 @@ export async function layoutsAdmin(c) {
 // Returns { version } or { error, status }.
 export async function publishScope(c, scope, rawDoc, actor, action = 'publish') {
   const { env, sb, sbJson, placeAudit } = c;
-  const v = cleanDoc(rawDoc);
+  const v = cleanScopeDoc(scope, rawDoc);
   if (v.error) return { error: v.error, status: 400 };
   const row = ((await sbJson(env, `vulcan_layouts?scope=eq.${esc(scope)}&select=*`)) || [])[0] || null;
   const up = async (patch) => ((await sbJson(env, 'vulcan_layouts?on_conflict=scope', { method: 'POST', headers: { prefer: 'resolution=merge-duplicates,return=representation' }, body: JSON.stringify([{ scope, ...patch }]) })) || [])[0];
@@ -107,4 +107,50 @@ export async function publishScope(c, scope, rawDoc, actor, action = 'publish') 
   await up({ published: v.doc, published_by: actor, published_at: now, version, draft: v.doc, draft_by: actor, draft_at: now, base_version: version });
   await placeAudit(env, null, actor, `layout_${action}:${scope}`, row ? { version: row.version, published: row.published } : null, { version, doc: v.doc });
   return { version };
+}
+
+// ---- /api/site-config: the UI agent's contract, stored as ui:<key> scopes of vulcan_layouts (versioned, audited, no deletes).
+const SC_KEYS = ['culture-panel', 'ornaments', 'header'];
+export async function siteConfigPublic(c) {
+  const { env, json, sbReady, sbJson } = c;
+  const h = { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' };
+  if (!sbReady(env)) return json({ configs: {} }, 200, { 'cache-control': 'no-store' });
+  try {
+    const rows = (await sbJson(env, 'vulcan_layouts?select=scope,published,version&scope=like.ui:*&published=not.is.null&limit=20')) || [];
+    const configs = {};
+    for (const r of rows) { const k = r.scope.slice(3); if (SC_KEYS.includes(k)) configs[k] = r.published; }
+    return json({ configs }, 200, h);
+  } catch { return json({ configs: {} }, 200, { 'cache-control': 'no-store' }); }
+}
+
+// /api/admin/site-config (GET all), /api/admin/site-config/<key> (GET, PUT), /api/admin/site-config/<key>/reset (POST). Admin gate is in the caller.
+export async function siteConfigAdmin(c) {
+  const { env, path, m, json, err, readJson, sbJson, sbReady } = c;
+  if (!sbReady(env)) return err(503, 'not_configured');
+  const parts = path.replace(/^\/api\/admin\/site-config\/?/, '').split('/').filter(Boolean);
+  if (!parts.length && m === 'GET') {
+    const rows = (await sbJson(env, 'vulcan_layouts?select=scope,published,version,published_at,published_by&scope=like.ui:*&limit=20')) || [];
+    const configs = {}; for (const r of rows) { const k = r.scope.slice(3); if (SC_KEYS.includes(k)) configs[k] = { doc: r.published, version: r.version, at: r.published_at, by: r.published_by }; }
+    return json({ configs });
+  }
+  const key = parts[0];
+  if (!SC_KEYS.includes(key) || parts.length > 2) return err(404, 'not_found');
+  const scope = 'ui:' + key;
+  const sub = parts[1];
+  if (!sub && m === 'GET') {
+    const r = ((await sbJson(env, `vulcan_layouts?scope=eq.${esc(scope)}&select=published,version,published_at,published_by`)) || [])[0];
+    return json({ key, doc: r ? r.published : null, version: r ? r.version : 0, at: r ? r.published_at : null, by: r ? r.published_by : null });
+  }
+  if (!sub && m === 'PUT') {
+    const b = await readJson(c.req, 64_000); if (!b) return err(400, 'bad_request');
+    const v = cleanScopeDoc(scope, b.doc !== undefined && Object.keys(b).length === 1 ? b.doc : b);
+    if (v.error) return err(400, v.error);
+    const res = await publishScope(c, scope, v.doc, c.actor, 'publish');
+    return res.error ? err(res.status, res.error) : json({ ok: true, version: res.version, doc: v.doc });
+  }
+  if (sub === 'reset' && m === 'POST') {
+    const res = await publishScope(c, scope, emptyDocFor(scope), c.actor, 'unpublish');
+    return res.error ? err(res.status, res.error) : json({ ok: true, version: res.version });
+  }
+  return err(405, 'method_not_allowed');
 }
