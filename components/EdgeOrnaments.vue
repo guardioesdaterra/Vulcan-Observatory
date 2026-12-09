@@ -15,10 +15,10 @@
 
 <script setup lang="ts">
 // Ornamentos fixos em pixel art: sprites desenhados pelo usuário (8-bit, grade de
-// pixels, 12 cores) pendurados nas margens laterais de 48px — cachoeiras curtas,
-// bosques variados (pinheiro, araucária), um lobo-guará raro junto ao bosque e a
-// serra ao longe; nuvens em deriva no topo. Só sprites pré-renderizados, animação
-// só de transform nas nuvens, pointer-events none, fora do mapa, reduzido no mobile.
+// pixels) pendurados nas margens laterais de 48px — fundos transparentes (sem caixas),
+// bosques balançando suave, nuvens em deriva no topo e o lobo-guará cruzando a base
+// da tela de tempos em tempos. Só transform/opacity, pointer-events none, fora do
+// mapa, reduzido no mobile.
 const route = useRoute()
 const show = computed(() => !route.path.startsWith('/mapa'))
 const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
@@ -51,8 +51,19 @@ const serraS = u('serra')
 .orn-peg.grove.b { left:0; top:62% }
 /* flor de ipê: pequena, ao pé da araucária, lendo como flor do bosque */
 .orn-peg.ipe { right:0; top:calc(15% + 56px); width:28px; height:28px }
-/* lobo-guará: aparição rara ao pé do bosque esquerdo */
-.orn-peg.lobo { left:0; top:calc(62% + 58px); height:44px }
+/* lobo-guará: atravessa a base da tela a cada minuto, em transform puro */
+.orn-peg.lobo { left:0; top:auto; bottom:10px; width:56px; height:52px; transform:translateX(-20vw); animation:loboRun 64s linear infinite }
+@keyframes loboRun {
+  0% { transform:translate(-20vw,0) }
+  24% { transform:translate(18vw,-4px) }
+  48% { transform:translate(52vw,0) }
+  74% { transform:translate(84vw,-4px) }
+  100% { transform:translate(120vw,0) }
+}
+/* bosques: balanço quase imperceptível, como vento */
+.orn-peg.grove { transform-origin:50% 100%; animation:groveSway 8s ease-in-out infinite alternate }
+.orn-peg.grove.b { animation-duration:10.5s; animation-delay:-4s }
+@keyframes groveSway { from { transform:rotate(-1.1deg) } to { transform:rotate(1.1deg) } }
 /* serra distante: discreta, tom baixo, na margem esquerda entre cascata e bosque */
 .orn-peg.serra { left:0; top:40%; width:48px; height:16px; opacity:.45 }
 html.dark .orn-peg { opacity:.6 }
@@ -63,5 +74,9 @@ html.dark .orn-cloud { opacity:.55 }
   .orn-cloud.oc2, .orn-cloud.oc3 { display:none }
   .orn-cloud.oc1 { width:64px; height:32px; opacity:.5; animation-duration:120s }
 }
-@media (prefers-reduced-motion:reduce) { .orn-cloud { animation:none; transform:none; left:12px } }
+@media (prefers-reduced-motion:reduce) {
+  .orn-cloud { animation:none; transform:none; left:12px }
+  .orn-peg.lobo, .orn-peg.grove { animation:none; transform:none }
+  .orn-peg.lobo { left:0; bottom:10px }
+}
 </style>
