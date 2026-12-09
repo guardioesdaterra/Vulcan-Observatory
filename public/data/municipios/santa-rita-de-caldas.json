@@ -768,9 +768,76 @@
   "falls": {
    "fetched_at": "2026-12-09T00:48:25.478Z",
    "items": [],
-   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
+  },
+  "gmapsplaces": {
+   "fetched_at": "2026-12-09T08:36:02.042Z",
+   "items": [
+    {
+     "name": "Complexo de Esportes, Lazer e Turismo José Milton Martins",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Complexo+de+Esportes%2C+Lazer+e+Turismo+Jos%C3%A9+Milton+Martins&query_place_id=ChIJFYxsDpKPyZQRvxwKJyENzmU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.031145499999997,
+     "lon": -46.3379093,
+     "place_id": "ChIJFYxsDpKPyZQRvxwKJyENzmU"
+    },
+    {
+     "name": "Pedra Serra do Rio Claro",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pedra+Serra+do+Rio+Claro&query_place_id=ChIJy7clawCRyZQRyALVHbXxCIc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.018227,
+     "lon": -46.374433599999996,
+     "place_id": "ChIJy7clawCRyZQRyALVHbXxCIc"
+    },
+    {
+     "name": "Pico da Gineta",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pico+da+Gineta&query_place_id=ChIJMzpiVwCJyZQRt10Go5kCRzM",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.996958,
+     "lon": -46.264236399999994,
+     "place_id": "ChIJMzpiVwCJyZQRt10Go5kCRzM"
+    },
+    {
+     "name": "Portal de Santa Rita de Caldas",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Portal+de+Santa+Rita+de+Caldas&query_place_id=ChIJxYwlMwCPyZQRFJd0yePJh9s",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0269658,
+     "lon": -46.323465999999996,
+     "place_id": "ChIJxYwlMwCPyZQRFJd0yePJh9s"
+    },
+    {
+     "name": "Praça Governador Valadares",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Governador+Valadares&query_place_id=ChIJZ5Mea_iPyZQRhMcVRC3Nz3k",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0247903,
+     "lon": -46.338962599999995,
+     "place_id": "ChIJZ5Mea_iPyZQRhMcVRC3Nz3k"
+    },
+    {
+     "name": "Praça Padre Alderigi",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Padre+Alderigi&query_place_id=ChIJrbP62JOPyZQRt8wPvZnAp58",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0285787,
+     "lon": -46.3378152,
+     "place_id": "ChIJrbP62JOPyZQRt8wPvZnAp58"
+    }
+   ],
+   "source": "Google Maps",
+   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   }
  },
  "status": [
