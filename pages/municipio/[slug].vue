@@ -197,7 +197,7 @@
           <template v-if="B.osmplaces.see.length">
             <h4 class="display mp-h4">{{ t('O que ver') }}</h4>
             <VoGlassList :n="5">
-              <li v-for="i in B.osmplaces.see" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }}</span></li>
+              <li v-for="i in B.osmplaces.see" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }}<template v-if="i.aliases?.length"> · {{ t('também') }}: {{ i.aliases.join(', ') }}</template><template v-if="i.verified_by"> · {{ t('verificado pelo editor em') }} {{ d(i.verified_at) }}</template></span></li>
             </VoGlassList>
           </template>
           <template v-if="B.osmplaces.stay.length">
