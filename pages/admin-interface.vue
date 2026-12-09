@@ -64,10 +64,10 @@
         <h4 class="mono">Tamanho e posição</h4>
         <label>Nuvens ficam em<select v-model="orn.place.clouds"><option value="bottom">Embaixo</option><option value="top">No topo</option></select></label>
         <label>Flores ficam em<select v-model="orn.place.flowers"><option value="top">No topo</option><option value="bottom">Embaixo (acima das cachoeiras)</option></select></label>
-        <label>Cachoeiras (cantos de baixo): {{ orn.size.casc }}px<input v-model.number="orn.size.casc" type="range" min="80" max="360" step="5" /></label>
-        <label>Quanto vaza para fora da tela: {{ orn.size.casc_bleed }}%<input v-model.number="orn.size.casc_bleed" type="range" min="0" max="80" step="2" /></label>
-        <label>Bosques e flor: {{ orn.size.peg }}px<input v-model.number="orn.size.peg" type="range" min="40" max="160" step="2" /></label>
-        <label>Lobo-guará: {{ orn.size.wolf }}px<input v-model.number="orn.size.wolf" type="range" min="48" max="180" step="2" /></label>
+        <label>Cachoeiras (cantos de baixo): {{ orn.size.casc }}x<input v-model.number="orn.size.casc" type="range" min="0.25" max="4" step="0.05" /></label>
+        <label>Quanto vaza para fora da tela: {{ orn.size.casc_bleed }}x<input v-model.number="orn.size.casc_bleed" type="range" min="0.25" max="4" step="0.05" /></label>
+        <label>Bosques e flor: {{ orn.size.peg }}x<input v-model.number="orn.size.peg" type="range" min="0.25" max="4" step="0.05" /></label>
+        <label>Lobo-guará: {{ orn.size.wolf }}x<input v-model.number="orn.size.wolf" type="range" min="0.25" max="4" step="0.05" /></label>
         <h4 class="mono">Sprites das margens</h4>
         <label v-for="s in SPRITES" :key="s.k" class="ai-ck"><input v-model="orn.sprites[s.k]" type="checkbox" /> {{ s.l }}</label>
       </section>
@@ -101,7 +101,7 @@ const tab = ref<string>('culture-panel')
 const msg = ref('')
 const busy = ref(false)
 const cp = reactive<{ blocks: any[] }>({ blocks: [] })
-const orn = reactive<any>({ enabled: true, wolf: { on: true, speed_s: 64 }, sway: { on: true }, clouds: { on: true }, sprites: {}, place: { clouds: 'bottom', flowers: 'top' }, size: { peg: 72, casc: 180, casc_bleed: 30, wolf: 84 } })
+const orn = reactive<any>({ enabled: true, wolf: { on: true, speed_s: 64 }, sway: { on: true }, clouds: { on: true }, sprites: {}, place: { clouds: 'bottom', flowers: 'top' }, size: { peg: 1, casc: 1, casc_bleed: 1, wolf: 1 } })
 const hd = reactive<any>({ light_style: 'paper' })
 let built: Record<string, any[]> = {}
 
@@ -119,7 +119,7 @@ function loadCp(saved: any) {
     return { key: k, hidden: o.hidden === true, title_pt: o.title_pt || '', title_en: o.title_en || '', items, extra: (o.extra || []).map((e: any) => ({ name: e.name, city: e.city || '', desc: e.desc || '', href: e.href || '', img: e.img || '', credit: e.credit || '' })) }
   })
 }
-const loadOrn = (o: any) => { orn.place = { clouds: o?.place?.clouds || 'bottom', flowers: o?.place?.flowers || 'top' }; orn.size = { peg: o?.size?.peg || 72, casc: o?.size?.casc || 180, casc_bleed: o?.size?.casc_bleed ?? 30, wolf: o?.size?.wolf || 84 }; orn.enabled = o?.enabled !== false; orn.wolf = { on: o?.wolf?.on !== false, speed_s: o?.wolf?.speed_s || 64 }; orn.sway = { on: o?.sway?.on !== false }; orn.clouds = { on: o?.clouds?.on !== false }; orn.sprites = Object.fromEntries(SPRITES.map((s) => [s.k, o?.sprites?.[s.k] !== false])) }
+const loadOrn = (o: any) => { orn.place = { clouds: o?.place?.clouds || 'bottom', flowers: o?.place?.flowers || 'top' }; orn.size = { peg: o?.size?.peg || 1, casc: o?.size?.casc || 1, casc_bleed: o?.size?.casc_bleed ?? 1, wolf: o?.size?.wolf || 1 }; orn.enabled = o?.enabled !== false; orn.wolf = { on: o?.wolf?.on !== false, speed_s: o?.wolf?.speed_s || 64 }; orn.sway = { on: o?.sway?.on !== false }; orn.clouds = { on: o?.clouds?.on !== false }; orn.sprites = Object.fromEntries(SPRITES.map((s) => [s.k, o?.sprites?.[s.k] !== false])) }
 const loadHd = (o: any) => { hd.light_style = o?.light_style || 'paper' }
 const apply = (key: string, doc: any) => { if (key === 'culture-panel') loadCp(doc); else if (key === 'ornaments') loadOrn(doc); else loadHd(doc) }
 
