@@ -123,7 +123,7 @@ const isPontoCultura = (s) => /pont[ãa]o de cultura|ponto de cultura/i.test(s.n
 // Pontos de cultura: confirmed by the owner with sources. Text cards only — no freely licensed photo found, so no photo.
 // Never copy phone numbers from the sources; do not claim PNAB/federal program status beyond what the sources say.
 const PONTOS_CULTURA_SEEDS = [
-  { name: 'Baque Mulher Poços de Caldas', city: 'Poços de Caldas', desc: 'Grupo de maracatu de baque virado formado por mulheres, núcleo mineiro do Movimento Baque Mulher, com ensaios e atividades em espaços públicos da cidade. Instagram: @baquemulherpocos.', href: 'https://baquemulher.com.br/filiais/', src: 'web' },
+  { name: 'Baque Mulher Poços de Caldas', city: 'Poços de Caldas', desc: 'Grupo de maracatu de baque virado formado por mulheres, núcleo mineiro do Movimento Baque Mulher, coordenado por Karina Mattos, com ensaios e atividades em espaços públicos da cidade. Instagram: @baquemulherpocos.', href: 'https://baquemulher.com.br/filiais/', src: 'web' },
   { name: 'Baque Mulher São João da Boa Vista', city: 'São João da Boa Vista', desc: 'Núcleo de São João da Boa Vista do Movimento Baque Mulher, fundado em 08/07/2023 e coordenado por Karina Mattos: maracatu de baque virado com mulheres. Instagram: @baquemulhersjbv.', href: 'https://baquemulher.com.br/filiais/', src: 'web' },
 ]
 
