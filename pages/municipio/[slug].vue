@@ -197,7 +197,7 @@
           <template v-if="B.osmplaces.see.length">
             <h4 class="display mp-h4">{{ t('O que ver') }}</h4>
             <VoGlassList :n="5">
-              <li v-for="i in B.osmplaces.see" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }}<template v-if="i.aliases?.length"> · {{ t('também') }}: {{ i.aliases.join(', ') }}</template><template v-if="i.verified_by"> · {{ t('verificado pelo editor em') }} {{ d(i.verified_at) }}</template></span></li>
+              <li v-for="i in B.osmplaces.see" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }}<template v-if="i.aliases?.length"> · {{ t('também') }}: {{ i.aliases.join(', ') }}</template><template v-if="i.verified_by"> · {{ t('verificado pelo editor em') }} {{ d(i.verified_at) }} ({{ i.verified_basis }})</template></span></li>
             </VoGlassList>
           </template>
           <template v-if="B.osmplaces.stay.length">
@@ -212,7 +212,7 @@
         <template v-if="B.falls?.items?.length">
           <h3 class="display mp-h3">{{ t('Cachoeiras') }}</h3>
           <VoGlassList :n="6">
-            <li v-for="i in B.falls.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.source }} · {{ t('coletado em') }} {{ d(i.collected_at || B.falls.fetched_at) }}</span></li>
+            <li v-for="i in B.falls.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.source }} · {{ t('coletado em') }} {{ d(i.collected_at || B.falls.fetched_at) }}<template v-if="i.verified_by"> · {{ t('verificado pelo editor em') }} {{ d(i.verified_at) }} ({{ i.verified_basis }})</template></span></li>
           </VoGlassList>
           <p class="mono mp-src">{{ t('Fonte') }}: OpenStreetMap (ODbL), Google Maps · {{ t('dados colaborativos, podem estar incompletos') }}</p>
         </template>

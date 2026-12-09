@@ -626,7 +626,10 @@
      "verified": false,
      "lat": -21.750179,
      "lon": -46.54451,
-     "updated": "2026-12-06"
+     "updated": "2026-12-06",
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "decisão do editor, sem cobertura de Street View"
     },
     {
      "name": "Cachoeira da Cascata das Antas",
@@ -638,7 +641,10 @@
      "verified": false,
      "lat": -21.76551,
      "lon": -46.606708,
-     "updated": "2026-12-06"
+     "updated": "2026-12-06",
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Cachoeira do Véu da Noiva",
@@ -1454,7 +1460,10 @@
      "verified": false,
      "lat": -21.763619,
      "lon": -46.604196,
-     "updated": "2026-12-06"
+     "updated": "2026-12-06",
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Rampa de Voo Livre",
@@ -2088,21 +2097,30 @@
      "category": "atração",
      "url": "https://www.openstreetmap.org/node/7773114793",
      "lat": -21.7753612,
-     "lon": -46.5565418
+     "lon": -46.5565418,
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Cachoeira",
      "category": "atração",
      "url": "https://www.openstreetmap.org/node/4599708890",
      "lat": -21.7501789,
-     "lon": -46.5445099
+     "lon": -46.5445099,
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "decisão do editor, sem cobertura de Street View"
     },
     {
      "name": "Cachoeira da Cascata das Antas",
      "category": "atração",
      "url": "https://www.openstreetmap.org/node/7678270025",
      "lat": -21.7655096,
-     "lon": -46.6067079
+     "lon": -46.6067079,
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Cachoeira do Véu da Noiva",
@@ -2256,7 +2274,10 @@
      "category": "atração",
      "url": "https://www.openstreetmap.org/node/7678270043",
      "lat": -21.7636189,
-     "lon": -46.6041962
+     "lon": -46.6041962,
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Rampa de Voo Livre",
@@ -2305,7 +2326,10 @@
      "category": "atração",
      "url": "https://www.openstreetmap.org/node/7678270203",
      "lat": -21.7766607,
-     "lon": -46.6115031
+     "lon": -46.6115031,
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Virador de locomotivas da antiga estação ferroviária de Poços de Caldas",
@@ -2326,7 +2350,10 @@
      "category": "memorial",
      "url": "https://www.openstreetmap.org/node/7849803102",
      "lat": -21.7863088,
-     "lon": -46.5706529
+     "lon": -46.5706529,
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Busto do Dr. Nelson de Paiva",
@@ -2411,7 +2438,10 @@
      "category": "hotel",
      "url": "https://www.openstreetmap.org/node/3980043817",
      "lat": -21.7842911,
-     "lon": -46.5670692
+     "lon": -46.5670692,
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Carlton Plaza Hotel",
@@ -2969,7 +2999,10 @@
      "url": "https://www.openstreetmap.org/node/4599707958",
      "source": "OpenStreetMap",
      "lat": -21.7565004,
-     "lon": -46.5431792
+     "lon": -46.5431792,
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Cachoeira da Andorinha",
@@ -2986,7 +3019,10 @@
      "url": "https://www.openstreetmap.org/node/7678270025",
      "source": "OpenStreetMap",
      "lat": -21.76551,
-     "lon": -46.606708
+     "lon": -46.606708,
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Cachoeira do Campo da Mogiana",
@@ -3064,7 +3100,10 @@
      "url": "https://www.openstreetmap.org/node/7678270043",
      "source": "OpenStreetMap",
      "lat": -21.763619,
-     "lon": -46.604196
+     "lon": -46.604196,
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Véu das Noivas",
