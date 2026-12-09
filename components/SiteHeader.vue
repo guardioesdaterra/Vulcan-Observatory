@@ -9,8 +9,10 @@
         <NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to">{{ t(l.l) }}</NuxtLink>
       </nav>
       <div class="vh-tools">
-        <NuxtLink to="/conta" class="vh-cta" data-cursor="html">{{ t('Entrar · Boletim') }}</NuxtLink>
-        <a :href="legacy" class="vh-more" data-cursor="html">More Info</a>
+        <NuxtLink to="/conta" class="vh-cta" data-cursor="html">
+          <svg v-if="me" class="vh-cta-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 19.5c1.2-3.3 4-5 7.2-5s6 1.7 7.2 5" /></svg>
+          <span class="vh-cta-t">{{ me ? firstName : t('Entrar · Boletim') }}</span>
+        </NuxtLink>
         <div class="vh-lang" role="group" aria-label="Idioma / Language">
           <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
           <button type="button" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
@@ -69,6 +71,8 @@ onMounted(() => {
   onBeforeUnmount(() => { ro.disconnect(); mo.disconnect(); stop() })
 })
 const route = useRoute()
+const me = ref<{ email: string; name: string } | null>(null)
+const firstName = computed(() => { const n = (me.value?.name || '').trim(); return n ? n.split(/\s+/)[0] : (me.value?.email || '').split('@')[0] })
 const onHero = computed(() => route.path.replace(/\/+$/, '') === '' && !solid.value)
 onMounted(() => {
   const root = document.documentElement
@@ -97,6 +101,7 @@ watch(() => route.fullPath, () => (open.value = false))
 const { choice, isDark } = useTheme()
 const { t, locale, setLocale } = useLocale()
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
+onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { me.value = r.me; await nextTick(); fit() } })
 </script>
 
 <style>
@@ -105,7 +110,7 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 .vh > * { pointer-events:auto }
 .vh.hide:not(.open) { transform:translateY(calc(-100% - 16px)); opacity:0 }
 .vh.hero { --vh-ink:#fff; --vh-bg:rgba(12,10,8,.34); --vh-br:rgba(255,255,255,.24); --vh-sh:0 8px 30px rgba(0,0,0,.28) }
-.vh-bar { max-width:1320px; margin-inline:auto; height:56px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; padding:0 8px 0 18px; border-radius:99px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s, box-shadow .35s, color .35s }
+.vh-bar { max-width:1440px; margin-inline:auto; height:56px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; padding:0 8px 0 18px; border-radius:99px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s, box-shadow .35s, color .35s }
 .vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
 .vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .vh-logo { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; white-space:nowrap; font:600 13px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase }
@@ -117,8 +122,10 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 .vh.hero .vh-nav a[aria-current=page] { color:#ffb199; background:rgba(255,75,31,.28) }
 .vh-tools { display:flex; align-items:center; gap:.45rem; white-space:nowrap }
 .vh-more { display:inline-flex; align-items:center; min-height:36px; padding:0 .9rem; border-radius:99px; border:1px solid color-mix(in srgb, currentColor 35%, transparent); font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; transition:background .25s, color .25s, border-color .25s }
-.vh-cta { display:inline-flex; align-items:center; min-height:36px; padding:0 1rem; border-radius:99px; background:var(--acc); border:1px solid var(--acc); color:#fff; font:600 13px/1 var(--mono, monospace); white-space:nowrap; text-decoration:none }
+.vh-cta { display:inline-flex; align-items:center; gap:.45rem; min-height:36px; max-width:240px; padding:0 1rem; border-radius:99px; background:var(--acc); border:1px solid var(--acc); color:#fff; font:600 13px/1 var(--mono, monospace); white-space:nowrap; text-decoration:none }
 .vh-cta:hover { filter:brightness(1.1) }
+.vh-cta-ic { flex:none }
+.vh-cta-t { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .vh-more:hover { background:var(--acc); border-color:var(--acc); color:#fff }
 .vh-lang { display:inline-flex; padding:3px; border-radius:99px; background:color-mix(in srgb, currentColor 10%, transparent) }
 .vh-lang button { all:unset; box-sizing:border-box; cursor:pointer; min-width:34px; min-height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:99px; font:600 13px/1 var(--sans); letter-spacing:.08em; opacity:.75; transition:background .25s, color .25s, opacity .25s } .vh-lang button:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
@@ -126,10 +133,9 @@ const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 .vh-ic { all:unset; box-sizing:border-box; cursor:pointer; width:40px; height:40px; display:inline-grid; place-items:center; border-radius:50%; transition:background .25s } .vh-ic:hover { background:color-mix(in srgb, currentColor 12%, transparent) } .vh-ic:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
 .vh-burger { display:none } .vh-burger path { transition:transform .3s var(--ease); transform-origin:center } .vh.open .vh-burger .l1 { transform:translateY(4px) rotate(45deg) } .vh.open .vh-burger .l2 { transform:translateY(-4px) rotate(-45deg) }
 .vh-sheet { display:none }
-@media (max-width:1700px) { .vh-tools > .vh-more { display:none } }
 @media (max-width:1280px) { .vh-nav a { padding:0 .6rem; letter-spacing:.06em } }
-@media (max-width:1180px) and (min-width:1001px) { .vh-wm { display:none } }
-@media (max-width:1100px) { .vh-tools > .vh-more { display:none } .vh-nav a { padding:0 .7rem } }
+@media (max-width:1559px) and (min-width:1001px) { .vh-wm { display:none } }
+@media (max-width:1100px) { .vh-nav a { padding:0 .7rem } }
 @media (max-width:1000px) {
   .vh { padding-top:10px }
   .vh-bar { height:auto; display:flex; justify-content:space-between; background:none; border:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; padding:0; gap:.5rem }
@@ -168,7 +174,7 @@ html.menu-open, html.menu-open body { overflow:hidden }
 </style>
 <style>
 /* wordmark fits on phones; the open menu scrolls so A-/A+ and language are always reachable */
-@media (max-width:520px) { .vh-logo { flex:1 1 auto; max-width:calc(100vw - 150px) } .vh-logo .vh-wm { font-size:11px; letter-spacing:.03em; white-space:nowrap } }
+@media (max-width:520px) { .vh-logo { flex:1 1 auto; max-width:calc(100vw - 150px) } .vh-logo .vh-wm { font-size:11px; letter-spacing:.03em; white-space:nowrap } .vh-cta { max-width:132px; padding:0 .75rem } }
 .vh-logo .vh-wm { white-space:nowrap; line-height:1.7; padding-top:.15em }
 .vh.compact .vh-sheet, .vh.open .vh-sheet { overflow-y:auto; justify-content:safe center; -webkit-overflow-scrolling:touch }
 </style>
