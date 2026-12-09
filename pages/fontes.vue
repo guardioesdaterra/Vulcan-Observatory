@@ -2,6 +2,7 @@
   <main>
     <PageHead :kicker="t('Transparência')" :title="t('Fontes')" :lede="t('Saúde da coleta diária, fonte a fonte. Uma fonte que falha não derruba as outras; o erro fica visível aqui até voltar.')" />
     <div class="fs-row fs-pg fs-r"><FaunaSil id="scinax" /></div>
+    <p class="mono">{{ t('O Observatório é um agregador. Os dados de cultura vêm do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap. Cada item mostra a fonte e a data.') }}</p>
     <p class="mono" :style="{ color: stale.length ? '#ff6a3d' : 'inherit' }">{{ t('Atualizado em') }} {{ fmt(health.generated_at) }}<template v-if="stale.length"> · {{ t('Atenção, dados parados há mais de 3 dias') }}: {{ stale.map((x) => x.name + ' (' + fmt(x.at) + ')').join(', ') }}</template></p>
     <div class="tbl-wrap">
       <table class="velvet">

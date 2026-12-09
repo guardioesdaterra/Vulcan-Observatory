@@ -454,24 +454,12 @@
   "culture": {
    "fetched_at": "2026-12-08T20:39:27.092Z",
    "counts": {
-    "agente_cultural": 61,
+    "agente_cultural": 60,
     "ponto_turistico": 29,
     "espaco_cultural": 6
    },
-   "total": 96,
+   "total": 95,
    "items": [
-    {
-     "name": "(sem nome) mapa_cultura #2521925",
-     "kind": "agente_cultural",
-     "subtype": "artist_group",
-     "url": "https://mapa.cultura.gov.br/agente/2521925/",
-     "source": "mapa_cultura",
-     "license": "Mapa Cultura BR (dados abertos do MinC)",
-     "verified": false,
-     "lat": -21.7926378472363,
-     "lon": -46.5573280194667,
-     "updated": "2026-12-06"
-    },
     {
      "name": "Adriano Silvio de Melo",
      "kind": "agente_cultural",
@@ -1623,7 +1611,7 @@
     }
    ],
    "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
-   "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
+   "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
    "fetched_at": "2026-12-08T20:39:27.092Z",

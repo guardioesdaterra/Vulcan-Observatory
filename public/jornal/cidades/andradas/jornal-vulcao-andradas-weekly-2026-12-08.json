@@ -8,7 +8,7 @@
  "start": "2026-12-02",
  "end": "2026-12-08",
  "complete": true,
- "generated_at": "2026-12-09T11:09:13.090Z",
+ "generated_at": "2026-12-09T12:44:07.666Z",
  "data_as_of": "2026-12-08",
  "featured": null,
  "items": [
@@ -168,7 +168,7 @@
    "section": "cultura",
    "date": "",
    "title": "Associação Amigos da Cultura de Andradas",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/11072235/",
    "license": "ODbL"
   },
@@ -176,7 +176,7 @@
    "section": "cultura",
    "date": "",
    "title": "Capoeira Luanda - Núcleo Andradas",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/23860001/",
    "license": "ODbL"
   },
@@ -184,7 +184,7 @@
    "section": "cultura",
    "date": "",
    "title": "Casa da Vó Nézia",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/75448/",
    "license": "ODbL"
   },
@@ -192,7 +192,7 @@
    "section": "cultura",
    "date": "",
    "title": "Cineclube Andradas",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/254869/",
    "license": "ODbL"
   },
@@ -200,7 +200,7 @@
    "section": "cultura",
    "date": "",
    "title": "Lucas Barboza Vicente",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/289666/",
    "license": "ODbL"
   },
@@ -208,7 +208,7 @@
    "section": "cultura",
    "date": "",
    "title": "Matheus Piva Ribeiro",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/271606/",
    "license": "ODbL"
   },
@@ -216,7 +216,7 @@
    "section": "cultura",
    "date": "",
    "title": "Museu Municipal de Andradas",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/10589186774",
    "license": "ODbL"
   },
@@ -224,7 +224,7 @@
    "section": "cultura",
    "date": "",
    "title": "Pico do Gavião",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/9470833031",
    "license": "ODbL"
   }
@@ -242,7 +242,7 @@
    "url": "https://www.andradas.mg.leg.br/"
   },
   {
-   "name": "Mapa da Cultura / OpenStreetMap",
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
    "collected": "2026-12-08",
    "license": "ODbL"
   },

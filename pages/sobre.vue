@@ -5,6 +5,7 @@
     <div class="fs-row fs-pg fs-r"><FaunaSil id="sagui" /></div>
     <ul class="rules">
       <li>Só fontes públicas e permitidas.</li>
+      <li>O Observatório é um agregador. Os dados de cultura vêm do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap. Cada item mostra a fonte e a data.</li>
       <li>Cada item mostra a fonte, a licença quando existe e a data da coleta.</li>
       <li>Dados de pessoas físicas só quando publicados por fonte pública e sem contatos pessoais.</li>
       <li>Em breve: cadastro colaborativo com entrada por Google e lista de e-mails autorizados, gerida por administradores.</li>

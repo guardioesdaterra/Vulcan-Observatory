@@ -20,7 +20,7 @@
     <p class="dir-addperson"><AddPersonBtn :text="t('Adicionar Pessoa')" solid /></p>
     <div class="grid">
       <article v-for="e in visible" :key="e.id" class="card velvet">
-        <img v-if="e.cover" :src="e.cover" :alt="t('Foto de') + ' ' + e.name" class="card-cover" loading="lazy" />
+        <img v-if="e.cover" :src="e.cover" :alt="t('Foto de') + ' ' + e.name" class="card-cover" loading="lazy" @error="hideImg" />
         <div class="card-badges"><span class="badge ok">{{ t(TYPE_LABEL[e.type] ?? e.type) }}</span> <span class="badge">{{ cityLabel(e.city) }}</span></div>
         <h3><NuxtLink v-if="isPlaceId(e.id)" class="dir-page" :to="{ path: '/lugar', query: { id: e.id } }">{{ e.name }}</NuxtLink><template v-else>{{ e.name }}</template></h3>
         <NuxtLink v-if="isPlaceId(e.id)" class="dir-open" :to="{ path: '/lugar', query: { id: e.id } }">{{ t('Ver página completa') }}</NuxtLink>

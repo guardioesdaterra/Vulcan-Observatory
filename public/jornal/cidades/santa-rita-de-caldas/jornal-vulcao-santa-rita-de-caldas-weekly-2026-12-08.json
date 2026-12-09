@@ -8,7 +8,7 @@
  "start": "2026-12-02",
  "end": "2026-12-08",
  "complete": true,
- "generated_at": "2026-12-09T11:09:14.034Z",
+ "generated_at": "2026-12-09T12:44:08.590Z",
  "data_as_of": "2026-12-08",
  "featured": null,
  "items": [
@@ -104,7 +104,7 @@
    "section": "cultura",
    "date": "",
    "title": "Banda Municipal Monsenhor Alderigi",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/17167413/",
    "license": "ODbL"
   },
@@ -112,7 +112,7 @@
    "section": "cultura",
    "date": "",
    "title": "Gruta Santa Rita",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/8245477217",
    "license": "ODbL"
   }
@@ -130,7 +130,7 @@
    "url": "https://santaritadecaldas.mg.gov.br/"
   },
   {
-   "name": "Mapa da Cultura / OpenStreetMap",
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
    "collected": "2026-12-08",
    "license": "ODbL"
   },

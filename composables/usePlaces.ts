@@ -7,6 +7,18 @@ export type Place = {
   cover?: string | null; cover_credit?: string | null; featured_rank?: number | null
 }
 
+// Profile photos are stored as site paths (/media/perfis/...). The site lives under a base URL on GitHub Pages, so they need that prefix.
+export function mediaUrl(c: string | null | undefined): string | null {
+  if (typeof c !== 'string' || !c) return null
+  if (!c.startsWith('/') || c.startsWith('//')) return c
+  const base = String(useRuntimeConfig().app.baseURL || '/').replace(/\/$/, '')
+  return c.startsWith(base + '/') ? c : base + c
+}
+// A thumbnail that fails to load is removed instead of showing a broken-image icon.
+export function hideImg(e: Event) { const el = e.target as HTMLElement | null; if (el) el.style.display = 'none' }
+// Unnamed imports ("(sem nome) mapa_cultura #123") carry no information and are never listed.
+export const isUnnamed = (n: unknown) => typeof n !== 'string' || !n.trim() || /sem nome/i.test(n)
+
 const WORKER = 'https://vulcan-preview.earthguardians-host.workers.dev'
 
 export function useApiBase(): string {
@@ -26,6 +38,7 @@ export function usePlaces() {
       // markRaw: the 1.4 MB list is read-only here, so it skips deep reactive proxies
       .then(async (r) => {
         if (!Array.isArray(r?.places) || !r.places.length) return
+        r.places = r.places.filter((p) => !isUnnamed(p.name)).map((p) => (p.cover ? { ...p, cover: mediaUrl(p.cover) } : p))
         const extra = await mapsExtra(r.places).catch(() => [] as Place[])
         places.value = markRaw(extra.length ? [...r.places, ...extra] : r.places); loaded.value = true
       })
