@@ -6,6 +6,7 @@
     <SectionsNav />
     <BottomDock />
     <EdgeOrnaments />
+    <CommandSearch />
     <SoundToggle />
     <BgCaptions />
     <ContributeModal />
