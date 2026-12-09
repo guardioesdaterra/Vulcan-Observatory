@@ -451,9 +451,9 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .man-l.r { align-self:flex-end; text-align:right; padding:.28em .65em .3em 1.9em; clip-path:polygon(.75em 0,100% 0,100% 100%,0 100%) }
 .man-l.c0 { background:var(--acc); color:#0e0e0c }
 .man-l.c1 { background:var(--ink); color:var(--bg) }
-.man-l.c2 { background:#efb3bd; color:#1b1016; box-shadow:inset 0 -3px 0 var(--acc) }
-html.dark .man-l.c2 { background:#3a1a47; color:#fbe9df }
-html.dark .man-l.c1 { background:#8a2f78; color:#fff1e8 } html.dark .man-l.c1 em { color:#ffb48a }
+.man-l.c2 { background:#f3b48f; color:#1a1210; box-shadow:inset 0 -3px 0 var(--acc) }
+html.dark .man-l.c2 { background:#3a1a14; color:#fbe9df }
+html.dark .man-l.c1 { background:#c4300f; color:#fff1e8 } html.dark .man-l.c1 em { color:#ffb48a }
 .man-l.c3 { background:var(--accent-2); color:#0e0e0c }
 .man-t em { font-style:italic; text-decoration:underline; text-decoration-thickness:.05em; text-underline-offset:.12em }
 .man-l.c1 em { color:var(--acc) } .man-l.c1 em { text-decoration:none }
@@ -561,11 +561,11 @@ html.dark .man-l.c1 { background:#8a2f78; color:#fff1e8 } html.dark .man-l.c1 em
 .tl { list-style:none; padding:0; margin:2rem 0 0; border-top:1px solid var(--ink) } .tl li { display:grid; grid-template-columns:12rem 1fr; gap:1.5rem; padding:1.3rem 0; border-bottom:1px solid var(--hair) } .tl p { margin:0; font:400 clamp(1.15rem,1.8vw,1.55rem)/1.3 var(--serif); max-width:60ch }
 @media (max-width:800px) { .tl li { grid-template-columns:1fr; gap:.6rem } }
 .vbg { position:relative; overflow:hidden; overflow:clip }
-.vbg.dark, .vbg.dam { background:#0c0912; color:#efeae2; --ink:#efeae2; --bg:#0c0912; --hair:rgba(239,234,226,.35); --mut:#d4cdc0; --surface:rgba(0,0,0,.35); --dk-hair:rgba(239,234,226,.3); --dk-mut:#d4cdc0 }
+.vbg.dark, .vbg.dam { background:#0b0a09; color:#efeae2; --ink:#efeae2; --bg:#0b0a09; --hair:rgba(239,234,226,.35); --mut:#d4cdc0; --surface:rgba(0,0,0,.35); --dk-hair:rgba(239,234,226,.3); --dk-mut:#d4cdc0 }
 .vbg > :not(.bgv):not(.bgv-rail) { position:relative; z-index:1 }
 /* Defer wrappers render with display:contents once on, so their slotted roots miss the rule above and would paint under the bg clip; lift them too. */
 .vbg > .defer.on > * { position:relative; z-index:1 }
-.vbg.dark .btn:hover, .vbg.dark .chip:hover, .vbg.dam .btn:hover { color:#0c0912; background:#efeae2 }
+.vbg.dark .btn:hover, .vbg.dark .chip:hover, .vbg.dam .btn:hover { color:#0b0a09; background:#efeae2 }
 .dam { padding-bottom:0 }
 .dam .big { font-size:clamp(2.6rem,8vw,7rem); max-width:16ch; margin-bottom:1rem } .dam-l { max-width:62ch; color:#d4cdc0; line-height:1.55; margin:0 0 clamp(1.6rem,4vw,2.6rem) }
 .tl .badge { align-self:start; justify-self:start; white-space:nowrap }

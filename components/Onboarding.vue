@@ -166,7 +166,7 @@ onMounted(() => {
 <style>
 .onb-bd { position:fixed; inset:0; z-index:300; display:grid; place-items:center; padding:16px; background:color-mix(in srgb, #0e0b09 72%, transparent); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px) }
 .onb { width:min(760px,100%); max-height:calc(100dvh - 32px); overflow:auto; display:flex; flex-direction:column; gap:1.2rem; padding:clamp(18px,3.4vw,40px); background:var(--paper,#f4efe6); color:var(--ink,#16120d); border:2px solid var(--ink,#16120d); box-shadow:12px 12px 0 var(--acc,#ff4b1f); outline:none }
-html.dark .onb { background:#1b1320; color:#f3ece4; border-color:#f3ece4; box-shadow:12px 12px 0 #7a2d8c }
+html.dark .onb { background:#171413; color:#f3ece4; border-color:#f3ece4; box-shadow:12px 12px 0 #c4300f }
 .onb-top { display:flex; align-items:center; gap:.9rem; font-size:.72rem; letter-spacing:.12em }
 .onb-bar { flex:1; height:4px; background:color-mix(in srgb, currentColor 18%, transparent); display:block } .onb-bar b { display:block; height:100%; background:var(--acc,#ff4b1f); transform-origin:0 50%; transition:transform .3s }
 .onb-x { all:unset; cursor:pointer; text-transform:uppercase; letter-spacing:.12em; min-height:44px; display:inline-flex; align-items:center; padding:0 .4rem; text-decoration:underline }
@@ -188,7 +188,7 @@ html.dark .onb { background:#1b1320; color:#f3ece4; border-color:#f3ece4; box-sh
 .onb-mode svg { width:100%; height:auto; max-height:90px } .onb-mode b { font-size:1.15rem } .onb-mode span { font-size:.86rem; line-height:1.4; opacity:.85 }
 .onb-mode[aria-checked=true] { border-color:var(--acc,#ff4b1f); box-shadow:6px 6px 0 var(--acc,#ff4b1f); color:var(--acc-t,#b83a10) } html.dark .onb-mode[aria-checked=true] { color:#ffb199 }
 .onb > * { flex:none }
-.onb-nav { display:flex; align-items:center; gap:.6rem; position:sticky; bottom:-1px; z-index:2; padding:.7rem 0 .2rem; background:var(--paper,#f4efe6) } html.dark .onb-nav { background:#1b1320 } .onb-sp { flex:1 }
+.onb-nav { display:flex; align-items:center; gap:.6rem; position:sticky; bottom:-1px; z-index:2; padding:.7rem 0 .2rem; background:var(--paper,#f4efe6) } html.dark .onb-nav { background:#171413 } .onb-sp { flex:1 }
 .onb-b { all:unset; box-sizing:border-box; cursor:pointer; min-height:48px; display:inline-flex; align-items:center; padding:0 1.5rem; background:var(--acc,#ff4b1f); color:#fff; font:700 .85rem/1 var(--sans); letter-spacing:.1em; text-transform:uppercase }
 .onb-b.ghost { background:none; color:inherit; border:2px solid currentColor } .onb-b[disabled] { opacity:.45; cursor:not-allowed }
 @media (max-width:640px) { .onb-modes, .onb-nums { grid-template-columns:1fr } .onb-s { min-height:0 } }

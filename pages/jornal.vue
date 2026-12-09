@@ -93,8 +93,8 @@ const summary = (i: Issue) => { const d = i.diff!; const p = locale.value === 'e
 .jn-b.on { background:var(--ink); color:var(--bg); border-color:var(--ink) }
 .jn-g { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap:1.4rem }
 .jn-c { display:grid; gap:1rem; align-content:start; padding:1rem; border:1px solid var(--hair); border-radius:26px; background:var(--surface) }
-.jn-cover { position:relative; display:grid; align-content:space-between; gap:1rem; aspect-ratio:210/297; padding:1.1rem; border-radius:18px; overflow:hidden; background:#ffd23f; color:#0c0912; text-decoration:none; transform:rotate(-1.2deg); box-shadow:0 10px 26px rgba(40,20,60,.2); transition:transform .3s }
-.jn-cover.alt { transform:rotate(1.2deg); background:#f6f2ea } .jn-cover.monthly { background:#ff4b1f; color:#fff } .jn-cover.monthly.alt { background:#0c0912; color:#ffd23f }
+.jn-cover { position:relative; display:grid; align-content:space-between; gap:1rem; aspect-ratio:210/297; padding:1.1rem; border-radius:18px; overflow:hidden; background:#ffd23f; color:#0b0a09; text-decoration:none; transform:rotate(-1.2deg); box-shadow:0 10px 26px rgba(0,0,0,.2); transition:transform .3s }
+.jn-cover.alt { transform:rotate(1.2deg); background:#f6f2ea } .jn-cover.monthly { background:#ff4b1f; color:#fff } .jn-cover.monthly.alt { background:#0b0a09; color:#ffd23f }
 .jn-cover:hover { transform:rotate(0) translateY(-3px) }
 .jn-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
 .jn-k { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase }
