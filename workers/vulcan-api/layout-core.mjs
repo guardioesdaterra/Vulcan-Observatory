@@ -3,7 +3,7 @@
 // Custom HTML/JS is stored as an opaque string and is only ever rendered inside a sandboxed iframe (see components/layout/LayoutStage.vue).
 
 export const LIMITS = { elements: 60, docBytes: 240_000, text: 600, html: 60_000, svg: 60_000, url: 600, name: 60 };
-export const SCOPE_RE = /^(hero:shell|hero:slide:[a-z0-9-]{1,40}|page:[a-z0-9_]{1,24}:[a-zA-Z0-9_-]{1,64}|ui:(culture-panel|ornaments|header))$/;
+export const SCOPE_RE = /^(hero:shell|hero:slide:[a-z0-9-]{1,40}|page:[a-z0-9_]{1,24}:[a-zA-Z0-9_-]{1,64}|ui:(culture-panel|ornaments|header|home-sections|page-sections:(mapa|explorar|posts|fontes|soberania|jornal|sobre)))$/;
 export const TYPES = ['text', 'image', 'svg', 'video', 'gif', 'button', 'shape', 'embed', 'html'];
 export const COLORS = { ink: 1, lava: 1, lava2: 1, dark: 1, paper: 1, mute: 1, none: 1 };
 export const FONTS = { serif: 1, sans: 1, mono: 1, display: 1 };
@@ -96,13 +96,16 @@ export function cleanDoc(doc) {
 
 // ---------- ui:* scopes: editable overrides of built-in UI (site-config keys culture-panel, ornaments, header) ----------
 // Small settings documents rebuilt from an allow-list. An empty document means "no overrides, use the built-in defaults".
-export const UI_SCOPES = ['ui:culture-panel', 'ui:ornaments', 'ui:header'];
+export const PAGE_ROUTES = ['mapa', 'explorar', 'posts', 'fontes', 'soberania', 'jornal', 'sobre'];
+export const UI_SCOPES = ['ui:culture-panel', 'ui:ornaments', 'ui:header', 'ui:home-sections', ...PAGE_ROUTES.map((r) => 'ui:page-sections:' + r)];
+const isSections = (scope) => scope === 'ui:home-sections' || scope.startsWith('ui:page-sections:');
 export const isUiScope = (scope) => typeof scope === 'string' && scope.startsWith('ui:');
 const BLOCK_KEYS = ['pontos_cultura', 'espacos', 'turismo', 'coletivos'];
 const SPRITES = ['casc_a', 'casc_b', 'grove_a', 'grove_b', 'ipe', 'serra'];
 const IMG = (v) => safeUrl(v, { allowId: true });
 const LNK = (v) => safeUrl(v, { allowHash: true });
 const ORD = (v) => (Number.isFinite(Number(v)) ? Math.min(999, Math.max(0, Math.round(Number(v)))) : 0);
+const INT = (v, min, max, d) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : d; };
 const list = (a, max) => (Array.isArray(a) ? a.slice(0, max) : []);
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
 
@@ -110,6 +113,7 @@ export function emptyUiDoc(scope) {
   if (scope === 'ui:culture-panel') return { blocks: [] };
   if (scope === 'ui:ornaments') return {};
   if (scope === 'ui:header') return {};
+  if (UI_SCOPES.includes(scope) && isSections(scope)) return { sections: [] };
   return null;
 }
 
@@ -122,11 +126,11 @@ export function cleanUiDoc(scope, doc) {
     for (const b of list(doc.blocks, BLOCK_KEYS.length)) {
       if (!isObj(b) || !BLOCK_KEYS.includes(b.key)) return { error: 'bad_block_key' };
       if (seen.has(b.key)) return { error: 'duplicate_block' }; seen.add(b.key);
-      const o = { key: b.key, hidden: b.hidden === true, order: ORD(b.order) };
+      const o = { key: b.key, hidden: b.hidden === true, order: ORD(b.order), span: INT(b.span, 1, 6, 6), card_w: b.card_w === 0 ? 0 : INT(b.card_w, 120, 480, 0) };
       if (b.title_pt != null) o.title_pt = LINE(b.title_pt, 120);
       if (b.title_en != null) o.title_en = LINE(b.title_en, 120);
       o.items = list(b.items, 150).filter((x) => isObj(x) && LINE(x.name, 160)).map((x) => {
-        const it = { name: LINE(x.name, 160), hidden: x.hidden === true, order: ORD(x.order) };
+        const it = { name: LINE(x.name, 160), hidden: x.hidden === true, order: ORD(x.order), size: INT(x.size, 1, 3, 1) };
         if (x.img != null) it.img = IMG(x.img); if (x.credit != null) it.credit = LINE(x.credit, 160);
         if (x.desc != null) it.desc = STR(x.desc, LIMITS.text); if (x.href != null) it.href = LNK(x.href);
         return it;
@@ -135,6 +139,17 @@ export function cleanUiDoc(scope, doc) {
       blocks.push(o);
     }
     return { doc: { blocks } };
+  }
+  if (isSections(scope)) {
+    const seen = new Set(), sections = [];
+    if (doc.sections != null && !Array.isArray(doc.sections)) return { error: 'bad_doc' };
+    if (list(doc.sections, 31).length > 30) return { error: 'too_many_sections' };
+    for (const x of list(doc.sections, 30)) {
+      if (!isObj(x) || typeof x.id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(x.id)) return { error: 'bad_section_id' };
+      if (seen.has(x.id)) return { error: 'duplicate_section' }; seen.add(x.id);
+      sections.push({ id: x.id, hidden: x.hidden === true, order: INT(x.order, 0, 99, 0), width: INT(x.width, 40, 100, 100), pad: INT(x.pad, 0, 200, 0) });
+    }
+    return { doc: { sections } };
   }
   if (scope === 'ui:ornaments') {
     const o = {};
