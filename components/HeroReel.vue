@@ -1,7 +1,7 @@
 <template>
   <figure class="reel" :class="{ on: active }" :aria-hidden="!active">
     <img class="reel-p" :src="poster" alt="" decoding="async" @error="($event.target as HTMLImageElement).src = fallback || poster" />
-    <video v-if="load" ref="vid" class="reel-v" :class="{ ok: playing }" :src="src" :poster="poster" playsinline loop :muted="muted" preload="metadata" :aria-label="label" @playing="playing = true" @pause="playing = false" @error="load = false" />
+    <video v-if="load" ref="vid" class="reel-v" :class="{ ok: playing }" :src="src" :poster="poster" playsinline loop :muted="muted" preload="auto" :aria-label="label" @playing="playing = true" @pause="playing = false" @canplay="sync" @error="onErr" />
     <div class="reel-ctl">
       <button type="button" class="reel-b" :aria-label="playing ? t('Pausar vídeo') : t('Tocar vídeo')" :aria-pressed="playing" :tabindex="active ? 0 : -1" @click="toggle">
         <svg v-if="playing" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4h3.5v16H7zM13.500 4H17v16h-3.500z" fill="currentColor" /></svg>
@@ -27,10 +27,24 @@ const vid = ref<HTMLVideoElement | null>(null), load = ref(false), playing = ref
 const { on: soundOn } = useBgAudio()
 const reduce = ref(false), inView = ref(true), hidden = ref(false), userPaused = ref(false), askedPlay = ref(false)
 const want = computed(() => props.active && inView.value && !hidden.value && !userPaused.value && (!reduce.value || askedPlay.value))
-const sync = () => { const v = vid.value; if (!v) return; if (want.value) v.play().catch(() => {}); else v.pause() }
+// A play() promise that gets pause()d while still pending rejects with AbortError and
+// leaves the clip stuck on the poster; track the pending promise so pause waits for it,
+// and retry on canplay/activation so a stalled first attempt recovers on its own.
+let pending: Promise<void> | null = null
+const sync = () => {
+  const v = vid.value; if (!v) return
+  if (want.value) {
+    if (!v.paused || pending) return
+    const p = v.play()
+    if (p) { pending = p; p.catch(() => {}).finally(() => { pending = null; if (!want.value) vid.value?.pause() }) }
+  } else if (!pending) v.pause()
+}
+let errs = 0
+const onErr = () => { errs++; if (errs >= 3) load.value = false }
+watch(() => props.active, (a) => { if (a && !load.value && errs < 3) load.value = true; if (a) nextTick(sync) })
 const toggle = async () => {
   if (!load.value) { load.value = true; await nextTick() }
-  if (playing.value) { userPaused.value = true; vid.value?.pause() } else { userPaused.value = false; askedPlay.value = true; await nextTick(); vid.value?.play().catch(() => {}) }
+  if (playing.value) { userPaused.value = true; vid.value?.pause() } else { userPaused.value = false; askedPlay.value = true; await nextTick(); sync() }
 }
 watch(want, sync)
 watch(soundOn, (s) => { muted.value = !s })
