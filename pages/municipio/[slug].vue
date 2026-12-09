@@ -203,7 +203,7 @@
           <template v-if="B.osmplaces.stay.length">
             <h4 class="display mp-h4">{{ t('Onde ficar') }}</h4>
             <VoGlassList variant="tiles" :n="5">
-              <li v-for="i in B.osmplaces.stay" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }}</span></li>
+              <li v-for="i in B.osmplaces.stay" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }}<template v-if="i.verified_by"> · {{ t('verificado pelo editor em') }} {{ d(i.verified_at) }} ({{ i.verified_basis }})</template></span></li>
             </VoGlassList>
           </template>
           <p class="mono mp-src">{{ t('Fonte') }}: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a :href="B.osmplaces.license_url" target="_blank" rel="noopener">{{ B.osmplaces.license }}</a> · {{ t('dados colaborativos, podem estar incompletos') }} · {{ t('coletado em') }} {{ d(B.osmplaces.fetched_at) }}</p>
