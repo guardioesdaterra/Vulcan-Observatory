@@ -6,7 +6,13 @@
     "Andradas",
     "Santa Rita de Caldas",
     "São João da Boa Vista",
-    "Ibitiura de Minas"
+    "Ibitiura de Minas",
+    "Bandeira do Sul",
+    "Divinolândia",
+    "Santo Antônio do Jardim",
+    "Botelhos",
+    "São Sebastião da Grama",
+    "Vargem Grande do Sul"
   ],
   "feeds": [
     {
@@ -73,7 +79,13 @@
       "\"terras raras\" Caldas OR \"Poços de Caldas\" OR Minas",
       "INB Caldas urânio OR barragem OR descomissionamento",
       "radioatividade OR radioativo Caldas OR \"Poços de Caldas\"",
-      "Alcoa OR bauxita \"Poços de Caldas\" OR Andradas OR Caldas"
+      "Alcoa OR bauxita \"Poços de Caldas\" OR Andradas OR Caldas",
+      "\"Bandeira do Sul\" MG água OR \"meio ambiente\" OR mineração OR rio OR chuva",
+      "\"Divinolândia\" SP água OR \"meio ambiente\" OR mineração OR rio OR chuva",
+      "\"Santo Antônio do Jardim\" SP água OR \"meio ambiente\" OR mineração OR rio OR chuva",
+      "\"Botelhos\" MG água OR \"meio ambiente\" OR mineração OR rio OR chuva",
+      "\"São Sebastião da Grama\" SP água OR \"meio ambiente\" OR mineração OR rio OR chuva",
+      "\"Vargem Grande do Sul\" SP água OR \"meio ambiente\" OR mineração OR rio OR chuva"
     ],
     "wide": {
       "Águas da Prata": [
@@ -103,6 +115,30 @@
       "Poços de Caldas": [
         "\"Poços de Caldas\" DME OR DMAE OR SAAE OR Copasa",
         "\"Poços de Caldas\" prefeitura"
+      ],
+      "Bandeira do Sul": [
+        "\"Bandeira do Sul\"",
+        "\"Bandeira do Sul\" MG prefeitura OR obra OR rio"
+      ],
+      "Divinolândia": [
+        "\"Divinolândia\"",
+        "\"Divinolândia\" SP prefeitura OR obra OR rio"
+      ],
+      "Santo Antônio do Jardim": [
+        "\"Santo Antônio do Jardim\"",
+        "\"Santo Antônio do Jardim\" SP prefeitura OR obra OR rio"
+      ],
+      "Botelhos": [
+        "\"Botelhos\"",
+        "\"Botelhos\" MG prefeitura OR obra OR rio"
+      ],
+      "São Sebastião da Grama": [
+        "\"São Sebastião da Grama\"",
+        "\"São Sebastião da Grama\" SP prefeitura OR obra OR rio"
+      ],
+      "Vargem Grande do Sul": [
+        "\"Vargem Grande do Sul\"",
+        "\"Vargem Grande do Sul\" SP prefeitura OR obra OR rio"
       ]
     },
     "wideAll": [
@@ -184,6 +220,48 @@
       "site": "meioambiente.mg.gov.br",
       "kind": "governo de Minas",
       "q": "site:meioambiente.mg.gov.br \"Poços de Caldas\" OR Caldas OR Andradas"
+    },
+    {
+      "name": "Prefeitura de Bandeira do Sul",
+      "site": "bandeiradosul.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:bandeiradosul.mg.gov.br",
+      "city": "Bandeira do Sul"
+    },
+    {
+      "name": "Prefeitura de Divinolândia",
+      "site": "divinolandia.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:divinolandia.sp.gov.br",
+      "city": "Divinolândia"
+    },
+    {
+      "name": "Prefeitura de Santo Antônio do Jardim",
+      "site": "sajardim.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:sajardim.sp.gov.br",
+      "city": "Santo Antônio do Jardim"
+    },
+    {
+      "name": "Prefeitura de Botelhos",
+      "site": "botelhos.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:botelhos.mg.gov.br",
+      "city": "Botelhos"
+    },
+    {
+      "name": "Prefeitura de São Sebastião da Grama",
+      "site": "ssgrama.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:ssgrama.sp.gov.br",
+      "city": "São Sebastião da Grama"
+    },
+    {
+      "name": "Prefeitura de Vargem Grande do Sul",
+      "site": "vgsul.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:vgsul.sp.gov.br",
+      "city": "Vargem Grande do Sul"
     }
   ],
   "plone": [

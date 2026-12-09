@@ -3,7 +3,7 @@
 import { EN } from '~/content/i18n'
 export interface HeroDef { id: string; label: string; img: string; kicker: string; title: string; text: string; cta: string; to: string; auto?: boolean }
 export const HERO_DEFAULTS: HeroDef[] = [
-  { id: 'agua', label: 'Água', img: 'sc-03', kicker: 'Água', title: 'Sete cidades, uma caldera', text: 'As nascentes do planalto e as cidades que dependem delas.', cta: 'Ver as cidades', to: '#cidades' },
+  { id: 'agua', label: 'Água', img: 'sc-03', kicker: 'Água', title: 'Treze cidades, uma caldera', text: 'As nascentes do planalto e as cidades que dependem delas.', cta: 'Ver as cidades', to: '#cidades' },
   { id: 'barragem', label: 'Barragem', img: 'sc-13', kicker: 'Barragem em nível alto', title: 'Barragens em Caldas: alerta e emergência 1', text: 'Boletim da ANM, dados até 02/12/2026: BAR em Alerta, D4 e BNF em Emergência 1.', cta: 'Ver fontes', to: '#barragem' },
   { id: 'anm', label: 'Processos da ANM', img: 'sc-05', kicker: 'Terras raras', title: '(automático: número de processos ativos)', text: '(automático: processos com terras raras, fonte ANM)', cta: 'Ver os processos', to: '/explorar#processos', auto: true },
   { id: 'bio', label: 'Biodiversidade', img: 'field-sampling', kicker: 'Biodiversidade', title: '502 espécies de plantas na Serra da Pedra Branca', text: '6 endêmicas e 13 ameaçadas no estado, segundo De Rezende et al., 2013.', cta: 'Ver a biodiversidade', to: '/explorar#xp-bio' },

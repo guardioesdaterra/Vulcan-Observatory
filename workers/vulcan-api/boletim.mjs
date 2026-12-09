@@ -1,7 +1,7 @@
 // E-mail bulletin (weekly: Sunday, monthly: day 1), sent through Resend from the Worker's Cron Trigger.
 // Safe by default: nothing is sent and nothing is written unless env.BOLETIM_SEND === 'true'. Only people with email_consent = true.
 // Content = the same collected JSON the site serves (news, Câmara, ANM dams), each item with source and date.
-const NAMES = { 'caldas': 'Caldas', 'pocos-de-caldas': 'Poços de Caldas', 'aguas-da-prata': 'Águas da Prata', 'andradas': 'Andradas', 'santa-rita-de-caldas': 'Santa Rita de Caldas', 'sao-joao-da-boa-vista': 'São João da Boa Vista', 'ibitiura-de-minas': 'Ibitiúra de Minas' };
+const NAMES = { 'caldas': 'Caldas', 'pocos-de-caldas': 'Poços de Caldas', 'aguas-da-prata': 'Águas da Prata', 'andradas': 'Andradas', 'santa-rita-de-caldas': 'Santa Rita de Caldas', 'sao-joao-da-boa-vista': 'São João da Boa Vista', 'ibitiura-de-minas': 'Ibitiúra de Minas', 'bandeira-do-sul': 'Bandeira do Sul', 'divinolandia': 'Divinolândia', 'santo-antonio-do-jardim': 'Santo Antônio do Jardim', 'botelhos': 'Botelhos', 'sao-sebastiao-da-grama': 'São Sebastião da Grama', 'vargem-grande-do-sul': 'Vargem Grande do Sul' };
 const MAX = 5;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (d) => (d || '').slice(0, 10).split('-').reverse().join('/');

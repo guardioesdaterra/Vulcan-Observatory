@@ -9,6 +9,12 @@ export const CITIES = [
   { name: 'Santa Rita de Caldas', lat: -22.0289, lon: -46.3311 },
   { name: 'São João da Boa Vista', lat: -21.9697, lon: -46.7939 },
   { name: 'Ibitiura de Minas', lat: -22.0514, lon: -46.4586 },
+  { name: 'Bandeira do Sul', lat: -21.7278, lon: -46.3858 },
+  { name: 'Divinolândia', lat: -21.6614, lon: -46.7392 },
+  { name: 'Santo Antônio do Jardim', lat: -22.1158, lon: -46.68 },
+  { name: 'Botelhos', lat: -21.6424, lon: -46.3937 },
+  { name: 'São Sebastião da Grama', lat: -21.7108, lon: -46.8208 },
+  { name: 'Vargem Grande do Sul', lat: -21.8319, lon: -46.8939 },
 ]
 
 export function km(a, b) {
@@ -18,7 +24,7 @@ export function km(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h))
 }
 
-/** Nearest of the seven cities, or null when farther than maxKm from all of them. */
+/** Nearest of the 13 cities, or null when farther than maxKm from all of them. */
 export function nearestCity(p, maxKm = 18) {
   let best = null, d = Infinity
   for (const c of CITIES) { const x = km(p, c); if (x < d) { d = x; best = c } }

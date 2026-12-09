@@ -10,6 +10,8 @@ const CITIES = [
   ['Caldas', 3110301, 'MG'], ['Poços de Caldas', 3151800, 'MG'], ['Águas da Prata', 3500402, 'SP'],
   ['Andradas', 3102605, 'MG'], ['Santa Rita de Caldas', 3159209, 'MG'], ['São João da Boa Vista', 3549102, 'SP'],
   ['Ibitiúra de Minas', 3129905, 'MG'],
+  ['Bandeira do Sul', 3105301, 'MG'], ['Divinolândia', 3513900, 'SP'], ['Santo Antônio do Jardim', 3548104, 'SP'],
+  ['Botelhos', 3108404, 'MG'], ['São Sebastião da Grama', 3550803, 'SP'], ['Vargem Grande do Sul', 3556404, 'SP'],
 ]
 const now = new Date().toISOString()
 const failures = []

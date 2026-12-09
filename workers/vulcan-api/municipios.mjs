@@ -1,7 +1,7 @@
 // Municipality pages: public read of the items collected per city, and a secret-free ingest for the daily GitHub Action.
 // Ingest auth is the GitHub Actions OIDC token (no shared secret to store): signature checked against GitHub's JWKS,
 // audience, expiry, repository and workflow file must all match. Only items are upserted; status and audit are never overwritten.
-const SLUGS = new Set(['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas']);
+const SLUGS = new Set(['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas', 'bandeira-do-sul', 'divinolandia', 'santo-antonio-do-jardim', 'botelhos', 'sao-sebastiao-da-grama', 'vargem-grande-do-sul']);
 const BLOCKS = new Set(['summary', 'news', 'camara', 'photo', 'species', 'pnab', 'munic', 'protected', 'osm', 'culture_ref']);
 const REPO = 'guardioesdaterra/Vulcan-Observatory';
 const WORKFLOW = `${REPO}/.github/workflows/collect-municipios.yml@`;

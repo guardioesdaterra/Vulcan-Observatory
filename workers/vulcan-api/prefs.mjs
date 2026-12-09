@@ -1,5 +1,5 @@
 // GET/PUT /api/me/prefs: bulletin preferences of the signed-in account. Body {home, visits[], weekly, monthly}.
-const SLUGS = ['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas'];
+const SLUGS = ['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas', 'bandeira-do-sul', 'divinolandia', 'santo-antonio-do-jardim', 'botelhos', 'sao-sebastiao-da-grama', 'vargem-grande-do-sul'];
 export async function prefsSession({ path, m, req, json, err, readJson, sbJson, sbReady, env, actor }) {
   if (path !== '/api/me/prefs') return null;
   if (m !== 'GET' && m !== 'PUT') return err(405, 'method_not_allowed');

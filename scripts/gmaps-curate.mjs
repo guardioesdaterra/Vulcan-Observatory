@@ -1,10 +1,10 @@
 // Cleaning, classification and dedupe for Google Maps candidates. Pure functions, no network. Used by collect-gmaps.mjs.
 import { km } from './lib.mjs'
 
-export const CITY_NAMES = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiúra de Minas']
+export const CITY_NAMES = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiúra de Minas', 'Bandeira do Sul', 'Divinolândia', 'Santo Antônio do Jardim', 'Botelhos', 'São Sebastião da Grama', 'Vargem Grande do Sul']
 export const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 const CITY_N = new Set([...CITY_NAMES.map(norm), 'minas gerais'])
-const CITY_WORDS = new Set(['pocos', 'caldas', 'prata', 'aguas', 'andradas', 'santa', 'rita', 'joao', 'boa', 'ibitiura', 'minas', 'gerais'])
+const CITY_WORDS = new Set(['pocos', 'caldas', 'prata', 'aguas', 'andradas', 'santa', 'rita', 'joao', 'boa', 'ibitiura', 'minas', 'gerais', 'divinolandia', 'botelhos', 'vargem', 'grama', 'sebastiao'])
 const SMALL = new Set(['de', 'da', 'do', 'dos', 'das', 'e', 'a', 'o', 'em', 'no', 'na'])
 
 // "Cachoeira Dos Duendes - Caldas MG" -> "Cachoeira dos Duendes"; ALL CAPS -> Title Case; trailing dots/dashes dropped.
