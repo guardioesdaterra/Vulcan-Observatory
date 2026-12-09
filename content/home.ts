@@ -1,8 +1,8 @@
 // Copy reused from the previous site (Earth Guardians Brazil × Water Witness, Nov 2026), translated to pt-BR.
 export const CALDERA_STEPS = [
-  { n: '800', u: 'km²', t: 'O Maciço Alcalino de Poços de Caldas é o maior complexo alcalino do Brasil: uma caldera vulcânica do Cretáceo Superior.' },
+  { n: '800', u: 'km²', t: 'O Maciço Alcalino de Poços de Caldas é o maior complexo alcalino do Brasil: uma caldeira vulcânica do Cretáceo Superior.' },
   { n: '1300', u: 'm', t: 'de altitude média. O planalto semicircular se levanta até 400 m acima das planícies ao redor.' },
-  { n: '33', u: 'km', t: 'de largura. A caldera colapsou e o cerrado original hoje está, em boa parte, sob pasto.' },
+  { n: '33', u: 'km', t: 'de largura. A caldeira colapsou e o cerrado original hoje está, em boa parte, sob pasto.' },
   { n: '40', u: '°', t: 'de inclinação nas bordas mais íngremes. Falhas antigas ainda se movem sob o planalto e levam água, e o que vaza das minas, para nascentes e rios.' },
 ]
 
