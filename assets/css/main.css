@@ -254,3 +254,7 @@ html .vh, html.light .vh, html.light .vh.hero:not(.ls-glass), html .vh.ls-glass,
 html.light .vh .vh-nav a[aria-current=page], html.light .vh.hero:not(.ls-glass) .vh-nav a[aria-current=page] { color:#ffb199 !important; background:rgba(255,75,31,.28) !important }
 html.light .vh .vh-lang, html.light .vh.hero:not(.ls-glass) .vh-lang { background:rgba(255,255,255,.12) !important }
 html.light .vh .vh-more { border-color:rgba(255,255,255,.35) !important }
+html.light .vh .vh-more { border-color:rgba(255,255,255,.35) !important }
+.onb-re{all:unset;cursor:pointer;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}.onb-re:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* mid-screen pixel art and odd pattern squares removed; only waterfalls, groves and flowers stay on the bottom edge */
+.fs-row, .orn-cloud, .orn-peg.lobo, .orn-peg.serra, .orn-peg.ipe, .pd { display:none !important }
