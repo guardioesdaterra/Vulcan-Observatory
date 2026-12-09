@@ -7,6 +7,7 @@
     <i class="orn-peg grove a" :style="grove2" />
     <i class="orn-peg casc b" :style="casc2" />
     <i class="orn-peg grove b" :style="grove1" />
+    <i class="orn-peg ipe" :style="ipeS" />
     <i class="orn-peg lobo" :style="loboS" />
     <i class="orn-peg serra" :style="serraS" />
   </div>
@@ -30,6 +31,7 @@ const casc2 = u('cachoeira-2')
 const grove1 = u('bosque-1')
 const grove2 = u('bosque-2')
 const loboS = u('lobo')
+const ipeS = u('ipe')
 const serraS = u('serra')
 </script>
 
@@ -47,6 +49,8 @@ const serraS = u('serra')
 .orn-peg.grove.a { right:0; top:15% }
 .orn-peg.casc.b { right:0; top:56% }
 .orn-peg.grove.b { left:0; top:62% }
+/* flor de ipê: pequena, ao pé da araucária, lendo como flor do bosque */
+.orn-peg.ipe { right:0; top:calc(15% + 56px); width:28px; height:28px }
 /* lobo-guará: aparição rara ao pé do bosque esquerdo */
 .orn-peg.lobo { left:0; top:calc(62% + 58px); height:44px }
 /* serra distante: discreta, em um tom mais baixo */
