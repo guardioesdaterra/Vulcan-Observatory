@@ -1167,6 +1167,8 @@ export const EN: Record<string, string> = {
  "acesso em": "accessed",
  "Perguntas sem resposta": "Unanswered questions",
  "Boatos e fatos": "Rumors and facts",
+ "Quem bebe?": "Who drinks?",
+ "Ferramentas": "Tools",
  "Quem bebe daqui": "Who drinks from here",
  "Água em números": "Water in numbers",
  "Passeata de 12 de dezembro": "12 December march",
