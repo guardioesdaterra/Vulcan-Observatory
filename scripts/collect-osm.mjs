@@ -2,7 +2,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { CITIES, nearestCity, fetchText, slug, isExcluded } from './lib.mjs'
 
-const BBOX = '-22.30,-47.00,-21.70,-46.20' // south,west,north,east
+const BBOX = '-22.30,-47.00,-21.55,-46.20' // south,west,north,east
 const QUERY = `[out:json][timeout:90];(
  nwr["natural"="spring"](${BBOX});
  nwr["amenity"~"^(arts_centre|theatre|community_centre|cinema|library)$"](${BBOX});

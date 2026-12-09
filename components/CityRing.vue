@@ -1,11 +1,11 @@
 <template>
   <section class="cr" aria-labelledby="cr-h">
     <p class="mono cr-k">{{ L('Distâncias', 'Distances') }}</p>
-    <h2 id="cr-h" class="display cr-h">{{ L('As sete cidades ao redor do centro da caldera', 'The seven cities around the caldera center') }}</h2>
+    <h2 id="cr-h" class="display cr-h">{{ L('As treze cidades ao redor do centro da caldera', 'The thirteen cities around the caldera center') }}</h2>
     <p class="cr-l">{{ L('Distância em linha reta e direção, do centro da caldera até o centro de cada cidade. O anel laranja tem 33 km de diâmetro, o tamanho da caldera.', 'Straight-line distance and direction from the caldera center to each city center. The orange ring is 33 km across, the size of the caldera.') }}</p>
     <div class="cr-grid">
       <figure class="cr-fig">
-        <svg viewBox="-310 -310 620 620" role="img" :aria-label="L('Mapa radial: sete cidades ao redor do centro da caldera, com anel de 33 km de diâmetro', 'Radial map: seven cities around the caldera center, with a 33 km diameter ring')">
+        <svg viewBox="-310 -310 620 620" role="img" :aria-label="L('Mapa radial: treze cidades ao redor do centro da caldera, com anel de 33 km de diâmetro', 'Radial map: thirteen cities around the caldera center, with a 33 km diameter ring')">
           <g class="cr-grid-l">
             <circle v-for="r in [10, 20, 30]" :key="r" :r="r * S" /><line x1="-300" x2="300" y1="0" y2="0" /><line y1="-300" y2="300" x1="0" x2="0" />
             <text v-for="r in [10, 20, 30]" :key="'t' + r" :x="4" :y="-r * S - 3" class="cr-sc">{{ r }} km</text>
@@ -42,7 +42,7 @@ import { RING_KM, ringRows } from '~/content/city-ring'
 const { locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const L = (pt: string, e: string) => (en.value ? e : pt)
-const S = 8.8
+const S = 8.2
 const rows = ringRows()
 const f = (n: number) => n.toLocaleString(en.value ? 'en-US' : 'pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 </script>

@@ -84,5 +84,67 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "title": "Jardim ibitiura"
+ },
+ "Bandeira do Sul": {
+  "leadFallback": true,
+  "file": "cities/bandeira-do-sul",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul",
+  "lang": "pt",
+  "width": 1100,
+  "height": 737,
+  "commons": "https://commons.wikimedia.org/wiki/File:Foto_cachoeira.jpg",
+  "author": "Andrelina Silva",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "title": "Foto cachoeira"
+ },
+ "Divinolândia": {
+  "file": "cities/divinolandia",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia",
+  "lang": "pt",
+  "width": 1100,
+  "height": 744,
+  "commons": "https://commons.wikimedia.org/wiki/File:Divinol%C3%A2ndia-SP_-_panoramio.jpg",
+  "author": "Luiz Xavier Estradei…",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "title": "Divinolândia-SP - panoramio"
+ },
+ "Santo Antônio do Jardim": {
+  "file": "cities/santo-antonio-do-jardim",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Santo_Ant%C3%B4nio_do_Jardim",
+  "lang": "pt",
+  "width": 1100,
+  "height": 688,
+  "commons": "https://commons.wikimedia.org/wiki/File:Santo_Antonio_do_Jardim_airview.jpg",
+  "author": "Autor não informado",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "title": "Santo Antonio do Jardim airview"
+ },
+ "Botelhos": {
+  "file": "cities/botelhos",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Botelhos",
+  "lang": "pt",
+  "width": 1100,
+  "height": 1386,
+  "commons": "https://commons.wikimedia.org/wiki/File:Matriz_S%C3%A3o_Jos%C3%A9_Botelhos_MG.png",
+  "author": "Ernani Zimmermann Viana",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "title": "Matriz São José Botelhos MG"
+ },
+ "Vargem Grande do Sul": {
+  "leadFallback": true,
+  "file": "cities/vargem-grande-do-sul",
+  "wikipedia": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul",
+  "lang": "pt",
+  "width": 1100,
+  "height": 733,
+  "commons": "https://commons.wikimedia.org/wiki/File:Alckmin_entrega_256_casas_e_recupera%C3%A7%C3%A3o_de_rodovia_em_Vargem_Grande_do_Sul._(15849473068).jpg",
+  "author": "Governo do Estado de São Paulo",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "title": "Alckmin entrega 256 casas e recuperação de rodovia em Vargem Grande do Sul. (15849473068)"
  }
 }

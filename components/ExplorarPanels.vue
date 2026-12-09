@@ -4,7 +4,7 @@
     <section v-for="id in order" :id="'xp-' + id" :key="id" class="xp-s" :aria-labelledby="'xp-h-' + id">
       <template v-if="id === 'regiao'">
         <div class="chap mono"><b>{{ num('regiao') }}</b><i /><span>{{ t(`A região`) }}</span></div>
-        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Sete cidades, quem vive em cada uma`) }}</h2>
+        <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`Treze cidades, quem vive em cada uma`) }}</h2>
         <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
         <ul v-if="pop" class="xp-bars">
           <li v-for="r in popRows" :key="r.city"><span>{{ cityLabel(r.city) }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.population) }}</b></li>
@@ -114,7 +114,7 @@
         <div class="chap mono"><b>{{ num('municipios') }}</b><i /><span>{{ t(`Por município`) }}</span></div>
         <h2 :id="'xp-h-' + id" class="display xp-h">{{ t(`O que se sabe, cidade por cidade`) }}</h2>
         <div class="fs-row" :class="(order.indexOf(id) + 0) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 0) % 7]" /></div>
-        <p class="xp-lede">{{ t(`Geologia, rios e vida de cada um dos sete municípios. "Sem estudo municipal específico" quer dizer que a revisão em que nos baseamos não achou um. Isso não prova que não exista. Cada cidade tem uma página própria com notícias, Câmara, fotos, biodiversidade, cultura e áreas protegidas.`) }}</p>
+        <p class="xp-lede">{{ t(`Geologia, rios e vida de cada um dos treze municípios. "Sem estudo municipal específico" quer dizer que a revisão em que nos baseamos não achou um. Isso não prova que não exista. Cada cidade tem uma página própria com notícias, Câmara, fotos, biodiversidade, cultura e áreas protegidas.`) }}</p>
         <VoGlassList variant="panel" tag="ul" class="xp-facts" :n="6"><li v-for="f in MUN_MASSIF" :key="f.big"><b class="display">{{ en2(f.big!) }}</b><p>{{ pl(f) }} <RefLinks :refs="f.ref" /></p></li></VoGlassList>
         <MoreList tag="div" class="xp-mun" :n="4">
           <article v-for="r in MUN_ROWS" :key="r.city" :class="{ gap: !r.geo }">

@@ -20,7 +20,7 @@ const USE_DB = !!opt('db', false)
 const APPLY = !!opt('apply', false)
 const SITE = join(here, '..', '..', 'public', 'data')
 
-const CITIES7 = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiura de Minas']
+const CITIES7 = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiura de Minas', 'Bandeira do Sul', 'Divinolândia', 'Santo Antônio do Jardim', 'Botelhos', 'São Sebastião da Grama', 'Vargem Grande do Sul']
 const BOX = { s: -22.4, n: -21.6, w: -47.2, e: -46.2 }
 const SRC_MAP = { minc: 'mapa_cultura', midia_ninja: 'floresta_ativista' }
 const LICENSE = { mapa_cultura: 'Mapa Cultura BR (dados abertos do MinC)', floresta_ativista: 'Rede Floresta Ativista (API pública)', OpenStreetMap: 'ODbL' }

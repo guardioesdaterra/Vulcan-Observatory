@@ -120,6 +120,104 @@
    "failed": [
     "osm"
    ]
+  },
+  {
+   "slug": "bandeira-do-sul",
+   "name": "Bandeira do Sul",
+   "uf": "MG",
+   "counts": {
+    "news": 0,
+    "camara": 2,
+    "photos": 15,
+    "species": 0,
+    "culture": 0,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "divinolandia",
+   "name": "Divinolândia",
+   "uf": "SP",
+   "counts": {
+    "news": 0,
+    "camara": 0,
+    "photos": 1,
+    "species": 0,
+    "culture": 0,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "santo-antonio-do-jardim",
+   "name": "Santo Antônio do Jardim",
+   "uf": "SP",
+   "counts": {
+    "news": 0,
+    "camara": 0,
+    "photos": 3,
+    "species": 0,
+    "culture": 1,
+    "pnab_links": 0,
+    "ucs": 1,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "botelhos",
+   "name": "Botelhos",
+   "uf": "MG",
+   "counts": {
+    "news": 0,
+    "camara": 0,
+    "photos": 15,
+    "species": 0,
+    "culture": 3,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "sao-sebastiao-da-grama",
+   "name": "São Sebastião da Grama",
+   "uf": "SP",
+   "counts": {
+    "news": 0,
+    "camara": 0,
+    "photos": 1,
+    "species": 0,
+    "culture": 1,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "vargem-grande-do-sul",
+   "name": "Vargem Grande do Sul",
+   "uf": "SP",
+   "counts": {
+    "news": 0,
+    "camara": 0,
+    "photos": 0,
+    "species": 0,
+    "culture": 0,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": [
+    "photos"
+   ]
   }
  ]
 }

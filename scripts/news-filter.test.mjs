@@ -22,3 +22,10 @@ test('municipal feed gives the place', () => {
   assert.equal(k('Caldas declara situação de emergência por chuvas intensas', { municipal: 'Caldas' }).keep, true)
   assert.equal(k('1ª Taça Esporte Escola Futsal', { municipal: 'Caldas' }).keep, false)
 })
+
+test('new municipalities are recognised, Divinolândia de Minas is not Divinolândia', () => {
+  assert.deepEqual(citiesIn('Obra em Santo Antônio do Jardim e Vargem Grande do Sul'), ['Santo Antônio do Jardim', 'Vargem Grande do Sul'])
+  assert.deepEqual(citiesIn('Botelhos e São Sebastião da Grama'), ['Botelhos', 'São Sebastião da Grama'])
+  assert.deepEqual(citiesIn('Prefeitura de Divinolândia de Minas'), [])
+  assert.deepEqual(citiesIn('Bandeira do Sul e Divinolândia'), ['Bandeira do Sul', 'Divinolândia'])
+})

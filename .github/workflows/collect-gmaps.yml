@@ -1,5 +1,5 @@
 name: Collect Google Maps candidates (weekly)
-# Modest volume on purpose: 7 cities x 9 queries, one request at a time, once a week. Output is a candidate list, not published.
+# Modest volume on purpose: 13 cities x 9 queries, one request at a time, once a week. Output is a candidate list, not published.
 on:
   schedule: [{ cron: '37 6 * * 1' }]
   workflow_dispatch:

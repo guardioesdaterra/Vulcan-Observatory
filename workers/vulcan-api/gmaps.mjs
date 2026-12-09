@@ -5,7 +5,7 @@
 // POST /api/admin/gmaps/discard  {place_id}
 // POST /api/admin/gmaps/undo     {place_id}  (back to the queue; an approved place is hidden, not deleted)
 const KINDS = ['espaco_cultural', 'ponto_turistico', 'nascente'];
-const CITIES = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiúra de Minas'];
+const CITIES = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andradas', 'Santa Rita de Caldas', 'São João da Boa Vista', 'Ibitiúra de Minas', 'Bandeira do Sul', 'Divinolândia', 'Santo Antônio do Jardim', 'Botelhos', 'São Sebastião da Grama', 'Vargem Grande do Sul'];
 const PID = /^[A-Za-z0-9_-]{5,200}$/;
 export async function gmapsAdmin({ req, env, path, m, actor, json, err, readJson, sbJson, sbReady, placeAudit, mirror, clean, esc }) {
   if (!path.startsWith('/api/admin/gmaps/')) return null;
