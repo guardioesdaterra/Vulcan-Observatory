@@ -1423,6 +1423,21 @@
      "collected": false
     }
    ]
+  },
+  "falls": {
+   "fetched_at": "2026-12-09T00:48:01.409Z",
+   "items": [
+    {
+     "name": "Cachoeira Sete Quedas",
+     "url": "https://www.openstreetmap.org/node/14007429572",
+     "source": "OpenStreetMap",
+     "lat": -21.9174602,
+     "lon": -46.6803637
+    }
+   ],
+   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   }
  },
  "status": [

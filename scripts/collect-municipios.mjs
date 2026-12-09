@@ -336,7 +336,7 @@ async function osmplaces(c) {
   if (!j) throw new Error('osmplaces: overpass unavailable')
   const seen = new Set(), see = [], stay = []
   for (const e of j.elements) {
-    const t = e.tags, key = t.tourism ?? t.natural ?? t.historic, name = t.name
+    const t = e.tags, key = t.natural === 'waterfall' || t.waterway === 'waterfall' ? 'waterfall' : (t.tourism ?? t.natural ?? t.historic), name = t.name
     if (!name || seen.has(name + key) || isExcluded(name, `https://www.openstreetmap.org/${e.type}/${e.id}`)) continue
     seen.add(name + key)
     const item = { name, category: OSMCAT[key] ?? key, url: `https://www.openstreetmap.org/${e.type}/${e.id}`, lat: e.lat ?? e.center?.lat ?? null, lon: e.lon ?? e.center?.lon ?? null }
@@ -345,6 +345,36 @@ async function osmplaces(c) {
   const by = (a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name, 'pt')
   see.sort(by); stay.sort(by)
   return { see, stay, source: 'OpenStreetMap', license: 'ODbL', license_url: 'https://opendatacommons.org/licenses/odbl/1-0/', note: 'Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.' }
+}
+// Waterfalls (cachoeiras) of the city: named OSM objects tagged waterway=waterfall or natural=waterfall (ODbL), plus
+// approved Maps places already on the site whose name says so. Each item keeps its source link. Nothing is invented.
+const FALLRE = /cachoeira|cascata|queda|salto |véu da noiva/i
+async function falls(c, ctx) {
+  if (!c.osm_rel) throw new Error('falls: no OSM relation id')
+  const q = `[out:json][timeout:60];area(${3600000000 + c.osm_rel})->.a;(nwr(area.a)["waterway"="waterfall"]["name"];nwr(area.a)["natural"="waterfall"]["name"];);out center tags 200;`
+  const hosts = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
+  let j = null
+  for (let i = 0; i < 6 && !j; i++) {
+    try { const r = await fetch(hosts[i % hosts.length], { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(60000) }); if (r.ok) { const x = await r.json(); if (Array.isArray(x.elements) && !/runtime error/.test(x.remark ?? '')) j = x } } catch {}
+    if (!j) await sleep(3000 * 2 ** i)
+  }
+  if (!j) throw new Error('falls: overpass unavailable')
+  const seen = new Set(), items = []
+  for (const e of j.elements) {
+    const name = e.tags?.name, url = `https://www.openstreetmap.org/${e.type}/${e.id}`
+    if (!name || seen.has(name.toLowerCase()) || isExcluded(name, url)) continue
+    seen.add(name.toLowerCase())
+    items.push({ name, url, source: 'OpenStreetMap', lat: e.lat ?? e.center?.lat ?? null, lon: e.lon ?? e.center?.lon ?? null })
+  }
+  for (const p of ctx.places ?? []) {
+    if (!(p.city === c.name || (c.alias && p.city === c.alias)) || !FALLRE.test(p.name ?? '') || seen.has(p.name.toLowerCase())) continue
+    const url = p.url ?? p.sources?.[0]?.url
+    if (!url || isExcluded(p.name, url)) continue
+    seen.add(p.name.toLowerCase())
+    items.push({ name: p.name, url, source: p.sources?.[0]?.system ?? 'Mapa do Vulcan', lat: p.lat ?? null, lon: p.lon ?? null })
+  }
+  items.sort((a, b) => a.name.localeCompare(b.name, 'pt'))
+  return { items, source: 'OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan', license_url: 'https://opendatacommons.org/licenses/odbl/1-0/', note: 'Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa.' }
 }
 async function ibge(c) {
   const g = (u) => get(u)
@@ -373,7 +403,7 @@ if (ctx.places.length) writeFileSync(OUT + '/_places.json', JSON.stringify(ctx.p
 if (existsSync('public/data/entities.json')) ctx.entities = JSON.parse(readFileSync('public/data/entities.json', 'utf8')).entities
 for (const f of ['public/data/news.json', 'public/data/noticias.json']) if (existsSync(f)) { const j = JSON.parse(readFileSync(f, 'utf8')); ctx.news = j.items ?? j.entities ?? (Array.isArray(j) ? j : []); break }
 
-const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['spots', spots], ['geopark', geopark], ['osmplaces', osmplaces], ['visit', visit], ['cnuc', cnuc], ['news', news]]
+const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['spots', spots], ['geopark', geopark], ['osmplaces', osmplaces], ['falls', falls], ['visit', visit], ['cnuc', cnuc], ['news', news]]
 const index = { generated_at: now, cities: [] }
 let failed = 0
 for (const c of CITIES) {

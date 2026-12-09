@@ -2948,6 +2948,63 @@
      "collected": false
     }
    ]
+  },
+  "falls": {
+   "fetched_at": "2026-12-09T00:45:58.299Z",
+   "items": [
+    {
+     "name": "Cachoeira",
+     "url": "https://www.openstreetmap.org/node/4599707958",
+     "source": "OpenStreetMap",
+     "lat": -21.7565004,
+     "lon": -46.5431792
+    },
+    {
+     "name": "Cachoeira da Cascata das Antas",
+     "url": "https://www.openstreetmap.org/node/7678270025",
+     "source": "OpenStreetMap",
+     "lat": -21.76551,
+     "lon": -46.606708
+    },
+    {
+     "name": "cachoeira do conjunto",
+     "url": "https://www.openstreetmap.org/node/7936164085",
+     "source": "OpenStreetMap",
+     "lat": -21.8896939,
+     "lon": -46.5470283
+    },
+    {
+     "name": "Cachoeira do Véu da Noiva",
+     "url": "https://www.openstreetmap.org/node/7678270204",
+     "source": "OpenStreetMap",
+     "lat": -21.775975,
+     "lon": -46.612235
+    },
+    {
+     "name": "Complexo Turistico da Cascata das Antas",
+     "url": "https://www.openstreetmap.org/way/822328758",
+     "source": "OpenStreetMap",
+     "lat": -21.765043,
+     "lon": -46.6056
+    },
+    {
+     "name": "Quedas d'Água",
+     "url": "https://www.openstreetmap.org/node/7678270043",
+     "source": "OpenStreetMap",
+     "lat": -21.763619,
+     "lon": -46.604196
+    },
+    {
+     "name": "Véu das Noivas",
+     "url": "https://www.openstreetmap.org/node/7837199485",
+     "source": "OpenStreetMap",
+     "lat": -21.7759318,
+     "lon": -46.612358
+    }
+   ],
+   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   }
  },
  "status": [
