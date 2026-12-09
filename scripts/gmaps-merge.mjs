@@ -61,7 +61,7 @@ export function applyEditor(doc) {
     if (Array.isArray(o)) return o.forEach(walk)
     if (!o || typeof o !== 'object') return
     const p = typeof o.url === 'string' && o.name ? by.get(o.url) : null
-    if (p) { if (o.name !== p.name) o.name = p.name; o.aliases = p.aliases; o.verified_by = 'editor'; o.verified_at = ed.verified_at; o.verified_basis = p.basis }
+    if (p) { if (p.name && o.name !== p.name) o.name = p.name; if (p.aliases) o.aliases = p.aliases; o.verified_by = 'editor'; o.verified_at = ed.verified_at; o.verified_basis = p.basis }
     Object.values(o).forEach(walk)
   }
   walk(doc.blocks)
