@@ -1,6 +1,6 @@
 import { handleMunicipios } from './municipios.mjs';
 import { heroImages } from './hero-images.mjs';
-import { layoutsPublic, layoutsAdmin } from './layouts.mjs';
+import { layoutsPublic, layoutsAdmin, siteConfigPublic, siteConfigAdmin } from './layouts.mjs';
 import { handlePublic as suggestPublic, handleAdmin as suggestAdmin } from './suggestions.mjs';
 import { postsPublic, postsAdmin } from './posts.mjs';
 import { likesPublic } from './likes.mjs';
@@ -196,6 +196,7 @@ async function route(req, env) {
   if (path === '/api/hero' && m === 'GET') return heroPublic(env);
   if (path === '/api/home-rails' && m === 'GET') return homeRailsPublic(env);
   if (path === '/api/layouts' && m === 'GET') return layoutsPublic(layoutCtx(req, env, path, m, url, null));
+  if (path === '/api/site-config' && m === 'GET') return siteConfigPublic(layoutCtx(req, env, path, m, url, null));
   if (path === '/api/contribute/config' && m === 'GET') return json({ siteKey: env.TURNSTILE_SITE_KEY || '', ready: !!(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET && sbReady(env)) }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   if (path === '/api/contribute' && m === 'POST') return contribute(req, env);
   if (path === '/api/place' || path === '/api/suggest') { const r = await suggestPublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, placeAudit }); if (r) return r; }
@@ -509,6 +510,7 @@ async function adminPlaces(req, env, path, m, url, actor) {
   if (path.startsWith('/api/admin/hero')) return adminHero(req, env, path, m, actor);
   if (path.startsWith('/api/admin/gmaps/')) return gmapsAdmin({ req, env, path, m, actor, json, err, readJson, sbJson, sbReady, placeAudit, mirror, clean, esc });
   if (path.startsWith('/api/admin/home-rails')) return adminHomeRails(req, env, path, m, actor);
+  if (path === '/api/admin/site-config' || path.startsWith('/api/admin/site-config/')) return siteConfigAdmin(layoutCtx(req, env, path, m, url, actor));
   if (path === '/api/admin/layout' || path.startsWith('/api/admin/layout/')) return layoutsAdmin(layoutCtx(req, env, path, m, url, actor));
   if (path.startsWith('/api/admin/suggestions')) return suggestAdmin({ ...layoutCtx(req, env, path, m, url, actor), mirror, patchPlace, getPlace });
   const isPlaces = path.startsWith('/api/admin/places') || path.startsWith('/api/admin/candidates') || path === '/api/admin/place-audit';
