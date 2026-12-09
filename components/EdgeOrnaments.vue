@@ -36,7 +36,7 @@ const serraS = u('serra')
 </script>
 
 <style>
-.orn { position:fixed; inset:0; z-index:40; pointer-events:none; overflow:hidden }
+.orn { position:fixed; inset:0; z-index:50; pointer-events:none; overflow:hidden }
 .orn i { display:block; background-repeat:no-repeat; background-size:100% 100% }
 .orn-cloud { position:absolute; left:0; top:12px; width:88px; height:44px; opacity:.75; transform:translateX(-120px); animation:ornDrift linear infinite }
 .orn-cloud.oc1 { animation-duration:96s }
