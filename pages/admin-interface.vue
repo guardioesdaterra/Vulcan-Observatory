@@ -66,10 +66,9 @@
         <label>Velocidade do lobo: {{ orn.wolf.speed_s }}s por travessia<input v-model.number="orn.wolf.speed_s" type="range" min="20" max="180" step="2" /></label>
         <label class="ai-ck"><input v-model="orn.sway.on" type="checkbox" /> Bosques balançando</label>
         <label class="ai-ck"><input v-model="orn.clouds.on" type="checkbox" /> Nuvens à deriva</label>
-        <h4 class="mono">Moldura de padrões ao redor da tela</h4>
-        <label class="ai-ck"><input v-model="orn.frame.on" type="checkbox" /> Mostrar moldura</label>
-        <label>Intensidade: {{ orn.frame.intensity }}x<input v-model.number="orn.frame.intensity" type="range" min="0.25" max="4" step="0.05" /></label>
-        <label>Estilo<select v-model="orn.frame.style"><option value="mix">Xadrez e listras</option><option value="stripes">Listras</option><option value="dots">Meio-tom</option><option value="checker">Xadrez</option></select></label>
+        <h4 class="mono">Detalhes de padrões no site</h4>
+        <label class="ai-ck"><input v-model="orn.frame.on" type="checkbox" /> Mostrar detalhes (grafismos, meio-tom, listras, xadrez)</label>
+        <label>Quantidade e tamanho: {{ orn.frame.intensity }}x<input v-model.number="orn.frame.intensity" type="range" min="0.25" max="4" step="0.05" /></label>
         <h4 class="mono">Tamanho e posição</h4>
         <label>Nuvens ficam em<select v-model="orn.place.clouds"><option value="bottom">Embaixo</option><option value="top">No topo</option></select></label>
         <label>Flores ficam em<select v-model="orn.place.flowers"><option value="top">No topo</option><option value="bottom">Embaixo (acima das cachoeiras)</option></select></label>
