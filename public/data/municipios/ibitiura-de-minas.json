@@ -5,10 +5,10 @@
  "ibge": 3129905,
  "lat": -22.0514,
  "lon": -46.4586,
- "generated_at": "2026-12-07T06:41:43.702Z",
+ "generated_at": "2026-12-08T20:39:27.092Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "title": "Ibitiúra de Minas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Ibitiúra de Minas é um município brasileiro do estado de Minas Gerais. Sua população em 2010, segundo o censo realizado pelo IBGE é de 3.406 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "qid": "Q642595",
    "url": "https://www.wikidata.org/wiki/Q642595",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0514,-46.4586"
   },
   "inat": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "place_id": 21987,
    "place": "Ibitiúra de Minas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21987&quality_grade=research",
@@ -277,7 +277,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "name": "Câmara Municipal de Ibitiúra de Minas",
    "site": "https://camaraibitiurademinas.mg.gov.br/",
    "items": [
@@ -316,7 +316,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -324,7 +324,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -411,7 +411,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -435,7 +435,7 @@
    "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "História",
@@ -469,7 +469,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "population": {
     "value": 3365,
     "year": 2022
@@ -491,7 +491,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "Inventário do Patrimônio Cultural 2025 concluído: Paisagem Cultural Cafeeira (Áreas 01 e 02), Cachoeirinha (complexo de cachoeiras) e Capelinha Branca (Capelinha de Santa Cruz, Sertãozinho)",
@@ -518,7 +518,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-06T19:31:34.350Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "see": [],
    "stay": [
     {
@@ -532,11 +532,10 @@
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
-   "stale": true
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "kind": "mapa",
@@ -571,7 +570,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -580,7 +579,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "Ibitiúra de Minas inaugura Natal Iluminado com mais de três milhões de luzes; Veja imagens",
@@ -647,6 +646,13 @@
      "collected": false
     }
    ]
+  },
+  "falls": {
+   "fetched_at": "2026-12-09T00:53:15.280Z",
+   "items": [],
+   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   }
  },
  "status": [
@@ -701,15 +707,18 @@
    "ok": true
   },
   {
+   "id": "spots",
+   "ok": true,
+   "skipped": true
+  },
+  {
    "id": "geopark",
    "ok": true,
    "skipped": true
   },
   {
    "id": "osmplaces",
-   "ok": false,
-   "error": "osmplaces: overpass unavailable",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "visit",

@@ -8,8 +8,8 @@
  "start": "2026-12-01",
  "end": "2026-12-08",
  "complete": false,
- "generated_at": "2026-12-08T11:44:20.213Z",
- "data_as_of": "2026-12-07",
+ "generated_at": "2026-12-09T00:53:45.695Z",
+ "data_as_of": "2026-12-08",
  "featured": null,
  "items": [
   {
@@ -18,6 +18,54 @@
    "title": "Boletim da Defesa Civil de São João da Boa Vista nesta quarta-feira (02/12)",
    "source": "Jornal do Parabrisa",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtNGhuUXZCZTNhdFM0cGh5cFE4RzhqQlNBLWtPRXBIR3N4NEtHVDc5NmphR0dmMUN4Z0RYbkkyYVVpWjFrRFVlbGVyaUxuLUxQdHA1aEEyTFVwTE0?oc=5",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-02",
+   "title": "Oficio do Executivo nº 465 de 2026",
+   "source": "Câmara Municipal de São João da Boa Vista",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29747",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-02",
+   "title": "Oficio do Executivo nº 464 de 2026",
+   "source": "Câmara Municipal de São João da Boa Vista",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29746",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-02",
+   "title": "Oficio do Executivo nº 460 de 2026",
+   "source": "Câmara Municipal de São João da Boa Vista",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29742",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-02",
+   "title": "Oficio do Executivo nº 462 de 2026",
+   "source": "Câmara Municipal de São João da Boa Vista",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29744",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-02",
+   "title": "Oficio do Executivo nº 461 de 2026",
+   "source": "Câmara Municipal de São João da Boa Vista",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29743",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-02",
+   "title": "Oficio do Executivo nº 463 de 2026",
+   "source": "Câmara Municipal de São João da Boa Vista",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29745",
    "license": ""
   },
   {
@@ -168,35 +216,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de São João da Boa Vista",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "sapl",
    "url": "https://www.saojoaodaboavista.sp.leg.br/"
   },
   {
    "name": "Mapa da Cultura / OpenStreetMap",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=25297&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "pesquisa pública"
   },
   {

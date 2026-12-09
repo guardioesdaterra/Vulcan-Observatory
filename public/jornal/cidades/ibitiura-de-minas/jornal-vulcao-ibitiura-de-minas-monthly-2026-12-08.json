@@ -8,8 +8,8 @@
  "start": "2026-12-01",
  "end": "2026-12-08",
  "complete": false,
- "generated_at": "2026-12-08T11:44:21.078Z",
- "data_as_of": "2026-12-07",
+ "generated_at": "2026-12-09T00:53:46.719Z",
+ "data_as_of": "2026-12-08",
  "featured": null,
  "items": [
   {
@@ -120,35 +120,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de Ibitiúra de Minas",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "ds",
    "url": "https://camaraibitiurademinas.mg.gov.br/"
   },
   {
    "name": "Mapa da Cultura / OpenStreetMap",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=21987&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "pesquisa pública"
   },
   {

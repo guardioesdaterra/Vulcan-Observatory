@@ -1,12 +1,28 @@
 <template>
-  <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact }" ref="hdr">
+  <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact, tight }" ref="hdr">
     <div class="vh-bar">
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
         <svg class="vh-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20.5h14" /><path d="M7 20.5 10.2 7.8" /><path d="M17 20.5 13.8 7.8" /><path d="M10.2 7.8c.8.7 2.8.7 3.6 0" /><ellipse class="lava" cx="12" cy="8.15" rx="1.05" ry="0.42" /><path stroke-width="0.9" d="M12 5.9c-.6-1.1-.3-2.4.3-3.2" /></svg>
         <span class="vh-wm">{{ t('Observatório do Vulcão') }}</span>
       </NuxtLink>
       <nav id="site-nav" class="vh-nav" :aria-label="t('Principal')">
-        <NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to">{{ t(l.l) }}</NuxtLink>
+        <NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to" :class="{ off: li(l) >= visCount }">{{ t(l.l) }}</NuxtLink>
+        <div v-if="visCount < LINKS.length || tight" class="vh-mais" ref="maisBox">
+          <button type="button" class="vh-mais-btn" :aria-expanded="maisOpen" aria-haspopup="true" @click="maisOpen = !maisOpen">
+            {{ t('Mais') }}
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div v-if="maisOpen" class="vh-mais-panel" role="menu">
+            <NuxtLink v-for="l in LINKS.slice(visCount)" :key="l.to" :to="l.to" role="menuitem" @click="maisOpen = false">{{ t(l.l) }}</NuxtLink>
+            <div v-if="tight" class="vh-mais-tools">
+              <div class="vh-lang" role="group" aria-label="Idioma / Language">
+                <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
+                <button type="button" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
+              </div>
+              <FontScale />
+            </div>
+          </div>
+        </div>
       </nav>
       <div class="vh-tools">
         <NuxtLink to="/conta" class="vh-cta" data-cursor="html">
@@ -50,24 +66,45 @@
 
 <script setup lang="ts">
 const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/sobre', l: 'Sobre' }]
-const open = ref(false), solid = ref(false), hidden = ref(false), compact = ref(false)
+const open = ref(false), solid = ref(false), hidden = ref(false), compact = ref(false), tight = ref(false)
+const visCount = ref(LINKS.length)
+const maisOpen = ref(false)
+const maisBox = ref<HTMLElement | null>(null)
+const li = (l: { to: string }) => LINKS.findIndex((x) => x.to === l.to)
 const hdr = ref<HTMLElement | null>(null)
 const { locale: loc0 } = useLocale()
-// Fit check: measure the natural width of the full bar and fall back to the menu when it does not fit.
-const fit = () => {
-  const h = hdr.value; if (!h) return
-  const was = h.classList.contains('compact'); h.classList.remove('compact')
+// Progressive collapse: keep the measured fit, but degrade in steps — links move
+// into a \"Mais\" overflow menu one by one; if still tight, PT/EN and A-/A+ move
+// into that menu too; the burger is only for small screens.
+let fitting = false
+const fit = async () => {
+  if (fitting) return
+  fitting = true
+  const h = hdr.value
+  if (!h) { fitting = false; return }
+  visCount.value = LINKS.length; tight.value = false; compact.value = false
+  await nextTick()
   const bar = h.querySelector('.vh-bar') as HTMLElement | null, logo = h.querySelector('.vh-logo') as HTMLElement | null, tools = h.querySelector('.vh-tools') as HTMLElement | null
-  const links = [...h.querySelectorAll('.vh-nav a')] as HTMLElement[]
-  if (bar && logo && tools && links.length) {
-    const cs = getComputedStyle(bar), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 16
-    const navEl = h.querySelector('.vh-nav') as HTMLElement | null
-    const ngap = (navEl ? parseFloat(getComputedStyle(navEl).columnGap) : 0) || 0
-    const nav = links.reduce((a, e) => a + e.offsetWidth, 0) + ngap * (links.length - 1)
-    const need = logo.offsetWidth + nav + tools.scrollWidth + pad + gap * 2 + 24
-    compact.value = need > bar.clientWidth
+  const links = [...h.querySelectorAll('.vh-nav > a')] as HTMLElement[]
+  if (!bar || !logo || !tools || !links.length) { fitting = false; return }
+  const cs = getComputedStyle(bar), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), gap = parseFloat(cs.columnGap) || 16
+  const navEl = h.querySelector('.vh-nav') as HTMLElement
+  const ngap = parseFloat(getComputedStyle(navEl).columnGap) || 0
+  const avail = bar.clientWidth - logo.offsetWidth - pad - gap * 2 - 8
+  const sum = (n: number) => links.slice(0, n).reduce((a, e) => a + e.offsetWidth, 0) + ngap * Math.max(0, n - 1)
+  const langFs = (h.querySelector('.vh-tools > .vh-lang') as HTMLElement | null)?.offsetWidth ?? 0
+  const fs = (h.querySelector('.vh-tools > .vh-fs') as HTMLElement | null)?.offsetWidth ?? 0
+  const maisW = 74
+  for (const tLevel of [false, true]) {
+    const toolsW = tools.scrollWidth - (tLevel ? langFs + fs + 14 : 0)
+    if (toolsW + sum(LINKS.length) <= avail) { tight.value = tLevel; fitting = false; return }
+    for (let k = LINKS.length - 1; k >= 0; k--) {
+      if (toolsW + sum(k) + maisW + ngap <= avail) { visCount.value = k; tight.value = tLevel; fitting = false; return }
+    }
   }
-  if (compact.value !== was) h.classList.toggle('compact', compact.value); else if (was) h.classList.add('compact')
+  compact.value = true
+  visCount.value = 0
+  fitting = false
 }
 onMounted(() => {
   fit()
@@ -75,7 +112,9 @@ onMounted(() => {
   const mo = new MutationObserver(fit); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] })
   document.fonts?.ready.then(fit)
   const stop = watch(loc0, () => nextTick(fit))
-  onBeforeUnmount(() => { ro.disconnect(); mo.disconnect(); stop() })
+  const onDoc = (e: PointerEvent) => { if (maisOpen.value && maisBox.value && !maisBox.value.contains(e.target as Node)) maisOpen.value = false }
+  addEventListener('pointerdown', onDoc)
+  onBeforeUnmount(() => { ro.disconnect(); mo.disconnect(); stop(); removeEventListener('pointerdown', onDoc) })
 })
 const route = useRoute()
 const me = ref<{ email: string; name: string } | null>(null)
@@ -96,7 +135,7 @@ onMounted(() => {
   const onScroll = () => { if (!tick) { tick = true; requestAnimationFrame(f) } }
   const mv = (e: PointerEvent) => root.classList.toggle('cur-foot', !!(e.target as Element | null)?.closest?.('footer.foot'))
   const onFocus = () => { hidden.value = false }
-  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open.value) open.value = false }
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (open.value) open.value = false; if (maisOpen.value) maisOpen.value = false } }
   f(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('pointermove', mv, { passive: true }); addEventListener('keydown', onKey)
   document.querySelector('.vh')?.addEventListener('focusin', onFocus)
   onBeforeUnmount(() => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', mv); removeEventListener('keydown', onKey); root.classList.remove('cur-foot', 'menu-open') })
@@ -104,7 +143,7 @@ onMounted(() => {
 watch(hidden, (v) => { if (import.meta.client) document.documentElement.classList.toggle('hdr-hide', v) })
 watch(open, (v) => { if (import.meta.client) document.documentElement.classList.toggle('menu-open', v); if (v) hidden.value = false })
 const onNav = (e: Event) => { if ((e.target as HTMLElement).closest('a')) open.value = false }
-watch(() => route.fullPath, () => (open.value = false))
+watch(() => route.fullPath, () => { open.value = false; maisOpen.value = false })
 const { choice, isDark } = useTheme()
 const { t, locale, setLocale } = useLocale()
 const { requestOpen } = useCommandSearch()
@@ -128,6 +167,18 @@ onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { 
 .vh-nav a:hover { opacity:1; background:color-mix(in srgb, currentColor 11%, transparent) }
 .vh-nav a[aria-current=page] { opacity:1; background:color-mix(in srgb, var(--acc) 20%, transparent); color:var(--acc-t) }
 .vh.hero .vh-nav a[aria-current=page] { color:#ffb199; background:rgba(255,75,31,.28) }
+.vh-nav a.off { display:none }
+.vh-mais { position:relative; display:inline-flex }
+.vh-mais-btn { all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:center; gap:5px; min-height:36px; padding:0 .95rem; border-radius:99px; white-space:nowrap; font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; opacity:.86; transition:background .25s, opacity .25s }
+.vh-mais-btn:hover, .vh-mais-btn[aria-expanded=true] { opacity:1; background:color-mix(in srgb, currentColor 11%, transparent) }
+.vh-mais-btn:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
+.vh-mais-btn svg { transition:transform .25s } .vh-mais-btn[aria-expanded=true] svg { transform:rotate(180deg) }
+.vh-mais-panel { position:absolute; top:calc(100% + 12px); right:0; z-index:130; min-width:210px; display:flex; flex-direction:column; gap:2px; padding:8px; border-radius:18px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), 0 18px 44px rgba(0,0,0,.22) }
+.vh-mais-panel a { display:flex; align-items:center; min-height:40px; padding:0 .9rem; border-radius:12px; font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; color:inherit; text-decoration:none; opacity:.9; transition:background .2s, opacity .2s }
+.vh-mais-panel a:hover { opacity:1; background:color-mix(in srgb, currentColor 10%, transparent) }
+.vh-mais-panel a[aria-current=page] { color:var(--acc-t); background:color-mix(in srgb, var(--acc) 18%, transparent) }
+.vh-mais-tools { display:flex; align-items:center; gap:.6rem; padding:10px 8px 4px; border-top:1px solid color-mix(in srgb, currentColor 16%, transparent); margin-top:4px }
+.vh.tight .vh-tools > .vh-lang, .vh.tight .vh-tools > .vh-fs { display:none }
 .vh-tools { display:flex; align-items:center; gap:.45rem; white-space:nowrap }
 .vh-more { display:inline-flex; align-items:center; min-height:36px; padding:0 .9rem; border-radius:99px; border:1px solid color-mix(in srgb, currentColor 35%, transparent); font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; transition:background .25s, color .25s, border-color .25s }
 .vh-cta { display:inline-flex; align-items:center; gap:.45rem; min-height:36px; max-width:240px; padding:0 1rem; border-radius:99px; background:var(--acc); border:1px solid var(--acc); color:#fff; font:600 13px/1 var(--mono, monospace); white-space:nowrap; text-decoration:none }
