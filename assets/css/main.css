@@ -287,3 +287,18 @@ html.dark .cpn-t { border-top-color:var(--hair) }
 @media (max-width:760px){ .descent .d-wrap{ grid-template-columns:1fr } .manifesto .man-b:nth-child(n){ margin-left:0; margin-right:8px } .pd.pd-c{ opacity:.35 } .page-wrap main .sec{ padding-top:clamp(56px,16vw,96px) } .fs-row{ z-index:0 } }
 .manifesto .man-k{ background:#16120d !important; color:#fff !important; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase }
 @media (max-width:760px){ .pd.pd-c{ transform:translateY(64px) } }
+/* editorial: home headlines, cut-outs, culture */
+.sec h2.display.big{ font-size:clamp(2.6rem,9vw,8rem); line-height:.92; letter-spacing:-.03em; max-width:14ch; position:relative; padding-bottom:.25em }
+.sec h2.display.big::after{ content:""; display:block; width:clamp(80px,18vw,240px); height:10px; background:var(--accent); margin-top:.2em }
+.sec:nth-of-type(even) h2.display.big{ margin-left:auto; text-align:right }
+.sec:nth-of-type(even) h2.display.big::after{ margin-left:auto; background:#7a2d8c }
+.sec:nth-of-type(3n) h2.display.big::after{ background:#e0559a }
+.fig img, .cities img, .d-frame img{ clip-path:polygon(0 3%,4% 0,97% 2%,100% 0,100% 96%,96% 100%,3% 98%,0 100%) }
+.fig{ transform:rotate(-1deg) } .sec:nth-of-type(even) .fig{ transform:rotate(1.2deg) }
+.fig figcaption{ max-width:46ch }
+.cpn .cpn-track{ gap:clamp(14px,2.5vw,32px); align-items:flex-start }
+.cpn .cpn-card:nth-child(even){ margin-top:36px }
+.cpn .cpn-card:nth-child(3n){ margin-top:14px }
+.cpn .cpn-ph{ aspect-ratio:4/5; clip-path:polygon(0 0,100% 3%,100% 100%,4% 97%) }
+.cpn .cpn-card b,.cpn .cpn-card h3{ font-size:1.3rem; line-height:1.05 }
+@media (max-width:760px){ .sec h2.display.big{ font-size:clamp(2.4rem,13vw,4rem); text-align:left !important; margin-left:0 !important } .sec:nth-of-type(even) h2.display.big::after{ margin-left:0 } .cpn .cpn-card:nth-child(n){ margin-top:0 } }
