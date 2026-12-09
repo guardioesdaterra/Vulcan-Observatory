@@ -6,7 +6,6 @@
     <SectionsNav />
     <BottomDock />
     <Onboarding />
-    
     <EdgeOrnaments />
     <CommandSearch />
     <SoundToggle />

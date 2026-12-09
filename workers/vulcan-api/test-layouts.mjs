@@ -20,6 +20,10 @@ globalThis.fetch = async (u, init = {}) => {
     const sc = decodeURIComponent((u.match(/scope=eq\.([^&]+)/) || [])[1] || ''); const n = (u.match(/version=eq\.(\d+)/) || [])[1];
     return j(versions.filter((v) => v.scope === sc && (!n || v.version === Number(n))).sort((a, b) => b.version - a.version));
   }
+  if (u.includes('/onboarding_events')) {
+    if (method === 'POST') { const b = body[0]; globalThis.__ob = globalThis.__ob || new Map(); globalThis.__ob.set(b.anon_id, b); return j([], 201); }
+    return j([...(globalThis.__ob || new Map()).values()]);
+  }
   if (u.includes('/vulcan_layouts')) {
     if (method === 'POST') { const b = body[0]; layouts.set(b.scope, { draft: null, base_version: 0, version: 0, published: null, ...(layouts.get(b.scope) || {}), ...b }); return j([layouts.get(b.scope)], 201); }
     const sc = (u.match(/scope=eq\.([^&]+)/) || [])[1];
@@ -108,5 +112,16 @@ r = await call('/api/admin/site-config/ornaments', 'PUT', { place: { clouds: 'mi
 r = await call('/api/admin/site-config/ornaments', 'PUT', { frame: { on: true, intensity: 9, style: 'dots', evil: 1 } }, cookie); const fz = await r.json();
 t('ornaments frame kept and clamped', r.status === 200 && fz.doc.frame.on === true && fz.doc.frame.intensity === 4 && fz.doc.frame.style === 'dots' && !('evil' in fz.doc.frame));
 r = await call('/api/admin/site-config/ornaments', 'PUT', { frame: { style: 'plaid' } }, cookie); t('bad frame style rejected', r.status === 400 && (await r.json()).error === 'bad_frame_style');
+// onboarding
+const OB = { v: 1, anon_id: '123e4567-e89b-42d3-a456-426614174000', interests: ['mapa', 'agua'], dock_mode: 'dock', city: 'Caldas', locale: 'pt', completed: true, steps_seen: 4 };
+r = await call('/api/onboarding', 'POST', OB); t('onboarding saved without login', r.status === 200 && (await r.json()).ok === true && globalThis.__ob.size === 1);
+r = await call('/api/onboarding', 'POST', { ...OB, completed: false, interests: ['mapa'] }); t('upsert by anon_id', r.status === 200 && globalThis.__ob.size === 1 && globalThis.__ob.get(OB.anon_id).completed === false);
+r = await call('/api/onboarding', 'POST', { ...OB, anon_id: '223e4567-e89b-42d3-a456-426614174000', dock_mode: 'vulcao', interests: ['fauna', 'mapa'] }); t('second browser', globalThis.__ob.size === 2);
+for (const [n, p, e] of [['bad interest', { interests: ['hack'] }, 'bad_interests'], ['too many interests', { interests: Array(15).fill('mapa') }, 'bad_interests'], ['bad dock', { dock_mode: 'x' }, 'bad_dock_mode'], ['bad locale', { locale: 'fr' }, 'bad_locale'], ['bad steps', { steps_seen: 21 }, 'bad_steps_seen'], ['bad anon', { anon_id: 'nope' }, 'bad_anon_id'], ['bad version', { v: 2 }, 'bad_version'], ['long city', { city: 'x'.repeat(81) }, 'bad_city'], ['phone in city', { city: 'ligue 19 99914-8596' }, 'phone_not_allowed']]) {
+  r = await call('/api/onboarding', 'POST', { ...OB, ...p }); t('onboarding rejects ' + n, r.status === 400 && (await r.json()).error === e);
+}
+r = await call('/api/onboarding', 'POST', { ...OB, anon_id: '323e4567-e89b-42d3-a456-426614174000', city: undefined }); t('city optional', r.status === 200);
+t('anonymous cannot read onboarding stats', (await call('/api/admin/onboarding')).status === 401);
+r = await call('/api/admin/onboarding', 'GET', undefined, cookie); const os = await r.json(); t('admin onboarding counts', os.total === 3 && os.by_interest.mapa === 3 && os.by_dock_mode.dock === 2 && os.by_dock_mode.vulcao === 1 && os.completed === 2);
 delete env.SUPABASE_SERVICE_KEY; t('public layouts degrade to empty when not configured', Object.keys((await (await call('/api/layouts')).json()).layouts).length === 0);
 console.log(fails ? `${fails} FAILED` : 'ALL PASS'); process.exit(fails ? 1 : 0);
