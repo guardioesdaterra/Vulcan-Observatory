@@ -15,7 +15,7 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'pt-BR', class: 'light' },
       title: 'Observatório do Vulcão · Planalto Alcalino',
       meta: [
-        { name: 'description', content: 'O vulcão que ainda fala: mapa vivo, território, pessoas e água do Planalto Alcalino (Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiúra de Minas).' },
+        { name: 'description', content: 'O vulcão que ainda fala: mapa vivo, território, pessoas e água do Planalto Alcalino (Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiúra de Minas, Bandeira do Sul, Divinolândia, Santo Antônio do Jardim, Botelhos, São Sebastião da Grama, Vargem Grande do Sul).' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#f6f1f4', media: '(prefers-color-scheme: light)' },
         { name: 'theme-color', content: '#0c0912', media: '(prefers-color-scheme: dark)' },
@@ -30,6 +30,6 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: { public: { googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '' } },
-  nitro: { devProxy: process.env.VO_DEV_API ? { '/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true }, '/Vulcan-Observatory/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true } } : undefined, prerender: { routes: ['/', '/conta', '/boletim', '/mapa', '/explorar', '/sobre', '/fontes', '/perguntas', '/soberania', '/privacidade', '/termos', '/jornal', '/contribuir', '/lugar', '/posts', '/post', '/pessoa', '/pessoas', '/oportunidades', '/projetos', '/evento-12-dez', '/isso-me-afeta', '/leitor', '/boatos', '/agua-em-numeros', '/projeto', '/quem-bebe', '/curriculo', '/adicionar-pessoa', ...['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas'].map((c) => '/municipio/' + c)], crawlLinks: false, ignore: ['/legacy'] } },
+  nitro: { devProxy: process.env.VO_DEV_API ? { '/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true }, '/Vulcan-Observatory/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true } } : undefined, prerender: { routes: ['/', '/conta', '/boletim', '/mapa', '/explorar', '/sobre', '/fontes', '/perguntas', '/soberania', '/privacidade', '/termos', '/jornal', '/contribuir', '/lugar', '/posts', '/post', '/pessoa', '/pessoas', '/oportunidades', '/projetos', '/evento-12-dez', '/isso-me-afeta', '/leitor', '/boatos', '/agua-em-numeros', '/projeto', '/quem-bebe', '/curriculo', '/adicionar-pessoa', ...['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas', 'bandeira-do-sul', 'divinolandia', 'santo-antonio-do-jardim', 'botelhos', 'sao-sebastiao-da-grama', 'vargem-grande-do-sul'].map((c) => '/municipio/' + c)], crawlLinks: false, ignore: ['/legacy'] } },
   typescript: { strict: true },
 })

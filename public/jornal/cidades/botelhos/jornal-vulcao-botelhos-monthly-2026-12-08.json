@@ -1,0 +1,74 @@
+{
+ "id": "botelhos-monthly-2026-12-08",
+ "kind": "monthly",
+ "number": 1,
+ "city": "botelhos",
+ "city_name": "Botelhos",
+ "label": "1 a 8 de dezembro de 2026 (até hoje)",
+ "start": "2026-12-01",
+ "end": "2026-12-08",
+ "complete": false,
+ "generated_at": "2026-12-09T13:25:16.796Z",
+ "data_as_of": "2026-12-09",
+ "featured": null,
+ "items": [
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "ASSOCIACAO DE DESENVOLVIMENTO HUMANO E PROFISSIONAL DE BOTELHOS",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/12983672/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "CENTRO CULTURAL DE PALMEIRAL",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/2112828/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Sandra Mara Coimbra",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/2096873/",
+   "license": "ODbL"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Imprensa (Google News, Bing News, feeds oficiais)",
+   "collected": "2026-12-09",
+   "license": "títulos e links"
+  },
+  {
+   "name": "Câmara Municipal de Botelhos",
+   "collected": "2026-12-09",
+   "license": "link",
+   "url": "https://www.botelhos.mg.leg.br/"
+  },
+  {
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
+   "collected": "2026-12-09",
+   "license": "ODbL"
+  },
+  {
+   "name": "Wikipédia",
+   "collected": "2026-12-09",
+   "license": "CC BY-SA 4.0",
+   "url": "https://pt.wikipedia.org/wiki/Botelhos"
+  },
+  {
+   "name": "IBGE · MUNIC",
+   "collected": "2026-12-09",
+   "license": "pesquisa pública"
+  },
+  {
+   "name": "PNAB / SNIC",
+   "collected": "2026-12-05",
+   "license": "links oficiais e de imprensa"
+  }
+ ]
+}

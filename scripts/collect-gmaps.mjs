@@ -1,4 +1,4 @@
-// Google Maps source (gosom/google-maps-scraper, MIT) for waterfalls, tourist points and cultural spaces in the 7 municipalities.
+// Google Maps source (gosom/google-maps-scraper, MIT) for waterfalls, tourist points and cultural spaces in the 13 municipalities.
 // Output: public/data/gmaps-candidates.json. These are CANDIDATES for review: nothing here is published to the site by itself.
 // Only public place facts are kept: name, category, coordinates, address text, Maps link, rating counts. No phone, e-mail, website, reviews, photos.
 // Usage: GMAPS_BIN=./gms node scripts/collect-gmaps.mjs [--only slug] [--dry]

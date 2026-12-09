@@ -85,7 +85,7 @@ async function load() {
 onMounted(load)
 watch(id, load)
 
-const CITY_SLUG: Record<string, string> = { 'Caldas': 'caldas', 'Poços de Caldas': 'pocos-de-caldas', 'Águas da Prata': 'aguas-da-prata', 'Andradas': 'andradas', 'Santa Rita de Caldas': 'santa-rita-de-caldas', 'São João da Boa Vista': 'sao-joao-da-boa-vista', 'Ibitiura de Minas': 'ibitiura-de-minas' }
+const CITY_SLUG: Record<string, string> = { 'Caldas': 'caldas', 'Poços de Caldas': 'pocos-de-caldas', 'Águas da Prata': 'aguas-da-prata', 'Andradas': 'andradas', 'Santa Rita de Caldas': 'santa-rita-de-caldas', 'São João da Boa Vista': 'sao-joao-da-boa-vista', 'Ibitiura de Minas': 'ibitiura-de-minas', 'Bandeira do Sul': 'bandeira-do-sul', 'Divinolândia': 'divinolandia', 'Santo Antônio do Jardim': 'santo-antonio-do-jardim', 'Botelhos': 'botelhos', 'São Sebastião da Grama': 'sao-sebastiao-da-grama', 'Vargem Grande do Sul': 'vargem-grande-do-sul' }
 const cityLink = computed(() => { const s = CITY_SLUG[detail.value?.place.city || '']; return s ? '/municipio/' + s : '' })
 const nearby = computed(() => {
   const p = detail.value?.place; if (!p?.city) return []

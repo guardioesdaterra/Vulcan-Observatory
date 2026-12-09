@@ -1,0 +1,49 @@
+{
+ "id": "vargem-grande-do-sul-weekly-2026-12-08",
+ "kind": "weekly",
+ "number": 1,
+ "city": "vargem-grande-do-sul",
+ "city_name": "Vargem Grande do Sul",
+ "label": "2 de dezembro a 8 de dezembro de 2026 (semana)",
+ "start": "2026-12-02",
+ "end": "2026-12-08",
+ "complete": true,
+ "generated_at": "2026-12-09T13:25:19.583Z",
+ "data_as_of": "2026-12-09",
+ "featured": null,
+ "items": [],
+ "sources": [
+  {
+   "name": "Imprensa (Google News, Bing News, feeds oficiais)",
+   "collected": "2026-12-09",
+   "license": "títulos e links"
+  },
+  {
+   "name": "Câmara Municipal de Vargem Grande do Sul",
+   "collected": "2026-12-09",
+   "license": "link",
+   "url": "https://www.vargemgrandedosul.sp.leg.br/"
+  },
+  {
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
+   "collected": "2026-12-09",
+   "license": "ODbL"
+  },
+  {
+   "name": "Wikipédia",
+   "collected": "2026-12-09",
+   "license": "CC BY-SA 4.0",
+   "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul"
+  },
+  {
+   "name": "IBGE · MUNIC",
+   "collected": "2026-12-09",
+   "license": "pesquisa pública"
+  },
+  {
+   "name": "PNAB / SNIC",
+   "collected": "2026-12-05",
+   "license": "links oficiais e de imprensa"
+  }
+ ]
+}

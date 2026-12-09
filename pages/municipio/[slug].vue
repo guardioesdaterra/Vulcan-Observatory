@@ -87,7 +87,7 @@
       <section id="mp-geral" v-if="hasGeral" class="mp-s" aria-labelledby="mp-h-geral">
         <div class="chap mono"><b>04</b><i /><span>{{ t('Geral da região') }}</span></div>
         <h2 id="mp-h-geral" class="display mp-h">{{ t('Relatórios e boletins oficiais') }}</h2>
-        <p class="mp-lede">{{ t('Uma anomalia na região afeta as 7 cidades. Aqui ficam os relatórios, comunicados e páginas oficiais de órgãos como INB, CNEN, LAPOC, ANSN e ANM. Cada item mostra órgão, data e o link para o original.') }}</p>
+        <p class="mp-lede">{{ t('Uma anomalia na região afeta as 13 cidades. Aqui ficam os relatórios, comunicados e páginas oficiais de órgãos como INB, CNEN, LAPOC, ANSN e ANM. Cada item mostra órgão, data e o link para o original.') }}</p>
         <div v-if="dams.length" class="mp-dam">
           <h3 class="mono mp-gh">{{ t('Barragens da região em alerta ou emergência') }} · ANM</h3>
           <ul class="mp-daml">
