@@ -1,17 +1,17 @@
 <template>
   <section class="cr" aria-labelledby="cr-h">
     <p class="mono cr-k">{{ L('Distâncias', 'Distances') }}</p>
-    <h2 id="cr-h" class="display cr-h">{{ L('As treze cidades ao redor do centro da caldera', 'The thirteen cities around the caldera center') }}</h2>
-    <p class="cr-l">{{ L('Distância em linha reta e direção, do centro da caldera até o centro de cada cidade. O anel laranja tem 33 km de diâmetro, o tamanho da caldera.', 'Straight-line distance and direction from the caldera center to each city center. The orange ring is 33 km across, the size of the caldera.') }}</p>
+    <h2 id="cr-h" class="display cr-h">{{ L('As treze cidades ao redor do centro da caldeira', 'The thirteen cities around the caldera center') }}</h2>
+    <p class="cr-l">{{ L('Distância em linha reta e direção, do centro da caldeira até o centro de cada cidade. O anel laranja tem 33 km de diâmetro, o tamanho da caldeira.', 'Straight-line distance and direction from the caldera center to each city center. The orange ring is 33 km across, the size of the caldera.') }}</p>
     <div class="cr-grid">
       <figure class="cr-fig">
-        <svg viewBox="-310 -310 620 620" role="img" :aria-label="L('Mapa radial: treze cidades ao redor do centro da caldera, com anel de 33 km de diâmetro', 'Radial map: thirteen cities around the caldera center, with a 33 km diameter ring')">
+        <svg viewBox="-310 -310 620 620" role="img" :aria-label="L('Mapa radial: treze cidades ao redor do centro da caldeira, com anel de 33 km de diâmetro', 'Radial map: thirteen cities around the caldera center, with a 33 km diameter ring')">
           <g class="cr-grid-l">
             <circle v-for="r in [10, 20, 30]" :key="r" :r="r * S" /><line x1="-300" x2="300" y1="0" y2="0" /><line y1="-300" y2="300" x1="0" x2="0" />
             <text v-for="r in [10, 20, 30]" :key="'t' + r" :x="4" :y="-r * S - 3" class="cr-sc">{{ r }} km</text>
           </g>
           <circle class="cr-ring" :r="RING_KM * S" />
-          <text class="cr-rl" y="-6" text-anchor="middle" :transform="`translate(0 ${RING_KM * S + 22})`">{{ L('CALDERA · 33 km', 'CALDERA · 33 km') }}</text>
+          <text class="cr-rl" y="-6" text-anchor="middle" :transform="`translate(0 ${RING_KM * S + 22})`">{{ L('CALDEIRA · 33 km', 'CALDERA · 33 km') }}</text>
           <text class="cr-cd" x="0" y="-292" text-anchor="middle">N</text><text class="cr-cd" x="0" y="298" text-anchor="middle">S</text><text class="cr-cd" x="-300" y="-8" text-anchor="middle">{{ L('O', 'W') }}</text><text class="cr-cd" x="300" y="-8" text-anchor="middle">{{ L('L', 'E') }}</text>
           <circle class="cr-c" r="5" />
           <g v-for="(c, i) in rows" :key="c.slug">
@@ -21,7 +21,7 @@
         </svg>
       </figure>
       <table class="cr-tb">
-        <caption class="mono">{{ L('Do centro da caldera até o centro de cada cidade', 'From the caldera center to each city center') }}</caption>
+        <caption class="mono">{{ L('Do centro da caldeira até o centro de cada cidade', 'From the caldera center to each city center') }}</caption>
         <thead><tr><th scope="col">#</th><th scope="col">{{ L('Cidade', 'City') }}</th><th scope="col" class="cr-uc">UF</th><th scope="col">{{ L('Distância', 'Distance') }}</th><th scope="col">{{ L('Direção', 'Direction') }}</th></tr></thead>
         <tbody>
           <tr v-for="(c, i) in rows" :key="c.slug">
