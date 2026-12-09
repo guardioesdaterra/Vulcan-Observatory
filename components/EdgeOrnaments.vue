@@ -26,7 +26,7 @@ const oc = computed(() => site.value.ornaments || {})
 const show = computed(() => !route.path.startsWith('/mapa') && oc.value.enabled !== false)
 const sp = computed(() => ({ casc_a: true, casc_b: true, grove_a: true, grove_b: true, ipe: true, serra: true, ...(oc.value.sprites || {}) }))
 const cloudPos = computed(() => oc.value.place?.clouds || 'bottom')
-const flowerPos = computed(() => oc.value.place?.flowers || 'top')
+const flowerPos = computed(() => oc.value.place?.flowers || 'bottom')
 const wolfOn = computed(() => oc.value.wolf?.on !== false)
 const swayOn = computed(() => oc.value.sway?.on !== false)
 const cloudsOn = computed(() => oc.value.clouds?.on !== false)
@@ -81,7 +81,8 @@ const serraS = u('serra')
 /* flor de ipê: pequena, ao pé da araucária, lendo como flor do bosque */
 .orn-flw { position:absolute; top:var(--ft,14px); opacity:.92; background-size:100% 100%; background-repeat:no-repeat; animation:flwSway 6s ease-in-out infinite alternate; transform-origin:50% 100% }
 @keyframes flwSway { from { translate:0 0 } to { translate:0 2px } }
-.orn.fl-bot .orn-flw { top:auto; bottom:calc(var(--casc,200px) * .55 + var(--ft,14px) - 8px) }
+.orn.fl-bot .orn-flw { top:auto; bottom:calc(var(--ft,14px) * .35 - 2px); transform-origin:50% 100% }
+@media (max-width:1150px) { .orn.fl-bot .orn-flw { bottom:calc(var(--ft,14px) * .12) } }
 .orn-peg.casc { animation:cascFlow .8s steps(1) infinite }
 @keyframes cascFlow { 0% { background-image:var(--f1) } 50% { background-image:var(--f2) } }
 @media (prefers-reduced-motion: reduce) { .orn-peg.casc, .orn-flw { animation:none } }
