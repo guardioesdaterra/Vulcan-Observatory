@@ -1,6 +1,6 @@
 <template>
   <div v-if="blocks.length" class="cpn">
-    <section v-for="b in blocks" :key="b.key" class="cpn-b">
+    <section v-for="b in blocks" :key="b.key" class="cpn-b" :style="{ '--span': (b as any).span }">
       <header class="cpn-h">
         <p class="mono cpn-k">{{ t('Acervo') }} · {{ b.items.length }}</p>
         <h3 class="display cpn-t">{{ (b as any).rawTitle ? b.title : t(b.title) }}</h3>
@@ -17,7 +17,7 @@
 
       <div v-if="b.withImg.length" class="cpn-slider">
         <div class="cpn-track" :ref="(el) => (tracks[b.key] = el as HTMLElement)">
-          <component :is="linkTag(i)" v-for="i in b.withImg" :key="b.key + i.name" v-bind="linkProps(i)" class="cpn-card" data-cursor="ver">
+          <component :is="linkTag(i)" v-for="i in b.withImg" :key="b.key + i.name" v-bind="linkProps(i)" class="cpn-card" data-cursor="ver" :style="cardStyle(b, i)">
             <span class="cpn-ph"><img :src="i.img" :alt="t('Foto de') + ' ' + i.name" loading="lazy" decoding="async" @error="hideImg" /></span>
             <span class="mono cpn-c">{{ i.city }}</span>
             <span class="display cpn-n">{{ i.name }}</span>
@@ -27,7 +27,7 @@
       </div>
 
       <ul class="cpn-grid">
-        <li v-for="i in b.rest" :key="b.key + 'g' + i.name">
+        <li v-for="i in b.rest" :key="b.key + 'g' + i.name" :style="(i as any).size > 1 ? { gridColumn: 'span ' + (i as any).size } : undefined">
           <component :is="linkTag(i)" v-bind="linkProps(i)" class="cpn-gi">
             <b class="display">{{ i.name }}</b>
             <span class="mono">{{ i.city }}<template v-if="i.src === 'mapa'"> · Mapa Cultura BR</template></span>
@@ -67,7 +67,7 @@ const blocks = computed<(BlockDef & { withImg: Item[]; rest: Item[]; more?: stri
     const per = new Map((o?.items || []).map((x) => [x.name, x]))
     let items: (Item & { _o: number })[] = (data.value.blocks[d.key] || []).map((i, n) => {
       const x = per.get(i.name)
-      return { ...i, ...(x?.img ? { img: x.img } : {}), ...(x?.credit != null ? { credit: x.credit || null } : {}), ...(x?.desc ? { desc: x.desc } : {}), ...(x?.href ? { href: x.href } : {}), _h: x?.hidden === true, _o: x?.order ? x.order : n + 1 } as any
+      return { ...i, ...(x?.img ? { img: x.img } : {}), ...(x?.credit != null ? { credit: x.credit || null } : {}), ...(x?.desc ? { desc: x.desc } : {}), ...(x?.href ? { href: x.href } : {}), _h: x?.hidden === true, size: x?.size || 1, _o: x?.order ? x.order : n + 1 } as any
     }).filter((i: any) => !i._h)
     const extra = (o?.extra || []).map((e, n) => ({ name: e.name, city: e.city || '', desc: e.desc, href: e.href || '#', img: e.img || null, credit: e.credit || null, _o: (per.get(e.name)?.order) || 500 + n })) as any
     items = [...items, ...extra].filter((i) => !per.get(i.name)?.hidden).sort((a, b) => a._o - b._o)
@@ -75,11 +75,12 @@ const blocks = computed<(BlockDef & { withImg: Item[]; rest: Item[]; more?: stri
     const hasOrder = (o?.items || []).some((x) => x.order)
     if (!hasOrder) items = [...items.filter((i) => i.img), ...items.filter((i) => !i.img)]
     const title = (locale.value === 'en' ? o?.title_en : o?.title_pt) || d.title
-    return { ...d, title, rawTitle: !!(locale.value === 'en' ? o?.title_en : o?.title_pt), items, hidden: o?.hidden === true, ord: o?.order || di + 1, withImg: items.filter((i) => i.img).slice(0, SLIDER_MAX), rest: items.filter((i) => !i.img).slice(0, GRID_MAX) }
+    return { ...d, span: o?.span || 6, card_w: o?.card_w || 0, title, rawTitle: !!(locale.value === 'en' ? o?.title_en : o?.title_pt), items, hidden: o?.hidden === true, ord: o?.order || di + 1, withImg: items.filter((i) => i.img).slice(0, SLIDER_MAX), rest: items.filter((i) => !i.img).slice(0, GRID_MAX) }
   }).filter((b) => b.items.length && !b.hidden)
   return out.sort((a, b) => a.ord - b.ord) as any
 })
 
+const cardStyle = (b: any, i: any) => { const w = (b.card_w || 0) * (i.size || 1); return w ? { flex: `0 0 min(${w}px, 86vw)` } : (i.size > 1 ? { flex: `0 0 clamp(${200 * i.size}px,${22 * i.size}vw,${260 * i.size}px)` } : undefined) }
 const tracks = reactive<Record<string, HTMLElement | null>>({})
 const slide = (key: string, dir: number) => {
   const el = tracks[key]
@@ -94,7 +95,10 @@ const hideImg = (ev: Event) => { (ev.target as HTMLImageElement).closest('.cpn-c
 </script>
 
 <style scoped>
-.cpn { display:flex; flex-direction:column; gap:clamp(2.5rem,5vw,4rem) }
+.cpn { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(2.5rem,5vw,4rem) 1.5rem }
+.cpn-b { grid-column:span var(--span,6); min-width:0 }
+.cpn-src { grid-column:1 / -1 }
+@media (max-width:760px) { .cpn-b { grid-column:1 / -1 } }
 .cpn-h { display:flex; align-items:baseline; gap:1rem; flex-wrap:wrap; margin-bottom:1rem }
 .cpn-k { color:var(--mut); margin:0 }
 .cpn-t { margin:0; font-size:clamp(1.6rem,3.4vw,2.6rem); line-height:1.05 }
