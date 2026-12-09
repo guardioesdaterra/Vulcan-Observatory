@@ -7,3 +7,9 @@ export function embedUrl(v: unknown): string
 export function cleanSvg(v: unknown): string
 export function cleanElement(e: unknown): any
 export function cleanDoc(doc: unknown): { doc?: any; error?: string }
+export const UI_SCOPES: string[]
+export function isUiScope(scope: unknown): boolean
+export function emptyUiDoc(scope: string): any
+export function cleanUiDoc(scope: string, doc: unknown): { doc?: any; error?: string }
+export function cleanScopeDoc(scope: string, doc: unknown): { doc?: any; error?: string }
+export function emptyDocFor(scope: string): any
