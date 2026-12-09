@@ -10,5 +10,5 @@ section,date,title,source,url,license
 "camara","2026-11-24","Indicação Nº 73/2026","Câmara Municipal de Santa Rita de Caldas","https://santaritadecaldas.mg.gov.br/indicacao-no-73-2026/",""
 "camara","2026-11-24","Ata nº 048/2026 – Reunião Extraordinária","Câmara Municipal de Santa Rita de Caldas","https://santaritadecaldas.mg.gov.br/ata-no-048-2026-reuniao-extraordinaria/",""
 "camara","2026-11-24","Ata nº 047/2026","Câmara Municipal de Santa Rita de Caldas","https://santaritadecaldas.mg.gov.br/ata-no-047-2026/",""
-"cultura","","Banda Municipal Monsenhor Alderigi","Mapa da Cultura / OpenStreetMap","https://mapa.cultura.gov.br/agente/17167413/","ODbL"
-"cultura","","Gruta Santa Rita","Mapa da Cultura / OpenStreetMap","https://www.openstreetmap.org/node/8245477217","ODbL"
+"cultura","","Banda Municipal Monsenhor Alderigi","mapa_cultura","https://mapa.cultura.gov.br/agente/17167413/","ODbL"
+"cultura","","Gruta Santa Rita","OpenStreetMap","https://www.openstreetmap.org/node/8245477217","ODbL"

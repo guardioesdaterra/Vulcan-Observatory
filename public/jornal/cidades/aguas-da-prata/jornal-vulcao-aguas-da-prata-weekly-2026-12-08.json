@@ -8,7 +8,7 @@
  "start": "2026-12-02",
  "end": "2026-12-08",
  "complete": true,
- "generated_at": "2026-12-09T11:09:12.126Z",
+ "generated_at": "2026-12-09T12:44:06.763Z",
  "data_as_of": "2026-12-08",
  "featured": null,
  "items": [
@@ -128,7 +128,7 @@
    "section": "cultura",
    "date": "",
    "title": "Biblioteca Municipal",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/477737175",
    "license": "ODbL"
   },
@@ -136,7 +136,7 @@
    "section": "cultura",
    "date": "",
    "title": "Cristo Redentor de Águas da Prata",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/3980755524",
    "license": "ODbL"
   },
@@ -144,7 +144,7 @@
    "section": "cultura",
    "date": "",
    "title": "Espaço Cultural Boca do Leão",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/545374006",
    "license": "ODbL"
   },
@@ -152,7 +152,7 @@
    "section": "cultura",
    "date": "",
    "title": "Espaço Rizoma",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "editor",
    "url": "",
    "license": "ODbL"
   },
@@ -160,7 +160,7 @@
    "section": "cultura",
    "date": "",
    "title": "Fontanário Prata",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/3980755525",
    "license": "ODbL"
   },
@@ -168,7 +168,7 @@
    "section": "cultura",
    "date": "",
    "title": "Fonte Vilela",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/4156378416",
    "license": "ODbL"
   },
@@ -176,7 +176,7 @@
    "section": "cultura",
    "date": "",
    "title": "Gruta",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/4709071193",
    "license": "ODbL"
   },
@@ -184,7 +184,7 @@
    "section": "cultura",
    "date": "",
    "title": "Gruta Nossa Senhora das Lourdes",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/477582696",
    "license": "ODbL"
   },
@@ -192,7 +192,7 @@
    "section": "cultura",
    "date": "",
    "title": "Guardiões da Terra",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "floresta_ativista",
    "url": "https://instagram.com/earthguardians_br",
    "license": "ODbL"
   },
@@ -200,7 +200,7 @@
    "section": "cultura",
    "date": "",
    "title": "Museu Boca do Leão",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/545374007",
    "license": "ODbL"
   },
@@ -208,7 +208,7 @@
    "section": "cultura",
    "date": "",
    "title": "Ponte de Pedra",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/14064657162",
    "license": "ODbL"
   },
@@ -216,7 +216,7 @@
    "section": "cultura",
    "date": "",
    "title": "TUPÃ LEVI",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/1006822/",
    "license": "ODbL"
   }
@@ -234,7 +234,7 @@
    "url": "https://www.cmaguasdaprata.sp.gov.br/"
   },
   {
-   "name": "Mapa da Cultura / OpenStreetMap",
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
    "collected": "2026-12-08",
    "license": "ODbL"
   },

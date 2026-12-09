@@ -150,9 +150,9 @@
       <section id="mp-cultura" class="mp-s" aria-labelledby="mp-h-cultura">
         <div class="chap mono"><b>07</b><i /><span>{{ t('Cultura') }}</span></div>
         <h2 id="mp-h-cultura" class="display mp-h">{{ t('Artistas, espaços culturais e pontos') }}</h2>
-        <p class="mp-lede">{{ cultureRows.length }} {{ t('lugares no banco do Vulcan para esta cidade') }} ({{ cultureSummary }}). {{ t('Vêm do Mapa da Cultura, do OpenStreetMap e de contribuições aprovadas. Não são verificados um a um.') }}</p>
+        <p class="mp-lede">{{ cultureRows.length }} {{ t('lugares no banco do Vulcan para esta cidade') }} ({{ cultureSummary }}). {{ t('O Observatório é um agregador: reúne dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap. Cada item mostra a fonte e a data. Não são verificados um a um.') }}</p>
         <VoGlassList v-if="cultureRows.length" :n="5">
-          <li v-for="p in cultureRows" :key="p.key" class="mp-cul"><img v-if="p.cover" :src="p.cover" :alt="''" :title="p.cover_credit || undefined" class="mp-av" loading="lazy" decoding="async" width="40" height="40" /><div class="mp-cul-b"><NuxtLink v-if="p.page" :to="{ path: '/lugar', query: { id: p.key } }">{{ p.name }}</NuxtLink><a v-else-if="p.url" :href="p.url" target="_blank" rel="noopener">{{ p.name }}</a><span v-else>{{ p.name }}</span><NuxtLink v-if="p.comitiva" to="/evento-12-dez" class="mp-com mono">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><span class="mono mut">{{ t(KIND[p.kind] ?? p.kind) }}<template v-if="p.source"> · {{ p.source }}</template><template v-if="p.license"> · {{ p.license }}</template></span></div></li>
+          <li v-for="p in cultureRows" :key="p.key" class="mp-cul"><img v-if="p.cover" :src="mediaUrl(p.cover) || ''" :alt="''" :title="p.cover_credit || undefined" class="mp-av" loading="lazy" decoding="async" width="40" height="40" @error="hideImg" /><div class="mp-cul-b"><NuxtLink v-if="p.page" :to="{ path: '/lugar', query: { id: p.key } }">{{ p.name }}</NuxtLink><a v-else-if="p.url" :href="p.url" target="_blank" rel="noopener">{{ p.name }}</a><span v-else>{{ p.name }}</span><NuxtLink v-if="p.comitiva" to="/evento-12-dez" class="mp-com mono">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><span class="mono mut">{{ t(KIND[p.kind] ?? p.kind) }}<template v-if="p.source"> · {{ p.source }}</template><template v-if="p.license"> · {{ p.license }}</template></span></div></li>
         </VoGlassList>
         <p v-else class="mut" role="status">{{ t('Nenhum agente ou espaço cultural cadastrado ainda. Ajude a cadastrar.') }}</p>
         <p class="mono mp-src">{{ t('Fonte') }}: {{ t('banco de lugares do Vulcan') }} · {{ t('coletado em') }} {{ d(B.culture?.fetched_at) }}</p>
@@ -440,8 +440,8 @@ const go = (id: string) => { active.value = id; history.replaceState(null, '', '
 const cityNames = computed(() => [doc.value?.name, cityKey.value])
 // Live rows from the Vulcan API replace the static snapshot when the API answers.
 const cultureRows = computed(() => {
-  if (loaded.value) return places.value.filter((p) => p.city && cityNames.value.includes(p.city)).map((p) => ({ key: p.id, page: true, name: p.name, kind: p.kind, url: p.url, source: p.sources?.[0]?.system ?? null, license: p.sources?.[0]?.license ?? null, cover: p.cover ?? null, cover_credit: p.cover_credit ?? null, comitiva: comitivaPlaces.value.has(p.id) }))
-  return (B.value.culture?.items ?? []).map((p: any, i: number) => ({ key: i + p.name, name: p.name, kind: p.kind, url: p.url, source: p.source, license: p.license }))
+  if (loaded.value) return places.value.filter((p) => p.city && cityNames.value.includes(p.city) && !isUnnamed(p.name)).map((p) => ({ key: p.id, page: true, name: p.name, kind: p.kind, url: p.url, source: p.sources?.[0]?.system ?? null, license: p.sources?.[0]?.license ?? null, cover: p.cover ?? null, cover_credit: p.cover_credit ?? null, comitiva: comitivaPlaces.value.has(p.id) }))
+  return (B.value.culture?.items ?? []).filter((p: any) => !isUnnamed(p.name)).map((p: any, i: number) => ({ key: i + p.name, name: p.name, kind: p.kind, url: p.url, source: p.source, license: p.license }))
 })
 const cultureSummary = computed(() => Object.entries(cultureRows.value.reduce((a: Record<string, number>, p: any) => ({ ...a, [p.kind]: (a[p.kind] ?? 0) + 1 }), {})).map(([k, v]) => `${v} ${t(KIND[k] ?? k).toLowerCase()}`).join(', '))
 useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcan Observatory` }))

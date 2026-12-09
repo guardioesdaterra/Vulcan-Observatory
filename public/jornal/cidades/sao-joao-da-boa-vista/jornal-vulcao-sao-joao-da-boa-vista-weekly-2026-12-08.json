@@ -8,7 +8,7 @@
  "start": "2026-12-02",
  "end": "2026-12-08",
  "complete": true,
- "generated_at": "2026-12-09T11:09:15.004Z",
+ "generated_at": "2026-12-09T12:44:09.540Z",
  "data_as_of": "2026-12-08",
  "featured": null,
  "items": [
@@ -72,7 +72,7 @@
    "section": "cultura",
    "date": "",
    "title": "Anfiteatro Emilio Caslini",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/3018335753",
    "license": "ODbL"
   },
@@ -80,7 +80,7 @@
    "section": "cultura",
    "date": "",
    "title": "Antonio Carlos Rodrigues Lorette",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/35861/",
    "license": "ODbL"
   },
@@ -88,7 +88,7 @@
    "section": "cultura",
    "date": "",
    "title": "Antonio Marques Jr",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/36760/",
    "license": "ODbL"
   },
@@ -96,7 +96,7 @@
    "section": "cultura",
    "date": "",
    "title": "Biblioteca Comunitária Wolgran Junqueira Ferreira",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/543654007",
    "license": "ODbL"
   },
@@ -104,7 +104,7 @@
    "section": "cultura",
    "date": "",
    "title": "CECILIA MARCONDES DELGADO - PRODUCOES",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/241170/",
    "license": "ODbL"
   },
@@ -112,7 +112,7 @@
    "section": "cultura",
    "date": "",
    "title": "Cena IV Shakespeare Cia.",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/302898/",
    "license": "ODbL"
   },
@@ -120,7 +120,7 @@
    "section": "cultura",
    "date": "",
    "title": "Cine Ouro Branco",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/3017241429",
    "license": "ODbL"
   },
@@ -128,7 +128,7 @@
    "section": "cultura",
    "date": "",
    "title": "Cult Comm Art",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/15965/",
    "license": "ODbL"
   },
@@ -136,7 +136,7 @@
    "section": "cultura",
    "date": "",
    "title": "Estação das Artes",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/298013647",
    "license": "ODbL"
   },
@@ -144,7 +144,7 @@
    "section": "cultura",
    "date": "",
    "title": "Museu Histórico",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/298029684",
    "license": "ODbL"
   },
@@ -152,7 +152,7 @@
    "section": "cultura",
    "date": "",
    "title": "ONOFRE LEANDRO MONTEIRO GONCALVES",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/227927/",
    "license": "ODbL"
   },
@@ -160,7 +160,7 @@
    "section": "cultura",
    "date": "",
    "title": "Procultura Incubadora Cultural",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/47118/",
    "license": "ODbL"
   },
@@ -168,7 +168,7 @@
    "section": "cultura",
    "date": "",
    "title": "Sede Social Pratinha Futebol Clube",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/441769545",
    "license": "ODbL"
   },
@@ -176,7 +176,7 @@
    "section": "cultura",
    "date": "",
    "title": "Ser Diferente - Cia Inclusiva de Teatro",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/6769697/",
    "license": "ODbL"
   },
@@ -184,7 +184,7 @@
    "section": "cultura",
    "date": "",
    "title": "SYBELE BADRAN",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/106121/",
    "license": "ODbL"
   },
@@ -192,7 +192,7 @@
    "section": "cultura",
    "date": "",
    "title": "Teatro Municipal",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/297791653",
    "license": "ODbL"
   },
@@ -200,7 +200,7 @@
    "section": "cultura",
    "date": "",
    "title": "TV UNIÃO - FUNDAÇÃO UNIÃO DE COMUNICAÇÃO",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/2174/",
    "license": "ODbL"
   }
@@ -218,7 +218,7 @@
    "url": "https://www.saojoaodaboavista.sp.leg.br/"
   },
   {
-   "name": "Mapa da Cultura / OpenStreetMap",
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
    "collected": "2026-12-08",
    "license": "ODbL"
   },

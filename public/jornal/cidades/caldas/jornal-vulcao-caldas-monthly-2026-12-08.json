@@ -8,7 +8,7 @@
  "start": "2026-12-01",
  "end": "2026-12-08",
  "complete": false,
- "generated_at": "2026-12-09T11:09:17.009Z",
+ "generated_at": "2026-12-09T12:44:11.390Z",
  "data_as_of": "2026-12-08",
  "featured": null,
  "items": [
@@ -48,7 +48,7 @@
    "section": "cultura",
    "date": "",
    "title": "Barracão da Tomiko - artes e criatividade",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/1730197/",
    "license": "ODbL"
   },
@@ -56,7 +56,7 @@
    "section": "cultura",
    "date": "",
    "title": "Casa da Cultura Caldas",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/251356/",
    "license": "ODbL"
   },
@@ -64,7 +64,7 @@
    "section": "cultura",
    "date": "",
    "title": "Juliana De Almeida",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/287789/",
    "license": "ODbL"
   },
@@ -72,7 +72,7 @@
    "section": "cultura",
    "date": "",
    "title": "Rafael Melo Ferreira",
-   "source": "Mapa da Cultura / OpenStreetMap",
+   "source": "mapa_cultura",
    "url": "https://mapa.cultura.gov.br/agente/274016/",
    "license": "ODbL"
   }
@@ -90,7 +90,7 @@
    "url": "https://camaracaldas.mg.gov.br/"
   },
   {
-   "name": "Mapa da Cultura / OpenStreetMap",
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
    "collected": "2026-12-08",
    "license": "ODbL"
   },

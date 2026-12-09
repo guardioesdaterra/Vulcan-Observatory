@@ -10,7 +10,7 @@
     </header>
 
     <figure v-if="coverSrc" class="pv-cover">
-      <img :src="coverSrc" :alt="t('Foto de') + ' ' + place.name" loading="lazy" />
+      <img :src="coverSrc" :alt="t('Foto de') + ' ' + place.name" loading="lazy" @error="hideImg" />
       <figcaption v-if="coverCredit.text" class="mono small mut">
         {{ coverCredit.text }}<template v-if="coverCredit.url"> · <a :href="coverCredit.url" target="_blank" rel="noopener noreferrer">{{ t('perfil de origem') }}</a></template>
       </figcaption>
@@ -76,7 +76,7 @@
 </template>
 
 <script setup lang="ts">
-const coverSrc = computed(() => { const c = (props.place as any).cover; return typeof c === 'string' && c ? c : null })
+const coverSrc = computed(() => { const c = (props.place as any).cover; return mediaUrl(typeof c === 'string' ? c : null) })
 const { placeById: comitivaPlaces } = useComitiva()
 const comi = computed(() => comitivaPlaces.value.get(props.place.id) ?? null)
 const comRole = computed(() => (comi.value ? (locale.value === 'en' ? comi.value.role_en : comi.value.role_pt) : ''))
