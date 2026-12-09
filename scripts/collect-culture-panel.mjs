@@ -65,16 +65,12 @@ const COMMONS_QUERIES = {
   'Teleférico do Cristo': 'Teleférico Poços de Caldas',
   'Fonte dos Amores': 'Fonte dos Amores Poços de Caldas',
   'Recanto Japones': 'Recanto Japonês Poços de Caldas',
-  'Relógio Floral': 'Relógio Floral Poços de Caldas',
   'Pedra Balão': 'Pedra Balão Poços de Caldas',
   'Monumento Minas ao Brasil': 'Monumento Minas ao Brasil Poços de Caldas',
   'Pico do Gavião': 'Pico do Gavião Andradas',
   'Jardim Botânico de Poços de Caldas': 'Jardim Botânico Poços de Caldas',
   'Estação ferroviária de Poços de Caldas (Secretaria Municipal de Turismo)': 'Estação ferroviária Poços de Caldas',
   'Cachoeira do Véu da Noiva': 'Véu da Noiva Poços de Caldas',
-  'Gruta Nossa Senhora das Lourdes': 'Gruta Nossa Senhora de Lourdes Águas da Prata',
-  'Ponte de Pedra': 'Ponte de Pedra Águas da Prata',
-  'Cristo Redentor de Águas da Prata': 'Cristo Redentor Águas da Prata',
   'Fonte Luminosa': 'Fonte Luminosa Poços de Caldas',
 }
 
@@ -124,10 +120,18 @@ const coletivos = enriched
 
 // Block: pontos de cultura — entries in the region whose Mapa registration carries the name (official program marker).
 const isPontoCultura = (s) => /pont[ãa]o de cultura|ponto de cultura/i.test(s.name)
+// Pontos de cultura: confirmed by the owner with sources. Text cards only — no freely licensed photo found, so no photo.
+// Never copy phone numbers from the sources; do not claim PNAB/federal program status beyond what the sources say.
+const PONTOS_CULTURA_SEEDS = [
+  { name: 'Baque Mulher Poços de Caldas', city: 'Poços de Caldas', desc: 'Grupo de maracatu de baque virado formado por mulheres, núcleo mineiro do Movimento Baque Mulher, com ensaios e atividades em espaços públicos da cidade. Instagram: @baquemulherpocos.', href: 'https://baquemulher.com.br/filiais/', src: 'web' },
+  { name: 'Baque Mulher São João da Boa Vista', city: 'São João da Boa Vista', desc: 'Núcleo de São João da Boa Vista do Movimento Baque Mulher, fundado em 08/07/2023 e coordenado por Karina Mattos: maracatu de baque virado com mulheres. Instagram: @baquemulhersjbv.', href: 'https://baquemulher.com.br/filiais/', src: 'web' },
+]
+
 const inRegion = (s) => CITIES.some((c) => norm(c) === norm(s.city))
-const pontosCultura = [...mapaSpaces.filter(isPontoCultura), ...coletivos.filter((c) => isPontoCultura(c))]
+const mapaPontos = [...mapaSpaces.filter(isPontoCultura), ...coletivos.filter((c) => isPontoCultura(c))]
   .filter(inRegion)
   .map((s) => ({ name: s.name, city: s.city, desc: s.desc || '', img: s.img || null, credit: s.img ? MAPA_CREDIT : null, href: s.href || `${MAPA}/espaco/${s.id}/`, src: 'mapa' }))
+const pontosCultura = [...PONTOS_CULTURA_SEEDS, ...mapaPontos]
 
 // Rank: photo first, then the ones with description, then alphabetical.
 const rank = (a, b) => Number(!!b.img) - Number(!!a.img) || Number(!!b.desc) - Number(!!a.desc) || a.name.localeCompare(b.name, 'pt-BR')

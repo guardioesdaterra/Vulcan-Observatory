@@ -169,7 +169,7 @@
 
       <div class="lib-bento">
         <div class="lb-cell lb-full">
-          <Defer><LazyCulturePanel hydrate-on-visible /></Defer>
+          <Defer><LazyCulturePanel hydrate-on-idle /></Defer>
         </div>
         <div class="fs-row fs-l lb-sep"><FaunaSil id="sagui" /></div>
         <div class="fs-row fs-r lb-sep"><FaunaSil id="libelula" /></div>
