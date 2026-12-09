@@ -47,7 +47,7 @@ const serraS = u('serra')
 .orn-peg { position:absolute; width:48px; height:48px; opacity:.85 }
 .orn-peg.casc.a { left:0; top:20% }
 .orn-peg.grove.a { right:0; top:15% }
-.orn-peg.casc.b { right:0; top:46% }
+.orn-peg.casc.b { right:0; top:38% }
 .orn-peg.grove.b { left:0; top:62% }
 /* flor de ipê: pequena, ao pé da araucária, lendo como flor do bosque */
 .orn-peg.ipe { right:0; top:calc(15% + 56px); width:28px; height:28px }
