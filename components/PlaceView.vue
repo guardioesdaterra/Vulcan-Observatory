@@ -28,6 +28,7 @@
       <h2 class="mono pv-h">{{ t('Dados') }}</h2>
       <dl class="pv-dl">
         <div :class="{ chg: has('kind') }"><dt class="mono">{{ t('Tipo') }}</dt><dd>{{ t(KIND_LABEL[place.kind] || 'Lugar') }}</dd></div>
+        <div v-if="aliases.length"><dt class="mono">{{ t('Também chamado') }}</dt><dd>{{ aliases.join(', ') }}</dd></div>
         <div v-if="place.city || has('city')" :class="{ chg: has('city') }"><dt class="mono">{{ t('Cidade') }}</dt><dd>{{ place.city || '—' }}</dd></div>
         <div v-if="address || has('community.endereco')" :class="{ chg: has('community.endereco') }"><dt class="mono">{{ t('Endereço') }}</dt><dd>{{ address || '—' }}<span v-if="!com.endereco && geo?.address_source === 'osm_reverse'" class="mono mut small"> · {{ t('estimado pelo mapa') }}</span></dd></div>
         <div v-if="geoBairro"><dt class="mono">{{ t('Bairro') }}</dt><dd>{{ geoBairro }}</dd></div>
@@ -104,6 +105,7 @@ const ig = computed(() => igUrl(com.value.instagram))
 const map = computed(() => osmEmbed(props.place.lat, props.place.lon))
 const osmHref = computed(() => osmLink(props.place.lat, props.place.lon))
 const raw = computed(() => flatTags(props.place.tags))
+const aliases = computed(() => { const a = (props.place.tags as any)?.aliases; return Array.isArray(a) ? a.filter((x: unknown) => typeof x === 'string' && x).slice(0, 5) : [] })
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
 const day = (s?: string) => { try { return new Date(String(s)).toLocaleDateString(useLocale().locale.value === 'en' ? 'en-GB' : 'pt-BR') } catch { return '' } }
 </script>
