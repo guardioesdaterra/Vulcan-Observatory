@@ -24,10 +24,49 @@ export function usePlaces() {
     started = true
     $fetch<{ places: Place[] }>(`${useApiBase()}/api/places`)
       // markRaw: the 1.4 MB list is read-only here, so it skips deep reactive proxies
-      .then((r) => { if (Array.isArray(r?.places) && r.places.length) { places.value = markRaw(r.places); loaded.value = true } })
+      .then(async (r) => {
+        if (!Array.isArray(r?.places) || !r.places.length) return
+        const extra = await mapsExtra(r.places).catch(() => [] as Place[])
+        places.value = markRaw(extra.length ? [...r.places, ...extra] : r.places); loaded.value = true
+      })
       .catch(() => { /* keep the static fallback */ })
   }
   return { places, loaded }
 }
 
 export const AGENT_SUBTYPE_LABELS = ['cultural_center', 'artist_group', 'rural']
+
+
+// Google Maps candidates (public/data/gmaps-checked.json, automatic scrape with source and date). Shown as
+// unverified places. Skipped when the API already has the same place (same Maps id, same name, or same
+// name tokens close by), so an admin approval later does not duplicate them.
+const _n = (s: string) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+const _STOP = new Set(['de', 'da', 'do', 'dos', 'das', 'e', 'a', 'o', 'municipal', 'cidade', 'parque', 'complexo', 'trilha'])
+const _t = (s: string) => new Set(_n(s).split(' ').filter((w) => w.length > 2 && !_STOP.has(w)))
+const _j = (a: string, b: string) => { const A = _t(a), B = _t(b); let i = 0; A.forEach((x) => { if (B.has(x)) i++ }); return A.size && B.size ? i / (A.size + B.size - i) : 0 }
+const _m = (a: { lat: number | null; lon: number | null }, b: { lat: number | null; lon: number | null }) => {
+  if (a.lat == null || b.lat == null || a.lon == null || b.lon == null) return 1e9
+  const R = 6371000, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2
+  return 2 * R * Math.asin(Math.sqrt(h))
+}
+async function mapsExtra(api: Place[]): Promise<Place[]> {
+  const base = useRuntimeConfig().app.baseURL
+  const j = await $fetch<any>(`${base}data/gmaps-checked.json`)
+  const ids = new Set(api.flatMap((p) => (p.sources || []).map((s) => s.url || '')).concat(api.map((p) => String((p.tags as any)?.gmaps_place_id || ''))))
+  const out: Place[] = []
+  for (const c of j?.candidates ?? []) {
+    if (!c.name || c.lat == null || !c.source?.url) continue
+    if (ids.has(c.source.url) || ids.has(c.place_id)) continue
+    const it = { lat: c.lat as number, lon: c.lon as number }
+    const dup = (p: Place) => _n(p.name) === _n(c.name) || (_m(p, it) <= 400 && _j(p.name, c.name) >= 0.5) || (_m(p, it) <= 60 && _j(p.name, c.name) > 0)
+    if (api.some(dup) || out.some(dup)) continue
+    out.push({
+      id: `gmaps-${c.place_id}`, kind: c.kind, name: c.name, city: c.city, scope: 'plateau', lat: c.lat, lon: c.lon, url: c.source.url, description: null,
+      tags: { category: c.category_label, gmaps_place_id: c.place_id },
+      sources: [{ system: 'Google Maps', url: c.source.url, collected_at: c.source.collected_at }],
+      verified: false, audit: 'candidate', updated_at: c.source.collected_at,
+    } as Place)
+  }
+  return out
+}
