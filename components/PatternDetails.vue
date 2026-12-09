@@ -27,8 +27,8 @@ onMounted(() => { apply(); watch(fr, apply, { deep: true }); inject(); let t: an
 </script>
 
 <style>
-html { --pd-s:1; --pd-o:.58; --c1:#ff4b1f; --c2:#e0559a; --c3:#7a2f9a; --c4:#3f7a45; --c5:#b5653a }
-html.dark { --c3:#a24bc0; --c4:#5fa866 }
+html { --pd-s:1; --pd-o:.58; --c1:#ff4b1f; --c2:#ff4b1f; --c3:#c4300f; --c4:#3f7a45; --c5:#b5653a }
+html.dark { --c3:#ff7a45; --c4:#5fa866 }
 html.pd-off .pd { display:none !important }
 .sec { position:relative; isolation:isolate }
 .sec.vbg > .bgv, .sec.vbg > .bgv-rail { z-index:-1 }

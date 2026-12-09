@@ -44,9 +44,9 @@ const sec = (m: string) => m.split(':').reduce((a, x) => a * 60 + +x, 0)
 .dc-go { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; cursor:pointer; background:#000; color:#fff }
 .dc-go img { width:100%; height:100%; object-fit:cover; opacity:.78; transition:opacity .3s } .dc-go:hover img { opacity:.95 }
 .dc-pl { position:absolute; left:50%; top:50%; width:76px; height:76px; margin:-38px 0 0 -38px; display:grid; place-items:center; border-radius:50%; background:var(--acc); color:#fff; box-shadow:0 8px 28px rgba(0,0,0,.4); transition:transform .25s } .dc-go:hover .dc-pl { transform:scale(1.07) }
-.dc-t { position:absolute; left:14px; bottom:14px; padding:.45rem .8rem; border-radius:99px; background:rgba(12,9,18,.78); font-size:.78rem; letter-spacing:.06em }
+.dc-t { position:absolute; left:14px; bottom:14px; padding:.45rem .8rem; border-radius:99px; background:rgba(11,10,9,.78); font-size:.78rem; letter-spacing:.06em }
 .dc-bar { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0 0 }
-.dc-b { min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid rgba(239,234,226,.5); border-radius:99px; background:transparent; color:#efeae2; font:inherit; font-size:.8125rem; letter-spacing:.04em; text-decoration:none; cursor:pointer } .dc-b:hover { background:#efeae2; color:#0c0912 }
+.dc-b { min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid rgba(239,234,226,.5); border-radius:99px; background:transparent; color:#efeae2; font:inherit; font-size:.8125rem; letter-spacing:.04em; text-decoration:none; cursor:pointer } .dc-b:hover { background:#efeae2; color:#0b0a09 }
 .dc-c { margin:.8rem 0 0; font-size:.8125rem; line-height:1.5; color:var(--mut); text-transform:none; letter-spacing:.02em }
 .dc-q { margin-top:1rem; border-top:1px solid var(--hair); padding-top:.6rem } .dc-q summary::before { content:"+"; margin-right:.6rem; color:var(--acc) } .dc-q[open] summary::before { content:"\2212" } .dc-q summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:#efeae2 }
 .dc-n { font-size:.8125rem; color:var(--mut); text-transform:none; letter-spacing:.02em; max-width:60ch }

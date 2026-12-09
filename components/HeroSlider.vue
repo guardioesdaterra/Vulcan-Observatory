@@ -107,7 +107,7 @@ onBeforeUnmount(() => { timer && clearInterval(timer); ro?.disconnect(); mo?.dis
 .hs-p { margin:.7rem 0 1rem; font:400 0.9375rem/1.35 var(--sans); color:rgba(255,255,255,.9); min-height:2.7em }
 .hs-act { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:0 0 .9rem }
 .hs-go { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; padding:0 1rem; border:1px solid rgba(255,255,255,.7); border-radius:99px; color:#fff; font-size:0.8125rem; letter-spacing:.1em; text-transform:uppercase; text-decoration:none; transition:background .2s, color .2s }
-.hs-go:hover { background:#fff; color:#0c0912 }
+.hs-go:hover { background:#fff; color:#0b0a09 }
 .hs-ctl { display:flex; align-items:center; gap:.2rem; border-top:1px solid rgba(255,255,255,.2); padding-top:.5rem }
 .hs-b { width:44px; height:44px; border-radius:50%; border:0; background:transparent; color:#fff; cursor:pointer; font:600 0.9375rem var(--sans) } .hs-b:hover { background:rgba(255,255,255,.15) }
 .hs-d { width:28px; height:44px; border:0; background:transparent; cursor:pointer; display:grid; place-items:center } .hs-d i { display:block; width:18px; height:3px; background:rgba(255,255,255,.4); transition:background .2s, width .2s } .hs-d.on i { background:#ff4b1f; width:26px }
