@@ -7,6 +7,7 @@
     <!-- neste branch de teste o dock vira o vulcão do protótipo do usuário -->
     <VolcanoDock />
     <EdgeOrnaments />
+    <CommandSearch />
     <SoundToggle />
     <BgCaptions />
     <ContributeModal />

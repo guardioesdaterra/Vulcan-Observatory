@@ -12,20 +12,20 @@
    "start": "2026-12-01",
    "end": "2026-12-08",
    "complete": false,
-   "data_as_of": "2026-12-07",
-   "pages": 3,
+   "data_as_of": "2026-12-08",
+   "pages": 4,
    "headline": {
-    "noticias": 6,
+    "noticias": 5,
     "noticias_periodo": 1,
     "camara": 15,
     "cultura": 17
    },
    "file": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-08.pdf",
-   "bytes": 566875,
+   "bytes": 769800,
    "html": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-08.html",
    "data_json": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-08.json",
    "data_csv": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2026-12-08.csv",
-   "generated_at": "2026-12-08T11:44:21.053Z"
+   "generated_at": "2026-12-09T00:53:46.692Z"
   },
   {
    "id": "sao-joao-da-boa-vista-weekly-2026-12-08",
@@ -37,20 +37,20 @@
    "start": "2026-12-02",
    "end": "2026-12-08",
    "complete": true,
-   "data_as_of": "2026-12-07",
-   "pages": 3,
+   "data_as_of": "2026-12-08",
+   "pages": 4,
    "headline": {
-    "noticias": 6,
+    "noticias": 5,
     "noticias_periodo": 1,
     "camara": 15,
     "cultura": 17
    },
    "file": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-08.pdf",
-   "bytes": 583766,
+   "bytes": 772086,
    "html": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-08.html",
    "data_json": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-08.json",
    "data_csv": "jornal-vulcao-sao-joao-da-boa-vista-weekly-2026-12-08.csv",
-   "generated_at": "2026-12-08T11:44:14.671Z"
+   "generated_at": "2026-12-09T00:53:39.649Z"
   },
   {
    "id": "sao-joao-da-boa-vista-monthly-2026-11-30",

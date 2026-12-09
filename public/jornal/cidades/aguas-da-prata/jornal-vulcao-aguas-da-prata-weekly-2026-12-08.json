@@ -8,8 +8,8 @@
  "start": "2026-12-02",
  "end": "2026-12-08",
  "complete": true,
- "generated_at": "2026-12-08T11:44:11.085Z",
- "data_as_of": "2026-12-07",
+ "generated_at": "2026-12-09T00:53:35.810Z",
+ "data_as_of": "2026-12-08",
  "featured": null,
  "items": [
   {
@@ -30,30 +30,6 @@
   },
   {
    "section": "noticias",
-   "date": "2026-12-01",
-   "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
-   "source": "Poços Já",
-   "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/contorno-viario-aguas-da-prata/",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-30",
-   "title": "Chuva interdita rodovias, forma cachoeira em Águas da Prata",
-   "source": "G1",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOUElwZGRuZU9nN0tOLVRiMlBfSWdURkpKb0ZEZTdfVHFFbkdDVmxFUmVxd3BydS0wQndzUVFFWHJFSjQxSTVMRTJ6WjhGckNIVy0wZVBWTjcweVlZdnBhUGoyVmFrOFlKdzJfX0NMZGExM0E4TFQ1LUM1Y0Q1T3JCS3ZjUGxZQzBNaWN0U0ZNcFdLVktpSkoxbkNCWW1DLWdfOUE5cHBZR0FqbVhjcE12THN6MnBNR3owNFFqaXVjbl9EZy1JQ2JfV0lRUExUNzdUR0MtZjdXQ0tRU3PSAeoBQVVfeXFMTnA2dVpMOEx0c092TnpyUi10ZHhDbkpXaVcyYWpDQWpONmhrUDBoNlZrSDlhTlljVkZKSHRBNXF2YTR5OGh2b001R0JkSjFhNE10c1BKbWQ3OEZyY09jc0VIMVU3Z2U4TXN3QWM1dGZnbDFSUDhfdVQ1VU1lRUFaeGRmSnNLS1BFa3ZlN3pSbC1pSlJuQkZ3NjZpRkZEa3U5dzlmLWg1eVpJWHBVcHJ4ZVk4bTZfUW5mMHhySUFPNmpoeXo5TFd6MkNHZGhQcExCTmJCYVpwQ29yYkFpTDNBM1RZMmsyZUlxTmNR?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-11-27",
-   "title": "Secretaria de Agricultura",
-   "source": "Prefeitura de Águas da Prata",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRThWNUJhVmc5a2dCZ0ZuWHk2VWRyNDZ0aVZ0RlhZempiUml2VFFpdFFpMFYzbTE5SGdMZUdsVUowcXBQM0hQQzVxaHdqU204TG5ndEpkaUFOSU8xck5VOVpKSExsSzBtdEJZZk95TUkwb1pDUUltNGxMQVBQbDZSeDdkRWFlV01WTEE?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
    "date": "2026-11-27",
    "title": "Águas da Prata participa da 7ª Pesquisa de Percepção do T...",
    "source": "Prefeitura de Águas da Prata",
@@ -70,10 +46,10 @@
   },
   {
    "section": "noticias",
-   "date": "2026-11-25",
-   "title": "Rota Mogiana prevê contorno viário em Águas da Prata",
-   "source": "diario.dopovo",
-   "url": "https://diario.dopovo.com.br/2026/11/25/rota-mogiana-preve-contorno-viario-na-sp-342-em-aguas-da-prata/",
+   "date": "2026-11-27",
+   "title": "Secretaria de Agricultura",
+   "source": "Prefeitura de Águas da Prata",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRThWNUJhVmc5a2dCZ0ZuWHk2VWRyNDZ0aVZ0RlhZempiUml2VFFpdFFpMFYzbTE5SGdMZUdsVUowcXBQM0hQQzVxaHdqU204TG5ndEpkaUFOSU8xck5VOVpKSExsSzBtdEJZZk95TUkwb1pDUUltNGxMQVBQbDZSeDdkRWFlV01WTEE?oc=5",
    "license": ""
   },
   {
@@ -94,18 +70,10 @@
   },
   {
    "section": "noticias",
-   "date": "2026-11-13",
-   "title": "Legislação - Regulamenta a Lei Municipal nº 2.652, de 22 de outubro de 2026, que cria o Conselho do Plano Dire...",
-   "source": "Prefeitura de Águas da Prata",
-   "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxOZnIxNC1qSkpYM3VWdnZRX0NvRDU5cURGb1FpcGIxV24tR2JQd3BITDlDNF9jc2Z4a0hFWUdwMGJZVFlrM1hMTm4tUEVVbnlyeXVqSXp4eEVieE9OVVYzeXJaVTJoQlc1dXhLNEEyZnJPQ3ZndXBYVy0xVnhmSUlEaDlBaGhkV1JuMVJxWVBycjhXQUc3TTdySVhoajItQ1o1UEtkZUVJV2hFVGo1OENsM0NMNE50N0RYZlVPZldGR3lSQUxXbXAtRWtfMUNzV2RybHBJc2RzMXNoUzN0SGFRS014QUREWGQ1NzM1V3M5T0xmR2ZDUTVsRFZ3ajhOSDFDZVhJLTFUVTZKTFZtQms2bkdxTmpZeTJ0dHVTekJwN1RrUkV2eEI1RktTWVJEM3Jyb21ja0FuZThWN05I?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
    "date": "2026-09-30",
    "title": "Águas da Prata reúne 10 fontes minerais e mais de 90 cachoeiras: rota virou roteiro disputado e impulsiona turismo em 2026",
-   "source": "Jornal Correio",
-   "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQX255UmdWUWdwRkVCUkF6WnhZQWZkS1U5QUVFaW05azJLQ3Z4R1NGYmRkOC1TcTQ0cXYyMlNNQU9TbUpzamhNXzdfbDVIaE1ickROc3RMdThIUFNiUkQ4b2h5RUV2MVRMMHpxWC1FR1Vlb0ZoRTcxQzhZT05lUWl2ZmowUnIyTDNfRlJjME80VEh3WmVEdVpOcFp0SFpUSG5SYTdGR01lV0RXVDNZSmNCbENzMFdJYkFrSzEyVVBoLXMySTBuQU1QaW5jdE0zaDhhQ3RiaXZ3VHBsb1FCZDMwcmpPZlR6Vk5HU0NON0YtTW5LaXR5NTBWNjJDS3g?oc=5",
+   "source": "Correio da Bahia",
+   "url": "https://www.correio24horas.com.br/em-alta/aguas-da-prata-reune-10-fontes-minerais-e-mais-de-90-cachoeiras-rota-virou-roteiro-disputado-e-impulsiona-turismo-em-2026-0926",
    "license": ""
   },
   {
@@ -162,14 +130,6 @@
    "title": "Biblioteca Municipal",
    "source": "Mapa da Cultura / OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/477737175",
-   "license": "ODbL"
-  },
-  {
-   "section": "cultura",
-   "date": "",
-   "title": "Carro do seriado \"O Vigilante Rodoviário\"",
-   "source": "Mapa da Cultura / OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/4719734960",
    "license": "ODbL"
   },
   {
@@ -264,35 +224,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de Águas da Prata",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "ds",
    "url": "https://www.cmaguasdaprata.sp.gov.br/"
   },
   {
    "name": "Mapa da Cultura / OpenStreetMap",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "pesquisa pública"
   },
   {

@@ -8,8 +8,8 @@
  "start": "2026-12-01",
  "end": "2026-12-08",
  "complete": false,
- "generated_at": "2026-12-08T11:44:15.579Z",
- "data_as_of": "2026-12-07",
+ "generated_at": "2026-12-09T00:53:40.641Z",
+ "data_as_of": "2026-12-08",
  "featured": null,
  "items": [
   {
@@ -40,8 +40,8 @@
    "section": "noticias",
    "date": "2026-12-04",
    "title": "Unidade da INB em Caldas (MG) recebe Ibama e ANSN em nova vistoria",
-   "source": "onda poços",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNWGVnNk44NXZOSUpXc0dIVlkyUmNvZjBoM3dSNHJMS1JNY2d3SlZtaG5nS3lZVXpYNlZPVTJRdjdhZ0w4UFM4WURuM2tfLXN3X0swZ2hBbHdGbFBad0dDN05idHdmSzhGVWQ5WUY3eVFkYzNSZTNEQmhJV29GcFJCTXZETUVvNGYxS29pOHN2empxYkZx?oc=5",
+   "source": "INB",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOc1BFYkE1WGs4dlJIZXRoQWpVRmJGdVE3ZDcwMzY2cm90NWd3YUFiOVVtbkw4VWc4bnl0QTBDeWJkTl9lNzJLUDVJMENRV1pWcm5WVnpyMVBCR3BCQ1VQVHVEWjh0YnI5cEEzM1BpeDFnMmM4SlZJdUFlUlE4U3RmeTBiYlQ4THpHYjF5elZlX2JQVi01UmtOYllHWjlNUDVLNnM3TjM1a2tfbmlJSllZV2dQM3p0UQ?oc=5",
    "license": ""
   },
   {
@@ -80,35 +80,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de Caldas",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "link",
    "url": "https://camaracaldas.mg.gov.br/"
   },
   {
    "name": "Mapa da Cultura / OpenStreetMap",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/Caldas"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-07",
+   "collected": "2026-12-08",
    "license": "pesquisa pública"
   },
   {

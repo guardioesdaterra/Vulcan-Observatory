@@ -5,10 +5,10 @@
  "ibge": 3159209,
  "lat": -22.0289,
  "lon": -46.3311,
- "generated_at": "2026-12-07T06:41:43.702Z",
+ "generated_at": "2026-12-08T20:39:27.092Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "title": "Santa Rita de Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Santa Rita de Caldas é um município brasileiro do estado de Minas Gerais. Sua população recenseada pelo IBGE em 2022 era de 8 460 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "qid": "Q1755160",
    "url": "https://www.wikidata.org/wiki/Q1755160",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "Santa Rita de Caldas - Estrada para Caldas - Serra do São Bento ao Fundo - panoramio.jpg",
@@ -226,20 +226,20 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0289,-46.3311"
   },
   "inat": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "place_id": 22330,
    "place": "Santa Rita de Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=22330&quality_grade=research",
    "species_url": "https://www.inaturalist.org/observations?place_id=22330&quality_grade=research&view=species",
-   "species_total": 29,
-   "observations_total": 31,
+   "species_total": 30,
+   "observations_total": 32,
    "by_group": {
     "Aves": 8,
     "Mammalia": 2,
     "Reptilia": 1,
     "Amphibia": 3,
     "Insecta": 11,
-    "Plantae": 4,
+    "Plantae": 5,
     "Fungi": 0,
     "Arachnida": 1,
     "Actinopterygii": 0
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "name": "Câmara Municipal de Santa Rita de Caldas",
    "site": "https://santaritadecaldas.mg.gov.br/",
    "items": [
@@ -417,7 +417,7 @@
    "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "counts": {
     "agente_cultural": 1,
     "ponto_turistico": 1
@@ -453,7 +453,7 @@
    "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
   },
   "munic": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -540,7 +540,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "links": [
     {
      "status": "official: escuta pública Lei Aldir Blanc",
@@ -582,7 +582,7 @@
    "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "História",
@@ -616,7 +616,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "population": {
     "value": 8460,
     "year": 2022
@@ -638,7 +638,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "A cidade: história e informações do município",
@@ -651,7 +651,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "see": [
     {
      "name": "Gruta Santa Rita",
@@ -686,11 +686,10 @@
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
-   "stale": true
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "visit": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "kind": "mapa",
@@ -725,7 +724,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -734,7 +733,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-07T06:41:43.702Z",
+   "fetched_at": "2026-12-08T20:39:27.092Z",
    "items": [
     {
      "title": "Vídeo: Imagens mostram possível tornado em Santa Rita de Caldas; veja.",
@@ -751,20 +750,27 @@
      "collected": false
     },
     {
-     "title": "Santa Rita de Caldas inicia Ano Jubilar pelos 50 anos da Páscoa do Padre Alderigi.",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSk1tdDhfQWhKNTV4cElQVGhfeUJzdDEwNVFsc2hDaDQ3c0JOTFIwWVViVUg1ZnI5aWtwSzF2NW9vSXhCQjZjbEFOak5kREdEVlAtRkRyekJjYllZQ1V1ajVVcU1CclhqUGp0NXp1VkJjbmNqUjYySXBjY0YteU9MS24zbXFpYTdPMjlNcWRzSmg2Y0ozNnBOOFZOUk5xSFJzLUxYSFVTYTBkSGl1TTBVMU1PUW9Jdl9SdzZFME5XM0w?oc=5",
-     "source": "TV de Andradas",
-     "date": "2026-10-22",
-     "collected": false
-    },
-    {
      "title": "Programação da Festa de Maio 2026 é divulgada em Santa Rita de Caldas",
      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNVGY0RDd3VGRFTEpmd2VZRERQcnFGVnd5TkcxYWFNVk1TSDg2SFRjMEc3cmFXb3Q3NndkYmEwNm1abnUxMVY4b1AwQ1A3d0JBQXJwTFJxdHZCMnlYcGhmYl82dTRJLXpYdVVkOUFNcERiY0ZvY0ZCYWJvVXNVYmxyVHpXUi1PMzg0alBzbnVjaUxCMmE4QjN6dTlSTlQ4S3ZmNDUzZDk5bEYyVV96MENxSWhyYWplT21CS0k3ZEhzYUFaT0cxVkE?oc=5",
      "source": "Portal da Cidade - Andradas / MG",
      "date": "2026-04-10",
      "collected": false
+    },
+    {
+     "title": "Entidades de Santa Rita de Caldas são contempladas com Fundo Social do Sicredi",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQR2NxUm5pR2IxTHpwR0pEaUhWd0g5RXB5aElaT2k4VGt0M3IyZW0xeHV3MWR0YWVZR3VJYnl5eGJySG11LUlZZE5FZUhZbFdRaXR4QmVneGZiVmFkTU5HT3pHZjRMdFhsMjVuTTVha1l1TGxRTUViZE84S3VmTHVHdVlfX2M2WDZQaExqWjZneFdYelhKaTRZWmt5bG43SXY1aURvczhnbmxOeHVQeFFzdDdJNDhidGFHRzkwVGp6a2dGREVGdTNLNldHLXpmSEk3NU5UZzFSclltSTVL?oc=5",
+     "source": "Sicredi",
+     "date": "2025-12-17",
+     "collected": false
     }
    ]
+  },
+  "falls": {
+   "fetched_at": "2026-12-09T00:48:25.478Z",
+   "items": [],
+   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   }
  },
  "status": [
@@ -819,15 +825,18 @@
    "ok": true
   },
   {
+   "id": "spots",
+   "ok": true,
+   "skipped": true
+  },
+  {
    "id": "geopark",
    "ok": true,
    "skipped": true
   },
   {
    "id": "osmplaces",
-   "ok": false,
-   "error": "osmplaces: overpass unavailable",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "visit",
