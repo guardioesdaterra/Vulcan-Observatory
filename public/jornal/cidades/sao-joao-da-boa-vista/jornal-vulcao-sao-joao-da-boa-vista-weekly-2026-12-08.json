@@ -8,7 +8,7 @@
  "start": "2026-12-02",
  "end": "2026-12-08",
  "complete": true,
- "generated_at": "2026-12-08T11:44:13.840Z",
+ "generated_at": "2026-12-08T16:39:48.954Z",
  "data_as_of": "2026-12-07",
  "featured": null,
  "items": [
@@ -39,38 +39,6 @@
   {
    "section": "camara",
    "date": "2026-11-27",
-   "title": "Oficio do Executivo nº 458 de 2026",
-   "source": "Câmara Municipal de São João da Boa Vista",
-   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29702",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-11-27",
-   "title": "Oficio do Executivo nº 459 de 2026",
-   "source": "Câmara Municipal de São João da Boa Vista",
-   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29703",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-11-27",
-   "title": "Oficio do Executivo nº 457 de 2026",
-   "source": "Câmara Municipal de São João da Boa Vista",
-   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29701",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-11-27",
-   "title": "Requerimento nº 397 de 2026",
-   "source": "Câmara Municipal de São João da Boa Vista",
-   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29738",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-11-27",
    "title": "Requerimento nº 394 de 2026",
    "source": "Câmara Municipal de São João da Boa Vista",
    "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29735",
@@ -87,9 +55,17 @@
   {
    "section": "camara",
    "date": "2026-11-27",
-   "title": "Ofício do Expediente nº 167 de 2026",
+   "title": "Oficio do Executivo nº 459 de 2026",
    "source": "Câmara Municipal de São João da Boa Vista",
-   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29740",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29703",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-11-27",
+   "title": "Oficio do Executivo nº 458 de 2026",
+   "source": "Câmara Municipal de São João da Boa Vista",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29702",
    "license": ""
   },
   {
@@ -103,9 +79,33 @@
   {
    "section": "camara",
    "date": "2026-11-27",
-   "title": "Requerimento nº 395 de 2026",
+   "title": "Requerimento nº 397 de 2026",
    "source": "Câmara Municipal de São João da Boa Vista",
-   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29736",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29738",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-11-27",
+   "title": "Ofício do Expediente nº 167 de 2026",
+   "source": "Câmara Municipal de São João da Boa Vista",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29740",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-11-27",
+   "title": "Indicação nº 307 de 2026",
+   "source": "Câmara Municipal de São João da Boa Vista",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29715",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-11-27",
+   "title": "Oficio do Executivo nº 457 de 2026",
+   "source": "Câmara Municipal de São João da Boa Vista",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29701",
    "license": ""
   },
   {
@@ -119,17 +119,17 @@
   {
    "section": "camara",
    "date": "2026-11-27",
-   "title": "Oficio do Executivo nº 456 de 2026",
+   "title": "Requerimento nº 395 de 2026",
    "source": "Câmara Municipal de São João da Boa Vista",
-   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29700",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29736",
    "license": ""
   },
   {
    "section": "camara",
    "date": "2026-11-27",
-   "title": "Indicação nº 307 de 2026",
+   "title": "Oficio do Executivo nº 456 de 2026",
    "source": "Câmara Municipal de São João da Boa Vista",
-   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29715",
+   "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29700",
    "license": ""
   },
   {
