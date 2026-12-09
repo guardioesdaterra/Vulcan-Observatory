@@ -1,5 +1,5 @@
 <template>
-  <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact, tight }" ref="hdr">
+  <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact, tight, 'ls-glass': lightGlass }" ref="hdr">
     <div class="vh-bar">
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
         <svg class="vh-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20.5h14" /><path d="M7 20.5 10.2 7.8" /><path d="M17 20.5 13.8 7.8" /><path d="M10.2 7.8c.8.7 2.8.7 3.6 0" /><ellipse class="lava" cx="12" cy="8.15" rx="1.05" ry="0.42" /><path stroke-width="0.9" d="M12 5.9c-.6-1.1-.3-2.4.3-3.2" /></svg>
@@ -69,6 +69,8 @@
 </template>
 
 <script setup lang="ts">
+const siteCfg = useSiteConfig()
+const lightGlass = computed(() => siteCfg.value.header?.light_style === 'glass')
 const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/sobre', l: 'Sobre' }]
 // Índice de ferramentas no menu: todas as páginas-ferramenta alcançáveis do burger.
 const TOOLS = [{ to: '/isso-me-afeta', l: 'Isso me afeta?' }, { to: '/agua-em-numeros', l: 'Água em números' }, { to: '/quem-bebe', l: 'Quem bebe?' }, { to: '/boatos', l: 'Boatos e fatos' }, { to: '/oportunidades', l: 'Oportunidades' }, { to: '/perguntas', l: 'Perguntas' }]
@@ -164,10 +166,10 @@ onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { 
 .vh.hide:not(.open) { transform:translateY(calc(-100% - 16px)); opacity:0 }
 .vh.hero { --vh-ink:#fff; --vh-bg:rgba(12,10,8,.34); --vh-br:rgba(255,255,255,.24); --vh-sh:0 8px 30px rgba(0,0,0,.28) }
 /* Light mode: frosted paper pill over the hero instead of the dark glass bar */
-html.light .vh.hero { --vh-ink:#171021; --vh-bg:rgba(255,250,252,.82); --vh-br:rgba(21,16,27,.14); --vh-sh:0 10px 30px rgba(40,20,60,.14) }
-html.light .vh.hero .vh-nav a[aria-current=page] { color:var(--acc-t); background:color-mix(in srgb, var(--acc) 14%, transparent) }
-html.light .vh.hero .vh-lang { background:rgba(21,16,27,.07) }
-html.light .vh.hero .vh-more { border-color:rgba(21,16,27,.28) }
+html.light .vh.hero:not(.ls-glass) { --vh-ink:#171021; --vh-bg:rgba(255,250,252,.82); --vh-br:rgba(21,16,27,.14); --vh-sh:0 10px 30px rgba(40,20,60,.14) }
+html.light .vh.hero:not(.ls-glass) .vh-nav a[aria-current=page] { color:var(--acc-t); background:color-mix(in srgb, var(--acc) 14%, transparent) }
+html.light .vh.hero:not(.ls-glass) .vh-lang { background:rgba(21,16,27,.07) }
+html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(21,16,27,.28) }
 .vh-bar { max-width:1440px; margin-inline:auto; height:56px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; padding:0 8px 0 18px; border-radius:99px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s, box-shadow .35s, color .35s }
 .vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
 .vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }

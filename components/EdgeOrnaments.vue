@@ -1,15 +1,15 @@
 <template>
-  <div v-if="show" class="orn" aria-hidden="true">
+  <div v-if="show" class="orn" :class="{ nowolf: !wolfOn, nosway: !swayOn, noclouds: !cloudsOn }" :style="wolfStyle" aria-hidden="true">
     <i class="orn-cloud oc1" :style="nuvem" />
     <i class="orn-cloud oc2" :style="cloud2Style" />
     <i class="orn-cloud oc3" :style="nuvem" />
-    <i class="orn-peg casc a" :style="casc1" />
-    <i class="orn-peg grove a" :style="grove2" />
-    <i class="orn-peg casc b" :style="casc2" />
-    <i class="orn-peg grove b" :style="grove1" />
-    <i class="orn-peg ipe" :style="ipeS" />
-    <i class="orn-peg lobo" :style="loboS" />
-    <i class="orn-peg serra" :style="serraS" />
+    <i v-if="sp.casc_a" class="orn-peg casc a" :style="casc1" />
+    <i v-if="sp.grove_a" class="orn-peg grove a" :style="grove2" />
+    <i v-if="sp.casc_b" class="orn-peg casc b" :style="casc2" />
+    <i v-if="sp.grove_b" class="orn-peg grove b" :style="grove1" />
+    <i v-if="sp.ipe" class="orn-peg ipe" :style="ipeS" />
+    <i v-if="wolfOn" class="orn-peg lobo" :style="loboS" />
+    <i v-if="sp.serra" class="orn-peg serra" :style="serraS" />
   </div>
 </template>
 
@@ -20,7 +20,14 @@
 // da tela de tempos em tempos. Só transform/opacity, pointer-events none, fora do
 // mapa, reduzido no mobile.
 const route = useRoute()
-const show = computed(() => !route.path.startsWith('/mapa'))
+const site = useSiteConfig()
+const oc = computed(() => site.value.ornaments || {})
+const show = computed(() => !route.path.startsWith('/mapa') && oc.value.enabled !== false)
+const sp = computed(() => ({ casc_a: true, casc_b: true, grove_a: true, grove_b: true, ipe: true, serra: true, ...(oc.value.sprites || {}) }))
+const wolfOn = computed(() => oc.value.wolf?.on !== false)
+const swayOn = computed(() => oc.value.sway?.on !== false)
+const cloudsOn = computed(() => oc.value.clouds?.on !== false)
+const wolfStyle = computed(() => (oc.value.wolf?.speed_s ? { '--wolf-s': oc.value.wolf.speed_s + 's' } : {}))
 const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
 const px = 'image-rendering:pixelated;'
 const u = (n: string) => `background-image:url(${base}/ornaments/user/${n}.svg);${px}`
@@ -52,7 +59,7 @@ const serraS = u('serra')
 /* flor de ipê: pequena, ao pé da araucária, lendo como flor do bosque */
 .orn-peg.ipe { right:0; top:calc(15% + 56px); width:28px; height:28px }
 /* lobo-guará: atravessa a base da tela a cada minuto, em transform puro */
-.orn-peg.lobo { left:0; top:auto; bottom:10px; width:56px; height:52px; transform:translateX(-20vw); animation:loboRun 64s linear infinite }
+.orn-peg.lobo { left:0; top:auto; bottom:10px; width:56px; height:52px; transform:translateX(-20vw); animation:loboRun var(--wolf-s,64s) linear infinite }
 @keyframes loboRun {
   0% { transform:translate(-20vw,0) }
   24% { transform:translate(18vw,-4px) }
@@ -61,6 +68,8 @@ const serraS = u('serra')
   100% { transform:translate(120vw,0) }
 }
 /* bosques: balanço quase imperceptível, como vento */
+.orn.nosway .orn-peg.grove { animation:none }
+.orn.noclouds .orn-cloud { display:none }
 .orn-peg.grove { transform-origin:50% 100%; animation:groveSway 8s ease-in-out infinite alternate }
 .orn-peg.grove.b { animation-duration:10.5s; animation-delay:-4s }
 @keyframes groveSway { from { transform:rotate(-1.1deg) } to { transform:rotate(1.1deg) } }

@@ -3,7 +3,7 @@
     <section v-for="b in blocks" :key="b.key" class="cpn-b">
       <header class="cpn-h">
         <p class="mono cpn-k">{{ t('Acervo') }} · {{ b.items.length }}</p>
-        <h3 class="display cpn-t">{{ t(b.title) }}</h3>
+        <h3 class="display cpn-t">{{ (b as any).rawTitle ? b.title : t(b.title) }}</h3>
         <div v-if="b.withImg.length" class="cpn-nav">
           <button type="button" class="cpn-btn" :aria-label="t('Anterior')" @click="slide(b.key, -1)">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" /></svg>
@@ -57,12 +57,28 @@ const DEFS: { key: string; title: string; more?: string }[] = [
   { key: 'coletivos', title: 'Coletivos e pessoas', more: '#diretorio' },
 ]
 const SLIDER_MAX = 12, GRID_MAX = 8
-const blocks = computed<(BlockDef & { withImg: Item[]; rest: Item[]; more?: string })[]>(() =>
-  DEFS.map((d) => {
-    const items = data.value.blocks[d.key] || []
-    return { ...d, items, withImg: items.filter((i) => i.img).slice(0, SLIDER_MAX), rest: items.filter((i) => !i.img).slice(0, GRID_MAX) }
-  }).filter((b) => b.items.length)
-)
+// Admin overrides (ui:culture-panel): block order/visibility/titles, per-item hide/order/photo/credit/description/link, and added items.
+const site = useSiteConfig()
+const { locale } = useLocale()
+const blocks = computed<(BlockDef & { withImg: Item[]; rest: Item[]; more?: string })[]>(() => {
+  const ov = new Map((site.value['culture-panel']?.blocks || []).map((b) => [b.key, b]))
+  const out = DEFS.map((d, di) => {
+    const o = ov.get(d.key)
+    const per = new Map((o?.items || []).map((x) => [x.name, x]))
+    let items: (Item & { _o: number })[] = (data.value.blocks[d.key] || []).map((i, n) => {
+      const x = per.get(i.name)
+      return { ...i, ...(x?.img ? { img: x.img } : {}), ...(x?.credit != null ? { credit: x.credit || null } : {}), ...(x?.desc ? { desc: x.desc } : {}), ...(x?.href ? { href: x.href } : {}), _h: x?.hidden === true, _o: x?.order ? x.order : n + 1 } as any
+    }).filter((i: any) => !i._h)
+    const extra = (o?.extra || []).map((e, n) => ({ name: e.name, city: e.city || '', desc: e.desc, href: e.href || '#', img: e.img || null, credit: e.credit || null, _o: (per.get(e.name)?.order) || 500 + n })) as any
+    items = [...items, ...extra].filter((i) => !per.get(i.name)?.hidden).sort((a, b) => a._o - b._o)
+    // photos first within the default ranking; an explicit admin order wins
+    const hasOrder = (o?.items || []).some((x) => x.order)
+    if (!hasOrder) items = [...items.filter((i) => i.img), ...items.filter((i) => !i.img)]
+    const title = (locale.value === 'en' ? o?.title_en : o?.title_pt) || d.title
+    return { ...d, title, rawTitle: !!(locale.value === 'en' ? o?.title_en : o?.title_pt), items, hidden: o?.hidden === true, ord: o?.order || di + 1, withImg: items.filter((i) => i.img).slice(0, SLIDER_MAX), rest: items.filter((i) => !i.img).slice(0, GRID_MAX) }
+  }).filter((b) => b.items.length && !b.hidden)
+  return out.sort((a, b) => a.ord - b.ord) as any
+})
 
 const tracks = reactive<Record<string, HTMLElement | null>>({})
 const slide = (key: string, dir: number) => {
