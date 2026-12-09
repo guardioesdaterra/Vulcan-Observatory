@@ -302,3 +302,8 @@ html.dark .cpn-t { border-top-color:var(--hair) }
 .cpn .cpn-ph{ aspect-ratio:4/5; clip-path:polygon(0 0,100% 3%,100% 100%,4% 97%) }
 .cpn .cpn-card b,.cpn .cpn-card h3{ font-size:1.3rem; line-height:1.05 }
 @media (max-width:760px){ .sec h2.display.big{ font-size:clamp(2.4rem,13vw,4rem); text-align:left !important; margin-left:0 !important } .sec:nth-of-type(even) h2.display.big::after{ margin-left:0 } .cpn .cpn-card:nth-child(n){ margin-top:0 } }
+/* header always black, readable in light mode */
+html .vh, html.light .vh, html.light .vh.hero:not(.ls-glass), html .vh.ls-glass, html .vh.hero, html .vh.solid { --vh-ink:#fff !important; --vh-bg:rgba(14,11,9,.94) !important; --vh-br:rgba(255,255,255,.18) !important; --vh-sh:0 8px 28px rgba(0,0,0,.35) !important; --acc-t:#ffb199 }
+html.light .vh .vh-nav a[aria-current=page], html.light .vh.hero:not(.ls-glass) .vh-nav a[aria-current=page] { color:#ffb199 !important; background:rgba(255,75,31,.28) !important }
+html.light .vh .vh-lang, html.light .vh.hero:not(.ls-glass) .vh-lang { background:rgba(255,255,255,.12) !important }
+html.light .vh .vh-more { border-color:rgba(255,255,255,.35) !important }
