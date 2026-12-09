@@ -22,13 +22,18 @@
             <label>Título PT<input v-model="b.title_pt" type="text" maxlength="120" :placeholder="BLOCK_LABEL[b.key]" /></label>
             <label>Título EN<input v-model="b.title_en" type="text" maxlength="120" /></label>
           </div>
+          <div class="ai-grid">
+            <label>Largura do bloco: {{ b.span }} de 6 colunas<input v-model.number="b.span" type="range" min="1" max="6" step="1" /></label>
+            <label>Largura dos cartões: {{ b.card_w ? b.card_w + 'px' : 'padrão' }}<input v-model.number="b.card_w" type="range" min="0" max="480" step="20" /></label>
+          </div>
           <h4 class="mono">Itens do acervo ({{ b.items.length }})</h4>
           <ul class="ai-items">
-            <li v-for="(it, ii) in b.items" :key="it.name + ii" :class="{ off: it.hidden }">
+            <li v-for="(it, ii) in b.items" :key="it.name + ii" :class="{ off: it.hidden, over: dragOver === b.key + ii }" draggable="true" @dragstart="drag = { k: b.key, i: ii }" @dragover.prevent="dragOver = b.key + ii" @dragleave="dragOver = ''" @drop.prevent="dropItem(b, ii)" @dragend="drag = null; dragOver = ''">
               <div class="ai-row">
                 <span class="ai-n">{{ it.name }}</span>
                 <button type="button" class="ai-b" :disabled="ii === 0" @click="move(b.items, ii, -1)">Subir</button>
                 <button type="button" class="ai-b" :disabled="ii === b.items.length - 1" @click="move(b.items, ii, 1)">Descer</button>
+                <label class="ai-sz">Tamanho {{ it.size }}x<input v-model.number="it.size" type="range" min="1" max="3" step="1" /></label>
                 <label class="ai-ck"><input v-model="it.hidden" type="checkbox" /> Ocultar</label>
                 <button type="button" class="ai-b" @click="it._open = !it._open">{{ it._open ? 'Fechar' : 'Editar' }}</button>
               </div>
@@ -105,6 +110,8 @@ const orn = reactive<any>({ enabled: true, wolf: { on: true, speed_s: 64 }, sway
 const hd = reactive<any>({ light_style: 'paper' })
 let built: Record<string, any[]> = {}
 
+const drag = ref<{ k: string; i: number } | null>(null), dragOver = ref('')
+const dropItem = (b: any, to: number) => { if (!drag.value || drag.value.k !== b.key || drag.value.i === to) return; const [x] = b.items.splice(drag.value.i, 1); b.items.splice(to, 0, x); drag.value = null; dragOver.value = '' }
 const move = (arr: any[], i: number, d: number) => { const j = i + d; if (j < 0 || j >= arr.length) return; const [x] = arr.splice(i, 1); arr.splice(j, 0, x) }
 
 function loadCp(saved: any) {
@@ -114,9 +121,9 @@ function loadCp(saved: any) {
     const o = ov.get(k) || {}
     const per = new Map<string, any>((o.items || []).map((x: any) => [x.name, x]))
     const names = (built[k] || []).map((i: any) => i.name)
-    const items = names.map((n: string, idx: number) => { const x = per.get(n) || {}; return { name: n, hidden: x.hidden === true, img: x.img || '', credit: x.credit || '', desc: x.desc || '', href: x.href || '', _o: x.order || idx + 1, _open: false } })
+    const items = names.map((n: string, idx: number) => { const x = per.get(n) || {}; return { name: n, size: x.size || 1, hidden: x.hidden === true, img: x.img || '', credit: x.credit || '', desc: x.desc || '', href: x.href || '', _o: x.order || idx + 1, _open: false } })
     items.sort((a: any, b: any) => a._o - b._o)
-    return { key: k, hidden: o.hidden === true, title_pt: o.title_pt || '', title_en: o.title_en || '', items, extra: (o.extra || []).map((e: any) => ({ name: e.name, city: e.city || '', desc: e.desc || '', href: e.href || '', img: e.img || '', credit: e.credit || '' })) }
+    return { key: k, span: o.span || 6, card_w: o.card_w || 0, hidden: o.hidden === true, title_pt: o.title_pt || '', title_en: o.title_en || '', items, extra: (o.extra || []).map((e: any) => ({ name: e.name, city: e.city || '', desc: e.desc || '', href: e.href || '', img: e.img || '', credit: e.credit || '' })) }
   })
 }
 const loadOrn = (o: any) => { orn.place = { clouds: o?.place?.clouds || 'bottom', flowers: o?.place?.flowers || 'top' }; orn.size = { peg: o?.size?.peg || 1, casc: o?.size?.casc || 1, casc_bleed: o?.size?.casc_bleed ?? 1, wolf: o?.size?.wolf || 1 }; orn.enabled = o?.enabled !== false; orn.wolf = { on: o?.wolf?.on !== false, speed_s: o?.wolf?.speed_s || 64 }; orn.sway = { on: o?.sway?.on !== false }; orn.clouds = { on: o?.clouds?.on !== false }; orn.sprites = Object.fromEntries(SPRITES.map((s) => [s.k, o?.sprites?.[s.k] !== false])) }
@@ -125,7 +132,7 @@ const apply = (key: string, doc: any) => { if (key === 'culture-panel') loadCp(d
 
 const docFor = (key: string) => {
   if (key === 'culture-panel') return { blocks: cp.blocks.map((b, bi) => {
-    const o: any = { key: b.key, hidden: !!b.hidden, order: bi + 1, items: b.items.map((it: any, ii: number) => { const x: any = { name: it.name, hidden: !!it.hidden, order: ii + 1 }; if (it.img) x.img = it.img; if (it.credit) x.credit = it.credit; if (it.desc) x.desc = it.desc; if (it.href) x.href = it.href; return x }), extra: b.extra.filter((e: any) => e.name.trim()).map((e: any) => ({ ...e, img: e.img || undefined })) }
+    const o: any = { key: b.key, hidden: !!b.hidden, span: b.span || 6, card_w: b.card_w || 0, order: bi + 1, items: b.items.map((it: any, ii: number) => { const x: any = { name: it.name, hidden: !!it.hidden, order: ii + 1, size: it.size || 1 }; if (it.img) x.img = it.img; if (it.credit) x.credit = it.credit; if (it.desc) x.desc = it.desc; if (it.href) x.href = it.href; return x }), extra: b.extra.filter((e: any) => e.name.trim()).map((e: any) => ({ ...e, img: e.img || undefined })) }
     if (b.title_pt) o.title_pt = b.title_pt; if (b.title_en) o.title_en = b.title_en
     return o
   }) }
@@ -176,6 +183,8 @@ onMounted(async () => {
 .ai-b { border: 1px solid var(--hair); background: transparent; color: inherit; padding: 6px 12px; border-radius: 99px; cursor: pointer; font: 500 .78rem var(--sans); align-self: flex-start }
 .ai-b:disabled { opacity: .35; cursor: default }
 .ai-ck { display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem }
+.ai-items li.over { box-shadow: inset 0 2px 0 var(--acc) }
+.ai-sz { display:inline-flex; gap:6px; align-items:center; font-size:.72rem }
 .ai-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px }
 .ai-items li { border-top: 1px solid var(--hair); padding: .5rem 0 }
 .ai-items li.off .ai-n { opacity: .45; text-decoration: line-through }

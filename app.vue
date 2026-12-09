@@ -11,6 +11,7 @@
     <BgCaptions />
     <ContributeModal />
     <SiteFooter />
+    <PageSections />
   </div>
 </template>
 
