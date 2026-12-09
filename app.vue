@@ -6,6 +6,7 @@
     <SectionsNav />
     <!-- neste branch de teste o dock vira o vulcão do protótipo do usuário -->
     <VolcanoDock />
+    <EdgeOrnaments />
     <SoundToggle />
     <BgCaptions />
     <ContributeModal />
