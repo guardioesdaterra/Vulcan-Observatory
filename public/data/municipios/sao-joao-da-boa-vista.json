@@ -1119,6 +1119,16 @@
    "fetched_at": "2026-12-09T00:46:37.121Z",
    "items": [
     {
+     "name": "Cachoeira do Funíl",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Fun%C3%ADl&query_place_id=ChIJIRbgCQC3yZQRB2grkV-Y_xw",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0386901,
+     "lon": -46.744016099999996,
+     "place_id": "ChIJIRbgCQC3yZQRB2grkV-Y_xw"
+    },
+    {
      "name": "Cachoeira do Mirante",
      "url": "https://www.openstreetmap.org/node/13612966664",
      "source": "OpenStreetMap",
@@ -1126,9 +1136,136 @@
      "lon": -46.765953
     }
    ],
-   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
+  },
+  "gmapsplaces": {
+   "fetched_at": "2026-12-09T08:36:02.042Z",
+   "items": [
+    {
+     "name": "Centro Cultural Patrícia Rehder Galvão (Pagu)",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Centro+Cultural+Patr%C3%ADcia+Rehder+Galv%C3%A3o+%28Pagu%29&query_place_id=ChIJ8fIVTQDLyZQRfIXOyBLpxvI",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9695361,
+     "lon": -46.797073399999995,
+     "place_id": "ChIJ8fIVTQDLyZQRfIXOyBLpxvI"
+    },
+    {
+     "name": "Espaço Cultural Fernando Arrigucci",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Cultural+Fernando+Arrigucci&query_place_id=ChIJKxoMGGLLyZQRN--VHR5y7ww",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9650862,
+     "lon": -46.8005904,
+     "place_id": "ChIJKxoMGGLLyZQRN--VHR5y7ww"
+    },
+    {
+     "name": "Espaço Cultural Luiz Gama",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Cultural+Luiz+Gama&query_place_id=ChIJHUb1ZXrLyZQRd0tj8GzxgG8",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9702439,
+     "lon": -46.7932103,
+     "place_id": "ChIJHUb1ZXrLyZQRd0tj8GzxgG8"
+    },
+    {
+     "name": "Estação Socorro",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Esta%C3%A7%C3%A3o+Socorro&query_place_id=ChIJEf0asGbLyZQRvdTVvpoEGHw",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.969692,
+     "lon": -46.801750899999995,
+     "place_id": "ChIJEf0asGbLyZQRvdTVvpoEGHw"
+    },
+    {
+     "name": "Mirante Recanto do Jaguari",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+Recanto+do+Jaguari&query_place_id=ChIJZ09GS-zNyZQRGDtc1gwU27c",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.966525999999998,
+     "lon": -46.810376,
+     "place_id": "ChIJZ09GS-zNyZQRGDtc1gwU27c"
+    },
+    {
+     "name": "Mirante Vista da Serra",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+Vista+da+Serra&query_place_id=ChIJ-6QJNVnMyZQRcGMsprBvO5Y",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.934236,
+     "lon": -46.7830229,
+     "place_id": "ChIJ-6QJNVnMyZQRcGMsprBvO5Y"
+    },
+    {
+     "name": "Parque da Cachoeira",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Parque+da+Cachoeira&query_place_id=ChIJl5tVMKrLyZQRSbDqFVSiBj8",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9632835,
+     "lon": -46.7847073,
+     "place_id": "ChIJl5tVMKrLyZQRSbDqFVSiBj8"
+    },
+    {
+     "name": "Parque Municipal Joaquim Augusto Azevedo Costa e Mello",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Parque+Municipal+Joaquim+Augusto+Azevedo+Costa+e+Mello&query_place_id=ChIJ2_GEQk_KyZQRPxmjryx9les",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0019667,
+     "lon": -46.7732191,
+     "place_id": "ChIJ2_GEQk_KyZQRPxmjryx9les"
+    },
+    {
+     "name": "Pedra Balão",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pedra+Bal%C3%A3o&query_place_id=ChIJJzNochPMyZQRjgbPwjOvG3Q",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9390699,
+     "lon": -46.765426999999995,
+     "place_id": "ChIJJzNochPMyZQRjgbPwjOvG3Q"
+    },
+    {
+     "name": "Serra da Paulista",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Serra+da+Paulista&query_place_id=ChIJLdBKRpjNyZQRRu_Mps44SFg",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9481477,
+     "lon": -46.786457299999995,
+     "place_id": "ChIJLdBKRpjNyZQRRu_Mps44SFg"
+    },
+    {
+     "name": "Serras Vulcânicas",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Serras+Vulc%C3%A2nicas&query_place_id=ChIJC0BNkuXLyZQRuuWOnD-L_B0",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.969060799999998,
+     "lon": -46.8001461,
+     "place_id": "ChIJC0BNkuXLyZQRuuWOnD-L_B0"
+    },
+    {
+     "name": "Vista dos Bois",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Vista+Dos+Bois&query_place_id=ChIJnTBd1kvLyZQR47KNEUCuQ6E",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9619657,
+     "lon": -46.7825415,
+     "place_id": "ChIJnTBd1kvLyZQR47KNEUCuQ6E"
+    }
+   ],
+   "source": "Google Maps",
+   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   }
  },
  "status": [

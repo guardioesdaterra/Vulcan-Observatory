@@ -8,7 +8,7 @@ Plataforma aberta do Planalto Alcalino: Caldas, Poços de Caldas, Águas da Prat
 - O site anterior continua em `/legacy/`.
 
 ## Regras de coleta
-Só fontes públicas e permitidas. Sem Facebook, Instagram ou Google Maps. Sem texto integral de notícias. Sem telefone ou e-mail pessoal. Falha de uma fonte não derruba as outras.
+Só fontes públicas e permitidas. Sem texto integral de notícias. Sem telefone ou e-mail pessoal. Falha de uma fonte não derruba as outras.
 
 ## Desenvolvimento
     pnpm install

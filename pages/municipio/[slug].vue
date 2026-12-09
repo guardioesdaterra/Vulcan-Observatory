@@ -209,6 +209,20 @@
           <p class="mono mp-src">{{ t('Fonte') }}: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a :href="B.osmplaces.license_url" target="_blank" rel="noopener">{{ B.osmplaces.license }}</a> · {{ t('dados colaborativos, podem estar incompletos') }} · {{ t('coletado em') }} {{ d(B.osmplaces.fetched_at) }}</p>
           <ContributeBtn kind="agente_cultural" :city="cityKey" :note="'Atração ou hospedagem em ' + doc.name" :text="t('Contribuir')" sm />
         </template>
+        <template v-if="B.falls?.items?.length">
+          <h3 class="display mp-h3">{{ t('Cachoeiras') }}</h3>
+          <VoGlassList :n="6">
+            <li v-for="i in B.falls.items" :key="i.url"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.source }} · {{ t('coletado em') }} {{ d(i.collected_at || B.falls.fetched_at) }}</span></li>
+          </VoGlassList>
+          <p class="mono mp-src">{{ t('Fonte') }}: OpenStreetMap (ODbL), Google Maps · {{ t('dados colaborativos, podem estar incompletos') }}</p>
+        </template>
+        <template v-if="B.gmapsplaces?.items?.length">
+          <h3 class="display mp-h3">{{ t('Mais lugares no Google Maps') }}</h3>
+          <VoGlassList :n="6">
+            <li v-for="i in B.gmapsplaces.items" :key="i.place_id"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }} · Google Maps · {{ t('coletado em') }} {{ d(i.collected_at || B.gmapsplaces.fetched_at) }}</span></li>
+          </VoGlassList>
+          <p class="mono mp-src">{{ t('Fonte') }}: Google Maps · {{ t('só nome, categoria, coordenada e link') }} · {{ t('o que já está no OpenStreetMap não se repete') }}</p>
+        </template>
         <template v-if="B.visit?.items?.length">
           <h3 class="display mp-h3">{{ t('Visitar e hospedar') }}</h3>
           <p class="mp-lede">{{ t('Atalhos para a fonte original. Não copiamos fotos, textos ou avaliações de sites comerciais.') }}</p>

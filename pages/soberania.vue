@@ -31,7 +31,7 @@
       <p class="mono sob-n"><b>04</b><i /><span>{{ t('Como trabalhamos') }}</span></p>
       <h2 id="sob-how" class="display">{{ t('Regras que o site já cumpre') }}</h2>
       <ul class="sob-l">
-        <li>{{ t('Só fontes públicas e permitidas. Não coletamos Facebook, Instagram nem Google Maps.') }}</li>
+        <li>{{ t('Só fontes públicas e permitidas.') }}</li>
         <li>{{ t('Cada item mostra a fonte, a licença quando existe e a data da coleta.') }}</li>
         <li>{{ t('Dados de pessoas físicas só quando publicados por fonte pública e sem contatos pessoais.') }}</li>
       </ul>

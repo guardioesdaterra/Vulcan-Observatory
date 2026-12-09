@@ -2960,11 +2960,41 @@
      "lon": -46.5431792
     },
     {
+     "name": "Cachoeira da Andorinha",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Andorinha&query_place_id=ChIJ802AehfZyZQR6aqLxv4xhf4",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.6994823,
+     "lon": -46.6079739,
+     "place_id": "ChIJ802AehfZyZQR6aqLxv4xhf4"
+    },
+    {
      "name": "Cachoeira da Cascata das Antas",
      "url": "https://www.openstreetmap.org/node/7678270025",
      "source": "OpenStreetMap",
      "lat": -21.76551,
      "lon": -46.606708
+    },
+    {
+     "name": "Cachoeira do Campo da Mogiana",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Campo+da+Mogiana&query_place_id=ChIJfUIvairdyZQRxYg8traoVMQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.793841399999998,
+     "lon": -46.581883,
+     "place_id": "ChIJfUIvairdyZQRxYg8traoVMQ"
+    },
+    {
+     "name": "Cachoeira do Canão",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Can%C3%A3o&query_place_id=ChIJzY9VmxXpyZQRYGMv_yJs7Yk",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.81606,
+     "lon": -46.514452999999996,
+     "place_id": "ChIJzY9VmxXpyZQRYGMv_yJs7Yk"
     },
     {
      "name": "cachoeira do conjunto",
@@ -2979,6 +3009,36 @@
      "source": "OpenStreetMap",
      "lat": -21.775975,
      "lon": -46.612235
+    },
+    {
+     "name": "Cachoeira Rio Lambari",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Rio+Lambari&query_place_id=ChIJmfmKEADdyZQRntRI4EF2uP8",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7949841,
+     "lon": -46.561479399999996,
+     "place_id": "ChIJmfmKEADdyZQRntRI4EF2uP8"
+    },
+    {
+     "name": "Cachoeira Sete Quedas",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Sete+Quedas&query_place_id=ChIJxw43vzLByZQRDv0gzYVMLZ8",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.889695,
+     "lon": -46.548173999999996,
+     "place_id": "ChIJxw43vzLByZQRDv0gzYVMLZ8"
+    },
+    {
+     "name": "Cascata da Luz",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cascata+da+Luz&query_place_id=ChIJl2uq_4rbyZQRJFgc5qcf0Rc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7660868,
+     "lon": -46.5956019,
+     "place_id": "ChIJl2uq_4rbyZQRJFgc5qcf0Rc"
     },
     {
      "name": "Complexo Turistico da Cascata das Antas",
@@ -3002,9 +3062,236 @@
      "lon": -46.612358
     }
    ],
-   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
+  },
+  "gmapsplaces": {
+   "fetched_at": "2026-12-09T08:36:02.042Z",
+   "items": [
+    {
+     "name": "Arte Ziriguidum",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Arte+Ziriguidum&query_place_id=ChIJoaIoH-TcyZQRQeaG1cMMQyY",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7854389,
+     "lon": -46.5606588,
+     "place_id": "ChIJoaIoH-TcyZQRQeaG1cMMQyY"
+    },
+    {
+     "name": "Biblioteca Municipal Centenário",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Biblioteca+Municipal+Centen%C3%A1rio&query_place_id=ChIJP9LFfO3cyZQRT7oe4o2WcjI",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7856462,
+     "lon": -46.5722326,
+     "place_id": "ChIJP9LFfO3cyZQRT7oe4o2WcjI"
+    },
+    {
+     "name": "Casa Nós",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Casa+N%C3%B3s&query_place_id=ChIJRYIvpWXdyZQROqU5XsvlC7s",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.793807899999997,
+     "lon": -46.559507499999995,
+     "place_id": "ChIJRYIvpWXdyZQROqU5XsvlC7s"
+    },
+    {
+     "name": "Centro Cultural Candeias",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Centro+Cultural+Candeias&query_place_id=ChIJUdH9LQPdyZQRe8t9G8zOZ_M",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7752134,
+     "lon": -46.5846936,
+     "place_id": "ChIJUdH9LQPdyZQRe8t9G8zOZ_M"
+    },
+    {
+     "name": "Fontanário Cambará",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Fontan%C3%A1rio+Cambar%C3%A1&query_place_id=ChIJK5l9suLcyZQRaFNGB30CklQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7796254,
+     "lon": -46.5554044,
+     "place_id": "ChIJK5l9suLcyZQRaFNGB30CklQ"
+    },
+    {
+     "name": "Mirante da zona sul",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+da+zona+sul&query_place_id=ChIJacUGZwDDyZQRe03NRJxuCTE",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.834456499999998,
+     "lon": -46.563176999999996,
+     "place_id": "ChIJacUGZwDDyZQRe03NRJxuCTE"
+    },
+    {
+     "name": "Mirante das Torres",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=MIRANTE+das+TORRES&query_place_id=ChIJ6cRdyxvDyZQR-6J8qRMft4Y",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8190246,
+     "lon": -46.5674115,
+     "place_id": "ChIJ6cRdyxvDyZQR-6J8qRMft4Y"
+    },
+    {
+     "name": "Mirante N. Srª. da Estrada",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+N.+Sr%C2%AA.+da+Estrada&query_place_id=ChIJY9SFaADpyZQRvHTsUsuUwjg",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8016248,
+     "lon": -46.4508035,
+     "place_id": "ChIJY9SFaADpyZQRvHTsUsuUwjg"
+    },
+    {
+     "name": "Mirante Santa Rita",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+Santa+Rita&query_place_id=ChIJfeOtK07dyZQRsie7DiAe1uU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.790500599999998,
+     "lon": -46.5566891,
+     "place_id": "ChIJfeOtK07dyZQRsie7DiAe1uU"
+    },
+    {
+     "name": "Mirante São José",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+S%C3%A3o+Jos%C3%A9&query_place_id=ChIJf9-WVADdyZQRHEUA4961df8",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.806969499999997,
+     "lon": -46.568444899999996,
+     "place_id": "ChIJf9-WVADdyZQRHEUA4961df8"
+    },
+    {
+     "name": "Parque Ambiental Alcoa Poços (cepa)",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Parque+Ambiental+Alcoa+Po%C3%A7os+%28cepa%29&query_place_id=ChIJ-SDvY_3nyZQRx806_SpxIe8",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7921057,
+     "lon": -46.5081863,
+     "place_id": "ChIJ-SDvY_3nyZQRx806_SpxIe8"
+    },
+    {
+     "name": "Parque Ecologico Municipal",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Parque+Ecologico+Municipal&query_place_id=ChIJzQwyXxDDyZQR4Vf-ntJ46DY",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.837663799999998,
+     "lon": -46.5668298,
+     "place_id": "ChIJzQwyXxDDyZQR4Vf-ntJ46DY"
+    },
+    {
+     "name": "Parque José Affonso Junqueira",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Parque+Jos%C3%A9+Affonso+Junqueira&query_place_id=ChIJabnQyO3cyZQRnfqDTPK6piU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7862992,
+     "lon": -46.5695311,
+     "place_id": "ChIJabnQyO3cyZQRnfqDTPK6piU"
+    },
+    {
+     "name": "Parque Municipal Antônio Molinari",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Parque+Municipal+Ant%C3%B4nio+Molinari&query_place_id=ChIJVS9D9YPcyZQRnBEMihvnfaU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7867535,
+     "lon": -46.589027099999996,
+     "place_id": "ChIJVS9D9YPcyZQRnBEMihvnfaU"
+    },
+    {
+     "name": "Pedra Dedo de Deus",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pedra+Dedo+de+Deus&query_place_id=ChIJWWfJ003cyZQR9ga50_r47wY",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.759341,
+     "lon": -46.559171199999994,
+     "place_id": "ChIJWWfJ003cyZQR9ga50_r47wY"
+    },
+    {
+     "name": "Praça Pedro Sanches",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Pedro+Sanches&query_place_id=ChIJffI_kd_dyZQRnEVBJzLLYM8",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7864403,
+     "lon": -46.567761999999995,
+     "place_id": "ChIJffI_kd_dyZQRnEVBJzLLYM8"
+    },
+    {
+     "name": "Serra de São Domingos",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Serra+de+S%C3%A3o+Domingos&query_place_id=ChIJlT6czi7DyZQRQgPgcMoCNVA",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.772354,
+     "lon": -46.568951999999996,
+     "place_id": "ChIJlT6czi7DyZQRQgPgcMoCNVA"
+    },
+    {
+     "name": "Teatro Sesi",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Teatro+SESI&query_place_id=ChIJaUPtcwDdyZQRiPLurJItSX8",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7853787,
+     "lon": -46.5619303,
+     "place_id": "ChIJaUPtcwDdyZQRiPLurJItSX8"
+    },
+    {
+     "name": "Teatro Sete de Setembro",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Teatro+Sete+de+Setembro&query_place_id=ChIJcfG1BwDDyZQR5_N_Wo5wOzQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8331779,
+     "lon": -46.5717521,
+     "place_id": "ChIJcfG1BwDDyZQR5_N_Wo5wOzQ"
+    },
+    {
+     "name": "Teleférico",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Telef%C3%A9rico+Po%C3%A7os+de+Caldas&query_place_id=ChIJz0kEwu3cyZQRkw1_9YEzkd0",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.785150299999998,
+     "lon": -46.570040999999996,
+     "place_id": "ChIJz0kEwu3cyZQRkw1_9YEzkd0"
+    },
+    {
+     "name": "Vila Encantare",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Vila+Encantare&query_place_id=ChIJN2NEYXndyZQReQzAW35Yr8w",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.7881125,
+     "lon": -46.563426899999996,
+     "place_id": "ChIJN2NEYXndyZQReQzAW35Yr8w"
+    },
+    {
+     "name": "Xadrez Gigante",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Xadrez+Gigante&query_place_id=ChIJ1-t2qe3cyZQRoYlDCPDorlI",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.786541099999997,
+     "lon": -46.5714845,
+     "place_id": "ChIJ1-t2qe3cyZQRoYlDCPDorlI"
+    }
+   ],
+   "source": "Google Maps",
+   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   }
  },
  "status": [

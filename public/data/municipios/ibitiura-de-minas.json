@@ -649,10 +649,78 @@
   },
   "falls": {
    "fetched_at": "2026-12-09T00:53:15.280Z",
-   "items": [],
-   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "items": [
+    {
+     "name": "Cachoeira das andorinhas",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+das+andorinhas&query_place_id=ChIJgx9wBgCRyZQRiWncTcu7-g0",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0402566,
+     "lon": -46.426902299999995,
+     "place_id": "ChIJgx9wBgCRyZQRiWncTcu7-g0"
+    },
+    {
+     "name": "Cachoeira do paredão",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+pared%C3%A3o&query_place_id=ChIJOwFgjBKRyZQRL3EhZBbmhhc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.035621799999998,
+     "lon": -46.4255146,
+     "place_id": "ChIJOwFgjBKRyZQRL3EhZBbmhhc"
+    }
+   ],
+   "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
+  },
+  "gmapsplaces": {
+   "fetched_at": "2026-12-09T08:36:02.042Z",
+   "items": [
+    {
+     "name": "Cachoeirinha Andorinhas",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeirinha+Andorinhas&query_place_id=ChIJYZVtvD-RyZQRnXnzBjndnNI",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0432807,
+     "lon": -46.4290016,
+     "place_id": "ChIJYZVtvD-RyZQRnXnzBjndnNI"
+    },
+    {
+     "name": "Complexo da Andorinha",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Complexo+da+Andorinha&query_place_id=ChIJE3ItGZKRyZQROdLGcHu4wM4",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0402387,
+     "lon": -46.4268667,
+     "place_id": "ChIJE3ItGZKRyZQROdLGcHu4wM4"
+    },
+    {
+     "name": "Mirante das Araucárias",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+das+Arauc%C3%A1rias&query_place_id=ChIJYU5QCwCZyZQR7rZIa3Ap1J0",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.085393,
+     "lon": -46.471242,
+     "place_id": "ChIJYU5QCwCZyZQR7rZIa3Ap1J0"
+    },
+    {
+     "name": "Três Pedras",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Tr%C3%AAs+Pedras&query_place_id=ChIJuREGWMabyZQRFcp1VW_1Bnc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0858319,
+     "lon": -46.3916001,
+     "place_id": "ChIJuREGWMabyZQRFcp1VW_1Bnc"
+    }
+   ],
+   "source": "Google Maps",
+   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   }
  },
  "status": [
