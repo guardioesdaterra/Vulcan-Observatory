@@ -87,7 +87,7 @@ const props = withDefaults(defineProps<DriftWallProps>(), {
   fade: 0.6,
   dim: 0.55,
   grayscale: false,
-  overlayColor: '#060010',
+  overlayColor: '#050505',
   className: ''
 });
 
