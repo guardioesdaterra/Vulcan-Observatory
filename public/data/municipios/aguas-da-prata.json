@@ -552,7 +552,7 @@
     }
    ],
    "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
-   "note": "Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas)."
+   "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
    "fetched_at": "2026-12-08T20:39:27.092Z",

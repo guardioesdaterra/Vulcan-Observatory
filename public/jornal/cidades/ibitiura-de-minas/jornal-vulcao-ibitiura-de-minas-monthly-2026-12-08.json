@@ -8,7 +8,7 @@
  "start": "2026-12-01",
  "end": "2026-12-08",
  "complete": false,
- "generated_at": "2026-12-09T11:09:22.814Z",
+ "generated_at": "2026-12-09T12:44:17.103Z",
  "data_as_of": "2026-12-08",
  "featured": null,
  "items": [
@@ -130,7 +130,7 @@
    "url": "https://camaraibitiurademinas.mg.gov.br/"
   },
   {
-   "name": "Mapa da Cultura / OpenStreetMap",
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
    "collected": "2026-12-08",
    "license": "ODbL"
   },

@@ -150,11 +150,11 @@ async function camara(c) {
   return out
 }
 async function culture(c, ctx) {
-  const rows = ctx.places.filter((p) => (p.city === c.name || (c.alias && p.city === c.alias)) && !isExcluded(p.name, p.url ?? p.sources?.[0]?.url))
+  const rows = ctx.places.filter((p) => (p.city === c.name || (c.alias && p.city === c.alias)) && !isExcluded(p.name, p.url ?? p.sources?.[0]?.url) && !/sem nome/i.test(p.name || '') && String(p.name || '').trim())
   const kinds = {}
   for (const p of rows) kinds[p.kind] = (kinds[p.kind] ?? 0) + 1
   const list = rows.filter((p) => p.kind !== 'ponto_turistico' || true).map((p) => ({ name: p.name, kind: p.kind, subtype: p.tags?.subtype ?? null, url: p.url ?? p.sources?.[0]?.url ?? null, source: p.sources?.[0]?.system ?? null, license: p.sources?.[0]?.license ?? null, verified: !!p.verified, lat: p.lat, lon: p.lon, updated: iso(p.updated_at) }))
-  return { counts: kinds, total: rows.length, items: list, api: `${WORKER}/api/places`, note: 'Dados do banco de lugares do Vulcan (Mapa da Cultura, OpenStreetMap e contribuições aprovadas).' }
+  return { counts: kinds, total: rows.length, items: list, api: `${WORKER}/api/places`, note: 'Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item.' }
 }
 async function munic(c) {
   const out = []
