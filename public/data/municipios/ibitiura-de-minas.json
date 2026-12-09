@@ -646,6 +646,13 @@
      "collected": false
     }
    ]
+  },
+  "falls": {
+   "fetched_at": "2026-12-09T00:53:15.280Z",
+   "items": [],
+   "source": "OpenStreetMap (ODbL) e lugares aprovados no mapa do Vulcan",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   }
  },
  "status": [
