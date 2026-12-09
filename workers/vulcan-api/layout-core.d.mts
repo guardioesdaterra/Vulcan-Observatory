@@ -13,3 +13,4 @@ export function emptyUiDoc(scope: string): any
 export function cleanUiDoc(scope: string, doc: unknown): { doc?: any; error?: string }
 export function cleanScopeDoc(scope: string, doc: unknown): { doc?: any; error?: string }
 export function emptyDocFor(scope: string): any
+export const PAGE_ROUTES: string[]

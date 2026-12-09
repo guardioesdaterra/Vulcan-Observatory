@@ -1,6 +1,6 @@
 // Layout routes. Public: published documents only. Admin (checked by the caller): draft autosave, publish, history, restore, discard.
 // Every write is validated and rebuilt by cleanDoc, audited with the editor's email, and keeps a numbered version.
-import { cleanScopeDoc, emptyDocFor, SCOPE_RE } from './layout-core.mjs';
+import { cleanScopeDoc, emptyDocFor, SCOPE_RE, UI_SCOPES } from './layout-core.mjs';
 
 const esc = (s) => encodeURIComponent(String(s));
 
@@ -110,13 +110,13 @@ export async function publishScope(c, scope, rawDoc, actor, action = 'publish') 
 }
 
 // ---- /api/site-config: the UI agent's contract, stored as ui:<key> scopes of vulcan_layouts (versioned, audited, no deletes).
-const SC_KEYS = ['culture-panel', 'ornaments', 'header'];
+const SC_KEYS = UI_SCOPES.map((s) => s.slice(3));
 export async function siteConfigPublic(c) {
   const { env, json, sbReady, sbJson } = c;
   const h = { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' };
   if (!sbReady(env)) return json({ configs: {} }, 200, { 'cache-control': 'no-store' });
   try {
-    const rows = (await sbJson(env, 'vulcan_layouts?select=scope,published,version&scope=like.ui:*&published=not.is.null&limit=20')) || [];
+    const rows = (await sbJson(env, 'vulcan_layouts?select=scope,published,version&scope=like.ui:*&published=not.is.null&limit=60')) || [];
     const configs = {};
     for (const r of rows) { const k = r.scope.slice(3); if (SC_KEYS.includes(k)) configs[k] = r.published; }
     return json({ configs }, 200, h);
@@ -129,7 +129,7 @@ export async function siteConfigAdmin(c) {
   if (!sbReady(env)) return err(503, 'not_configured');
   const parts = path.replace(/^\/api\/admin\/site-config\/?/, '').split('/').filter(Boolean);
   if (!parts.length && m === 'GET') {
-    const rows = (await sbJson(env, 'vulcan_layouts?select=scope,published,version,published_at,published_by&scope=like.ui:*&limit=20')) || [];
+    const rows = (await sbJson(env, 'vulcan_layouts?select=scope,published,version,published_at,published_by&scope=like.ui:*&limit=60')) || [];
     const configs = {}; for (const r of rows) { const k = r.scope.slice(3); if (SC_KEYS.includes(k)) configs[k] = { doc: r.published, version: r.version, at: r.published_at, by: r.published_by }; }
     return json({ configs });
   }

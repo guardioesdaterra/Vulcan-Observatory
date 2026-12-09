@@ -89,5 +89,18 @@ r = await call('/api/admin/site-config/header/reset', 'POST', {}, cookie); t('re
 r = await call('/api/admin/site-config/header', 'GET', undefined, cookie); t('admin get returns doc', (await r.json()).version === 2);
 t('site-config writes audited', audits.some((a) => a.action === 'layout_publish:ui:header') && audits.some((a) => a.action === 'layout_unpublish:ui:header'));
 t('ui scopes valid for layout admin routes too', (await call('/api/admin/layout/get?scope=ui:header', 'GET', undefined, cookie)).status === 200);
+// sections + culture-panel layout fields
+r = await call('/api/admin/site-config/culture-panel', 'PUT', { blocks: [{ key: 'turismo', span: 9, card_w: 50, items: [{ name: 'A', size: 7 }] }, { key: 'espacos', span: 3, card_w: 0 }] }, cookie); const cl = (await r.json()).doc.blocks;
+t('span and card_w and size clamped', cl[0].span === 6 && cl[0].card_w === 120 && cl[0].items[0].size === 3 && cl[1].span === 3 && cl[1].card_w === 0);
+r = await call('/api/admin/site-config/culture-panel', 'PUT', { blocks: [{ key: 'turismo' }] }, cookie); const cd = (await r.json()).doc.blocks[0]; t('defaults span 6 card_w 0', cd.span === 6 && cd.card_w === 0);
+r = await call('/api/admin/site-config/home-sections', 'PUT', { sections: [{ id: 'hero', order: 1, width: 10, pad: 999, hidden: true, evil: 1 }, { id: 'mapa-home' }] }, cookie); const hs = await r.json();
+t('home-sections clamped', r.status === 200 && hs.doc.sections[0].width === 40 && hs.doc.sections[0].pad === 200 && hs.doc.sections[0].hidden === true && hs.doc.sections[1].width === 100 && !('evil' in hs.doc.sections[0]));
+r = await call('/api/admin/site-config/home-sections', 'PUT', { sections: [{ id: 'Bad Id' }] }, cookie); t('bad_section_id', r.status === 400 && (await r.json()).error === 'bad_section_id');
+r = await call('/api/admin/site-config/home-sections', 'PUT', { sections: [{ id: 'a' }, { id: 'a' }] }, cookie); t('duplicate_section', (await r.json()).error === 'duplicate_section');
+r = await call('/api/admin/site-config/home-sections', 'PUT', { sections: Array.from({ length: 31 }, (_, i) => ({ id: 's' + i })) }, cookie); t('31 sections rejected', r.status === 400);
+r = await call('/api/admin/site-config/page-sections:mapa', 'PUT', { sections: [{ id: 'filtros', order: 2 }] }, cookie); t('page-sections:mapa saved', r.status === 200);
+r = await call('/api/admin/site-config/page-sections:nope', 'PUT', { sections: [] }, cookie); t('unknown route 404', r.status === 404);
+r = await call('/api/admin/site-config/page-sections:sobre/reset', 'POST', {}, cookie); t('page reset ok', r.status === 200);
+const pc2 = (await (await call('/api/site-config')).json()).configs; t('public includes home-sections and page-sections:mapa', !!pc2['home-sections'] && !!pc2['page-sections:mapa']);
 delete env.SUPABASE_SERVICE_KEY; t('public layouts degrade to empty when not configured', Object.keys((await (await call('/api/layouts')).json()).layouts).length === 0);
 console.log(fails ? `${fails} FAILED` : 'ALL PASS'); process.exit(fails ? 1 : 0);
