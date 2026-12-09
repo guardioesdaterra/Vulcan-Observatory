@@ -72,5 +72,22 @@ r = await call(`/api/admin/layout/draft?scope=${SC}`, 'POST', { doc: { els: [{ i
 r = await call(`/api/admin/layout/draft?scope=${SC}`, 'POST', { doc: { els: Array.from({ length: 80 }, (_, i) => ({ id: 'e' + i, type: 'text' })) } }, cookie); t('oversized doc rejected', r.status === 400);
 r = await call(`/api/admin/layout/discard?scope=${SC}`, 'POST', {}, cookie); t('discard draft keeps published', r.status === 200 && layouts.get('hero:slide:agua').draft === null && layouts.get('hero:slide:agua').version === 3);
 t('audit rows carry editor email', audits.length >= 5 && audits.every((a) => a.actor === 'boss@example.org') && audits.some((a) => a.action === 'layout_publish:hero:slide:agua') && audits.some((a) => a.action.startsWith('layout_restore')));
+// site-config (ui:* scopes)
+t('anonymous cannot PUT site-config', (await call('/api/admin/site-config/header', 'PUT', { light_style: 'glass' })).status === 401);
+t('public site-config empty at first', Object.keys((await (await call('/api/site-config')).json()).configs).length === 0);
+r = await call('/api/admin/site-config/header', 'PUT', { light_style: 'neon' }, cookie); t('bad header style rejected', r.status === 400);
+r = await call('/api/admin/site-config/nope', 'PUT', {}, cookie); t('unknown key 404', r.status === 404);
+r = await call('/api/admin/site-config/header', 'PUT', { light_style: 'glass', evil: 1 }, cookie); const hj = await r.json(); t('header saved and published, unknown keys dropped', r.status === 200 && hj.version === 1 && !('evil' in hj.doc));
+r = await call('/api/admin/site-config/culture-panel', 'PUT', { blocks: [{ key: 'turismo', title_pt: 'Turismo', hidden: true, order: 2, items: [{ name: 'Cascata', order: 1, img: 'javascript:x', href: 'https://ex.org', desc: 'd', evil: 1 }, { name: '' }], extra: [{ name: 'Novo', city: 'Caldas', desc: 'x' }] }, { key: 'espacos' }] }, cookie);
+const cj = await r.json(); t('culture-panel saved, empty-name items dropped, bad img dropped', r.status === 200 && cj.doc.blocks.length === 2 && cj.doc.blocks[0].items.length === 1 && cj.doc.blocks[0].items[0].img === '' && cj.doc.blocks[0].hidden === true && cj.doc.blocks[0].extra.length === 1);
+r = await call('/api/admin/site-config/culture-panel', 'PUT', { blocks: [{ key: 'xx' }] }, cookie); t('bad block key rejected', r.status === 400);
+r = await call('/api/admin/site-config/culture-panel', 'PUT', { blocks: [{ key: 'turismo' }, { key: 'turismo' }] }, cookie); t('duplicate block rejected', r.status === 400);
+r = await call('/api/admin/site-config/ornaments', 'PUT', { enabled: false, wolf: { on: true, speed_s: 9999 }, sprites: { ipe: false, zzz: true } }, cookie); const oj = await r.json(); t('ornaments clamped, unknown sprite dropped', oj.doc.wolf.speed_s === 300 && oj.doc.sprites.ipe === false && !('zzz' in oj.doc.sprites) && oj.doc.enabled === false);
+r = await call('/api/admin/site-config/header', 'PUT', { light_style: 'x'.repeat(40000) }, cookie); t('oversized rejected', r.status === 400 || r.status === 413);
+const pc = (await (await call('/api/site-config')).json()); t('public site-config lists the three published keys', Object.keys(pc.configs).sort().join() === 'culture-panel,header,ornaments');
+r = await call('/api/admin/site-config/header/reset', 'POST', {}, cookie); t('reset publishes empty doc as a new version', r.status === 200 && (await r.json()).version === 2 && Object.keys(layouts.get('ui:header').published).length === 0);
+r = await call('/api/admin/site-config/header', 'GET', undefined, cookie); t('admin get returns doc', (await r.json()).version === 2);
+t('site-config writes audited', audits.some((a) => a.action === 'layout_publish:ui:header') && audits.some((a) => a.action === 'layout_unpublish:ui:header'));
+t('ui scopes valid for layout admin routes too', (await call('/api/admin/layout/get?scope=ui:header', 'GET', undefined, cookie)).status === 200);
 delete env.SUPABASE_SERVICE_KEY; t('public layouts degrade to empty when not configured', Object.keys((await (await call('/api/layouts')).json()).layouts).length === 0);
 console.log(fails ? `${fails} FAILED` : 'ALL PASS'); process.exit(fails ? 1 : 0);

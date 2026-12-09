@@ -23,6 +23,7 @@
         <img v-if="e.cover" :src="e.cover" :alt="t('Foto de') + ' ' + e.name" class="card-cover" loading="lazy" @error="hideImg" />
         <div class="card-badges"><span class="badge ok">{{ t(TYPE_LABEL[e.type] ?? e.type) }}</span> <span class="badge">{{ cityLabel(e.city) }}</span></div>
         <h3><NuxtLink v-if="isPlaceId(e.id)" class="dir-page" :to="{ path: '/lugar', query: { id: e.id } }">{{ e.name }}</NuxtLink><template v-else>{{ e.name }}</template></h3>
+        <p v-if="e.description" class="dir-desc">{{ e.description }}</p>
         <NuxtLink v-if="isPlaceId(e.id)" class="dir-open" :to="{ path: '/lugar', query: { id: e.id } }">{{ t('Ver página completa') }}</NuxtLink>
         <ContributeBtn :city="e.city" :kind="e.type === 'noticia' ? 'noticia' : 'agente_cultural'" :note="e.name" :text="t('Sugerir correção')" sm />
         <a v-if="e.url" :href="e.url" target="_blank" rel="noopener" class="dir-open">{{ t('Abrir a matéria') }}</a>
@@ -61,6 +62,7 @@ useHead({ title: 'Explorar · Vulcan Observatory' })
 .card-badges { display: flex; gap: calc(var(--px)*2); flex-wrap: wrap }
 .more { margin-top: calc(var(--px)*10) }
 .dir-empty { color:var(--mut); max-width:60ch; margin:1.5rem 0 }
+.dir-desc { color:var(--mut); margin:.25rem 0 .5rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
 .btn-clear { min-height:44px; padding:0 1rem; border-radius:99px; border:1px solid var(--hair); background:transparent; color:var(--ink); cursor:pointer; font-size:.75rem; letter-spacing:.06em; text-transform:uppercase }
 .btn-clear:hover { border-color:var(--acc) }
 .filters { align-items:center }

@@ -3,7 +3,7 @@
 // Custom HTML/JS is stored as an opaque string and is only ever rendered inside a sandboxed iframe (see components/layout/LayoutStage.vue).
 
 export const LIMITS = { elements: 60, docBytes: 240_000, text: 600, html: 60_000, svg: 60_000, url: 600, name: 60 };
-export const SCOPE_RE = /^(hero:shell|hero:slide:[a-z0-9-]{1,40}|page:[a-z0-9_]{1,24}:[a-zA-Z0-9_-]{1,64})$/;
+export const SCOPE_RE = /^(hero:shell|hero:slide:[a-z0-9-]{1,40}|page:[a-z0-9_]{1,24}:[a-zA-Z0-9_-]{1,64}|ui:(culture-panel|ornaments|header))$/;
 export const TYPES = ['text', 'image', 'svg', 'video', 'gif', 'button', 'shape', 'embed', 'html'];
 export const COLORS = { ink: 1, lava: 1, lava2: 1, dark: 1, paper: 1, mute: 1, none: 1 };
 export const FONTS = { serif: 1, sans: 1, mono: 1, display: 1 };
@@ -93,3 +93,61 @@ export function cleanDoc(doc) {
   const bg = doc.bg && typeof doc.bg === 'object' ? { color: COLORS[doc.bg.color] ? doc.bg.color : 'none', img: safeUrl(doc.bg.img, { allowId: true }), shade: NUM(doc.bg.shade, 0, 1, 0), replace: doc.bg.replace === true, hideCard: doc.bg.hideCard === true } : { color: 'none', img: '', shade: 0, replace: false };
   return { doc: { v: 1, els: out, bg } };
 }
+
+// ---------- ui:* scopes: editable overrides of built-in UI (site-config keys culture-panel, ornaments, header) ----------
+// Small settings documents rebuilt from an allow-list. An empty document means "no overrides, use the built-in defaults".
+export const UI_SCOPES = ['ui:culture-panel', 'ui:ornaments', 'ui:header'];
+export const isUiScope = (scope) => typeof scope === 'string' && scope.startsWith('ui:');
+const BLOCK_KEYS = ['pontos_cultura', 'espacos', 'turismo', 'coletivos'];
+const SPRITES = ['casc_a', 'casc_b', 'grove_a', 'grove_b', 'ipe', 'serra'];
+const IMG = (v) => safeUrl(v, { allowId: true });
+const LNK = (v) => safeUrl(v, { allowHash: true });
+const ORD = (v) => (Number.isFinite(Number(v)) ? Math.min(999, Math.max(0, Math.round(Number(v)))) : 0);
+const list = (a, max) => (Array.isArray(a) ? a.slice(0, max) : []);
+const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+
+export function emptyUiDoc(scope) {
+  if (scope === 'ui:culture-panel') return { blocks: [] };
+  if (scope === 'ui:ornaments') return {};
+  if (scope === 'ui:header') return {};
+  return null;
+}
+
+export function cleanUiDoc(scope, doc) {
+  if (!UI_SCOPES.includes(scope)) return { error: 'bad_scope' };
+  if (!isObj(doc)) return { error: 'bad_doc' };
+  if (JSON.stringify(doc).length > 32_000) return { error: 'too_large' };
+  if (scope === 'ui:culture-panel') {
+    const seen = new Set(), blocks = [];
+    for (const b of list(doc.blocks, BLOCK_KEYS.length)) {
+      if (!isObj(b) || !BLOCK_KEYS.includes(b.key)) return { error: 'bad_block_key' };
+      if (seen.has(b.key)) return { error: 'duplicate_block' }; seen.add(b.key);
+      const o = { key: b.key, hidden: b.hidden === true, order: ORD(b.order) };
+      if (b.title_pt != null) o.title_pt = LINE(b.title_pt, 120);
+      if (b.title_en != null) o.title_en = LINE(b.title_en, 120);
+      o.items = list(b.items, 150).filter((x) => isObj(x) && LINE(x.name, 160)).map((x) => {
+        const it = { name: LINE(x.name, 160), hidden: x.hidden === true, order: ORD(x.order) };
+        if (x.img != null) it.img = IMG(x.img); if (x.credit != null) it.credit = LINE(x.credit, 160);
+        if (x.desc != null) it.desc = STR(x.desc, LIMITS.text); if (x.href != null) it.href = LNK(x.href);
+        return it;
+      });
+      o.extra = list(b.extra, 60).filter((x) => isObj(x) && LINE(x.name, 160)).map((x) => ({ name: LINE(x.name, 160), city: LINE(x.city, 80), desc: STR(x.desc, LIMITS.text), href: LNK(x.href), img: IMG(x.img), credit: LINE(x.credit, 160) }));
+      blocks.push(o);
+    }
+    return { doc: { blocks } };
+  }
+  if (scope === 'ui:ornaments') {
+    const o = {};
+    if (doc.enabled != null) o.enabled = doc.enabled !== false;
+    if (isObj(doc.wolf)) { o.wolf = {}; if (doc.wolf.on != null) o.wolf.on = doc.wolf.on !== false; if (doc.wolf.speed_s != null) o.wolf.speed_s = NUM(doc.wolf.speed_s, 5, 300, 40); }
+    for (const k of ['sway', 'clouds']) if (isObj(doc[k])) { o[k] = {}; if (doc[k].on != null) o[k].on = doc[k].on !== false; }
+    if (isObj(doc.sprites)) { o.sprites = {}; for (const k of SPRITES) if (doc.sprites[k] != null) o.sprites[k] = doc.sprites[k] !== false; }
+    return { doc: o };
+  }
+  const o = {};
+  if (doc.light_style != null) { if (!['paper', 'glass'].includes(doc.light_style)) return { error: 'bad_light_style' }; o.light_style = doc.light_style; }
+  return { doc: o };
+}
+
+export const cleanScopeDoc = (scope, doc) => (isUiScope(scope) ? cleanUiDoc(scope, doc) : cleanDoc(doc));
+export const emptyDocFor = (scope) => emptyUiDoc(scope) || { v: 1, els: [], bg: { color: 'none', img: '', shade: 0, replace: false, hideCard: false } };

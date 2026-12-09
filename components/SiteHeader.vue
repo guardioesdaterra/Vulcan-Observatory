@@ -163,6 +163,11 @@ onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { 
 .vh > * { pointer-events:auto }
 .vh.hide:not(.open) { transform:translateY(calc(-100% - 16px)); opacity:0 }
 .vh.hero { --vh-ink:#fff; --vh-bg:rgba(12,10,8,.34); --vh-br:rgba(255,255,255,.24); --vh-sh:0 8px 30px rgba(0,0,0,.28) }
+/* Light mode: frosted paper pill over the hero instead of the dark glass bar */
+html.light .vh.hero { --vh-ink:#171021; --vh-bg:rgba(255,250,252,.82); --vh-br:rgba(21,16,27,.14); --vh-sh:0 10px 30px rgba(40,20,60,.14) }
+html.light .vh.hero .vh-nav a[aria-current=page] { color:var(--acc-t); background:color-mix(in srgb, var(--acc) 14%, transparent) }
+html.light .vh.hero .vh-lang { background:rgba(21,16,27,.07) }
+html.light .vh.hero .vh-more { border-color:rgba(21,16,27,.28) }
 .vh-bar { max-width:1440px; margin-inline:auto; height:56px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; padding:0 8px 0 18px; border-radius:99px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s, box-shadow .35s, color .35s }
 .vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
 .vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
