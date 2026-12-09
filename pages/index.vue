@@ -6,7 +6,7 @@
       <div class="hero-in">
         <p class="mono hero-meta"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>{{ t(`21°47′S 46°33′O`) }} · {{ t(`ALT. 1300 M`) }}</span></p>
         <h1 class="display hero-h">{{ t(`Observatório do Vulcão`) }}</h1>
-        <p class="hero-p">{{ t(`Uma caldera, treze cidades e a água que sai dela.`) }}<span class="hero-p2"> {{ t(`Evidência pública para defender`) }} <VoRotatingText :words="[t(`as nascentes`), t(`a água`), t(`o território`)]" suffix="." /></span></p>
+        <p class="hero-p">{{ t(`Uma caldeira, treze cidades e a água que sai dela.`) }}<span class="hero-p2"> {{ t(`Evidência pública para defender`) }} <VoRotatingText :words="[t(`as nascentes`), t(`a água`), t(`o território`)]" suffix="." /></span></p>
         <div class="fs-row fs-hero"><FaunaSil id="lobo" big /></div>
       </div>
     </section>
@@ -40,7 +40,7 @@
     <!-- 06 CALDERA -->
     <section id="caldera" class="vbg sec descent">
       <BgVideo clip="scene-10" bg="bg-10" :bubble="false" />
-      <div class="chap mono"><b>02</b><i /><span>{{ t(`A caldera`) }}</span></div>
+      <div class="chap mono"><b>02</b><i /><span>{{ t(`A caldeira`) }}</span></div>
       <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
       <div ref="dWrap" class="d-wrap" :style="{ '--di': dActive }">
         <figure class="d-fig"><div class="d-frame"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" loading="lazy" decoding="async" width="1600" height="1100" /></div><figcaption class="mono cap">{{ t(`Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)`) }}</figcaption>
@@ -110,7 +110,7 @@
       <BgVideo clip="scene-04" bg="bg-04" :bubble="false" />
       <div class="fs-row fs-l"><FaunaSil id="graxaim" /></div>
       <div class="chap mono"><b>06</b><i /><span>{{ t(`Treze cidades`) }}</span></div>
-      <h2 class="display big">{{ t(`Treze cidades,`) }}<br /><i class="o">{{ t(`uma caldera`) }}</i></h2>
+      <h2 class="display big">{{ t(`Treze cidades,`) }}<br /><i class="o">{{ t(`uma caldeira`) }}</i></h2>
       <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
       <Defer><LazyCatRail hydrate-on-visible :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar#xp-regiao">
         <div v-for="(c, i) in CITY_ORDER" :key="c" class="city-w">
@@ -343,7 +343,7 @@ const slides = computed<HeroSlide[]>(() => applyHero(baseSlides.value, heroRows.
 const baseSlides = computed<HeroSlide[]>(() => {
   const n0: any = news.value[0], c = eg.value?.claims
   const out: HeroSlide[] = [
-    { id: 'agua', img: 'sc-03', kicker: t('Água'), title: t('Treze cidades, uma caldera'), text: t('As nascentes do planalto e as cidades que dependem delas.'), to: '#cidades', cta: t('Ver as cidades'), kind: 'ponto_cultural' },
+    { id: 'agua', img: 'sc-03', kicker: t('Água'), title: t('Treze cidades, uma caldeira'), text: t('As nascentes do planalto e as cidades que dependem delas.'), to: '#cidades', cta: t('Ver as cidades'), kind: 'ponto_cultural' },
     { id: 'barragem', img: 'sc-13', kicker: t('Barragem em nível alto'), title: t('Barragens em Caldas: alerta e emergência 1'), text: t('Boletim da ANM, dados até 02/12/2026: BAR em Alerta, D4 e BNF em Emergência 1.'), to: '#barragem', cta: t('Ver fontes'), kind: 'noticia', city: 'Caldas' },
   ]
   if (c) out.push({ id: 'anm', img: 'sc-05', kicker: t('Terras raras'), title: `${c.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')} ${t('processos minerários ativos')}`, text: `${eg.value?.claims_ree ?? ''} ${t('com substâncias de terras raras ou associadas. Fonte: ANM.')}`, to: '/explorar#processos', cta: t('Ver os processos'), kind: 'noticia' })

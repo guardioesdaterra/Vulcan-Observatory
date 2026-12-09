@@ -24,7 +24,7 @@ const I = {
 const it = (id: string, l: string, icon: string): XpNavItem => ({ id, l, icon })
 export const HOME_NAV: XpNavGroup[] = [
   { g: 'Entrada', items: [it('manifesto', 'Manifesto', I.doc)] },
-  { g: 'Território e água', items: [it('caldera', 'A caldera', I.mtn), it('camadas', 'Camadas do vulcão', I.layers), it('terras-raras', 'A corrida das terras raras', I.gem), it('barragem', 'Barragem', I.drop)] },
+  { g: 'Território e água', items: [it('caldera', 'A caldeira', I.mtn), it('camadas', 'Camadas do vulcão', I.layers), it('terras-raras', 'A corrida das terras raras', I.gem), it('barragem', 'Barragem', I.drop)] },
   { g: 'Lugares e acervo', items: [it('cidades', 'Treze cidades', I.city), it('mapa-vivo', 'Mapa vivo', I.map), it('biblioteca', 'Biblioteca viva', I.book)] },
   { g: 'Agora e história', items: [it('news', 'Agora na região', I.news), it('diretorio', 'Diretório vivo', I.list), it('ciencia', 'Ciência', I.flask), it('historia', 'História das águas', I.clock), it('canais', 'Quem pode resolver', I.phone)] },
 ]
