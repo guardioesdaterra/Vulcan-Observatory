@@ -139,7 +139,7 @@
           <ul class="mp-spp">
             <li v-for="s in spShown" :key="s.name"><img v-if="s.photo" :src="s.photo" :alt="s.common || s.name" loading="lazy" /><div><a :href="s.url" target="_blank" rel="noopener">{{ s.common || s.name }}</a><i class="mut"> {{ s.name }}</i><span class="mono mut">{{ n(s.count) }} {{ t('observações') }}<template v-if="s.photo_credit"> · {{ s.photo_credit }}</template></span></div></li>
           </ul>
-          <p v-if="spCan" class="mp-more"><button type="button" class="btn line" :disabled="spBusy" @click="spMore">{{ spBusy ? t('Carregando…') : t('Ver mais') }}</button><span class="mono mut"> {{ n(spList.length) }} / {{ n(B.inat.species_total) }}</span></p>
+          <p v-if="spCan" class="mp-more"><button type="button" class="btn line" :disabled="spBusy" @click="spMore">{{ spBusy ? t('Carregando…') : t('Ver mais') }}</button><span class="mono mut"> {{ n(spShown.length) }} / {{ n(B.inat.species_total) }}</span></p>
           <p v-if="spErr" class="mono mp-src" role="status">{{ t('Não consegui carregar mais espécies agora (sem conexão com o iNaturalist). Tente de novo ou veja a lista completa no iNaturalist.') }} <a :href="B.inat.species_url" target="_blank" rel="noopener">iNaturalist</a></p>
           <p class="mono mp-src">{{ t('Fonte') }}: <a :href="B.inat.url" target="_blank" rel="noopener">iNaturalist</a> · {{ t('coletado em') }} {{ d(B.inat.fetched_at) }}</p>
         </template>
@@ -392,6 +392,11 @@ async function spMore() {
     while (spList.value.length < want && spList.value.length < spTotal.value && !spTotalCap.value) await spFetch()
   } catch { spErr.value = true } finally { spBusy.value = false }
   spShownN.value = Math.min(want, spList.value.length) || spShownN.value
+  // fetch the next batch in the background so the next click is instant and the counter keeps moving
+  if (!spErr.value && spList.value.length - spShownN.value < SP_PAGE && spList.value.length < spTotal.value && !spTotalCap.value) {
+    spBusy.value = true
+    try { await spFetch() } catch { /* the next click retries and reports */ } finally { spBusy.value = false }
+  }
 }
 const d = (s?: string | null) => (s ? s.slice(0, 10).split('-').reverse().join('/') : '')
 const host = (u: string) => { try { return new URL(u).hostname } catch { return '' } }
