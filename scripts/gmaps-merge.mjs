@@ -6,6 +6,8 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { km, nearestCity } from './lib.mjs'
 
 const FILE = 'public/data/gmaps-candidates.json'
+const EDITOR = 'public/data/editor-places.json'
+const editor = () => (existsSync(EDITOR) ? JSON.parse(readFileSync(EDITOR, 'utf8')) : { places: [] })
 export const FALLRE = /cachoeira|cascata|queda|salto |véu da noiva/i
 const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 const STOP = new Set(['de', 'da', 'do', 'dos', 'das', 'e', 'a', 'o', 'municipal', 'cidade', 'parque', 'complexo', 'trilha'])
@@ -19,7 +21,9 @@ export function loadMaps(file = FILE) {
   if (!existsSync(file)) return { items: [], dropped: [] }
   const j = JSON.parse(readFileSync(file, 'utf8'))
   const items = [], dropped = []
+  const merged = new Set(editor().places.flatMap((p) => p.merge_maps || []))
   for (const c of j.candidates ?? []) {
+    if (merged.has(c.place_id)) { dropped.push({ name: c.name, city: c.city, why: 'unido a um lugar já listado (verificado pelo editor)' }); continue }
     if (!c.name || !c.place_id || c.lat == null || !c.source?.collected_at) { dropped.push({ name: c.name, why: 'sem nome, id, coordenada ou data' }); continue }
     const near = nearestCity({ lat: c.lat, lon: c.lon }, 30)
     if (!near || cityKey(near) !== cityKey(c.city)) { dropped.push({ name: c.name, city: c.city, nearest: near, why: 'cidade não confere com a coordenada' }); continue }
@@ -48,4 +52,18 @@ export function writeChecked(maps = loadMaps(), out = 'public/data/gmaps-checked
   const j = JSON.parse(readFileSync(FILE, 'utf8'))
   const keep = new Set(maps.items.map((c) => c.place_id))
   writeFileSync(out, JSON.stringify({ ...j, candidates: (j.candidates ?? []).filter((c) => keep.has(c.place_id)), checked: 'cidade confere com a coordenada' }))
+}
+
+/** Editor-verified places: rename by OSM url, keep aliases and the verification note. Walks every block of a city doc. */
+export function applyEditor(doc) {
+  const ed = editor(), by = new Map(ed.places.map((p) => [p.osm, p]))
+  const walk = (o) => {
+    if (Array.isArray(o)) return o.forEach(walk)
+    if (!o || typeof o !== 'object') return
+    const p = typeof o.url === 'string' && o.name ? by.get(o.url) : null
+    if (p) { if (o.name !== p.name) o.name = p.name; o.aliases = p.aliases; o.verified_by = 'editor'; o.verified_at = ed.verified_at; o.verified_basis = p.basis }
+    Object.values(o).forEach(walk)
+  }
+  walk(doc.blocks)
+  return doc
 }

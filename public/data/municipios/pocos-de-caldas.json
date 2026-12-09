@@ -2071,11 +2071,17 @@
      "lon": -46.5644897
     },
     {
-     "name": "Bandeiras",
+     "name": "Teleférico do Cristo",
      "category": "atração",
      "url": "https://www.openstreetmap.org/way/837192907",
      "lat": -21.7851524,
-     "lon": -46.5702375
+     "lon": -46.5702375,
+     "aliases": [
+      "Bandeiras"
+     ],
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Cabana de Meditação",
@@ -2376,7 +2382,13 @@
      "category": "ruínas",
      "url": "https://www.openstreetmap.org/node/7678270042",
      "lat": -21.7654517,
-     "lon": -46.6060447
+     "lon": -46.6060447,
+     "aliases": [
+      "Ruínas Cascata das Antas"
+     ],
+     "verified_by": "editor",
+     "verified_at": "2026-12-09",
+     "verified_basis": "Street View"
     },
     {
      "name": "Cristo Redentor",
@@ -3067,7 +3079,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-09T08:36:02.042Z",
+   "fetched_at": "2026-12-09T10:51:02.048Z",
    "items": [
     {
      "name": "Arte Ziriguidum",
@@ -3258,16 +3270,6 @@
      "lat": -21.8331779,
      "lon": -46.5717521,
      "place_id": "ChIJcfG1BwDDyZQR5_N_Wo5wOzQ"
-    },
-    {
-     "name": "Teleférico",
-     "category": "Ponto turístico",
-     "url": "https://www.google.com/maps/search/?api=1&query=Telef%C3%A9rico+Po%C3%A7os+de+Caldas&query_place_id=ChIJz0kEwu3cyZQRkw1_9YEzkd0",
-     "source": "Google Maps",
-     "collected_at": "2026-12-08",
-     "lat": -21.785150299999998,
-     "lon": -46.570040999999996,
-     "place_id": "ChIJz0kEwu3cyZQRkw1_9YEzkd0"
     },
     {
      "name": "Vila Encantare",

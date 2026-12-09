@@ -5,7 +5,7 @@
 import { gunzipSync } from 'node:zlib'
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { decodeEntities, parseFeed, isExcluded } from './lib.mjs'
-import { mapsForCity, writeChecked } from './gmaps-merge.mjs'
+import { mapsForCity, writeChecked, applyEditor } from './gmaps-merge.mjs'
 
 const OUT = 'public/data/municipios'
 const UA = 'VulcanObservatoryBot/0.3 (+https://github.com/guardioesdaterra/Vulcan-Observatory; contato via repositorio)'
@@ -428,6 +428,7 @@ for (const c of CITIES) {
     catch (e) { failed++; console.error(`FAIL ${c.slug}/${id}: ${e.message}`); if (prev.blocks?.[id]) doc.blocks[id] = { ...prev.blocks[id], stale: true }; doc.status.push({ id, ok: false, error: String(e.message).slice(0, 160), kept_previous: !!prev.blocks?.[id] }) }
     await sleep(250)
   }
+  applyEditor(doc)
   writeFileSync(file, JSON.stringify(doc, null, 1))
   const b = doc.blocks
   const counts = { news: b.news?.items?.length ?? 0, camara: b.camara?.items?.length ?? 0, photos: b.photos?.items?.length ?? 0, species: b.inat?.species_total ?? 0, culture: b.culture?.total ?? 0, pnab_links: b.pnab?.links?.length ?? 0, ucs: b.cnuc?.items?.length ?? 0, osm_areas: b.osm?.areas?.length ?? 0 }

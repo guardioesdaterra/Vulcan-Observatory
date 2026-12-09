@@ -1,0 +1,8 @@
+{
+  "note": "Lugares conferidos pelo editor. Aplicado por scripts/gmaps-merge.mjs (applyEditor) nas páginas de cidade, no Jornal e no Acervo. Espelha a migração 049.",
+  "verified_at": "2026-12-09",
+  "places": [
+    { "osm": "https://www.openstreetmap.org/way/837192907", "name": "Teleférico do Cristo", "aliases": ["Bandeiras"], "basis": "Street View", "merge_maps": ["ChIJz0kEwu3cyZQRkw1_9YEzkd0"] },
+    { "osm": "https://www.openstreetmap.org/node/7678270042", "name": "Ruínas da Primeira Usina Hidroelétrica de Poços de Caldas", "aliases": ["Ruínas Cascata das Antas"], "basis": "Street View", "merge_maps": [] }
+  ]
+}
