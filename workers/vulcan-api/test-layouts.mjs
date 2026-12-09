@@ -105,5 +105,8 @@ const pc2 = (await (await call('/api/site-config')).json()).configs; t('public i
 r = await call('/api/admin/site-config/ornaments', 'PUT', { size: { peg: 2, casc: 99, casc_bleed: 0, wolf: 'x', evil: 1 }, place: { clouds: 'top', flowers: 'bottom' } }, cookie); const oz = await r.json();
 t('ornaments size clamped, place enum kept', r.status === 200 && oz.doc.size.peg === 2 && oz.doc.size.casc === 4 && oz.doc.size.casc_bleed === 0.25 && oz.doc.size.wolf === 1 && !('evil' in oz.doc.size) && oz.doc.place.clouds === 'top' && oz.doc.place.flowers === 'bottom');
 r = await call('/api/admin/site-config/ornaments', 'PUT', { place: { clouds: 'middle' } }, cookie); t('bad place rejected', r.status === 400 && (await r.json()).error === 'bad_place');
+r = await call('/api/admin/site-config/ornaments', 'PUT', { frame: { on: true, intensity: 9, style: 'dots', evil: 1 } }, cookie); const fz = await r.json();
+t('ornaments frame kept and clamped', r.status === 200 && fz.doc.frame.on === true && fz.doc.frame.intensity === 4 && fz.doc.frame.style === 'dots' && !('evil' in fz.doc.frame));
+r = await call('/api/admin/site-config/ornaments', 'PUT', { frame: { style: 'plaid' } }, cookie); t('bad frame style rejected', r.status === 400 && (await r.json()).error === 'bad_frame_style');
 delete env.SUPABASE_SERVICE_KEY; t('public layouts degrade to empty when not configured', Object.keys((await (await call('/api/layouts')).json()).layouts).length === 0);
 console.log(fails ? `${fails} FAILED` : 'ALL PASS'); process.exit(fails ? 1 : 0);

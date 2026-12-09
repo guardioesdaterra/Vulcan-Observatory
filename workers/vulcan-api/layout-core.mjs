@@ -156,6 +156,7 @@ export function cleanUiDoc(scope, doc) {
     if (doc.enabled != null) o.enabled = doc.enabled !== false;
     if (isObj(doc.wolf)) { o.wolf = {}; if (doc.wolf.on != null) o.wolf.on = doc.wolf.on !== false; if (doc.wolf.speed_s != null) o.wolf.speed_s = NUM(doc.wolf.speed_s, 5, 300, 40); }
     for (const k of ['sway', 'clouds']) if (isObj(doc[k])) { o[k] = {}; if (doc[k].on != null) o[k].on = doc[k].on !== false; }
+    if (isObj(doc.frame)) { o.frame = {}; if (doc.frame.on != null) o.frame.on = doc.frame.on !== false; if (doc.frame.intensity != null) o.frame.intensity = NUM(doc.frame.intensity, 0.25, 4, 1); if (doc.frame.style != null) { if (!['mix', 'stripes', 'dots', 'checker'].includes(doc.frame.style)) return { error: 'bad_frame_style' }; o.frame.style = doc.frame.style; } }
     if (isObj(doc.size)) { o.size = {}; for (const k of ['peg', 'casc', 'casc_bleed', 'wolf']) if (doc.size[k] != null) o.size[k] = NUM(doc.size[k], 0.25, 4, 1); }
     if (isObj(doc.place)) { o.place = {}; for (const k of ['clouds', 'flowers']) if (doc.place[k] != null) { if (doc.place[k] !== 'top' && doc.place[k] !== 'bottom') return { error: 'bad_place' }; o.place[k] = doc.place[k]; } }
     if (isObj(doc.sprites)) { o.sprites = {}; for (const k of SPRITES) if (doc.sprites[k] != null) o.sprites[k] = doc.sprites[k] !== false; }
