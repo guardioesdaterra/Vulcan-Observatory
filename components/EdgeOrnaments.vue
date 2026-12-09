@@ -35,10 +35,10 @@ const cloudsOn = computed(() => oc.value.clouds?.on !== false)
 const orn_vars = computed(() => {
   const o: any = oc.value, v: Record<string, string> = {}
   if (o.wolf?.speed_s) v['--wolf-s'] = o.wolf.speed_s + 's'
-  v['--peg'] = (o.size?.peg || 72) + 'px'
-  v['--casc'] = (o.size?.casc || 180) + 'px'
-  v['--casc-bleed'] = (o.size?.casc_bleed ?? 30) + '%'
-  v['--wolf-w'] = (o.size?.wolf || 84) + 'px'
+  v['--peg'] = Math.round(72 * (o.size?.peg || 1)) + 'px'
+  v['--casc'] = Math.round(180 * (o.size?.casc || 1)) + 'px'
+  v['--casc-bleed'] = Math.round(30 * (o.size?.casc_bleed ?? 1)) + '%'
+  v['--wolf-w'] = Math.round(84 * (o.size?.wolf || 1)) + 'px'
   return v
 })
 const base = useRuntimeConfig().app.baseURL.replace(/\/$/, '')
@@ -56,7 +56,7 @@ const serraS = u('serra')
 </script>
 
 <style>
-.orn { position:fixed; inset:0; z-index:50; pointer-events:none; overflow:hidden }
+.orn { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden }
 .orn i { display:block; background-repeat:no-repeat; background-size:100% 100% }
 .orn-cloud { position:absolute; left:0; top:12px; width:88px; height:44px; opacity:.75; transform:translateX(-120px); animation:ornDrift linear infinite }
 .orn-cloud.oc1 { animation-duration:96s }
