@@ -47,14 +47,14 @@ const serraS = u('serra')
 .orn-peg { position:absolute; width:48px; height:48px; opacity:.85 }
 .orn-peg.casc.a { left:0; top:20% }
 .orn-peg.grove.a { right:0; top:15% }
-.orn-peg.casc.b { right:0; top:56% }
+.orn-peg.casc.b { right:0; top:46% }
 .orn-peg.grove.b { left:0; top:62% }
 /* flor de ipê: pequena, ao pé da araucária, lendo como flor do bosque */
 .orn-peg.ipe { right:0; top:calc(15% + 56px); width:28px; height:28px }
 /* lobo-guará: aparição rara ao pé do bosque esquerdo */
 .orn-peg.lobo { left:0; top:calc(62% + 58px); height:44px }
-/* serra distante: discreta, em um tom mais baixo */
-.orn-peg.serra { right:0; top:82%; width:48px; height:16px; opacity:.45 }
+/* serra distante: discreta, tom baixo, na margem esquerda entre cascata e bosque */
+.orn-peg.serra { left:0; top:40%; width:48px; height:16px; opacity:.45 }
 html.dark .orn-peg { opacity:.6 }
 html.dark .orn-peg.serra { opacity:.35 }
 html.dark .orn-cloud { opacity:.55 }
