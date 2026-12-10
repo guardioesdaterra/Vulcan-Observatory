@@ -416,6 +416,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 22s ease-out both }
 @keyframes kb { from { transform:scale(1.08) } to { transform:scale(1) } }
 .hero-shade { position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.05) 35%, rgba(0,0,0,.7)) }
+.hero::after { content:''; position:absolute; left:0; right:0; bottom:0; height:36px; background:linear-gradient(transparent, var(--bg)); z-index:6; pointer-events:none }
 .hero-in { position:relative; z-index:2; pointer-events:none; width:100%; padding:0 var(--pad) clamp(1.5rem,4vw,3rem); animation:up 1s var(--ease) .15s both }
 @keyframes up { from { opacity:0; transform:translateY(30px) } to { opacity:1; transform:none } }
 .hero-meta { display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:space-between; margin-bottom:1.2rem }
@@ -440,8 +441,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .hero-hl b { font-weight:400; font-size:clamp(1.8rem,4vw,3.2rem); line-height:1 }
 @media (max-width:700px) { .hero-hl a { grid-template-columns:2rem 1fr } .hero-hl a > span:last-child { display:none } }
 .dir-stats, .ms-stats { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 0 } .dir-add { margin:1.2rem 0 0 } @media (max-width:800px) { .dir-add { display:flex; flex-direction:column; align-items:center; gap:.7rem } .dir-add > * { width:min(100%, 21rem) } }
-.band { padding:1.4rem 0; font-size:clamp(2.2rem,6vw,5rem); border-block:1px solid var(--hair); line-height:1; position:relative }
-.band::before { content:''; position:absolute; left:0; right:0; bottom:calc(100% + 1px); height:36px; background:linear-gradient(transparent, var(--bg)); pointer-events:none }
+.band { padding:1.4rem 0; font-size:clamp(2.2rem,6vw,5rem); border-block:1px solid var(--hair); line-height:1 }
 .band i { color:var(--acc); font-style:normal } .band .dot { display:inline-block; width:.3em; height:.3em; background:var(--acc); transform:rotate(45deg); margin:0 .7em; vertical-align:middle }
 .manifesto .man-beats { display:grid; gap:clamp(3rem,8vw,6.5rem) }
 .man-b { display:grid; gap:1rem; grid-template-columns:1fr; align-items:start } .man-k { color:var(--acc-t); padding-top:.9rem; letter-spacing:.14em; text-transform:uppercase; font-size:0.8125rem } .vbg .man-k { color:inherit }
