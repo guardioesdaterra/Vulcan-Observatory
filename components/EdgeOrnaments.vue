@@ -33,7 +33,7 @@ const orn_vars = computed(() => {
   if (o.wolf?.speed_s) v['--wolf-s'] = o.wolf.speed_s + 's'
   v['--peg'] = Math.round(72 * (o.size?.peg || 1)) + 'px'
   v['--casc'] = Math.round(200 * (o.size?.casc || 1)) + 'px'
-  v['--casc-bleed'] = Math.round(18 * (o.size?.casc_bleed ?? 1)) + '%'
+  v['--casc-bleed'] = Math.round(39 * (o.size?.casc_bleed ?? 1)) + '%'
   v['--wolf-w'] = Math.round(84 * (o.size?.wolf || 1)) + 'px'
   return v
 })
@@ -62,9 +62,9 @@ const serraS = u('serra')
 /* vinhetas nas margens de 48px: nunca tocam o conteúdo (padding do site >= 51px) */
 .orn-peg { position:absolute; width:var(--peg,72px); height:var(--peg,72px); opacity:.88 }
 .orn-peg.casc { top:auto; bottom:0; width:var(--casc,200px); height:var(--casc,200px) }
-.orn-peg.casc.a { left:calc(var(--casc,200px) * var(--casc-bleed,18%) / -100%); right:auto }
+.orn-peg.casc.a { left:calc(var(--casc,200px) * var(--casc-bleed,39%) / -100%); right:auto }
 .orn-peg.grove.a { right:calc(var(--casc,200px) * .72); top:auto; bottom:0 }
-.orn-peg.casc.b { right:calc(var(--casc,200px) * var(--casc-bleed,18%) / -100%); left:auto }
+.orn-peg.casc.b { right:calc(var(--casc,200px) * var(--casc-bleed,39%) / -100%); left:auto }
 .orn-peg.grove.b { left:calc(var(--casc,200px) * .72); top:auto; bottom:0 }
 .orn-peg.casc { animation:cascFlow .8s steps(1) infinite }
 @keyframes cascFlow { 0% { background-image:var(--f1) } 50% { background-image:var(--f2) } }
@@ -94,8 +94,11 @@ const serraS = u('serra')
 html.dark .orn-peg { opacity:.6 }
 html.dark .orn-peg.serra { opacity:.35 }
 html.dark .orn-cloud { opacity:.55 }
-@media (max-width:1150px) { .orn .orn-peg { display:none } }
+@media (max-width:1150px) { .orn .orn-peg.grove, .orn .orn-peg.lobo, .orn .orn-peg.serra { display:none } }
 @media (max-width:767px) {
+  .orn .orn-peg.casc { width:calc(var(--casc,200px) * .55); height:calc(var(--casc,200px) * .55); bottom:calc(84px + env(safe-area-inset-bottom, 0px)) }
+  .orn .orn-peg.casc.a { left:calc(var(--casc,200px) * .55 * var(--casc-bleed,39%) / -100%) }
+  .orn .orn-peg.casc.b { right:calc(var(--casc,200px) * .55 * var(--casc-bleed,39%) / -100%) }
   .orn-cloud.oc2, .orn-cloud.oc3 { display:none }
   .orn-cloud.oc1 { width:64px; height:32px; opacity:.5; animation-duration:120s }
 }
