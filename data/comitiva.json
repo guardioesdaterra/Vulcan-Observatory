@@ -1,0 +1,228 @@
+{
+  "generated_at": "2026-12-07T21:40:53.686Z",
+  "label_pt": "Comitiva do Vulcão",
+  "label_en": "Volcano delegation",
+  "event": {
+    "path": "/evento-12-dez",
+    "date": "2026-12-12",
+    "organizers": [
+      "Rara é a Vida Zona Sul",
+      "Terra Viva Água Rara"
+    ],
+    "partner": "Minas Ninja"
+  },
+  "people": [
+    {
+      "slug": "carol-gatti",
+      "name": "Carol Gatti",
+      "city": "Poços de Caldas",
+      "basis": "editor",
+      "evidence": [
+        {
+          "label": "pocoscom.com",
+          "url": "https://pocoscom.com/festival-corpo-arte-e-saberes-amplia-vozes-femininas-e-promove-reflexao-sobre-corpos-e-identidades/"
+        },
+        {
+          "label": "pousadaicaraipocos.com.br",
+          "url": "https://pousadaicaraipocos.com.br/2026/09/17/festival-corpo-arte-e-saberes-2026-em-pocos-de-caldas-programacao-oficinas-e-dicas-de-hospedagem/"
+        }
+      ]
+    },
+    {
+      "slug": "eloa-souza",
+      "name": "Eloá Souza",
+      "city": "Vargem Grande do Sul (SP)",
+      "basis": "verified",
+      "evidence": [
+        {
+          "label": "Post @minasninja, 18/11/2026 (Instagram)",
+          "url": "https://www.instagram.com/p/Df5IeyImrn9/"
+        },
+        {
+          "label": "Especial Clímax (Mídia NINJA)",
+          "url": "https://midianinja.org/especial/climax/climax-1/"
+        },
+        {
+          "label": "Instagram (marcada no post da caravana)",
+          "url": "https://instagram.com/eloaaah"
+        }
+      ]
+    },
+    {
+      "slug": "evila-dos-anjos",
+      "name": "Évila dos Anjos",
+      "city": "Poços de Caldas",
+      "basis": "verified",
+      "evidence": [
+        {
+          "label": "Post @minasninja, 17/11/2026 (Instagram)",
+          "url": "https://www.instagram.com/p/Df2Z8AyGhtR/"
+        },
+        {
+          "label": "Instagram (marcada no post da caravana)",
+          "url": "https://instagram.com/evila.anjos"
+        }
+      ]
+    },
+    {
+      "slug": "fernanda-caravana",
+      "name": "Fernanda Lorena",
+      "city": "Poços de Caldas",
+      "basis": "card",
+      "evidence": [
+        {
+          "label": "Aparece em card do post @minasninja de 19/11/2026 (Instagram; marcações não verificadas)",
+          "url": "https://www.instagram.com/p/Df64y_lEdZj/"
+        }
+      ]
+    },
+    {
+      "slug": "gilbao-leeu",
+      "name": "Gilbão Leeu",
+      "city": "Poços de Caldas",
+      "basis": "editor",
+      "evidence": [
+        {
+          "label": "tvpocos.com.br",
+          "url": "https://tvpocos.com.br/cia-nos-de-teatro-inaugura-casa-nos-11-anos-de-resistencia-artistica-ganham-endereco-fixo-em-pocos-de-caldas/"
+        },
+        {
+          "label": "brandnews.com.br",
+          "url": "https://brandnews.com.br/noticia/22128/cia-nos-de-teatro-inaugura-casa-11-anos-resistencia-artistica-ganham-endereco-fixo-em"
+        }
+      ]
+    },
+    {
+      "slug": "giulianne-caravana",
+      "name": "Giulianne Martins",
+      "city": "Poços de Caldas",
+      "basis": "card",
+      "evidence": [
+        {
+          "label": "Aparece em card do post @minasninja de 19/11/2026 (Instagram; marcações não verificadas)",
+          "url": "https://www.instagram.com/p/Df64y_lEdZj/"
+        }
+      ]
+    },
+    {
+      "slug": "padu-caravana",
+      "name": "Padu",
+      "city": "Poços de Caldas",
+      "basis": "verified",
+      "evidence": [
+        {
+          "label": "Post @minasninja, 17/11/2026 (Instagram)",
+          "url": "https://www.instagram.com/p/Df2Z8AyGhtR/"
+        },
+        {
+          "label": "Instagram (marcado no post da caravana)",
+          "url": "https://instagram.com/bepadu_"
+        }
+      ]
+    },
+    {
+      "slug": "pamela-nogueira",
+      "name": "Pamela Nogueira",
+      "city": "Poços de Caldas",
+      "basis": "verified",
+      "evidence": [
+        {
+          "label": "Post @minasninja, 17/11/2026 (Instagram)",
+          "url": "https://www.instagram.com/p/Df2Z8AyGhtR/"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://instagram.com/pamelanogueirapsi"
+        }
+      ]
+    },
+    {
+      "slug": "rose-caravana",
+      "name": "Rose Nascimento",
+      "city": "Poços de Caldas",
+      "basis": "card",
+      "evidence": [
+        {
+          "label": "Aparece em card do post @minasninja de 19/11/2026 (Instagram; marcações não verificadas)",
+          "url": "https://www.instagram.com/p/Df64y_lEdZj/"
+        }
+      ]
+    },
+    {
+      "slug": "tassio-lopes",
+      "name": "Tassio Lopes",
+      "city": "Passos",
+      "basis": "verified",
+      "evidence": [
+        {
+          "label": "Post @minasninja, 18/11/2026 (Instagram)",
+          "url": "https://www.instagram.com/p/Df5IeyImrn9/"
+        },
+        {
+          "label": "Instagram (marcado no post da caravana)",
+          "url": "https://instagram.com/tassiolopes"
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "61ca5fc4-ff1e-4bce-b7f1-373ba25d7e41",
+      "kind": "agente_cultural",
+      "name": "Movimento Rara é a Vida – Zona Sul",
+      "city": "Poços de Caldas",
+      "role_pt": "Organiza a passeata de 12 de dezembro",
+      "role_en": "Organizes the 12 December march",
+      "evidence": [
+        {
+          "label": "Evento de 12/12 neste site",
+          "url": "/evento-12-dez"
+        },
+        {
+          "label": "@rara_e_a_vida (Instagram)",
+          "url": "https://www.instagram.com/rara_e_a_vida/"
+        }
+      ]
+    },
+    {
+      "id": "8eb02575-428a-4330-a0e1-448c353217d8",
+      "kind": "espaco_cultural",
+      "name": "Casa Ninja Poços de Caldas (Minas NINJA)",
+      "city": "Poços de Caldas",
+      "role_pt": "Parceira da passeata de 12 de dezembro; produziu os cards da caravana Clímax MG",
+      "role_en": "Partner of the 12 December march; produced the Clímax MG caravan cards",
+      "evidence": [
+        {
+          "label": "Evento de 12/12 neste site",
+          "url": "/evento-12-dez"
+        },
+        {
+          "label": "@minasninja (Instagram)",
+          "url": "https://www.instagram.com/minasninja/"
+        },
+        {
+          "label": "Especial Clímax (Mídia NINJA)",
+          "url": "https://midianinja.org/especial/climax/climax-1/"
+        }
+      ]
+    },
+    {
+      "id": "0bc0aa86-7d45-41e7-acdc-14d8b9ed0a4e",
+      "kind": "espaco_cultural",
+      "name": "Casa Nós",
+      "city": "Poços de Caldas",
+      "role_pt": "Sede da Cia Nós de Teatro, de Évila dos Anjos e Gilbão Leeu (comitiva)",
+      "role_en": "Home of Cia Nós de Teatro (Évila dos Anjos and Gilbão Leeu, delegation)",
+      "evidence": [
+        {
+          "label": "Prefeitura de Poços de Caldas (2026)",
+          "url": "https://pocosdecaldas.mg.gov.br/noticias/cia-nos-de-teatro-inaugura-casa-nos-espaco-colaborativo-que-reune-artistas-e-iniciativas-culturais-de-pocos-de-caldas-e-regiao/"
+        },
+        {
+          "label": "TV Poços (2026)",
+          "url": "https://tvpocos.com.br/cia-nos-de-teatro-inaugura-casa-nos-11-anos-de-resistencia-artistica-ganham-endereco-fixo-em-pocos-de-caldas/"
+        }
+      ]
+    }
+  ]
+}

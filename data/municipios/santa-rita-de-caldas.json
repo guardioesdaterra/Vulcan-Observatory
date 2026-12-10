@@ -1,0 +1,921 @@
+{
+ "slug": "santa-rita-de-caldas",
+ "name": "Santa Rita de Caldas",
+ "uf": "MG",
+ "ibge": 3159209,
+ "lat": -22.0289,
+ "lon": -46.3311,
+ "generated_at": "2026-12-08T20:39:27.092Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "title": "Santa Rita de Caldas",
+   "description": "município brasileiro do estado de Minas Gerais",
+   "extract": "Santa Rita de Caldas é um município brasileiro do estado de Minas Gerais. Sua população recenseada pelo IBGE em 2022 era de 8 460 habitantes.",
+   "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas",
+   "revised": "2026-10-09",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "Santa Rita de Caldas is a municipality in the state of Minas Gerais in the Southeast region of Brazil.",
+    "url": "https://en.wikipedia.org/wiki/Santa_Rita_de_Caldas"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/MinasGerais_Municip_SantaRitadeCaldas.svg/langpt-330px-MinasGerais_Municip_SantaRitadeCaldas.svg.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "qid": "Q1755160",
+   "url": "https://www.wikidata.org/wiki/Q1755160",
+   "population": {
+    "value": 8561,
+    "year": 2025
+   },
+   "area_km2": 503.011,
+   "elevation_m": 1162,
+   "website": "http://www.prefeiturasrc.mg.gov.br",
+   "ibge": "3159209",
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "title": "Santa Rita de Caldas - Estrada para Caldas - Serra do São Bento ao Fundo - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Santa_Rita_de_Caldas_-_Estrada_para_Caldas_-_Serra_do_S%C3%A3o_Bento_ao_Fundo_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Estrada_para_Caldas_-_Serra_do_S%C3%A3o_Bento_ao_Fundo_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Estrada_para_Caldas_-_Serra_do_S%C3%A3o_Bento_ao_Fundo_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 15 July 2006",
+     "description": "Santa Rita de Caldas - Estrada para Caldas - Serra do São Bento ao Fundo"
+    },
+    {
+     "title": "Caldas - Fim de Tarde - Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Caldas_-_Fim_de_Tarde_-_Pedra_Branca_-_panoramio.jpg/960px-Caldas_-_Fim_de_Tarde_-_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Caldas_-_Fim_de_Tarde_-_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 21 May 2006",
+     "description": "Caldas - Fim de Tarde - Pedra Branca"
+    },
+    {
+     "title": "Santa Rita de Caldas - Interior da Mata Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Santa_Rita_de_Caldas_-_Interior_da_Mata_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Interior_da_Mata_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Interior_da_Mata_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 24 December 2006",
+     "description": "Santa Rita de Caldas - Interior da Mata Pedra Branca"
+    },
+    {
+     "title": "Santa Rita de Caldas - Cajarana - Árvore Centenária na Mata Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Santa_Rita_de_Caldas_-_Cajarana_-_%C3%81rvore_Centen%C3%A1ria_na_Mata_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Cajarana_-_%C3%81rvore_Centen%C3%A1ria_na_Mata_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Cajarana_-_%C3%81rvore_Centen%C3%A1ria_na_Mata_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 24 December 2006",
+     "description": "Santa Rita de Caldas - Cajarana - Árvore Centenária na Mata Pedra Branca"
+    },
+    {
+     "title": "Santa Rita de Caldas - Subida da Serra para Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Santa_Rita_de_Caldas_-_Subida_da_Serra_para_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Subida_da_Serra_para_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Subida_da_Serra_para_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 24 December 2006",
+     "description": "Santa Rita de Caldas - Subida da Serra para Pedra Branca"
+    },
+    {
+     "title": "Caldas - Chuva vista da Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Caldas_-_Chuva_vista_da_Pedra_Branca_-_panoramio.jpg/960px-Caldas_-_Chuva_vista_da_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Caldas_-_Chuva_vista_da_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 24 December 2006",
+     "description": "Caldas - Chuva vista da Pedra Branca"
+    },
+    {
+     "title": "Santa Rita de Caldas - Pedra Sofá na Mata da Pedra Branca - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Santa_Rita_de_Caldas_-_Pedra_Sof%C3%A1_na_Mata_da_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Pedra_Sof%C3%A1_na_Mata_da_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Pedra_Sof%C3%A1_na_Mata_da_Pedra_Branca_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 21 May 2006",
+     "description": "Santa Rita de Caldas - Pedra Sofá na Mata da Pedra Branca"
+    },
+    {
+     "title": "Santa Rita de Caldas - Consultório Anti-Estresse - Funciona apenas nos finais de semana - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Santa_Rita_de_Caldas_-_Consult%C3%B3rio_Anti-Estresse_-_Funciona_apenas_nos_finais_de_semana_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Consult%C3%B3rio_Anti-Estresse_-_Funciona_apenas_nos_finais_de_semana_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Consult%C3%B3rio_Anti-Estresse_-_Funciona_apenas_nos_finais_de_semana_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 3 December 2006",
+     "description": "Santa Rita de Caldas - Consultório Anti-Estresse - Funciona apenas nos finais de semana"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio.jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (1).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%281%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(1).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (2).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%282%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(2).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (3).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%283%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(3).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (4).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%284%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(4).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (5).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%285%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(5).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (6).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%286%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(6).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (7).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%287%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(7).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (8).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%288%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(8).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 8 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    },
+    {
+     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (9).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%289%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(9).jpg",
+     "author": "José Marques de Oliv…",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 9 August 2015",
+     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0289,-46.3311"
+  },
+  "inat": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "place_id": 22330,
+   "place": "Santa Rita de Caldas, MG, BR",
+   "url": "https://www.inaturalist.org/observations?place_id=22330&quality_grade=research",
+   "species_url": "https://www.inaturalist.org/observations?place_id=22330&quality_grade=research&view=species",
+   "species_total": 30,
+   "observations_total": 32,
+   "by_group": {
+    "Aves": 8,
+    "Mammalia": 2,
+    "Reptilia": 1,
+    "Amphibia": 3,
+    "Insecta": 11,
+    "Plantae": 5,
+    "Fungi": 0,
+    "Arachnida": 1,
+    "Actinopterygii": 0
+   },
+   "quality": "grau pesquisa (identificação confirmada pela comunidade)",
+   "top": [
+    {
+     "name": "Anartia amathea",
+     "common": "Borboleta-pavão-escarlate",
+     "count": 2,
+     "url": "https://www.inaturalist.org/taxa/83652",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/73306387/square.jpg",
+     "photo_credit": "(c) Jiri Hodecek, some rights reserved (CC BY-NC), uploaded by Jiri Hodecek",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Penelope obscura",
+     "common": "Jacuguaçu",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/2060",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/254236224/square.jpg",
+     "photo_credit": "(c) Claudio Martins de Souza, some rights reserved (CC BY-NC), uploaded by Claudio Martins de Souza",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Phimosus infuscatus",
+     "common": "Tapicuru",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/3736",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/417897827/square.jpg",
+     "photo_credit": "(c) Bernard DUPONT, some rights reserved (CC BY-SA)",
+     "photo_license": "cc-by-sa"
+    },
+    {
+     "name": "Mycteria americana",
+     "common": "Cabeça-seca",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/4742",
+     "photo": "https://static.inaturalist.org/photos/108641164/square.jpg",
+     "photo_credit": "(c) Jeff Stauffer, all rights reserved, uploaded by Jeff Stauffer",
+     "photo_license": null
+    },
+    {
+     "name": "Sicalis flaveola",
+     "common": "Canário-da-terra",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/9864",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/220765971/square.jpg",
+     "photo_credit": "(c) Alejandro  Bayer Tamayo, some rights reserved (CC BY-SA)",
+     "photo_license": "cc-by-sa"
+    },
+    {
+     "name": "Furnarius rufus",
+     "common": "João-de-Barro",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/11275",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/182076045/square.jpg",
+     "photo_credit": "(c) Ron Knight, some rights reserved (CC BY)",
+     "photo_license": "cc-by"
+    },
+    {
+     "name": "Manacus manacus",
+     "common": "Rendeira",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/14235",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/61719716/square.jpg",
+     "photo_credit": "(c) Stephen Cresswell, some rights reserved (CC BY-NC-ND), uploaded by Stephen Cresswell",
+     "photo_license": "cc-by-nc-nd"
+    },
+    {
+     "name": "Colaptes melanochloros",
+     "common": "Pica-pau-carijó",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/18250",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/171007754/square.jpeg",
+     "photo_credit": "(c) Gustavo Fernando Durán, some rights reserved (CC BY-NC-SA), uploaded by Gustavo Fernando Durán",
+     "photo_license": "cc-by-nc-sa"
+    },
+    {
+     "name": "Lontra longicaudis",
+     "common": "Lontra-neotropical",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/41778",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/460766073/square.jpg",
+     "photo_credit": "(c) Dan Vickers, some rights reserved (CC BY), uploaded by Dan Vickers",
+     "photo_license": "cc-by"
+    },
+    {
+     "name": "Callithrix aurita",
+     "common": "Sagui-da-serra-escuro",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/43375",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/148382452/square.jpeg",
+     "photo_credit": "(c) Bruno R. Möller, some rights reserved (CC BY-NC), uploaded by Bruno R. Möller",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Harmonia axyridis",
+     "common": "Joaninha-asiática",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/48484",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/30978499/square.jpg",
+     "photo_credit": "(c) Paolo Mazzei, some rights reserved (CC BY-NC), uploaded by Paolo Mazzei",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Lantana camara",
+     "common": "Lantana",
+     "count": 1,
+     "url": "https://www.inaturalist.org/taxa/50333",
+     "photo": "https://static.inaturalist.org/photos/18321647/square.jpeg",
+     "photo_credit": "(c) Efren E. Garcia Villalvazo, all rights reserved, uploaded by Efren E. Garcia Villalvazo",
+     "photo_license": null
+    }
+   ],
+   "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
+  },
+  "camara": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "name": "Câmara Municipal de Santa Rita de Caldas",
+   "site": "https://santaritadecaldas.mg.gov.br/",
+   "items": [
+    {
+     "title": "Requerimento Nº 16/2026",
+     "date": "2026-12-01",
+     "url": "https://santaritadecaldas.mg.gov.br/requerimento-no-16-2026/"
+    },
+    {
+     "title": "Projeto de Lei Ordinária nº 46/2026",
+     "date": "2026-12-01",
+     "url": "https://santaritadecaldas.mg.gov.br/projeto-de-lei-ordinaria-no-46-2026/"
+    },
+    {
+     "title": "Pauta da sessão ordinária – 30/11/2026",
+     "date": "2026-12-01",
+     "url": "https://santaritadecaldas.mg.gov.br/pauta-da-sessao-ordinaria-30-11-2026/"
+    },
+    {
+     "title": "Indicação Nº 74/2026",
+     "date": "2026-12-01",
+     "url": "https://santaritadecaldas.mg.gov.br/indicacao-no-74-2026/"
+    },
+    {
+     "title": "Ata nº 049/2026",
+     "date": "2026-12-01",
+     "url": "https://santaritadecaldas.mg.gov.br/ata-no-049-2026/"
+    },
+    {
+     "title": "Pauta da sessão ordinária – 23/11/2026",
+     "date": "2026-11-24",
+     "url": "https://santaritadecaldas.mg.gov.br/pauta-da-sessao-ordinaria-23-11-2026/"
+    },
+    {
+     "title": "Requerimento Nº 15/2026",
+     "date": "2026-11-24",
+     "url": "https://santaritadecaldas.mg.gov.br/requerimento-no-15-2026/"
+    },
+    {
+     "title": "Indicação Nº 73/2026",
+     "date": "2026-11-24",
+     "url": "https://santaritadecaldas.mg.gov.br/indicacao-no-73-2026/"
+    },
+    {
+     "title": "Ata nº 048/2026 – Reunião Extraordinária",
+     "date": "2026-11-24",
+     "url": "https://santaritadecaldas.mg.gov.br/ata-no-048-2026-reuniao-extraordinaria/"
+    },
+    {
+     "title": "Ata nº 047/2026",
+     "date": "2026-11-24",
+     "url": "https://santaritadecaldas.mg.gov.br/ata-no-047-2026/"
+    }
+   ],
+   "method": "wp",
+   "what": "notícias do site da Câmara (feed RSS)"
+  },
+  "culture": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "counts": {
+    "agente_cultural": 1,
+    "ponto_turistico": 1
+   },
+   "total": 2,
+   "items": [
+    {
+     "name": "Banda Municipal Monsenhor Alderigi",
+     "kind": "agente_cultural",
+     "subtype": "artist_group",
+     "url": "https://mapa.cultura.gov.br/agente/17167413/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -22.0268175,
+     "lon": -46.3384498,
+     "updated": "2026-12-07"
+    },
+    {
+     "name": "Gruta Santa Rita",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/8245477217",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -22.004931,
+     "lon": -46.310868,
+     "updated": "2026-12-06"
+    }
+   ],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
+  },
+  "munic": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sem Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sim"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio material"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio imaterial"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "links": [
+    {
+     "status": "official: escuta pública Lei Aldir Blanc",
+     "url": "https://prefeiturasrc.mg.gov.br/noticia/2277/escuta-publica-sobre-a-lei-aldir-blanc/"
+    },
+    {
+     "status": "press: edital lançado (Oct 2025)",
+     "url": "https://jornalpanoramaminas.com.br/santa-rita-de-caldas-lanca-edital-da-politica-aldir-blanc-para-fomentar-a-cultura-local/"
+    }
+   ],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3159209"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "osm": {
+   "fetched_at": "2026-12-06T21:31:15.055Z",
+   "areas": [],
+   "rivers": [
+    {
+     "name": "Rio Pardo",
+     "url": "https://www.openstreetmap.org/way/428113293"
+    },
+    {
+     "name": "Rio Capivari",
+     "url": "https://www.openstreetmap.org/way/428121994"
+    }
+   ],
+   "springs": [],
+   "places_springs": [],
+   "waterways": 6,
+   "water_bodies": 3,
+   "springs_total": 0,
+   "license": "ODbL, © colaboradores do OpenStreetMap",
+   "url": "https://www.openstreetmap.org/relation/315222",
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
+  },
+  "wikisections": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "Na história de Santa Rita de Caldas, não há nenhum registro de descoberta de ouro, porém, foi através da estrada fixada na Carta Geográfica do Itinerário feito pelo Governador Luiz Diogo da Silva Lobo – 1764- ligando as duas cidades do ouro – Cabo Verde e Ouro Fino – que a atual região do município começou a ser desbravada. No século XVIII o município de Santa Rita de Caldas não tinha minas de ouro para exploração, uma vez que predominavam em seu território as pastagens naturais, porém, com o esgotamento das minas auríferas de outras cidades do sul do estado, o povo da Capitania, que até então se preocupava com a comercialização do ouro, passou a interessar-se pelos campos de criar gado.",
+     "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas#Hist%C3%B3ria"
+    },
+    {
+     "title": "Turismo",
+     "level": 2,
+     "text": "Conhecida também por suas belezas naturais o município é explorado por turistas aventureiros que percorrem suas trilhas desfrutando do magnífico contato com a natureza. Seja para apreciar as vistas privilegiadas do alto de seus picos, seja para praticar esportes radicais como o rapel e o paraglayder, a certeza é que todos saem satisfeitos com os mistérios explorados. Santa Rita de Caldas faz parte do Circuito Turístico Caminhos Gerais que reúne uma cidade do estado de São Paulo (Caconde) e onze cidades do Sul de Minas (Andradas, Bandeira do Sul, Botelhos, Cabo Verde, Caldas, Congonhal, Ipuiúna, Poço Fundo, Poços de Caldas, Santa Rita de Caldas e Senador José Bento).",
+     "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas#Turismo"
+    },
+    {
+     "title": "Ensino Superior",
+     "level": 3,
+     "text": "No município de Santa Rita de Caldas está sediado um polo de apoio presencial da Universidade Aberta do Brasil, onde são oferecidos cursos de graduação e pós-graduação na modalidade a distância pelas Universidades Federais de Itajubá, Juiz de Fora e Lavras.",
+     "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas#Ensino_Superior"
+    },
+    {
+     "title": "Ensino Técnico",
+     "level": 3,
+     "text": "O município conta também com um polo da Rede e-Tec Brasil, onde são ofertados cursos técnico à distância oferecidos por 3 câmpus do IFSULDEMINAS - Muzambinho, Inconfidentes e Machado.",
+     "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas#Ensino_T%C3%A9cnico"
+    }
+   ],
+   "article": "Santa Rita de Caldas",
+   "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "population": {
+    "value": 8460,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 503.011,
+    "year": 2022
+   },
+   "density": {
+    "value": 16.82,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 8537,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
+  "heritage": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "title": "A cidade: história e informações do município",
+     "source": "Prefeitura Municipal de Santa Rita de Caldas",
+     "date": null,
+     "url": "https://www.prefeiturasrc.mg.gov.br/cidade",
+     "kind": "história"
+    }
+   ],
+   "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "osmplaces": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "see": [
+    {
+     "name": "Gruta Santa Rita",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/8245477217",
+     "lat": -22.0049313,
+     "lon": -46.3108676
+    },
+    {
+     "name": "Morro do Alberto",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/558952952",
+     "lat": -22.146,
+     "lon": -46.255
+    },
+    {
+     "name": "Pedra do Itacolomi",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/7262129339",
+     "lat": -21.9902101,
+     "lon": -46.1753075
+    },
+    {
+     "name": "Pico da Pedra Branca",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/558952998",
+     "lat": -21.9778247,
+     "lon": -46.3714812
+    }
+   ],
+   "stay": [],
+   "source": "OpenStreetMap",
+   "license": "ODbL",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+  },
+  "visit": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=Santa%20Rita%20de%20Caldas%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=Santa%20Rita%20de%20Caldas%2C%20Minas%20Gerais%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/Santa%20Rita%20de%20Caldas--MG--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=Santa%20Rita%20de%20Caldas%20MG",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [],
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
+  },
+  "news": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "title": "Vídeo: Imagens mostram possível tornado em Santa Rita de Caldas; veja.",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQQ3h0TlpEMnB6dmxPb2N5ZUt4ZTE0bVY5dHRsSDVyZGUtdmpzUGZZaVh5TUV5MmtDOVlNS2d0N1NESnpxRHUzbk5yY3lCRHJtR0EyM2VJODExUmJHMVZSTWVRaWNNQTNQS0R4VnM4ZUVBRWVJRlRBc0hKRXRsVVBWbk9JZkwtLXNLMXdRNjlETjlMWUtYTk5CaGVYMmh5c2ptdGREVXZRdkRtOWpxQlJJazRzSQ?oc=5",
+     "source": "www.pousoalegre24horas.com.br",
+     "date": "2026-12-02",
+     "collected": false
+    },
+    {
+     "title": "Defesa Civil de Santa Rita de Caldas monitora áreas após granizo",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQalpkZ2VqNEx1ak9TTy1YT3lMZXExZzNvNFRmNWRTQlNNeFBrM2dOQWd6Z3lWVjk2SEl3ZVVNVE5sTU9oSjlPSEVsaEJlLW43b3hBckdCaHpyNVF3YjNGRmdaZUIyek5FS2V6Nnl5MFRHM0NXMGpXLW5mSmpsZ01tQ3BqNUdpd0dUd29QQTZuNEFQMVhmN0ZoZnNHbWdSS2lhMUE?oc=5",
+     "source": "Jornal Panorama Minas",
+     "date": "2026-11-16",
+     "collected": false
+    },
+    {
+     "title": "Programação da Festa de Maio 2026 é divulgada em Santa Rita de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNVGY0RDd3VGRFTEpmd2VZRERQcnFGVnd5TkcxYWFNVk1TSDg2SFRjMEc3cmFXb3Q3NndkYmEwNm1abnUxMVY4b1AwQ1A3d0JBQXJwTFJxdHZCMnlYcGhmYl82dTRJLXpYdVVkOUFNcERiY0ZvY0ZCYWJvVXNVYmxyVHpXUi1PMzg0alBzbnVjaUxCMmE4QjN6dTlSTlQ4S3ZmNDUzZDk5bEYyVV96MENxSWhyYWplT21CS0k3ZEhzYUFaT0cxVkE?oc=5",
+     "source": "Portal da Cidade - Andradas / MG",
+     "date": "2026-04-10",
+     "collected": false
+    },
+    {
+     "title": "Entidades de Santa Rita de Caldas são contempladas com Fundo Social do Sicredi",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQR2NxUm5pR2IxTHpwR0pEaUhWd0g5RXB5aElaT2k4VGt0M3IyZW0xeHV3MWR0YWVZR3VJYnl5eGJySG11LUlZZE5FZUhZbFdRaXR4QmVneGZiVmFkTU5HT3pHZjRMdFhsMjVuTTVha1l1TGxRTUViZE84S3VmTHVHdVlfX2M2WDZQaExqWjZneFdYelhKaTRZWmt5bG43SXY1aURvczhnbmxOeHVQeFFzdDdJNDhidGFHRzkwVGp6a2dGREVGdTNLNldHLXpmSEk3NU5UZzFSclltSTVL?oc=5",
+     "source": "Sicredi",
+     "date": "2025-12-17",
+     "collected": false
+    }
+   ]
+  },
+  "falls": {
+   "fetched_at": "2026-12-09T00:48:25.478Z",
+   "items": [],
+   "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
+  },
+  "gmapsplaces": {
+   "fetched_at": "2026-12-09T10:51:02.048Z",
+   "items": [
+    {
+     "name": "Complexo de Esportes, Lazer e Turismo José Milton Martins",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Complexo+de+Esportes%2C+Lazer+e+Turismo+Jos%C3%A9+Milton+Martins&query_place_id=ChIJFYxsDpKPyZQRvxwKJyENzmU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.031145499999997,
+     "lon": -46.3379093,
+     "place_id": "ChIJFYxsDpKPyZQRvxwKJyENzmU"
+    },
+    {
+     "name": "Pedra Serra do Rio Claro",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pedra+Serra+do+Rio+Claro&query_place_id=ChIJy7clawCRyZQRyALVHbXxCIc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.018227,
+     "lon": -46.374433599999996,
+     "place_id": "ChIJy7clawCRyZQRyALVHbXxCIc"
+    },
+    {
+     "name": "Pico da Gineta",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pico+da+Gineta&query_place_id=ChIJMzpiVwCJyZQRt10Go5kCRzM",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.996958,
+     "lon": -46.264236399999994,
+     "place_id": "ChIJMzpiVwCJyZQRt10Go5kCRzM"
+    },
+    {
+     "name": "Portal de Santa Rita de Caldas",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Portal+de+Santa+Rita+de+Caldas&query_place_id=ChIJxYwlMwCPyZQRFJd0yePJh9s",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0269658,
+     "lon": -46.323465999999996,
+     "place_id": "ChIJxYwlMwCPyZQRFJd0yePJh9s"
+    },
+    {
+     "name": "Praça Governador Valadares",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Governador+Valadares&query_place_id=ChIJZ5Mea_iPyZQRhMcVRC3Nz3k",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0247903,
+     "lon": -46.338962599999995,
+     "place_id": "ChIJZ5Mea_iPyZQRhMcVRC3Nz3k"
+    },
+    {
+     "name": "Praça Padre Alderigi",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pra%C3%A7a+Padre+Alderigi&query_place_id=ChIJrbP62JOPyZQRt8wPvZnAp58",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -22.0285787,
+     "lon": -46.3378152,
+     "place_id": "ChIJrbP62JOPyZQRt8wPvZnAp58"
+    }
+   ],
+   "source": "Google Maps",
+   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true
+  },
+  {
+   "id": "photos",
+   "ok": true
+  },
+  {
+   "id": "inat",
+   "ok": true
+  },
+  {
+   "id": "camara",
+   "ok": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true
+  },
+  {
+   "id": "pnab",
+   "ok": true
+  },
+  {
+   "id": "osm",
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
+   "id": "ibge",
+   "ok": true
+  },
+  {
+   "id": "heritage",
+   "ok": true
+  },
+  {
+   "id": "spots",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "geopark",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "osmplaces",
+   "ok": true
+  },
+  {
+   "id": "visit",
+   "ok": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

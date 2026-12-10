@@ -1,0 +1,1764 @@
+{
+ "slug": "aguas-da-prata",
+ "name": "Águas da Prata",
+ "uf": "SP",
+ "ibge": 3500402,
+ "lat": -21.9319,
+ "lon": -46.7178,
+ "generated_at": "2026-12-08T20:39:27.092Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "title": "Águas da Prata",
+   "description": "município brasileiro do estado de São Paulo",
+   "extract": "Águas da Prata é um município brasileiro do estado de São Paulo, localizado a 238 km da capital, na encosta do planalto do vulcão de Poços de Caldas. Suas atrações naturais atraem turistas de todo país. O município é formado pela sede e pelo distrito de São Roque da Fartura.",
+   "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata",
+   "revised": "2026-11-06",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "Águas da Prata is a Brazilian municipality in the state of São Paulo. As of 2020, it had an estimated population of 8,221 in an area of 143 km2 (55 sq mi).",
+    "url": "https://en.wikipedia.org/wiki/%C3%81guas_da_Prata"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Aguas_da_Prata_-_Brazil.JPG/330px-Aguas_da_Prata_-_Brazil.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "qid": "Q1647805",
+   "url": "https://www.wikidata.org/wiki/Q1647805",
+   "population": {
+    "value": 7463,
+    "year": 2025
+   },
+   "area_km2": 142.588,
+   "elevation_m": null,
+   "website": "http://www.aguasdaprata.sp.gov.br",
+   "ibge": "3500402",
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda 12.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/ParqueestadualAguasdaPrataPessoabsurda_12.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda_12.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-08 16:03:16",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda 11.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/ParqueestadualAguasdaPrataPessoabsurda_11.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda_11.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-05-27 16:16:36",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataAndrea 5.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/ParqueestadualAguasdaPrataAndrea_5.jpg/960px-ParqueestadualAguasdaPrataAndrea_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataAndrea_5.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-05-27 16:15:32",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataAndrea 3.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/ParqueestadualAguasdaPrataAndrea_3.jpg/960px-ParqueestadualAguasdaPrataAndrea_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataAndrea_3.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-05-27 16:16:17",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda2345.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/ParqueestadualAguasdaPrataPessoabsurda2345.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda2345.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda2345.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-14 15:41:51",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda005.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/ParqueestadualAguasdaPrataPessoabsurda005.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda005.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:05",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda006.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/ParqueestadualAguasdaPrataPessoabsurda006.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda006.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:22",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda010.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/ParqueestadualAguasdaPrataPessoabsurda010.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda010.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:55",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda009.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ParqueestadualAguasdaPrataPessoabsurda009.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda009.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:31",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda011.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ParqueestadualAguasdaPrataPessoabsurda011.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda011.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:45:14",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda012.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/ParqueestadualAguasdaPrataPessoabsurda012.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda012.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:45:36",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda013.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/ParqueestadualAguasdaPrataPessoabsurda013.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda013.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:46:04",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda014.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/ParqueestadualAguasdaPrataPessoabsurda014.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda014.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:46:25",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda016.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/ParqueestadualAguasdaPrataPessoabsurda016.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda016.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:49:17",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda017.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/ParqueestadualAguasdaPrataPessoabsurda017.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda017.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:55:54",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda018.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ParqueestadualAguasdaPrataPessoabsurda018.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda018.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:56:27",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda019.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/ParqueestadualAguasdaPrataPessoabsurda019.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda019.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:56:35",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda020.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/ParqueestadualAguasdaPrataPessoabsurda020.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda020.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:57:04",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9319,-46.7178"
+  },
+  "inat": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "place_id": 24751,
+   "place": "Águas da Prata, SP, BR",
+   "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research",
+   "species_url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research&view=species",
+   "species_total": 295,
+   "observations_total": 564,
+   "by_group": {
+    "Aves": 68,
+    "Mammalia": 10,
+    "Reptilia": 21,
+    "Amphibia": 4,
+    "Insecta": 128,
+    "Plantae": 39,
+    "Fungi": 5,
+    "Arachnida": 17,
+    "Actinopterygii": 1
+   },
+   "quality": "grau pesquisa (identificação confirmada pela comunidade)",
+   "top": [
+    {
+     "name": "Sapajus nigritus",
+     "common": "Macaco-prego-preto",
+     "count": 20,
+     "url": "https://www.inaturalist.org/taxa/410834",
+     "photo": "https://static.inaturalist.org/photos/38817686/square.jpg",
+     "photo_credit": "(c) Eden Fontes, all rights reserved, uploaded by Eden Fontes",
+     "photo_license": null
+    },
+    {
+     "name": "Boa constrictor",
+     "common": "Jiboia",
+     "count": 11,
+     "url": "https://www.inaturalist.org/taxa/32093",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/588689904/square.jpg",
+     "photo_credit": "(c) nicolas burnel, some rights reserved (CC BY-NC), uploaded by nicolas burnel",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Methona themisto",
+     "common": "Borboleta-do-manacá",
+     "count": 10,
+     "url": "https://www.inaturalist.org/taxa/119084",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/181548391/square.jpg",
+     "photo_credit": "no rights reserved, uploaded by Frank Thomas Sautter",
+     "photo_license": "cc0"
+    },
+    {
+     "name": "Cariama cristata",
+     "common": "Seriema",
+     "count": 9,
+     "url": "https://www.inaturalist.org/taxa/14",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/467050157/square.jpg",
+     "photo_credit": "(c) Mauricio Silvera, some rights reserved (CC BY-NC), uploaded by Mauricio Silvera",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Penelope obscura",
+     "common": "Jacuguaçu",
+     "count": 8,
+     "url": "https://www.inaturalist.org/taxa/2060",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/254236224/square.jpg",
+     "photo_credit": "(c) Claudio Martins de Souza, some rights reserved (CC BY-NC), uploaded by Claudio Martins de Souza",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Sicalis flaveola",
+     "common": "Canário-da-terra",
+     "count": 8,
+     "url": "https://www.inaturalist.org/taxa/9864",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/220765971/square.jpg",
+     "photo_credit": "(c) Alejandro  Bayer Tamayo, some rights reserved (CC BY-SA)",
+     "photo_license": "cc-by-sa"
+    },
+    {
+     "name": "Ramphastos toco",
+     "common": "Tucano-toco",
+     "count": 8,
+     "url": "https://www.inaturalist.org/taxa/18793",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/63281117/square.jpg",
+     "photo_credit": "(c) Paul Steeves, some rights reserved (CC BY-NC), uploaded by Paul Steeves",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Spilotes pullatus",
+     "common": "Caninana",
+     "count": 8,
+     "url": "https://www.inaturalist.org/taxa/28627",
+     "photo": "https://static.inaturalist.org/photos/123107755/square.jpeg",
+     "photo_credit": "(c) Jose Cueva Santos, all rights reserved, uploaded by Jose Cueva Santos",
+     "photo_license": null
+    },
+    {
+     "name": "Pachycoris torridus",
+     "common": "Percevejo-do-Pinhão-Manso",
+     "count": 7,
+     "url": "https://www.inaturalist.org/taxa/119097",
+     "photo": "https://static.inaturalist.org/photos/32018942/square.jpg",
+     "photo_credit": "(c) pbertner, all rights reserved, uploaded by pbertner",
+     "photo_license": null
+    },
+    {
+     "name": "Ortilia ithra",
+     "common": null,
+     "count": 7,
+     "url": "https://www.inaturalist.org/taxa/370815",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/2933982/square.jpg",
+     "photo_credit": "(c) Gustavo Fernando Durán, some rights reserved (CC BY-NC-SA)",
+     "photo_license": "cc-by-nc-sa"
+    },
+    {
+     "name": "Lepidocolaptes angustirostris",
+     "common": "Arapaçu-de-cerrado",
+     "count": 6,
+     "url": "https://www.inaturalist.org/taxa/11589",
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/53389617/square.jpg",
+     "photo_credit": "(c) Paul Donahue, some rights reserved (CC BY-NC), uploaded by Paul Donahue",
+     "photo_license": "cc-by-nc"
+    },
+    {
+     "name": "Fluvicola nengeta",
+     "common": "Lavadeira-mascarada",
+     "count": 6,
+     "url": "https://www.inaturalist.org/taxa/17278",
+     "photo": "https://static.inaturalist.org/photos/432771775/square.jpg",
+     "photo_credit": "(c) Luciano Bernardes, all rights reserved, uploaded by Luciano Bernardes",
+     "photo_license": null
+    }
+   ],
+   "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
+  },
+  "camara": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "name": "Câmara Municipal de Águas da Prata",
+   "site": "https://www.cmaguasdaprata.sp.gov.br/",
+   "items": [
+    {
+     "title": "Câmara realiza audiência pública da LOA 2027 e 26ª Sessão Extraordinária na próxima segunda-feira (7)",
+     "date": "2026-12-04",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/684/camara-realiza-audiencia-publica-da-loa-2027-e-26-sessao-extraordinaria-na-proxima-segunda-feira-7/"
+    },
+    {
+     "title": "Câmara Municipal promove audiência pública para debater os impactos da estrada municipal entre Águas da Prata e São Roque da Fartura",
+     "date": "2026-12-02",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/683/camara-municipal-promove-audiencia-publica-para-debater-os-impactos-da-estrada-municipal-entre-aguas-da-prata-e-sao-roque-da-fartura/"
+    },
+    {
+     "title": "AVISO À POPULAÇÃO",
+     "date": "2026-11-30",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/682/aviso-a-populacao/"
+    },
+    {
+     "title": "11ª sessão extraordinária será na próxima segunda-feira, dia 23 de novembro",
+     "date": "2026-11-19",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/681/11-sessao-extraordinaria-sera-na-proxima-segunda-feira-dia-23-de-novembro/"
+    },
+    {
+     "title": "25ª sessão ordinária será na próxima segunda-feira, dia 16 de novembro",
+     "date": "2026-11-13",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/680/25-sessao-ordinaria-sera-na-proxima-segunda-feira-dia-16-de-novembro/"
+    },
+    {
+     "title": "Câmara Municipal realiza sessões solenes nesta sexta-feira",
+     "date": "2026-11-12",
+     "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/679/camara-municipal-realiza-sessoes-solenes-nesta-sexta-feira/"
+    }
+   ],
+   "method": "ds",
+   "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
+  },
+  "culture": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "counts": {
+    "espaco_cultural": 3,
+    "ponto_turistico": 4,
+    "nascente": 3,
+    "agente_cultural": 2
+   },
+   "total": 12,
+   "items": [
+    {
+     "name": "Biblioteca Municipal",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/477737175",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.936214,
+     "lon": -46.715169,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Cristo Redentor de Águas da Prata",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/3980755524",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.939509,
+     "lon": -46.721601,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Espaço Cultural Boca do Leão",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/545374006",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.946565,
+     "lon": -46.683285,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Espaço Rizoma",
+     "kind": "espaco_cultural",
+     "subtype": null,
+     "url": null,
+     "source": "editor",
+     "license": "informado pelo editor",
+     "verified": false,
+     "lat": null,
+     "lon": null,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Fontanário Prata",
+     "kind": "nascente",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/3980755525",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.939617,
+     "lon": -46.715491,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Fonte Vilela",
+     "kind": "nascente",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/4156378416",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.933479,
+     "lon": -46.715365,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Gruta",
+     "kind": "nascente",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/4709071193",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.937186,
+     "lon": -46.716334,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Gruta Nossa Senhora das Lourdes",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/477582696",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.937284,
+     "lon": -46.716429,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Guardiões da Terra",
+     "kind": "agente_cultural",
+     "subtype": null,
+     "url": "https://instagram.com/earthguardians_br",
+     "source": "floresta_ativista",
+     "license": "Rede Floresta Ativista (API pública)",
+     "verified": false,
+     "lat": null,
+     "lon": null,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Museu Boca do Leão",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/way/545374007",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": false,
+     "lat": -21.946478,
+     "lon": -46.68304,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "Ponte de Pedra",
+     "kind": "ponto_turistico",
+     "subtype": null,
+     "url": "https://www.openstreetmap.org/node/14064657162",
+     "source": "OpenStreetMap",
+     "license": "ODbL",
+     "verified": true,
+     "lat": -21.996806,
+     "lon": -46.635656,
+     "updated": "2026-12-06"
+    },
+    {
+     "name": "TUPÃ LEVI",
+     "kind": "agente_cultural",
+     "subtype": "cultural_center",
+     "url": "https://mapa.cultura.gov.br/agente/1006822/",
+     "source": "mapa_cultura",
+     "license": "Mapa Cultura BR (dados abertos do MinC)",
+     "verified": false,
+     "lat": -21.945553312967,
+     "lon": -46.722750525781,
+     "updated": "2026-12-07"
+    }
+   ],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
+  },
+  "munic": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sem Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sim"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio material"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com previsão de tombamento de patrimônio imaterial"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "links": [
+    {
+     "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)",
+     "url": "https://falasaojoao.com.br/aguas-da-prata-edital-cultural-pnab-2026"
+    },
+    {
+     "status": "official: escuta PNAB (prefeitura SP)",
+     "url": "https://www.aguasdaprata.sp.gov.br/noticia/6078/prefeitura-de-aguas-da-prata-realiza-escuta-sobre-pnab-2025/"
+    }
+   ],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3500402"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "osm": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "areas": [
+    {
+     "name": "Reserva Estadual de Águas da Prata",
+     "class": "7",
+     "designation": "reserva estadual",
+     "url": "https://www.openstreetmap.org/way/245380404"
+    }
+   ],
+   "rivers": [
+    {
+     "name": "Rio da Prata",
+     "url": "https://www.openstreetmap.org/way/255710857"
+    }
+   ],
+   "springs": [
+    {
+     "name": "Fontanário Prata",
+     "url": "https://www.openstreetmap.org/node/3980755525",
+     "lat": -21.9396173,
+     "lon": -46.7154913
+    },
+    {
+     "name": "Fonte Vilela",
+     "url": "https://www.openstreetmap.org/node/4156378416",
+     "lat": -21.9334788,
+     "lon": -46.7153654
+    },
+    {
+     "name": "Gruta",
+     "url": "https://www.openstreetmap.org/node/4709071193",
+     "lat": -21.9371859,
+     "lon": -46.7163336
+    }
+   ],
+   "places_springs": [
+    {
+     "name": "Fontanário Prata",
+     "url": "https://www.openstreetmap.org/node/3980755525",
+     "source": "OpenStreetMap",
+     "lat": -21.939617,
+     "lon": -46.715491
+    },
+    {
+     "name": "Fonte Vilela",
+     "url": "https://www.openstreetmap.org/node/4156378416",
+     "source": "OpenStreetMap",
+     "lat": -21.933479,
+     "lon": -46.715365
+    },
+    {
+     "name": "Gruta",
+     "url": "https://www.openstreetmap.org/node/4709071193",
+     "source": "OpenStreetMap",
+     "lat": -21.937186,
+     "lon": -46.716334
+    }
+   ],
+   "waterways": 19,
+   "water_bodies": 28,
+   "springs_total": 3,
+   "license": "ODbL, © colaboradores do OpenStreetMap",
+   "url": "https://www.openstreetmap.org/relation/298075",
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+  },
+  "wikisections": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "title": "Estância hidromineral",
+     "level": 2,
+     "text": "Águas da Prata é um dos 11 municípios paulistas considerados estâncias hidrominerais pelo Estado de São Paulo, por cumprirem determinados pré-requisitos definidos por Lei Estadual. Tal status garante a esses municípios uma verba maior por parte do Estado para a promoção do turismo regional. Também, o município adquire o direito de agregar junto a seu nome o título de Estância Hidromineral, termo pelo qual passa a ser designado tanto pelo expediente municipal oficial quanto pelas referências estaduais.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Est%C3%A2ncia_hidromineral"
+    },
+    {
+     "title": "Toponímia",
+     "level": 2,
+     "text": "\"Águas\" é porque a cidade possui muitas águas termais. A origem do nome \"Prata\" vem de uma corruptela do tupi-guarani “Pay tâ”, que ao ser pronunciada pelos portugueses tornou-se “Prata”. Em tupi-guarani, “Pay tâ” significa “água dependurada” em virtude da alta mineralização das águas que ao escorrerem próximas as minas, formando estalactites.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Topon%C3%ADmia"
+    },
+    {
+     "title": "História",
+     "level": 2,
+     "text": "A formação natural, geológica, mineral e social da cidade é resultado de fatos históricos de grande relevância nacional, como: o extinto ciclo do ouro, a proximidade física com antiga atividade vulcânica, a evolução do ciclo do café e a Revolução de 1932.Tudo isso conduziu ao surgimento de estradas de ferro e ferrovias, e ao comércio e terapias das águas minero medicinais. A descoberta da primeira fonte de “Águas da Prata” é atribuída ao acaso.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Hist%C3%B3ria",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Esta%C3%A7%C3%A3o_de_Prata_-_1%2C_Acervo_do_Museu_Paulista_da_USP_%28cropped%29.jpg/960px-Esta%C3%A7%C3%A3o_de_Prata_-_1%2C_Acervo_do_Museu_Paulista_da_USP_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Esta%C3%A7%C3%A3o_de_Prata_-_1,_Acervo_do_Museu_Paulista_da_USP_(cropped).jpg",
+      "title": "Estação de Prata - 1, Acervo do Museu Paulista da USP (cropped).jpg",
+      "author": "José Rosael/Hélio Nobre/Museu Paulista da USP",
+      "license": "Public domain",
+      "license_url": null
+     }
+    },
+    {
+     "title": "Formação territorial-administrativa",
+     "level": 3,
+     "text": "Histórico da formação do município: Distrito criado com a denominação de Estância Hidromineral de Águas da Prata (ex-povoado de Prata) pela Lei Estadual nº 2.093, de 23/12/1925, no município de São João da Boa Vista. Elevado à categoria de município com a denominação Águas da Prata pelo Decreto-lei Estadual nº 7.277, de 03/07/1935, desmembrado de São João da Boa Vista. Instalado em 16/12/1935. Pela Lei Estadual nº 233, de 24/12/1948, é criado o distrito de São Roque da Fartura.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Forma%C3%A7%C3%A3o_territorial-administrativa"
+    },
+    {
+     "title": "Clima",
+     "level": 3,
+     "text": "O clima do município é do tipo Cwb na classificação climática de Köppen.[carece de fontes]? Apresenta verões quentes e chuvosos e invernos secos e frios. A temperatura média anual é de 19,3 °C, sendo 23,8 °C a média das temperaturas máximas e 14,7 °C a das mínimas. Janeiro, fevereiro, março e dezembro são os meses mais chuvosos, e maio, junho, julho e agosto os mais secos. Outono e primavera são estações de transição.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Clima",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/%C3%81guas_da_Prata._-_panoramio_%281%29.jpg/960px-%C3%81guas_da_Prata._-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:%C3%81guas_da_Prata._-_panoramio_(1).jpg",
+      "title": "Águas da Prata. - panoramio (1).jpg",
+      "author": "joao batista Shimoto",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    },
+    {
+     "title": "Topografia",
+     "level": 3,
+     "text": "Em sua topografia conta com dois picos: O Mirante da Lajinha tem em seu topo várias torres de retransmissores de televisão, bem como atendimento de suporte da Cesp, Telesp, Polícia Militar, entre outros O Pico do Gavião é utilizado para a prática de esportes como asa delta e paraglider. A sede do município está situada no sopé da Serra da Mantiqueira, a uma altitude de 840 m.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Topografia",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/No_Pico_do_Gavi%C3%A3o_2016-07-03_-_panoramio_%285%29.jpg/960px-No_Pico_do_Gavi%C3%A3o_2016-07-03_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:No_Pico_do_Gavi%C3%A3o_2016-07-03_-_panoramio_(5).jpg",
+      "title": "No Pico do Gavião 2016-07-03 - panoramio (5).jpg",
+      "author": "Isack Ryuji Minowa",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    },
+    {
+     "title": "Hidrografia",
+     "level": 3,
+     "text": "O Rio Quartel e o Rio da Prata são enriquecidos por nascente de água mineral, destacando-se as radioativas, bicarbonatadas e magnesianas. Entre as radioativas destaca-se a Vilela, que pode ser utilizada nas dependências do Bosque, constatando em análise a existência de 186 machês de radioatividade na fonte. Conta com um balneário de propriedade da Secretaria de Esportes e Turismo construído na década de 70, sendo o autor do projeto João Walter Toscano Rio Jaguari Mirim",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Hidrografia"
+    },
+    {
+     "title": "Dados demográficos",
+     "level": 3,
+     "text": "Dados do Censo - 2010 População total: 7.584 Urbana: 6.771 Rural: 813 Homens: 3.747 Mulheres: 3.837 Densidade demográfica: 50,01 hab./km² Mortalidade infantil até um ano: 12,52 por mil Expectativa de vida: 73,11 anos Taxa de fecundidade: 2,11 filhos por mulher Taxa de alfabetização: 91,41% Índice de Desenvolvimento Humano (IDH-M): 0,810 IDH-M Renda: 0,745 IDH-M Longevidade: 0,802 IDH-M Educação: 0,884 (Fonte: IPEADATA)",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Dados_demogr%C3%A1ficos"
+    },
+    {
+     "title": "Política e administração",
+     "level": 2,
+     "text": "Prefeita: Regina Helena Janizelo Moraes (PSC) (2021/2024) Vice-prefeito: Ângelo (PTB) (2021/2024) Presidente da câmara: Fábio Ferraz de Campos (PV) (2017/2018)",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Pol%C3%ADtica_e_administra%C3%A7%C3%A3o"
+    },
+    {
+     "title": "Águas minerais",
+     "level": 3,
+     "text": "A Águas Prata é uma tradicional empresa de águas minerais e bebidas instalada na cidade desde 1876, tendo assim mais de 140 anos de tradição no envase de água mineral.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#%C3%81guas_minerais"
+    },
+    {
+     "title": "Ferrovias",
+     "level": 3,
+     "text": "A cidade foi servida por ferrovia a partir de 1886 quando foi aberto o Ramal de Caldas da Companhia Mogiana de Estradas de Ferro que tinha Caldas, atual Poços de Caldas, como estação final da linha. A cidade teve a sua origem a partir da estação ferroviária, que também era conhecida como Raiz da Serra, por ser a última antes de uma subida de serra. Os trens de passageiros regulares circularam até 1976. Pelo ramal, também circularam os trens turísticos interestaduais da antiga Fepasa até 1998 e em 2016 ainda passavam pelo local trens cargueiros com minério de bauxita destinados para a fábrica da Companhia Brasileira de Alumínio.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Ferrovias",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/%C3%81guas_da_Prata_009.jpg/960px-%C3%81guas_da_Prata_009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:%C3%81guas_da_Prata_009.jpg",
+      "title": "Águas da Prata 009.jpg",
+      "author": "Sturm",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    },
+    {
+     "title": "Comunicações",
+     "level": 3,
+     "text": "O sistema de telefones automáticos foi inaugurado na cidade em 1973 pela Telecomunicações de São Paulo (TELESP), que também implantou o sistema de discagem direta à distância (DDD) em 1976 com o código de área (0196). Anteriormente a cidade era atendida pela Companhia Telefônica Brasileira (CTB). Na década de 90 o código DDD da cidade foi alterado para (019), para padronização do sistema telefônico com a telefonia celular que estava sendo implantada em todo o estado.",
+     "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata#Comunica%C3%A7%C3%B5es"
+    }
+   ],
+   "article": "Águas da Prata",
+   "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "population": {
+    "value": 7369,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 142.673,
+    "year": 2022
+   },
+   "density": {
+    "value": 51.65,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 7457,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
+  "heritage": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "title": "A cidade: história e estância hidromineral",
+     "source": "Prefeitura Municipal de Águas da Prata",
+     "date": null,
+     "url": "https://www.aguasdaprata.sp.gov.br/cidade",
+     "kind": "história"
+    },
+    {
+     "title": "Conheça o município turístico de Águas da Prata",
+     "source": "Governo do Estado de São Paulo, Turismo",
+     "date": null,
+     "url": "https://plataforma.turismo.sp.gov.br/conheca-o-municipio-turistico-de-aguas-da-prata",
+     "kind": "turismo"
+    },
+    {
+     "title": "Reforma do São Paulo Hotel e da Farmácia Santana, resgate do patrimônio histórico",
+     "source": "Prefeitura Municipal de Águas da Prata",
+     "date": null,
+     "url": "https://www.aguasdaprata.sp.gov.br/noticia/6478/aguas-da-prata-se-prepara-para-resgatar-seu-passado-com-reforma-do-sao-paulo-hotel-e-farmacia-santana/",
+     "kind": "patrimônio"
+    }
+   ],
+   "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "spots": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "name": "Cristo Redentor (Complexo do Cristo)",
+     "slug": "cristo-redentor",
+     "status": {
+      "label": "FECHADO",
+      "pt": "Interditado para veículos e pedestres desde fevereiro de 2024, por motivo de segurança durante as obras, segundo a Prefeitura. A Prefeitura diz manter a previsão de reabertura para dezembro de 2026, condicionada à liberação de recursos do Estado. Não encontramos, nas fontes consultadas, aviso de reabertura.",
+      "en": "Closed to vehicles and pedestrians since February 2024 for safety during works, according to the city hall. The city hall says the reopening forecast is still December 2026, conditional on the State releasing funds. We found no reopening notice in the sources consulted.",
+      "source": "Prefeitura Municipal de Águas da Prata",
+      "url": "https://www.aguasdaprata.sp.gov.br/noticia/6376/prefeitura-esclarece-situacao-das-obras-de-revitalizacao-e-mirante-do-complexo-do-cristo/",
+      "when": "24/06/2026"
+     },
+     "facts": [
+      {
+       "pt": "A Prefeitura informa duas frentes de obra, ambas com recursos do Governo do Estado: acesso e entorno do Cristo (convênio de R$ 1 milhão) e Complexo Turístico do Mirante do Cristo (verba do DADETUR, cerca de R$ 2,5 milhões).",
+       "en": "The city hall reports two works fronts, both State-funded: access and surroundings (R$ 1 million agreement) and the Mirante do Cristo tourist complex (DADETUR funds, about R$ 2.5 million).",
+       "source": "Prefeitura Municipal de Águas da Prata",
+       "url": "https://www.aguasdaprata.sp.gov.br/noticia/6376/prefeitura-esclarece-situacao-das-obras-de-revitalizacao-e-mirante-do-complexo-do-cristo/",
+       "when": "24/06/2026"
+      },
+      {
+       "pt": "Segundo a Prefeitura, o ritmo das obras decorre de pendências na prestação de contas de etapas anteriores, e o avanço depende de parcelas retidas pelo Estado (R$ 500 mil da Secretaria de Governo e cerca de R$ 1,6 milhão do DADETUR).",
+       "en": "According to the city hall, the pace of the works stems from accountability pending items from earlier stages, and progress depends on instalments withheld by the State (R$ 500,000 from the Secretaria de Governo and about R$ 1.6 million from DADETUR).",
+       "source": "Prefeitura Municipal de Águas da Prata",
+       "url": "https://www.aguasdaprata.sp.gov.br/noticia/6376/prefeitura-esclarece-situacao-das-obras-de-revitalizacao-e-mirante-do-complexo-do-cristo/",
+       "when": "24/06/2026"
+      },
+      {
+       "pt": "Em março de 2026 a Prefeitura já havia informado que o acesso ao Cristo Redentor e ao Balneário seguia proibido, por serem oficialmente obras em andamento.",
+       "en": "In March 2026 the city hall had already said access to the Cristo Redentor and the Balneário remained prohibited, since both are officially works in progress.",
+       "source": "Fala São João, reproduzindo informe da Prefeitura",
+       "url": "https://falasaojoao.com.br/obras-do-balneario-e-do-cristo-seguem-interditadas-em-aguas-da-prata-apos-bloqueio-de-recursos-estaduais",
+       "when": "03/03/2026"
+      }
+     ],
+     "ideas": []
+    },
+    {
+     "name": "Balneário Teotônio Vilela (antigo Balneário Municipal)",
+     "slug": "balneario",
+     "status": {
+      "label": "FECHADO",
+      "pt": "Acesso proibido, por ser oficialmente obra em andamento, segundo a Prefeitura. O prédio funcionou como balneário até 1998 e segue sem reabertura.",
+      "en": "Access prohibited because it is officially a work in progress, according to the city hall. The building worked as a bathhouse until 1998 and has not reopened.",
+      "source": "Fala São João, reproduzindo informe da Prefeitura de Águas da Prata",
+      "url": "https://falasaojoao.com.br/obras-do-balneario-e-do-cristo-seguem-interditadas-em-aguas-da-prata-apos-bloqueio-de-recursos-estaduais",
+      "when": "03/03/2026"
+     },
+     "facts": [
+      {
+       "pt": "Projeto de João Walter Toscano, Odiléa Setti Toscano e Massayoshi Kamimura, inaugurado em 1974.",
+       "en": "Designed by João Walter Toscano, Odiléa Setti Toscano and Massayoshi Kamimura, opened in 1974.",
+       "source": "Vitruvius, revista Minha Cidade (Maria Isabel Pereira)",
+       "url": "https://vitruvius.com.br/revistas/read/minhacidade/23.272/8735",
+       "when": "mar. 2023"
+      },
+      {
+       "pt": "Em 2009, a Comissão do Departamento de Arquitetura do Centre Georges Pompidou, em Paris, o escolheu para integrar o acervo permanente da instituição.",
+       "en": "In 2009 the architecture department committee of the Centre Georges Pompidou in Paris chose it for the institution's permanent collection.",
+       "source": "Vitruvius, revista Minha Cidade",
+       "url": "https://vitruvius.com.br/revistas/read/minhacidade/23.272/8735",
+       "when": "mar. 2023"
+      },
+      {
+       "pt": "Em 1984 foi considerado o melhor balneário da América do Sul pelo Prêmio APCA, segundo o considerando de uma deliberação do CAU/SP.",
+       "en": "In 1984 it was named the best bathhouse in South America by the APCA Prize, according to a recital in a CAU/SP resolution.",
+       "source": "CAU/SP, Comissão de Patrimônio Cultural, Deliberação 050/2023",
+       "url": "https://transparencia.causp.gov.br/wp-content/uploads/Deliberacao-no-050.2023-CPC-CAUSP-09.05.2023-Tombamento-do-Balneario-Teotonio-Vilela-00179.0011292023-06.pdf",
+       "when": "09/05/2023"
+      },
+      {
+       "pt": "O programa original reunia atividades culturais, esportivas, recreação e lazer, com instalações termais, auditório, espaços esportivos e comerciais, segundo o Núcleo Docomomo SP. O anfiteatro tem iluminação zenital e longarinas desenhadas por Sérgio Rodrigues, segundo o Vitruvius.",
+       "en": "The original programme combined cultural and sports activities, recreation and leisure, with thermal facilities, an auditorium, sports and commercial spaces, according to Núcleo Docomomo SP. The amphitheatre has zenithal lighting and seating designed by Sérgio Rodrigues, according to Vitruvius.",
+       "source": "Núcleo Docomomo SP (nota sem data) e Vitruvius",
+       "url": "https://www.nucleodocomomosp.com.br/balnearioaguasdapratasp",
+       "when": "nota sem data; mar. 2023"
+      },
+      {
+       "pt": "Fechado como balneário desde 1998. Em dezembro de 2015, a reportagem registrava o prédio em ruínas e a Câmara sem aprovar o projeto de revitalização enviado pela Prefeitura (investimento mínimo de R$ 5 milhões, segundo a Prefeitura).",
+       "en": "Closed as a bathhouse since 1998. In December 2015 the report described the building in ruins and the Council not approving the city hall's revitalisation project (minimum investment R$ 5 million, according to the city hall).",
+       "source": "G1 São Carlos e Araraquara (EPTV)",
+       "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2015/12/balneario-cartao-postal-de-aguas-da-prata-esta-abandonado-ha-17-anos.html",
+       "when": "02/12/2015"
+      },
+      {
+       "pt": "Em fevereiro de 2017, o Ministério Público Federal em São João da Boa Vista abriu investigação sobre o abandono do balneário e pediu informações à Prefeitura sobre a desativação, repasses e processo de tombamento.",
+       "en": "In February 2017 the federal prosecutors' office in São João da Boa Vista opened an investigation into the abandonment and asked the city hall about the closure, funding transfers and the heritage-listing process.",
+       "source": "Mococa 24 Horas, com nota da Procuradoria da República em SP",
+       "url": "https://mococa24horas.com.br/noticias/det/3098/justica-apura-abandono-de-balneario-em-aguas-da-prata",
+       "when": "24/02/2017"
+      },
+      {
+       "pt": "O tombamento municipal (Lei 2.080/2014, pelo Comdephicn) foi revogado em 2017, segundo o CAU/SP, que registra a revogação como feita sem justificativas. A mesma deliberação apoia o pedido de tombamento.",
+       "en": "The municipal heritage listing (Law 2,080/2014, by Comdephicn) was revoked in 2017, according to CAU/SP, which records the revocation as made without justification. The same resolution supports the listing request.",
+       "source": "CAU/SP, Comissão de Patrimônio Cultural, Deliberação 050/2023",
+       "url": "https://transparencia.causp.gov.br/wp-content/uploads/Deliberacao-no-050.2023-CPC-CAUSP-09.05.2023-Tombamento-do-Balneario-Teotonio-Vilela-00179.0011292023-06.pdf",
+       "when": "09/05/2023"
+      },
+      {
+       "pt": "Em setembro de 2022, a Câmara debateu a falta de projeto para a reforma do balneário, que já estava em andamento.",
+       "en": "In September 2022 the Municipal Council debated the lack of a project for the bathhouse renovation, which was already under way.",
+       "source": "Câmara Municipal de Águas da Prata",
+       "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/376/falta-de-projeto-para-reforma-do-balneario-teotonio-vilela-ja-em-andamento-e-a-falta-de-projeto-para-a-reforma-do-cristo-redentor-estiveram-em-debate-na-sessao/",
+       "when": "23/09/2022"
+      },
+      {
+       "pt": "Segundo a ONG Amigos da Arte (APAA), a primeira etapa da revitalização, financiada pelo DADETUR, foi concluída em 3 de julho de 2024, e o bem está em processo de tombamento.",
+       "en": "According to the APAA arts association, the first stage of the revitalisation, funded by DADETUR, was completed on 3 July 2024, and the building is in a heritage-listing process.",
+       "source": "Amigos da Arte (APAA)",
+       "url": "https://amigosdaarte.org.br/patrimonio/complexo-turistico-eventos-e-convencoes-de-aguas-de-prata-antigo-balneario/",
+       "when": "página sem data; etapa de 03/07/2024"
+      },
+      {
+       "pt": "Em março de 2026, a Prefeitura atribuiu a interrupção das obras a pendências de prestação de contas da gestão anterior e ao bloqueio de repasses do Estado, e disse que a empresa contratada segue responsável pelos equipamentos instalados.",
+       "en": "In March 2026 the city hall attributed the stoppage to accountability pending items from the previous administration and to blocked State transfers, and said the contractor remains responsible for the equipment installed.",
+       "source": "Fala São João, reproduzindo informe da Prefeitura",
+       "url": "https://falasaojoao.com.br/obras-do-balneario-e-do-cristo-seguem-interditadas-em-aguas-da-prata-apos-bloqueio-de-recursos-estaduais",
+       "when": "03/03/2026"
+      }
+     ],
+     "issues_title_pt": "Críticas à reforma (posições de terceiros, não verificadas por nós)",
+     "issues_title_en": "Criticism of the renovation (third-party positions, not verified by us)",
+     "issues": [
+      {
+       "pt": "A autora do artigo afirma que a reforma descaracteriza uma das obras-primas do brutalismo paulista.",
+       "en": "The article's author states that the renovation disfigures one of the masterpieces of São Paulo brutalism.",
+       "source": "Maria Isabel Pereira, Vitruvius, Minha Cidade 272.01",
+       "url": "https://vitruvius.com.br/revistas/read/minhacidade/23.272/8735",
+       "when": "mar. 2023"
+      },
+      {
+       "pt": "O Núcleo Docomomo SP, em nota de repúdio, cita entre as alterações a pintura do concreto armado, a retirada dos brise-soleil e a colocação de forro de gesso sobre a estrutura aparente, e defende o restauro e o tombamento. A nota diz ainda que irregularidades foram denunciadas ao Ministério Público; não encontramos fonte independente sobre o resultado dessa apuração.",
+       "en": "Núcleo Docomomo SP, in a statement of repudiation, lists among the changes the painting of the reinforced concrete, the removal of the brise-soleil and a plasterboard ceiling over the exposed structure, and defends restoration and heritage listing. It adds that irregularities were reported to the prosecutors; we found no independent source on the outcome.",
+       "source": "Núcleo Docomomo SP (FAU USP)",
+       "url": "https://www.nucleodocomomosp.com.br/balnearioaguasdapratasp",
+       "when": "nota sem data"
+      }
+     ],
+     "ideas_title_pt": "Sugestões de uso (ideias do observatório, não são fatos nem proposta oficial)",
+     "ideas_title_en": "Ideas for the space (the observatory's suggestions, not facts or an official proposal)",
+     "ideas_note_pt": "Cada ideia parte do programa original do prédio, descrito nas fontes acima. Não há estudo de viabilidade por trás delas. Um uso cultural de grande porte, como uma unidade do Sesc, depende de demanda e orçamento que não conseguimos confirmar para uma cidade deste tamanho; por isso as ideias abaixo são de escala local e regional.",
+     "ideas_note_en": "Each idea starts from the building's original programme, described in the sources above. No feasibility study stands behind them. A large cultural use, such as an Sesc unit, depends on demand and budget we could not confirm for a town of this size; the ideas below are therefore local and regional in scale.",
+     "ideas": [
+      {
+       "pt": "Centro de memória e cultura das águas: exposição permanente sobre o Circuito das Águas e as nascentes, e uso do auditório de 1974 para cinema, música e palestras.",
+       "en": "Water memory and culture centre: a permanent exhibition on the Circuito das Águas and its springs, and use of the 1974 auditorium for film, music and talks."
+      },
+      {
+       "pt": "Reabertura parcial dos banhos e áreas de lazer por concessão, como a Prefeitura já propôs em 2015 (licitação para uso do espaço), mantendo o restauro conforme o projeto original.",
+       "en": "Partial reopening of the baths and leisure areas under concession, as the city hall proposed in 2015 (a tender for use of the space), keeping restoration true to the original design."
+      },
+      {
+       "pt": "Centro de eventos e convenções, uso que a APAA já associa ao complexo, com agenda compartilhada entre as cidades da região.",
+       "en": "Events and convention centre, a use the APAA already associates with the complex, with a shared calendar among the region's towns."
+      },
+      {
+       "pt": "Centro de visitantes da estância e do circuito turístico, com informação sobre o Cristo, a Cascatinha e as fontes.",
+       "en": "Visitor centre for the spa town and tourist circuit, with information on the Cristo, the Cascatinha and the springs."
+      },
+      {
+       "pt": "Espaço de formação em parceria com universidades e escolas de arquitetura: visitas técnicas, documentação do projeto e oficinas de restauro do concreto aparente.",
+       "en": "Training space in partnership with universities and architecture schools: technical visits, documentation of the design and workshops on restoring exposed concrete."
+      },
+      {
+       "pt": "Retomada do uso esportivo e de recreação previsto no projeto, aberto à população da cidade.",
+       "en": "Resuming the sports and recreation use foreseen in the design, open to the town's residents."
+      }
+     ]
+    }
+   ],
+   "note": "Situação dos pontos turísticos segundo a Prefeitura e fontes citadas. Cada item mostra fonte e data. Ideias de uso aparecem separadas e marcadas como sugestões."
+  },
+  "geopark": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "intro_pt": "O artigo situa o fim do Vale do Quartel um pouco a nordeste de Águas da Prata.",
+   "intro_en": "The paper places the end of the Vale do Quartel a little north-east of Águas da Prata.",
+   "facts": [
+    {
+     "pt": "O Maciço Alcalino de Poços de Caldas (MAPC) tem 800 km² e 33 km de diâmetro. Pela tabela comparativa de Ellert (1959), é a segunda maior estrutura desse tipo no mundo.",
+     "en": "The Poços de Caldas Alkaline Massif (MAPC) covers 800 km² and is 33 km across. In Ellert's (1959) comparative table it is the second largest structure of its kind in the world.",
+     "page": "23"
+    }
+   ],
+   "sites": [
+    {
+     "name": "Vale do Quartel",
+     "pt": "Faixa piroclástica em arco, com cerca de 20 km de comprimento e 1 a 4 km de largura, até perto do nordeste de Águas da Prata. Foi o marco de demarcação entre São Paulo e Minas Gerais (Marco Divisório, 1932). O artigo cita o trabalho de Derby como o primeiro trabalho geológico publicado da região.",
+     "en": "An arc-shaped pyroclastic band about 20 km long and 1 to 4 km wide, ending a little north-east of Águas da Prata. It marks the São Paulo and Minas Gerais border (Marco Divisório, 1932). The paper calls Derby's work the first published geological study of the region.",
+     "page": "28"
+    }
+   ],
+   "figures": [],
+   "paper": {
+    "title": "Recognition of the Relevance of International Scientific Data: Poços de Caldas Geopark Project",
+    "author": "Monteiro Vinícius Arcanjo",
+    "journal": "International Journal on Data Science and Technology, 7(2), 23-31",
+    "year": 2021,
+    "doi": "10.11648/j.ijdst.20210702.11",
+    "url": "https://doi.org/10.11648/j.ijdst.20210702.11",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "Texto traduzido e resumido do artigo. Cada item cita a página da revista."
+   }
+  },
+  "osmplaces": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "see": [
+    {
+     "name": "Cristo Redentor de Águas da Prata",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/3980755524",
+     "lat": -21.9395093,
+     "lon": -46.7216007
+    },
+    {
+     "name": "Fontanário Prata",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/3980755525",
+     "lat": -21.9396173,
+     "lon": -46.7154913
+    },
+    {
+     "name": "Fonte Vilela",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/4156378416",
+     "lat": -21.9334788,
+     "lon": -46.7153654
+    },
+    {
+     "name": "Gruta",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/4709071193",
+     "lat": -21.9371859,
+     "lon": -46.7163336
+    },
+    {
+     "name": "Gruta Nossa Senhora das Lourdes",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/way/477582696",
+     "lat": -21.9372841,
+     "lon": -46.716429
+    },
+    {
+     "name": "Pico do Gavião",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/9470833031",
+     "lat": -22.0022015,
+     "lon": -46.6297882
+    },
+    {
+     "name": "Ponte de Pedra",
+     "category": "atração",
+     "url": "https://www.openstreetmap.org/node/14064657162",
+     "lat": -21.9968062,
+     "lon": -46.6356562
+    },
+    {
+     "name": "Placa do Camiho da fé",
+     "category": "memorial",
+     "url": "https://www.openstreetmap.org/node/9601419673",
+     "lat": -21.9374167,
+     "lon": -46.7155473
+    },
+    {
+     "name": "Placa do Caminho da Fè",
+     "category": "memorial",
+     "url": "https://www.openstreetmap.org/node/9561887691",
+     "lat": -21.9373714,
+     "lon": -46.7160929
+    },
+    {
+     "name": "Museu Boca do Leão",
+     "category": "museu",
+     "url": "https://www.openstreetmap.org/way/545374007",
+     "lat": -21.9464784,
+     "lon": -46.6830405
+    },
+    {
+     "name": "Museu da Revolução de 1932",
+     "category": "museu",
+     "url": "https://www.openstreetmap.org/node/9249266536",
+     "lat": -21.8941579,
+     "lon": -46.6981052
+    },
+    {
+     "name": "Pico do Gavião",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/536151078",
+     "lat": -22.0155101,
+     "lon": -46.6263065
+    },
+    {
+     "name": "Sobradinho",
+     "category": "pico",
+     "url": "https://www.openstreetmap.org/node/4890553997",
+     "lat": -21.9086686,
+     "lon": -46.6831827
+    }
+   ],
+   "stay": [
+    {
+     "name": "Camping e Pousada Paiol",
+     "category": "camping",
+     "url": "https://www.openstreetmap.org/way/1317731262",
+     "lat": -21.9303866,
+     "lon": -46.6975621
+    },
+    {
+     "name": "Hostel Gaia",
+     "category": "hostel",
+     "url": "https://www.openstreetmap.org/node/14070512407",
+     "lat": -21.9390988,
+     "lon": -46.7146722
+    },
+    {
+     "name": "Pousada Anjos do Caminho",
+     "category": "hostel",
+     "url": "https://www.openstreetmap.org/way/477584614",
+     "lat": -21.9365885,
+     "lon": -46.7164682
+    },
+    {
+     "name": "Grande Hotel Prata",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/477582711",
+     "lat": -21.9384815,
+     "lon": -46.7166252
+    },
+    {
+     "name": "Hotel Panorama",
+     "category": "hotel",
+     "url": "https://www.openstreetmap.org/way/1546382907",
+     "lat": -21.9401507,
+     "lon": -46.7181499
+    },
+    {
+     "name": "Pousada casa do Fundador",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/13176313090",
+     "lat": -21.9347846,
+     "lon": -46.7180507
+    },
+    {
+     "name": "Pousada Casarão",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/9375457323",
+     "lat": -21.9404187,
+     "lon": -46.7146787
+    },
+    {
+     "name": "Pousada do Orlando",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/13176313091",
+     "lat": -21.9415204,
+     "lon": -46.7147464
+    },
+    {
+     "name": "Pousada Moreira Lima",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/11121587516",
+     "lat": -21.9364521,
+     "lon": -46.7165682
+    },
+    {
+     "name": "Pousada Refúgio do Peregrino",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/9375457322",
+     "lat": -21.9365972,
+     "lon": -46.7164544
+    },
+    {
+     "name": "Pousada Rural Águas da Prata",
+     "category": "pousada",
+     "url": "https://www.openstreetmap.org/node/14070536426",
+     "lat": -21.9389262,
+     "lon": -46.6947464
+    }
+   ],
+   "source": "OpenStreetMap",
+   "license": "ODbL",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+  },
+  "visit": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "kind": "guia",
+     "label": "Wikivoyage: guia de viagem",
+     "url": "https://pt.wikivoyage.org/wiki/%C3%81guas_da_Prata",
+     "note": "Texto colaborativo, CC BY-SA 4.0.",
+     "source": "Wikivoyage",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=%C3%81guas%20da%20Prata%2C%20S%C3%A3o%20Paulo%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=%C3%81guas%20da%20Prata%2C%20S%C3%A3o%20Paulo%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/%C3%81guas%20da%20Prata--SP--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=%C3%81guas%20da%20Prata%20SP",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
+     "sphere": "Estadual",
+     "category": "Parque",
+     "year": 2018,
+     "act": "Decreto 63.454/2018 de 05/06/2018",
+     "covers": "ÁGUAS DA PRATA (SP)"
+    }
+   ],
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
+  },
+  "news": {
+   "fetched_at": "2026-12-08T20:39:27.092Z",
+   "items": [
+    {
+     "title": "DEFESA CIVIL DE ÁGUAS DA PRATA RECEBE NOVA VIATURA 4X4 DO...",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOeWFoMWpKLWt6RkZMci1GcEoxeW0ySUF1TDU1bHlfTEMyVndncEM0bmZuS1RxNDB1OWFManJoeUYxbVU4VEJWMHV0ck9Hak1IVm9aR1ZfOFNDZXVEZnQwbkhwMzg3cUVCWTlQT0VHN1ZraGZTWm1GMWRqU3JuTmJ4OEhlUjU4QVlVcVA0M3BpXzFCbnVISUtnWHEyYWxtN0xRVWRScUZZdElSWGVibzJ6ODFRYU4zaDRQMUtxdVducE41ck9BcUN5Mmx0N01BN212QlRLSTFJRzdPS0VKeEdpZ0dZQ1FVX1kw?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "TURISMO CONSCIENTE EM DEZEMBRO: PREFEITURA REFORÇA ORIENT...",
+     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNM1V0OHlEVTZxY3U1aUF3YjlNWWsxV0QtUHN6R0NKSGxGdGpoaWxuNldUY05zT0xySFBYMmpaNFVUYVZCQUVwNEFYWUtxSXJnYVkyc0hKU0VaYUVpQTE4aERvanRwQk1CTFJQczhnVGtPMVVkQVZxZ1Q0RDVBdHlqOGZNcUtOVHdEcFRMR1RLeWtKMlNpTkNaUkNrb2R2eGhuUDZSOGRTYTBJaWVWTkxkcTFVSWVQTExfSWRieXpVRDhLaTZLVTduSS1Dc256WHJEU1JBT196XzNkbEtXX0E4b0RVNFF5VXd2R0JyX2FfWDNlcFlWOURzUC1B?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "Águas da Prata participa da 7ª Pesquisa de Percepção do T...",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQaXdMZWxoRXlYd2FodDZzTW4zOENpMFg3WXo1Tmo1cnBNcDdCNWVaRFBkRHZkU2hmbDJCOXI4ekk4c0xIbHBDU25ob0xfT1pxOFliQ1NZdnJFNEFJNUxBU2E2aUl3RFRmOWhzSUI4UUhHbHl2UzNKcHJLaVVwTEd3a0E1dnEta21wLUVMQi1mbnBLY19RN2YwbEZXQzdVQ1lyaWhwMGJzbVVNb1Q2WFV1Nm02S18zaFN2V0FjVjU0a1FhSUxXb2RR?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-11-27",
+     "collected": false
+    },
+    {
+     "title": "Prefeitura Municipal de Águas da Prata",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOak1RUWtQY0RsM3FPMjFwc0dHZ1hVWExCeDdjSi1kc09NY0M4dlNvSkwwQThCbzFyU2NHSW9IZE1JM280cy1CNTExT0wyNWl1MW1LUXN0QTY3bTdlUnZlaER6OFRnWjJaRG0ySkVBN2JJZkNNNExYVkRIRnNNOUY2MW5Rdm5BRVE1Zmt6SnpJRE1FM015ZXEwTk1NLUZ6MjUyUVFUUGdURjk5cFRER2R6YjhyOGNkTkFP?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-11-27",
+     "collected": false
+    },
+    {
+     "title": "Secretaria de Agricultura",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRThWNUJhVmc5a2dCZ0ZuWHk2VWRyNDZ0aVZ0RlhZempiUml2VFFpdFFpMFYzbTE5SGdMZUdsVUowcXBQM0hQQzVxaHdqU204TG5ndEpkaUFOSU8xck5VOVpKSExsSzBtdEJZZk95TUkwb1pDUUltNGxMQVBQbDZSeDdkRWFlV01WTEE?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-11-27",
+     "collected": false
+    },
+    {
+     "title": "Governo de SP prevê contorno viário em Águas da Prata para dar mais segurança e melhorar conexões rodoviárias na região",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRHFaWVhWXzFFc2d0N3dKUlhJMWNxNkFPNTN0c3ctU3FSZ1Q3NW9YQ2JXOWFDVjhTTkNicExIMHlPaWRhWkF3SVQySUpWOHBvU2dPMThBSlJPNExUZW45aG1nU1RwUGVnM3BKQjh2aVJKOW1HRXd0YnNjZ1FITS0zaFNn?oc=5",
+     "source": "agenciasp.sp.gov.br",
+     "date": "2026-11-25",
+     "collected": false
+    },
+    {
+     "title": "Águas da Prata proíbe banho na Cascatinha devido ao alto nível da água",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Jekp3QU9vX21OUFRWaVVMRFlIUTh3ZUVERGo4RVI4RlJzSmRZa3RXQmM3N1ZPZ0hoaTA4VzJ4Mmd1NjcyNEVwQ1liQV9Fd3hzVTVhS1NhLW1xajA?oc=5",
+     "source": "Jornal do Parabrisa",
+     "date": "2026-11-24",
+     "collected": false
+    },
+    {
+     "title": "Águas da Prata reúne 10 fontes minerais e mais de 90 cachoeiras: rota virou roteiro disputado e impulsiona turismo em 2026",
+     "url": "https://www.correio24horas.com.br/em-alta/aguas-da-prata-reune-10-fontes-minerais-e-mais-de-90-cachoeiras-rota-virou-roteiro-disputado-e-impulsiona-turismo-em-2026-0926",
+     "source": "Correio da Bahia",
+     "date": "2026-09-30",
+     "collected": false
+    },
+    {
+     "title": "Ação ambiental envolve cerca de 600 alunos da rede municipal de Águas da Prata",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQSTV5N3AzNlJGVmRSMS1xcnZYemlJUHF4UkdYelJnMVJYbWdHRHdaNkplejg2RUFkQzY4NGZFTEJEQ3V4ZlpPOGNjS3NRTmtPT2V4ZUdfMHBOZGVQajR1dElvQkctNUJHakR4XzEyZHFvWnJNNjJkV183M1VTOENhSWxrWk1zN2RZMzZsRnBJTi1QMzB1ZG9FRGNxM2J1N2FReTZxaXNnWmo5T2VyY3dkRXRGSDA2YkNjUjJva1BHc1FRbDhqUWszaDRhak1pNkRxSGdRZV9KYmY5U0xpS01NcDlvY1k1MTA?oc=5",
+     "source": "Portal da Cidade - Casa Branca / SP",
+     "date": "2026-09-28",
+     "collected": false
+    },
+    {
+     "title": "Prefeitura de Águas da Prata emite alerta de saúde pública sobre a prevenção à raiva humana e cuidados com animais silvestres no Bosque",
+     "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNSjBSMVo3MGRXX2ZCS2V4d0p1MnhQLVRveldycnFTTUhnaXltX012NlhCMFQ2MWppMkFvNzB5TTBTLUpKRFdwVFJ2eDFfUTNDUFM5VkJsRTlTNjZKU1JIUTNIcktCTmx1TVRrc0VJSmtoc1hKaVh6aUNvZDlVclFiNlIxaXBNX0luWWxuTDRCR0RxT09kMXRfcGZDVl94Q2VZNFFFNEV5NEtvLUdPd2hrNkZDbDFuSU9qdGVsN2VTSEZkMHJLS2Q1UGIxNDlueDlldDRaZmhHMkp0V3NpeGdoel94TUFHMlczQXlERFQtYkxFTWhfRGtzWnFKTjNLOXhyX3E0bG0waFRzSnFQS29MczZaX1o1VmRSRDZEQzlscUpjQ3d1?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-09-10",
+     "collected": false
+    },
+    {
+     "title": "Defesa Civil emite alerta especial de onda de calor e baixa umidade no Estado de São Paulo",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQRmxyWWxIc1FKd1FqN0Y2cC1NTnlIWDdwZWNZLUF6ellyeGt6VlhnSmJfVEpCR1VtZ3dOVEJHTmxCRzFrakxWRW1hWmdoSS1PR1c2UzZjTTB2RjkxUVpzRlNIanVfODVYX0duLVJWNjFidEFKTVN3d0F4ZHJHcWxiTlFiaW54QTEteDRrdUcwYXVyYmpqUkRRWDkwTFYzd0VvdjlwdDdVTHVjbG5jUTFpN3FHdW9pelE0Z2RlYWwtS2otRUR0MzVyMG4xdENFNUdxcTktMXRrUmtRSDB3M1JfREpEZ3V0SFJu?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-08-27",
+     "collected": false
+    },
+    {
+     "title": "atenção produtor rural: manter aceiros é obrigatório por lei",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUmpwM2NFcDRTM1VobEV6WTRLejQyLTY4dWZtaUE4OUlMaE44VHBrc2JndWxZbENvcHg0NmJjMmpBbU1nTW1WblBZQmJCQWVYZVBDS2ZaSFJhMmZJMUFkUVpMNGx2X0s1WkFZNWx6UmhBRHpQeGQ5bHViVnhXQ1FRV3VBWHF2YVFRem1aTlZfZ0hkT3ZtMVhvbUFHcXpUZWxrZjQzNkxaeF9NOFZDM0NyaXNYWkFLX01CaGlGUXhoaw?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2025-11-13",
+     "collected": false
+    }
+   ]
+  },
+  "falls": {
+   "fetched_at": "2026-12-09T00:48:01.409Z",
+   "items": [
+    {
+     "name": "Cachoeira Cascatinha",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Cascatinha&query_place_id=ChIJK08jTdDIyZQRt3k9xaaZbBo",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.938728899999997,
+     "lon": -46.701209999999996,
+     "place_id": "ChIJK08jTdDIyZQRt3k9xaaZbBo"
+    },
+    {
+     "name": "Cachoeira da Gaia",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Gaia&query_place_id=ChIJj9k0zmzPyZQR2yCG7ivKCUk",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8953532,
+     "lon": -46.691970999999995,
+     "place_id": "ChIJj9k0zmzPyZQR2yCG7ivKCUk"
+    },
+    {
+     "name": "Cachoeira das Três Batalhas",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+das+Tr%C3%AAs+Batalhas&query_place_id=ChIJGcdVwbvRyZQReOqDaIuquog",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8848894,
+     "lon": -46.714681399999996,
+     "place_id": "ChIJGcdVwbvRyZQReOqDaIuquog"
+    },
+    {
+     "name": "Cachoeira do Bugio",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Bugio&query_place_id=ChIJEwZpnt_HyZQRiJAPyttHPoE",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.945029299999998,
+     "lon": -46.6659249,
+     "place_id": "ChIJEwZpnt_HyZQRiJAPyttHPoE"
+    },
+    {
+     "name": "Cachoeira do Coqueiro Torto",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Coqueiro+Torto&query_place_id=ChIJv7Pt7izGyZQRnSvDxlHkHFQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.955882499999998,
+     "lon": -46.664128299999994,
+     "place_id": "ChIJv7Pt7izGyZQRnSvDxlHkHFQ"
+    },
+    {
+     "name": "Cachoeira do Serrote",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Serrote&query_place_id=ChIJD6R1SwDFyZQR7LvRlMRpTCQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8873122,
+     "lon": -46.6590455,
+     "place_id": "ChIJD6R1SwDFyZQR7LvRlMRpTCQ"
+    },
+    {
+     "name": "Cachoeira do Túnel",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+T%C3%BAnel&query_place_id=ChIJoSWNvHXPyZQR16Ud9RxJvsM",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8944194,
+     "lon": -46.6852187,
+     "place_id": "ChIJoSWNvHXPyZQR16Ud9RxJvsM"
+    },
+    {
+     "name": "Cachoeira Pé Vermelho",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+P%C3%A9+Vermelho&query_place_id=ChIJh-XvLczJyZQR5thLeH3YQvQ",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9487225,
+     "lon": -46.7118847,
+     "place_id": "ChIJh-XvLczJyZQR5thLeH3YQvQ"
+    },
+    {
+     "name": "Cachoeira Queda Livre",
+     "category": "Cachoeira",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Queda+Livre&query_place_id=ChIJ5YgA0_TPyZQRt8UhK6swKfU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8804272,
+     "lon": -46.7061615,
+     "place_id": "ChIJ5YgA0_TPyZQRt8UhK6swKfU"
+    },
+    {
+     "name": "Cachoeira Sete Quedas",
+     "url": "https://www.openstreetmap.org/node/14007429572",
+     "source": "OpenStreetMap",
+     "lat": -21.9174602,
+     "lon": -46.6803637
+    }
+   ],
+   "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
+   "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
+  },
+  "gmapsplaces": {
+   "fetched_at": "2026-12-09T10:51:02.048Z",
+   "items": [
+    {
+     "name": "Área de São francisco",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=%C3%81rea+de+S%C3%A3o+francisco&query_place_id=ChIJ8-F6IADJyZQR2XBqz44rzPs",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.943121899999998,
+     "lon": -46.713006799999995,
+     "place_id": "ChIJ8-F6IADJyZQR2XBqz44rzPs"
+    },
+    {
+     "name": "Bosque de Águas da Prata",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Bosque+de+%C3%81guas+da+Prata&query_place_id=ChIJt5v9T9LOyZQRjtsEbEHscXU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9337868,
+     "lon": -46.7158004,
+     "place_id": "ChIJt5v9T9LOyZQRjtsEbEHscXU"
+    },
+    {
+     "name": "Casa da Arte",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Casa+da+Arte&query_place_id=ChIJUXoHSHTJyZQRDbql6xcioAg",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9383969,
+     "lon": -46.7202868,
+     "place_id": "ChIJUXoHSHTJyZQRDbql6xcioAg"
+    },
+    {
+     "name": "Espaç Rizoma",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Espa%C3%A7+Rizoma&query_place_id=ChIJB7qfJADPyZQRkIVgYqOW6Gc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8629258,
+     "lon": -46.6764527,
+     "place_id": "ChIJB7qfJADPyZQRkIVgYqOW6Gc"
+    },
+    {
+     "name": "Estação de Trem",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Esta%C3%A7%C3%A3o+de+Trem+%C3%81guas+da+Prata&query_place_id=ChIJfU2EbNvJyZQRPlwm9P5fiEc",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.936857099999997,
+     "lon": -46.715465599999995,
+     "place_id": "ChIJfU2EbNvJyZQRPlwm9P5fiEc"
+    },
+    {
+     "name": "Fonte Água do Padre - Água da Prata",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Fonte+%C3%81gua+do+Padre+-+%C3%81gua+da+Prata&query_place_id=ChIJPVXGFdXOyZQR7f7mT7cYO7g",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.933305,
+     "lon": -46.710620999999996,
+     "place_id": "ChIJPVXGFdXOyZQR7f7mT7cYO7g"
+    },
+    {
+     "name": "Mirante Azul",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=MIRANTE+AZUL.&query_place_id=ChIJGZHm1OLPyZQRxREzeThE2OE",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.876402499999998,
+     "lon": -46.7193158,
+     "place_id": "ChIJGZHm1OLPyZQRxREzeThE2OE"
+    },
+    {
+     "name": "Mirante da Lajinha",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+da+Lajinha&query_place_id=ChIJv4cq0BvOyZQRGRV9aFwxpHU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.8728564,
+     "lon": -46.7338101,
+     "place_id": "ChIJv4cq0BvOyZQRGRV9aFwxpHU"
+    },
+    {
+     "name": "Mirante do Gloc",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+do+Gloc&query_place_id=ChIJ9VcbngLJyZQRjv_-DLcOq5A",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9520324,
+     "lon": -46.7155286,
+     "place_id": "ChIJ9VcbngLJyZQRjv_-DLcOq5A"
+    },
+    {
+     "name": "Morro dos Ventos",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Morro+dos+Ventos&query_place_id=ChIJKSgQj0zPyZQRB4YXp8wGpM4",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9244003,
+     "lon": -46.6843636,
+     "place_id": "ChIJKSgQj0zPyZQRB4YXp8wGpM4"
+    },
+    {
+     "name": "Parque Estadual",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Parque+Estadual+%C3%81guas+da+Prata&query_place_id=ChIJY4d-uTDPyZQRx0yva5p186I",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9317733,
+     "lon": -46.7160625,
+     "place_id": "ChIJY4d-uTDPyZQRx0yva5p186I"
+    },
+    {
+     "name": "Pico da Bandeira de Águas da Prata",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Pico+da+Bandeira+de+%C3%81guas+da+Prata&query_place_id=ChIJa4Z0sKfPyZQR805XN9-JVxo",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9035942,
+     "lon": -46.6836541,
+     "place_id": "ChIJa4Z0sKfPyZQR805XN9-JVxo"
+    },
+    {
+     "name": "Piscina do Boi",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Piscina+do+Boi&query_place_id=ChIJNaK9GS_JyZQRLzkQTAG_9Ck",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.943984399999998,
+     "lon": -46.7153669,
+     "place_id": "ChIJNaK9GS_JyZQRLzkQTAG_9Ck"
+    },
+    {
+     "name": "Vale do Santo Mato - Centro Cultural - Ecológico",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Vale+do+Santo+Mato+-+Centro+Cultural+-+Ecol%C3%B3gico&query_place_id=ChIJKTbEL0vPyZQRka1PCr2AeiU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.890394699999998,
+     "lon": -46.6852071,
+     "place_id": "ChIJKTbEL0vPyZQRka1PCr2AeiU"
+    },
+    {
+     "name": "Vereda Cultural",
+     "category": "Espaço cultural",
+     "url": "https://www.google.com/maps/search/?api=1&query=Vereda+Cultural&query_place_id=ChIJn7NL1-rPyZQRH7wvnOQtLjU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-08",
+     "lat": -21.9360182,
+     "lon": -46.719406199999995,
+     "place_id": "ChIJn7NL1-rPyZQRH7wvnOQtLjU"
+    }
+   ],
+   "source": "Google Maps",
+   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true
+  },
+  {
+   "id": "photos",
+   "ok": true
+  },
+  {
+   "id": "inat",
+   "ok": true
+  },
+  {
+   "id": "camara",
+   "ok": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true
+  },
+  {
+   "id": "pnab",
+   "ok": true
+  },
+  {
+   "id": "osm",
+   "ok": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
+   "id": "ibge",
+   "ok": true
+  },
+  {
+   "id": "heritage",
+   "ok": true
+  },
+  {
+   "id": "spots",
+   "ok": true
+  },
+  {
+   "id": "geopark",
+   "ok": true
+  },
+  {
+   "id": "osmplaces",
+   "ok": true
+  },
+  {
+   "id": "visit",
+   "ok": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

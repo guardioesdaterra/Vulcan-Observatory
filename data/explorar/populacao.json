@@ -1,0 +1,43 @@
+{
+ "fetched_at": "2026-12-08T19:01:35.241Z",
+ "source": "IBGE, Censo Demográfico 2022 (SIDRA tabela 4714)",
+ "source_url": "https://sidra.ibge.gov.br/tabela/4714",
+ "period": "2022",
+ "items": [
+  {
+   "city": "Caldas",
+   "ibge": 3110301,
+   "population": 14217
+  },
+  {
+   "city": "Poços de Caldas",
+   "ibge": 3151800,
+   "population": 163742
+  },
+  {
+   "city": "Águas da Prata",
+   "ibge": 3500402,
+   "population": 7369
+  },
+  {
+   "city": "Andradas",
+   "ibge": 3102605,
+   "population": 40553
+  },
+  {
+   "city": "Santa Rita de Caldas",
+   "ibge": 3159209,
+   "population": 8460
+  },
+  {
+   "city": "São João da Boa Vista",
+   "ibge": 3549102,
+   "population": 92547
+  },
+  {
+   "city": "Ibitiúra de Minas",
+   "ibge": 3129905,
+   "population": 3365
+  }
+ ]
+}

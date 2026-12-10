@@ -1,0 +1,493 @@
+{
+ "generated_at": "2026-12-06",
+ "note": {
+  "pt": "Curadoria manual com fontes lidas em 06/12/2026. Nas fontes consultadas, Santa Rita de Caldas e Ibitiúra de Minas não constam com unidade de conservação registrada. IEF-MG e CNUC: o CNUC está listado abaixo, o acervo do IDE-Sisema não foi consultado por camada.",
+  "en": "Manual curation from sources read on 6 Dec 2026. In the sources consulted, Santa Rita de Caldas and Ibitiúra de Minas have no registered conservation unit. IEF-MG and CNUC: CNUC is listed below, the IDE-Sisema layers were not queried."
+ },
+ "items": [
+  {
+   "id": "pe-aguas-da-prata",
+   "status": "registered",
+   "name": "Parque Estadual Águas da Prata",
+   "sphere": "Estadual (SP)",
+   "category": "Parque",
+   "cities": [
+    "Águas da Prata"
+   ],
+   "date": "2018-06-05",
+   "area_ha": 50.43,
+   "legal": {
+    "pt": "Decreto estadual SP nº 63.454, de 05/06/2018",
+    "en": "São Paulo state decree no. 63,454, 5 June 2018"
+   },
+   "text": {
+    "pt": "Criado a partir da antiga Reserva Estadual de Águas da Prata (Decreto nº 21.610/1952), recategorizada pela Fundação Florestal após audiência pública em 18/11/2015 e a Resolução SMA nº 41/2016. Área de 50,43 ha segundo o Guia de Áreas Protegidas de SP.",
+    "en": "Created from the former Águas da Prata State Reserve (decree no. 21,610/1952), recategorised by Fundação Florestal after a public hearing on 18 Nov 2015 and SMA resolution no. 41/2016. Area of 50.43 ha according to the São Paulo Protected Areas Guide."
+   },
+   "sources": [
+    {
+     "label": "Alesp: Decreto 63.454/2018",
+     "url": "https://www.al.sp.gov.br/repositorio/legislacao/decreto/2018/decreto-63454-05.06.2018.html"
+    },
+    {
+     "label": "Guia de Áreas Protegidas SP",
+     "url": "https://guiadeareasprotegidas.sp.gov.br/ap/parque-estadual-aguas-da-prata/"
+    },
+    {
+     "label": "Fundação Florestal: criação do parque",
+     "url": "https://fflorestal.sp.gov.br/criacao-e-ampliacao-de-unidades-de-conservacao/criacao-do-parque-estadual-aguas-da-prata/"
+    },
+    {
+     "label": "Resolução SMA 41/2016",
+     "url": "https://smastr16.blob.core.windows.net/legislacao/sites/262/2022/07/2016resolucao_sma_041_2016.pdf"
+    }
+   ]
+  },
+  {
+   "id": "pnm-serra-sao-domingos",
+   "status": "registered",
+   "name": "Parque Natural Municipal da Serra de São Domingos",
+   "sphere": "Municipal",
+   "category": "Parque (proteção integral)",
+   "cities": [
+    "Poços de Caldas"
+   ],
+   "date": "1988-05-19",
+   "area_ha": 253,
+   "legal": {
+    "pt": "Lei municipal nº 4.197, de 19/05/1988",
+    "en": "Municipal law no. 4,197, 19 May 1988"
+   },
+   "text": {
+    "pt": "253 ha segundo a Prefeitura. A Prefeitura (Of. 146/2025 da SEMMAS) informa que o Plano de Manejo foi aprovado por portaria de 2012. Em ofício de 09/05/2025, a Fundação Jardim Botânico diz não ter registro de ações do plano implementadas nem de verba alocada em 2024 e 2025. A zona de amortecimento foi criada pelo Decreto municipal nº 9.586 (a data não consta no trecho que lemos). Em 20/02/2026 a Prefeitura pediu ao IEF o cadastro do parque no IDE-Sisema, e em 13/05/2026 verificou que o cadastro estava efetivado (Of. 227/2026 da SEMMAS).",
+    "en": "253 ha according to the City Hall. The City (SEMMAS letter 146/2025) says the Management Plan was approved by a 2012 ordinance. In a letter dated 9 May 2025 the Botanical Garden Foundation says it has no record of plan actions carried out and no budget allotted in 2024 and 2025. The buffer zone was created by municipal decree no. 9,586 (the date is not in the excerpt we read). On 20 Feb 2026 the City asked IEF to register the park in IDE-Sisema, and on 13 May 2026 it confirmed the registration was done (SEMMAS letter 227/2026)."
+   },
+   "sources": [
+    {
+     "label": "Prefeitura de Poços de Caldas: Parque da Serra de São Domingos",
+     "url": "https://pocosdecaldas.mg.gov.br/noticias/relevo-montanhoso/"
+    },
+    {
+     "label": "Of. 146/2025 SEMMAS",
+     "url": "https://pocosdecaldas.siscam.com.br/arquivo?Id=257679"
+    },
+    {
+     "label": "Of. 069/2025 Jardim Botânico",
+     "url": "https://siave.pocosdecaldas.mg.leg.br/arquivo?Id=257678"
+    },
+    {
+     "label": "Decreto 9.586 (zona de amortecimento)",
+     "url": "http://siave.pocosdecaldas.mg.leg.br/Documentos/Arquivo/197531"
+    },
+    {
+     "label": "Of. 227/2026 SEMMAS (cadastro IDE-Sisema)",
+     "url": "http://siave.pocosdecaldas.mg.leg.br/arquivo?Id=318872"
+    }
+   ]
+  },
+  {
+   "id": "tombamento-serra-sao-domingos",
+   "status": "registered",
+   "name": "Serra de São Domingos: tombamento estadual e monumento natural",
+   "sphere": "Estadual (MG)",
+   "category": "Bem tombado / monumento natural declarado (não é categoria do SNUC)",
+   "cities": [
+    "Poços de Caldas"
+   ],
+   "date": null,
+   "legal": {
+    "pt": "Art. 84 do ADCT da Constituição de Minas Gerais, 1989",
+    "en": "Art. 84 of the transitional provisions of the Minas Gerais Constitution, 1989"
+   },
+   "text": {
+    "pt": "O Iepha-MG informa que o tombamento estadual e a declaração como monumento natural foram instituídos em 1989 pela Constituição estadual. Altitude de 1.686 m na serra.",
+    "en": "Iepha-MG states that state heritage listing and the declaration as a natural monument were set by the state constitution in 1989. The ridge reaches 1,686 m."
+   },
+   "sources": [
+    {
+     "label": "Iepha-MG: Serra de São Domingos",
+     "url": "https://www.mg.gov.br/iepha/bem/bem-tombado/serra-de-sao-domingos-pocos-de-caldas"
+    }
+   ],
+   "year": 1989
+  },
+  {
+   "id": "apa-pedra-branca-municipal",
+   "status": "registered",
+   "name": "APA Municipal Santuário Ecológico da Pedra Branca",
+   "sphere": "Municipal",
+   "category": "Área de Proteção Ambiental",
+   "cities": [
+    "Caldas"
+   ],
+   "date": "2006-12-29",
+   "area_ha": 12000,
+   "legal": {
+    "pt": "Lei municipal de Caldas nº 1.973, de 29/12/2006",
+    "en": "Caldas municipal law no. 1,973, 29 Dec 2006"
+   },
+   "text": {
+    "pt": "Cerca de 12 mil ha, segundo a Unisol Brasil. O projeto original incluía também áreas da serra em Santa Rita de Caldas e Ibitiúra de Minas. Em 04/2026 o Ministério Público arquivou o procedimento sobre o PL 013/2025 de Caldas, que alteraria a proteção da APA e foi rejeitado pela Câmara, segundo o Poços Já. O CNUC não lista esta APA.",
+    "en": "About 12,000 ha, according to Unisol Brasil. The original project also covered parts of the ridge in Santa Rita de Caldas and Ibitiúra de Minas. In April 2026 the state prosecutor closed the procedure on Caldas bill 013/2025, which would have changed the APA's protection and was rejected by the council, according to Poços Já. The national registry (CNUC) does not list this APA."
+   },
+   "sources": [
+    {
+     "label": "Lei 1.973/2006 (texto)",
+     "url": "https://app.sogi.com.br/Manager/texto/arquivo/exibir/arquivo?eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9AFFIjAvNTY1NTcvU0dfUmVxdWlzaXRvX0xlZ2FsX1RleHRvLzAvMC9MRUkgTsK6IDEuOTczLCBERSAyOS0xMi0yMDA2LmRvYy8wLzAiAFF1I1bDEjQpi5CGaNbEwzV806jz_bcjTzTWuyZVZLSwfE="
+    },
+    {
+     "label": "Unisol Brasil",
+     "url": "https://unisolbrasil.org.br/unisol-apoia-lancamento-da-alianca-em-prol-da-apa-da-pedra-branca/"
+    },
+    {
+     "label": "Poços Já, 20/04/2026",
+     "url": "https://pocosja.com.br/noticia/meio-ambiente/2026/04/20/mp-determina-e-camara-de-caldas-arquiva-projeto-que-alteraria-regras-de-protecao-ambiental/"
+    }
+   ]
+  },
+  {
+   "id": "rppn-paraiso",
+   "status": "registered",
+   "name": "RPPN Paraíso",
+   "sphere": "Estadual (SP)",
+   "category": "Reserva Particular do Patrimônio Natural",
+   "cities": [
+    "São João da Boa Vista"
+   ],
+   "date": "2021-02-10",
+   "legal": {
+    "pt": "Resolução SIMA nº 12, de 10/02/2021",
+    "en": "SIMA resolution no. 12, 10 Feb 2021"
+   },
+   "text": {
+    "pt": "Fica nos municípios de São João da Boa Vista e Santo Antônio do Jardim (SP).",
+    "en": "Located in São João da Boa Vista and Santo Antônio do Jardim (SP)."
+   },
+   "sources": [
+    {
+     "label": "SEMIL: Resolução SIMA 012/21",
+     "url": "https://semil.sp.gov.br/legislacao/2022/07/resolucao-sima-012-21/"
+    }
+   ]
+  },
+  {
+   "id": "rppn-fazenda-alegre",
+   "status": "registered",
+   "name": "RPPN Fazenda Alegre",
+   "sphere": "Federal (ICMBio)",
+   "category": "Reserva Particular do Patrimônio Natural",
+   "cities": [
+    "São João da Boa Vista"
+   ],
+   "date": "2025-12-15",
+   "area_ha": 321.64,
+   "legal": {
+    "pt": "Portaria ICMBio nº 5.623, de 15/12/2025",
+    "en": "ICMBio ordinance no. 5,623, 15 Dec 2025"
+   },
+   "text": {
+    "pt": "Criada em parte da Fazenda Alegre e da Fazenda Califórnia, com 321,64 ha.",
+    "en": "Created on part of Fazenda Alegre and Fazenda Califórnia, 321.64 ha."
+   },
+   "sources": [
+    {
+     "label": "Portaria ICMBio 5.623/2025 (SIMRPPN)",
+     "url": "https://simrppn.sisicmbio.icmbio.gov.br/uploads/ato-criacao/2025_12_16/pdf24_merged_75.pdf"
+    }
+   ]
+  },
+  {
+   "id": "apa-pedra-branca-estadual",
+   "status": "process",
+   "name": "APA da Pedra Branca (proposta de APA estadual)",
+   "sphere": "Estadual (MG), projeto de lei",
+   "category": "Área de Proteção Ambiental",
+   "cities": [
+    "Andradas",
+    "Ibitiúra de Minas",
+    "Santa Rita de Caldas",
+    "Caldas"
+   ],
+   "date": "2020-08-15",
+   "legal": {
+    "pt": "PL 1.609/2020 (Assembleia Legislativa de MG), autoria da dep. Beatriz Cerqueira (PT)",
+    "en": "Bill 1,609/2020 (Minas Gerais Legislative Assembly), authored by state deputy Beatriz Cerqueira (PT)"
+   },
+   "text": {
+    "pt": "O projeto cria a APA nos municípios de Andradas, Ibitiúra de Minas e Santa Rita de Caldas e proíbe a atividade minerária. Situação na página da ALMG: aguardando parecer em comissão (CCJ). Já foram aprovados requerimentos de audiência pública (RQC 9897/2021, e RQC 17853/2025 para uma audiência em Caldas). Em 2017, a RQC 9654 pediu estudos do IEF para criar uma unidade de conservação na região do Santuário da Pedra Branca. Ainda não é lei.",
+    "en": "The bill creates the APA in Andradas, Ibitiúra de Minas and Santa Rita de Caldas and bans mining. Status on the ALMG page: awaiting committee opinion (CCJ). Public hearing requests have been approved (RQC 9897/2021, and RQC 17853/2025 for a hearing in Caldas). In 2017, RQC 9654 asked for IEF studies to create a conservation unit around the Pedra Branca sanctuary. It is not law yet."
+   },
+   "attribution": {
+    "pt": "Proposta parlamentar. A defesa vem também da Aliança em prol da APA da Pedra Branca.",
+    "en": "A parliamentary proposal. The Aliança em prol da APA da Pedra Branca also advocates it."
+   },
+   "sources": [
+    {
+     "label": "ALMG: PL 1609/2020",
+     "url": "https://www.almg.gov.br/projetos-de-lei/PL/1609/2020"
+    },
+    {
+     "label": "ALMG: RQC 9897/2021",
+     "url": "https://www.almg.gov.br/projetos-de-lei/RQC/9897/2021"
+    },
+    {
+     "label": "ALMG: RQC 17853/2025",
+     "url": "https://www.almg.gov.br/projetos-de-lei/RQC/17853/2025"
+    },
+    {
+     "label": "ALMG: RQC 9654/2017",
+     "url": "https://www.almg.gov.br/projetos-de-lei/RQC/9654/2017"
+    }
+   ]
+  },
+  {
+   "id": "capao-da-onca",
+   "status": "proposed",
+   "name": "Capão da Onça (área indicada pelo editor)",
+   "sphere": "Sem ato oficial de proteção encontrado",
+   "category": "Área recomendada para proteção",
+   "cities": [
+    "Águas da Prata",
+    "Poços de Caldas"
+   ],
+   "date": null,
+   "legal": {
+    "pt": "Nenhum projeto, decreto ou consulta pública de proteção encontrado",
+    "en": "No protection bill, decree or public consultation found"
+   },
+   "text": {
+    "pt": "Indicada pelo editor deste site como área que deveria ser protegida, com alta concentração de terras raras e dentro do projeto das mineradoras em Poços de Caldas. As fontes públicas confirmam parte disso: Capão da Onça (CDO) é o nome de um prospecto do Projeto Colossus, da Viridis Mining and Minerals, a oeste do Complexo Alcalino, em Poços de Caldas, numa área de cerca de 14 km² que a empresa diz deter. Em comunicado à bolsa australiana (03/01/2024) a empresa relatou, em sondagens, os maiores teores de terras raras do projeto até então. O EIA do Projeto Colossus (volume I, janeiro de 2025) lista o Capão da Onça entre os quatro prospectos prioritários da fase I. Os teores são resultados da própria empresa, não de verificação independente. A Mongabay (02/12/2026) informa que o Colossus obteve licença prévia em meio a contestações judiciais. Não confirmamos se o prospecto fica no mesmo lugar que a Fazenda Capão da Onça, listada em Águas da Prata (bairro Cascata, sentido Pico do Gavião), nem se ele está dentro da área diretamente afetada do EIA. Limites e dono do local indicado pelo editor seguem sem confirmação.",
+    "en": "Suggested by this site's editor as an area that should be protected, with a high concentration of rare earths and inside the mining companies' project in Poços de Caldas. Public sources confirm part of this: Capão da Onça (CDO) is the name of a prospect of the Colossus Project, by Viridis Mining and Minerals, in the west of the Alkaline Complex, in Poços de Caldas, in an area of about 14 km² that the company says it holds. In a filing to the Australian stock exchange (3 Jan 2024) the company reported drilling with the highest rare-earth grades of the project so far. The Colossus environmental impact study (volume I, January 2025) lists Capão da Onça among the four priority phase I prospects. The grades are the company's own results, not independently verified. Mongabay (2 Dec 2026) reports that Colossus obtained a preliminary licence amid court challenges. We did not confirm that the prospect is the same place as the Fazenda Capão da Onça listed in Águas da Prata (Cascata district, toward Pico do Gavião), nor that it lies inside the EIA's directly affected area. The boundaries and owner of the place the editor means remain unconfirmed."
+   },
+   "attribution": {
+    "pt": "Indicação do editor do Vulcan sobre a área. A relação com o projeto Colossus vem de documentos da empresa. Não é um ato público de proteção.",
+    "en": "The editor's indication of the area. The link to the Colossus project comes from company documents. Not a public protection act."
+   },
+   "sources": [
+    {
+     "label": "Viridis, comunicado à ASX, 03/01/2024 (prospecto CDO)",
+     "url": "https://hotcopper.com.au/documentdownload?id=sC1D18q3MHQ4ga8wwAQ7ONo5j2B2lVYySJwBOlC8g%2BVTQIA%2F9Z4RK4uE%2Bge6oYFV"
+    },
+    {
+     "label": "Brasil Mineral, 03/01/2024",
+     "url": "https://brasilmineral.com.br/noticias/viridis-mining-obtem-resultados-excelentes-em-pocos-de-caldas"
+    },
+    {
+     "label": "EIA Projeto Colossus, vol. I (Viridis, jan/2025)",
+     "url": "https://viridisbrasil.com.br/wp-content/uploads/2025/12/EIA-VOL-I_compressed.pdf"
+    },
+    {
+     "label": "Mongabay, 02/12/2026",
+     "url": "https://brasil.mongabay.com/2026/12/busca-por-terras-raras-avanca-em-minas-gerais-sob-riscos-de-contaminacao/"
+    },
+    {
+     "label": "Listagem da fazenda em Águas da Prata (Travelmyth)",
+     "url": "https://www.travelmyth.com.br/%C3%81guas-da-Prata/Pousadas/Fazenda-Capao-da-Onca_tmid8536620"
+    }
+   ]
+  },
+  {
+   "id": "serra-do-caracol",
+   "status": "related",
+   "name": "Conjunto Paisagístico da Serra do Caracol",
+   "sphere": "Municipal (Andradas)",
+   "category": "Tombamento municipal (patrimônio, não é unidade de conservação)",
+   "cities": [
+    "Andradas"
+   ],
+   "date": "2020-11-30",
+   "legal": {
+    "pt": "Decreto municipal nº 2.319, de 30/11/2020",
+    "en": "Municipal decree no. 2,319, 30 Nov 2020"
+   },
+   "text": {
+    "pt": "Bem tombado como conjunto paisagístico natural. A página Loci Andradas informa que o dossiê foi enviado ao IEPHA/MG em 2020. É proteção de patrimônio, não cria uma unidade de conservação.",
+    "en": "Listed as a natural landscape ensemble. The Loci Andradas page says the dossier was sent to IEPHA/MG in 2020. It is heritage protection and does not create a conservation unit."
+   },
+   "sources": [
+    {
+     "label": "Loci Andradas: bens tombados",
+     "url": "https://andradas.loci.net.br/bens-tombados/"
+    }
+   ]
+  },
+  {
+   "id": "cachoeirinha-ibitiura",
+   "status": "related",
+   "name": "Cachoeirinha e Complexo de Cachoeiras (Ibitiúra de Minas)",
+   "sphere": "Municipal",
+   "category": "Inventário do patrimônio cultural (não é proteção legal de área)",
+   "cities": [
+    "Ibitiúra de Minas"
+   ],
+   "date": "2025-12-12",
+   "legal": {
+    "pt": "Inventário do Patrimônio Cultural 2025, divulgado em 12/12/2025",
+    "en": "2025 Cultural Heritage Inventory, announced 12 Dec 2025"
+   },
+   "text": {
+    "pt": "A Prefeitura informa que o local foi incluído no inventário, junto com a Paisagem Cultural Cafeeira. Inventariar um bem é um registro. Não criamos aqui a ideia de que a área seja protegida por unidade de conservação.",
+    "en": "The City says the site was added to the inventory, along with the Coffee Cultural Landscape. Inventorying is a record, not a conservation unit. We do not imply the area has unit-level protection."
+   },
+   "sources": [
+    {
+     "label": "Prefeitura de Ibitiúra de Minas, 12/12/2025",
+     "url": "https://www.ibitiurademinas.mg.gov.br/public/noticia/2897/ibitiura-de-minas-conclui-inventario-do-patrimonio-cultural-e-destaca-bens-historicos-naturais-e-religiosos-do-municipio/"
+    }
+   ]
+  },
+  {
+   "id": "nascentes-pocos",
+   "status": "process",
+   "name": "Plano de proteção de nascentes e novo Código Ambiental (Poços de Caldas)",
+   "sphere": "Municipal",
+   "category": "Nascentes e APPs",
+   "cities": [
+    "Poços de Caldas"
+   ],
+   "date": "2026-06-08",
+   "legal": {
+    "pt": "Of. 204/2026 da SEMMAS, 08/06/2026, e Edital de Convocação para Termo de Cooperação nº 001/2025, 10/11/2025",
+    "en": "SEMMAS letter 204/2026, 8 Jun 2026, and Call for Cooperation Agreement no. 001/2025, 10 Nov 2025"
+   },
+   "text": {
+    "pt": "Segundo a Prefeitura, em jun/2026: o plano estratégico de proteção e recuperação de nascentes estava em elaboração, a proteção de nascentes estava prevista no Novo Código Ambiental Municipal em revisão final (previsão de envio à Câmara até set/2026) e o levantamento oficial de nascentes avançava aos poucos com a Fundação Jardim Botânico, começando pelas áreas verdes. Não confirmamos se o código foi enviado depois disso.",
+    "en": "According to the City, in June 2026: the strategic plan to protect and restore springs was being drafted, spring protection was part of the New Municipal Environmental Code in final review (expected to reach the council by Sept 2026), and the official spring survey was advancing gradually with the Botanical Garden Foundation, starting with green areas. We did not confirm whether the code was sent afterwards."
+   },
+   "sources": [
+    {
+     "label": "Of. 204/2026 SEMMAS",
+     "url": "https://siave.pocosdecaldas.mg.leg.br/arquivo?Id=317045"
+    }
+   ]
+  },
+  {
+   "id": "minas-com-vida-caldas",
+   "status": "related",
+   "name": "Minas com Vida: pagamento por serviços ambientais (Caldas)",
+   "sphere": "Municipal",
+   "category": "Programa de nascentes e mananciais",
+   "cities": [
+    "Caldas"
+   ],
+   "date": "2018-03-20",
+   "legal": {
+    "pt": "Projeto sancionado pela Prefeitura de Caldas, março de 2018",
+    "en": "Bill signed by Caldas City Hall, March 2018"
+   },
+   "text": {
+    "pt": "Programa de pagamento por serviços ambientais a produtores que conservam mananciais, parte do Plano Conservador da Mantiqueira. A Prefeitura informou em 07/03/2025 que 19 produtores recebiam o pagamento e que a equipe mapeia mananciais e cerca nascentes.",
+    "en": "Payment-for-environmental-services programme for farmers who protect water sources, part of the Conservador da Mantiqueira plan. The City said on 7 Mar 2025 that 19 farmers were being paid and that its team maps water sources and fences springs."
+   },
+   "sources": [
+    {
+     "label": "Prefeitura de Caldas, 07/03/2025",
+     "url": "https://caldas.mg.gov.br/caldas-se-destaca-pela-preservacao-dos-mananciais-e-incentiva-produtores-rurais-com-pagamento-por-servicos-ambientais-psa/"
+    },
+    {
+     "label": "Poços Já, 20/03/2018",
+     "url": "https://pocosja.com.br/noticia/cidade/2018/03/20/caldas-sanciona-projeto-minas-com-vida/"
+    }
+   ]
+  },
+  {
+   "id": "conservador-mantiqueira",
+   "status": "related",
+   "name": "Conservador da Mantiqueira: Andradas Amiga das Águas e Santa Rita de Caldas",
+   "sphere": "Municipal, consórcio regional",
+   "category": "Programa de nascentes e mananciais",
+   "cities": [
+    "Andradas",
+    "Santa Rita de Caldas"
+   ],
+   "date": "2021-02-03",
+   "legal": {
+    "pt": "Plano Conservador da Mantiqueira. Reunião em Santa Rita de Caldas em 03/02/2021",
+    "en": "Conservador da Mantiqueira plan. Meeting in Santa Rita de Caldas on 3 Feb 2021"
+   },
+   "text": {
+    "pt": "Em 03/02/2021 a Prefeitura de Andradas participou da reunião do projeto em Santa Rita de Caldas. Em out/2021 o projeto local Andradas Amiga das Águas já visitava propriedades cadastradas, segundo a ANTV.",
+    "en": "On 3 Feb 2021 Andradas City Hall took part in the project meeting in Santa Rita de Caldas. In Oct 2021 the local project Andradas Amiga das Águas was already visiting registered properties, according to ANTV."
+   },
+   "sources": [
+    {
+     "label": "Prefeitura de Andradas",
+     "url": "https://www.andradas.mg.gov.br/noticia/2/prefeita-margot-pioli-participa-de-reuniao-do-projeto-conservador-de-aguas-da-mantiqueira/"
+    },
+    {
+     "label": "ANTV, 05/10/2021",
+     "url": "https://www.tvandradas.com.br/2021/10/05/produtores-rurais-participam-do-projeto-de-preservacao-das-nascentes-e-da-agua/"
+    }
+   ]
+  },
+  {
+   "id": "app-codigo-florestal",
+   "status": "related",
+   "name": "APPs de nascentes e rios (regra geral)",
+   "sphere": "Federal",
+   "category": "Área de Preservação Permanente",
+   "cities": [
+    "Águas da Prata",
+    "Andradas",
+    "Caldas",
+    "Ibitiúra de Minas",
+    "Poços de Caldas",
+    "Santa Rita de Caldas",
+    "São João da Boa Vista"
+   ],
+   "date": "2012-05-25",
+   "legal": {
+    "pt": "Lei federal nº 12.651/2012, art. 4º",
+    "en": "Federal law no. 12,651/2012, art. 4"
+   },
+   "text": {
+    "pt": "A lei define como APP, em zona rural ou urbana, o entorno de nascentes e olhos d'água perenes, com raio mínimo de 50 m, além de margens de rios. As APPs de cada propriedade são registradas no CAR. Não mostramos área em hectares porque não há polígono municipal aberto que possamos coletar com segurança.",
+    "en": "The law defines as APP, in rural or urban areas, the surroundings of perennial springs with a minimum radius of 50 m, plus river banks. Each property's APPs are recorded in the CAR. We show no hectares because there is no open municipal polygon we can collect safely."
+   },
+   "sources": [
+    {
+     "label": "Planalto: Lei 12.651/2012",
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12651.htm"
+    }
+   ]
+  },
+  {
+   "id": "cachoeira-sete-quedas",
+   "status": "proposed",
+   "name": "Cachoeira Sete Quedas",
+   "sphere": "Divisa Poços de Caldas (MG) e Águas da Prata (SP)",
+   "category": "Proposta do editor: reserva (hoje sem proteção legal; importância cultural)",
+   "cities": [
+    "Poços de Caldas",
+    "Águas da Prata"
+   ],
+   "date": null,
+   "legal": {
+    "pt": "Sem proteção legal: nenhuma lei de tombamento, patrimônio ou unidade de conservação encontrada",
+    "en": "No legal protection: no heritage listing, heritage law or conservation unit law found"
+   },
+   "text": {
+    "pt": "Proposta do editor (indicação, sem ato oficial): a Cachoeira Sete Quedas tem importância cultural e deveria se tornar uma reserva, nos moldes de uma reserva particular. Hoje não é área protegida. Trilha e cachoeira muito visitadas, na divisa entre Poços de Caldas e Águas da Prata, perto do bairro Fonte da Platina, segundo a Pousada Icaraí. A trilha tem 11 km, segundo o Turismo Vulcânico. A Mongabay (02/12/2026) diz que moradores frequentam o local e que a cachoeira fica a cerca de 2 km da área diretamente afetada do projeto Colossus, na bacia do ribeirão das Antas. Nas páginas de patrimônio de Poços de Caldas e de Águas da Prata, não consta proteção legal. Há outra Cachoeira das Sete Quedas, em Lambari (MG), que não é esta.",
+    "en": "Editor's proposal (an indication, no official act): Sete Quedas waterfall has cultural importance and should become a reserve, similar to a private reserve. It is not a protected area today. A much-visited trail and waterfall on the border between Poços de Caldas and Águas da Prata, near the Fonte da Platina district, according to Pousada Icaraí. The trail is 11 km, according to Turismo Vulcânico. Mongabay (2 Dec 2026) says residents use the place and that the waterfall is about 2 km from the Colossus project's directly affected area, in the ribeirão das Antas basin. On the heritage pages of Poços de Caldas and Águas da Prata, no legal protection is listed. There is another Sete Quedas waterfall in Lambari (MG), which is not this one."
+   },
+   "sources": [
+    {
+     "label": "Pousada Icaraí, 05/02/2026",
+     "url": "https://pousadaicaraipocos.com.br/2026/02/05/cachoeira-sete-quedas-aventura-e-natureza-pertinho-do-hotel-pousada-icarai/"
+    },
+    {
+     "label": "Turismo Vulcânico",
+     "url": "https://turismovulcanico.tur.br/cachoeira-7-quedas-mineira-2/"
+    },
+    {
+     "label": "Mongabay, 02/12/2026",
+     "url": "https://brasil.mongabay.com/2026/12/busca-por-terras-raras-avanca-em-minas-gerais-sob-riscos-de-contaminacao/"
+    },
+    {
+     "label": "Prefeitura de Poços de Caldas: tombamentos",
+     "url": "https://pocosdecaldas.mg.gov.br/noticias/tombamentos/"
+    }
+   ]
+  }
+ ]
+}

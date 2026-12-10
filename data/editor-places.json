@@ -1,0 +1,66 @@
+{
+  "note": "Lugares conferidos pelo editor. Aplicado por scripts/gmaps-merge.mjs (applyEditor) nas páginas de cidade, no Jornal e no Acervo. Espelha as migrações 049 e 050. Sem name ou aliases: só a marca de verificado.",
+  "verified_at": "2026-12-09",
+  "places": [
+    {
+      "osm": "https://www.openstreetmap.org/way/837192907",
+      "name": "Teleférico do Cristo",
+      "aliases": [
+        "Bandeiras"
+      ],
+      "basis": "Street View",
+      "merge_maps": [
+        "ChIJz0kEwu3cyZQRkw1_9YEzkd0"
+      ]
+    },
+    {
+      "osm": "https://www.openstreetmap.org/node/7678270042",
+      "name": "Ruínas da Primeira Usina Hidroelétrica de Poços de Caldas",
+      "aliases": [
+        "Ruínas Cascata das Antas"
+      ],
+      "basis": "Street View",
+      "merge_maps": []
+    },
+    {
+      "osm": "https://www.openstreetmap.org/node/3980043817",
+      "basis": "Street View",
+      "merge_maps": []
+    },
+    {
+      "osm": "https://www.openstreetmap.org/node/4599708890",
+      "basis": "decisão do editor, sem cobertura de Street View",
+      "merge_maps": []
+    },
+    {
+      "osm": "https://www.openstreetmap.org/node/7678270043",
+      "basis": "Street View",
+      "merge_maps": []
+    },
+    {
+      "osm": "https://www.openstreetmap.org/node/7678270203",
+      "basis": "Street View",
+      "merge_maps": []
+    },
+    {
+      "osm": "https://www.openstreetmap.org/node/7849803102",
+      "basis": "Street View",
+      "merge_maps": []
+    },
+    {
+      "osm": "https://www.openstreetmap.org/node/7773114793",
+      "basis": "Street View",
+      "merge_maps": []
+    },
+    {
+      "osm": "https://www.openstreetmap.org/node/4599707958",
+      "basis": "Street View",
+      "merge_maps": []
+    },
+    {
+      "osm": "https://www.openstreetmap.org/node/7678270025",
+      "basis": "Street View",
+      "merge_maps": []
+    }
+  ]
+}

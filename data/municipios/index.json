@@ -1,0 +1,223 @@
+{
+ "generated_at": "2026-12-08T20:39:27.092Z",
+ "cities": [
+  {
+   "slug": "caldas",
+   "name": "Caldas",
+   "uf": "MG",
+   "counts": {
+    "news": 34,
+    "camara": 0,
+    "photos": 18,
+    "species": 93,
+    "culture": 4,
+    "pnab_links": 1,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "pocos-de-caldas",
+   "name": "Poços de Caldas",
+   "uf": "MG",
+   "counts": {
+    "news": 40,
+    "camara": 15,
+    "photos": 18,
+    "species": 574,
+    "culture": 96,
+    "pnab_links": 2,
+    "ucs": 1,
+    "osm_areas": 2
+   },
+   "failed": []
+  },
+  {
+   "slug": "aguas-da-prata",
+   "name": "Águas da Prata",
+   "uf": "SP",
+   "counts": {
+    "news": 12,
+    "camara": 6,
+    "photos": 18,
+    "species": 295,
+    "culture": 12,
+    "pnab_links": 2,
+    "ucs": 1,
+    "osm_areas": 1
+   },
+   "failed": []
+  },
+  {
+   "slug": "andradas",
+   "name": "Andradas",
+   "uf": "MG",
+   "counts": {
+    "news": 40,
+    "camara": 15,
+    "photos": 18,
+    "species": 113,
+    "culture": 8,
+    "pnab_links": 2,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": [
+    "osm"
+   ]
+  },
+  {
+   "slug": "santa-rita-de-caldas",
+   "name": "Santa Rita de Caldas",
+   "uf": "MG",
+   "counts": {
+    "news": 4,
+    "camara": 10,
+    "photos": 18,
+    "species": 30,
+    "culture": 2,
+    "pnab_links": 2,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": [
+    "osm"
+   ]
+  },
+  {
+   "slug": "sao-joao-da-boa-vista",
+   "name": "São João da Boa Vista",
+   "uf": "SP",
+   "counts": {
+    "news": 5,
+    "camara": 15,
+    "photos": 18,
+    "species": 290,
+    "culture": 17,
+    "pnab_links": 2,
+    "ucs": 2,
+    "osm_areas": 0
+   },
+   "failed": [
+    "osm"
+   ]
+  },
+  {
+   "slug": "ibitiura-de-minas",
+   "name": "Ibitiúra de Minas",
+   "uf": "MG",
+   "counts": {
+    "news": 10,
+    "camara": 6,
+    "photos": 18,
+    "species": 3,
+    "culture": 0,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": [
+    "osm"
+   ]
+  },
+  {
+   "slug": "bandeira-do-sul",
+   "name": "Bandeira do Sul",
+   "uf": "MG",
+   "counts": {
+    "news": 0,
+    "camara": 2,
+    "photos": 15,
+    "species": 0,
+    "culture": 0,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "divinolandia",
+   "name": "Divinolândia",
+   "uf": "SP",
+   "counts": {
+    "news": 0,
+    "camara": 0,
+    "photos": 1,
+    "species": 0,
+    "culture": 0,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "santo-antonio-do-jardim",
+   "name": "Santo Antônio do Jardim",
+   "uf": "SP",
+   "counts": {
+    "news": 0,
+    "camara": 0,
+    "photos": 3,
+    "species": 0,
+    "culture": 1,
+    "pnab_links": 0,
+    "ucs": 1,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "botelhos",
+   "name": "Botelhos",
+   "uf": "MG",
+   "counts": {
+    "news": 0,
+    "camara": 0,
+    "photos": 15,
+    "species": 0,
+    "culture": 3,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "sao-sebastiao-da-grama",
+   "name": "São Sebastião da Grama",
+   "uf": "SP",
+   "counts": {
+    "news": 0,
+    "camara": 0,
+    "photos": 1,
+    "species": 0,
+    "culture": 1,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": []
+  },
+  {
+   "slug": "vargem-grande-do-sul",
+   "name": "Vargem Grande do Sul",
+   "uf": "SP",
+   "counts": {
+    "news": 0,
+    "camara": 0,
+    "photos": 0,
+    "species": 0,
+    "culture": 0,
+    "pnab_links": 0,
+    "ucs": 0,
+    "osm_areas": 0
+   },
+   "failed": [
+    "photos"
+   ]
+  }
+ ]
+}

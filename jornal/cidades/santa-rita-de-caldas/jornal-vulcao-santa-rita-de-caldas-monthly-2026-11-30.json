@@ -1,0 +1,120 @@
+{
+ "id": "santa-rita-de-caldas-monthly-2026-11-30",
+ "kind": "monthly",
+ "number": 2,
+ "city": "santa-rita-de-caldas",
+ "city_name": "Santa Rita de Caldas",
+ "label": "1 a 30 de novembro de 2026",
+ "start": "2026-11-01",
+ "end": "2026-11-30",
+ "complete": true,
+ "generated_at": "2026-12-08T11:44:26.092Z",
+ "data_as_of": "2026-12-07",
+ "featured": null,
+ "items": [
+  {
+   "section": "noticias",
+   "date": "2026-11-16",
+   "title": "Defesa Civil de Santa Rita de Caldas monitora áreas após granizo",
+   "source": "Jornal Panorama Minas",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQalpkZ2VqNEx1ak9TTy1YT3lMZXExZzNvNFRmNWRTQlNNeFBrM2dOQWd6Z3lWVjk2SEl3ZVVNVE5sTU9oSjlPSEVsaEJlLW43b3hBckdCaHpyNVF3YjNGRmdaZUIyek5FS2V6Nnl5MFRHM0NXMGpXLW5mSmpsZ01tQ3BqNUdpd0dUd29QQTZuNEFQMVhmN0ZoZnNHbWdSS2lhMUE?oc=5",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-11-24",
+   "title": "Pauta da sessão ordinária – 23/11/2026",
+   "source": "Câmara Municipal de Santa Rita de Caldas",
+   "url": "https://santaritadecaldas.mg.gov.br/pauta-da-sessao-ordinaria-23-11-2026/",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-11-24",
+   "title": "Requerimento Nº 15/2026",
+   "source": "Câmara Municipal de Santa Rita de Caldas",
+   "url": "https://santaritadecaldas.mg.gov.br/requerimento-no-15-2026/",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-11-24",
+   "title": "Indicação Nº 73/2026",
+   "source": "Câmara Municipal de Santa Rita de Caldas",
+   "url": "https://santaritadecaldas.mg.gov.br/indicacao-no-73-2026/",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-11-24",
+   "title": "Ata nº 048/2026 – Reunião Extraordinária",
+   "source": "Câmara Municipal de Santa Rita de Caldas",
+   "url": "https://santaritadecaldas.mg.gov.br/ata-no-048-2026-reuniao-extraordinaria/",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-11-24",
+   "title": "Ata nº 047/2026",
+   "source": "Câmara Municipal de Santa Rita de Caldas",
+   "url": "https://santaritadecaldas.mg.gov.br/ata-no-047-2026/",
+   "license": ""
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Banda Municipal Monsenhor Alderigi",
+   "source": "Mapa da Cultura / OpenStreetMap",
+   "url": "https://mapa.cultura.gov.br/agente/17167413/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Gruta Santa Rita",
+   "source": "Mapa da Cultura / OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8245477217",
+   "license": "ODbL"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Imprensa (Google News, Bing News, feeds oficiais)",
+   "collected": "2026-12-07",
+   "license": "títulos e links"
+  },
+  {
+   "name": "Câmara Municipal de Santa Rita de Caldas",
+   "collected": "2026-12-07",
+   "license": "wp",
+   "url": "https://santaritadecaldas.mg.gov.br/"
+  },
+  {
+   "name": "Mapa da Cultura / OpenStreetMap",
+   "collected": "2026-12-07",
+   "license": "ODbL"
+  },
+  {
+   "name": "iNaturalist",
+   "collected": "2026-12-07",
+   "license": "CC0/CC BY-NC por observador",
+   "url": "https://www.inaturalist.org/observations?place_id=22330&quality_grade=research"
+  },
+  {
+   "name": "Wikipédia",
+   "collected": "2026-12-07",
+   "license": "CC BY-SA 4.0",
+   "url": "https://pt.wikipedia.org/wiki/Santa_Rita_de_Caldas"
+  },
+  {
+   "name": "IBGE · MUNIC",
+   "collected": "2026-12-07",
+   "license": "pesquisa pública"
+  },
+  {
+   "name": "PNAB / SNIC",
+   "collected": "2026-12-05",
+   "license": "links oficiais e de imprensa"
+  }
+ ]
+}

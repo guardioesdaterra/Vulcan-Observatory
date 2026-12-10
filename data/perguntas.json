@@ -1,0 +1,99 @@
+{
+ "questions": [
+  {
+   "slug": "req-comissao-51-2026-certidao-025-2024",
+   "asked_on": "2026-04-13",
+   "channel": "requerimento",
+   "question_pt": "A Comissão Especial de Estudos de Terras Raras da Câmara pediu ao Poder Executivo informações, documentos e esclarecimentos sobre a emissão da Certidão de Uso e Ocupação do Solo nº 25/2024 e sobre a análise da exploração de terras raras na região sul de Poços de Caldas (Requerimento de Comissão nº 51/2026).",
+   "question_en": "The Chamber's Special Committee on Rare Earth Studies asked the municipal Executive for information, documents and clarifications on the issuance of Land Use and Occupancy Certificate no. 25/2024 and on the analysis of rare earth mining in the south of Poços de Caldas (Committee Request no. 51/2026).",
+   "source_url": "https://siave.pocosdecaldas.mg.leg.br/Documentos/Documento/264487",
+   "source_label": "Câmara de Poços de Caldas, Requerimento de Comissão nº 51/2026 (13/04/2026)",
+   "recipients": [
+    {
+     "recipient": "Prefeitura de Poços de Caldas",
+     "answer_status": "respondida",
+     "answered_on": "2026-05-19",
+     "answer_url": "https://siave.pocosdecaldas.mg.leg.br/Documentos/Documento/264487",
+     "note_pt": "Resposta nº 1597/2026, protocolo 06360/2026, da Secretaria Municipal de Governo.",
+     "note_en": "Response no. 1597/2026, protocol 06360/2026, from the Municipal Government Secretariat."
+    }
+   ]
+  },
+  {
+   "slug": "req-715-2025-certidao-viridis",
+   "asked_on": "2025-03-16",
+   "channel": "requerimento",
+   "question_pt": "O vereador Tiago Mafra pediu à Prefeitura cópia do processo administrativo da Certidão de Regularidade nº 025/2024 (Viridis), da ata da 177ª reunião do Comitê Técnico da Secretaria de Planejamento, dos relatórios técnicos de conformidade com o Plano Diretor e dos laudos ambientais (Requerimento nº 715/2025).",
+   "question_en": "Councilman Tiago Mafra asked the city government for a copy of the administrative file of Certificate of Regularity no. 025/2024 (Viridis), the minutes of the 177th meeting of the Planning Secretariat's Technical Committee, the technical reports on compliance with the Master Plan and the environmental reports (Request no. 715/2025).",
+   "source_url": "https://siave.pocosdecaldas.mg.leg.br/Documentos/Documento/241226",
+   "source_label": "Câmara de Poços de Caldas, Requerimento nº 715/2025 (16/03/2025)",
+   "recipients": [
+    {
+     "recipient": "Prefeitura de Poços de Caldas",
+     "answer_status": "respondida",
+     "answered_on": "2025-04-11",
+     "answer_url": "https://siave.pocosdecaldas.mg.leg.br/Documentos/Documento/242861",
+     "note_pt": "Resposta nº 602/2025, protocolo 03789/2025, da Secretaria Municipal de Governo, com anexos.",
+     "note_en": "Response no. 602/2025, protocol 03789/2025, from the Municipal Government Secretariat, with attachments."
+    }
+   ]
+  },
+  {
+   "slug": "req-1545-2025-certidao-025-2024",
+   "asked_on": "2025-05-19",
+   "channel": "requerimento",
+   "question_pt": "O vereador Tiago Mafra pediu informações à Prefeitura sobre a Certidão de Regularidade de Atividade quanto ao Uso e à Ocupação do Solo nº 025/2024, emitida para a Viridis Mineração (Requerimento nº 1545/2025).",
+   "question_en": "Councilman Tiago Mafra asked the city government for information on Certificate no. 025/2024 on land use and occupation, issued to Viridis Mineração (Request no. 1545/2025).",
+   "source_url": "https://siave.pocosdecaldas.mg.leg.br/Documentos/Documento/244693",
+   "source_label": "Câmara de Poços de Caldas, Requerimento nº 1545/2025 (19/05/2025)",
+   "recipients": [
+    {
+     "recipient": "Prefeitura de Poços de Caldas",
+     "answer_status": "respondida",
+     "answered_on": "2025-06-12",
+     "answer_url": "https://siave.pocosdecaldas.mg.leg.br/Documentos/Documento/246358",
+     "note_pt": "Resposta nº 1395/2025, protocolo 06997/2025, da Secretaria Municipal de Governo.",
+     "note_en": "Response no. 1395/2025, protocol 06997/2025, from the Municipal Government Secretariat."
+    }
+   ]
+  },
+  {
+   "slug": "req-3720-2025-doacao-lote-viridion",
+   "asked_on": "2025-11-03",
+   "channel": "requerimento",
+   "question_pt": "O vereador Tiago Mafra pediu informações à Prefeitura sobre a doação de um lote no Distrito Industrial à Viridion Rare Earth Technologies e uma possível nova doação de área à Viridis, incluindo se o município está preparado, legal e estruturalmente, para esse tipo de atividade (Requerimento nº 3720/2025).",
+   "question_en": "Councilman Tiago Mafra asked the city government about the donation of a lot in the Industrial District to Viridion Rare Earth Technologies and a possible new donation of land to Viridis, including whether the municipality is legally and structurally prepared for this kind of activity (Request no. 3720/2025).",
+   "source_url": "https://pocosdecaldas.siscam.com.br/Documentos/Documento/254241",
+   "source_label": "Câmara de Poços de Caldas, Requerimento nº 3720/2025 (03/11/2025)",
+   "recipients": [
+    {
+     "recipient": "Prefeitura de Poços de Caldas",
+     "answer_status": "respondida",
+     "answered_on": "2025-12-05",
+     "answer_url": "https://pocosdecaldas.siscam.com.br/Documentos/Documento/255929",
+     "note_pt": "Resposta nº 3067/2025, protocolo 15592/2025, da Secretaria Municipal de Governo, com o Ofício nº 94/2025 da Secretaria de Desenvolvimento Econômico e Inovação.",
+     "note_en": "Response no. 3067/2025, protocol 15592/2025, from the Municipal Government Secretariat, with Letter no. 94/2025 from the Economic Development and Innovation Secretariat."
+    }
+   ]
+  },
+  {
+   "slug": "req-comissao-121-2026-impactos",
+   "asked_on": "2026-09-21",
+   "channel": "requerimento",
+   "question_pt": "A Comissão Especial de Estudos de Terras Raras pediu informações e esclarecimentos técnicos à Prefeitura sobre os projetos de terras raras no Planalto de Poços de Caldas: impactos socioeconômicos, agregação de valor local, participação comunitária, agricultura, recursos hídricos, atos administrativos e impactos ambientais cumulativos (Requerimento de Comissão nº 121/2026).",
+   "question_en": "The Special Committee on Rare Earth Studies asked the city government for technical information and clarifications on the rare earth projects on the Poços de Caldas plateau: socioeconomic impacts, local value added, community participation, agriculture, water resources, administrative acts and cumulative environmental impacts (Committee Request no. 121/2026).",
+   "source_url": "https://siave.pocosdecaldas.mg.leg.br/Documentos/Documento/271297",
+   "source_label": "Câmara de Poços de Caldas, Requerimento de Comissão nº 121/2026 (21/09/2026)",
+   "recipients": [
+    {
+     "recipient": "Prefeitura de Poços de Caldas",
+     "answer_status": "respondida",
+     "answered_on": "2026-10-28",
+     "answer_url": "https://siave.pocosdecaldas.mg.leg.br/Documentos/Documento/273048",
+     "note_pt": "Resposta nº 3269/2026, protocolo 13505/2026, da Secretaria Municipal de Governo.",
+     "note_en": "Response no. 3269/2026, protocol 13505/2026, from the Municipal Government Secretariat."
+    }
+   ]
+  }
+ ]
+}
