@@ -16,7 +16,6 @@
 
     <!-- 01 MANIFESTO -->
     <section id="manifesto" class="vbg sec manifesto">
-      <BgVideo clip="scene-01" bg="bg-01" :bubble="false" />
       <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
       <div class="chap mono"><b>01</b><i /><span>{{ t(`Manifesto`) }}</span></div>
       <div ref="manifesto" class="man-beats">
