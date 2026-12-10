@@ -75,7 +75,7 @@
         <label>Flores ficam em<select v-model="orn.place.flowers"><option value="top">No topo</option><option value="bottom">Embaixo (acima das cachoeiras)</option></select></label>
         <label>Cachoeiras (cantos de baixo): {{ orn.size.casc }}x<input v-model.number="orn.size.casc" type="range" min="0.25" max="4" step="0.05" /></label>
         <label>Quanto vaza para fora da tela: {{ orn.size.casc_bleed }}x<input v-model.number="orn.size.casc_bleed" type="range" min="0.25" max="4" step="0.05" /></label>
-        <label>Bosques e flor: {{ orn.size.peg }}x<input v-model.number="orn.size.peg" type="range" min="0.25" max="4" step="0.05" /></label>
+        <label>Bosques: {{ orn.size.peg }}x<input v-model.number="orn.size.peg" type="range" min="0.25" max="4" step="0.05" /></label>
         <label>Lobo-guará: {{ orn.size.wolf }}x<input v-model.number="orn.size.wolf" type="range" min="0.25" max="4" step="0.05" /></label>
         <h4 class="mono">Sprites das margens</h4>
         <label v-for="s in SPRITES" :key="s.k" class="ai-ck"><input v-model="orn.sprites[s.k]" type="checkbox" /> {{ s.l }}</label>
@@ -104,7 +104,7 @@ const base = useRuntimeConfig().app.baseURL
 const KEYS = [{ id: 'culture-panel', l: 'Painel de cultura' }, { id: 'ornaments', l: 'Pixel art' }, { id: 'header', l: 'Cabeçalho' }] as const
 const BLOCK_KEYS = ['pontos_cultura', 'espacos', 'turismo', 'coletivos']
 const BLOCK_LABEL: Record<string, string> = { pontos_cultura: 'Pontos de cultura', espacos: 'Espaços culturais', turismo: 'Pontos turísticos', coletivos: 'Coletivos e pessoas' }
-const SPRITES = [{ k: 'casc_a', l: 'Cachoeira esquerda' }, { k: 'casc_b', l: 'Cachoeira direita' }, { k: 'grove_a', l: 'Bosque direito' }, { k: 'grove_b', l: 'Bosque esquerdo' }, { k: 'ipe', l: 'Flor de ipê' }, { k: 'serra', l: 'Serra distante' }]
+const SPRITES = [{ k: 'casc_a', l: 'Cachoeira esquerda' }, { k: 'casc_b', l: 'Cachoeira direita' }, { k: 'grove_a', l: 'Bosque direito' }, { k: 'grove_b', l: 'Bosque esquerdo' }, { k: 'serra', l: 'Serra distante' }]
 const state = ref<'load' | 'ok' | 'out' | 'denied'>('load')
 const tab = ref<string>('culture-panel')
 const msg = ref('')
