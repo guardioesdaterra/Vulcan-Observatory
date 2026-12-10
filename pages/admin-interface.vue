@@ -72,7 +72,6 @@
         <label>Estilo<select v-model="orn.frame.style"><option value="mix">Xadrez e listras</option><option value="stripes">Listras</option><option value="dots">Meio-tom</option><option value="checker">Xadrez</option></select></label>
         <h4 class="mono">Tamanho e posição</h4>
         <label>Nuvens ficam em<select v-model="orn.place.clouds"><option value="bottom">Embaixo</option><option value="top">No topo</option></select></label>
-        <label>Flores ficam em<select v-model="orn.place.flowers"><option value="top">No topo</option><option value="bottom">Embaixo (acima das cachoeiras)</option></select></label>
         <label>Cachoeiras (cantos de baixo): {{ orn.size.casc }}x<input v-model.number="orn.size.casc" type="range" min="0.25" max="4" step="0.05" /></label>
         <label>Quanto vaza para fora da tela: {{ orn.size.casc_bleed }}x<input v-model.number="orn.size.casc_bleed" type="range" min="0.25" max="4" step="0.05" /></label>
         <label>Bosques: {{ orn.size.peg }}x<input v-model.number="orn.size.peg" type="range" min="0.25" max="4" step="0.05" /></label>
