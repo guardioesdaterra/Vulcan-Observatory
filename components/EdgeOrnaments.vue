@@ -1,5 +1,5 @@
 <template>
-  <div v-if="show" class="orn" :class="[cloudPos === 'top' ? 'cl-top' : 'cl-bot', flowerPos === 'bottom' ? 'fl-bot' : 'fl-top', { nowolf: !wolfOn, nosway: !swayOn, noclouds: !cloudsOn }]" :style="orn_vars" aria-hidden="true">
+  <div v-if="show" class="orn" :class="[cloudPos === 'top' ? 'cl-top' : 'cl-bot', { nowolf: !wolfOn, nosway: !swayOn, noclouds: !cloudsOn }]" :style="orn_vars" aria-hidden="true">
     <i class="orn-cloud oc1" :style="nuvem" />
     <i class="orn-cloud oc2" :style="cloud2Style" />
     <i class="orn-cloud oc3" :style="nuvem" />
@@ -8,7 +8,6 @@
     <i v-if="sp.grove_a" class="orn-peg grove a" :style="grove2" />
     <i v-if="sp.casc_b" class="orn-peg casc b" :style="casc2" />
     <i v-if="sp.grove_b" class="orn-peg grove b" :style="grove1" />
-    <template v-if="sp.ipe"><i v-for="(f, n) in FLOWERS" :key="n" class="orn-flw" :style="flowerStyle(f)" /></template>
     <i v-if="wolfOn" class="orn-peg lobo" :style="loboS" />
     <i v-if="sp.serra" class="orn-peg serra" :style="serraS" />
   </div>
@@ -24,9 +23,8 @@ const route = useRoute()
 const site = useSiteConfig()
 const oc = computed(() => site.value.ornaments || {})
 const show = computed(() => !route.path.startsWith('/mapa') && oc.value.enabled !== false)
-const sp = computed(() => ({ casc_a: true, casc_b: true, grove_a: true, grove_b: true, ipe: true, serra: true, ...(oc.value.sprites || {}) }))
+const sp = computed(() => ({ casc_a: true, casc_b: true, grove_a: true, grove_b: true, serra: true, ...(oc.value.sprites || {}) }))
 const cloudPos = computed(() => oc.value.place?.clouds || 'bottom')
-const flowerPos = computed(() => oc.value.place?.flowers || 'bottom')
 const wolfOn = computed(() => oc.value.wolf?.on !== false)
 const swayOn = computed(() => oc.value.sway?.on !== false)
 const cloudsOn = computed(() => oc.value.clouds?.on !== false)
@@ -50,16 +48,6 @@ const casc2 = fr('cachoeira-2', 'cachoeira-2-b')
 const grove1 = u('bosque-1')
 const grove2 = u('bosque-2')
 const loboS = u('lobo')
-// Flores variadas: espécie (arquivo), posição horizontal %, altura do topo px, tamanho relativo e giro; sem repetir o mesmo desenho em sequência.
-const FLOWERS = [
-  { f: 'flor-3', x: 6, t: 12, k: .5, w: 16, h: 16, r: -8 }, { f: 'flor-1', x: 11, t: 34, k: .26, w: 15, h: 15, r: 12 }, { f: 'flor-7', x: 17, t: 10, k: .34, w: 11, h: 16, r: 6 },
-  { f: 'flor-2', x: 24, t: 26, k: .3, w: 15, h: 15, r: 0 }, { f: 'flor-8', x: 31, t: 8, k: .55, w: 16, h: 16, r: 4 }, { f: 'flor-5', x: 39, t: 30, k: .36, w: 17, h: 17, r: 20 },
-  { f: 'flor-4', x: 46, t: 12, k: .44, w: 16, h: 16, r: -6 }, { f: 'flor-9', x: 53, t: 38, k: .24, w: 15, h: 15, r: 15 }, { f: 'flor-6', x: 60, t: 10, k: .36, w: 11, h: 16, r: -10 },
-  { f: 'flor-10', x: 68, t: 28, k: .5, w: 16, h: 16, r: 7 }, { f: 'flor-2', x: 75, t: 12, k: .22, w: 15, h: 15, r: 25 }, { f: 'flor-1', x: 81, t: 36, k: .42, w: 15, h: 15, r: -14 },
-  { f: 'flor-7', x: 87, t: 9, k: .4, w: 11, h: 16, r: -4 }, { f: 'flor-3', x: 93, t: 30, k: .3, w: 16, h: 16, r: 10 },
-]
-const flowerStyle = (f: any) => `left:${f.x}%;--ft:${f.t}px;width:calc(var(--peg,72px) * ${f.k});height:calc(var(--peg,72px) * ${(f.k * f.h / f.w).toFixed(3)});transform:rotate(${f.r}deg);background-image:url(${base}/ornaments/user/${f.f}.svg);${px}`
-const ipeS = u('ipe')
 const serraS = u('serra')
 </script>
 
@@ -78,14 +66,9 @@ const serraS = u('serra')
 .orn-peg.grove.a { right:calc(var(--casc,200px) * .72); top:auto; bottom:0 }
 .orn-peg.casc.b { right:calc(var(--casc,200px) * var(--casc-bleed,18%) / -100%); left:auto }
 .orn-peg.grove.b { left:calc(var(--casc,200px) * .72); top:auto; bottom:0 }
-/* flor de ipê: pequena, ao pé da araucária, lendo como flor do bosque */
-.orn-flw { position:absolute; top:var(--ft,14px); opacity:.92; background-size:100% 100%; background-repeat:no-repeat; animation:flwSway 6s ease-in-out infinite alternate; transform-origin:50% 100% }
-@keyframes flwSway { from { translate:0 0 } to { translate:0 2px } }
-.orn.fl-bot .orn-flw { top:auto; bottom:calc(var(--ft,14px) * .35 - 2px); transform-origin:50% 100% }
-@media (max-width:1150px) { .orn.fl-bot .orn-flw { bottom:calc(var(--ft,14px) * .12) } }
 .orn-peg.casc { animation:cascFlow .8s steps(1) infinite }
 @keyframes cascFlow { 0% { background-image:var(--f1) } 50% { background-image:var(--f2) } }
-@media (prefers-reduced-motion: reduce) { .orn-peg.casc, .orn-flw { animation:none } }
+@media (prefers-reduced-motion: reduce) { .orn-peg.casc { animation:none } }
 .orn.cl-bot .orn-cloud { top:auto; bottom:90px }
 .orn.cl-bot .orn-cloud.oc2 { bottom:132px }
 .orn.cl-bot .orn-cloud.oc3 { bottom:176px }
