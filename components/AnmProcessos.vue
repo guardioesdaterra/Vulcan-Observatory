@@ -28,22 +28,23 @@
 </template>
 
 <script setup lang="ts">
-type Row = [string, string, string, string, number, number, number, string]
 const { t, locale } = useLocale()
 const eg = await useEgSummary()
-const base = useRuntimeConfig().app.baseURL
-const all = ref<Row[]>([]), loaded = ref(false), ree = ref(false), raw = ref(''), limit = ref(6)
+const { data: all, status } = useEgProcesses()
+const loaded = computed(() => status.value === 'success' || status.value === 'error')
+const ree = ref(false), raw = ref(''), limit = ref(6)
 const q = refDebounced(raw, 150)
 const n = (x: number) => x.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')
 const date = computed(() => eg.value?.anm ? new Date(eg.value.anm.fetched_at).toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'pt-BR') : '')
-const reeCount = computed(() => all.value.filter((r) => r[5]).length)
+const reeCount = computed(() => all.value.reduce((n, r) => n + Number(!!r[5]), 0))
+const searchRows = computed(() => all.value.map((r) => `${r[0]} ${r[1]} ${r[2]}`.toLowerCase()))
 const rows = computed(() => {
   const s = q.value.trim().toLowerCase()
-  return all.value.filter((r) => (!ree.value || r[5]) && (!s || (r[0] + ' ' + r[1] + ' ' + r[2]).toLowerCase().includes(s)))
+  const search = s ? searchRows.value : undefined
+  return all.value.filter((r, i) => (!ree.value || r[5]) && (!search || search[i]!.includes(s)))
 })
 const visible = computed(() => rows.value.slice(0, limit.value))
 watch([ree, q], () => (limit.value = 6))
-onMounted(async () => { all.value = await fetch(base + 'data/eg-processos.json').then((r) => r.json()).catch(() => []); loaded.value = true })
 </script>
 
 <style scoped>

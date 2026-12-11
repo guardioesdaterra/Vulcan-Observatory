@@ -9,7 +9,7 @@
         <ul v-if="pop" class="xp-bars">
           <li v-for="r in popRows" :key="r.city"><span>{{ cityLabel(r.city) }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.population) }}</b></li>
         </ul>
-        <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
+        <p v-else class="mono mut" role="status">{{ popDone ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <p v-if="pop" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="pop.source_url" target="_blank" rel="noopener">{{ pop.source }}</a> · {{ t(`coleta em`) }} {{ d(pop.fetched_at) }}</p>
         <ContributeBtn kind="noticia" :note="'Dado sobre a região'" :text="t('Sugerir fonte')" sm />
@@ -23,7 +23,7 @@
         <MoreList v-if="subs.length" tag="ul" class="xp-bars" :n="6">
           <li v-for="r in subs" :key="r.name"><span>{{ r.name }}</span><span class="xp-bar"><i :style="{ width: r.w + '%' }" /></span><b class="mono">{{ n(r.n) }}</b></li>
         </MoreList>
-        <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
+        <p v-else class="mono mut" role="status">{{ procDone ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <div v-if="water" class="xp-water">
           <b class="display">{{ n(water.total) }}</b>
@@ -48,7 +48,7 @@
             <div class="mono xp-ax"><span>{{ d(r.series[0][0]) }}</span><span>{{ rng(r.series)[0] }}% - {{ rng(r.series)[1] }}%</span><span>{{ d(r.series.at(-1)[0]) }}</span></div>
           </figure>
         </div>
-        <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
+        <p v-else class="mono mut" role="status">{{ uniDone ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <p v-if="res" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="res.source_url" target="_blank" rel="noopener">{{ res.source }}</a> · {{ t(`coleta em`) }} {{ d(res.fetched_at) }}</p>
         <p class="xp-note">{{ t(`Sem dado público legível por máquina sobre nascentes, outorgas de água, licenças ambientais da SEMAD e dados do DMAE. Se você tem um, use o botão.`) }}</p>
@@ -67,7 +67,7 @@
         <VoGlassList variant="panel" tag="ul" v-if="uni" class="xp-list" :n="6">
           <li v-for="u in uni.items" :key="u.name"><b>{{ u.name }}</b><span class="mono">{{ u.sphere }} · {{ u.category }} · {{ u.year }} · {{ u.municipalities }}</span></li>
         </VoGlassList>
-        <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
+        <p v-else class="mono mut" role="status">{{ resDone ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <p v-if="uni" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="uni.source_url" target="_blank" rel="noopener">{{ uni.source }}</a> · {{ uni.note }}</p>
         <p class="xp-note">{{ t(`Lista do cadastro nacional, que pode não incluir áreas ainda não registradas nele.`) }} {{ t(`Segundo Neves et al. (2018), apenas uma pequena área do planalto é protegida pelo Jardim Botânico de Poços de Caldas, com espécies criticamente ameaçadas.`) }} <a href="#xp-bio" class="mono">{{ t(`Ver biodiversidade`) }}</a></p>
@@ -139,7 +139,7 @@
         <div v-if="clim" class="xp-rain" role="img" :aria-label="t('Chuva média por mês')">
           <div v-for="m in clim" :key="m.m" class="xp-col"><i :style="{ height: (m.r / maxR) * 100 + '%' }" /><b class="mono">{{ m.r.toFixed(1) }}</b><span class="mono">{{ MES[m.m] }}</span></div>
         </div>
-        <p v-else class="mono mut" role="status">{{ done ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
+        <p v-else class="mono mut" role="status">{{ climDone ? t(`Dado indisponível no momento. Tente recarregar a página.`) : t(`Carregando…`) }}</p>
         <p v-if="climRaw" class="mono xp-src">{{ t(`Fonte`) }}: <a :href="climRaw.source_url" target="_blank" rel="noopener">{{ climRaw.source }}</a> · {{ t(`mm por dia`) }}</p>
         <h3 class="display xp-h3">{{ cl('annualH') }}</h3>
         <p class="xp-lede">{{ cl('annualP') }}</p>
@@ -209,14 +209,15 @@ const order = computed(() => props.order ?? ['regiao', 'municipios', 'unidades',
 const { live: liveEg, stale: liveStale } = useLiveEg()
 const NAME: Record<string, string> = { regiao: 'A região', minerio: 'Direitos minerários', agua: 'Reservatórios do Rio Grande', unidades: 'Áreas protegidas', bio: 'Biodiversidade', prata: 'Águas da Prata', municipios: 'Por município', clima: 'Clima' }
 const num = (id: string) => String(order.value.indexOf(id) + 1).padStart(2, '0')
-const proc = ref<any[]>([])
+const { data: proc, status: procStatus } = useEgProcesses()
+const procDone = computed(() => procStatus.value === 'success' || procStatus.value === 'error')
 const subs = computed(() => { const c: Record<string, number> = {}; for (const r of proc.value) for (const x of String(r[2]).split(/[;,]/)) { const k = x.trim(); if (k && k !== 'DADO NÃO CADASTRADO') c[k] = (c[k] || 0) + 1 } const it = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 10); const mx = it[0]?.[1] || 1; return it.map(([name, n]) => ({ name: name.charAt(0) + name.slice(1).toLowerCase(), n, w: Math.max(1.5, (n / mx) * 100) })) })
 const water = computed(() => { const w = proc.value.filter((r) => String(r[2]).includes('ÁGUA MINERAL')); if (!w.length) return null; const phases: Record<string, number> = {}; for (const r of w) phases[r[3]] = (phases[r[3]] || 0) + 1; return { total: w.length, phases } })
 const { t, locale } = useLocale()
 const base = useRuntimeConfig().app.baseURL
 const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
-const done = ref(false)
-const pop = ref<any>(null), res = ref<any>(null), uni = ref<any>(null), climRaw = ref<any>(null)
+const popDone = ref(false), resDone = ref(false), uniDone = ref(false), climDone = ref(false)
+const pop = shallowRef<any>(null), res = shallowRef<any>(null), uni = shallowRef<any>(null), climRaw = shallowRef<any>(null)
 const n = (x: number) => x.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')
 const d = (s: string) => new Date(s.length === 10 ? s + 'T12:00:00' : s).toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'pt-BR')
 const popRows = computed(() => { const it = [...(pop.value?.items ?? [])].sort((a, b) => b.population - a.population); const mx = it[0]?.population || 1; return it.map((r) => ({ ...r, w: Math.max(1.5, (r.population / mx) * 100) })) })
@@ -229,9 +230,19 @@ const clim = computed(() => {
   return acc.map((a, m) => ({ m, r: a[1] ? a[0] / a[1] : 0 }))
 })
 const maxR = computed(() => Math.max(1, ...(clim.value ?? []).map((x) => x.r)))
-const getP = () => fetch(base + 'data/eg-processos.json').then((r) => r.json()).catch(() => [])
-const get = (f: string) => fetch(base + 'data/explorar/' + f + '.json').then((r) => r.json()).catch(() => null)
-onMounted(async () => { proc.value = await getP(); [pop.value, res.value, uni.value, climRaw.value] = await Promise.all([get('populacao'), get('reservatorios'), get('unidades'), get('clima')]); done.value = true })
+onMounted(() => {
+  const controller = new AbortController()
+  const load = async (file: string, data: Ref<any>, done: Ref<boolean>) => {
+    try { const value = await $fetch(base + 'data/explorar/' + file + '.json', { signal: controller.signal, timeout: 12_000, retry: 0 }); if (!controller.signal.aborted) data.value = value }
+    catch { /* the matching panel shows its existing unavailable message */ }
+    finally { if (!controller.signal.aborted) done.value = true }
+  }
+  void load('populacao', pop, popDone)
+  void load('reservatorios', res, resDone)
+  void load('unidades', uni, uniDone)
+  void load('clima', climRaw, climDone)
+  onBeforeUnmount(() => controller.abort())
+})
 </script>
 
 <style scoped>

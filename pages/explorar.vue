@@ -46,11 +46,13 @@ const city = ref('')
 const type = ref('')
 // Query string is only known in the browser (static build), so read it after mount.
 onMounted(() => { city.value = String(route.query.cidade ?? ''); type.value = String(route.query.tipo ?? '') })
-watch(() => route.query, (q) => { city.value = String(q.cidade ?? ''); type.value = String(q.tipo ?? '') })
+watch([() => route.query.cidade, () => route.query.tipo], ([c, k]) => { city.value = String(c ?? ''); type.value = String(k ?? '') })
 const limit = ref(6)
+const searchNames = computed(() => entities.value.entities.map((e) => e.name.toLowerCase()))
 const filtered = computed(() => {
-  const s = qRaw.value.trim().toLowerCase()
-  return entities.value.entities.filter((e) => (!city.value || e.city === city.value) && (!type.value || e.type === type.value) && (!s || e.name.toLowerCase().includes(s)))
+  const s = qRaw.value.trim().toLowerCase(), c = city.value, kind = type.value
+  const names = s ? searchNames.value : undefined
+  return entities.value.entities.filter((e, i) => (!c || e.city === c) && (!kind || e.type === kind) && (!names || names[i]!.includes(s)))
 })
 const isPlaceId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)
 const visible = computed(() => filtered.value.slice(0, limit.value))
