@@ -1252,4 +1252,6 @@ export const EN: Record<string, string> = {
  "Disponível": "Available",
  "Em finalização": "Being finalized",
  "Baixar vídeo": "Download video",
+ "Copiar legenda": "Copy caption",
+ "Legenda copiada!": "Caption copied!",
 }
