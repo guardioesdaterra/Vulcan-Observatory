@@ -39,12 +39,19 @@
                 {{ t('Baixar vídeo') }}
               </a>
             </div>
+            <div v-if="v.caption" class="file-caption">
+              <p class="caption-text">{{ v.caption }}</p>
+              <button type="button" class="btn line caption-copy" @click="copyCaption(v)">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
+                {{ copiedId === v.id ? t('Legenda copiada!') : t('Copiar legenda') }}
+              </button>
+            </div>
           </div>
         </li>
       </ul>
       <p v-else class="mono muted folder-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta pasta automaticamente.') }}</p>
 
-      <p class="mono muted folder-note">{{ t('Atualizado em') }} {{ fmt(data.updated_at || data.generated_at) }}</p>
+      <p v-if="data.updated_at || data.generated_at" class="mono muted folder-note">{{ t('Atualizado em') }} {{ fmt(data.updated_at || data.generated_at) }}</p>
     </section>
   </main>
 </template>
@@ -56,6 +63,7 @@ type Reel = {
   id?: string; speaker?: string; name?: string; title?: string; label?: string
   file?: string; url?: string; src?: string; mp4?: string
   duration?: number | string; duration_s?: number; status?: string
+  caption?: string
 }
 type Manifest = { session?: string; date?: string; updated_at?: string; generated_at?: string; reels?: Reel[] }
 
@@ -84,9 +92,31 @@ const videos = computed(() => (data.value.reels || []).map((r, i) => {
     url,
     file: url.split('/').pop() || '',
     duration: typeof r.duration === 'number' ? fmtDur(r.duration) : (r.duration || (r.duration_s ? fmtDur(r.duration_s) : '')),
+    caption: (r.caption || '').trim(),
     ok,
   }
 }))
+
+// Copy the Instagram caption with one tap; transient "copied" feedback per row.
+const copiedId = ref('')
+let copiedTimer: ReturnType<typeof setTimeout> | undefined
+const copyCaption = async (v: { id: string; caption: string }) => {
+  try {
+    await navigator.clipboard.writeText(v.caption)
+  } catch {
+    const ta = document.createElement('textarea')
+    ta.value = v.caption
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    document.execCommand('copy')
+    ta.remove()
+  }
+  copiedId.value = v.id
+  clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => { copiedId.value = '' }, 2500)
+}
 const prontos = computed(() => videos.value.filter((v) => v.ok))
 watch(prontos, (list) => { if (!openId.value && list.length) openId.value = list[0].id })
 const toggle = (v: { id: string }) => { openId.value = openId.value === v.id ? '' : v.id }
@@ -122,6 +152,10 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 .file-body { padding: 0 1.5rem 1.6rem calc(1.5rem + 3rem + 1rem) }
 .file-player { width: 100%; max-width: 56rem; aspect-ratio: 16 / 9; background: #000; border-radius: calc(var(--r) / 2); display: block }
 .file-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 56rem; margin-top: 1rem; flex-wrap: wrap }
+.file-caption { max-width: 56rem; margin-top: 1.2rem; border: 1px solid rgba(253, 170, 89, .45); border-left: 3px solid #FDAA59; border-radius: calc(var(--r) / 2); background: rgba(6, 8, 18, .78); padding: 1.1rem 1.2rem }
+.caption-text { margin: 0 0 1rem; color: #fdf6ec; font-size: .95rem; line-height: 1.55; white-space: pre-line; max-height: 16rem; overflow-y: auto }
+.caption-copy { display: inline-flex; align-items: center; gap: .5rem; padding: 10px 18px; color: #ffd9a8; border-color: rgba(253, 170, 89, .55); min-height: 0 }
+.caption-copy:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .folder-note { padding: 1rem 1.5rem; border-top: 1px solid var(--hair); margin: 0 }
 .folder-empty { padding: 2.2rem 1.5rem; margin: 0; text-transform: none; letter-spacing: .04em; font-size: 0.95rem }
 @media (max-width: 720px) {
