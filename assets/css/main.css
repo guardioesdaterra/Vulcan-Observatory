@@ -269,3 +269,38 @@ html.light .vh .vh-more { border-color:rgba(255,255,255,.35) !important }
 ::-webkit-scrollbar-thumb { background:repeating-linear-gradient(45deg,#ff4b1f 0 4px,#d1380e 4px 8px); border-radius:6px }
 ::-webkit-scrollbar-thumb:hover { background:repeating-linear-gradient(45deg,#ff6a3d 0 4px,#e04415 4px 8px) }
 ::-webkit-scrollbar-corner { background:transparent }
+
+/* White mode: solid paper for content and controls. Keep photography and the video artwork intact. */
+html:not(.dark) {
+  --bg:#fff; --surface:#fff; --paper:#f6f2ec;
+  --ink:#171311; --mut:#50453d; --hair:#83756b;
+  --acc-t:#9f2c08; --g-bg:#fff; --g-ink:#171311; --g-br:#6e6056;
+  --g-sh:0 1px 0 #342b25, 0 12px 30px #25180e22;
+  --vn:none; background:#fff;
+}
+html:not(.dark) body::before, html:not(.dark) body::after { content:none }
+html:not(.dark) .o { color:var(--acc-t) }
+html:not(.dark) :is(.glass,.cg-box,.cs-panel,.cm-box,.ec,.onb,.dlg-b,.page-sections-panel,.sn-sheet, dialog) {
+  background:#fff; color:#171311; border:1px solid #6e6056;
+  box-shadow:0 1px 0 #342b25, 0 18px 50px #1e100e40;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+html:not(.dark) :is(.cg-box,.cs-panel,.cm-box,.ec,.onb,.dlg-b,.page-sections-panel,dialog) { --ink:#171311; --mut:#50453d; --acc-t:#9f2c08 }
+html:not(.dark) .onb::before { content:none }
+html:not(.dark) :is(.cg-bg,.cs,.cm-back,.onb-bg,.ec-back,.sn-bd) { -webkit-backdrop-filter:none; backdrop-filter:none }
+html:not(.dark) :is(.vh-bar,.vh-logo,.vh-tools,.vh-mais-panel,.vh-sheet,main .filters.filters) { -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
+html:not(.dark) :is(.vh,.vh.solid,.vh.ls-glass,.vh.hero:not(.ls-glass)) {
+  --vh-ink:#171311 !important; --vh-bg:#fff !important; --vh-br:#6e6056 !important;
+  --vh-sh:0 1px 0 #342b25, 0 8px 22px #25180e22 !important; --acc-t:#9f2c08;
+}
+html:not(.dark) .vh .vh-nav a[aria-current=page] { color:#9f2c08 !important; background:#ffede3 !important }
+html:not(.dark) .vh :is(.vh-lang,.vh-more) { background:#fff !important; border-color:#6e6056 !important }
+html:not(.dark) .vh .vh-v { background:#a53712 }
+html:not(.dark) .vh .vh-cta { background:#a12d08; color:#fff; border-color:#a12d08 }
+html:not(.dark) :is(.dock,.dk-sub,.sn-dock,.sn-sheet,.snd) {
+  --g-bg:#fff; --g-br:#6e6056; --g-ink:#171311; --g-sh:0 1px 0 #342b25, 0 10px 26px #25180e30;
+  --acc-t:#9f2c08; --bg:#fff; --ink:#171311; --mut:#50453d; --hair:#83756b; --surface:#fff;
+}
+html:not(.dark) :is(.dock,.dk-sub,.sn-fab,.sn-top,.snd) { -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
+html:not(.dark) main .filters.filters input, html:not(.dark) main .filters.filters select { background:#fff }
+html:not(.dark) :is(.cg-box,.cs-panel,.cm-box,.ec,.onb,.dlg-b,.page-sections-panel) :focus-visible { outline:2px solid #9f2c08; outline-offset:2px }

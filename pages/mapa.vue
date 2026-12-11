@@ -1,9 +1,10 @@
 <template>
   <main class="mapa">
-    <EgMapFrame eager bare />
-    <div class="mapa-bar mono">
+    <EgMapFrame eager bare locate />
+    <nav class="mapa-bar mono" :aria-label="t('Mapa')">
+      <NuxtLink class="mapa-open" to="/" :aria-label="t('Observatório do Vulcão')">← {{ t('Observatório do Vulcão') }}</NuxtLink>
       <a class="mapa-open" :href="EG_MAP_URL" target="_blank" rel="noopener">{{ t('Abrir o mapa em outra aba') }}</a>
-    </div>
+    </nav>
   </main>
 </template>
 
@@ -11,16 +12,19 @@
 import { EG_MAP_URL } from '~/content/home'
 const { t } = useLocale()
 useHead({ title: () => t('Mapa') + ' · Vulcan Observatory' })
-// While /mapa is up, the page chrome (dock, Contribute button, open-in-new-tab link)
-// gets its own reserved strip below the map frame, so nothing overlaps the map UI.
-onMounted(() => document.documentElement.classList.add('mapa-pg'))
-onBeforeUnmount(() => document.documentElement.classList.remove('mapa-pg'))
+useHead({ htmlAttrs: { class: 'mapa-pg' } })
 </script>
 
 <style scoped>
-.mapa { position: fixed; inset: 0; z-index: 5; background: var(--bg); background-image: var(--geo); background-size: 340px 340px; display: flex; flex-direction: column; padding-top: 4.2rem; padding-bottom: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px)) }
-.mapa > :first-child { flex: 1; min-height: 0; height: auto }
-.mapa-bar { flex: 0 0 3.4rem; display: flex; align-items: center; justify-content: center; padding: 0 1rem }
-.mapa-open { color: var(--mut); font-size: 0.7812rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none }
-.mapa-open:hover { color: var(--ink) }
+/* Edge to edge, with navigation floating over the map instead of reserving strips. */
+.mapa { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #07110d }
+.mapa > :first-child { position: absolute; inset: 0 }
+.mapa-bar { position: absolute; bottom: max(3rem, calc(env(safe-area-inset-bottom) + 2.6rem)); left: 50%; transform: translateX(-50%); justify-content: center; width: max-content; max-width: calc(100% - 2rem); z-index: 2; display: flex; gap: .25rem; flex-wrap: wrap; pointer-events: none }
+.mapa-open { pointer-events: auto; background: var(--bg); color: var(--ink); border: 1px solid var(--hair); border-radius: .35rem; padding: .4rem .6rem; font-size: .69rem; text-decoration: none }
+.mapa-open:hover, .mapa-open:focus-visible { color: var(--acc-t) }
+</style>
+
+<style>
+html.mapa-pg body { overflow: hidden }
+html.mapa-pg :is(.vh,.orn,.dock,.vdock,.fab,.foot,.sn-wrap) { display: none }
 </style>
