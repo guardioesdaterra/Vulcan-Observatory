@@ -51,7 +51,7 @@
       </article>
     </section>
 
-    <p class="cams-tip mono muted">
+    <p class="cams-tip mono">
       {{ t('Sabe de uma câmera pública ao vivo na região que faltou aqui?') }}
       <NuxtLink to="/contribuir" class="cams-tip-link">{{ t('Contribua com o observatório') }}</NuxtLink>
     </p>
@@ -208,9 +208,9 @@ async function startHls(cam: Cam) {
 </script>
 
 <style scoped>
-main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 231, .22); --mut: rgba(243, 238, 231, .68); --acc-t: #FDAA59 }
+main { position: relative; z-index: 1; color: var(--ink) }
 .cams { display: grid; gap: 1.4rem; margin-bottom: clamp(2rem, 5vw, 4rem) }
-.cam { border: 1px solid rgba(253, 170, 89, .55); border-radius: var(--r); background: linear-gradient(160deg, rgba(13, 16, 32, .86), rgba(4, 6, 14, .82)); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 0 0 1px rgba(253, 170, 89, .12), 0 24px 70px rgba(0, 0, 0, .65), 0 0 42px rgba(253, 170, 89, .07), inset 0 1px 0 rgba(255, 255, 255, .1); overflow: hidden }
+.cam { color: #f7f2ea; --hair: rgba(243, 238, 231, .22); --mut: rgba(243, 238, 231, .68); --acc-t: #FDAA59; border: 1px solid rgba(253, 170, 89, .55); border-radius: var(--r); background: linear-gradient(160deg, rgba(13, 16, 32, .86), rgba(4, 6, 14, .82)); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 0 0 1px rgba(253, 170, 89, .12), 0 24px 70px rgba(0, 0, 0, .65), 0 0 42px rgba(253, 170, 89, .07), inset 0 1px 0 rgba(255, 255, 255, .1); overflow: hidden }
 .cam.off { border-color: var(--hair) }
 .cam-row { display: grid; grid-template-columns: 7.5rem 1fr auto; gap: 1rem; align-items: center; width: 100%; padding: 1.4rem 1.5rem; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit }
 .cam-row:not([disabled]):hover { background: rgba(253, 170, 89, .16) }
@@ -236,7 +236,7 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 .cam-fallback .btn:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .cam-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 60rem; margin-top: 1rem; flex-wrap: wrap }
 .cam-src { color: #ffd9a8; text-decoration: underline; text-underline-offset: .2em }
-.cams-tip { text-align: center; margin: 0 0 clamp(3rem, 7vw, 5rem); text-transform: none; letter-spacing: .04em }
+.cams-tip { color: var(--mut); text-align: center; margin: 0 0 clamp(3rem, 7vw, 5rem); text-transform: none; letter-spacing: .04em }
 .cams-tip-link { color: var(--acc-t); text-decoration: underline; text-underline-offset: .2em }
 @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
 @media (max-width: 720px) {
