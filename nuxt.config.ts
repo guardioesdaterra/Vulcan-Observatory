@@ -10,7 +10,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-05-01',
   ssr: true,
   modules: ['@vueuse/nuxt'],
-  css: ['@fontsource/instrument-serif/400.css', '@fontsource/instrument-serif/400-italic.css', '@fontsource-variable/inter-tight', '~/assets/css/main.css'],
+  css: ['@fontsource/instrument-serif/400.css', '@fontsource/instrument-serif/400-italic.css', '@fontsource-variable/inter-tight', '@fontsource-variable/oswald', '~/assets/css/main.css'],
   app: {
     baseURL: base,
     head: {

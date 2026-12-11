@@ -1,5 +1,5 @@
 import random, math, os
-OUT='/home/sandbox/vo/public/ornaments/user'
+OUT='/tmp/vulcan-agent/public/ornaments/user'
 def write(path,W,H,g):
     by={}
     for (x,y),c in g.items():
@@ -96,12 +96,12 @@ def fall(seed,frame,mirror):
         t=x/(W-1)
         h=6+ (t**1.35)*(base-12) + (nz[x]-0.5)*14 + (nz2[x]-0.5)*4
         top.append(int(max(2,min(base+2,h))))
-    fx0,fx1=24,38  # fall lip columns (top of the pour)
-    bend=15  # how far the fall leans toward the outer corner at the base
+    fx0,fx1=22,42  # fall lip columns (top of the pour)
+    bend=22  # lean toward the inner side, stronger tilt
     def col_at(y):
         t=max(0,min(1,(y-12)/(base-12)))
         off=int(round(bend*(t**1.6)))
-        return fx0-off, fx1-off
+        return fx0+off, fx1+off
     notch=top[fx0-1]
     for x in range(fx0-3,fx1+4):
         top[x]=max(top[x], 14+ (0 if fx0<=x<fx1 else 2))
@@ -131,7 +131,7 @@ def fall(seed,frame,mirror):
         if (x,y) in g and g[(x,y)] in RK and not(fx0-2<x<fx1+2):
             for dx,dy in [(0,0),(1,0),(0,1),(-1,0)]:
                 if (x+dx,y+dy) in g and g[(x+dx,y+dy)] in RK[1:4]: g[(x+dx,y+dy)]=rng.choice([GD,GM])
-    # waterfall body with volume, curving toward the outer corner
+    # waterfall body with volume, curving toward the inner side
     for y in range(12,base):
         ca,cb=col_at(y)
         for x in range(ca,cb):
@@ -154,18 +154,18 @@ def fall(seed,frame,mirror):
             g[(x,y)]=GD if y-gy<2 else ('#3a2f26' if rng.random()<.2 else '#2e5a35')
     ca,cb=col_at(base); cxp=(ca+cb)//2
     for y in range(base-1,base+9):
-        half=int(17*math.sqrt(max(0,1-((y-(base+3))/6.5)**2)))
+        half=int(20*math.sqrt(max(0,1-((y-(base+3))/6.5)**2)))
         for x in range(cxp-half,cxp+half+1):
             d=abs(x-cxp)/(half+1)
             c='#2f7fb0' if d>.85 else '#4a9fd0' if d>.6 else '#6cc0e6'
             if (x+y*2+frame*2)%6==0: c='#c8eefa'
             g[(x,y)]=c
     # foam and splash
-    for x in range(cxp-9,cxp+10):
+    for x in range(cxp-11,cxp+12):
         for y in range(base-3,base+3):
             if rng.random()<.75-abs(x-cxp)*.05-abs(y-base)*.08: g[(x,y)]='#ffffff' if rng.random()<.7 else '#c8eefa'
     for _ in range(26):
-        a=rng.random()*math.pi; r=rng.uniform(6,16)
+        a=rng.random()*math.pi; r=rng.uniform(8,19)
         x=int(cxp+r*math.cos(a)*1.1); y=int(base-2-abs(math.sin(a))*r*0.55)
         g[(x,y)]='#e8f9ff'
     # foreground ferns and flowers at ground
