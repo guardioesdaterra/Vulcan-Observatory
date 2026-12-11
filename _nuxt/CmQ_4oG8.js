@@ -1,0 +1,1 @@
+import{K as c,n as a}from"./Cff8WZzY.js";let o=!1;function l(){const t=c("vo-comitiva",()=>null);o||(o=!0,$fetch("/data/comitiva.json").then(e=>{e&&e.event&&(t.value=e)}).catch(()=>{}));const n=a(()=>new Map((t.value?.places??[]).map(e=>[e.id,e]))),s=a(()=>new Map((t.value?.people??[]).map(e=>[e.slug,e])));return{doc:t,placeById:n,personBySlug:s}}export{l as u};
