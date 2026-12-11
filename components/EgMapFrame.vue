@@ -1,6 +1,6 @@
 <template>
   <div class="egm">
-    <iframe v-if="on" ref="frame" :src="src" :title="t('Mapa EG-Maps do Planalto Vulcânico')" loading="lazy" referrerpolicy="no-referrer" allow="fullscreen; geolocation" />
+    <iframe v-if="on" ref="frame" :src="src" :title="t('Mapa EG-Maps do Planalto Vulcânico')" :loading="eager ? 'eager' : 'lazy'" referrerpolicy="no-referrer" allow="fullscreen; geolocation" />
     <div v-else ref="ph" class="egm-ph mono">{{ t('Carregando o mapa…') }}</div>
     <a v-if="!bare" class="egm-open btn line" :href="src" target="_blank" rel="noopener">{{ t('Abrir o mapa em outra aba') }} <span></span></a>
   </div>
@@ -8,10 +8,10 @@
 
 <script setup lang="ts">
 import { EG_MAP_URL } from '~/content/home'
-const props = withDefaults(defineProps<{ eager?: boolean; bare?: boolean }>(), { eager: false, bare: false })
+const props = withDefaults(defineProps<{ eager?: boolean; bare?: boolean; locate?: boolean }>(), { eager: false, bare: false })
 const { t } = useLocale()
 // Lean embed: no header/dock/controls (hideAll), the rest is configured in EG-Maps docs/embed-mode.md.
-const src = `${EG_MAP_URL}?embed=true&hideAll=true`
+const src = computed(() => `${EG_MAP_URL}?embed=true&hideAll=true${props.locate ? '&locate=1' : ''}`)
 const on = ref(false)
 const ph = ref<HTMLElement>(), frame = ref<HTMLIFrameElement>()
 // The EG-Maps page loads only when it is near the viewport, so the home stays light.
