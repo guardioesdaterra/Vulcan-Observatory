@@ -17,7 +17,7 @@ export type Exposicao = {
 }
 export const EXPOSICAO: Exposicao = {
   "gerado_em": "2026-12-11",
-  "fonte": "Shodan (censos passivos, shodan.io)",
+  "fonte": "Censo passivo da internet (catálogo público)",
   "regiao": {
     "raio_km": 40,
     "hosts": 21340,

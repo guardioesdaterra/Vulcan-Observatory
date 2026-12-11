@@ -3,7 +3,7 @@
     <PageHead
       :kicker="L('Radiografia · internet da região do vulcão', 'X-ray · the volcano region internet')"
       :title="L('Superfície exposta', 'Exposed surface')"
-      :lede="L('Quantos equipamentos das 13 cidades do planalto aparecem na internet aberta: roteadores, câmeras, portas e serviços visíveis para qualquer pessoa, em qualquer lugar do mundo. Os números vêm do catálogo do Shodan, que varre a internet continuamente. Nada aqui foi varrido ou acessado por nós.', 'How many devices across the plateau\'s 13 cities show up on the open internet: routers, cameras, ports and services visible to anyone, anywhere in the world. The numbers come from the Shodan catalog, which scans the internet continuously. Nothing here was scanned or accessed by us.')" />
+      :lede="L('Quantos equipamentos das 13 cidades do planalto aparecem na internet aberta: roteadores, câmeras, portas e serviços visíveis para qualquer pessoa, em qualquer lugar do mundo. Os números vêm de um catálogo público de dispositivos conectados, que varre a internet continuamente e registra o que responde. Nada aqui foi varrido ou acessado por nós.', 'How many devices across the plateau\'s 13 cities show up on the open internet: routers, cameras, ports and services visible to anyone, anywhere in the world. The numbers come from a public catalog of connected devices, which scans the internet continuously and records what answers. Nothing here was scanned or accessed by us.')" />
 
     <section class="se-s" :aria-label="L('Totais da região', 'Region totals')">
       <ul class="se-stats">
@@ -13,7 +13,7 @@
         <li><b class="display">{{ fmt(reg.tr069_7547) }}</b><span>{{ L('painéis de provedor (TR-069) expostos', 'exposed ISP panels (TR-069)') }}</span></li>
         <li><b class="display">{{ fmt(reg.telnet23) }}</b><span>{{ L('equipamentos com telnet aberto', 'devices with open telnet') }}</span></li>
       </ul>
-      <p class="se-note mono">{{ L('Leitura de', 'Reading from') }} {{ dataLeitura }} · {{ L('raio de', 'radius of') }} {{ reg.raio_km }} km {{ L('a partir de Poços de Caldas', 'from Poços de Caldas') }} · {{ L('fonte', 'source') }}: {{ EXPOSICAO.fonte }}</p>
+      <p class="se-note mono">{{ L('Leitura de', 'Reading from') }} {{ dataLeitura }} · {{ L('raio de', 'radius of') }} {{ reg.raio_km }} km {{ L('a partir de Poços de Caldas', 'from Poços de Caldas') }} · {{ L('fonte', 'source') }}: {{ L('censo passivo da internet, catálogo público', 'passive internet census, public catalog') }}</p>
     </section>
 
     <section class="se-s" aria-labelledby="se-h-cidades">
@@ -66,9 +66,9 @@
       <details class="se-d">
         <summary class="mono">{{ L('Metodologia e limites', 'Methodology and limits') }}</summary>
         <ul class="se-list">
-          <li>{{ L('Fonte: Shodan (shodan.io), um censo passivo e contínuo da internet. Nós só consultamos o catálogo; nenhum equipamento da região foi acessado ou varrido pelo observatório.', 'Source: Shodan (shodan.io), a passive and continuous census of the internet. We only queried the catalog; no device in the region was accessed or scanned by the observatory.') }}</li>
-          <li>{{ L('As consultas por cidade usam a geolocalização de IP do Shodan. Provedores regionais registram blocos inteiros na cidade-polo, então Caldas, Santa Rita de Caldas, Divinolândia e São Sebastião da Grama aparecem zeradas: os equipamentos delas contam nas cidades vizinhas.', 'Per-city queries use Shodan\'s IP geolocation. Regional providers register whole blocks in the hub city, so Caldas, Santa Rita de Caldas, Divinolândia and São Sebastião da Grama show zero: their devices count under the neighboring cities.') }}</li>
-          <li>{{ L('Os totais mudam um pouco entre leituras, conforme o Shodan atualiza o catálogo. Esta leitura é de', 'Totals shift slightly between readings as Shodan updates its catalog. This reading is from') }} {{ dataLeitura }}.</li>
+          <li>{{ L('Fonte: um censo passivo e contínuo da internet, mantido por um catálogo público de dispositivos conectados. Nós só consultamos o catálogo; nenhum equipamento da região foi acessado ou varrido pelo observatório.', 'Source: a passive and continuous census of the internet, kept by a public catalog of connected devices. We only queried the catalog; no device in the region was accessed or scanned by the observatory.') }}</li>
+          <li>{{ L('As consultas por cidade usam a geolocalização de IP do catálogo. Provedores regionais registram blocos inteiros na cidade-polo, então Caldas, Santa Rita de Caldas, Divinolândia e São Sebastião da Grama aparecem zeradas: os equipamentos delas contam nas cidades vizinhas.', 'Per-city queries use the catalog\'s IP geolocation. Regional providers register whole blocks in the hub city, so Caldas, Santa Rita de Caldas, Divinolândia and São Sebastião da Grama show zero: their devices count under the neighboring cities.') }}</li>
+          <li>{{ L('Os totais mudam um pouco entre leituras, conforme o catálogo é atualizado. Esta leitura é de', 'Totals shift slightly between readings as the catalog is updated. This reading is from') }} {{ dataLeitura }}.</li>
           <li>{{ L('Não publicamos endereços IP nem equipamentos individuais. Esta página mostra só agregados: informar sem expor ninguém.', 'We do not publish IP addresses or individual devices. This page shows aggregates only: to inform without exposing anyone.') }}</li>
         </ul>
       </details>
