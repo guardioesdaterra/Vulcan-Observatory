@@ -175,6 +175,7 @@ html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
 .vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
 .vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .vh-logo { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; white-space:nowrap; font:600 13px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase }
+.vh-logo .vh-wm { font-family:'Oswald Variable','Oswald',var(--sans); font-weight:600 }
 .vh-v { flex:none; display:block; width:26px; height:26px; background:#ff723b; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; transition:transform .3s } .vh-logo:hover .vh-v { transform:translateY(-2px) }
 .vh-nav { display:flex; justify-content:center; gap:.2rem; min-width:0 }
 .vh-nav a { position:relative; display:inline-flex; align-items:center; min-height:36px; padding:0 .95rem; border-radius:99px; white-space:nowrap; font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; opacity:.86; transition:background .25s, color .25s, opacity .25s }
