@@ -63,10 +63,10 @@
 // Why: the observatory documents the volcanic plateau; residents and researchers
 // asked for a single place to watch the territory in real time.
 // How: each camera is embedded from its own source (nothing is re-hosted):
-//   - hls: the Poços de Caldas weather cam (Clima ao Vivo) plays through a signed
-//     HLS URL that expires in minutes, so the page asks the site API for a fresh
-//     one (GET /api/cameras/clima-pocos on the Vulcan worker -> { url }). If the
-//     endpoint is unreachable the card falls back to the source's watch link.
+//   - hls: sources that publish an unsigned HLS playlist (the Pico do Gavião
+//     club) play directly; a camera can instead point `endpoint` at a service
+//     that returns a fresh signed URL ({ url }) when the source signs its
+//     streams. If playback fails the card falls back to the source's link.
 //   - iframe: sources that publish an embeddable player (Portal da Cidade) load
 //     only after the visitor clicks, so an idle visit costs no video bandwidth.
 //   - link: sources without an embeddable player open on their own site.
@@ -74,17 +74,18 @@
 type Cam = {
   id: string; city: string; state: string; spot: string; source: string
   kind: 'hls' | 'iframe' | 'link' | 'offline'
-  embed?: string; endpoint?: string; href: string; note: string
+  embed?: string; endpoint?: string; src?: string; href: string; note: string
 }
 
-const API = 'https://vulcan-preview.earthguardians-host.workers.dev'
 const cams: Cam[] = [
+  // Clima ao Vivo does not allow embedding (CSP frame-ancestors 'none'), so this
+  // card links to the source's own player instead of re-hosting its stream.
   {
     id: 'pocos-clima', city: 'Poços de Caldas', state: 'MG',
     spot: 'Centro · Minas Garden Hotel', source: 'Clima ao Vivo',
-    kind: 'hls', endpoint: API + '/api/cameras/clima-pocos',
+    kind: 'link',
     href: 'https://www.climaaovivo.com.br/mg/pocos-de-caldas-minas-garden-hotel',
-    note: 'Câmera do tempo sobre o centro histórico, 24 horas por dia.',
+    note: 'Câmera do tempo sobre o centro histórico, 24 horas por dia. Abre no site do Clima ao Vivo.',
   },
   {
     id: 'andradas-mosconi', city: 'Andradas', state: 'MG',
@@ -94,12 +95,35 @@ const cams: Cam[] = [
     href: 'https://andradas.portaldacidade.com/cameras-ao-vivo/praca-dr-alcides-mosconi-sorveteria-ponto-frio',
     note: 'A praça central de Andradas, porta de entrada do Pico do Gavião.',
   },
+  // Pico do Gavião: the club publishes its own unsigned, CORS-open HLS streams,
+  // so these play directly even while the club's site (their only index) is down.
   {
-    id: 'pico-gaviao', city: 'Andradas · Águas da Prata', state: 'MG · SP',
-    spot: 'Pico do Gavião · rampa de voo livre', source: 'Clube de Voo Livre Pico do Gavião',
-    kind: 'link',
+    id: 'gaviao-cam2', city: 'Andradas · Águas da Prata', state: 'MG · SP',
+    spot: 'Pico do Gavião · Câmera 2', source: 'Clube de Voo Livre Pico do Gavião',
+    kind: 'hls', src: 'https://6836041ea1117.streamlock.net/picodogaviao2/picodogaviao2.stream/playlist.m3u8',
     href: 'https://picodogaviao.esp.br/camera-ao-vivo/',
-    note: 'Cinco câmeras na rampa, no deck e no balanço: o mirante mais alto da região do vulcão. Abrem no site do clube.',
+    note: 'Uma das câmeras do clube na rampa do Pico do Gavião, o mirante mais alto da região do vulcão.',
+  },
+  {
+    id: 'gaviao-cam3', city: 'Andradas · Águas da Prata', state: 'MG · SP',
+    spot: 'Pico do Gavião · Câmera 3', source: 'Clube de Voo Livre Pico do Gavião',
+    kind: 'hls', src: 'https://6836041ea1117.streamlock.net/picodogaviao3/picodogaviao3.stream/playlist.m3u8',
+    href: 'https://picodogaviao.esp.br/camera-ao-vivo/',
+    note: 'Outro ângulo ao vivo da rampa e do deck do Pico do Gavião.',
+  },
+  {
+    id: 'gaviao-cam4', city: 'Andradas · Águas da Prata', state: 'MG · SP',
+    spot: 'Pico do Gavião · Câmera 4', source: 'Clube de Voo Livre Pico do Gavião',
+    kind: 'hls', src: 'https://6836041ea1117.streamlock.net/picodogaviao4/picodogaviao4.stream/playlist.m3u8',
+    href: 'https://picodogaviao.esp.br/camera-ao-vivo/',
+    note: 'Mais um ângulo ao vivo do clube sobre a serra.',
+  },
+  {
+    id: 'epr-rodovias', city: 'Rodovias do entorno', state: 'MG',
+    spot: 'BR-459 · MG-290 · MG-455', source: 'EPR Sul de Minas',
+    kind: 'link',
+    href: 'https://eprsuldeminas.com.br/condicoes-da-via/',
+    note: 'Doze câmeras da concessionária nas rodovias da região, atualizadas a cada poucos minutos. Abrem no site da EPR.',
   },
   {
     id: 'dmae-pocos', city: 'Poços de Caldas', state: 'MG',
@@ -164,9 +188,12 @@ async function startHls(cam: Cam) {
   if (!video) return
   hlsError[cam.id] = false
   let url: string
-  try { url = await freshUrl(cam) } catch { hlsError[cam.id] = true; return }
+  // Direct-source cameras carry an unsigned playlist and need no endpoint round-trip.
+  if (cam.src) { url = cam.src }
+  else { try { url = await freshUrl(cam) } catch { hlsError[cam.id] = true; return } }
 
   const armRefresh = () => {
+    if (!cam.endpoint) return // unsigned direct sources never expire
     if (refreshTimer) clearTimeout(refreshTimer)
     // The signed URL the source issues expires after a few minutes; swap in a
     // fresh one before that so the live stream never stalls mid-watch.
@@ -193,6 +220,7 @@ async function startHls(cam: Cam) {
     hls = new Hls({ liveSyncDurationCount: 3, enableWorker: true })
     hls.on(Hls.Events.ERROR, async (_e: unknown, data: any) => {
       if (!data?.fatal) return
+      if (!cam.endpoint) { hlsError[cam.id] = true; return }
       try {
         const next = await freshUrl(cam)
         hls.loadSource(next)
