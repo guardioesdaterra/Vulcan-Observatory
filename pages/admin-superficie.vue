@@ -30,7 +30,7 @@
             </tr>
           </tbody>
         </table>
-        <p class="mono as-note">Cidades zeradas: provedores registram os blocos de IP na cidade-polo; os equipamentos delas contam nas vizinhas.</p>
+        <p class="mono as-note">Cidades zeradas: sem IPs identificados separadamente no catálogo (não há evidência de sob qual cidade esses blocos são registrados). Rótulos do catálogo cujos IPs caem fora da cidade ('Caldas', 'Divinolândia') foram descartados. A soma das 13 cidades ({{ fmt(somaCidades) }}) + vizinhas no raio ({{ fmt(somaVizinhas) }}) = total da região ({{ fmt(reg.hosts) }}).</p>
       </section>
 
       <section aria-labelledby="as-h-prod">
@@ -90,6 +90,8 @@ const state = ref<'load' | 'ok' | 'out' | 'denied'>('load')
 const reg = EXPOSICAO.regiao
 const cidadesOrd = [...EXPOSICAO.cidades].sort((a, b) => b.hosts - a.hosts)
 const totalCams = EXPOSICAO.cidades.reduce((s, c) => s + c.hikvision + c.dahua, 0)
+const somaCidades = EXPOSICAO.cidades.reduce((s, c) => s + c.hosts, 0)
+const somaVizinhas = EXPOSICAO.vizinhas.reduce((s, v) => s + v.hosts, 0)
 const fmt = (n: number) => Math.round(n).toLocaleString('pt-BR')
 const dataLeitura = computed(() => {
   const [y, m, d] = EXPOSICAO.gerado_em.split('-').map(Number)

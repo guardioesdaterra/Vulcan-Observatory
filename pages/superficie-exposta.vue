@@ -19,28 +19,7 @@
     <section class="se-s" aria-labelledby="se-h-cidades">
       <h2 id="se-h-cidades">{{ L('Por cidade', 'By city') }}</h2>
       <div class="se-mapwrap">
-        <svg class="se-map" :viewBox="`0 0 ${MAP_W} ${MAP_H}`" role="img" :aria-label="L('Mapa de calor da exposição por cidade', 'Heat map of exposure by city')">
-          <defs>
-            <radialGradient id="se-heat">
-              <stop offset="0%" stop-color="var(--acc)" stop-opacity=".6" />
-              <stop offset="70%" stop-color="var(--acc)" stop-opacity=".18" />
-              <stop offset="100%" stop-color="var(--acc)" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <rect class="se-mapbg" x="0" y="0" :width="MAP_W" :height="MAP_H" rx="14" />
-          <circle class="se-ring" :cx="ringPt.x" :cy="ringPt.y" :r="ringPt.r" />
-          <text class="se-ringlb mono" :x="ringPt.x" :y="ringPt.y - ringPt.r - 8" text-anchor="middle">{{ L('caldeira do vulcão · 33 km', 'volcano caldera · 33 km') }}</text>
-          <circle v-for="p in pts" :key="'h' + p.slug" v-show="p.expo" class="se-heat" :cx="p.x" :cy="p.y" :r="p.r" fill="url(#se-heat)" />
-          <g v-for="p in pts" :key="p.slug">
-            <circle class="se-dot" :cx="p.x" :cy="p.y" r="3.4" />
-            <text class="se-lb mono" :x="p.lx" :y="p.ly" :text-anchor="p.anchor">{{ p.name }}</text>
-          </g>
-          <g class="se-leg" :transform="`translate(${MAP_W - 150}, ${MAP_H - 40})`">
-            <circle cx="10" cy="-4" r="9" fill="url(#se-heat)" />
-            <circle class="se-dot" cx="10" cy="-4" r="2.4" />
-            <text class="se-lb mono" x="26" y="0">{{ L('mais expostos', 'more exposed') }}</text>
-          </g>
-        </svg>
+        <ExposicaoMap />
         <p class="se-cap mono">{{ L('Localização aproximada: cada ponto é o centro da cidade. O calor mostra câmeras, DVRs e portas de vídeo expostos na cidade; o observatório não tem nem publica a posição de dispositivos individuais.', 'Approximate location: each dot is the city center. Heat shows exposed cameras, DVRs and video ports in that city; the observatory does not have or publish individual device locations.') }}</p>
       </div>
       <ul class="se-cities">
@@ -53,9 +32,10 @@
           <p v-if="c.hosts" class="se-cd mono">
             {{ L('câmeras/DVRs', 'cameras/DVRs') }}: {{ c.hikvision + c.dahua }} · RTSP: {{ c.rtsp }}<template v-if="c.govbr"> · gov.br: {{ c.govbr }}</template>
           </p>
-          <p v-else class="se-cd mono">{{ L('sem IPs geolocalizados na cidade; os dela contam nos polos vizinhos', 'no IPs geolocated in the city; its devices count under the neighboring hubs') }}</p>
+          <p v-else class="se-cd mono">{{ L('sem IPs identificados separadamente no catálogo', 'no IPs separately identified in the catalog') }}</p>
         </li>
       </ul>
+      <p class="se-viz mono">{{ L('Também dentro do raio de 40 km, fora das 13 cidades do planalto:', 'Also inside the 40 km radius, outside the 13 plateau cities:') }} {{ vizinhosTxt }}</p>
     </section>
 
     <section class="se-s" aria-labelledby="se-h-oq">
@@ -92,7 +72,9 @@
         <summary class="mono">{{ L('Metodologia e limites', 'Methodology and limits') }}</summary>
         <ul class="se-list">
           <li>{{ L('Fonte: um censo passivo e contínuo da internet, mantido por um catálogo público de dispositivos conectados. Nós só consultamos o catálogo; nenhum equipamento da região foi acessado ou varrido pelo observatório.', 'Source: a passive and continuous census of the internet, kept by a public catalog of connected devices. We only queried the catalog; no device in the region was accessed or scanned by the observatory.') }}</li>
-          <li>{{ L('As consultas por cidade usam a geolocalização de IP do catálogo. Provedores regionais registram blocos inteiros na cidade-polo, então Caldas, Santa Rita de Caldas, Divinolândia e São Sebastião da Grama aparecem zeradas: os equipamentos delas contam nas cidades vizinhas.', 'Per-city queries use the catalog\'s IP geolocation. Regional providers register whole blocks in the hub city, so Caldas, Santa Rita de Caldas, Divinolândia and São Sebastião da Grama show zero: their devices count under the neighboring cities.') }}</li>
+          <li>{{ L('Os números por cidade usam os rótulos de cidade do catálogo dentro do raio de 40 km. Rótulos cujos IPs caem fisicamente fora da cidade (ex.: \'Caldas\', \'Divinolândia\') foram descartados: o catálogo registra blocos de provedores com nomes que nem sempre batem com a localização.', 'Per-city numbers use the catalog\'s city labels within the 40 km radius. Labels whose IPs fall physically outside the city (e.g. \'Caldas\', \'Divinolândia\') were discarded: the catalog registers provider blocks under names that do not always match the location.') }}</li>
+          <li>{{ L('Seis cidades do planalto não têm IPs identificados separadamente no catálogo: Águas da Prata, Caldas, Santa Rita de Caldas, Divinolândia, Santo Antônio do Jardim e São Sebastião da Grama. Isso não quer dizer que não haja nada nelas; quer dizer que o catálogo não as separa.', 'Six plateau cities have no IPs separately identified in the catalog: Águas da Prata, Caldas, Santa Rita de Caldas, Divinolândia, Santo Antônio do Jardim and São Sebastião da Grama. That does not mean there is nothing there; it means the catalog does not tell them apart.') }}</li>
+          <li>{{ L('A soma das cidades não fecha com o total da região: o raio de 40 km também cobre cidades vizinhas fora do planalto, listadas abaixo da tabela.', 'The city rows do not add up to the region total: the 40 km radius also covers neighboring towns off the plateau, listed below the table.') }}</li>
           <li>{{ L('Os totais mudam um pouco entre leituras, conforme o catálogo é atualizado. Esta leitura é de', 'Totals shift slightly between readings as the catalog is updated. This reading is from') }} {{ dataLeitura }}.</li>
           <li>{{ L('Não publicamos endereços IP nem equipamentos individuais. Esta página mostra só agregados: informar sem expor ninguém.', 'We do not publish IP addresses or individual devices. This page shows aggregates only: to inform without exposing anyone.') }}</li>
         </ul>
@@ -113,7 +95,6 @@
 // (aggregates only, never individual IPs or devices — informing must not expose
 // anyone). Adding a new reading means regenerating that file.
 import { EXPOSICAO } from '~/content/exposicao'
-import { RING_CITIES, RING_CENTER, RING_KM } from '~/content/city-ring'
 
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
@@ -131,6 +112,10 @@ const dataLeitura = computed(() => {
   const [y, m, d] = EXPOSICAO.gerado_em.split('-').map(Number)
   return new Date(y, m - 1, d).toLocaleDateString(nf(), { day: 'numeric', month: 'long', year: 'numeric' })
 })
+// The map itself lives in components/ExposicaoMap.vue (MapLibre + OSM basemap).
+const vizinhosTxt = computed(() =>
+  EXPOSICAO.vizinhas.map((v) => `${v.nome} ${fmt(v.hosts)}`).join(locale.value === 'en' ? ', ' : ' · '))
+
 // Plain-language notes for the CVEs Shodan reports most in the region.
 const VULN_NOTA: Record<string, [string, string]> = {
   'cve-2020-11022': ['jQuery antiga em sites e portais', 'old jQuery on sites and portals'],
@@ -140,48 +125,9 @@ const VULN_NOTA: Record<string, [string, string]> = {
   'cve-2019-11072': ['servidor lighttpd desatualizado', 'outdated lighttpd server'],
 }
 
-// Heat map: stylized line art over the city centroids (the only honest precision:
-// the source data is per-city aggregates, never individual device locations).
-// Coordinates are the site's canonical ones (content/city-ring.ts), projected in
-// kilometers so distances and the caldera ring are true to scale.
-const KM_LAT = 110.57
-const KM_LON = 111.32 * Math.cos((RING_CENTER.lat * Math.PI) / 180)
-const MAP_W = 720, MAP_H = 600, MAP_PAD = 52
-const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
-const expoByName = new Map(EXPOSICAO.cidades.map((c) => [norm(c.nome), c]))
-const kmX = (lon: number) => lon * KM_LON
-const kmY = (lat: number) => -lat * KM_LAT
-const xs = RING_CITIES.map((c) => kmX(c.lon)).concat([kmX(RING_CENTER.lon) - RING_KM, kmX(RING_CENTER.lon) + RING_KM])
-const ys = RING_CITIES.map((c) => kmY(c.lat)).concat([kmY(RING_CENTER.lat) - RING_KM, kmY(RING_CENTER.lat) + RING_KM])
-const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys)
-const MAP_SCALE = Math.min((MAP_W - 2 * MAP_PAD) / (x1 - x0), (MAP_H - 2 * MAP_PAD) / (y1 - y0))
-const offX = MAP_PAD + ((MAP_W - 2 * MAP_PAD) - (x1 - x0) * MAP_SCALE) / 2
-const offY = MAP_PAD + ((MAP_H - 2 * MAP_PAD) - (y1 - y0) * MAP_SCALE) / 2
-const px = (lon: number) => offX + (kmX(lon) - x0) * MAP_SCALE
-const py = (lat: number) => offY + (kmY(lat) - y0) * MAP_SCALE
-const ringPt = { x: px(RING_CENTER.lon), y: py(RING_CENTER.lat), r: RING_KM * MAP_SCALE }
-// Label nudges for the crowded spots (default: right of the dot).
-const LB: Record<string, [number, number, string]> = {
-  'pocos-de-caldas': [-10, 5, 'end'],
-  'andradas': [10, -8, 'start'],
-  'ibitiura-de-minas': [12, 17, 'start'],
-  'santa-rita-de-caldas': [0, -12, 'middle'],
-  'caldas': [0, 18, 'middle'],
-  'botelhos': [0, -12, 'middle'],
-  'bandeira-do-sul': [0, 18, 'middle'],
-  'aguas-da-prata': [-10, 5, 'end'],
-  'sao-joao-da-boa-vista': [10, 16, 'start'],
-  'divinolandia': [0, -12, 'middle'],
-  'santo-antonio-do-jardim': [0, 18, 'middle'],
-  'sao-sebastiao-da-grama': [0, 18, 'middle'],
-  'vargem-grande-do-sul': [10, 5, 'start'],
-}
-const pts = RING_CITIES.map((c) => {
-  const e = expoByName.get(norm(c.name))
-  const expo = e ? e.hikvision + e.dahua + e.rtsp : 0
-  const [dx, dy, anchor] = LB[c.slug] || [10, 5, 'start']
-  return { slug: c.slug, name: c.name, x: px(c.lon), y: py(c.lat), expo, r: expo ? 16 + Math.sqrt(expo) * 2.1 : 0, lx: px(c.lon) + dx, ly: py(c.lat) + dy, anchor }
-})
+// Heat map: components/ExposicaoMap.vue renders the real map (MapLibre GL,
+// OSM-based basemap) with city-centroid heat — the only honest precision, since
+// the source data is per-city aggregates, never individual device locations.
 </script>
 
 <style scoped>
@@ -197,18 +143,8 @@ main.se .se-stats span { font-size: .85rem; color: var(--mut) }
 main.se .se-note { font-size: .72rem; color: var(--mut); margin: 1rem 0 0 }
 
 main.se .se-mapwrap { margin: 0 0 2.2rem; max-width: 60rem }
-main.se .se-map { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 16px; background: #fff }
-html.dark main.se .se-map { background: #000 }
-main.se .se-mapbg { fill: none }
-main.se .se-ring { fill: none; stroke: var(--mut); stroke-width: 1.2; stroke-dasharray: 5 5 }
-main.se .se-ringlb { fill: var(--mut); font-size: 11px; letter-spacing: .06em }
-main.se .se-heat { opacity: .8 }
-html.dark main.se .se-heat { opacity: 1 }
-main.se .se-dot { fill: var(--bg); stroke: var(--ink); stroke-width: 1.6 }
-main.se .se-map .se-dot { fill: #fff }
-html.dark main.se .se-map .se-dot { fill: #000 }
-main.se .se-lb { fill: var(--ink); font-size: 11.5px }
 main.se .se-cap { margin: .6rem 0 0; font-size: .72rem; color: var(--mut); max-width: 80ch }
+main.se .se-viz { margin: 1.2rem 0 0; font-size: .72rem; color: var(--mut); max-width: 80ch }
 
 main.se .se-cities { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3rem; max-width: 60rem }
 main.se .se-cities li { min-width: 0; display: grid; gap: .35rem }
