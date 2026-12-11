@@ -31,12 +31,16 @@
             </span>
           </button>
           <div v-if="openId === v.id && v.ok" class="file-body">
-            <video class="file-player" :src="v.url" controls preload="metadata" playsinline :aria-label="v.speaker + ' — ' + v.title" />
+            <VideoPlayer :src="v.url" :label="v.speaker + ' — ' + v.title" />
             <div class="file-meta">
               <span class="mono muted">{{ v.file }}</span>
               <a class="btn lava" :href="v.url" :download="v.file">
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" /></svg>
                 {{ t('Baixar vídeo') }}
+              </a>
+              <a v-if="v.instagram" class="btn line file-ig" :href="v.instagram" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" /></svg>
+                {{ t('Ver no Instagram') }}
               </a>
             </div>
             <div v-if="v.caption" class="file-caption">
@@ -63,7 +67,7 @@ type Reel = {
   id?: string; speaker?: string; name?: string; title?: string; label?: string
   file?: string; url?: string; src?: string; mp4?: string
   duration?: number | string; duration_s?: number; status?: string
-  caption?: string
+  caption?: string; posted?: boolean; instagram_url?: string
 }
 type Manifest = { session?: string; date?: string; updated_at?: string; generated_at?: string; reels?: Reel[] }
 
@@ -93,6 +97,13 @@ const videos = computed(() => (data.value.reels || []).map((r, i) => {
     file: url.split('/').pop() || '',
     duration: typeof r.duration === 'number' ? fmtDur(r.duration) : (r.duration || (r.duration_s ? fmtDur(r.duration_s) : '')),
     caption: (r.caption || '').trim(),
+    instagram: (() => {
+      if (!r.posted || !r.instagram_url) return ''
+      try {
+        const u = new URL(r.instagram_url)
+        return u.protocol === 'https:' && (u.hostname === 'instagram.com' || u.hostname.endsWith('.instagram.com')) ? u.href : ''
+      } catch { return '' }
+    })(),
     ok,
   }
 }))
@@ -118,7 +129,7 @@ const copyCaption = async (v: { id: string; caption: string }) => {
   copiedTimer = setTimeout(() => { copiedId.value = '' }, 2500)
 }
 const prontos = computed(() => videos.value.filter((v) => v.ok))
-watch(prontos, (list) => { if (!openId.value && list.length) openId.value = list[0].id })
+watch(prontos, (list) => { if (!openId.value && list.length) openId.value = list[0].id }, { immediate: true })
 const toggle = (v: { id: string }) => { openId.value = openId.value === v.id ? '' : v.id }
 const fmt = (d?: string) => d ? new Date(d).toLocaleDateString('pt-BR') : t('sem data')
 const sessionDate = computed(() => data.value.date || (data.value.session || '').match(/(\d{4}-\d{2}-\d{2})/)?.[1] || '2026-12-10')
@@ -150,11 +161,12 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 .file.open > .file-row { background: rgba(253, 170, 89, .08); box-shadow: inset 3px 0 0 #FDAA59 }
 .file-act .badge.ok { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .file-body { padding: 0 1.5rem 1.6rem calc(1.5rem + 3rem + 1rem) }
-.file-player { width: 100%; max-width: 56rem; aspect-ratio: 16 / 9; background: #000; border-radius: calc(var(--r) / 2); display: block }
 .file-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 56rem; margin-top: 1rem; flex-wrap: wrap }
 .file-caption { max-width: 56rem; margin-top: 1.2rem; border: 1px solid rgba(253, 170, 89, .45); border-left: 3px solid #FDAA59; border-radius: calc(var(--r) / 2); background: rgba(6, 8, 18, .78); padding: 1.1rem 1.2rem }
 .caption-text { margin: 0 0 1rem; color: #fdf6ec; font-size: .95rem; line-height: 1.55; white-space: pre-line; max-height: 16rem; overflow-y: auto }
 .caption-copy { display: inline-flex; align-items: center; gap: .5rem; padding: 10px 18px; color: #ffd9a8; border-color: rgba(253, 170, 89, .55); min-height: 0 }
+.file-ig { color: #ffd9a8; border-color: rgba(253, 170, 89, .55); padding: 10px 18px; min-height: 0 }
+.file-ig:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .caption-copy:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .folder-note { padding: 1rem 1.5rem; border-top: 1px solid var(--hair); margin: 0 }
 .folder-empty { padding: 2.2rem 1.5rem; margin: 0; text-transform: none; letter-spacing: .04em; font-size: 0.95rem }
