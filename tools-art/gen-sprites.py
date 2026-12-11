@@ -96,15 +96,18 @@ def fall(seed,frame,mirror):
         t=x/(W-1)
         h=6+ (t**1.35)*(base-12) + (nz[x]-0.5)*14 + (nz2[x]-0.5)*4
         top.append(int(max(2,min(base+2,h))))
-    fx0,fx1=24,38  # fall columns
+    fx0,fx1=24,38  # fall lip columns (top of the pour)
+    bend=15  # how far the fall leans toward the outer corner at the base
+    def col_at(y):
+        t=max(0,min(1,(y-12)/(base-12)))
+        off=int(round(bend*(t**1.6)))
+        return fx0-off, fx1-off
     notch=top[fx0-1]
     for x in range(fx0-3,fx1+4):
         top[x]=max(top[x], 14+ (0 if fx0<=x<fx1 else 2))
     wob=lambda x,y: (math.sin(x*0.9+y*0.37)+math.sin(x*0.31-y*0.8))*.5
     for x in range(W):
         for y in range(top[x],base+1):
-            inside_fall = fx0<=x<fx1
-            if inside_fall and y>=top[x]: continue
             d=y-top[x]; n=rng.random()
             lvl=3 if d<2 else 2 if n<.6 else 1
             if (x*7+y*13)%11==0: lvl=max(1,lvl-1)
@@ -128,12 +131,12 @@ def fall(seed,frame,mirror):
         if (x,y) in g and g[(x,y)] in RK and not(fx0-2<x<fx1+2):
             for dx,dy in [(0,0),(1,0),(0,1),(-1,0)]:
                 if (x+dx,y+dy) in g and g[(x+dx,y+dy)] in RK[1:4]: g[(x+dx,y+dy)]=rng.choice([GD,GM])
-    # waterfall body with volume
-    for x in range(fx0,fx1):
-        for y in range(top[fx0] if False else 12,base):
-            rel=(x-fx0)/(fx1-fx0-1)
+    # waterfall body with volume, curving toward the outer corner
+    for y in range(12,base):
+        ca,cb=col_at(y)
+        for x in range(ca,cb):
             col=RK[0]
-            edge=min(x-fx0,fx1-1-x)
+            edge=min(x-ca,cb-1-x)
             if edge==0: col='#2f7fb0'
             elif edge==1: col='#4a9fd0'
             else: col='#6cc0e6'
@@ -149,7 +152,7 @@ def fall(seed,frame,mirror):
         gy=base+rng.randint(0,2)
         for y in range(gy,H):
             g[(x,y)]=GD if y-gy<2 else ('#3a2f26' if rng.random()<.2 else '#2e5a35')
-    cxp=(fx0+fx1)//2
+    ca,cb=col_at(base); cxp=(ca+cb)//2
     for y in range(base-1,base+9):
         half=int(17*math.sqrt(max(0,1-((y-(base+3))/6.5)**2)))
         for x in range(cxp-half,cxp+half+1):
