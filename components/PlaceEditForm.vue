@@ -9,12 +9,12 @@
       </div>
       <label class="fld"><span class="mono">{{ t('Descrição') }} <em>{{ f.description.length }}/2000</em></span><textarea v-model="f.description" rows="6" maxlength="2000" /></label>
       <label class="fld"><span class="mono">{{ t('Site') }} (https)</span><input v-model.trim="f.url" type="url" maxlength="500" placeholder="https://" /></label>
-      <div class="two">
+      <div v-if="!isAgentKind" class="two">
         <label class="fld"><span class="mono">{{ t('Latitude') }}</span><input v-model="f.lat" inputmode="decimal" placeholder="-21.78" /></label>
         <label class="fld"><span class="mono">{{ t('Longitude') }}</span><input v-model="f.lon" inputmode="decimal" placeholder="-46.56" /></label>
       </div>
       <h3 class="mono sub">{{ t('Informações da comunidade') }}</h3>
-      <label v-for="c in COMMUNITY_FIELDS" :key="c.k" class="fld"><span class="mono">{{ t(c.l) }}</span><input v-model.trim="f.community[c.k]" :maxlength="c.max" :placeholder="c.ph" /></label>
+      <label v-for="c in communityFields" :key="c.k" class="fld"><span class="mono">{{ t(c.l) }}</span><input v-model.trim="f.community[c.k]" :maxlength="c.max" :placeholder="c.ph" /></label>
       <p class="mono mut small">{{ t('Texto simples. HTML e scripts são removidos.') }}</p>
       <div class="sum" aria-live="polite">
         <h3 class="mono sub">{{ t('O que será sugerido') }}</h3>
@@ -36,6 +36,10 @@ const { t } = useLocale()
 const sent = ref(false)
 const c0 = communityOf(props.place)
 const f = reactive({ name: props.place.name, kind: props.place.kind, city: props.place.city || '', description: props.place.description || '', url: props.place.url || '', lat: props.place.lat == null ? '' : String(props.place.lat), lon: props.place.lon == null ? '' : String(props.place.lon), community: Object.fromEntries(COMMUNITY_FIELDS.map((c) => [c.k, c0[c.k] || ''])) as Record<string, string> })
+// Venue-only fields (directions, opening hours, accessibility, address, coordinates) do not apply to a person profile.
+const VENUE_FIELDS = ['endereco', 'horario', 'acessibilidade', 'como_chegar']
+const isAgentKind = computed(() => f.kind === 'agente_cultural')
+const communityFields = computed(() => isAgentKind.value ? COMMUNITY_FIELDS.filter((c) => !VENUE_FIELDS.includes(c.k)) : COMMUNITY_FIELDS)
 const nz = (v: unknown) => (v === '' || v === undefined ? null : v)
 const changes = computed<FieldChanges>(() => {
   const ch: FieldChanges = {}, p = props.place
