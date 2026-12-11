@@ -38,6 +38,28 @@
       <p class="se-viz mono">{{ L('Também dentro do raio de 40 km, fora das 13 cidades do planalto:', 'Also inside the 40 km radius, outside the 13 plateau cities:') }} {{ vizinhosTxt }}</p>
     </section>
 
+    <section class="se-s" aria-labelledby="se-h-brasil">
+      <h2 id="se-h-brasil">{{ L('E no Brasil inteiro', 'And across Brazil') }}</h2>
+      <p class="se-p">{{ L('O mesmo censo, no país todo, agregado por estado. A régua muda de escala: o país tem centenas de vezes mais dispositivos expostos que a nossa região, e os mesmos problemas se repetem.', 'The same census, countrywide, aggregated by state. The scale changes: the country has hundreds of times more exposed devices than our region, and the same problems repeat.') }}</p>
+      <ul class="se-stats">
+        <li><b class="display">{{ fmt(br.hosts) }}</b><span>{{ L('dispositivos respondendo na internet', 'devices answering on the internet') }}</span></li>
+        <li><b class="display">{{ fmt(brCams) }}</b><span>{{ L('câmeras e DVRs de videomonitoramento', 'surveillance cameras and DVRs') }}</span></li>
+        <li><b class="display">{{ fmt(br.rtsp554) }}</b><span>{{ L('portas de vídeo (RTSP) abertas', 'open video ports (RTSP)') }}</span></li>
+        <li><b class="display">{{ fmt(br.tr069_7547) }}</b><span>{{ L('painéis de provedor (TR-069) expostos', 'exposed ISP panels (TR-069)') }}</span></li>
+        <li><b class="display">{{ fmt(br.telnet23) }}</b><span>{{ L('equipamentos com telnet aberto', 'devices with open telnet') }}</span></li>
+      </ul>
+      <h3 class="se-h3">{{ L('Por estado', 'By state') }}</h3>
+      <ul class="se-bars">
+        <li v-for="e in br.estados" :key="e.uf">
+          <div class="se-bl"><span>{{ UF_NOME[e.uf] || e.uf }} <small class="mono">{{ e.uf }}</small></span><b class="display">{{ fmt(e.hosts) }}</b></div>
+          <div class="se-track" aria-hidden="true"><i :style="{ width: barP(e.hosts, br.estados[0].hosts) }" /></div>
+          <p class="se-cd mono">{{ L('câmeras/DVRs', 'cameras/DVRs') }}: {{ fmt(e.hikvision + e.dahua) }} · RTSP: {{ fmt(e.rtsp) }} · TR-069: {{ fmt(e.tr069) }}<template v-if="e.govbr"> · gov.br: {{ fmt(e.govbr) }}</template></p>
+        </li>
+      </ul>
+      <p class="se-viz mono">{{ L('Cidades com mais dispositivos no catálogo:', 'Cities with the most devices in the catalog:') }} {{ brCidadesTxt }}</p>
+      <p class="se-viz mono">{{ L('Recorte que chama atenção: Minas Gerais é o estado com mais câmeras e DVRs Hikvision respondendo na internet no país inteiro.', 'One cut stands out: Minas Gerais is the state with the most Hikvision cameras and DVRs answering on the internet in the whole country.') }}</p>
+    </section>
+
     <section class="se-s" aria-labelledby="se-h-oq">
       <h2 id="se-h-oq">{{ L('O que mais aparece', 'What shows up the most') }}</h2>
       <ul class="se-bars">
@@ -76,6 +98,7 @@
           <li>{{ L('Seis cidades do planalto não têm IPs identificados separadamente no catálogo: Águas da Prata, Caldas, Santa Rita de Caldas, Divinolândia, Santo Antônio do Jardim e São Sebastião da Grama. Isso não quer dizer que não haja nada nelas; quer dizer que o catálogo não as separa.', 'Six plateau cities have no IPs separately identified in the catalog: Águas da Prata, Caldas, Santa Rita de Caldas, Divinolândia, Santo Antônio do Jardim and São Sebastião da Grama. That does not mean there is nothing there; it means the catalog does not tell them apart.') }}</li>
           <li>{{ L('A soma das cidades não fecha com o total da região: o raio de 40 km também cobre cidades vizinhas fora do planalto, listadas abaixo da tabela.', 'The city rows do not add up to the region total: the 40 km radius also covers neighboring towns off the plateau, listed below the table.') }}</li>
           <li>{{ L('Os totais mudam um pouco entre leituras, conforme o catálogo é atualizado. Esta leitura é de', 'Totals shift slightly between readings as the catalog is updated. This reading is from') }} {{ dataLeitura }}.</li>
+          <li>{{ L('A camada Brasil usa o mesmo censo no país inteiro, agregado por estado (os rótulos de estado do catálogo). São Paulo lidera em volume absoluto por concentrar data centers e provedores.', 'The Brazil layer uses the same census across the whole country, aggregated by state (the catalog\'s state labels). São Paulo leads in absolute volume because it concentrates data centers and providers.') }}</li>
           <li>{{ L('Não publicamos endereços IP nem equipamentos individuais. Esta página mostra só agregados: informar sem expor ninguém.', 'We do not publish IP addresses or individual devices. This page shows aggregates only: to inform without exposing anyone.') }}</li>
         </ul>
       </details>
@@ -101,6 +124,16 @@ const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 useHead(() => ({ title: L('Superfície exposta · Vulcan Observatory', 'Exposed surface · Vulcan Observatory') }))
 
 const reg = EXPOSICAO.regiao
+const br = EXPOSICAO.brasil
+const brCams = br.hikvision + br.dahua
+const UF_NOME: Record<string, string> = {
+  AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal',
+  ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais',
+  PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte',
+  RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins',
+}
+const brCidadesTxt = computed(() =>
+  br.top_cidades.map((c) => `${c.nome} ${fmt(c.hosts)}`).join(locale.value === 'en' ? ', ' : ' · '))
 const cidadesOrd = [...EXPOSICAO.cidades].sort((a, b) => b.hosts - a.hosts)
 const totalCams = EXPOSICAO.cidades.reduce((s, c) => s + c.hikvision + c.dahua, 0)
 const maxHosts = Math.max(...EXPOSICAO.cidades.map((c) => c.hosts))

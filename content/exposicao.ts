@@ -10,6 +10,9 @@
 // neighboring towns off the plateau (listed in `vizinhas`), which is why the
 // city rows do not add up to the region total. Reading date is in gerado_em.
 // Numbers fluctuate slightly between readings as the catalog ages banners.
+// The `brasil` block is the same census at country scope (country:BR queries,
+// region facet): same categories, aggregated per state, for the national
+// section of the page.
 export type ExposicaoCidade = {
   nome: string; uf: string; hosts: number; rtsp: number; hikvision: number; dahua: number; govbr: number
 }
@@ -19,6 +22,9 @@ export type Exposicao = {
     top_produtos: [string, number][]; top_orgs: [string, number][]; top_vulns: [string, number][]; top_portas: [number, number][] }
   cidades: ExposicaoCidade[]
   vizinhas: { nome: string; uf: string; hosts: number }[]
+  brasil: { hosts: number; rtsp554: number; telnet23: number; tr069_7547: number; winbox8291: number; hikvision: number; dahua: number; govbr: number
+    estados: { uf: string; hosts: number; rtsp: number; telnet: number; tr069: number; winbox: number; hikvision: number; dahua: number; govbr: number }[]
+    top_cidades: { nome: string; hosts: number }[] }
 }
 export const EXPOSICAO: Exposicao = {
   "gerado_em": "2026-12-11",
@@ -254,5 +260,356 @@ export const EXPOSICAO: Exposicao = {
       "uf": "MG",
       "hosts": 208
     }
-  ]
+  ],
+  "brasil":   {
+    "hosts": 16692130,
+    "rtsp554": 105381,
+    "telnet23": 134712,
+    "tr069_7547": 1696890,
+    "winbox8291": 165874,
+    "hikvision": 61422,
+    "dahua": 32456,
+    "govbr": 29595,
+    "estados": [
+      {
+        "uf": "SP",
+        "hosts": 7829552,
+        "rtsp": 42845,
+        "telnet": 60175,
+        "tr069": 894627,
+        "winbox": 41829,
+        "hikvision": 14757,
+        "dahua": 10824,
+        "govbr": 7524
+      },
+      {
+        "uf": "RJ",
+        "hosts": 2158743,
+        "rtsp": 6096,
+        "telnet": 12743,
+        "tr069": 141858,
+        "winbox": 13856,
+        "hikvision": 1515,
+        "dahua": 1559,
+        "govbr": 2050
+      },
+      {
+        "uf": "PR",
+        "hosts": 978357,
+        "rtsp": 5901,
+        "telnet": 7529,
+        "tr069": 105592,
+        "winbox": 8570,
+        "hikvision": 2135,
+        "dahua": 1560,
+        "govbr": 1069
+      },
+      {
+        "uf": "MG",
+        "hosts": 930925,
+        "rtsp": 17442,
+        "telnet": 13364,
+        "tr069": 120250,
+        "winbox": 13502,
+        "hikvision": 21345,
+        "dahua": 2507,
+        "govbr": 1621
+      },
+      {
+        "uf": "RS",
+        "hosts": 691835,
+        "rtsp": 8594,
+        "telnet": 3750,
+        "tr069": 78644,
+        "winbox": 8853,
+        "hikvision": 8569,
+        "dahua": 3489,
+        "govbr": 1170
+      },
+      {
+        "uf": "GO",
+        "hosts": 690253,
+        "rtsp": 2506,
+        "telnet": 3815,
+        "tr069": 23998,
+        "winbox": 5092,
+        "hikvision": 748,
+        "dahua": 738,
+        "govbr": 545
+      },
+      {
+        "uf": "BA",
+        "hosts": 623975,
+        "rtsp": 2284,
+        "telnet": 10534,
+        "tr069": 53619,
+        "winbox": 12221,
+        "hikvision": 1638,
+        "dahua": 1301,
+        "govbr": 1679
+      },
+      {
+        "uf": "SC",
+        "hosts": 480805,
+        "rtsp": 4942,
+        "telnet": 3308,
+        "tr069": 65970,
+        "winbox": 8119,
+        "hikvision": 5778,
+        "dahua": 2128,
+        "govbr": 1109
+      },
+      {
+        "uf": "CE",
+        "hosts": 438358,
+        "rtsp": 1678,
+        "telnet": 4654,
+        "tr069": 22445,
+        "winbox": 7826,
+        "hikvision": 662,
+        "dahua": 569,
+        "govbr": 506
+      },
+      {
+        "uf": "PE",
+        "hosts": 317561,
+        "rtsp": 1891,
+        "telnet": 6709,
+        "tr069": 31691,
+        "winbox": 10581,
+        "hikvision": 471,
+        "dahua": 1697,
+        "govbr": 177
+      },
+      {
+        "uf": "DF",
+        "hosts": 269001,
+        "rtsp": 1610,
+        "telnet": 1286,
+        "tr069": 19401,
+        "winbox": 3812,
+        "hikvision": 344,
+        "dahua": 1729,
+        "govbr": 3204
+      },
+      {
+        "uf": "ES",
+        "hosts": 143623,
+        "rtsp": 1098,
+        "telnet": 1268,
+        "tr069": 25730,
+        "winbox": 3033,
+        "hikvision": 304,
+        "dahua": 270,
+        "govbr": 843
+      },
+      {
+        "uf": "MT",
+        "hosts": 124390,
+        "rtsp": 1251,
+        "telnet": 692,
+        "tr069": 9739,
+        "winbox": 2991,
+        "hikvision": 460,
+        "dahua": 1103,
+        "govbr": 364
+      },
+      {
+        "uf": "PA",
+        "hosts": 112303,
+        "rtsp": 943,
+        "telnet": 411,
+        "tr069": 11109,
+        "winbox": 3419,
+        "hikvision": 288,
+        "dahua": 200,
+        "govbr": 281
+      },
+      {
+        "uf": "AM",
+        "hosts": 110316,
+        "rtsp": 555,
+        "telnet": 515,
+        "tr069": 4593,
+        "winbox": 1127,
+        "hikvision": 96,
+        "dahua": 189,
+        "govbr": 268
+      },
+      {
+        "uf": "PB",
+        "hosts": 108162,
+        "rtsp": 828,
+        "telnet": 1012,
+        "tr069": 16083,
+        "winbox": 2331,
+        "hikvision": 266,
+        "dahua": 775,
+        "govbr": 240
+      },
+      {
+        "uf": "RN",
+        "hosts": 95385,
+        "rtsp": 1508,
+        "telnet": 431,
+        "tr069": 17928,
+        "winbox": 3113,
+        "hikvision": 859,
+        "dahua": 275,
+        "govbr": 199
+      },
+      {
+        "uf": "MS",
+        "hosts": 89238,
+        "rtsp": 1045,
+        "telnet": 647,
+        "tr069": 9022,
+        "winbox": 2868,
+        "hikvision": 509,
+        "dahua": 205,
+        "govbr": 189
+      },
+      {
+        "uf": "MA",
+        "hosts": 85867,
+        "rtsp": 295,
+        "telnet": 319,
+        "tr069": 3754,
+        "winbox": 1847,
+        "hikvision": 78,
+        "dahua": 151,
+        "govbr": 482
+      },
+      {
+        "uf": "SE",
+        "hosts": 83861,
+        "rtsp": 446,
+        "telnet": 193,
+        "tr069": 19386,
+        "winbox": 1621,
+        "hikvision": 131,
+        "dahua": 171,
+        "govbr": 1120
+      },
+      {
+        "uf": "RO",
+        "hosts": 78478,
+        "rtsp": 455,
+        "telnet": 130,
+        "tr069": 7251,
+        "winbox": 2893,
+        "hikvision": 113,
+        "dahua": 69,
+        "govbr": 132
+      },
+      {
+        "uf": "AL",
+        "hosts": 78419,
+        "rtsp": 543,
+        "telnet": 495,
+        "tr069": 5401,
+        "winbox": 3617,
+        "hikvision": 117,
+        "dahua": 208,
+        "govbr": 4093
+      },
+      {
+        "uf": "PI",
+        "hosts": 66192,
+        "rtsp": 149,
+        "telnet": 135,
+        "tr069": 3646,
+        "winbox": 1202,
+        "hikvision": 56,
+        "dahua": 76,
+        "govbr": 364
+      },
+      {
+        "uf": "TO",
+        "hosts": 58402,
+        "rtsp": 319,
+        "telnet": 495,
+        "tr069": 3137,
+        "winbox": 896,
+        "hikvision": 114,
+        "dahua": 637,
+        "govbr": 81
+      },
+      {
+        "uf": "AC",
+        "hosts": 22991,
+        "rtsp": 126,
+        "telnet": 59,
+        "tr069": 1914,
+        "winbox": 263,
+        "hikvision": 24,
+        "dahua": 13,
+        "govbr": 15
+      },
+      {
+        "uf": "RR",
+        "hosts": 15827,
+        "rtsp": 15,
+        "telnet": 16,
+        "tr069": 72,
+        "winbox": 202,
+        "hikvision": 25,
+        "dahua": 3,
+        "govbr": 171
+      },
+      {
+        "uf": "AP",
+        "hosts": 9311,
+        "rtsp": 16,
+        "telnet": 27,
+        "tr069": 30,
+        "winbox": 190,
+        "hikvision": 20,
+        "dahua": 10,
+        "govbr": 99
+      }
+    ],
+    "top_cidades": [
+      {
+        "nome": "São Paulo",
+        "hosts": 6043643
+      },
+      {
+        "nome": "Rio de Janeiro",
+        "hosts": 1423883
+      },
+      {
+        "nome": "Curitiba",
+        "hosts": 565448
+      },
+      {
+        "nome": "Fortaleza",
+        "hosts": 359039
+      },
+      {
+        "nome": "Campinas",
+        "hosts": 334001
+      },
+      {
+        "nome": "Salvador",
+        "hosts": 325115
+      },
+      {
+        "nome": "Goiânia",
+        "hosts": 294005
+      },
+      {
+        "nome": "Brasília",
+        "hosts": 268802
+      },
+      {
+        "nome": "Belford Roxo",
+        "hosts": 216017
+      },
+      {
+        "nome": "Luziânia",
+        "hosts": 208733
+      }
+    ]
+  }
 }
