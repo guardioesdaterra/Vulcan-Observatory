@@ -254,15 +254,12 @@ async function startHls(cam: Cam) {
     }, 210_000)
   }
 
-  if (video.canPlayType('application/vnd.apple.mpegurl')) {
-    video.src = url
-    video.play().catch(() => {})
-    armRefresh()
-    return
-  }
-  try {
-    const Hls = await loadHlsLib()
-    if (!Hls?.isSupported()) { hlsError[cam.id] = true; return }
+  // hls.js first: several Chromium builds answer "maybe" to canPlayType(HLS)
+  // but cannot actually play it, and then the video stalls silently. Native HLS
+  // stays as the fallback for browsers without MSE (iOS Safari).
+  let Hls: any = null
+  try { Hls = await loadHlsLib() } catch { Hls = null }
+  if (Hls?.isSupported()) {
     hls = new Hls({ liveSyncDurationCount: 3, enableWorker: true })
     hls.on(Hls.Events.ERROR, async (_e: unknown, data: any) => {
       if (!data?.fatal) return
@@ -277,7 +274,15 @@ async function startHls(cam: Cam) {
     hls.attachMedia(video)
     video.play().catch(() => {})
     armRefresh()
-  } catch { hlsError[cam.id] = true }
+    return
+  }
+  if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    video.src = url
+    video.play().catch(() => {})
+    armRefresh()
+    return
+  }
+  hlsError[cam.id] = true
 }
 </script>
 
