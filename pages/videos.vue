@@ -1,5 +1,6 @@
 <template>
   <main>
+    <VideosUniverse />
     <PageHead :kicker="t('Sessão da Câmara · 10 de dezembro de 2026')" :title="t('Vídeos')" :lede="t('As falas da sessão, um vídeo por speaker. Assista aqui ou baixe o arquivo: entradas novas entram nesta pasta assim que a edição finaliza.')" />
 
     <section class="folder" :aria-label="t('Pasta de vídeos da sessão')">
@@ -67,7 +68,8 @@ useHead({ title: 'Vídeos · Observatório do Vulcão' })
 </script>
 
 <style scoped>
-.folder { border: 1px solid var(--hair); border-radius: var(--r); background: var(--surface); overflow: hidden; margin-bottom: clamp(2rem, 5vw, 4rem) }
+main { position: relative; z-index: 1; color: #f3eee7; --hair: rgba(243, 238, 231, .16); --mut: rgba(243, 238, 231, .6); --acc-t: #FDAA59 }
+.folder { border: 1px solid rgba(253, 170, 89, .3); border-radius: var(--r); background: linear-gradient(160deg, rgba(22, 28, 48, .58), rgba(8, 11, 22, .46)); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); box-shadow: 0 24px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08); overflow: hidden; margin-bottom: clamp(2rem, 5vw, 4rem) }
 .folder-tab { display: flex; align-items: center; gap: .7rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--hair); color: var(--mut) }
 .folder-count { margin-left: auto; color: var(--acc-t) }
 .folder-head { display: grid; grid-template-columns: 1fr 7rem 12rem; gap: 1rem; padding: .9rem 1.5rem; border-bottom: 1px solid var(--hair); color: var(--mut) }
@@ -75,7 +77,7 @@ useHead({ title: 'Vídeos · Observatório do Vulcão' })
 .folder-list { list-style: none; margin: 0; padding: 0 }
 .file + .file { border-top: 1px solid var(--hair) }
 .file-row { display: grid; grid-template-columns: 3rem 1fr 7rem 12rem; gap: 1rem; align-items: center; width: 100%; padding: 1.4rem 1.5rem; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit }
-.file-row:not([disabled]):hover { background: color-mix(in srgb, var(--acc) 7%, transparent) }
+.file-row:not([disabled]):hover { background: rgba(253, 170, 89, .1) }
 .file-row[disabled] { cursor: default; opacity: .65 }
 .file-idx { color: var(--acc-t) }
 .file-name { display: flex; flex-direction: column; gap: .25rem; min-width: 0 }
