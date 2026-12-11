@@ -11,7 +11,7 @@ const cv = ref<HTMLCanvasElement | null>(null)
 const spark = ref<HTMLDivElement | null>(null)
 
 type Star = { x: number; y: number; s: number; a: number; ph: number; sp: number; c: string; layer: number }
-type Planet = { x: number; y: number; r: number; cell: number; kind: 'ringed' | 'moon' | 'far'; depth: number }
+type Planet = { x: number; y: number; r: number; cell: number; kind: 'ringed' | 'moon' | 'far'; depth: number; dim?: number }
 type Comet = { x: number; y: number; vx: number; vy: number; life: number }
 
 const STAR_COLORS = ['#ffffff', '#ffd9a0', '#FDAA59', '#FDAA59', '#ff8a3d', '#ff7a1a', '#ffe9c9']
@@ -49,8 +49,9 @@ onMounted(() => {
     planets.length = 0
     const small = w < 720
     const big = Math.max(4, Math.round(w / (small ? 260 : 220)))
-    planets.push({ x: w * (small ? 0.7 : 0.82), y: h * (small ? 0.58 : 0.2), r: 9, cell: big, kind: 'ringed', depth: 26 })
-    planets.push({ x: w * 0.12, y: h * 0.68, r: 4, cell: big + 1, kind: 'moon', depth: 16 })
+    // Small screens: planets slide low and dim so they never fight the content.
+    planets.push({ x: w * (small ? 0.76 : 0.82), y: h * (small ? 0.86 : 0.2), r: 9, cell: big, kind: 'ringed', depth: 26, dim: small ? 0.38 : 1 })
+    planets.push({ x: w * 0.12, y: h * 0.68, r: 4, cell: big + 1, kind: 'moon', depth: 16, dim: small ? 0.5 : 1 })
     planets.push({ x: w * 0.62, y: h * 0.78, r: 3, cell: Math.max(3, big - 2), kind: 'far', depth: 8 })
     if (reduced) frame(0) // a resize clears the canvas; repaint the static frame
   }
@@ -75,7 +76,7 @@ onMounted(() => {
         const shade = (gx - gy) / (R * 2) // -1 top-left light .. 1 bottom-right dark
         let c = shade < -0.25 ? pal.hi : shade > 0.35 ? pal.lo : pal.mid
         if (p.kind === 'moon' && pal.rock && ((gx + 1) ** 2 + (gy - 1) ** 2 < 2 || (gx - 2) ** 2 + (gy + 2) ** 2 < 1.5)) c = pal.rock
-        px(cx + gx * cell, cy + gy * cell, cell, c, 1)
+        px(cx + gx * cell, cy + gy * cell, cell, c, p.dim ?? 1)
       }
     }
     if (p.kind === 'ringed') {
@@ -85,7 +86,7 @@ onMounted(() => {
           const e = (gx * gx) / (rw * rw) + (gy * gy) / (rh * rh)
           if (e < 0.72 || e > 1.05) continue
           if (Math.sqrt(gx * gx + gy * gy) < R && gy < 0) continue // pass behind the top half
-          px(cx + gx * cell, cy + gy * cell, cell, pal.ring, 0.9)
+          px(cx + gx * cell, cy + gy * cell, cell, pal.ring, 0.9 * (p.dim ?? 1))
         }
       }
     }
