@@ -118,6 +118,13 @@ const cams: Cam[] = [
     href: 'https://picodogaviao.esp.br/camera-ao-vivo/',
     note: 'Vista ao vivo da cordilheira de Andradas a partir do clube.',
   },
+  {
+    id: 'gaviao-rampa', city: 'Andradas · Águas da Prata', state: 'MG · SP',
+    spot: 'Pico do Gavião · Rampa', source: 'Clube de Voo Livre Pico do Gavião',
+    kind: 'hls', src: 'https://6836041ea1117.streamlock.net/picogaviao/picogaviao.stream/playlist.m3u8',
+    href: 'https://www.portaldovoo.com.br/rampas/andradas-pico-do-gaviao',
+    note: 'A câmera compacta da rampa, ao vivo (baixa resolução, mas sempre no ar).',
+  },
   // DMAAE Ouro Fino publishes its river/dam cams through its own embeddable
   // player (no frame restrictions); load only on click, like the other iframes.
   {
