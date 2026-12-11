@@ -1,16 +1,20 @@
 <template>
-  <div v-if="show" class="orn" :class="[cloudPos === 'top' ? 'cl-top' : 'cl-bot', { nowolf: !wolfOn, nosway: !swayOn, noclouds: !cloudsOn }]" :style="orn_vars" aria-hidden="true">
-    <i class="orn-cloud oc1" :style="nuvem" />
-    <i class="orn-cloud oc2" :style="cloud2Style" />
-    <i class="orn-cloud oc3" :style="nuvem" />
-    <i class="orn-cloud oc4" :style="nuvem" />
-    <i v-if="sp.casc_a" class="orn-peg casc a" :style="casc1" />
-    <i v-if="sp.grove_a" class="orn-peg grove a" :style="grove2" />
-    <i v-if="sp.casc_b" class="orn-peg casc b" :style="casc2" />
-    <i v-if="sp.grove_b" class="orn-peg grove b" :style="grove1" />
-    <i v-if="wolfOn" class="orn-peg lobo" :style="loboS" />
-    <i v-if="sp.serra" class="orn-peg serra" :style="serraS" />
+  <div v-if="show" class="orn" :class="[cloudPos === 'top' ? 'cl-top' : 'cl-bot', { nowolf: !wolfOn, nosway: !swayOn, noclouds: !cloudsOn, 'orn-off': off }]" :style="orn_vars">
+    <i class="orn-cloud oc1" :style="nuvem" aria-hidden="true" />
+    <i class="orn-cloud oc2" :style="cloud2Style" aria-hidden="true" />
+    <i class="orn-cloud oc3" :style="nuvem" aria-hidden="true" />
+    <i class="orn-cloud oc4" :style="nuvem" aria-hidden="true" />
+    <button v-if="sp.casc_a" type="button" class="orn-peg-hit a" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true" @focus="hint = 'a'" @blur="hint = ''" @mouseenter="hint = 'a'" @mouseleave="hint = ''" />
+    <i v-if="sp.casc_a" class="orn-peg casc a deco" :style="casc1" aria-hidden="true" />
+    <i v-if="sp.grove_a" class="orn-peg grove a" :style="grove2" aria-hidden="true" />
+    <button v-if="sp.casc_b" type="button" class="orn-peg-hit b" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true" @focus="hint = 'b'" @blur="hint = ''" @mouseenter="hint = 'b'" @mouseleave="hint = ''" />
+    <i v-if="sp.casc_b" class="orn-peg casc b deco" :style="casc2" aria-hidden="true" />
+    <i v-if="sp.grove_b" class="orn-peg grove b" :style="grove1" aria-hidden="true" />
+    <i v-if="wolfOn" class="orn-peg lobo" :style="loboS" aria-hidden="true" />
+    <i v-if="sp.serra" class="orn-peg serra" :style="serraS" aria-hidden="true" />
   </div>
+  <button v-if="show" type="button" class="casc-mini" :class="{ on: off }" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true">{{ t('Cachoeiras') }}</button>
+  <span v-if="hint && show" class="casc-hint" :class="hint" aria-hidden="true">{{ t('Ver as cachoeiras da região') }}</span>
 </template>
 
 <script setup lang="ts">
@@ -20,9 +24,19 @@
 // da tela de tempos em tempos. Só transform/opacity, pointer-events none, fora do
 // mapa, reduzido no mobile.
 const route = useRoute()
+const { t } = useLocale()
+const guide = useState<boolean>('vo-casc-guide', () => false)
+const hint = ref('')
+// No mobile (<=767px) a página é full-bleed: rolado além do hero, o sprite fixo
+// cobriria texto e botões. As cachoeiras saem de cena suavemente e voltam ao
+// topo; o guia abre pelo toque nelas quando visíveis.
+const off = ref(false)
+const onScroll = () => { off.value = window.scrollY > window.innerHeight * 0.72 }
+onMounted(() => { onScroll(); addEventListener('scroll', onScroll, { passive: true }) })
+onBeforeUnmount(() => removeEventListener('scroll', onScroll))
 const site = useSiteConfig()
 const oc = computed(() => site.value.ornaments || {})
-const show = computed(() => !route.path.startsWith('/mapa') && oc.value.enabled !== false)
+const show = computed(() => !/^\/(?:mapa|pessoa|curriculo)(?:\/|$)/.test(route.path) && oc.value.enabled !== false)
 const sp = computed(() => ({ casc_a: true, casc_b: true, grove_a: true, grove_b: true, serra: true, ...(oc.value.sprites || {}) }))
 const cloudPos = computed(() => oc.value.place?.clouds || 'bottom')
 const wolfOn = computed(() => oc.value.wolf?.on !== false)
@@ -32,8 +46,8 @@ const orn_vars = computed(() => {
   const o: any = oc.value, v: Record<string, string> = {}
   if (o.wolf?.speed_s) v['--wolf-s'] = o.wolf.speed_s + 's'
   v['--peg'] = Math.round(72 * (o.size?.peg || 1)) + 'px'
-  v['--casc'] = Math.round(200 * (o.size?.casc || 1)) + 'px'
-  v['--casc-bleed'] = Math.round(18 * (o.size?.casc_bleed ?? 1)) + '%'
+  v['--casc'] = Math.round(110 * (o.size?.casc || 1)) + 'px'
+  v['--casc-bleed'] = Math.round(39 * (o.size?.casc_bleed ?? 1)) + '%'
   v['--wolf-w'] = Math.round(84 * (o.size?.wolf || 1)) + 'px'
   return v
 })
@@ -52,7 +66,7 @@ const serraS = u('serra')
 </script>
 
 <style>
-.orn { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden }
+.orn { position:fixed; inset:0; z-index:1; pointer-events:none; overflow:hidden }
 .orn i { display:block; background-repeat:no-repeat; background-size:100% 100% }
 .orn-cloud { position:absolute; left:0; top:12px; width:88px; height:44px; opacity:.75; transform:translateX(-120px); animation:ornDrift linear infinite }
 .orn-cloud.oc1 { animation-duration:96s }
@@ -61,12 +75,35 @@ const serraS = u('serra')
 @keyframes ornDrift { from { transform:translateX(-120px) } to { transform:translateX(100vw) } }
 /* vinhetas nas margens de 48px: nunca tocam o conteúdo (padding do site >= 51px) */
 .orn-peg { position:absolute; width:var(--peg,72px); height:var(--peg,72px); opacity:.88 }
-.orn-peg.casc { top:auto; bottom:0; width:var(--casc,200px); height:var(--casc,200px) }
-.orn-peg.casc.a { left:calc(var(--casc,200px) * var(--casc-bleed,18%) / -100%); right:auto }
-.orn-peg.grove.a { right:calc(var(--casc,200px) * .72); top:auto; bottom:0 }
-.orn-peg.casc.b { right:calc(var(--casc,200px) * var(--casc-bleed,18%) / -100%); left:auto }
-.orn-peg.grove.b { left:calc(var(--casc,200px) * .72); top:auto; bottom:0 }
+.orn-peg.casc { top:auto; bottom:0; width:var(--casc,110px); height:var(--casc,110px) }
+.orn-peg.grove { top:auto; bottom:2px; width:40px; height:40px }
+.orn-peg.casc.a { left:calc(var(--casc,110px) * var(--casc-bleed,39%) / -100%); right:auto }
+.orn-peg.grove.a { right:6px }
+.orn-peg.casc.b { right:calc(var(--casc,110px) * var(--casc-bleed,39%) / -100%); left:auto }
+.orn-peg.grove.b { left:6px }
 .orn-peg.casc { animation:cascFlow .8s steps(1) infinite }
+/* as cachoeiras abrem o guia: clicáveis, crescem no hover/foco e mostram o convite */
+/* cachoeira: arte (.deco, atrás do conteúdo) separada do botão de toque
+   (.orn-peg-hit, transparente, só sobre a faixa visível do sprite) */
+.orn-peg.casc { transition:transform .35s var(--ease, ease), opacity .3s ease; pointer-events:none }
+.orn-peg.casc.a { transform-origin:65% 100% }
+.orn-peg.casc.b { transform-origin:35% 100% }
+.orn-peg-hit { position:absolute; top:auto; bottom:0; padding:0; border:0; background:none; cursor:pointer; pointer-events:auto; width:calc(var(--casc,110px) * (100% - var(--casc-bleed,39%)) / 100%); height:var(--casc,110px) }
+.orn-peg-hit.a { left:0 } .orn-peg-hit.b { right:0 }
+.orn-peg-hit:focus-visible { outline:2px solid transparent }
+.orn-peg-hit:hover + .orn-peg.casc, .orn-peg-hit:focus-visible + .orn-peg.casc { transform:scale(1.55) }
+.orn-peg-hit:focus-visible + .orn-peg.casc { filter:drop-shadow(0 0 4px var(--acc, #ff4b1f)) drop-shadow(0 0 1px var(--acc, #ff4b1f)) }
+.casc-mini { position:fixed; z-index:80; left:12px; bottom:calc(84px + env(safe-area-inset-bottom,0px)); display:inline-flex; align-items:center; padding:9px 15px; border-radius:99px; background:rgba(255,255,255,.62); color:#171210; border:1px solid rgba(255,255,255,.7); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 8px 26px rgba(0,0,0,.28); font:500 .68rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(6px); transition:opacity .3s ease, transform .3s ease, visibility 0s linear .3s }
+.casc-mini.on { opacity:1; visibility:visible; transform:none; transition:opacity .3s ease .12s, transform .3s ease .12s }
+.casc-mini:focus-visible { outline:2px solid var(--acc, #ff4b1f); outline-offset:2px }
+html.dark .casc-mini { background:rgba(0,0,0,.58); color:#f5efe8; border-color:rgba(255,255,255,.16) }
+@media (min-width:768px) { .casc-mini { display:none } }
+.casc-hint { position:fixed; z-index:80; bottom:14px; white-space:nowrap; pointer-events:none; padding:9px 15px; border-radius:99px; background:rgba(255,255,255,.62); color:#171210; border:1px solid rgba(255,255,255,.7); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 8px 26px rgba(0,0,0,.28); font:500 .68rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; animation:cascHint .3s var(--ease, ease) }
+.casc-hint.a { left:calc(var(--casc,110px) + 30px) }
+.casc-hint.b { right:calc(var(--casc,110px) + 30px) }
+@keyframes cascHint { from { opacity:0; transform:translateY(6px) } }
+html.dark .casc-hint { background:rgba(0,0,0,.58); color:#f5efe8; border-color:rgba(255,255,255,.16) }
+@media (max-width:800px) { .casc-hint { bottom:calc(var(--dock-h, 0px) + var(--casc,110px) + 10px + env(safe-area-inset-bottom, 0px)) } .casc-hint.a { left:18px } .casc-hint.b { right:18px } }
 @keyframes cascFlow { 0% { background-image:var(--f1) } 50% { background-image:var(--f2) } }
 @media (prefers-reduced-motion: reduce) { .orn-peg.casc { animation:none } }
 .orn.cl-bot .orn-cloud { top:auto; bottom:90px }
@@ -94,8 +131,16 @@ const serraS = u('serra')
 html.dark .orn-peg { opacity:.6 }
 html.dark .orn-peg.serra { opacity:.35 }
 html.dark .orn-cloud { opacity:.55 }
-@media (max-width:1150px) { .orn .orn-peg { display:none } }
+@media (max-width:1150px) { .orn .orn-peg.grove, .orn .orn-peg.lobo, .orn .orn-peg.serra { display:none } }
 @media (max-width:767px) {
+  .orn-off .orn-peg.casc { opacity:0; visibility:hidden }
+  .orn-off .orn-peg-hit { pointer-events:none; visibility:hidden }
+  .orn .orn-peg.casc, .orn .orn-peg-hit { bottom:calc(84px + env(safe-area-inset-bottom, 0px)) }
+  /* no celular o cartão do hero cobre o centro do sprite: o toque fica em L —
+     faixa da borda + faixa abaixo do cartão, nunca por cima dos controles */
+  .orn .orn-peg-hit { height:calc(var(--casc,110px) + 6px) }
+  .orn-peg-hit.a { clip-path:polygon(0 0, 21% 0, 21% 77%, 100% 77%, 100% 100%, 0 100%) }
+  .orn-peg-hit.b { clip-path:polygon(79% 0, 100% 0, 100% 100%, 0 100%, 0 77%, 79% 77%) }
   .orn-cloud.oc2, .orn-cloud.oc3 { display:none }
   .orn-cloud.oc1 { width:64px; height:32px; opacity:.5; animation-duration:120s }
 }

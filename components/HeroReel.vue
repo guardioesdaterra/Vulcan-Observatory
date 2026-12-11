@@ -1,6 +1,6 @@
 <template>
-  <figure class="reel" :class="{ on: active }" :aria-hidden="!active">
-    <img class="reel-p" :src="poster" alt="" decoding="async" @error="($event.target as HTMLImageElement).src = fallback || poster" />
+  <figure ref="root" class="reel" :class="{ on: active }" :aria-hidden="!active">
+    <img class="reel-p" :src="poster" alt="" decoding="async" @error="fallbackPoster" />
     <video v-if="load" ref="vid" class="reel-v" :class="{ ok: playing }" :src="src" :poster="poster" playsinline loop :muted="muted" preload="auto" :aria-label="label" @playing="playing = true" @pause="playing = false" @canplay="sync" @error="onErr" />
     <div class="reel-ctl">
       <button type="button" class="reel-b" :aria-label="playing ? t('Pausar vídeo') : t('Tocar vídeo')" :aria-pressed="playing" :tabindex="active ? 0 : -1" @click="toggle">
@@ -21,48 +21,50 @@
 // Sound is one shared control: the mute button here toggles the global bg-audio state (useBgAudio), the same switch the
 // fixed speaker button and the section background clips follow, so one tap silences or unmutes every clip on the home.
 // On phones the clip goes full-bleed behind the hero and its controls park just under the measured header height (--hh), clear of the title and the highlights card.
+import { useDocumentVisibility, usePreferredReducedMotion } from '@vueuse/core'
 const props = defineProps<{ src: string; poster: string; fallback?: string; active: boolean; label?: string }>()
 const { t } = useLocale()
-const vid = ref<HTMLVideoElement | null>(null), load = ref(false), playing = ref(false), muted = ref(true)
+const vid = ref<HTMLVideoElement | null>(null), playing = ref(false), mounted = ref(false)
 const { on: soundOn } = useBgAudio()
-const reduce = ref(false), inView = ref(true), hidden = ref(false), userPaused = ref(false), askedPlay = ref(false)
-const want = computed(() => props.active && inView.value && !hidden.value && !userPaused.value && (!reduce.value || askedPlay.value))
-// A play() promise that gets pause()d while still pending rejects with AbortError and
-// leaves the clip stuck on the poster; track the pending promise so pause waits for it,
-// and retry on canplay/activation so a stalled first attempt recovers on its own.
-let pending: Promise<void> | null = null
-const sync = () => {
-  const v = vid.value; if (!v) return
-  if (want.value) {
-    if (!v.paused || pending) return
-    const p = v.play()
-    if (p) { pending = p; p.catch(() => {}).finally(() => { pending = null; if (!want.value) vid.value?.pause() }) }
-  } else if (!pending) v.pause()
-}
-let errs = 0
-const onErr = () => { errs++; if (errs >= 3) load.value = false }
-watch(() => props.active, (a) => { if (a && !load.value && errs < 3) load.value = true; if (a) nextTick(sync) })
-const toggle = async () => {
-  if (!load.value) { load.value = true; await nextTick() }
-  if (playing.value) { userPaused.value = true; vid.value?.pause() } else { userPaused.value = false; askedPlay.value = true; await nextTick(); sync() }
-}
-watch(want, sync)
-watch(soundOn, (s) => { muted.value = !s })
-watch(muted, (m) => { if (vid.value) vid.value.muted = m })
-watch(() => props.active, (a) => { muted.value = a ? !soundOn.value : true })
 const root = ref<HTMLElement | null>(null)
-onMounted(() => {
-  reduce.value = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const c = (navigator as any).connection
-  if (!reduce.value && !c?.saveData) load.value = true
-  const vis = () => { hidden.value = document.hidden }
-  document.addEventListener('visibilitychange', vis)
-  const el = vid.value?.closest('.reel') ?? null
-  const io = el ? new IntersectionObserver((es) => { inView.value = !!es[0]?.isIntersecting }, { threshold: 0.2 }) : null
-  if (el) io?.observe(el)
-  watch(load, async (l) => { if (l) { await nextTick(); const v = vid.value; if (v) { v.muted = muted.value; sync() } } }, { immediate: true })
-  onBeforeUnmount(() => { document.removeEventListener('visibilitychange', vis); io?.disconnect() })
-})
+const reduce = usePreferredReducedMotion(), visibility = useDocumentVisibility(), inView = useOnScreen(root, '0px')
+const saveData = ref(false), userPaused = ref(false), askedPlay = ref(false), failed = ref(false)
+const canPlay = computed(() => mounted.value && props.active && inView.value && visibility.value === 'visible'
+  && !userPaused.value && !failed.value && (askedPlay.value || (reduce.value !== 'reduce' && !saveData.value)))
+const load = ref(false)
+const muted = computed(() => !props.active || !soundOn.value)
+let pending: Promise<void> | undefined
+function sync() {
+  const v = vid.value
+  if (!v) return
+  v.muted = muted.value
+  if (!canPlay.value) { v.pause(); return }
+  if (!v.paused || pending) return
+  const request = v.play()
+  pending = request
+  request.catch(() => {}).finally(() => {
+    if (pending !== request) return
+    pending = undefined
+    if (!canPlay.value || v !== vid.value) v.pause()
+    if (canPlay.value && v !== vid.value) sync()
+  })
+}
+function fallbackPoster(e: Event) {
+  const el = e.currentTarget as HTMLImageElement
+  if (props.fallback && el.getAttribute('src') !== props.fallback) el.src = props.fallback
+}
+function onErr() { failed.value = true; playing.value = false; load.value = false }
+function toggle() {
+  if (playing.value) { userPaused.value = true; vid.value?.pause(); return }
+  failed.value = false; userPaused.value = false; askedPlay.value = true
+  // An already mounted clip can reuse the click's user activation without another tick.
+  if (vid.value) sync()
+}
+watch(canPlay, (run) => { if (run) load.value = true; else vid.value?.pause() })
+watch([vid, canPlay, muted], sync, { flush: 'post' })
+watch(() => props.src, () => { failed.value = false; playing.value = false })
+onMounted(() => { saveData.value = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData; mounted.value = true })
+onBeforeUnmount(() => { vid.value?.pause() })
 </script>
 
 <style scoped>

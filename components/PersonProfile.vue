@@ -1,5 +1,5 @@
 <template>
-  <main class="ps">
+  <main class="person-page">
     <nav class="ps-nav"><span class="ps-back"><NuxtLink to="/pessoas" class="mono">{{ t('Pessoas') }}</NuxtLink><NuxtLink to="/explorar" class="mono">{{ t('Explorar') }}</NuxtLink></span><AddPersonBtn sm :text="t('Adicionar Pessoa')" /></nav>
     <p v-if="state === 'loading'" class="mono mut" role="status" aria-busy="true">{{ t('Carregando…') }}</p>
     <p v-else-if="state === 'missing'" class="mono mut" role="status">{{ t('Este perfil não existe ou ainda não foi aprovado.') }}</p>
@@ -7,8 +7,12 @@
 
     <template v-else-if="person">
       <header class="ps-head">
-        <span v-if="photoSrc" class="ps-photo"><img :src="photoSrc" :alt="person.display_name" /></span>
+        <span class="ps-photo" aria-hidden="true">
+          <img v-if="photoSrc && !photoFailed" :src="photoSrc" alt="" @error="photoFailed = true" />
+          <span v-else class="display">{{ initials }}</span>
+        </span>
         <div class="ps-id">
+          <p class="ps-kicker mono">{{ t('Perfil público') }}</p>
           <h1 class="display">{{ person.display_name }}</h1>
           <p class="mono ps-meta"><span v-for="r in person.roles" :key="r" class="role">{{ r }}</span><span v-if="person.city">{{ cityLabel(person.city) }}</span></p>
           <p v-if="com" class="ps-com"><NuxtLink to="/evento-12-dez" class="mono ps-com-b">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><template v-if="com.evidence?.length"><span class="mono mut small"> · {{ t('fonte') }}: </span><a v-for="e in com.evidence" :key="e.url" :href="e.url" target="_blank" rel="noopener" class="mono small ext-ind">{{ e.label }}</a></template></p>
@@ -23,14 +27,17 @@
               <a v-if="pr.source && pr.source.startsWith('https://')" :href="pr.source" target="_blank" rel="noopener" class="mono small ext-ind">{{ t('fonte') }}</a>
             </li>
           </ul>
+          <div class="ps-contact">
+            <EntityComment inline target-type="person" :target-id="person.id" :name="person.display_name" />
+          </div>
           <p v-if="igPost" class="ps-credit mono">{{ t('Card') }}: @minasninja · <a :href="igPost" target="_blank" rel="noopener" class="ext-ind">{{ t('Ver post original') }}</a></p>
         </div>
       </header>
 
-      <section v-if="cv.length" class="ps-cv" aria-labelledby="ps-cv-h">
+      <section v-if="cv.length" id="cv" class="ps-cv" aria-labelledby="ps-cv-h">
         <div class="ps-cv-top">
           <h2 id="ps-cv-h" class="mono">{{ t('Currículo por área') }}</h2>
-          <NuxtLink class="btn sm line" :to="{ path: '/curriculo', query: { slug: person.slug, ...(cvArea ? { area: cvArea } : {}) } }">{{ t('Abrir currículo / PDF') }}</NuxtLink>
+          <NuxtLink class="btn sm line" :to="{ path: '/curriculo', query: { slug: person.slug } }">{{ t('Ver currículo completo') }}</NuxtLink>
         </div>
         <AreaSwitcher v-model="cvArea" :groups="cv" :showcase="showcase" :projects="myProjects" />
         <ShowcaseEditor v-if="canEdit" :person-id="person.id" :groups="cv" :showcase="showcase" :projects="myProjects" @saved="(v: Showcase) => (showcase = v)" />
@@ -52,16 +59,17 @@
         </ul>
       </section>
 
-      <EntityComment target-type="person" :target-id="person.id" :name="person.display_name" />
-
       <EntityInbox v-if="canEdit" class="ps-inbox" target-type="person" :target-id="person.id" />
 
-      <section class="ps-edit">
+      <section v-if="canEdit || meState === 'out'" class="ps-edit" :aria-label="t('Gerenciar perfil')">
         <template v-if="canEdit">
           <p class="mono mut small">{{ t('Esta página é sua (ou você é admin). Monte-a no editor visual: textos, imagens, formas e blocos HTML/JS sempre isolados em sandbox.') }}</p>
           <button type="button" class="btn" @click="editor = true">{{ t('Editar minha página') }}</button>
         </template>
-        <p v-else-if="meState === 'out'" class="mono mut small">{{ t('É você? Entre com sua conta Google; quando um administrador ligar seu e-mail a este perfil, você edita a página por aqui.') }}</p>
+        <template v-else>
+          <p class="mut">{{ t('É você? Entre com sua conta Google; quando um administrador ligar seu e-mail a este perfil, você edita a página por aqui.') }}</p>
+          <NuxtLink to="/conta" class="btn line">{{ t('Entrar na conta') }}</NuxtLink>
+        </template>
       </section>
 
       <div v-if="editor" class="ed" role="dialog" aria-modal="true" :aria-label="t('Editor visual do perfil')">
@@ -81,12 +89,13 @@
 
 <script setup lang="ts">
 import { normalizeShowcase, type Showcase } from '~/composables/useShowcase'
-import { normalizeCv, cvPeriod, safeHttp, type CvGroup } from '~/composables/useCv'
+import { normalizeCv, type CvGroup } from '~/composables/useCv'
 import type { LayoutDoc } from '~/composables/layoutDoc'
 import { fetchVulcanMe, vulcanApi, type VulcanMe } from '~/composables/useVulcanAuth'
 const LayoutEditor = defineAsyncComponent(() => import('~/components/layout/LayoutEditor.vue'))
 const { t, locale } = useLocale()
-const route = useRoute()
+const props = defineProps<{ slug?: string; personId?: string }>()
+const emit = defineEmits<{ resolved: [slug: string] }>()
 const api = useApiBase()
 
 type Person = { id: string; slug: string; display_name: string; bio_pt?: string | null; bio_en?: string | null; photo?: string | null; roles: string[]; city?: string | null; links: { label: string; url: string }[]; sources: { system: string; url?: string; license?: string; collected_at?: string }[]; projects?: { name: string; role?: string | null; source?: string | null }[] }
@@ -105,6 +114,8 @@ const me = ref<VulcanMe | null>(null), meState = ref<'me' | 'out' | 'offline'>('
 
 const en = computed(() => locale.value === 'en')
 const bioOpen = ref(false)
+const photoFailed = ref(false)
+const initials = computed(() => (person.value?.display_name || '?').trim().split(/\s+/).slice(0, 2).map((n) => n[0]).join('').toUpperCase())
 const longBio = computed(() => (bio.value || "").length > 420)
 const bio = computed(() => (person.value ? (en.value ? person.value.bio_en || person.value.bio_pt : person.value.bio_pt) : ''))
 const coverFn = usePostCover()
@@ -112,19 +123,28 @@ const photoSrc = computed(() => (person.value ? coverFn(person.value.photo) : ''
 const { personBySlug: comitivaPeople } = useComitiva()
 const com = computed(() => (person.value ? comitivaPeople.value.get(person.value.slug) ?? null : null))
 const igPost = computed(() => person.value?.sources?.find((s) => s.system === 'instagram' && s.url)?.url || '')
-const canEdit = computed(() => !!me.value && !!person.value && ((person.value as any).mine === true || me.value.isAdmin))
+const canEdit = computed(() => !!me.value && !!person.value && ((person.value as (Person & { mine?: boolean })).mine === true || me.value.isAdmin))
 const edCtx = computed(() => ({ isShell: false, label: person.value?.display_name || '', img: '', kicker: '', title: person.value?.display_name || '', text: bio.value || '', cta: '' }))
 
+let request = 0
 async function load() {
+  const seq = ++request
+  person.value = null; cv.value = []; layoutDoc.value = null; cvArea.value = ''; myProjects.value = []
+  editor.value = false; pendingDoc.value = null; pubMsg.value = ''; bioOpen.value = false; photoFailed.value = false
+  if (!props.personId && !props.slug) { state.value = 'missing'; return }
   state.value = 'loading'
   try {
-    const q = route.query.id ? `id=${encodeURIComponent(String(route.query.id))}` : `slug=${encodeURIComponent(String(route.query.slug || ''))}`
-    const r = await $fetch<{ person: Person & { claimed_by?: string }; layout: { doc: LayoutDoc } | null }>(`${api}/api/person?${q}`)
-    person.value = r.person; cv.value = normalizeCv((r as any).cv ?? (r.person as any).cv); layoutDoc.value = r.layout?.doc || null; state.value = 'ok'
-    showcase.value = normalizeShowcase(r.person, (r as any).area_settings)
+    const query = props.personId ? { id: props.personId } : { slug: props.slug }
+    const r = await $fetch<{ person: Person & { claimed_by?: string; cv?: unknown; mine?: boolean }; cv?: unknown; layout: { doc: LayoutDoc } | null; area_settings?: unknown }>(`${api}/api/person`, { query })
+    if (seq !== request) return
+    if (!r.person?.slug) { state.value = 'missing'; return }
+    person.value = { ...r.person, roles: r.person.roles || [] }
+    cv.value = normalizeCv(r.cv ?? r.person.cv); layoutDoc.value = r.layout?.doc || null; state.value = 'ok'
+    showcase.value = normalizeShowcase(r.person, r.area_settings)
     if (showcase.value.default_area && cv.value.some((g) => g.area === showcase.value.default_area)) cvArea.value = showcase.value.default_area
-    $fetch<{ projects: any[] }>(`${api}/api/projects`, { query: { owner_type: 'person', owner_id: r.person.id } }).then((x) => (myProjects.value = x.projects || [])).catch(() => {})
-  } catch (e: any) { state.value = e?.response?.status === 404 ? 'missing' : 'error' }
+    emit('resolved', r.person.slug)
+    $fetch<{ projects: typeof myProjects.value }>(`${api}/api/projects`, { query: { owner_type: 'person', owner_id: r.person.id } }).then((x) => { if (seq === request) myProjects.value = x.projects || [] }).catch(() => {})
+  } catch (e: any) { if (seq === request) state.value = e?.response?.status === 404 ? 'missing' : 'error' }
 }
 function onEditorSubmit(doc: LayoutDoc) { pendingDoc.value = doc }
 async function publish() {
@@ -140,7 +160,7 @@ async function publish() {
   } finally { publishing.value = false }
 }
 onMounted(async () => {
-  await load()
+  watch(() => [props.slug, props.personId], load, { immediate: true })
   const r = await fetchVulcanMe()
   meState.value = r.kind; if (r.kind === 'me') me.value = r.me
 })
@@ -149,26 +169,34 @@ useHead(() => {
   if (!p) return { title: 'Perfil · Vulcan Observatory' }
   const desc = (bio.value || [p.roles?.join(', '), p.city].filter(Boolean).join(' · ')).slice(0, 200)
   const meta = [{ name: 'description', content: desc }, { property: 'og:title', content: `${p.display_name} · Vulcan Observatory` }, { property: 'og:description', content: desc }, { property: 'og:type', content: 'profile' }]
-  if (photoSrc.value) meta.push({ property: 'og:image', content: photoSrc.value })
+  if (photoSrc.value) {
+    const image = new URL(photoSrc.value, 'https://guardioesdaterra.github.io/Vulcan-Observatory/').href
+    meta.push({ property: 'og:image', content: image }, { name: 'twitter:image', content: image })
+  }
   return { title: `${p.display_name} · Vulcan Observatory`, meta }
 })
 </script>
 
 <style scoped>
-main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) calc(clamp(6rem, 10vw, 7rem) + var(--dock-h, 0px) + 1.5rem); max-width: 900px; margin: 0 auto }
-.ps-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2.5rem }
+main.person-page { width: 100%; min-width: 0; padding: clamp(7rem, 14vw, 10rem) var(--pad) calc(clamp(6rem, 10vw, 7rem) + var(--dock-h, 0px) + 1.5rem); max-width: 1160px; margin: 0 auto }
+.ps-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.3rem }
 .ps-back { display: flex; gap: 1.2rem; flex-wrap: wrap } .ps-back a, .ps-nav a:not(.apb) { min-height: 44px; display: inline-flex; align-items: center }
 .ps-nav a:not(.apb) { color: inherit; text-decoration: none; opacity: .75 } .ps-nav a:hover { opacity: 1 }
-.ps-head { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.2rem, 4vw, 2.4rem); align-items: start; margin-bottom: 2.5rem }
-.ps-photo { width: clamp(120px, 24vw, 220px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--dk-hair); display: block }
+.ps-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3.2rem); align-items: start; padding: clamp(1.35rem, 4.6vw, 3.8rem); margin: 0 0 clamp(2rem, 5vw, 4.2rem); background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--acc) 10%, transparent), transparent 65%), var(--surface); border: 1px solid var(--hair); border-radius: clamp(20px, 3vw, 38px); box-shadow: 0 16px 42px color-mix(in srgb, var(--ink) 7%, transparent) }
+.ps-photo { width: clamp(112px, 19vw, 218px); aspect-ratio: 1; border-radius: clamp(22px, 3vw, 36px); overflow: hidden; background: var(--paper); color: var(--acc-t); display: grid; place-items: center; border: 1px solid var(--hair) }
+.ps-photo .display { font-size: clamp(2.4rem, 6vw, 5.2rem) }
 .ps-photo img { width: 100%; height: 100%; object-fit: cover; display: block }
-.ps-id h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: .95; margin: 0 0 .8rem }
-.ps-meta { display: flex; flex-wrap: wrap; gap: .5rem .9rem; font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; margin: 0 0 1rem }
+.ps-kicker { color: var(--acc-t); margin: .1rem 0 .55rem }
+.ps-id { min-width: 0; overflow-wrap: anywhere }
+.ps-id h1 { font-size: clamp(2.65rem, 8vw, 6.4rem); line-height: .95; margin: 0 0 .9rem }
+.ps-meta { display: flex; flex-wrap: wrap; gap: .45rem; font-size: .72rem; letter-spacing: .055em; margin: 0 0 1.15rem }
+.ps-meta span { border: 1px solid var(--hair); padding: .45rem .62rem; border-radius: 100px; color: var(--mut) }
 .ps-meta .role { color: var(--acc-t) }
 .ps-com { margin: -.4rem 0 1rem } .ps-com-b { color: var(--acc-t); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; letter-spacing: .06em; text-transform: uppercase; font-size: .75rem } .ps-com a.small { margin-inline: .4rem }
 .ps-bio { line-height: 1.6; max-width: 60ch; margin: 0 } .ps-bio.clamp { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden }
 .ps-more { margin-top: .3rem; min-height: 44px; padding: 0 .2rem; background: none; border: 0; color: var(--acc-t); font-size: 0.8125rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
-.ps-links { display: flex; flex-wrap: wrap; gap: 1rem }
+.ps-contact { margin-top: 1rem }
+.ps-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 0 } .ps-links a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .8rem; border: 1px solid var(--hair); border-radius: 99px; text-decoration: none } .ps-links a:hover { border-color: var(--acc-t) }
 .ps-projects { list-style: none; padding: 0; margin: .9rem 0 0; display: grid; gap: .45rem; max-width: 60ch } .ps-projects b { font-weight: 500 } .ps-projects a { margin-left: .5rem } .ps-links a { color: inherit; font-size: 0.8125rem; letter-spacing: .08em; text-transform: uppercase }
 .ps-stage { position: relative; aspect-ratio: 16/9; border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; margin-bottom: 2rem; background: #0b0a09 }
 .ps-src h2 { font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin: 0 0 .6rem }
@@ -180,13 +208,8 @@ main.ps { padding: clamp(7rem, 14vw, 10rem) var(--pad) calc(clamp(6rem, 10vw, 7r
 .ed-body { flex: 1; min-height: 0; overflow: auto }
 .ed-pub { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; padding: .9rem 1.2rem; border-top: 1px solid var(--hair) } .ed-pub p { margin: 0 }
 .ps-inbox { border-top: 1px solid var(--hair); padding-top: 1.4rem; margin-bottom: 2rem }
-.ps-cv { border-top: 1px solid var(--hair); padding-top: 1.6rem; margin-bottom: 2.2rem }
+.ps-cv { scroll-margin-top: 6rem; border-top: 1px solid var(--hair); padding-top: 1.6rem; margin-bottom: 2.2rem }
 .ps-cv-top { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; justify-content: space-between; margin-bottom: 1rem }
-.ps-cv-top h2 { margin: 0; font-size: 0.8125rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7 }
-.ps-cv-f { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem }
-.ps-cv-g { margin-bottom: 1.6rem } .ps-cv-g h3 { font-size: clamp(1.5rem, 4vw, 2rem); margin: 0 0 .5rem; font-weight: 400 }
-.ps-cv-g ul { list-style: none; margin: 0; padding: 0; display: grid } .ps-cv-g li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 1px solid var(--hair) }
-.ps-cv-g li p { margin: .3rem 0 0; line-height: 1.55; max-width: 60ch } .ps-cv-p { font-size: 0.8125rem; letter-spacing: .06em; opacity: .75; padding-top: .2rem }
-.ps-cv-g a { color: var(--acc-t); margin-left: .4rem } .ps-cv-g li a.small { margin: .1rem 0 0; display: block; width: fit-content; padding: .5rem 0 }
-@media (max-width: 640px) { .ps-cv-g li { grid-template-columns: 1fr; gap: .2rem } .ps-head { grid-template-columns: 1fr } }
+.ps-cv-top h2 { margin: 0; font: 400 clamp(1.9rem, 5vw, 3rem)/1 var(--display); letter-spacing: -.015em; text-transform: none } .ps-cv-top .btn { min-height: 44px }
+@media (max-width: 640px) { .ps-head { grid-template-columns: minmax(0, 1fr) } .ps-photo { width: 104px } .ps-nav { gap: .4rem } }
 </style>

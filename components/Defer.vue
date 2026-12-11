@@ -1,15 +1,20 @@
 <script setup lang="ts">
-// On client-side navigations, render below-fold blocks only when they approach the
-// viewport, splitting the route's mount work into smaller tasks. SSR and initial
-// hydration render the slot immediately, so markup, SEO and anchors are unchanged.
+// Keep full server output for SEO and direct anchor links. On in-site navigation,
+// mount far-away blocks near the viewport, with a bounded fallback for find-in-page.
 const el = ref<HTMLElement>()
 const show = ref(!import.meta.client || useNuxtApp().isHydrating)
+let io: IntersectionObserver | undefined
+let timer: ReturnType<typeof setTimeout> | undefined
+function stop() { clearTimeout(timer); io?.disconnect(); io = undefined }
+function reveal() { stop(); show.value = true }
 onMounted(() => {
-  if (show.value || window.location.hash) { show.value = true; return }
-  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { show.value = true; io.disconnect() } }, { rootMargin: '150% 0px' })
-  io.observe(el.value!)
-  setTimeout(() => { show.value = true; io.disconnect() }, 4000)
+  if (show.value) return
+  if (window.location.hash || !el.value || !('IntersectionObserver' in window)) { reveal(); return }
+  io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) reveal() }, { rootMargin: '150% 0px' })
+  io.observe(el.value)
+  timer = setTimeout(reveal, 4000)
 })
+onBeforeUnmount(stop)
 </script>
 
 <template>

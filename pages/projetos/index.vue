@@ -1,6 +1,11 @@
 <template>
   <main>
-    <PageHead num="" :kicker="t('Projetos')" :title="t('Projetos')" :lede="t('Iniciativas de pessoas e lugares do planalto, com ficha, cronograma e formas de contribuir. Só entra o que tem fonte.')" />
+    <PageHead num="" :kicker="t('Projetos')" :title="t('Projetos')" :lede="t('Iniciativas de pessoas e lugares do planalto, com ficha, cronograma e formas de contribuir. Só entra o que tem fonte.')">
+      <div class="pjs-intake">
+        <NuxtLink class="btn lava" to="/projetos/enviar">{{ pt ? 'Enviar um projeto' : 'Submit a project' }}</NuxtLink>
+        <small>{{ pt ? 'Sem cadastro. Publicação só após revisão.' : 'No account needed. Published only after review.' }}</small>
+      </div>
+    </PageHead>
     <VoSlider :items="slides" :label="t('Projetos')" />
     <div class="pjs-body">
       <div class="filters" role="search">
@@ -9,7 +14,7 @@
         <select v-model="owner" :aria-label="t('Tipo de responsável')"><option value="">{{ t('Pessoas e lugares') }}</option><option value="person">{{ t('Pessoas') }}</option><option value="place">{{ t('Lugares') }}</option></select>
         <button v-if="area || city || owner" type="button" class="btn-clear mono" @click="area = ''; city = ''; owner = ''">{{ t('Limpar filtros') }}</button>
       </div>
-      <p class="mono mut pjs-count" role="status" aria-live="polite">{{ state === 'ok' ? `${shown.length} ${t('projetos')}` : '' }}</p>
+      <p class="mono mut pjs-count" role="status" aria-live="polite">{{ state === 'ok' ? `${shown.length} ${shown.length === 1 ? (pt ? 'projeto' : 'project') : t('projetos')}` : '' }}</p>
       <p v-if="state === 'error'" class="mono mut" role="status">{{ t('Dado indisponível no momento. Tente recarregar a página.') }}</p>
       <ul v-else-if="state === 'loading'" class="pjs-list" aria-busy="true"><li v-for="n in 4" :key="n" class="pjs-card pjs-sk" aria-hidden="true" /></ul>
       <p v-else-if="!shown.length" class="mono mut">{{ t('Nenhum projeto com esses filtros.') }}</p>
@@ -28,11 +33,11 @@
 
 <script setup lang="ts">
 type P = { id: string; slug: string; title: string; summary?: string | null; owner_type: string; areas?: string[] | null; city?: string | null }
-const { t } = useLocale()
-const img = useImg()
+const { t, locale } = useLocale()
+const pt = computed(() => locale.value === 'pt')
 const api = useApiBase()
 const state = ref<'loading' | 'ok' | 'error'>('loading')
-const all = ref<P[]>([])
+const all = shallowRef<P[]>([])
 const area = ref(''), city = ref(''), owner = ref('')
 const areas = computed(() => [...new Set(all.value.flatMap((p) => p.areas || []))].sort((a, b) => a.localeCompare(b, 'pt')))
 const cities = computed(() => [...new Set(all.value.map((p) => p.city).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, 'pt')))
@@ -43,7 +48,9 @@ useHead(() => ({ title: `${t('Projetos')} · Vulcan Observatory`, meta: [{ name:
 </script>
 
 <style scoped>
-.pjs-cr { height:15rem; margin:0 0 1.5rem }
+.pjs-intake { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; margin-top: 1.5rem }
+.pjs-intake .btn { min-height: 44px; margin: 0 }
+.pjs-intake small { font-size: .9rem }
 .pjs-body { padding-bottom: calc(7rem + var(--dock-h, 0px)) }
 .filters { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1rem }
 .filters select { min-height: 44px; border: 1px solid var(--hair); border-radius: 99px; background: var(--surface); color: var(--ink); padding: 0 1.1rem; font: inherit; font-size: 0.875rem; flex: 1 1 11rem; min-width: 0 }

@@ -2,7 +2,7 @@
   <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact, tight, 'ls-glass': lightGlass }" ref="hdr">
     <div class="vh-bar">
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
-        <svg class="vh-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20.5h14" /><path d="M7 20.5 10.2 7.8" /><path d="M17 20.5 13.8 7.8" /><path d="M10.2 7.8c.8.7 2.8.7 3.6 0" /><ellipse class="lava" cx="12" cy="8.15" rx="1.05" ry="0.42" /><path stroke-width="0.9" d="M12 5.9c-.6-1.1-.3-2.4.3-3.2" /></svg>
+        <span class="vh-v" :style="wolfMark" aria-hidden="true" />
         <span class="vh-wm">{{ t('Observatório do Vulcão') }}</span>
       </NuxtLink>
       <nav id="site-nav" class="vh-nav" :aria-label="t('Principal')">
@@ -114,15 +114,26 @@ const fit = async () => {
   visCount.value = 0
   fitting = false
 }
+let fitRaf = 0, mounted = false
+const scheduleFit = () => {
+  if (mounted && !fitRaf) fitRaf = requestAnimationFrame(() => { fitRaf = 0; void fit() })
+}
 onMounted(() => {
-  fit()
-  const ro = new ResizeObserver(fit); ro.observe(document.documentElement)
-  const mo = new MutationObserver(fit); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] })
-  document.fonts?.ready.then(fit)
-  const stop = watch(loc0, () => nextTick(fit))
+  mounted = true
+  void fit()
+  const root = document.documentElement
+  const ro = new ResizeObserver(scheduleFit); ro.observe(root)
+  const signature = () => `${root.style.getPropertyValue('--fs')}|${root.classList.contains('dark')}`
+  let fitStyle = signature()
+  const mo = new MutationObserver(() => {
+    const now = signature()
+    if (now !== fitStyle) { fitStyle = now; scheduleFit() }
+  }); mo.observe(root, { attributes: true, attributeFilter: ['style', 'class'] })
+  document.fonts?.ready.then(scheduleFit)
+  const stop = watch(loc0, scheduleFit)
   const onDoc = (e: PointerEvent) => { if (maisOpen.value && maisBox.value && !maisBox.value.contains(e.target as Node)) maisOpen.value = false }
   addEventListener('pointerdown', onDoc)
-  onBeforeUnmount(() => { ro.disconnect(); mo.disconnect(); stop(); removeEventListener('pointerdown', onDoc) })
+  onBeforeUnmount(() => { mounted = false; cancelAnimationFrame(fitRaf); ro.disconnect(); mo.disconnect(); stop(); removeEventListener('pointerdown', onDoc) })
 })
 const route = useRoute()
 const me = ref<{ email: string; name: string } | null>(null)
@@ -130,9 +141,9 @@ const firstName = computed(() => { const n = (me.value?.name || '').trim(); retu
 const onHero = computed(() => route.path.replace(/\/+$/, '') === '' && !solid.value)
 onMounted(() => {
   const root = document.documentElement
-  let last = scrollY, tick = false
+  let last = scrollY, tick = 0
   const f = () => {
-    tick = false
+    tick = 0
     const y = scrollY
     solid.value = y > 40
     if (open.value || y < 120) hidden.value = false
@@ -140,23 +151,24 @@ onMounted(() => {
     else if (y < last - 8) hidden.value = false
     if (Math.abs(y - last) > 8) last = y
   }
-  const onScroll = () => { if (!tick) { tick = true; requestAnimationFrame(f) } }
+  const onScroll = () => { if (!tick) tick = requestAnimationFrame(f) }
   const mv = (e: PointerEvent) => root.classList.toggle('cur-foot', !!(e.target as Element | null)?.closest?.('footer.foot'))
   const onFocus = () => { hidden.value = false }
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (open.value) open.value = false; if (maisOpen.value) maisOpen.value = false } }
   f(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('pointermove', mv, { passive: true }); addEventListener('keydown', onKey)
-  document.querySelector('.vh')?.addEventListener('focusin', onFocus)
-  onBeforeUnmount(() => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', mv); removeEventListener('keydown', onKey); root.classList.remove('cur-foot', 'menu-open') })
+  const header = hdr.value; header?.addEventListener('focusin', onFocus)
+  onBeforeUnmount(() => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', mv); removeEventListener('keydown', onKey); header?.removeEventListener('focusin', onFocus); cancelAnimationFrame(tick); root.classList.remove('cur-foot', 'menu-open', 'hdr-hide') })
 })
 watch(hidden, (v) => { if (import.meta.client) document.documentElement.classList.toggle('hdr-hide', v) })
 watch(open, (v) => { if (import.meta.client) document.documentElement.classList.toggle('menu-open', v); if (v) hidden.value = false })
 const onNav = (e: Event) => { if ((e.target as HTMLElement).closest('a')) open.value = false }
 watch(() => route.fullPath, () => { open.value = false; maisOpen.value = false })
 const { choice, isDark } = useTheme()
+const wolfMark = { maskImage: `url(${useRuntimeConfig().app.baseURL}icons/wolf.svg)`, WebkitMaskImage: `url(${useRuntimeConfig().app.baseURL}icons/wolf.svg)` }
 const { t, locale, setLocale } = useLocale()
 const { requestOpen } = useCommandSearch()
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
-onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { me.value = r.me; await nextTick(); fit() } })
+onMounted(async () => { const r = await fetchVulcanMe(); if (mounted && r.kind === 'me') { me.value = r.me; scheduleFit() } })
 </script>
 
 <style>
@@ -174,7 +186,7 @@ html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
 .vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
 .vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .vh-logo { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; white-space:nowrap; font:600 13px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase }
-.vh-v { flex:none; display:block; transition:transform .3s } .vh-v .lava { fill:var(--acc); stroke:none } .vh-logo:hover .vh-v { transform:translateY(-2px) }
+.vh-v { flex:none; display:block; width:26px; height:26px; background:#ff723b; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; transition:transform .3s } .vh-logo:hover .vh-v { transform:translateY(-2px) }
 .vh-nav { display:flex; justify-content:center; gap:.2rem; min-width:0 }
 .vh-nav a { position:relative; display:inline-flex; align-items:center; min-height:36px; padding:0 .95rem; border-radius:99px; white-space:nowrap; font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; opacity:.86; transition:background .25s, color .25s, opacity .25s }
 .vh-nav a:hover { opacity:1; background:color-mix(in srgb, currentColor 11%, transparent) }

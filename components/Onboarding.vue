@@ -67,12 +67,12 @@
             <button type="button" role="radio" class="onb-mode" :aria-checked="dock === 'dock'" @click="dock = 'dock'">
               <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="2" width="116" height="66" fill="none" stroke="currentColor" stroke-width="2"/><rect x="18" y="52" width="84" height="12" rx="6" fill="currentColor"/></svg>
               <b>Dock</b>
-              <span>{{ L('Barra na base da tela, com Início, Mapa, Explorar, Fontes e Sobre. Some ao rolar para baixo e volta ao rolar para cima, no celular e no computador. Segure um ícone para ver as seções.', 'A bar at the bottom of the screen with Home, Map, Explore, Sources and About. It hides when you scroll down and returns when you scroll up, on phone and desktop. Hold an icon to see its sections.') }}</span>
+              <span>{{ L('Barra na base da tela, com Início, Mapa, Explorar, Fontes e Sobre. Some ao rolar para baixo e volta ao rolar para cima, no celular e no computador. Passe o mouse ou segure um ícone para ver as seções.', 'A bar at the bottom of the screen with Home, Map, Explore, Sources and About. It hides when you scroll down and returns when you scroll up, on phone and desktop. Hover with the mouse or hold an icon to see its sections.') }}</span>
             </button>
             <button type="button" role="radio" class="onb-mode" :aria-checked="dock === 'vulcao'" @click="dock = 'vulcao'">
-              <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="2" width="116" height="66" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="8" width="100" height="9" rx="4.5" fill="currentColor"/><path d="M80 62 92 40 104 62Z" fill="currentColor"/></svg>
+              <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="2" width="116" height="66" fill="none" stroke="currentColor" stroke-width="2"/><path d="M38 62 60 22 82 62Z" fill="currentColor"/><path d="M55 30 60 20 65 30Z" fill="#ff4b1f"/></svg>
               <b>{{ L('Vulcão', 'Volcano') }}</b>
-              <span>{{ L('Menu no topo e botão de seções com o nome da parte da página em que você está. No celular a base da tela fica livre.', 'A menu at the top and a sections button showing the part of the page you are on. On phones the bottom of the screen stays free.') }}</span>
+              <span>{{ L('Um vulcão 8-bit na base da tela. Segure e arraste para escolher a trilha — Explorar, Cidades e ação ou Notícias e sobre — e solte para abrir. Funciona com toque, mouse e teclado.', 'An 8-bit volcano at the bottom of the screen. Hold and drag to pick a trail — Explore, Cities and action or News and about — and release to open. Works with touch, mouse and keyboard.') }}</span>
             </button>
           </div>
           <p class="onb-p onb-note">{{ L('Dá para mudar depois em Ver a apresentação, no rodapé.', 'You can change it later under Watch the introduction, in the footer.') }}</p>
@@ -164,14 +164,14 @@ onMounted(() => {
 </script>
 
 <style>
-.onb-bd { position:fixed; inset:0; z-index:300; display:grid; place-items:center; padding:16px; background:color-mix(in srgb, #0e0b09 72%, transparent); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px) }
-.onb { width:min(760px,100%); max-height:calc(100dvh - 32px); overflow:auto; display:flex; flex-direction:column; gap:1.2rem; padding:clamp(18px,3.4vw,40px); background:var(--paper,#f4efe6); color:var(--ink,#16120d); border:2px solid var(--ink,#16120d); box-shadow:12px 12px 0 var(--acc,#ff4b1f); outline:none }
-html.dark .onb { background:#171413; color:#f3ece4; border-color:#f3ece4; box-shadow:12px 12px 0 #c4300f }
+.onb-bd { position:fixed; inset:0; z-index:300; display:grid; place-items:center; padding:16px; background:rgba(5,4,4,.58); -webkit-backdrop-filter:blur(14px) saturate(1.25); backdrop-filter:blur(14px) saturate(1.25) }
+.onb { position:relative; width:min(760px,100%); max-height:calc(100dvh - 32px); overflow:auto; display:flex; flex-direction:column; gap:1.2rem; padding:clamp(18px,3.4vw,40px); background:linear-gradient(180deg, rgba(22,17,16,.68), rgba(11,9,9,.8)); -webkit-backdrop-filter:blur(22px) saturate(1.4); backdrop-filter:blur(22px) saturate(1.4); color:#f3ece4; border:1px solid rgba(255,255,255,.14); border-radius:26px; box-shadow:0 30px 90px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.09); outline:none }
+.onb::before { content:''; position:absolute; inset:0; z-index:0; border-radius:inherit; pointer-events:none; opacity:.16; mix-blend-mode:overlay; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>") }
 .onb-top { display:flex; align-items:center; gap:.9rem; font-size:.72rem; letter-spacing:.12em }
 .onb-bar { flex:1; height:4px; background:color-mix(in srgb, currentColor 18%, transparent); display:block } .onb-bar b { display:block; height:100%; background:var(--acc,#ff4b1f); transform-origin:0 50%; transition:transform .3s }
 .onb-x { all:unset; cursor:pointer; text-transform:uppercase; letter-spacing:.12em; min-height:44px; display:inline-flex; align-items:center; padding:0 .4rem; text-decoration:underline }
 .onb-s { display:flex; flex-direction:column; gap:.9rem; min-height:300px }
-.onb-k { margin:0; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-t,#b83a10) }
+.onb-k { margin:0; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#ff7a4d }
 .onb-h { margin:0; font-size:clamp(2rem,6.4vw,3.8rem); line-height:.98; letter-spacing:-.02em }
 .onb-p { margin:0; font-size:1.02rem; line-height:1.5; max-width:56ch } .onb-note { font-size:.9rem; opacity:.8 }
 .onb-nums { list-style:none; margin:.4rem 0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:12px }
@@ -180,17 +180,17 @@ html.dark .onb { background:#171413; color:#f3ece4; border-color:#f3ece4; box-sh
 .onb-lbl { margin:.4rem 0 0; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; opacity:.75 }
 .onb-link { text-decoration:underline; font-weight:700 }
 .onb-chips { display:flex; flex-wrap:wrap; gap:8px }
-.onb-chip { all:unset; box-sizing:border-box; cursor:pointer; min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:2px solid currentColor; font:600 .85rem/1 var(--sans) }
+.onb-chip { all:unset; box-sizing:border-box; cursor:pointer; min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid rgba(255,255,255,.3); border-radius:99px; font:600 .85rem/1 var(--sans); transition:border-color .25s, background .25s } .onb-chip:hover { border-color:rgba(255,255,255,.6) }
 .onb-chip[aria-pressed=true] { background:var(--acc,#ff4b1f); border-color:var(--acc,#ff4b1f); color:#fff }
 .onb-chip:focus-visible, .onb-b:focus-visible, .onb-mode:focus-visible, .onb-x:focus-visible { outline:3px solid var(--acc,#ff4b1f); outline-offset:2px }
 .onb-modes { display:grid; grid-template-columns:1fr 1fr; gap:14px }
-.onb-mode { all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; gap:.5rem; padding:14px; border:2px solid currentColor }
+.onb-mode { all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; gap:.5rem; padding:14px; border:1px solid rgba(255,255,255,.22); border-radius:18px; background:rgba(255,255,255,.04); transition:border-color .25s, box-shadow .25s }
 .onb-mode svg { width:100%; height:auto; max-height:90px } .onb-mode b { font-size:1.15rem } .onb-mode span { font-size:.86rem; line-height:1.4; opacity:.85 }
-.onb-mode[aria-checked=true] { border-color:var(--acc,#ff4b1f); box-shadow:6px 6px 0 var(--acc,#ff4b1f); color:var(--acc-t,#b83a10) } html.dark .onb-mode[aria-checked=true] { color:#ffb199 }
-.onb > * { flex:none }
-.onb-nav { display:flex; align-items:center; gap:.6rem; position:sticky; bottom:-1px; z-index:2; padding:.7rem 0 .2rem; background:var(--paper,#f4efe6) } html.dark .onb-nav { background:#171413 } .onb-sp { flex:1 }
+.onb-mode[aria-checked=true] { border-color:var(--acc,#ff4b1f); box-shadow:0 0 0 1px var(--acc,#ff4b1f), 0 14px 34px rgba(255,75,31,.22); color:#ffb199 }
+.onb > * { flex:none; position:relative; z-index:1 }
+.onb-nav { display:flex; align-items:center; gap:.6rem; position:sticky; bottom:-1px; z-index:2; margin-top:.4rem; padding:.7rem 0 .2rem; background:linear-gradient(180deg, rgba(11,9,9,0), rgba(11,9,9,.98) 45%); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) } .onb-sp { flex:1 }
 .onb-b { all:unset; box-sizing:border-box; cursor:pointer; min-height:48px; display:inline-flex; align-items:center; padding:0 1.5rem; background:var(--acc,#ff4b1f); color:#fff; font:700 .85rem/1 var(--sans); letter-spacing:.1em; text-transform:uppercase }
-.onb-b.ghost { background:none; color:inherit; border:2px solid currentColor } .onb-b[disabled] { opacity:.45; cursor:not-allowed }
+.onb-b.ghost { background:none; color:inherit; border:1px solid rgba(255,255,255,.35); border-radius:99px } .onb-b { border-radius:99px } .onb-b[disabled] { opacity:.45; cursor:not-allowed }
 @media (max-width:640px) { .onb-modes, .onb-nums { grid-template-columns:1fr } .onb-s { min-height:0 } }
 @media (prefers-reduced-motion:reduce) { .onb-bar b { transition:none } }
 </style>

@@ -22,9 +22,9 @@
       <article v-for="e in visible" :key="e.id" class="card velvet">
         <img v-if="e.cover" :src="e.cover" :alt="t('Foto de') + ' ' + e.name" class="card-cover" loading="lazy" @error="hideImg" />
         <div class="card-badges"><span class="badge ok">{{ t(TYPE_LABEL[e.type] ?? e.type) }}</span> <span class="badge">{{ cityLabel(e.city) }}</span></div>
-        <h3><NuxtLink v-if="isPlaceId(e.id)" class="dir-page" :to="{ path: '/lugar', query: { id: e.id } }">{{ e.name }}</NuxtLink><template v-else>{{ e.name }}</template></h3>
+        <h3><NuxtLink v-if="isPlaceId(e.id)" class="dir-page" :to="placeProfileLink(e.id)">{{ e.name }}</NuxtLink><template v-else>{{ e.name }}</template></h3>
         <p v-if="e.description" class="dir-desc">{{ e.description }}</p>
-        <NuxtLink v-if="isPlaceId(e.id)" class="dir-open" :to="{ path: '/lugar', query: { id: e.id } }">{{ t('Ver página completa') }}</NuxtLink>
+        <NuxtLink v-if="isPlaceId(e.id)" class="dir-open" :to="placeProfileLink(e.id)">{{ t('Ver página completa') }}</NuxtLink>
         <ContributeBtn :city="e.city" :kind="e.type === 'noticia' ? 'noticia' : 'agente_cultural'" :note="e.name" :text="t('Sugerir correção')" sm />
         <a v-if="e.url" :href="e.url" target="_blank" rel="noopener" class="dir-open">{{ t('Abrir a matéria') }}</a>
         <p class="muted" style="font-size:.85rem">{{ t('Fonte') }}: <a :href="e.source.url" target="_blank" rel="noopener">{{ e.source.name }}</a><span v-if="e.source.license"> · {{ e.source.license }}</span> · {{ t('coletado em') }} {{ e.source.collected_at.slice(0, 10) }}</p>
@@ -36,6 +36,7 @@
 </template>
 
 <script setup lang="ts">
+import { placeProfileLink } from '~/composables/culturalAgentRoutes'
 const route = useRoute()
 const { t } = useLocale()
 const entities = await useEntities()
@@ -45,11 +46,13 @@ const city = ref('')
 const type = ref('')
 // Query string is only known in the browser (static build), so read it after mount.
 onMounted(() => { city.value = String(route.query.cidade ?? ''); type.value = String(route.query.tipo ?? '') })
-watch(() => route.query, (q) => { city.value = String(q.cidade ?? ''); type.value = String(q.tipo ?? '') })
+watch([() => route.query.cidade, () => route.query.tipo], ([c, k]) => { city.value = String(c ?? ''); type.value = String(k ?? '') })
 const limit = ref(6)
+const searchNames = computed(() => entities.value.entities.map((e) => e.name.toLowerCase()))
 const filtered = computed(() => {
-  const s = qRaw.value.trim().toLowerCase()
-  return entities.value.entities.filter((e) => (!city.value || e.city === city.value) && (!type.value || e.type === type.value) && (!s || e.name.toLowerCase().includes(s)))
+  const s = qRaw.value.trim().toLowerCase(), c = city.value, kind = type.value
+  const names = s ? searchNames.value : undefined
+  return entities.value.entities.filter((e, i) => (!c || e.city === c) && (!kind || e.type === kind) && (!names || names[i]!.includes(s)))
 })
 const isPlaceId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)
 const visible = computed(() => filtered.value.slice(0, limit.value))

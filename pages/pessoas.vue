@@ -17,7 +17,7 @@
       <p v-else-if="!shown.length" class="mono mut">{{ t('Nenhum perfil com esses filtros.') }}</p>
       <ul v-else class="pp-grid">
         <li v-for="p in shown" :key="p.id">
-          <NuxtLink class="pp-card" :to="{ path: '/pessoa', query: { slug: p.slug } }">
+          <NuxtLink class="pp-card" :to="personPath(p.slug)">
             <span class="pp-ph" :class="{ no: !photo(p) }"><img v-if="photo(p)" :src="photo(p)" :alt="''" loading="lazy" decoding="async" width="96" height="96" /><b v-else aria-hidden="true">{{ initial(p) }}</b></span>
             <span class="pp-tx">
               <b class="display pp-n">{{ p.display_name }}</b>

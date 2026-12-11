@@ -152,7 +152,7 @@
         <h2 id="mp-h-cultura" class="display mp-h">{{ t('Artistas, espaços culturais e pontos') }}</h2>
         <p class="mp-lede">{{ cultureRows.length }} {{ t('lugares no banco do Vulcan para esta cidade') }} ({{ cultureSummary }}). {{ t('O Observatório é um agregador: reúne dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap. Cada item mostra a fonte e a data. Não são verificados um a um.') }}</p>
         <VoGlassList v-if="cultureRows.length" :n="5">
-          <li v-for="p in cultureRows" :key="p.key" class="mp-cul"><img v-if="p.cover" :src="mediaUrl(p.cover) || ''" :alt="''" :title="p.cover_credit || undefined" class="mp-av" loading="lazy" decoding="async" width="40" height="40" @error="hideImg" /><div class="mp-cul-b"><NuxtLink v-if="p.page" :to="{ path: '/lugar', query: { id: p.key } }">{{ p.name }}</NuxtLink><a v-else-if="p.url" :href="p.url" target="_blank" rel="noopener">{{ p.name }}</a><span v-else>{{ p.name }}</span><NuxtLink v-if="p.comitiva" to="/evento-12-dez" class="mp-com mono">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><span class="mono mut">{{ t(KIND[p.kind] ?? p.kind) }}<template v-if="p.source"> · {{ p.source }}</template><template v-if="p.license"> · {{ p.license }}</template></span></div></li>
+          <li v-for="p in cultureRows" :key="p.key" class="mp-cul"><img v-if="p.cover" :src="mediaUrl(p.cover) || ''" :alt="''" :title="p.cover_credit || undefined" class="mp-av" loading="lazy" decoding="async" width="40" height="40" @error="hideImg" /><div class="mp-cul-b"><NuxtLink v-if="p.page" :to="placeProfileLink(p.key)">{{ p.name }}</NuxtLink><a v-else-if="p.url" :href="p.url" target="_blank" rel="noopener">{{ p.name }}</a><span v-else>{{ p.name }}</span><NuxtLink v-if="p.comitiva" to="/evento-12-dez" class="mp-com mono">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><span class="mono mut">{{ t(KIND[p.kind] ?? p.kind) }}<template v-if="p.source"> · {{ p.source }}</template><template v-if="p.license"> · {{ p.license }}</template></span></div></li>
         </VoGlassList>
         <p v-else class="mut" role="status">{{ t('Nenhum agente ou espaço cultural cadastrado ainda. Ajude a cadastrar.') }}</p>
         <p class="mono mp-src">{{ t('Fonte') }}: {{ t('banco de lugares do Vulcan') }} · {{ t('coletado em') }} {{ d(B.culture?.fetched_at) }}</p>
@@ -331,6 +331,7 @@
 </template>
 
 <script setup lang="ts">
+import { placeProfileLink } from '~/composables/culturalAgentRoutes'
 const navEl = ref<HTMLElement | null>(null), stuck = ref(false), active = ref('')
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const centerChip = (id: string) => {
@@ -348,15 +349,17 @@ function spy() {
   }, { rootMargin: '-140px 0px -55% 0px' })
   for (const sec of sections.value) { const el = document.getElementById(sec.id); if (el) io.observe(el) }
 }
-const onScroll = () => {
+const updateScroll = () => {
   const r = navEl.value?.getBoundingClientRect(); stuck.value = !!r && r.top <= 73 && r.bottom > 0
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) {
-    const last = [...sections].reverse().find((x) => document.getElementById(x.id))
+    const last = sections.value.slice().reverse().find((x) => document.getElementById(x.id))
     if (last) active.value = last.id
   }
 }
-onMounted(() => { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); spy() })
-onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); io?.disconnect() })
+let scrollFrame = 0
+const onScroll = () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; updateScroll() }) }
+onMounted(() => { window.addEventListener('scroll', onScroll, { passive: true }); updateScroll(); spy() })
+onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(scrollFrame); io?.disconnect() })
 import { MUN_SLUGS } from '~/content/municipios'
 const route = useRoute()
 const { t, locale } = useLocale()

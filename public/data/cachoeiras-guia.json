@@ -1,0 +1,289 @@
+{
+ "source": "public/data/municipios/*.json (blocos falls das páginas de cidade)",
+ "cities": [
+  {
+   "slug": "aguas-da-prata",
+   "city": "Águas da Prata",
+   "falls": [
+    {
+     "name": "Cachoeira Cascatinha",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Cascatinha&query_place_id=ChIJK08jTdDIyZQRt3k9xaaZbBo",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira da Gaia",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Gaia&query_place_id=ChIJj9k0zmzPyZQR2yCG7ivKCUk",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira das Três Batalhas",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+das+Tr%C3%AAs+Batalhas&query_place_id=ChIJGcdVwbvRyZQReOqDaIuquog",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira do Bugio",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Bugio&query_place_id=ChIJEwZpnt_HyZQRiJAPyttHPoE",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira do Coqueiro Torto",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Coqueiro+Torto&query_place_id=ChIJv7Pt7izGyZQRnSvDxlHkHFQ",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira do Serrote",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Serrote&query_place_id=ChIJD6R1SwDFyZQR7LvRlMRpTCQ",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira do Túnel",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+T%C3%BAnel&query_place_id=ChIJoSWNvHXPyZQR16Ud9RxJvsM",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira Pé Vermelho",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+P%C3%A9+Vermelho&query_place_id=ChIJh-XvLczJyZQR5thLeH3YQvQ",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira Queda Livre",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Queda+Livre&query_place_id=ChIJ5YgA0_TPyZQRt8UhK6swKfU",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira Sete Quedas",
+     "url": "https://www.google.com/maps/search/?api=1&query=-21.9174602%2C-46.6803637",
+     "src": "OpenStreetMap",
+     "lat": -21.9174602,
+     "lon": -46.6803637
+    }
+   ]
+  },
+  {
+   "slug": "andradas",
+   "city": "Andradas",
+   "falls": [
+    {
+     "name": "Cachoeira da Aldeia",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Aldeia&query_place_id=ChIJcWZhnka9yZQRSXbvqn86R7E",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira da Barra",
+     "url": "https://www.google.com/maps/search/?api=1&query=-22.1788232%2C-46.4845932",
+     "src": "OpenStreetMap",
+     "lat": -22.1788232,
+     "lon": -46.4845932
+    },
+    {
+     "name": "Cachoeira da Caixa d' Água",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Caixa+d%27+%C3%81gua&query_place_id=ChIJO5BPMQ29yZQRT6UGd06qtQM",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira da Prainha",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Prainha&query_place_id=ChIJr8FkCmK7yZQRPLlU-Sp_JQg",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira do Canion",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Canion&query_place_id=ChIJR7oSWwC_yZQRyTDxFvgSmSc",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira dos Macacos",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+dos+Macacos&query_place_id=ChIJseQmEUi9yZQRixnOqmFJRxQ",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira Toca das Andorinhas",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Toca+das+Andorinhas&query_place_id=ChIJQTUntqO-yZQRKirnUZMZjso",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira Três Quedas",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Tr%C3%AAs+Quedas&query_place_id=ChIJpRaGb0y_yZQRgKrisOxKceE",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "slug": "caldas",
+   "city": "Caldas",
+   "falls": [
+    {
+     "name": "Cachoeira Antônio Monteiro",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Ant%C3%B4nio+Monteiro&query_place_id=ChIJgZUN7wuTyZQRaip0m3DUDRQ",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira Baciao",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Baciao&query_place_id=ChIJD1PWAUmTyZQRcI7bzTosFBo",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira dos Duendes",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Dos+Duendes+-+Caldas+MG&query_place_id=ChIJm-z8zCaSyZQRCSSVuK6Cv98",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira dos Peregrinos",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+dos+Peregrinos&query_place_id=ChIJgW4-cgDzyZQRE87bB46sEVI",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira proibida",
+     "url": "https://www.google.com/maps/search/?api=1&query=cachoeira+proibida&query_place_id=ChIJuZyLFQCTyZQRlvj_lyK52wQ",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "slug": "ibitiura-de-minas",
+   "city": "Ibitiúra de Minas",
+   "falls": [
+    {
+     "name": "Cachoeira das andorinhas",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+das+andorinhas&query_place_id=ChIJgx9wBgCRyZQRiWncTcu7-g0",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira do paredão",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+pared%C3%A3o&query_place_id=ChIJOwFgjBKRyZQRL3EhZBbmhhc",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "slug": "pocos-de-caldas",
+   "city": "Poços de Caldas",
+   "falls": [
+    {
+     "name": "Cachoeira da Andorinha",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+da+Andorinha&query_place_id=ChIJ802AehfZyZQR6aqLxv4xhf4",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira da Cascata das Antas",
+     "url": "https://www.google.com/maps/search/?api=1&query=-21.7655096%2C-46.6067079",
+     "src": "OpenStreetMap",
+     "dt": "2026-12-09",
+     "vf": "Street View",
+     "lat": -21.7655096,
+     "lon": -46.6067079
+    },
+    {
+     "name": "Cachoeira do Campo da Mogiana",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Campo+da+Mogiana&query_place_id=ChIJfUIvairdyZQRxYg8traoVMQ",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira do Canão",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Can%C3%A3o&query_place_id=ChIJzY9VmxXpyZQRYGMv_yJs7Yk",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "cachoeira do conjunto",
+     "url": "https://www.google.com/maps/search/?api=1&query=-21.8896939%2C-46.5470283",
+     "src": "OpenStreetMap",
+     "lat": -21.8896939,
+     "lon": -46.5470283
+    },
+    {
+     "name": "Cachoeira do Véu da Noiva",
+     "url": "https://www.google.com/maps/search/?api=1&query=-21.7759748%2C-46.6122353",
+     "src": "OpenStreetMap",
+     "lat": -21.7759748,
+     "lon": -46.6122353
+    },
+    {
+     "name": "Cachoeira Rio Lambari",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Rio+Lambari&query_place_id=ChIJmfmKEADdyZQRntRI4EF2uP8",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira Sete Quedas",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+Sete+Quedas&query_place_id=ChIJxw43vzLByZQRDv0gzYVMLZ8",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cascata da Luz",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cascata+da+Luz&query_place_id=ChIJl2uq_4rbyZQRJFgc5qcf0Rc",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Complexo Turistico da Cascata das Antas",
+     "url": "https://www.google.com/maps/search/?api=1&query=-21.7646575%2C-46.6058179",
+     "src": "OpenStreetMap",
+     "lat": -21.7646575,
+     "lon": -46.6058179
+    },
+    {
+     "name": "Quedas d'Água",
+     "url": "https://www.google.com/maps/search/?api=1&query=-21.7636189%2C-46.6041962",
+     "src": "OpenStreetMap",
+     "dt": "2026-12-09",
+     "vf": "Street View",
+     "lat": -21.7636189,
+     "lon": -46.6041962
+    },
+    {
+     "name": "Véu das Noivas",
+     "url": "https://www.google.com/maps/search/?api=1&query=-21.7759318%2C-46.612358",
+     "src": "OpenStreetMap",
+     "lat": -21.7759318,
+     "lon": -46.612358
+    }
+   ]
+  },
+  {
+   "slug": "sao-joao-da-boa-vista",
+   "city": "São João da Boa Vista",
+   "falls": [
+    {
+     "name": "Cachoeira do Funíl",
+     "url": "https://www.google.com/maps/search/?api=1&query=Cachoeira+do+Fun%C3%ADl&query_place_id=ChIJIRbgCQC3yZQRB2grkV-Y_xw",
+     "src": "Google Maps",
+     "dt": "2026-12-08"
+    },
+    {
+     "name": "Cachoeira do Mirante",
+     "url": "https://www.google.com/maps/search/?api=1&query=-21.8870245%2C-46.765953",
+     "src": "OpenStreetMap",
+     "lat": -21.8870245,
+     "lon": -46.765953
+    }
+   ]
+  }
+ ],
+ "count": 39
+}

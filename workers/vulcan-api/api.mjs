@@ -1,3 +1,4 @@
+import { projectMediaUpload, projectMediaPublic, projectMediaAdmin, projectMediaProcessor } from './project-media.mjs';
 import { handleMunicipios } from './municipios.mjs';
 import { heroImages } from './hero-images.mjs';
 import { onboardingPublic, onboardingAdmin } from './onboarding.mjs';
@@ -39,7 +40,7 @@ function corsHeaders(req, env) {
   const allowed = (env.ALLOWED_ORIGIN || '').split(',').map((s) => s.trim()).filter(Boolean);
   const same = origin === new URL(req.url).origin;
   if (!same && !allowed.includes(origin)) return {};
-  return { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type, authorization, x-requested-with', 'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS', 'access-control-max-age': '86400', vary: 'Origin' };
+  return { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true', 'access-control-allow-headers': 'content-type, authorization, x-requested-with, range', 'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS', 'access-control-max-age': '86400', vary: 'Origin' };
 }
 
 // ---- Google ID token verification (RS256 against Google's JWKS) ----
@@ -134,9 +135,21 @@ async function rateLimited(req, env, bucket, max, windowSec = 60) {
 
 async function readJson(req, limit = 8192) {
   if (!(req.headers.get('content-type') || '').toLowerCase().startsWith('application/json')) return undefined;
-  const t = await req.text();
-  if (t.length > limit) return undefined;
-  try { return JSON.parse(t); } catch { return undefined; }
+  if (!req.body || Number(req.headers.get('content-length')) > limit) return undefined;
+  const reader = req.body.getReader();
+  const decoder = new TextDecoder('utf-8', { fatal: true });
+  let t = '', bytes = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.length;
+      if (bytes > limit) { await reader.cancel(); return undefined; }
+      t += decoder.decode(value, { stream: true });
+    }
+    return JSON.parse(t + decoder.decode());
+  } catch { return undefined; }
+  finally { reader.releaseLock(); }
 }
 const clean = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '');
 
@@ -162,7 +175,12 @@ async function route(req, env) {
   const mutating = m === 'POST' || m === 'DELETE' || m === 'PATCH' || m === 'PUT';
   if (path === '/api/ingest/municipios' || path.startsWith('/api/municipios')) { const r = await handleMunicipios(req, env, url, path); if (r) return r; }
   if (path === '/api/me/unsubscribe') { const r = await unsubscribePublic({ req, env, path, m, url, err, sbJson, sbReady }); if (r) return r; }
+  const mediaCtx = { req, env, path, m, json, err, sbJson, readJson };
+  if (path.startsWith('/api/internal/project-media/')) return projectMediaProcessor(mediaCtx);
   if (mutating && !originOk(req, env)) return err(403, 'bad_origin');
+
+  if (path.startsWith('/api/projects/media/upload/')) return projectMediaUpload(mediaCtx);
+  if (path.startsWith('/api/projects/media/')) return projectMediaPublic(mediaCtx);
 
   // Public client config (Google client id is a public identifier). Both key spellings are
   // returned: the Nuxt front reads clientId, the standalone admin app reads googleClientId.
@@ -209,7 +227,7 @@ async function route(req, env) {
   if (path.startsWith('/api/likes/')) { const r = await likesPublic({ req, env, path, m, url, json, err, sbReady, sb, readJson }); if (r) return r; }
   if (path === '/api/posts' && m === 'GET') return postsPublic({ env, json, err, sbReady, sbAll });
   { const r = await peoplePublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, sbAll, me: async () => { const s = await readSession(req, env).catch(() => null); if (!s) return null; const ro = await roleOf(env, s.email); return { email: s.email, isAdmin: !!ro.isAdmin }; } }); if (r) return r; }
-  { const r = await expansionPublic({ req, env, path, m, url, json, err, sbReady, sbJson, sbAll }); if (r) return r; }
+  { const r = await expansionPublic({ req, env, path, m, url, json, err, sbReady, sbJson, sbAll, readJson, rateLimited, turnstileOk }); if (r) return r; }
   { const r = await nodesPublic({ req, env, path, m, url, json, err, sbReady, sbJson }); if (r) return r; }
 
   // everything below needs a valid session; roles come from storage on every call
@@ -217,6 +235,8 @@ async function route(req, env) {
   if (!sess) return err(401, 'unauthenticated');
   // Any signed-in session may use member routes (profile claim/layout, submissions); admin routes gate on isAdmin.
   const role = await roleOf(env, sess.email);
+
+  if (path.startsWith('/api/admin/projects/media/')) return projectMediaAdmin({ ...mediaCtx, isAdmin: role.isAdmin });
 
   if (path === '/api/auth/me' && m === 'GET') return json({ email: sess.email, name: '', isAdmin: role.isAdmin });
 

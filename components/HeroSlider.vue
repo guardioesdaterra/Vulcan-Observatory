@@ -1,5 +1,5 @@
 <template>
-  <div ref="rootEl" class="hs" role="region" aria-roledescription="carousel" :aria-label="t('Destaques da Região')" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false" @touchstart.passive="onTs" @touchend.passive="onTe">
+  <div ref="rootEl" class="hs" role="region" aria-roledescription="carousel" :aria-label="t('Destaques da Região')" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false" @touchstart.passive="onTs" @touchend.passive="onTe" @touchcancel.passive="resumeTouch">
     <div class="hs-bg" :class="{ reelmode: isReel }" aria-hidden="true">
       <template v-if="isReel"><i v-for="(f, k) in sils" :key="k" class="hs-sil" :class="'s' + k" :style="{ '-webkit-mask-image': `url(${baseURL}/fauna/${f}.svg)`, 'mask-image': `url(${baseURL}/fauna/${f}.svg)` }" /></template>
       <img v-for="(s, i) in (isReel ? [] : slides)" :key="s.id" :src="bgSrc(s)" alt="" :class="{ on: i === cur }" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" width="1800" height="1200" />
@@ -38,6 +38,7 @@
 // on the hero section; the mobile CSS parks the title below the header and this card with its controls above the
 // dock, with svh/dvh units and safe-area insets as the pre-JS fallback.
 import { NuxtLink } from '#components'
+import { useDocumentVisibility, useIntervalFn, usePreferredReducedMotion, useTimeoutFn } from '@vueuse/core'
 import { resolveSrc } from '~/composables/layoutDoc'
 export interface HeroSlide { id: string; img: string; kicker: string; title: string; text: string; to: string; ext?: boolean; cta?: string; kind?: string; city?: string; layout?: string; reel?: string }
 const props = defineProps<{ slides: HeroSlide[] }>()
@@ -52,7 +53,7 @@ const bgSrc = (s: HeroSlide) => { const own = slideDoc(s.id)?.bg, sh = shell.val
 const shadeA = (i: number) => { const s = props.slides[i]; return s ? Math.min(0.9, (slideDoc(s.id)?.bg.shade || 0) + (shell.value?.bg.shade || 0)) : 0 }
 const baseURL = cfg.app.baseURL.replace(/\/$/, '')
 const sils = ['plant-grass', 'puma', 'plant-tree', 'sagui', 'libelula', 'plant-leaf', 'hylidae', 'graxaim']
-const reelSrc = (u: string) => u.startsWith('/videos/') ? baseURL + u : (u.startsWith('/media/') && location.pathname.startsWith('/Vulcan-Observatory/') ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '') + u
+const reelSrc = (u: string) => u.startsWith('/videos/') ? baseURL + u : (u.startsWith('/media/') ? apiBase : '') + u
 // A reel at /videos/name.mp4 uses /videos/name.jpg as its poster when present; otherwise the slide image.
 const reelPoster = (s: HeroSlide) => (s.reel?.startsWith('/videos/') && /\.mp4$/.test(s.reel) ? baseURL + s.reel.replace(/\.mp4$/, '.jpg') : bgSrc(s))
 const rootEl = ref<HTMLElement>(), heroOn = useOnScreen(rootEl, '0px')
@@ -65,23 +66,27 @@ const measureChrome = () => {
   hero.style.setProperty('--dh', (dk ? Math.ceil(window.innerHeight - dk.getBoundingClientRect().top) : 0) + 'px')
 }
 let ro: ResizeObserver | undefined, mo: MutationObserver | undefined
-const cur = ref(0), hold = ref(false), paused = ref(false), auto = ref(false)
+const cur = ref(0), hold = ref(false), paused = ref(false), mounted = ref(false)
+const reduce = usePreferredReducedMotion(), visibility = useDocumentVisibility()
+const auto = computed(() => mounted.value && reduce.value !== 'reduce' && props.slides.length > 1)
 const isReel = computed(() => !!(props.slides[cur.value]?.layout === 'reel' && props.slides[cur.value]?.reel))
-const go = (i: number) => { const n = props.slides.length; cur.value = ((i % n) + n) % n }
-let timer: ReturnType<typeof setInterval> | undefined, x0 = 0
-const onTs = (e: TouchEvent) => { x0 = e.touches[0]!.clientX; hold.value = true }
-const onTe = (e: TouchEvent) => { const dx = (e.changedTouches[0]?.clientX ?? x0) - x0; if (Math.abs(dx) > 50) go(cur.value + (dx < 0 ? 1 : -1)); setTimeout(() => (hold.value = false), 4000) }
+const go = (i: number) => { const n = props.slides.length; cur.value = n ? ((i % n) + n) % n : 0 }
+watch(() => props.slides.length, (n) => { if (cur.value >= n) go(0) })
+const { pause: pauseAuto, resume: resumeAuto } = useIntervalFn(() => go(cur.value + 1), 7000, { immediate: false })
+watch(() => auto.value && heroOn.value && !hold.value && !paused.value && visibility.value === 'visible', (run) => run ? resumeAuto() : pauseAuto())
+let x0 = 0
+const { start: resumeTouch, stop: cancelResume } = useTimeoutFn(() => { hold.value = false }, 4000, { immediate: false })
+const onTs = (e: TouchEvent) => { cancelResume(); x0 = e.touches[0]?.clientX ?? 0; hold.value = true }
+const onTe = (e: TouchEvent) => { const dx = (e.changedTouches[0]?.clientX ?? x0) - x0; if (Math.abs(dx) > 50) go(cur.value + (dx < 0 ? 1 : -1)); resumeTouch() }
 onMounted(() => {
   measureChrome()
   nextTick(measureChrome)
   ro = new ResizeObserver(measureChrome); ro.observe(document.documentElement)
   mo = new MutationObserver(measureChrome); mo.observe(document.body, { childList: true })
   addEventListener('resize', measureChrome, { passive: true })
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  auto.value = true
-  timer = setInterval(() => { if (heroOn.value && !hold.value && !paused.value && !document.hidden) go(cur.value + 1) }, 7000)
+  mounted.value = true
 })
-onBeforeUnmount(() => { timer && clearInterval(timer); ro?.disconnect(); mo?.disconnect(); removeEventListener('resize', measureChrome) })
+onBeforeUnmount(() => { ro?.disconnect(); mo?.disconnect(); removeEventListener('resize', measureChrome) })
 </script>
 
 <style scoped>

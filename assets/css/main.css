@@ -258,3 +258,14 @@ html.light .vh .vh-more { border-color:rgba(255,255,255,.35) !important }
 .onb-re{all:unset;cursor:pointer;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}.onb-re:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* mid-screen pixel art and odd pattern squares removed; only waterfalls and groves stay on the bottom edge */
 .fs-row, .orn-cloud, .orn-peg.lobo, .orn-peg.serra, .orn-peg.ipe, .pd { display:none !important }
+
+/* Barra de rolagem Vulcan: laranja com listras diagonais, no site inteiro (viewport e áreas com rolagem própria) */
+@supports (-moz-appearance:none) {
+  :root { scrollbar-color:#d1380e transparent; scrollbar-width:thin }
+  * { scrollbar-color:#d1380e transparent; scrollbar-width:thin }
+}
+::-webkit-scrollbar { width:7px; height:7px }
+::-webkit-scrollbar-track { background:transparent }
+::-webkit-scrollbar-thumb { background:repeating-linear-gradient(45deg,#ff4b1f 0 4px,#d1380e 4px 8px); border-radius:6px }
+::-webkit-scrollbar-thumb:hover { background:repeating-linear-gradient(45deg,#ff6a3d 0 4px,#e04415 4px 8px) }
+::-webkit-scrollbar-corner { background:transparent }

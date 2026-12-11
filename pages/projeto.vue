@@ -9,7 +9,7 @@
         <h1 class="display">{{ p.title }}</h1>
         <p v-if="p.summary" class="pr-sum">{{ p.summary }}</p>
         <p class="mono pr-meta"><span v-if="p.city">{{ cityLabel(p.city) }}</span><span v-for="a in p.areas || []" :key="a">{{ a }}</span>
-          <NuxtLink v-if="p.owner_type === 'place'" :to="{ path: '/lugar', query: { id: p.owner_id } }">{{ t('Ver o lugar') }}</NuxtLink></p>
+          <NuxtLink v-if="p.owner_type === 'place'" :to="placeProfileLink(p.owner_id)">{{ t('Ver o lugar') }}</NuxtLink></p>
       </header>
       <section v-for="(b, i) in p.blocks || []" :key="i" class="pr-b" :class="'t-' + b.type">
         <h2 class="mono">{{ b.title || t(TYPE[b.type] || '') }}</h2>
@@ -21,6 +21,12 @@
         <ul v-else-if="b.type === 'galeria' && b.items?.length" class="pr-gl"><li v-for="(it, k) in b.items" :key="k"><img v-if="it.url" :src="it.url" :alt="it.alt || ''" loading="lazy" decoding="async"><span v-if="it.credit" class="mono">{{ t('Foto') }}: {{ it.credit }}</span></li></ul>
         <ul v-else-if="b.items?.length" class="pr-ln"><li v-for="(it, k) in b.items" :key="k">{{ Object.values(it).filter((x) => x && typeof x === 'string' && !x.startsWith('http')).join(' · ') }}</li></ul>
       </section>
+      <section v-if="media.length" class="pr-b"><h2 class="mono">{{ txt('Fotos e vídeos', 'Photos and videos') }}</h2>
+        <ul class="pr-gl pr-media"><li v-for="(file, i) in media" :key="file.id">
+          <img v-if="file.kind === 'photo'" :src="mediaUrl(file.id)" :alt="txt(`Foto ${i + 1} do projeto`, `Project photo ${i + 1}`)" loading="lazy" decoding="async" />
+          <video v-else :src="mediaUrl(file.id)" :aria-label="txt(`Vídeo ${i + 1} do projeto`, `Project video ${i + 1}`)" controls playsinline preload="metadata" />
+        </li></ul>
+      </section>
       <section v-if="p.sources?.length" class="pr-b pr-src"><h2 class="mono">{{ t('Fontes') }}</h2>
         <ul class="pr-ln"><li v-for="(s, i) in p.sources" :key="i"><a v-if="s.url" :href="s.url" target="_blank" rel="noopener" class="ext-ind">{{ s.system }}</a><span v-else>{{ s.system }}</span><span v-if="s.license" class="mono mut"> · {{ s.license }}</span></li></ul></section>
     </article>
@@ -28,22 +34,36 @@
 </template>
 
 <script setup lang="ts">
+import { placeProfileLink } from '~/composables/culturalAgentRoutes'
 type It = Record<string, string>
 type Blk = { type: string; title?: string; body?: string; items?: It[] }
 type Pj = { id: string; slug: string; title: string; summary?: string | null; owner_type: string; owner_id: string; areas?: string[] | null; city?: string | null; blocks?: Blk[] | null; sources?: { system: string; url?: string; license?: string }[] | null }
-const { t } = useLocale()
+const { t, locale } = useLocale()
+const txt = (pt: string, en: string) => locale.value === 'en' ? en : pt
 const api = useApiBase()
 const route = useRoute()
 const TYPE: Record<string, string> = { descricao: 'Sobre', texto: 'Texto', ficha_tecnica: 'Ficha técnica', cronograma: 'Cronograma', contribuicao: 'Como contribuir', links: 'Links', galeria: 'Galeria' }
 const state = ref<'loading' | 'ok' | 'missing' | 'error'>('loading')
 const p = ref<Pj | null>(null)
+const media = ref<{ id: string; kind: 'photo' | 'video' }[]>([])
+const mediaUrl = (file: string) => `${api}/api/projects/media/${p.value?.id}/${file}`
+let loadId = 0
 async function load() {
+  const seq = ++loadId
+  media.value = []
   const slug = String(route.query.slug || '')
   if (!slug) { state.value = 'missing'; return }
   state.value = 'loading'
-  try { p.value = (await $fetch<{ project: Pj }>(`${api}/api/project`, { query: { slug } })).project; state.value = p.value ? 'ok' : 'missing' }
-  catch (e: any) { state.value = e?.statusCode === 404 || e?.status === 404 ? 'missing' : 'error' }
+  try {
+    const { project } = await $fetch<{ project: Pj }>(`${api}/api/project`, { query: { slug } })
+    if (seq !== loadId) return
+    p.value = project; state.value = project ? 'ok' : 'missing'
+    if (!project) return
+    const result = await $fetch<{ media: typeof media.value }>(`${api}/api/projects/media/${project.id}`, { retry: 0 }).catch(() => null)
+    if (seq === loadId && result) media.value = result.media
+  } catch (e: any) { if (seq === loadId) state.value = e?.statusCode === 404 || e?.status === 404 ? 'missing' : 'error' }
 }
+onBeforeUnmount(() => { loadId++ })
 onMounted(() => { window.scrollTo(0, 0); load() })
 watch(() => route.query.slug, load)
 useHead(() => ({ title: `${p.value?.title || t('Projeto')} · Vulcan Observatory`, meta: [{ name: 'description', content: p.value?.summary || t('Projeto no Vulcan Observatory.') }, ...(state.value === 'missing' ? [{ name: 'robots', content: 'noindex' }] : [])] }))
@@ -63,4 +83,6 @@ main.pr.pr { padding: clamp(7rem, 14vw, 10rem) var(--pad) clamp(6rem, 10vw, 7rem
 @media (max-width: 520px) { .pr-tl li { grid-template-columns: 1fr; gap: .2rem } }
 .pr-ln a { display: inline-block; padding: .35rem 0; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere }
 .pr-gl { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)) !important } .pr-gl li { display: grid; gap: .3rem } .pr-gl img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; background: var(--surface) } .pr-gl .mono { font-size: 0.7812rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7 }
+.pr-media { scroll-margin: 6rem 0 calc(6rem + var(--dock-h, 0px)) }
+.pr-media :is(img, video) { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; border-radius: 16px; background: var(--surface) }
 </style>
