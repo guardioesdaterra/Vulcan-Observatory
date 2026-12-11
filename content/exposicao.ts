@@ -25,6 +25,13 @@ export type Exposicao = {
   brasil: { hosts: number; rtsp554: number; telnet23: number; tr069_7547: number; winbox8291: number; hikvision: number; dahua: number; govbr: number
     estados: { uf: string; hosts: number; rtsp: number; telnet: number; tr069: number; winbox: number; hikvision: number; dahua: number; govbr: number }[]
     top_cidades: { nome: string; hosts: number }[] }
+  // Cross-check against FOUR other passive internet censuses (all queried
+  // 2026-12-11, free tiers). Never name them on the public page: `brasil` is
+  // each one's countrywide count (note: some count asset observations over the
+  // last year rather than unique live hosts), `pocos` each one's count for the
+  // city of Poços de Caldas alone. Units and cadences differ per census; the
+  // point is order-of-magnitude convergence, not a 1:1 match.
+  checagem: { lido_em: string; brasil: number[]; pocos: number[] }
 }
 export const EXPOSICAO: Exposicao = {
   "gerado_em": "2026-12-11",
@@ -611,5 +618,10 @@ export const EXPOSICAO: Exposicao = {
         "hosts": 208733
       }
     ]
+  },
+  "checagem": {
+    "lido_em": "2026-12-11",
+    "brasil": [14800000, 10000000, 8900000, 5600000],
+    "pocos": [8589, 8212, 6897, 2798]
   }
 }
