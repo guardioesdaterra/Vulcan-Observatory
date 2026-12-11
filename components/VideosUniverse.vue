@@ -119,8 +119,8 @@ onMounted(() => {
         a = Math.min(1, a + hover * 0.9)
         if (s.s >= 3) { // cross sparkle on big stars near the cursor
           const g2 = hover * 0.85
-          px(s.x + ox - s.s, y + oy, s, s.c, g2); px(s.x + ox + s.s, y + oy, s, s.c, g2)
-          px(s.x + ox, y + oy - s.s, s, s.c, g2); px(s.x + ox, y + oy + s.s, s, s.c, g2)
+          px(s.x + ox - s.s, y + oy, s.s, s.c, g2); px(s.x + ox + s.s, y + oy, s.s, s.c, g2)
+          px(s.x + ox, y + oy - s.s, s.s, s.c, g2); px(s.x + ox, y + oy + s.s, s.s, s.c, g2)
         }
       }
       px(s.x + ox, y + oy, s.s, s.c, a)

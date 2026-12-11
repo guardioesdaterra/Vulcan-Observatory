@@ -62,7 +62,15 @@ type Manifest = { session?: string; date?: string; updated_at?: string; generate
 const { t } = useLocale()
 const MANIFEST_URL = 'https://vulcan-preview.earthguardians-host.workers.dev/api/reels/manifest'
 const VIDEOS_BASE = 'https://vulcan-preview.earthguardians-host.workers.dev/videos/reels/'
-const { data } = await useFetch<Manifest>(MANIFEST_URL, { server: false, default: () => ({ reels: [] }) })
+const { data, refresh } = await useFetch<Manifest>(MANIFEST_URL, { server: false, default: () => ({ reels: [] }), getCachedData: () => undefined })
+
+// New reels land on their own: refetch every 60s and when the tab regains focus.
+onMounted(() => {
+  const iv = setInterval(() => refresh(), 60_000)
+  const onVis = () => { if (document.visibilityState === 'visible') refresh() }
+  document.addEventListener('visibilitychange', onVis)
+  onBeforeUnmount(() => { clearInterval(iv); document.removeEventListener('visibilitychange', onVis) })
+})
 
 const openId = ref('')
 const fmtDur = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`
