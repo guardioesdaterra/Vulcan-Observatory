@@ -2,7 +2,7 @@
   <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact, tight, 'ls-glass': lightGlass }" ref="hdr">
     <div class="vh-bar">
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
-        <svg class="vh-v" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20.5h14" /><path d="M7 20.5 10.2 7.8" /><path d="M17 20.5 13.8 7.8" /><path d="M10.2 7.8c.8.7 2.8.7 3.6 0" /><ellipse class="lava" cx="12" cy="8.15" rx="1.05" ry="0.42" /><path stroke-width="0.9" d="M12 5.9c-.6-1.1-.3-2.4.3-3.2" /></svg>
+        <span class="vh-v" :style="wolfMark" aria-hidden="true" />
         <span class="vh-wm">{{ t('Observatório do Vulcão') }}</span>
       </NuxtLink>
       <nav id="site-nav" class="vh-nav" :aria-label="t('Principal')">
@@ -153,6 +153,7 @@ watch(open, (v) => { if (import.meta.client) document.documentElement.classList.
 const onNav = (e: Event) => { if ((e.target as HTMLElement).closest('a')) open.value = false }
 watch(() => route.fullPath, () => { open.value = false; maisOpen.value = false })
 const { choice, isDark } = useTheme()
+const wolfMark = { maskImage: `url(${useRuntimeConfig().app.baseURL}icons/wolf.svg)`, WebkitMaskImage: `url(${useRuntimeConfig().app.baseURL}icons/wolf.svg)` }
 const { t, locale, setLocale } = useLocale()
 const { requestOpen } = useCommandSearch()
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
@@ -174,7 +175,7 @@ html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
 .vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
 .vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .vh-logo { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; white-space:nowrap; font:600 13px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase }
-.vh-v { flex:none; display:block; transition:transform .3s } .vh-v .lava { fill:var(--acc); stroke:none } .vh-logo:hover .vh-v { transform:translateY(-2px) }
+.vh-v { flex:none; display:block; width:26px; height:26px; background:#ff723b; -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; transition:transform .3s } .vh-logo:hover .vh-v { transform:translateY(-2px) }
 .vh-nav { display:flex; justify-content:center; gap:.2rem; min-width:0 }
 .vh-nav a { position:relative; display:inline-flex; align-items:center; min-height:36px; padding:0 .95rem; border-radius:99px; white-space:nowrap; font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; opacity:.86; transition:background .25s, color .25s, opacity .25s }
 .vh-nav a:hover { opacity:1; background:color-mix(in srgb, currentColor 11%, transparent) }

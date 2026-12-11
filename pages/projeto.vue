@@ -9,7 +9,7 @@
         <h1 class="display">{{ p.title }}</h1>
         <p v-if="p.summary" class="pr-sum">{{ p.summary }}</p>
         <p class="mono pr-meta"><span v-if="p.city">{{ cityLabel(p.city) }}</span><span v-for="a in p.areas || []" :key="a">{{ a }}</span>
-          <NuxtLink v-if="p.owner_type === 'place'" :to="{ path: '/lugar', query: { id: p.owner_id } }">{{ t('Ver o lugar') }}</NuxtLink></p>
+          <NuxtLink v-if="p.owner_type === 'place'" :to="placeProfileLink(p.owner_id)">{{ t('Ver o lugar') }}</NuxtLink></p>
       </header>
       <section v-for="(b, i) in p.blocks || []" :key="i" class="pr-b" :class="'t-' + b.type">
         <h2 class="mono">{{ b.title || t(TYPE[b.type] || '') }}</h2>
@@ -28,6 +28,7 @@
 </template>
 
 <script setup lang="ts">
+import { placeProfileLink } from '~/composables/culturalAgentRoutes'
 type It = Record<string, string>
 type Blk = { type: string; title?: string; body?: string; items?: It[] }
 type Pj = { id: string; slug: string; title: string; summary?: string | null; owner_type: string; owner_id: string; areas?: string[] | null; city?: string | null; blocks?: Blk[] | null; sources?: { system: string; url?: string; license?: string }[] | null }
