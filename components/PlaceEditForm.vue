@@ -14,7 +14,17 @@
         <label class="fld"><span class="mono">{{ t('Longitude') }}</span><input v-model="f.lon" inputmode="decimal" placeholder="-46.56" /></label>
       </div>
       <h3 class="mono sub">{{ t('Informações da comunidade') }}</h3>
-      <label v-for="c in communityFields" :key="c.k" class="fld"><span class="mono">{{ t(c.l) }}</span><input v-model.trim="f.community[c.k]" :maxlength="c.max" :placeholder="c.ph" /></label>
+      <template v-for="c in communityFields" :key="c.k">
+        <div v-if="c.multi" class="fld">
+          <span class="mono">{{ t(c.l) }}</span>
+          <div v-for="(item, i) in multiList(c.k)" :key="i" class="mrow">
+            <input v-model.trim="multiList(c.k)[i]" :maxlength="c.max" :placeholder="c.ph" />
+            <button type="button" class="mx" :aria-label="t('Remover')" :title="t('Remover')" @click="multiRemove(c.k, i)">×</button>
+          </div>
+          <button type="button" class="madd mono" @click="multiAdd(c.k)">+ {{ t('adicionar') }}</button>
+        </div>
+        <label v-else class="fld"><span class="mono">{{ t(c.l) }}</span><input v-model.trim="f.community[c.k]" :maxlength="c.max" :placeholder="c.ph" /></label>
+      </template>
       <p class="mono mut small">{{ t('Texto simples. HTML e scripts são removidos.') }}</p>
       <div class="sum" aria-live="polite">
         <h3 class="mono sub">{{ t('O que será sugerido') }}</h3>
@@ -28,14 +38,18 @@
 
 <script setup lang="ts">
 import type { Place } from '~/composables/usePlaces'
-import { KIND_LABEL, FIELD_LABEL, COMMUNITY_FIELDS, communityOf, type FieldChanges } from '~/composables/placePage'
+import { KIND_LABEL, FIELD_LABEL, COMMUNITY_FIELDS, COMMUNITY_MULTI, communityOf, listOf, type FieldChanges } from '~/composables/placePage'
 import { CITIES } from '~/composables/useEntities'
 // Edit form for a place page. It builds a DIFF (only the fields that differ) and sends it as a suggestion. Nothing is applied here.
 const props = defineProps<{ place: Place; community?: Record<string, string> }>()
 const { t } = useLocale()
 const sent = ref(false)
 const c0 = communityOf(props.place)
-const f = reactive({ name: props.place.name, kind: props.place.kind, city: props.place.city || '', description: props.place.description || '', url: props.place.url || '', lat: props.place.lat == null ? '' : String(props.place.lat), lon: props.place.lon == null ? '' : String(props.place.lon), community: Object.fromEntries(COMMUNITY_FIELDS.map((c) => [c.k, c0[c.k] || ''])) as Record<string, string> })
+// Multi fields (site links, Instagrams, phones) are edited as a list with "+ adicionar"; everything else stays a single input.
+const f = reactive({ name: props.place.name, kind: props.place.kind, city: props.place.city || '', description: props.place.description || '', url: props.place.url || '', lat: props.place.lat == null ? '' : String(props.place.lat), lon: props.place.lon == null ? '' : String(props.place.lon), community: Object.fromEntries(COMMUNITY_FIELDS.map((c) => [c.k, COMMUNITY_MULTI.has(c.k) ? listOf(c0[c.k]) : (c0[c.k] || '')])) as Record<string, any> })
+const multiList = (k: string): string[] => (Array.isArray(f.community[k]) ? f.community[k] : (f.community[k] = []))
+const multiAdd = (k: string) => multiList(k).push('')
+const multiRemove = (k: string, i: number) => multiList(k).splice(i, 1)
 // Venue-only fields (directions, opening hours, accessibility, address, coordinates) do not apply to a person profile.
 const VENUE_FIELDS = ['endereco', 'horario', 'acessibilidade', 'como_chegar']
 const isAgentKind = computed(() => f.kind === 'agente_cultural')
@@ -51,15 +65,21 @@ const changes = computed<FieldChanges>(() => {
   const lat = f.lat === '' ? null : Number(f.lat), lon = f.lon === '' ? null : Number(f.lon)
   if (lat !== (p.lat ?? null)) ch.lat = lat as any
   if (lon !== (p.lon ?? null)) ch.lon = lon as any
-  const cc: Record<string, string | null> = {}
-  for (const c of COMMUNITY_FIELDS) if ((f.community[c.k] || null) !== (c0[c.k] || null)) cc[c.k] = f.community[c.k] || null
+  const cc: Record<string, string | string[] | null> = {}
+  for (const c of COMMUNITY_FIELDS) {
+    if (COMMUNITY_MULTI.has(c.k)) {
+      const next = listOf(f.community[c.k]).map((s) => s.trim()).filter(Boolean), prev = listOf(c0[c.k])
+      if (JSON.stringify(next) !== JSON.stringify(prev)) cc[c.k] = next.length ? next : null
+    } else if ((f.community[c.k] || null) !== (c0[c.k] || null)) cc[c.k] = f.community[c.k] || null
+  }
   if (Object.keys(cc).length) ch.community = cc
   return ch
 })
+const show = (v: unknown): string => (Array.isArray(v) ? v.join(', ') : String(v ?? ''))
 const rows = computed(() => {
   const ch = changes.value, p = props.place as any, out: { k: string; from: string; to: string }[] = []
   for (const k of ['name', 'kind', 'city', 'description', 'url', 'lat', 'lon']) if (k in ch) out.push({ k, from: String(p[k] ?? ''), to: String((ch as any)[k] ?? '') })
-  for (const [k, v] of Object.entries(ch.community || {})) out.push({ k: 'community.' + k, from: c0[k] || '', to: String(v ?? '') })
+  for (const [k, v] of Object.entries(ch.community || {})) out.push({ k: 'community.' + k, from: show(c0[k]), to: show(v) })
   return out
 })
 const body = () => ({ place_id: props.place.id, kind: 'fields', changes: changes.value })
@@ -72,6 +92,9 @@ const body = () => ({ place_id: props.place.id, kind: 'fields', changes: changes
 .fld { display:grid; gap:.4rem } .fld .mono { font-size:0.8125rem; text-transform:uppercase; letter-spacing:.08em; display:flex; justify-content:space-between } .fld em { font-style:normal; opacity:.6 }
 .fld input, .fld select, .fld textarea { width:100%; box-sizing:border-box; font:inherit; color:var(--ink); background:var(--bg); border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent); border-radius:16px; padding:.75rem 1rem; min-height:44px }
 .fld input:focus, .fld select:focus, .fld textarea:focus { outline:0; border-color:var(--acc); box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent) }
+.mrow { display:grid; grid-template-columns:1fr 44px; gap:.5rem; align-items:center } .mrow + .mrow { margin-top:.5rem }
+.mx { width:44px; min-height:44px; border-radius:14px; border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent); background:var(--bg); color:var(--mut); font-size:1.2rem; line-height:1; cursor:pointer } .mx:hover { color:var(--ink); border-color:var(--ink) }
+.madd { justify-self:start; margin-top:.5rem; min-height:44px; padding:.5rem 1rem; border-radius:999px; border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent); background:transparent; color:var(--acc-t); font-size:0.8125rem; letter-spacing:.08em; text-transform:uppercase; cursor:pointer } .madd:hover { border-color:var(--acc); color:var(--acc) }
 .sub { margin:.6rem 0 0; font-size:0.8125rem; letter-spacing:.12em; text-transform:uppercase; color:var(--acc-t) }
 .sum { border:1px solid var(--hair); border-radius:20px; padding:1rem; background:var(--surface) } .sum ul { list-style:none; margin:.6rem 0 0; padding:0; display:grid; gap:.5rem } .sum li { display:grid; gap:.15rem; font-size:0.875rem } .sum s { color:var(--mut); overflow-wrap:anywhere } .sum li span { overflow-wrap:anywhere }
 .mut { color:var(--mut) } .small { font-size:0.8125rem }
