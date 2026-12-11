@@ -71,7 +71,7 @@
 <script setup lang="ts">
 const siteCfg = useSiteConfig()
 const lightGlass = computed(() => siteCfg.value.header?.light_style === 'glass')
-const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/sobre', l: 'Sobre' }]
+const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/videos', l: 'Vídeos' }, { to: '/sobre', l: 'Sobre' }]
 // Índice de ferramentas no menu: todas as páginas-ferramenta alcançáveis do burger.
 const TOOLS = [{ to: '/isso-me-afeta', l: 'Isso me afeta?' }, { to: '/agua-em-numeros', l: 'Água em números' }, { to: '/quem-bebe', l: 'Quem bebe?' }, { to: '/boatos', l: 'Boatos e fatos' }, { to: '/oportunidades', l: 'Oportunidades' }, { to: '/perguntas', l: 'Perguntas' }]
 const open = ref(false), solid = ref(false), hidden = ref(false), compact = ref(false), tight = ref(false)

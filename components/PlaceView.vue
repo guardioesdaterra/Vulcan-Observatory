@@ -49,22 +49,22 @@
         <div v-if="!editorialAgent" :class="{ chg: has('kind') }"><dt class="mono">{{ t('Tipo') }}</dt><dd>{{ t(KIND_LABEL[place.kind] || 'Lugar') }}</dd></div>
         <div v-if="aliases.length"><dt class="mono">{{ t('Também chamado') }}</dt><dd>{{ aliases.join(', ') }}</dd></div>
         <div v-if="!editorialAgent && (place.city || has('city'))" :class="{ chg: has('city') }"><dt class="mono">{{ t('Cidade') }}</dt><dd>{{ place.city || '—' }}</dd></div>
-        <div v-if="address || has('community.endereco')" :class="{ chg: has('community.endereco') }"><dt class="mono">{{ t('Endereço') }}</dt><dd>{{ address || '—' }}<span v-if="!com.endereco && geo?.address_source === 'osm_reverse'" class="mono mut small"> · {{ t('estimado pelo mapa') }}</span></dd></div>
-        <div v-if="geoBairro"><dt class="mono">{{ t('Bairro') }}</dt><dd>{{ geoBairro }}</dd></div>
-        <div v-if="geo?.cep"><dt class="mono">CEP</dt><dd>{{ geo.cep }}</dd></div>
-        <div v-if="place.lat != null && place.lon != null" :class="{ chg: has('lat') || has('lon') }"><dt class="mono">{{ t('Coordenadas') }}</dt><dd>{{ place.lat }}, {{ place.lon }} <a v-if="osmHref" :href="osmHref" target="_blank" rel="noopener noreferrer" class="mono small">{{ t('abrir no mapa') }}</a></dd></div>
-        <div v-else-if="has('lat') || has('lon')" class="chg"><dt class="mono">{{ t('Coordenadas') }}</dt><dd>—</dd></div>
+        <div v-if="!editorialAgent && (address || has('community.endereco'))" :class="{ chg: has('community.endereco') }"><dt class="mono">{{ t('Endereço') }}</dt><dd>{{ address || '—' }}<span v-if="!com.endereco && geo?.address_source === 'osm_reverse'" class="mono mut small"> · {{ t('estimado pelo mapa') }}</span></dd></div>
+        <div v-if="!editorialAgent && geoBairro"><dt class="mono">{{ t('Bairro') }}</dt><dd>{{ geoBairro }}</dd></div>
+        <div v-if="!editorialAgent && geo?.cep"><dt class="mono">CEP</dt><dd>{{ geo.cep }}</dd></div>
+        <div v-if="!editorialAgent && place.lat != null && place.lon != null" :class="{ chg: has('lat') || has('lon') }"><dt class="mono">{{ t('Coordenadas') }}</dt><dd>{{ place.lat }}, {{ place.lon }} <a v-if="osmHref" :href="osmHref" target="_blank" rel="noopener noreferrer" class="mono small">{{ t('abrir no mapa') }}</a></dd></div>
+        <div v-else-if="!editorialAgent && (has('lat') || has('lon'))" class="chg"><dt class="mono">{{ t('Coordenadas') }}</dt><dd>—</dd></div>
         <div v-if="!editorialAgent && (site || has('url'))" :class="{ chg: has('url') }"><dt class="mono">{{ t('Site') }}</dt><dd><a v-if="site" :href="site" target="_blank" rel="noopener noreferrer nofollow">{{ host(site) }}</a><template v-else>—</template></dd></div>
-        <div v-if="com.horario || has('community.horario')" :class="{ chg: has('community.horario') }"><dt class="mono">{{ t('Horário') }}</dt><dd>{{ com.horario || '—' }}</dd></div>
+        <div v-if="!editorialAgent && (com.horario || has('community.horario'))" :class="{ chg: has('community.horario') }"><dt class="mono">{{ t('Horário') }}</dt><dd>{{ com.horario || '—' }}</dd></div>
         <div v-if="com.telefone || has('community.telefone')" :class="{ chg: has('community.telefone') }"><dt class="mono">{{ t('Telefone') }}</dt><dd><a v-if="tel" :href="'tel:' + tel">{{ com.telefone }}</a><template v-else>{{ com.telefone || '—' }}</template></dd></div>
         <div v-if="(!editorialAgent || !ig) && (com.instagram || has('community.instagram'))" :class="{ chg: has('community.instagram') }"><dt class="mono">Instagram</dt><dd><a v-if="ig" :href="ig" target="_blank" rel="noopener noreferrer nofollow">{{ com.instagram }}</a><template v-else>{{ com.instagram || '—' }}</template></dd></div>
-        <div v-if="com.acessibilidade || has('community.acessibilidade')" :class="{ chg: has('community.acessibilidade') }"><dt class="mono">{{ t('Acessibilidade') }}</dt><dd>{{ com.acessibilidade || '—' }}</dd></div>
-        <div v-if="com.como_chegar || has('community.como_chegar')" :class="{ chg: has('community.como_chegar') }"><dt class="mono">{{ t('Como chegar') }}</dt><dd>{{ com.como_chegar || '—' }}</dd></div>
+        <div v-if="!editorialAgent && (com.acessibilidade || has('community.acessibilidade'))" :class="{ chg: has('community.acessibilidade') }"><dt class="mono">{{ t('Acessibilidade') }}</dt><dd>{{ com.acessibilidade || '—' }}</dd></div>
+        <div v-if="!editorialAgent && (com.como_chegar || has('community.como_chegar'))" :class="{ chg: has('community.como_chegar') }"><dt class="mono">{{ t('Como chegar') }}</dt><dd>{{ com.como_chegar || '—' }}</dd></div>
         <div v-if="com.atividades || has('community.atividades')" :class="{ chg: has('community.atividades') }"><dt class="mono">{{ t('Atividades') }}</dt><dd>{{ com.atividades || '—' }}</dd></div>
       </dl>
     </section>
 
-    <section v-if="map && !compact" class="pv-s">
+    <section v-if="map && !compact && !editorialAgent" class="pv-s">
       <h2 class="mono pv-h">{{ t('No mapa') }}</h2>
       <iframe class="pv-map" :src="map" :title="t('Mapa do local')" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" loading="lazy" />
       <p class="mono mut small">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
@@ -127,7 +127,7 @@ const map = computed(() => osmEmbed(props.place.lat, props.place.lon))
 const osmHref = computed(() => osmLink(props.place.lat, props.place.lon))
 const raw = computed(() => flatTags(props.place.tags))
 const aliases = computed(() => { const a = (props.place.tags as any)?.aliases; return Array.isArray(a) ? a.filter((x: unknown) => typeof x === 'string' && x).slice(0, 5) : [] })
-const hasAgentDetails = computed(() => !!(aliases.value.length || address.value || geoBairro.value || props.geo?.cep || (props.place.lat != null && props.place.lon != null) || com.value.horario || com.value.telefone || (com.value.instagram && !ig.value) || com.value.acessibilidade || com.value.como_chegar || com.value.atividades))
+const hasAgentDetails = computed(() => !!(aliases.value.length || com.value.telefone || (com.value.instagram && !ig.value) || com.value.atividades))
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
 const day = (s?: string) => { try { return new Date(String(s)).toLocaleDateString(useLocale().locale.value === 'en' ? 'en-GB' : 'pt-BR') } catch { return '' } }
 </script>

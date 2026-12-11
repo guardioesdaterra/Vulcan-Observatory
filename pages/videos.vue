@@ -1,0 +1,98 @@
+<template>
+  <main>
+    <PageHead :kicker="t('Sessão da Câmara · 10 de dezembro de 2026')" :title="t('Vídeos')" :lede="t('As falas da sessão, um vídeo por speaker. Assista aqui ou baixe o arquivo: entradas novas entram nesta pasta assim que a edição finaliza.')" />
+
+    <section class="folder" :aria-label="t('Pasta de vídeos da sessão')">
+      <div class="folder-tab mono">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5L12 8h7.5A1.5 1.5 0 0 1 21 9.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-12Z" /></svg>
+        <span>{{ data.session || t('Sessão da Câmara') }} · {{ fmtDate(data.date) }}</span>
+        <span class="folder-count mono">{{ prontos.length }}/{{ data.videos.length }}</span>
+      </div>
+
+      <div class="folder-head mono" aria-hidden="true">
+        <span class="fh-name">{{ t('Arquivo') }}</span>
+        <span class="fh-dur">{{ t('Duração') }}</span>
+        <span class="fh-act">{{ t('Ações') }}</span>
+      </div>
+
+      <ul class="folder-list">
+        <li v-for="(v, i) in data.videos" :key="v.id" class="file" :class="{ open: openId === v.id, pending: v.status !== 'ok' }">
+          <button type="button" class="file-row" :aria-expanded="openId === v.id" :disabled="v.status !== 'ok'" @click="toggle(v)">
+            <span class="file-idx mono">{{ String(i + 1).padStart(2, '0') }}</span>
+            <span class="file-name">
+              <span class="file-speaker serif">{{ v.speaker }}</span>
+              <span class="file-title muted">{{ v.title }}</span>
+            </span>
+            <span class="file-dur mono">{{ v.duration || '—' }}</span>
+            <span class="file-act">
+              <span class="badge" :class="v.status === 'ok' ? 'ok' : 'warn'">{{ v.status === 'ok' ? t('Disponível') : t('Em finalização') }}</span>
+              <svg v-if="v.status === 'ok'" class="file-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+            </span>
+          </button>
+          <div v-if="openId === v.id && v.status === 'ok'" class="file-body">
+            <video class="file-player" :src="src(v)" controls preload="metadata" playsinline :aria-label="v.speaker + ' — ' + v.title" />
+            <div class="file-meta">
+              <span class="mono muted">{{ v.file }}</span>
+              <a class="btn lava" :href="src(v)" :download="v.file">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" /></svg>
+                {{ t('Baixar vídeo') }}
+              </a>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <p class="mono muted folder-note">{{ t('Atualizado em') }} {{ fmt(data.generated_at) }}</p>
+    </section>
+  </main>
+</template>
+
+<script setup lang="ts">
+type CamaraVideo = { id: string; speaker: string; title: string; file: string; duration?: string; status?: string }
+type Manifest = { generated_at?: string; session?: string; date?: string; base?: string; videos: CamaraVideo[] }
+
+const { t } = useLocale()
+const base = useRuntimeConfig().app.baseURL
+const { data } = await useFetch<Manifest>(`${base}data/camara-videos.json`, { server: false, default: () => ({ videos: [] }) })
+
+const openId = ref('')
+const prontos = computed(() => data.value.videos.filter((v) => v.status === 'ok'))
+watch(prontos, (list) => { if (!openId.value && list.length) openId.value = list[0].id })
+const src = (v: CamaraVideo) => `${data.value.base || ''}${v.file}`
+const toggle = (v: CamaraVideo) => { openId.value = openId.value === v.id ? '' : v.id }
+const fmt = (d?: string) => d ? new Date(d).toLocaleDateString('pt-BR') : t('sem data')
+const fmtDate = (d?: string) => d ? new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : ''
+
+useHead({ title: 'Vídeos · Observatório do Vulcão' })
+</script>
+
+<style scoped>
+.folder { border: 1px solid var(--hair); border-radius: var(--r); background: var(--surface); overflow: hidden; margin-bottom: clamp(2rem, 5vw, 4rem) }
+.folder-tab { display: flex; align-items: center; gap: .7rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--hair); color: var(--mut) }
+.folder-count { margin-left: auto; color: var(--acc-t) }
+.folder-head { display: grid; grid-template-columns: 1fr 7rem 12rem; gap: 1rem; padding: .9rem 1.5rem; border-bottom: 1px solid var(--hair); color: var(--mut) }
+.fh-act { text-align: right }
+.folder-list { list-style: none; margin: 0; padding: 0 }
+.file + .file { border-top: 1px solid var(--hair) }
+.file-row { display: grid; grid-template-columns: 3rem 1fr 7rem 12rem; gap: 1rem; align-items: center; width: 100%; padding: 1.4rem 1.5rem; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit }
+.file-row:not([disabled]):hover { background: color-mix(in srgb, var(--acc) 7%, transparent) }
+.file-row[disabled] { cursor: default; opacity: .65 }
+.file-idx { color: var(--acc-t) }
+.file-name { display: flex; flex-direction: column; gap: .25rem; min-width: 0 }
+.file-speaker { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.05 }
+.file-title { font-size: .95rem }
+.file-dur { color: var(--mut) }
+.file-act { display: flex; justify-content: flex-end; align-items: center; gap: .8rem }
+.file-chev { transition: transform .3s }
+.file.open .file-chev { transform: rotate(180deg) }
+.file-body { padding: 0 1.5rem 1.6rem calc(1.5rem + 3rem + 1rem) }
+.file-player { width: 100%; max-width: 56rem; aspect-ratio: 16 / 9; background: #000; border-radius: calc(var(--r) / 2); display: block }
+.file-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 56rem; margin-top: 1rem; flex-wrap: wrap }
+.folder-note { padding: 1rem 1.5rem; border-top: 1px solid var(--hair); margin: 0 }
+@media (max-width: 720px) {
+  .folder-head { display: none }
+  .file-row { grid-template-columns: 2rem 1fr auto; }
+  .file-dur { display: none }
+  .file-body { padding: 0 1rem 1.4rem }
+}
+</style>

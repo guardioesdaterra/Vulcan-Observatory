@@ -24,7 +24,7 @@
 
       <!-- suggestion dialog: nothing is applied from here -->
       <div v-if="dlg && !editor" class="dlg" role="dialog" aria-modal="true" :aria-label="t('Sugerir edição')" @keydown.escape="closeDlg">
-        <div class="dlg-b" ref="dlgEl" tabindex="-1">
+        <div class="dlg-b" ref="dlgEl" tabindex="-1" data-lenis-prevent>
           <header class="dlg-h">
             <div>
               <p class="mono kick">{{ t('Sugestão de edição') }}</p>
@@ -42,14 +42,14 @@
       </div>
 
       <!-- visual editor, suggestion mode -->
-      <div v-if="editor" class="ed" role="dialog" aria-modal="true" :aria-label="t('Editor visual (sugestão)')">
+      <div v-if="editor" class="ed" role="dialog" data-lenis-prevent aria-modal="true" :aria-label="t('Editor visual (sugestão)')">
         <div class="ed-bar"><b class="display">{{ detail.place.name }}</b><button type="button" class="btn sm line" @click="editor = false">{{ t('Voltar') }}</button></div>
         <div class="ed-body">
           <LayoutEditor :scope="'page:lugar:' + detail.place.id" :ctx="edCtx" mode="suggest" :base-doc="detail.layout?.doc || null" @submit="onEditorSubmit" />
         </div>
       </div>
       <div v-if="sendDoc" class="dlg" role="dialog" aria-modal="true" :aria-label="t('Enviar sugestão')">
-        <div class="dlg-b"><header class="dlg-h"><div><p class="mono kick">{{ t('Enviar sugestão') }}</p><h2 class="display">{{ t('Página montada no editor') }}</h2></div><button type="button" class="x" :aria-label="t('Fechar')" @click="sendDoc = null">×</button></header>
+        <div class="dlg-b" data-lenis-prevent><header class="dlg-h"><div><p class="mono kick">{{ t('Enviar sugestão') }}</p><h2 class="display">{{ t('Página montada no editor') }}</h2></div><button type="button" class="x" :aria-label="t('Fechar')" @click="sendDoc = null">×</button></header>
           <SuggestSend :body="layoutBody" @sent="afterLayoutSent"><template #done><button type="button" class="btn line" @click="sendDoc = null; editor = false; dlg = null">{{ t('Fechar') }}</button></template></SuggestSend></div>
       </div>
     </template>
@@ -63,6 +63,7 @@ import type { LayoutDoc } from '~/composables/layoutDoc'
 import { cleanDoc } from '~/composables/layoutDoc'
 const LayoutEditor = defineAsyncComponent(() => import('~/components/layout/LayoutEditor.vue'))
 const { t } = useLocale()
+const nuxtApp = useNuxtApp()
 const props = defineProps<{ agentRoute?: boolean }>()
 const route = useRoute()
 const router = useRouter()
@@ -115,6 +116,15 @@ const nearby = computed(() => {
 
 function openSuggest(tab: 'fields' | 'layout') { dlg.value = tab; nextTick(() => dlgEl.value?.focus()) }
 function closeDlg() { dlg.value = null }
+// The suggestion overlays scroll natively; Lenis owns the page wheel, so stop it and lock the body while one is open.
+const overlayOpen = computed(() => !!(dlg.value || editor.value || sendDoc.value))
+watch(overlayOpen, (v) => {
+  if (!import.meta.client) return
+  const lenis = (nuxtApp as any).$lenis
+  document.documentElement.classList.toggle('pp-lock', v)
+  if (v) lenis?.stop?.(); else lenis?.start?.()
+})
+onBeforeUnmount(() => { if (import.meta.client) { document.documentElement.classList.remove('pp-lock'); (nuxtApp as any).$lenis?.start?.() } })
 const edCtx = computed(() => ({ isShell: false, blank: true, label: detail.value?.place.name || '', img: '', kicker: '', title: '', text: '', cta: '' }))
 function onEditorSubmit(doc: LayoutDoc) { sendDoc.value = doc }
 const layoutBody = () => ({ place_id: detail.value!.place.id, kind: 'layout', doc: sendDoc.value })
@@ -140,4 +150,8 @@ main.lg { max-width:1080px; margin:0 auto; padding:clamp(7rem,14vw,9rem) var(--p
 .ed-bar { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.8rem var(--pad); border-bottom:1px solid var(--hair); background:var(--surface); position:sticky; top:0; z-index:5 } .ed-bar b { font-size:1.4rem; font-weight:400 }
 .ed-body { padding:1rem var(--pad) 3rem; max-width:1500px; width:100%; margin:0 auto; box-sizing:border-box }
 .btn.sm { padding:9px 15px; font-size:0.8125rem }
+</style>
+
+<style>
+.pp-lock, .pp-lock body { overflow: hidden }
 </style>
