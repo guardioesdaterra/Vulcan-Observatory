@@ -15,6 +15,7 @@ import { questionsPublic, questionsAdmin } from './questions.mjs';
 import { peoplePublic, peopleSession, peopleAdmin } from './people.mjs';
 import { expansionPublic, expansionSession } from './expansion.mjs';
 import { nodesPublic, nodesSession } from './nodes.mjs';
+import { handleReels } from './reel-review.mjs';
 // Vulcan platform API: Google sign-in session, admin allow-list, submissions.
 // Places (Supabase, EG-Maps project): SUPABASE_URL (text), SUPABASE_SERVICE_KEY (secret), TURNSTILE_SECRET (secret) and TURNSTILE_SITE_KEY (text) for the public form.
 // Bindings: LIKES_SALT (secret, optional; falls back to SESSION_SECRET), ALLOW (KV), GOOGLE_CLIENT_ID (text), SESSION_SECRET (secret), ADMIN_EMAILS (secret, comma list), ALLOWED_ORIGIN (text, optional).
@@ -229,6 +230,8 @@ async function route(req, env) {
   { const r = await peoplePublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, sbAll, me: async () => { const s = await readSession(req, env).catch(() => null); if (!s) return null; const ro = await roleOf(env, s.email); return { email: s.email, isAdmin: !!ro.isAdmin }; } }); if (r) return r; }
   { const r = await expansionPublic({ req, env, path, m, url, json, err, sbReady, sbJson, sbAll, readJson, rateLimited, turnstileOk }); if (r) return r; }
   { const r = await nodesPublic({ req, env, path, m, url, json, err, sbReady, sbJson }); if (r) return r; }
+  // Reel review does its own auth inside (public manifest; comments need an admin session or the agent's review key).
+  { const r = await handleReels({ req, env, path, m, url, json, err, readJson, me: async () => { const s = await readSession(req, env).catch(() => null); if (!s) return null; const ro = await roleOf(env, s.email); return { email: s.email, isAdmin: !!ro.isAdmin }; } }); if (r) return r; }
 
   // everything below needs a valid session; roles come from storage on every call
   const sess = await readSession(req, env);
