@@ -3,6 +3,7 @@
     <VideosUniverse />
     <PageHead :kicker="kicker" :title="t('Vídeos')" :lede="t('Escolha um evento e uma pessoa para encontrar os vídeos. Abra um corte para assistir ou copiar o texto da publicação.')" />
 
+    <p class="session-gallery-link"><NuxtLink to="/videos/10.12/">Galeria de 10/12 · seleção e downloads ↗</NuxtLink></p>
     <p v-if="events.length" class="step-label mono">01 · {{ t('Eventos') }}</p>
     <nav v-if="events.length" class="ev-switch" :aria-label="t('Escolha o evento')">
       <button
