@@ -9,6 +9,39 @@ const MANIFEST_KEY = 'reels/manifest.json';
 const THREAD_KEY = (reel) => 'reels/comments/' + reel + '.json';
 // Reel ids come from the manifest written at upload time: lowercase slug only, so a bad id can never escape the prefix.
 const okReel = (r) => /^[a-z0-9][a-z0-9-]{0,80}$/.test(r);
+// Version keys are short uppercase labels (A, B, C...); version files stay inside reels/ with a plain mp4 name.
+const okVersion = (k) => /^[A-Z][A-Z0-9]{0,2}$/.test(k);
+const okFile = (f) => /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,140}\.mp4$/.test(f);
+
+async function readManifest(env) {
+  const o = await env.VIDEOS.get(MANIFEST_KEY);
+  let manifest = { session: null, reels: [] };
+  if (o) { try { const j = await o.json(); if (j && Array.isArray(j.reels)) manifest = j; } catch { /* keep empty */ } }
+  return manifest;
+}
+
+async function writeManifest(env, manifest) {
+  await env.VIDEOS.put(MANIFEST_KEY, JSON.stringify(manifest), { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+}
+
+// Entries uploaded before multi-version support have no versions[]: derive version A from the flat fields on the fly.
+function versionsOf(entry) {
+  if (!Array.isArray(entry.versions) || !entry.versions.length) {
+    entry.versions = [{ key: 'A', file: entry.file, label: entry.version_label || '', v: entry.v || 0, uploaded_at: entry.uploaded_at || null }];
+    entry.active_version = 'A';
+  }
+  return entry.versions;
+}
+
+// Keep the legacy flat fields (file, v) mirroring the active version so older consumers keep working unchanged.
+function syncActive(entry) {
+  const vs = versionsOf(entry);
+  const active = vs.find((x) => x.key === entry.active_version) || vs[0];
+  entry.active_version = active.key;
+  entry.file = active.file;
+  entry.v = active.v || 0;
+  return active;
+}
 
 async function readThread(env, reel) {
   const o = await env.VIDEOS.get(THREAD_KEY(reel));
@@ -26,9 +59,7 @@ export async function handleReels({ req, env, path, m, url, json, err, readJson,
 
   // Public: the reel list (titles, speakers, public video URLs). Same data the public /videos/ route already serves.
   if (path === '/api/reels/manifest' && m === 'GET') {
-    const o = await env.VIDEOS.get(MANIFEST_KEY);
-    let manifest = { session: null, reels: [] };
-    if (o) { try { const j = await o.json(); if (j && Array.isArray(j.reels)) manifest = j; } catch { /* keep empty */ } }
+    const manifest = await readManifest(env);
     return json(manifest, 200, { 'cache-control': 'no-cache', 'access-control-allow-origin': '*' });
   }
 
@@ -63,7 +94,10 @@ export async function handleReels({ req, env, path, m, url, json, err, readJson,
     if (!okReel(reel)) return err(400, 'bad_reel');
     if (!text) return err(400, 'empty');
     const th = await readThread(env, reel);
-    th.comments.push({ ts: new Date().toISOString(), author, text });
+    const c = { ts: new Date().toISOString(), author, text };
+    const vtag = String(b?.version || '').trim().toUpperCase();
+    if (vtag) { if (!okVersion(vtag)) return err(400, 'bad_version'); c.version = vtag; }
+    th.comments.push(c);
     await env.VIDEOS.put(THREAD_KEY(reel), JSON.stringify(th), { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
     await liveEvent(env, author, 'reels', reel, 'comment');
     return json({ ok: true, reel, count: th.comments.length }, 201);
@@ -75,13 +109,11 @@ export async function handleReels({ req, env, path, m, url, json, err, readJson,
     const caption = plain(String(b?.caption ?? ''), 5000, { multiline: true });
     if (!okReel(reel)) return err(400, 'bad_reel');
     if (!caption) return err(400, 'empty');
-    const o = await env.VIDEOS.get(MANIFEST_KEY);
-    let manifest = { session: null, reels: [] };
-    if (o) { try { const j = await o.json(); if (j && Array.isArray(j.reels)) manifest = j; } catch { /* keep empty */ } }
+    const manifest = await readManifest(env);
     const entry = manifest.reels.find((r) => r && r.id === reel);
     if (!entry) return err(404, 'not_found');
     entry.caption = caption;
-    await env.VIDEOS.put(MANIFEST_KEY, JSON.stringify(manifest), { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+    await writeManifest(env, manifest);
     await liveEvent(env, author, 'reels', reel, 'caption');
     return json({ ok: true, reel, caption });
   }
@@ -98,16 +130,69 @@ export async function handleReels({ req, env, path, m, url, json, err, readJson,
         ig = u.toString().slice(0, 500);
       } catch { return err(400, 'bad_url'); }
     }
-    const o = await env.VIDEOS.get(MANIFEST_KEY);
-    let manifest = { session: null, reels: [] };
-    if (o) { try { const j = await o.json(); if (j && Array.isArray(j.reels)) manifest = j; } catch { /* keep empty */ } }
+    const manifest = await readManifest(env);
     const entry = manifest.reels.find((r) => r && r.id === reel);
     if (!entry) return err(404, 'not_found');
     entry.posted = b?.posted === true;
     if (ig) entry.instagram_url = ig; else delete entry.instagram_url;
-    await env.VIDEOS.put(MANIFEST_KEY, JSON.stringify(manifest), { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+    await writeManifest(env, manifest);
     await liveEvent(env, author, 'reels', reel, 'posted');
     return json({ ok: true, reel, posted: entry.posted, instagram_url: entry.instagram_url || null });
+  }
+
+  // Register (or refresh, on re-render) one version of a reel. The MP4 itself is uploaded to R2 by the
+  // review agent beforehand; this endpoint only records metadata and never deletes other versions.
+  if (path === '/api/reels/version' && m === 'POST') {
+    const b = await readJson(req);
+    const reel = String(b?.reel || '');
+    const key = String(b?.key || '').trim().toUpperCase();
+    const file = String(b?.file || '');
+    if (!okReel(reel)) return err(400, 'bad_reel');
+    if (!okVersion(key)) return err(400, 'bad_version');
+    if (!okFile(file)) return err(400, 'bad_file');
+    const manifest = await readManifest(env);
+    const entry = manifest.reels.find((r) => r && r.id === reel);
+    if (!entry) return err(404, 'not_found');
+    const vs = versionsOf(entry);
+    const label = plain(String(b?.label ?? ''), 120);
+    const note = plain(String(b?.note ?? ''), 500, { multiline: true });
+    let ver = vs.find((x) => x.key === key);
+    if (ver) {
+      ver.file = file;
+      if (label) ver.label = label;
+      if (note) ver.note = note;
+      ver.v = Date.now();
+      ver.uploaded_at = new Date().toISOString();
+    } else {
+      ver = { key, file, label, v: Date.now(), uploaded_at: new Date().toISOString() };
+      if (note) ver.note = note;
+      vs.push(ver);
+      vs.sort((a, b2) => a.key.localeCompare(b2.key));
+    }
+    if (!entry.active_version) entry.active_version = ver.key;
+    syncActive(entry);
+    await writeManifest(env, manifest);
+    await liveEvent(env, author, 'reels', reel, 'version');
+    return json({ ok: true, reel, version: ver, active_version: entry.active_version }, 201);
+  }
+
+  // Choose which version the public page and the mirrored flat fields point to.
+  if (path === '/api/reels/active-version' && m === 'POST') {
+    const b = await readJson(req);
+    const reel = String(b?.reel || '');
+    const key = String(b?.key || '').trim().toUpperCase();
+    if (!okReel(reel)) return err(400, 'bad_reel');
+    if (!okVersion(key)) return err(400, 'bad_version');
+    const manifest = await readManifest(env);
+    const entry = manifest.reels.find((r) => r && r.id === reel);
+    if (!entry) return err(404, 'not_found');
+    const vs = versionsOf(entry);
+    if (!vs.some((x) => x.key === key)) return err(404, 'version_not_found');
+    entry.active_version = key;
+    syncActive(entry);
+    await writeManifest(env, manifest);
+    await liveEvent(env, author, 'reels', reel, 'active-version');
+    return json({ ok: true, reel, active_version: entry.active_version, file: entry.file });
   }
 
   return err(404, 'not_found');

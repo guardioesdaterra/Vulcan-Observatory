@@ -1,0 +1,25 @@
+name = "vulcan-preview"
+main = "workers/vulcan-api/serve.mjs"
+compatibility_date = "2024-11-01"
+
+[triggers]
+crons = ["41 11 * * *"]
+
+[[kv_namespaces]]
+binding = "ALLOW"
+id = "13c424bf2cc74d5cac6ed02e2b10f7f6"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "vulcan-preview"
+
+[vars]
+ALLOWED_ORIGIN = "https://vulcan-preview.earthguardians-host.workers.dev,https://guardioesdaterra.github.io,https://eg-observatory-ops.pages.dev"
+GOOGLE_CLIENT_ID = "969531507126-kn3tfv8jh097c7jp0pv8omi62dtg6nb9.apps.googleusercontent.com"
+MAIL_FROM = "Observatório do Vulcão <boletim@vulcao.bhumisparshaschool.org>"
+SUPABASE_URL = "https://lfyvociptzyhjtrxwhhf.supabase.co"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGi8rYPzLE5oIssd"
+
+[[r2_buckets]]
+binding = "VIDEOS"
+bucket_name = "eg-camara-videos"
