@@ -30,7 +30,7 @@ export function loadProjectTurnstile() {
     if (instance()) { loaded(); return }
     script = document.createElement('script')
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-    script.async = true
+    script.async = false
     script.onload = loaded; script.onerror = fail
     document.head.appendChild(script)
   }).catch((err) => { loading = undefined; throw err })

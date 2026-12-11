@@ -72,10 +72,11 @@ export async function handlePublic(c) {
 // Fields currently different from what the suggestion was made against (needs an explicit "apply anyway" from the admin).
 function staleFields(s, place) {
   if (s.kind !== 'fields') return [];
+  const eq = (a, b) => { const av = a ?? null, bv = b ?? null; if (av !== null && bv !== null && (typeof av === 'object' || typeof bv === 'object')) return JSON.stringify(av) === JSON.stringify(bv); return av === bv; };
   const out = [], ch = (s.payload && s.payload.changes) || {}, base = s.base || {};
   for (const k of Object.keys(ch)) {
-    if (k === 'community') { const cur = communityOf(place); for (const ck of Object.keys(ch.community)) if ((cur[ck] ?? null) !== ((base.community || {})[ck] ?? null)) out.push('community.' + ck); }
-    else if ((place[k] ?? null) !== (base[k] ?? null)) out.push(k);
+    if (k === 'community') { const cur = communityOf(place); for (const ck of Object.keys(ch.community)) if (!eq(cur[ck], (base.community || {})[ck])) out.push('community.' + ck); }
+    else if (!eq(place[k], base[k])) out.push(k);
   }
   return out;
 }
