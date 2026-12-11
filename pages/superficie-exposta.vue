@@ -1,0 +1,159 @@
+<template>
+  <main class="se">
+    <PageHead
+      :kicker="L('Radiografia · internet da região do vulcão', 'X-ray · the volcano region internet')"
+      :title="L('Superfície exposta', 'Exposed surface')"
+      :lede="L('Quantos equipamentos das 13 cidades do planalto aparecem na internet aberta: roteadores, câmeras, portas e serviços visíveis para qualquer pessoa, em qualquer lugar do mundo. Os números vêm do catálogo do Shodan, que varre a internet continuamente. Nada aqui foi varrido ou acessado por nós.', 'How many devices across the plateau\'s 13 cities show up on the open internet: routers, cameras, ports and services visible to anyone, anywhere in the world. The numbers come from the Shodan catalog, which scans the internet continuously. Nothing here was scanned or accessed by us.')" />
+
+    <section class="se-s" :aria-label="L('Totais da região', 'Region totals')">
+      <ul class="se-stats">
+        <li><b class="display">{{ fmt(reg.hosts) }}</b><span>{{ L('dispositivos respondendo na internet', 'devices answering on the internet') }}</span></li>
+        <li><b class="display">{{ fmt(totalCams) }}</b><span>{{ L('câmeras e DVRs de videomonitoramento', 'surveillance cameras and DVRs') }}</span></li>
+        <li><b class="display">{{ fmt(reg.rtsp554) }}</b><span>{{ L('portas de vídeo (RTSP) abertas', 'open video ports (RTSP)') }}</span></li>
+        <li><b class="display">{{ fmt(reg.tr069_7547) }}</b><span>{{ L('painéis de provedor (TR-069) expostos', 'exposed ISP panels (TR-069)') }}</span></li>
+        <li><b class="display">{{ fmt(reg.telnet23) }}</b><span>{{ L('equipamentos com telnet aberto', 'devices with open telnet') }}</span></li>
+      </ul>
+      <p class="se-note mono">{{ L('Leitura de', 'Reading from') }} {{ dataLeitura }} · {{ L('raio de', 'radius of') }} {{ reg.raio_km }} km {{ L('a partir de Poços de Caldas', 'from Poços de Caldas') }} · {{ L('fonte', 'source') }}: {{ EXPOSICAO.fonte }}</p>
+    </section>
+
+    <section class="se-s" aria-labelledby="se-h-cidades">
+      <h2 id="se-h-cidades">{{ L('Por cidade', 'By city') }}</h2>
+      <ul class="se-cities">
+        <li v-for="c in cidadesOrd" :key="c.nome" :class="{ zero: !c.hosts }">
+          <div class="se-cl">
+            <span class="se-cn serif">{{ c.nome }} <small class="mono">{{ c.uf }}</small></span>
+            <b class="display">{{ c.hosts ? fmt(c.hosts) : '—' }}</b>
+          </div>
+          <div class="se-track" aria-hidden="true"><i :style="{ width: barW(c.hosts) }" /></div>
+          <p v-if="c.hosts" class="se-cd mono">
+            {{ L('câmeras/DVRs', 'cameras/DVRs') }}: {{ c.hikvision + c.dahua }} · RTSP: {{ c.rtsp }}<template v-if="c.govbr"> · gov.br: {{ c.govbr }}</template>
+          </p>
+          <p v-else class="se-cd mono">{{ L('sem IPs geolocalizados na cidade; os dela contam nos polos vizinhos', 'no IPs geolocated in the city; its devices count under the neighboring hubs') }}</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="se-s" aria-labelledby="se-h-oq">
+      <h2 id="se-h-oq">{{ L('O que mais aparece', 'What shows up the most') }}</h2>
+      <ul class="se-bars">
+        <li v-for="[nome, n] in reg.top_produtos.slice(0, 8)" :key="nome">
+          <div class="se-bl"><span>{{ nome }}</span><b class="display">{{ fmt(n) }}</b></div>
+          <div class="se-track" aria-hidden="true"><i :style="{ width: barP(n, reg.top_produtos[0][1]) }" /></div>
+        </li>
+      </ul>
+      <h3 class="se-h3">{{ L('Vulnerabilidades conhecidas mais vistas', 'Most seen known vulnerabilities') }}</h3>
+      <ul class="se-vulns">
+        <li v-for="[cve, n] in reg.top_vulns" :key="cve" class="mono">
+          <b>{{ cve.toUpperCase() }}</b> · {{ fmt(n) }} {{ L('dispositivos', 'devices') }}
+          <span class="muted">{{ VULN_NOTA[cve] ? L(VULN_NOTA[cve][0], VULN_NOTA[cve][1]) : '' }}</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="se-s" aria-labelledby="se-h-prot">
+      <h2 id="se-h-prot">{{ L('O que isso significa (e como se proteger)', 'What this means (and how to protect yourself)') }}</h2>
+      <p class="se-p">{{ L('Aparecer nessa lista não quer dizer que alguém invadiu nada: quer dizer que o equipamento responde para a internet inteira. Câmera, DVR ou roteador com senha de fábrica e painel aberto é o caminho mais comum de invasão em cidades pequenas.', 'Showing up on this list does not mean anything was hacked: it means the device answers to the whole internet. A camera, DVR or router with a factory password and an open panel is the most common way in for break-ins in small towns.') }}</p>
+      <ul class="se-tips">
+        <li>{{ L('Troque a senha padrão de câmeras, DVRs e roteadores.', 'Change the factory password on cameras, DVRs and routers.') }}</li>
+        <li>{{ L('Atualize o firmware dos equipamentos; as falhas mais vistas acima têm correção há anos.', 'Update device firmware; the most seen flaws above have had fixes for years.') }}</li>
+        <li>{{ L('Não exponha câmera nem painel direto na internet: prefira o aplicativo do fabricante ou uma VPN.', 'Do not expose cameras or panels directly to the internet: prefer the maker\'s app or a VPN.') }}</li>
+        <li>{{ L('Desligue telnet e o painel TR-069 se você não usa.', 'Turn off telnet and the TR-069 panel if you do not use them.') }}</li>
+        <li>{{ L('Empresa, escola ou órgão público: peça ao provedor uma revisão do firewall e feche o que não precisa estar aberto.', 'Business, school or public office: ask your provider for a firewall review and close what does not need to be open.') }}</li>
+      </ul>
+    </section>
+
+    <section class="se-s" aria-labelledby="se-h-met">
+      <details class="se-d">
+        <summary class="mono">{{ L('Metodologia e limites', 'Methodology and limits') }}</summary>
+        <ul class="se-list">
+          <li>{{ L('Fonte: Shodan (shodan.io), um censo passivo e contínuo da internet. Nós só consultamos o catálogo; nenhum equipamento da região foi acessado ou varrido pelo observatório.', 'Source: Shodan (shodan.io), a passive and continuous census of the internet. We only queried the catalog; no device in the region was accessed or scanned by the observatory.') }}</li>
+          <li>{{ L('As consultas por cidade usam a geolocalização de IP do Shodan. Provedores regionais registram blocos inteiros na cidade-polo, então Caldas, Santa Rita de Caldas, Divinolândia e São Sebastião da Grama aparecem zeradas: os equipamentos delas contam nas cidades vizinhas.', 'Per-city queries use Shodan\'s IP geolocation. Regional providers register whole blocks in the hub city, so Caldas, Santa Rita de Caldas, Divinolândia and São Sebastião da Grama show zero: their devices count under the neighboring cities.') }}</li>
+          <li>{{ L('Os totais mudam um pouco entre leituras, conforme o Shodan atualiza o catálogo. Esta leitura é de', 'Totals shift slightly between readings as Shodan updates its catalog. This reading is from') }} {{ dataLeitura }}.</li>
+          <li>{{ L('Não publicamos endereços IP nem equipamentos individuais. Esta página mostra só agregados: informar sem expor ninguém.', 'We do not publish IP addresses or individual devices. This page shows aggregates only: to inform without exposing anyone.') }}</li>
+        </ul>
+      </details>
+      <p class="se-more">
+        <NuxtLink to="/cameras" class="se-b">{{ L('Ver as câmeras públicas ao vivo', 'See the public live cameras') }}</NuxtLink>
+        <NuxtLink to="/fontes" class="se-b">{{ L('Todas as fontes do site', 'All site sources') }}</NuxtLink>
+      </p>
+    </section>
+  </main>
+</template>
+
+<script setup lang="ts">
+// /superficie-exposta — "exposed surface" x-ray of the plateau's internet.
+// Why: how visible the region's devices are from the open internet is part of
+// documenting the territory, and nudges residents and city halls to close what
+// should not be open. How: renders the Shodan snapshot in content/exposicao.ts
+// (aggregates only, never individual IPs or devices — informing must not expose
+// anyone). Adding a new reading means regenerating that file.
+import { EXPOSICAO } from '~/content/exposicao'
+
+const { locale } = useLocale()
+const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
+useHead(() => ({ title: L('Superfície exposta · Vulcan Observatory', 'Exposed surface · Vulcan Observatory') }))
+
+const reg = EXPOSICAO.regiao
+const cidadesOrd = [...EXPOSICAO.cidades].sort((a, b) => b.hosts - a.hosts)
+const totalCams = EXPOSICAO.cidades.reduce((s, c) => s + c.hikvision + c.dahua, 0)
+const maxHosts = Math.max(...EXPOSICAO.cidades.map((c) => c.hosts))
+const nf = () => (locale.value === 'en' ? 'en-US' : 'pt-BR')
+const fmt = (n: number) => Math.round(n).toLocaleString(nf())
+const barW = (n: number) => Math.max(1, (n / maxHosts) * 100) + '%'
+const barP = (n: number, max: number) => Math.max(1, (n / max) * 100) + '%'
+const dataLeitura = computed(() => {
+  const [y, m, d] = EXPOSICAO.gerado_em.split('-').map(Number)
+  return new Date(y, m - 1, d).toLocaleDateString(nf(), { day: 'numeric', month: 'long', year: 'numeric' })
+})
+// Plain-language notes for the CVEs Shodan reports most in the region.
+const VULN_NOTA: Record<string, [string, string]> = {
+  'cve-2020-11022': ['jQuery antiga em sites e portais', 'old jQuery on sites and portals'],
+  'cve-2020-11023': ['jQuery antiga em sites e portais', 'old jQuery on sites and portals'],
+  'cve-2019-11358': ['jQuery antiga em sites e portais', 'old jQuery on sites and portals'],
+  'cve-2015-9251': ['jQuery antiga em sites e portais', 'old jQuery on sites and portals'],
+  'cve-2019-11072': ['servidor lighttpd desatualizado', 'outdated lighttpd server'],
+}
+</script>
+
+<style scoped>
+main.se .se-s { padding-top: clamp(2.5rem, 6vw, 5rem) }
+main.se h2 { font-size: clamp(1.9rem, 4.5vw, 3.2rem); font-weight: 400; line-height: 1.04; margin: .4rem 0 1.4rem; max-width: 24ch }
+main.se .se-h3 { font-size: 1.6rem; font-weight: 400; margin: 2.2rem 0 .8rem }
+main.se .se-p { max-width: 70ch; font-size: 1.02rem; line-height: 1.5 }
+
+main.se .se-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem }
+main.se .se-stats li { border: 2px solid var(--ink); border-radius: 16px; padding: .9rem 1rem; display: grid; gap: .3rem; align-content: start }
+main.se .se-stats b { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 400; color: var(--acc-t) }
+main.se .se-stats span { font-size: .85rem; color: var(--mut) }
+main.se .se-note { font-size: .72rem; color: var(--mut); margin: 1rem 0 0 }
+
+main.se .se-cities { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3rem; max-width: 60rem }
+main.se .se-cities li { min-width: 0; display: grid; gap: .35rem }
+main.se .se-cl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; align-items: baseline }
+main.se .se-cn { font-size: 1.05rem } main.se .se-cn small { color: var(--mut); font-size: .7rem }
+main.se .se-cl b { font-weight: 400; font-size: 1.5rem }
+main.se .se-cities li.zero .se-cl { opacity: .55 }
+main.se .se-track { height: 22px; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden }
+main.se .se-track i { display: block; height: 100%; background: var(--acc) }
+main.se .se-cities li.zero .se-track i { background: transparent }
+main.se .se-cd { margin: 0; font-size: .72rem; color: var(--mut) }
+
+main.se .se-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; max-width: 60rem }
+main.se .se-bars li { display: grid; gap: .3rem }
+main.se .se-bl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .8rem; align-items: baseline }
+main.se .se-bl span { font-size: .95rem; overflow-wrap: anywhere } main.se .se-bl b { font-weight: 400; font-size: 1.3rem }
+main.se .se-vulns { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; max-width: 70ch; font-size: .82rem }
+main.se .se-vulns b { color: var(--acc-t) }
+main.se .se-vulns .muted { color: var(--mut); display: block }
+
+main.se .se-tips { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .8rem; max-width: 70ch }
+main.se .se-tips li { border-top: 2px solid var(--ink); padding-top: .6rem; font-size: .95rem }
+
+main.se .se-d { border: 2px solid var(--ink); border-radius: 16px; padding: .4rem 1rem; max-width: 80ch }
+main.se .se-d summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: .78rem }
+main.se .se-list { list-style: none; margin: .6rem 0 1rem; padding: 0; display: grid; gap: .8rem; max-width: 70ch }
+main.se .se-list li { border-top: 2px solid var(--ink); padding-top: .6rem; font-size: .92rem }
+main.se .se-more { margin: 1.4rem 0 0; display: flex; gap: .8rem; flex-wrap: wrap; padding-bottom: 4rem }
+main.se .se-b { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border: 2px solid var(--ink); border-radius: 99px; color: var(--ink); text-decoration: none; font-size: .8rem; font-weight: 600 }
+main.se .se-b:hover { border-color: var(--acc); color: var(--acc-t) }
+</style>
