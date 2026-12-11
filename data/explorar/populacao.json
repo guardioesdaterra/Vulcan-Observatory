@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-08T19:01:35.241Z",
+ "fetched_at": "2026-12-10T23:31:31.306Z",
  "source": "IBGE, Censo Demográfico 2022 (SIDRA tabela 4714)",
  "source_url": "https://sidra.ibge.gov.br/tabela/4714",
  "period": "2022",
@@ -38,6 +38,36 @@
    "city": "Ibitiúra de Minas",
    "ibge": 3129905,
    "population": 3365
+  },
+  {
+   "city": "Bandeira do Sul",
+   "ibge": 3105301,
+   "population": 5943
+  },
+  {
+   "city": "Divinolândia",
+   "ibge": 3513900,
+   "population": 11158
+  },
+  {
+   "city": "Santo Antônio do Jardim",
+   "ibge": 3548104,
+   "population": 6126
+  },
+  {
+   "city": "Botelhos",
+   "ibge": 3108404,
+   "population": 14828
+  },
+  {
+   "city": "São Sebastião da Grama",
+   "ibge": 3550803,
+   "population": 10441
+  },
+  {
+   "city": "Vargem Grande do Sul",
+   "ibge": 3556404,
+   "population": 40133
   }
  ]
 }
