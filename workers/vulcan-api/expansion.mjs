@@ -1,3 +1,4 @@
+import { beginProjectMedia, mediaManifest, mediaEnabled, projectMediaApproval } from './project-media.mjs';
 // Expansion: opportunities, projects (typed blocks), entity messages (private to the entity).
 // Public reads come from the *_public views (approved only). Messages have NO public view:
 // they are readable only by the profile owner/editor (entity_roles, 032) or an admin, via session.
@@ -62,7 +63,7 @@ export async function expansionPublic(c) {
 
   if (path === '/api/projects/suggest/config' && m === 'GET') {
     const ready = !!(sbReady(env) && env.ALLOW && env.TURNSTILE_SECRET && env.TURNSTILE_SITE_KEY);
-    return json({ ready, siteKey: ready ? env.TURNSTILE_SITE_KEY : '' }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+    return json({ ready, siteKey: ready ? env.TURNSTILE_SITE_KEY : '', mediaReady: ready && mediaEnabled(env) }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
   }
 
   if (path === '/api/projects/suggest' && m === 'POST') {
@@ -78,6 +79,12 @@ export async function expansionPublic(c) {
     if (title.length < 3 || summary.length < 10 || city.length < 2 || name.length < 2 || !['person', 'place'].includes(owner_type)) return err(400, 'missing_fields');
     const source = normalizeProjectSource(b.source_url);
     if (!source) return err(400, 'bad_source');
+    let manifest;
+    if (b.media !== undefined) {
+      try { manifest = mediaManifest(b.media); }
+      catch (e) { if (e.status && e.code) return err(e.status, e.code); throw e; }
+      if (!mediaEnabled(env)) return err(503, 'media_unavailable');
+    }
     if (!(await turnstileOk(req, env, b.turnstile))) return err(400, 'captcha_failed');
     const pending = await sbJson(env, 'vulcan_projects?status=eq.pending&origin=eq.public_form&select=id&limit=200');
     if (pending?.length >= 200) return err(503, 'queue_full');
@@ -91,6 +98,7 @@ export async function expansionPublic(c) {
       sources: [{ system: 'public_form', url: source, collected_at: new Date().toISOString().slice(0, 10) }],
       review_note: name, origin: 'public_form', status: 'pending',
     };
+    if (manifest) return beginProjectMedia(c, row, manifest);
     const saved = await sbJson(env, 'vulcan_projects?select=id,status', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
     if (saved?.[0]?.id !== id) return err(502, 'save_failed');
     return json({ id, status: 'pending' }, 201);
@@ -547,7 +555,7 @@ export async function expansionSession(c) {
     if (!ownerType || !UUID.test(ownerId)) return err(400, 'bad_owner');
     const id = String(b.id || '');
     if (id && !UUID.test(id)) return err(400, 'bad_id');
-    const before = id ? ((await sbJson(env, 'vulcan_projects?id=eq.' + id + '&select=slug,status,origin,review_note,updated_at')) || [])[0] : null;
+    const before = id ? ((await sbJson(env, 'vulcan_projects?id=eq.' + id + '&select=id,slug,status,origin,review_note,updated_at')) || [])[0] : null;
     if (id && !before) return err(404, 'not_found');
     if (before?.origin === 'public_form' && b.expected_updated_at && String(b.expected_updated_at) !== before.updated_at) return err(409, 'already_reviewed');
     let slug = slugify(cleanT(b.slug, 80) || (before && before.slug) || cleanT(b.title, 200)) || 'projeto';
@@ -566,6 +574,11 @@ export async function expansionSession(c) {
     if (!row.title) return err(400, 'missing_fields');
     if (row.status === 'approved' && !(await validProjectOwner(env, sbJson, ownerType, ownerId))) return err(400, 'bad_owner');
     if (row.status === 'approved' && before?.origin === 'public_form' && !row.sources.some((s) => normalizeProjectSource(s.url))) return err(400, 'bad_source');
+    if (row.status === 'approved' && before?.origin === 'public_form') {
+      const selection = await projectMediaApproval(c, before, b.media_ids);
+      if (selection.error) return err(409, selection.error);
+      Object.assign(row, selection);
+    }
     const guard = before?.origin === 'public_form' ? '&updated_at=eq.' + esc(before.updated_at) : '';
     const out = id
       ? await sbJson(env, 'vulcan_projects?id=eq.' + id + guard, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
