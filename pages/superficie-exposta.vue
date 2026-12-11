@@ -60,6 +60,18 @@
       <p class="se-viz mono">{{ L('Recorte que chama atenção: Minas Gerais é o estado com mais câmeras e DVRs Hikvision respondendo na internet no país inteiro.', 'One cut stands out: Minas Gerais is the state with the most Hikvision cameras and DVRs answering on the internet in the whole country.') }}</p>
     </section>
 
+    <section class="se-s" aria-labelledby="se-h-chk">
+      <h2 id="se-h-chk">{{ L('Os números batem?', 'Do the numbers check out?') }}</h2>
+      <p class="se-p">{{ L('Outros quatro censos passivos da internet, mantidos por organizações diferentes e cada um varrendo do seu jeito, medem a mesma coisa. Conferimos os totais desta página contra todos eles.', 'Four other passive internet censuses, run by different organizations and each scanning in its own way, measure the same thing. We checked this page\'s totals against all of them.') }}</p>
+      <ul class="se-stats se-chkstats">
+        <li><b class="display">{{ chkBrFaixa }}</b><span>{{ L('dispositivos no Brasil inteiro, conforme o censo', 'devices across Brazil, depending on the census') }}</span></li>
+        <li><b class="display">{{ chkPcFaixa }}</b><span>{{ L('só em Poços de Caldas, na convergência de três censos', 'in Poços de Caldas alone, where three censuses converge') }}</span></li>
+      </ul>
+      <p class="se-p">{{ L('No país todo, os quatro censos independentes encontram entre', 'Countrywide, the four independent censuses find between') }} <b>{{ mi(chk.brasil[3]) }}</b> {{ L('e', 'and') }} <b>{{ mi(chk.brasil[0]) }}</b> {{ L('dispositivos respondendo; o censo de referência desta página, o mais abrangente deles, encontra', 'answering devices; this page\'s reference census, the most comprehensive of them, finds') }} <b>{{ mi(br.hosts) }}</b>. {{ L('Em Poços de Caldas, três censos convergem para a faixa de 7 a 9 mil dispositivos (', 'In Poços de Caldas, three censuses converge on a 7-9 thousand device range (') }}{{ fmt(chk.pocos[2]) }}, {{ fmt(chk.pocos[1]) }} {{ L('e', 'and') }} {{ fmt(chk.pocos[0]) }} {{ L('em leituras recentes); o quarto, mais conservador, conta', 'in recent readings); the fourth, more conservative one, counts') }} {{ fmt(chk.pocos[3]) }}. {{ L('A cidade sozinha: os 21 mil do topo da página cobrem as 13 cidades e vizinhas num raio de 40 km.', 'That is the city alone: the 21 thousand at the top of the page cover the 13 cities and neighbors within a 40 km radius.') }}</p>
+      <p class="se-p">{{ L('Cada censo cobre portas diferentes, atualiza em ritmos diferentes e rotula cidades com precisões diferentes; alguns contam observações de ativos, outros hosts únicos. Os números não são intercambiáveis um a um, e a checagem valida a ordem de grandeza, não fecha a conta. Em todos eles, porém, a conclusão se repete: há milhares de equipamentos da região, e milhões no país, visíveis para a internet inteira.', 'Each census covers different ports, updates at different rhythms and labels cities with different precision; some count asset observations, others unique hosts. The numbers are not one-to-one interchangeable, and the check validates the order of magnitude rather than closing the account. In all of them, though, the conclusion repeats: there are thousands of devices in the region, and millions in the country, visible to the whole internet.') }}</p>
+      <p class="se-note mono">{{ L('Checagem cruzada de', 'Cross-check from') }} {{ chkData }} · {{ L('quatro censos passivos independentes da internet', 'four independent passive internet censuses') }}</p>
+    </section>
+
     <section class="se-s" aria-labelledby="se-h-oq">
       <h2 id="se-h-oq">{{ L('O que mais aparece', 'What shows up the most') }}</h2>
       <ul class="se-bars">
@@ -99,6 +111,7 @@
           <li>{{ L('A soma das cidades não fecha com o total da região: o raio de 40 km também cobre cidades vizinhas fora do planalto, listadas abaixo da tabela.', 'The city rows do not add up to the region total: the 40 km radius also covers neighboring towns off the plateau, listed below the table.') }}</li>
           <li>{{ L('Os totais mudam um pouco entre leituras, conforme o catálogo é atualizado. Esta leitura é de', 'Totals shift slightly between readings as the catalog is updated. This reading is from') }} {{ dataLeitura }}.</li>
           <li>{{ L('A camada Brasil usa o mesmo censo no país inteiro, agregado por estado (os rótulos de estado do catálogo). São Paulo lidera em volume absoluto por concentrar data centers e provedores.', 'The Brazil layer uses the same census across the whole country, aggregated by state (the catalog\'s state labels). São Paulo leads in absolute volume because it concentrates data centers and providers.') }}</li>
+          <li>{{ L('A checagem cruzada ("Os números batem?") consultou quatro outros censos passivos e independentes da internet na mesma data da leitura principal. Cada um tem cobertura, cadência e unidade próprias; usamos os totais para validar a ordem de grandeza, não para fechar a conta.', 'The cross-check ("Do the numbers check out?") queried four other passive and independent internet censuses on the same date as the main reading. Each has its own coverage, cadence and unit; we use the totals to validate the order of magnitude, not to close the account.') }}</li>
           <li>{{ L('Não publicamos endereços IP nem equipamentos individuais. Esta página mostra só agregados: informar sem expor ninguém.', 'We do not publish IP addresses or individual devices. This page shows aggregates only: to inform without exposing anyone.') }}</li>
         </ul>
       </details>
@@ -125,6 +138,7 @@ useHead(() => ({ title: L('Superfície exposta · Vulcan Observatory', 'Exposed 
 
 const reg = EXPOSICAO.regiao
 const br = EXPOSICAO.brasil
+const chk = EXPOSICAO.checagem
 const brCams = br.hikvision + br.dahua
 const UF_NOME: Record<string, string> = {
   AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal',
@@ -139,6 +153,15 @@ const totalCams = EXPOSICAO.cidades.reduce((s, c) => s + c.hikvision + c.dahua, 
 const maxHosts = Math.max(...EXPOSICAO.cidades.map((c) => c.hosts))
 const nf = () => (locale.value === 'en' ? 'en-US' : 'pt-BR')
 const fmt = (n: number) => Math.round(n).toLocaleString(nf())
+// Compact million-scale label for the census cross-check ("16,7 mi" / "16.7 M").
+const mi = (n: number) =>
+  (n / 1e6).toLocaleString(nf(), { maximumFractionDigits: 1 }) + (locale.value === 'en' ? ' M' : ' mi')
+const chkBrFaixa = computed(() => `${mi(chk.brasil[3])}–${mi(br.hosts)}`)
+const chkPcFaixa = computed(() => (locale.value === 'en' ? '7–9 thousand' : '7–9 mil'))
+const chkData = computed(() => {
+  const [y, m, d] = chk.lido_em.split('-').map(Number)
+  return new Date(y, m - 1, d).toLocaleDateString(nf(), { day: 'numeric', month: 'long', year: 'numeric' })
+})
 const barW = (n: number) => Math.max(1, (n / maxHosts) * 100) + '%'
 const barP = (n: number, max: number) => Math.max(1, (n / max) * 100) + '%'
 const dataLeitura = computed(() => {
