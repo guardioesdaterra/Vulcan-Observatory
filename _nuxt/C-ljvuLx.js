@@ -1,0 +1,1 @@
+import{Q as a,K as o}from"./Dba66q_d.js";const u=()=>o("vo-hero-up",()=>({})),r=()=>{const e=a().app.baseURL,t=u();return s=>s.startsWith("up-")?t.value[s]?.url||`${e}img/sc-03.webp`:s.startsWith("/")?`${e.replace(/\/$/,"")}${s}`:`${e}img/${s}.webp`};export{u as a,r as u};

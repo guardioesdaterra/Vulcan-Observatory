@@ -1,0 +1,1 @@
+import{_ as t}from"./BRFt112I.js";import{_ as r,S as e,o as _}from"./Dba66q_d.js";import"./DI-5Dfq1.js";import"./vnStUHb-.js";import"./DwR7LIZY.js";import"./DDInRE_A.js";import"./C-ljvuLx.js";import"./BQoYoEal.js";const c={};function n(m,p){const o=t;return _(),e(o,{"agent-route":""})}const g=r(c,[["render",n]]);export{g as default};
