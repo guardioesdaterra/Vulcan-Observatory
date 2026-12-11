@@ -18,7 +18,7 @@
       <div v-if="b.withImg.length" class="cpn-slider">
         <div class="cpn-track" :ref="(el) => (tracks[b.key] = el as HTMLElement)">
           <component :is="linkTag(i)" v-for="i in b.withImg" :key="b.key + i.name" v-bind="linkProps(i)" class="cpn-card" data-cursor="ver" :style="cardStyle(b, i)">
-            <span class="cpn-ph"><img :src="i.img" :alt="t('Foto de') + ' ' + i.name" loading="lazy" decoding="async" @error="hideImg" /></span>
+            <span class="cpn-ph"><img :src="i.img ?? undefined" :alt="t('Foto de') + ' ' + i.name" loading="lazy" decoding="async" @error="hideImg" /></span>
             <span class="mono cpn-c">{{ i.city }}</span>
             <span class="display cpn-n">{{ i.name }}</span>
             <span v-if="i.credit" class="mono cpn-cr">{{ i.credit }}</span>

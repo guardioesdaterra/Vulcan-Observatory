@@ -348,15 +348,17 @@ function spy() {
   }, { rootMargin: '-140px 0px -55% 0px' })
   for (const sec of sections.value) { const el = document.getElementById(sec.id); if (el) io.observe(el) }
 }
-const onScroll = () => {
+const updateScroll = () => {
   const r = navEl.value?.getBoundingClientRect(); stuck.value = !!r && r.top <= 73 && r.bottom > 0
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 8) {
-    const last = [...sections].reverse().find((x) => document.getElementById(x.id))
+    const last = sections.value.slice().reverse().find((x) => document.getElementById(x.id))
     if (last) active.value = last.id
   }
 }
-onMounted(() => { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); spy() })
-onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); io?.disconnect() })
+let scrollFrame = 0
+const onScroll = () => { if (!scrollFrame) scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; updateScroll() }) }
+onMounted(() => { window.addEventListener('scroll', onScroll, { passive: true }); updateScroll(); spy() })
+onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(scrollFrame); io?.disconnect() })
 import { MUN_SLUGS } from '~/content/municipios'
 const route = useRoute()
 const { t, locale } = useLocale()

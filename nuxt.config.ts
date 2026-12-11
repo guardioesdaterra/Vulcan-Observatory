@@ -31,5 +31,17 @@ export default defineNuxtConfig({
   },
   runtimeConfig: { public: { googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '' } },
   nitro: { devProxy: process.env.VO_DEV_API ? { '/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true }, '/Vulcan-Observatory/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true } } : undefined, prerender: { routes: ['/', '/conta', '/boletim', '/mapa', '/explorar', '/sobre', '/fontes', '/perguntas', '/soberania', '/privacidade', '/termos', '/jornal', '/contribuir', '/lugar', '/posts', '/post', '/pessoa', '/pessoas', '/oportunidades', '/projetos', '/evento-12-dez', '/isso-me-afeta', '/leitor', '/boatos', '/agua-em-numeros', '/projeto', '/quem-bebe', '/curriculo', '/adicionar-pessoa', ...['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas', 'bandeira-do-sul', 'divinolandia', 'santo-antonio-do-jardim', 'botelhos', 'sao-sebastiao-da-grama', 'vargem-grande-do-sul'].map((c) => '/municipio/' + c)], crawlLinks: false, ignore: ['/legacy'] } },
+  hooks: {
+    // Static hosts need real HTML files for direct profile links. Fetch only the
+    // published directory at build time; the profile/CV data still loads live.
+    async 'prerender:routes'(ctx) {
+      const api = process.env.VO_PROFILE_INDEX_API || 'https://vulcan-preview.earthguardians-host.workers.dev'
+      const response = await fetch(`${api.replace(/\/$/, '')}/api/people`, { signal: AbortSignal.timeout(12_000) })
+      if (!response.ok) throw new Error(`Could not build public profile routes: HTTP ${response.status}`)
+      const result = await response.json() as { people?: { slug?: string }[] }
+      if (!Array.isArray(result.people)) throw new Error('Could not build public profile routes: missing people list')
+      for (const { slug } of result.people) if (slug && /^[a-z0-9-]{1,80}$/.test(slug)) ctx.routes.add(`/pessoa/${slug}`)
+    },
+  },
   typescript: { strict: true },
 })

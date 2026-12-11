@@ -190,7 +190,7 @@ async function mergePdf() {
     }
     if (!n) { mergeMsg.value = L('Nenhuma edição deste período nas cidades escolhidas.', 'No edition of this period in the chosen cities.'); return }
     const bytes = await out.save()
-    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
+    const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }))
     const a = document.createElement('a')
     a.href = url; a.download = `jornal-vulcao-${kind.value}-${new Date().toISOString().slice(0, 10)}.pdf`; a.click()
     setTimeout(() => URL.revokeObjectURL(url), 8000)

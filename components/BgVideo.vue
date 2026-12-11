@@ -1,7 +1,7 @@
 <template>
   <div ref="box" class="bgv" aria-hidden="true">
     <img class="bgv-p" :src="poster" alt="" loading="lazy" decoding="async" />
-    <video v-if="enabled" ref="vid" class="bgv-v" :class="{ on: ready }" muted loop playsinline preload="none" :poster="poster" @playing="ready = true" @error="onErr" @timeupdate="clamp" @ended="restart" @pause="onPause" />
+    <video v-if="enabled" ref="vid" class="bgv-v" :class="{ on: ready }" muted loop playsinline preload="none" :poster="poster" @playing="ready = true" @error="onErr" @timeupdate="clamp" @ended="restart"  />
     <div class="bgv-scrim" />
   </div>
   <div v-if="bubble" class="bgv-rail" aria-hidden="true">
@@ -20,9 +20,9 @@ export const waitGate = () => gate ||= new Promise<void>((res) => {
   const after = () => document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true })
   if (!mobile) return after()
   const evs = ['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel']
-  const go = () => { evs.forEach((e) => removeEventListener(e, go)); res() }
+  const go = () => { clearTimeout(timer); evs.forEach((e) => removeEventListener(e, go)); res() }
   evs.forEach((e) => addEventListener(e, go, { passive: true, once: true }))
-  setTimeout(go, 12000)
+  const timer = setTimeout(go, 12000)
 })
 </script>
 
@@ -48,8 +48,10 @@ const shape = computed(() => SHAPES[idx.value % SHAPES.length])
 const side = computed(() => (idx.value % 2 ? 'sd-r' : 'sd-l'))
 
 const { on: soundOn, ratios, report, forget, target, register, setPresent } = useBgAudio()
-const onErr = () => { enabled.value = false; setPresent(props.bg, false) }
-let inView = false, withAudio = false, cur = 0, raf = 0
+const failed = ref(false)
+const onErr = () => { failed.value = true; ready.value = false; enabled.value = false; forget(props.bg) }
+let inView = false, withAudio = false, cur = 0, raf = 0, disposed = false
+let cancelAudioRetry: (() => void) | undefined
 // Sound: after the user turns it on, every visible clip gets its own volume (crossfade by how much of it is on screen).
 // First time a clip needs sound it swaps to the -a file (same clip with AAC audio) at the same position.
 const ensureAudio = () => {
@@ -60,9 +62,13 @@ const ensureAudio = () => {
   v.src = clipUrl(`${props.bg}-a`)
   v.addEventListener('loadedmetadata', () => { try { v.currentTime = t0 } catch {} if (inView) v.play().catch(() => {}) }, { once: true })
   // If the browser refused play() after the swap (user activation expired while the file loaded), retry on the next tap or key.
-  const retry = () => { if (inView && v.paused) v.play().catch(() => {}) }
-  ;['pointerdown', 'keydown', 'touchend'].forEach((e) => addEventListener(e, retry, { passive: true, once: true }))
-  v.addEventListener('canplay', retry, { once: true })
+  const events = ['pointerdown', 'keydown', 'touchend']
+  const cleanup = () => { events.forEach((e) => removeEventListener(e, retry)); v.removeEventListener('canplay', canPlay); cancelAudioRetry = undefined }
+  const retry = () => { if (!disposed && inView && v.paused) v.play().then(cleanup).catch(() => {}) }
+  const canPlay = () => { if (!v.paused) cleanup(); else retry() }
+  events.forEach((e) => addEventListener(e, retry, { passive: true }))
+  v.addEventListener('canplay', canPlay, { once: true })
+  cancelAudioRetry = cleanup
   v.load()
 }
 const step = () => {
@@ -79,7 +85,6 @@ const step = () => {
 }
 const kick = () => { if (!raf) raf = requestAnimationFrame(step) }
 watch([soundOn, ratios], () => { if (!soundOn.value) { const v = vid.value; if (v) { v.muted = true; try { v.volume = 0 } catch {} } cur = 0 } else kick() }, { deep: false })
-const onPause = () => {}
 const restart = () => { const v = vid.value; if (v) { v.currentTime = 0; if (inView) v.play().catch(() => {}) } }
 const clamp = () => { const v = vid.value; if (v && v.currentTime >= props.limit - 0.05) v.currentTime = 0 }
 let io: IntersectionObserver | undefined, io2: IntersectionObserver | undefined
@@ -93,30 +98,51 @@ onMounted(() => {
   const pimg = new Image(); pimg.crossOrigin = 'anonymous'
   pimg.onload = () => { if (!ready.value) paint(pimg, pimg.naturalWidth, pimg.naturalHeight) }
   pimg.src = poster.value
-  let last = 0, vis = false, rid = 0
-  const draw = (): void => {
-    rid = 0
+  let vis = false
+  const stopPaint = () => { cancelPaint?.(); cancelPaint = undefined }
+  let cancelPaint: (() => void) | undefined
+  const schedulePaint = () => {
     const v = vid.value
-    if (!vis) return
-    if (v && ready.value && !v.paused && v.readyState >= 2) { const n = performance.now(); if (n - last > 40) { last = n; try { paint(v, v.videoWidth, v.videoHeight) } catch {} } }
-    rid = requestAnimationFrame(draw)
+    if (cancelPaint || !vis || !v || !ready.value || v.paused || document.hidden) return
+    const frame = () => {
+      cancelPaint = undefined
+      if (!vis || v.paused || document.hidden || !ready.value) return
+      if (v.readyState >= 2) { try { paint(v, v.videoWidth, v.videoHeight) } catch {} }
+      schedulePaint()
+    }
+    if (typeof v.requestVideoFrameCallback === 'function') {
+      const id = v.requestVideoFrameCallback(frame)
+      cancelPaint = () => v.cancelVideoFrameCallback(id)
+    } else {
+      const id = window.setTimeout(frame, 40)
+      cancelPaint = () => window.clearTimeout(id)
+    }
   }
-  if (cv.value && !reduce) {
-    const bio = new IntersectionObserver((es) => { vis = !!es[0]?.isIntersecting; if (vis && !rid) rid = requestAnimationFrame(draw) }, { rootMargin: '10% 0px' })
+  if (cv.value && !reduce && 'IntersectionObserver' in window) {
+    const bio = new IntersectionObserver((es) => { vis = !!es[0]?.isIntersecting; if (vis) schedulePaint(); else stopPaint() }, { rootMargin: '10% 0px' })
     bio.observe(cv.value)
-    onBeforeUnmount(() => { bio.disconnect(); cancelAnimationFrame(rid) })
+    watch(vid, (v, _prev, invalidate) => {
+      stopPaint()
+      if (!v) return
+      v.addEventListener('playing', schedulePaint); v.addEventListener('pause', stopPaint)
+      invalidate(() => { v.removeEventListener('playing', schedulePaint); v.removeEventListener('pause', stopPaint) })
+    }, { flush: 'post' })
+    watch(ready, (loaded) => { if (loaded) schedulePaint(); else stopPaint() })
+    const visibility = () => { if (document.hidden) stopPaint(); else schedulePaint() }
+    document.addEventListener('visibilitychange', visibility)
+    onBeforeUnmount(() => { bio.disconnect(); stopPaint(); document.removeEventListener('visibilitychange', visibility) })
   }
-  if (reduce) return
+  if (reduce || !('IntersectionObserver' in window)) return
   const c = (navigator as any).connection
   if (c?.saveData) return
   io = new IntersectionObserver(async (es) => {
     const on = es[es.length - 1]?.isIntersecting
     inView = !!on
-    if (on && !enabled.value && !vid.value) { await waitGate(); if (!inView || enabled.value) return; enabled.value = true; await nextTick(); const v = vid.value as HTMLVideoElement | null; if (v) { v.src = clipUrl(props.bg); v.muted = true; register(props.bg, v) } }
-    setPresent(props.bg, !!on && enabled.value)
+    if (on && !failed.value && !enabled.value && !vid.value) { await waitGate(); if (disposed || !inView || enabled.value || failed.value) return; enabled.value = true; await nextTick(); if (disposed) return; const v = vid.value as HTMLVideoElement | null; if (v) { v.src = clipUrl(props.bg); v.muted = true; register(props.bg, v) } }
+    setPresent(props.bg, inView && enabled.value)
     const v = vid.value
     if (!v) return
-    if (on) v.play().catch(() => {}); else v.pause()
+    if (inView) v.play().catch(() => {}); else v.pause()
     kick()
   }, { rootMargin: '25% 0px' })
   io.observe(box.value!)
@@ -129,7 +155,7 @@ onMounted(() => {
     io2.observe(box.value!)
   }, { immediate: true })
 })
-onBeforeUnmount(() => { cancelAnimationFrame(raf); io?.disconnect(); io2?.disconnect(); forget(props.bg); vid.value?.pause() })
+onBeforeUnmount(() => { disposed = true; inView = false; cancelAudioRetry?.(); cancelAnimationFrame(raf); io?.disconnect(); io2?.disconnect(); forget(props.bg); vid.value?.pause() })
 </script>
 
 <style scoped>

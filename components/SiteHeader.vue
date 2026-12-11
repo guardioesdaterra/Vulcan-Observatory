@@ -114,15 +114,26 @@ const fit = async () => {
   visCount.value = 0
   fitting = false
 }
+let fitRaf = 0, mounted = false
+const scheduleFit = () => {
+  if (mounted && !fitRaf) fitRaf = requestAnimationFrame(() => { fitRaf = 0; void fit() })
+}
 onMounted(() => {
-  fit()
-  const ro = new ResizeObserver(fit); ro.observe(document.documentElement)
-  const mo = new MutationObserver(fit); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] })
-  document.fonts?.ready.then(fit)
-  const stop = watch(loc0, () => nextTick(fit))
+  mounted = true
+  void fit()
+  const root = document.documentElement
+  const ro = new ResizeObserver(scheduleFit); ro.observe(root)
+  const signature = () => `${root.style.getPropertyValue('--fs')}|${root.classList.contains('dark')}`
+  let fitStyle = signature()
+  const mo = new MutationObserver(() => {
+    const now = signature()
+    if (now !== fitStyle) { fitStyle = now; scheduleFit() }
+  }); mo.observe(root, { attributes: true, attributeFilter: ['style', 'class'] })
+  document.fonts?.ready.then(scheduleFit)
+  const stop = watch(loc0, scheduleFit)
   const onDoc = (e: PointerEvent) => { if (maisOpen.value && maisBox.value && !maisBox.value.contains(e.target as Node)) maisOpen.value = false }
   addEventListener('pointerdown', onDoc)
-  onBeforeUnmount(() => { ro.disconnect(); mo.disconnect(); stop(); removeEventListener('pointerdown', onDoc) })
+  onBeforeUnmount(() => { mounted = false; cancelAnimationFrame(fitRaf); ro.disconnect(); mo.disconnect(); stop(); removeEventListener('pointerdown', onDoc) })
 })
 const route = useRoute()
 const me = ref<{ email: string; name: string } | null>(null)
@@ -130,9 +141,9 @@ const firstName = computed(() => { const n = (me.value?.name || '').trim(); retu
 const onHero = computed(() => route.path.replace(/\/+$/, '') === '' && !solid.value)
 onMounted(() => {
   const root = document.documentElement
-  let last = scrollY, tick = false
+  let last = scrollY, tick = 0
   const f = () => {
-    tick = false
+    tick = 0
     const y = scrollY
     solid.value = y > 40
     if (open.value || y < 120) hidden.value = false
@@ -140,13 +151,13 @@ onMounted(() => {
     else if (y < last - 8) hidden.value = false
     if (Math.abs(y - last) > 8) last = y
   }
-  const onScroll = () => { if (!tick) { tick = true; requestAnimationFrame(f) } }
+  const onScroll = () => { if (!tick) tick = requestAnimationFrame(f) }
   const mv = (e: PointerEvent) => root.classList.toggle('cur-foot', !!(e.target as Element | null)?.closest?.('footer.foot'))
   const onFocus = () => { hidden.value = false }
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { if (open.value) open.value = false; if (maisOpen.value) maisOpen.value = false } }
   f(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('pointermove', mv, { passive: true }); addEventListener('keydown', onKey)
-  document.querySelector('.vh')?.addEventListener('focusin', onFocus)
-  onBeforeUnmount(() => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', mv); removeEventListener('keydown', onKey); root.classList.remove('cur-foot', 'menu-open') })
+  const header = hdr.value; header?.addEventListener('focusin', onFocus)
+  onBeforeUnmount(() => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', mv); removeEventListener('keydown', onKey); header?.removeEventListener('focusin', onFocus); cancelAnimationFrame(tick); root.classList.remove('cur-foot', 'menu-open', 'hdr-hide') })
 })
 watch(hidden, (v) => { if (import.meta.client) document.documentElement.classList.toggle('hdr-hide', v) })
 watch(open, (v) => { if (import.meta.client) document.documentElement.classList.toggle('menu-open', v); if (v) hidden.value = false })
@@ -156,7 +167,7 @@ const { choice, isDark } = useTheme()
 const { t, locale, setLocale } = useLocale()
 const { requestOpen } = useCommandSearch()
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
-onMounted(async () => { const r = await fetchVulcanMe(); if (r.kind === 'me') { me.value = r.me; await nextTick(); fit() } })
+onMounted(async () => { const r = await fetchVulcanMe(); if (mounted && r.kind === 'me') { me.value = r.me; scheduleFit() } })
 </script>
 
 <style>

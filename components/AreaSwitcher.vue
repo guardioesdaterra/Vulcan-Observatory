@@ -1,9 +1,10 @@
 <template>
   <div class="sw">
     <div class="sw-tabs" role="group" :aria-label="t('Filtrar por área')">
-      <button type="button" class="sw-tab" :class="{ on: !modelValue }" :aria-pressed="!modelValue" data-th="paper" @click="emit('update:modelValue', '')">{{ t('Todas as áreas') }}</button>
-      <button v-for="(g, i) in ordered" :key="g.area" type="button" class="sw-tab" :class="{ on: modelValue === g.area }" :aria-pressed="modelValue === g.area" :data-th="themeFor(sc, g.area, i)" @click="emit('update:modelValue', g.area)">{{ g.area }}</button>
+      <button type="button" class="sw-tab" :class="{ on: !modelValue }" :aria-pressed="!modelValue" data-th="paper" @click="emit('update:modelValue', '')"><span v-if="!modelValue" class="sw-marker" aria-hidden="true"></span>{{ t('Todas as áreas') }}</button>
+      <button v-for="(g, i) in ordered" :key="g.area" type="button" class="sw-tab" :class="{ on: modelValue === g.area }" :aria-pressed="modelValue === g.area" :data-th="themeFor(sc, g.area, i)" @click="emit('update:modelValue', g.area)"><span v-if="modelValue === g.area" class="sw-marker" aria-hidden="true"></span>{{ g.area }}</button>
     </div>
+    <p v-if="!tabsOnly" class="sw-status" role="status">{{ t('Exibindo:') }} <strong>{{ modelValue || t('Todas as áreas') }}</strong></p>
     <template v-if="!tabsOnly">
       <article v-for="(g, i) in shown" :key="g.area" class="sw-panel" :data-th="themeFor(sc, g.area, idx(g.area))" :aria-label="g.area">
         <header class="sw-ph">
@@ -49,9 +50,11 @@ function projectsFor(area: string): Pj[] {
 .sw { --sw-ink: var(--ink); display: grid; gap: 1.4rem }
 [data-th="paper"] { --bg: #f4efe6; --fg: #141110 } [data-th="sand"] { --bg: #e6dfd0; --fg: #141110 } [data-th="bone"] { --bg: #d8d0bf; --fg: #141110 } [data-th="ink"] { --bg: #141110; --fg: #f4efe6 } [data-th="umber"] { --bg: #2e2820; --fg: #f4efe6 }
 .sw-tabs { display: flex; flex-wrap: wrap; gap: .7rem .6rem; padding: 0 6px 6px 0 }
-.sw-tab { min-height: 44px; padding: 0 1.1rem; font: 700 0.8125rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; background: var(--bg); color: var(--fg); border: 2.5px solid var(--sw-ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--sw-ink); cursor: pointer; transition: transform .12s, box-shadow .12s }
+.sw-tab { display: inline-flex; align-items: center; gap: .45rem; text-align: start; min-height: 44px; padding: 0 1.1rem; font: 700 0.8125rem/1.2 var(--mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; background: var(--bg); color: var(--fg); border: 2.5px solid var(--sw-ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--sw-ink); cursor: pointer; transition: transform .12s, box-shadow .12s }
 .sw-tab:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--sw-ink) }
 .sw-tab.on { background: var(--fg); color: var(--bg); transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--sw-ink); outline: 0 } .sw-tab:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px }
+.sw-marker { width: .75rem; height: .75rem; flex: none; background: currentColor; clip-path: polygon(10% 51%, 23% 38%, 42% 57%, 78% 18%, 92% 32%, 42% 85%) }
+.sw-status { margin: -.6rem 0 0; font-size: .9rem; color: var(--mut) }
 .sw-panel { background: var(--bg); color: var(--fg); border: 2.5px solid var(--sw-ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--sw-ink); padding: 1.3rem 1.3rem 1.2rem; margin: 0 6px 6px 0; display: grid; gap: 1rem; min-width: 0 }
 .sw-ph h3 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: .95; font-weight: 400; margin: 0 } .sw-hl { margin: .6rem 0 0; font-size: 1.05rem; line-height: 1.45; font-weight: 500; max-width: 52ch }
 .sw-en { list-style: none; margin: 0; padding: 0; display: grid } .sw-en li { display: grid; grid-template-columns: 6.2rem 1fr; gap: 1rem; padding: .8rem 0; border-top: 2px solid currentColor }

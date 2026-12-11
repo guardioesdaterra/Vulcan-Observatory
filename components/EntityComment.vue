@@ -1,7 +1,8 @@
 <template>
   <div>
-    <button type="button" class="ec-fab" :aria-label="t('Comentar ou propor parceria')" :title="t('Comentar ou propor parceria')" @click="open">
+    <button type="button" class="ec-fab" :class="{ 'ec-inline': inline }" :aria-label="t('Comentar ou propor parceria')" :title="t('Comentar ou propor parceria')" @click="open">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z" /></svg>
+      <span v-if="inline">{{ t('Comentar ou propor parceria') }}</span>
     </button>
     <div v-if="show" class="ec-bg" @click.self="close" @keydown.escape="close">
       <div ref="box" class="ec" role="dialog" aria-modal="true" :aria-label="t('Mensagem para') + ' ' + name" tabindex="-1">
@@ -40,7 +41,7 @@
 
 <script setup lang="ts">
 import { fetchVulcanMe, vulcanApi, type VulcanMe } from '~/composables/useVulcanAuth'
-const props = defineProps<{ targetType: 'person' | 'place'; targetId: string; name: string }>()
+const props = defineProps<{ targetType: 'person' | 'place'; targetId: string; name: string; inline?: boolean }>()
 const { t } = useLocale()
 const show = ref(false), step = ref<'form' | 'done'>('form'), me = ref<VulcanMe | null>(null)
 const kind = ref<'comment' | 'partnership'>('comment'), anchor = ref(''), body = ref(''), sending = ref(false), err = ref('')
@@ -72,6 +73,8 @@ onBeforeUnmount(() => { document.documentElement.style.overflow = '' })
 <style scoped>
 .ec-fab { position: fixed; left: 16px; bottom: 20px; z-index: 70; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.18); background: rgba(8,8,8,.88); color: #efeae2; display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgba(0,0,0,.35); transition: transform .2s } .ec-fab:hover, .ec-fab:focus-visible { transform: translateY(-2px); outline: 2px solid var(--acc); outline-offset: 2px }
 @media (max-width: 800px) { .ec-fab { left: 12px; bottom: calc(var(--dock-h, 80px) + 2px) } }
+.ec-fab.ec-inline { position: static; width: auto; max-width: 100%; height: auto; min-height: 44px; padding: .65rem .95rem; display: inline-flex; gap: .55rem; text-align: start; line-height: 1.2; font: 600 .875rem var(--sans); background: var(--surface); color: var(--ink); border-color: var(--hair); box-shadow: none; backdrop-filter: none }
+.ec-inline svg { flex: none }
 .ec-bg { position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,.55); display: grid; place-items: end center; padding: 0 }
 @media (min-width: 700px) { .ec-bg { place-items: center; padding: 1.5rem } }
 .ec { background: var(--bg); color: var(--ink); width: min(560px, 100%); max-height: 92dvh; overflow: auto; border-radius: 26px 26px 0 0; padding: 1.4rem 1.3rem calc(1.4rem + env(safe-area-inset-bottom)); outline: 0; display: grid; gap: 1rem; align-content: start } @media (min-width: 700px) { .ec { border-radius: 26px } }

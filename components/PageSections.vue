@@ -1,5 +1,5 @@
 <template>
-  <div v-if="editing" class="ps" role="dialog" aria-label="Editar seções desta página">
+  <div v-if="editing" class="page-sections-panel" role="dialog" aria-label="Editar seções desta página">
     <header class="ps-h">
       <b>Editar página</b><span class="mono ps-r">{{ pageKey }}</span>
       <button type="button" class="ps-x" aria-label="Sair do modo de edição" @click="leave">Sair</button>
@@ -86,10 +86,11 @@ function apply() {
   placeHandle()
 }
 
-let mo: MutationObserver | null = null, t: any
+let mo: MutationObserver | null = null, t: ReturnType<typeof setTimeout> | undefined
 const schedule = () => { clearTimeout(t); t = setTimeout(() => { if (editing.value) syncRows(); apply() }, 120) }
 function watchMain() {
-  mo?.disconnect()
+  clearTimeout(t); mo?.disconnect()
+  if (!cfgKey.value) return
   const m = mainEl()
   if (m) { mo = new MutationObserver(schedule); mo.observe(m, { childList: true }) }
 }
@@ -164,16 +165,20 @@ onMounted(() => {
   try { if (new URLSearchParams(location.search).get('edit') === '1') localStorage.setItem('vo-edit', '1'); want = localStorage.getItem('vo-edit') === '1' } catch {}
   if (want) enter()
 })
-onBeforeUnmount(() => { mo?.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); document.removeEventListener('mouseover', onOver) })
-watch(() => route.path, async () => { rows.value = []; active.value = ''; await nextTick(); setTimeout(() => { watchMain(); if (editing.value) syncRows(); apply() }, 250) })
-watch(cfg, () => { if (!editing.value) apply() }, { deep: true })
+onBeforeUnmount(() => { clearTimeout(t); mo?.disconnect(); removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); document.removeEventListener('mouseover', onOver) })
+const nuxt = useNuxtApp()
+const stopPage = nuxt.hook('page:finish', () => {
+  rows.value = []; active.value = ''; watchMain(); if (editing.value) syncRows(); apply()
+})
+onBeforeUnmount(stopPage)
+watch(() => cfg.value[cfgKey.value]?.sections, () => { if (!editing.value && cfgKey.value) apply() }, { flush: 'post' })
 </script>
 
 <style>
 .page-wrap main.ps-flex { display: flex; flex-direction: column }
 .page-wrap main.ps-flex > * { flex: none; box-sizing: border-box }
 .ps-act { outline: 2px dashed var(--acc); outline-offset: -2px }
-.ps { position: fixed; right: 12px; bottom: 12px; z-index: 400; width: min(380px, calc(100vw - 24px)); max-height: 70vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); border: 1px solid var(--hair); border-radius: 16px; box-shadow: 0 14px 40px rgba(0,0,0,.3); font: 400 .85rem var(--sans) }
+.page-sections-panel { position: fixed; right: 12px; bottom: 12px; z-index: 400; width: min(380px, calc(100vw - 24px)); max-height: 70vh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); border: 1px solid var(--hair); border-radius: 16px; box-shadow: 0 14px 40px rgba(0,0,0,.3); font: 400 .85rem var(--sans) }
 .ps-h { display: flex; align-items: center; gap: .6rem; padding: .7rem .9rem; border-bottom: 1px solid var(--hair) }
 .ps-r { color: var(--mut); flex: 1; overflow: hidden; text-overflow: ellipsis }
 .ps-x, .ps-b { border: 1px solid var(--hair); background: transparent; color: inherit; padding: 6px 12px; border-radius: 99px; cursor: pointer; font: 500 .78rem var(--sans) }

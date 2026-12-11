@@ -4,7 +4,7 @@
     <p class="mono pc-n">{{ t('Pessoas com áreas ou cidade em comum.') }}</p>
     <ul>
       <li v-for="c in list" :key="c.slug">
-        <NuxtLink :to="{ path: '/pessoa', query: { slug: c.slug } }"><b>{{ c.display_name }}</b><span class="mono">{{ c.shared.join(' · ') }}</span></NuxtLink>
+        <NuxtLink :to="personPath(c.slug)"><b>{{ c.display_name }}</b><span class="mono">{{ c.shared.join(' · ') }}</span></NuxtLink>
       </li>
     </ul>
   </section>

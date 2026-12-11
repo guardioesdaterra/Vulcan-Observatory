@@ -2,15 +2,17 @@
   <div class="app">
     <Cursor />
     <SiteHeader />
+    <EdgeOrnaments />
     <div class="page-wrap"><NuxtPage :key="locale" :transition="false" /></div>
     <SectionsNav />
     <BottomDock />
+    <VolcanoDock v-if="dockMode === 'vulcao'" />
     <Onboarding />
-    <EdgeOrnaments />
     <CommandSearch />
     <SoundToggle />
     <BgCaptions />
     <ContributeModal />
+    <CachoeiraGuide />
     <SiteFooter />
     <PageSections />
   </div>
@@ -18,6 +20,8 @@
 
 <script setup lang="ts">
 const { locale, setLocale, t } = useLocale()
+const { mode: dockMode, load: loadDockMode } = useDockMode()
+onMounted(loadDockMode)
 // Detect the language once Nuxt is ready (the static HTML is Portuguese). A saved choice wins over the browser language.
 onNuxtReady(() => { const l = detectLocale(); if (l !== locale.value) setLocale(l); else document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR' })
 useHead(() => ({ title: t('Observatório do Vulcão · Planalto Alcalino') }))
