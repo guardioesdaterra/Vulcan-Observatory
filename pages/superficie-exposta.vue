@@ -18,6 +18,31 @@
 
     <section class="se-s" aria-labelledby="se-h-cidades">
       <h2 id="se-h-cidades">{{ L('Por cidade', 'By city') }}</h2>
+      <div class="se-mapwrap">
+        <svg class="se-map" :viewBox="`0 0 ${MAP_W} ${MAP_H}`" role="img" :aria-label="L('Mapa de calor da exposição por cidade', 'Heat map of exposure by city')">
+          <defs>
+            <radialGradient id="se-heat">
+              <stop offset="0%" stop-color="var(--acc)" stop-opacity=".6" />
+              <stop offset="70%" stop-color="var(--acc)" stop-opacity=".18" />
+              <stop offset="100%" stop-color="var(--acc)" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect class="se-mapbg" x="0" y="0" :width="MAP_W" :height="MAP_H" rx="14" />
+          <circle class="se-ring" :cx="ringPt.x" :cy="ringPt.y" :r="ringPt.r" />
+          <text class="se-ringlb mono" :x="ringPt.x" :y="ringPt.y - ringPt.r - 8" text-anchor="middle">{{ L('caldeira do vulcão · 33 km', 'volcano caldera · 33 km') }}</text>
+          <circle v-for="p in pts" :key="'h' + p.slug" v-show="p.expo" class="se-heat" :cx="p.x" :cy="p.y" :r="p.r" fill="url(#se-heat)" />
+          <g v-for="p in pts" :key="p.slug">
+            <circle class="se-dot" :cx="p.x" :cy="p.y" r="3.4" />
+            <text class="se-lb mono" :x="p.lx" :y="p.ly" :text-anchor="p.anchor">{{ p.name }}</text>
+          </g>
+          <g class="se-leg" :transform="`translate(${MAP_W - 150}, ${MAP_H - 40})`">
+            <circle cx="10" cy="-4" r="9" fill="url(#se-heat)" />
+            <circle class="se-dot" cx="10" cy="-4" r="2.4" />
+            <text class="se-lb mono" x="26" y="0">{{ L('mais expostos', 'more exposed') }}</text>
+          </g>
+        </svg>
+        <p class="se-cap mono">{{ L('Localização aproximada: cada ponto é o centro da cidade. O calor mostra câmeras, DVRs e portas de vídeo expostos na cidade; o observatório não tem nem publica a posição de dispositivos individuais.', 'Approximate location: each dot is the city center. Heat shows exposed cameras, DVRs and video ports in that city; the observatory does not have or publish individual device locations.') }}</p>
+      </div>
       <ul class="se-cities">
         <li v-for="c in cidadesOrd" :key="c.nome" :class="{ zero: !c.hosts }">
           <div class="se-cl">
@@ -88,6 +113,7 @@
 // (aggregates only, never individual IPs or devices — informing must not expose
 // anyone). Adding a new reading means regenerating that file.
 import { EXPOSICAO } from '~/content/exposicao'
+import { RING_CITIES, RING_CENTER, RING_KM } from '~/content/city-ring'
 
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
@@ -113,6 +139,49 @@ const VULN_NOTA: Record<string, [string, string]> = {
   'cve-2015-9251': ['jQuery antiga em sites e portais', 'old jQuery on sites and portals'],
   'cve-2019-11072': ['servidor lighttpd desatualizado', 'outdated lighttpd server'],
 }
+
+// Heat map: stylized line art over the city centroids (the only honest precision:
+// the source data is per-city aggregates, never individual device locations).
+// Coordinates are the site's canonical ones (content/city-ring.ts), projected in
+// kilometers so distances and the caldera ring are true to scale.
+const KM_LAT = 110.57
+const KM_LON = 111.32 * Math.cos((RING_CENTER.lat * Math.PI) / 180)
+const MAP_W = 720, MAP_H = 600, MAP_PAD = 52
+const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+const expoByName = new Map(EXPOSICAO.cidades.map((c) => [norm(c.nome), c]))
+const kmX = (lon: number) => lon * KM_LON
+const kmY = (lat: number) => -lat * KM_LAT
+const xs = RING_CITIES.map((c) => kmX(c.lon)).concat([kmX(RING_CENTER.lon) - RING_KM, kmX(RING_CENTER.lon) + RING_KM])
+const ys = RING_CITIES.map((c) => kmY(c.lat)).concat([kmY(RING_CENTER.lat) - RING_KM, kmY(RING_CENTER.lat) + RING_KM])
+const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys)
+const MAP_SCALE = Math.min((MAP_W - 2 * MAP_PAD) / (x1 - x0), (MAP_H - 2 * MAP_PAD) / (y1 - y0))
+const offX = MAP_PAD + ((MAP_W - 2 * MAP_PAD) - (x1 - x0) * MAP_SCALE) / 2
+const offY = MAP_PAD + ((MAP_H - 2 * MAP_PAD) - (y1 - y0) * MAP_SCALE) / 2
+const px = (lon: number) => offX + (kmX(lon) - x0) * MAP_SCALE
+const py = (lat: number) => offY + (kmY(lat) - y0) * MAP_SCALE
+const ringPt = { x: px(RING_CENTER.lon), y: py(RING_CENTER.lat), r: RING_KM * MAP_SCALE }
+// Label nudges for the crowded spots (default: right of the dot).
+const LB: Record<string, [number, number, string]> = {
+  'pocos-de-caldas': [-10, 5, 'end'],
+  'andradas': [10, -8, 'start'],
+  'ibitiura-de-minas': [12, 17, 'start'],
+  'santa-rita-de-caldas': [0, -12, 'middle'],
+  'caldas': [0, 18, 'middle'],
+  'botelhos': [0, -12, 'middle'],
+  'bandeira-do-sul': [0, 18, 'middle'],
+  'aguas-da-prata': [-10, 5, 'end'],
+  'sao-joao-da-boa-vista': [10, 16, 'start'],
+  'divinolandia': [0, -12, 'middle'],
+  'santo-antonio-do-jardim': [0, 18, 'middle'],
+  'sao-sebastiao-da-grama': [0, 18, 'middle'],
+  'vargem-grande-do-sul': [10, 5, 'start'],
+}
+const pts = RING_CITIES.map((c) => {
+  const e = expoByName.get(norm(c.name))
+  const expo = e ? e.hikvision + e.dahua + e.rtsp : 0
+  const [dx, dy, anchor] = LB[c.slug] || [10, 5, 'start']
+  return { slug: c.slug, name: c.name, x: px(c.lon), y: py(c.lat), expo, r: expo ? 16 + Math.sqrt(expo) * 2.1 : 0, lx: px(c.lon) + dx, ly: py(c.lat) + dy, anchor }
+})
 </script>
 
 <style scoped>
@@ -126,6 +195,20 @@ main.se .se-stats li { border: 2px solid var(--ink); border-radius: 16px; paddin
 main.se .se-stats b { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 400; color: var(--acc-t) }
 main.se .se-stats span { font-size: .85rem; color: var(--mut) }
 main.se .se-note { font-size: .72rem; color: var(--mut); margin: 1rem 0 0 }
+
+main.se .se-mapwrap { margin: 0 0 2.2rem; max-width: 60rem }
+main.se .se-map { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 16px; background: #fff }
+html.dark main.se .se-map { background: #000 }
+main.se .se-mapbg { fill: none }
+main.se .se-ring { fill: none; stroke: var(--mut); stroke-width: 1.2; stroke-dasharray: 5 5 }
+main.se .se-ringlb { fill: var(--mut); font-size: 11px; letter-spacing: .06em }
+main.se .se-heat { opacity: .8 }
+html.dark main.se .se-heat { opacity: 1 }
+main.se .se-dot { fill: var(--bg); stroke: var(--ink); stroke-width: 1.6 }
+main.se .se-map .se-dot { fill: #fff }
+html.dark main.se .se-map .se-dot { fill: #000 }
+main.se .se-lb { fill: var(--ink); font-size: 11.5px }
+main.se .se-cap { margin: .6rem 0 0; font-size: .72rem; color: var(--mut); max-width: 80ch }
 
 main.se .se-cities { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.3rem; max-width: 60rem }
 main.se .se-cities li { min-width: 0; display: grid; gap: .35rem }
