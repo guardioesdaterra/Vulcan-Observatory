@@ -1,28 +1,243 @@
-{ "cities": [
- { "slug": "caldas", "osm_rel": 314816, "name": "Caldas", "uf": "MG", "ibge": 3110301, "wiki": "Caldas_(Minas_Gerais)", "wiki_en": "Caldas,_Minas_Gerais", "lat": -21.9167, "lon": -46.3833,
-   "camara": { "name": "Câmara Municipal de Caldas", "site": "https://camaracaldas.mg.gov.br/", "kind": "link" } },
- { "slug": "pocos-de-caldas", "osm_rel": 315315, "name": "Poços de Caldas", "uf": "MG", "ibge": 3151800, "wiki": "Poços_de_Caldas", "wiki_en": "Poços_de_Caldas", "lat": -21.7878, "lon": -46.5619,
-   "camara": { "name": "Câmara Municipal de Poços de Caldas", "site": "https://www.pocosdecaldas.mg.leg.br/", "kind": "rss", "feed": "https://www.pocosdecaldas.mg.leg.br/RSS" } },
- { "slug": "aguas-da-prata", "osm_rel": 298075, "name": "Águas da Prata", "uf": "SP", "ibge": 3500402, "wiki": "Águas_da_Prata", "wiki_en": "Águas_da_Prata", "lat": -21.9319, "lon": -46.7178,
-   "camara": { "name": "Câmara Municipal de Águas da Prata", "site": "https://www.cmaguasdaprata.sp.gov.br/", "kind": "ds" } },
- { "slug": "andradas", "osm_rel": 315087, "name": "Andradas", "uf": "MG", "ibge": 3102605, "wiki": "Andradas", "wiki_en": "Andradas", "lat": -22.0711, "lon": -46.5703,
-   "camara": { "name": "Câmara Municipal de Andradas", "site": "https://www.andradas.mg.leg.br/", "kind": "sapl", "api": "https://sapl.andradas.mg.leg.br" } },
- { "slug": "santa-rita-de-caldas", "osm_rel": 315222, "name": "Santa Rita de Caldas", "uf": "MG", "ibge": 3159209, "wiki": "Santa_Rita_de_Caldas", "wiki_en": "Santa_Rita_de_Caldas", "lat": -22.0289, "lon": -46.3311,
-   "camara": { "name": "Câmara Municipal de Santa Rita de Caldas", "site": "https://santaritadecaldas.mg.gov.br/", "kind": "wp", "feed": "https://santaritadecaldas.mg.gov.br/feed/" } },
- { "slug": "sao-joao-da-boa-vista", "osm_rel": 298438, "name": "São João da Boa Vista", "uf": "SP", "ibge": 3549102, "wiki": "São_João_da_Boa_Vista", "wiki_en": "São_João_da_Boa_Vista", "lat": -21.9697, "lon": -46.7939,
-   "camara": { "name": "Câmara Municipal de São João da Boa Vista", "site": "https://www.saojoaodaboavista.sp.leg.br/", "kind": "sapl", "api": "https://sapl.saojoaodaboavista.sp.leg.br" } },
- { "slug": "ibitiura-de-minas", "osm_rel": 314934, "name": "Ibitiúra de Minas", "uf": "MG", "ibge": 3129905, "alias": "Ibitiura de Minas", "wiki": "Ibitiúra_de_Minas", "wiki_en": "Ibitiúra_de_Minas", "lat": -22.0514, "lon": -46.4586, "pnab_key": "Ibitiúra de Minas", "prefeitura": { "name": "Prefeitura Municipal de Ibitiúra de Minas", "site": "https://ibitiurademinas.mg.gov.br/", "kind": "ds" },
-   "camara": { "name": "Câmara Municipal de Ibitiúra de Minas", "site": "https://camaraibitiurademinas.mg.gov.br/", "kind": "ds" } },
- { "slug": "bandeira-do-sul", "osm_rel": 314978, "name": "Bandeira do Sul", "uf": "MG", "ibge": 3105301, "wiki": "Bandeira_do_Sul", "wiki_en": "Bandeira_do_Sul", "lat": -21.7278, "lon": -46.3858,
-   "camara": { "name": "Câmara Municipal de Bandeira do Sul", "site": "https://sapl.bandeiradosul.mg.leg.br/", "kind": "sapl", "api": "https://sapl.bandeiradosul.mg.leg.br" } },
- { "slug": "divinolandia", "osm_rel": 298148, "name": "Divinolândia", "uf": "SP", "ibge": 3513900, "wiki": "Divinolândia", "wiki_en": "Divinolândia", "lat": -21.6614, "lon": -46.7392,
-   "camara": { "name": "Câmara Municipal de Divinolândia", "site": "https://camaradivinolandia.sp.gov.br/", "kind": "link" } },
- { "slug": "santo-antonio-do-jardim", "osm_rel": 298484, "name": "Santo Antônio do Jardim", "uf": "SP", "ibge": 3548104, "wiki": "Santo_Antônio_do_Jardim", "wiki_en": "Santo_Antônio_do_Jardim", "lat": -22.1158, "lon": -46.68,
-   "camara": { "name": "Câmara Municipal de Santo Antônio do Jardim", "site": "https://www.cmstojardim.sp.gov.br/", "kind": "link" } },
- { "slug": "botelhos", "osm_rel": 314894, "name": "Botelhos", "uf": "MG", "ibge": 3108404, "wiki": "Botelhos", "wiki_en": "Botelhos", "lat": -21.6424, "lon": -46.3937,
-   "camara": { "name": "Câmara Municipal de Botelhos", "site": "https://www.botelhos.mg.leg.br/", "kind": "link" } },
- { "slug": "sao-sebastiao-da-grama", "osm_rel": 298006, "name": "São Sebastião da Grama", "uf": "SP", "ibge": 3550803, "wiki": "São_Sebastião_da_Grama", "wiki_en": "São_Sebastião_da_Grama", "lat": -21.7108, "lon": -46.8208,
-   "camara": { "name": "Câmara Municipal de São Sebastião da Grama", "site": "https://www.camarassgrama.sp.gov.br/", "kind": "link" } },
- { "slug": "vargem-grande-do-sul", "osm_rel": 297971, "name": "Vargem Grande do Sul", "uf": "SP", "ibge": 3556404, "wiki": "Vargem_Grande_do_Sul", "wiki_en": "Vargem_Grande_do_Sul", "lat": -21.8319, "lon": -46.8939,
-   "camara": { "name": "Câmara Municipal de Vargem Grande do Sul", "site": "https://www.vargemgrandedosul.sp.leg.br/", "kind": "link" } }
-] }
+{
+  "cities": [
+    {
+      "slug": "caldas",
+      "osm_rel": 314816,
+      "name": "Caldas",
+      "uf": "MG",
+      "ibge": 3110301,
+      "wiki": "Caldas_(Minas_Gerais)",
+      "wiki_en": "Caldas,_Minas_Gerais",
+      "lat": -21.9167,
+      "lon": -46.3833,
+      "camara": {
+        "name": "Câmara Municipal de Caldas",
+        "site": "https://camaracaldas.mg.gov.br/",
+        "kind": "list",
+        "page": "https://camaracaldas.mg.gov.br/",
+        "split": "<div class=\"news-block",
+        "link": "href=\"(\\?pag=[^\"]+)\"",
+        "title": "<div class=\"h4\">([\\s\\S]*?)</div>",
+        "date": "class=\"date\"[^>]*>(?:<i[^>]*></i>)?\\s*([^<]+)",
+        "ua": "browser"
+      }
+    },
+    {
+      "slug": "pocos-de-caldas",
+      "osm_rel": 315315,
+      "name": "Poços de Caldas",
+      "uf": "MG",
+      "ibge": 3151800,
+      "wiki": "Poços_de_Caldas",
+      "wiki_en": "Poços_de_Caldas",
+      "lat": -21.7878,
+      "lon": -46.5619,
+      "camara": {
+        "name": "Câmara Municipal de Poços de Caldas",
+        "site": "https://www.pocosdecaldas.mg.leg.br/",
+        "kind": "rss",
+        "feed": "https://www.pocosdecaldas.mg.leg.br/RSS"
+      }
+    },
+    {
+      "slug": "aguas-da-prata",
+      "osm_rel": 298075,
+      "name": "Águas da Prata",
+      "uf": "SP",
+      "ibge": 3500402,
+      "wiki": "Águas_da_Prata",
+      "wiki_en": "Águas_da_Prata",
+      "lat": -21.9319,
+      "lon": -46.7178,
+      "camara": {
+        "name": "Câmara Municipal de Águas da Prata",
+        "site": "https://www.cmaguasdaprata.sp.gov.br/",
+        "kind": "ds"
+      }
+    },
+    {
+      "slug": "andradas",
+      "osm_rel": 315087,
+      "name": "Andradas",
+      "uf": "MG",
+      "ibge": 3102605,
+      "wiki": "Andradas",
+      "wiki_en": "Andradas",
+      "lat": -22.0711,
+      "lon": -46.5703,
+      "camara": {
+        "name": "Câmara Municipal de Andradas",
+        "site": "https://www.andradas.mg.leg.br/",
+        "kind": "sapl",
+        "api": "https://sapl.andradas.mg.leg.br"
+      }
+    },
+    {
+      "slug": "santa-rita-de-caldas",
+      "osm_rel": 315222,
+      "name": "Santa Rita de Caldas",
+      "uf": "MG",
+      "ibge": 3159209,
+      "wiki": "Santa_Rita_de_Caldas",
+      "wiki_en": "Santa_Rita_de_Caldas",
+      "lat": -22.0289,
+      "lon": -46.3311,
+      "camara": {
+        "name": "Câmara Municipal de Santa Rita de Caldas",
+        "site": "https://santaritadecaldas.mg.gov.br/",
+        "kind": "wp",
+        "feed": "https://santaritadecaldas.mg.gov.br/feed/"
+      }
+    },
+    {
+      "slug": "sao-joao-da-boa-vista",
+      "osm_rel": 298438,
+      "name": "São João da Boa Vista",
+      "uf": "SP",
+      "ibge": 3549102,
+      "wiki": "São_João_da_Boa_Vista",
+      "wiki_en": "São_João_da_Boa_Vista",
+      "lat": -21.9697,
+      "lon": -46.7939,
+      "camara": {
+        "name": "Câmara Municipal de São João da Boa Vista",
+        "site": "https://www.saojoaodaboavista.sp.leg.br/",
+        "kind": "sapl",
+        "api": "https://sapl.saojoaodaboavista.sp.leg.br"
+      }
+    },
+    {
+      "slug": "ibitiura-de-minas",
+      "osm_rel": 314934,
+      "name": "Ibitiúra de Minas",
+      "uf": "MG",
+      "ibge": 3129905,
+      "alias": "Ibitiura de Minas",
+      "wiki": "Ibitiúra_de_Minas",
+      "wiki_en": "Ibitiúra_de_Minas",
+      "lat": -22.0514,
+      "lon": -46.4586,
+      "pnab_key": "Ibitiúra de Minas",
+      "prefeitura": {
+        "name": "Prefeitura Municipal de Ibitiúra de Minas",
+        "site": "https://ibitiurademinas.mg.gov.br/",
+        "kind": "ds"
+      },
+      "camara": {
+        "name": "Câmara Municipal de Ibitiúra de Minas",
+        "site": "https://camaraibitiurademinas.mg.gov.br/",
+        "kind": "ds"
+      }
+    },
+    {
+      "slug": "bandeira-do-sul",
+      "osm_rel": 314978,
+      "name": "Bandeira do Sul",
+      "uf": "MG",
+      "ibge": 3105301,
+      "wiki": "Bandeira_do_Sul",
+      "wiki_en": "Bandeira_do_Sul",
+      "lat": -21.7278,
+      "lon": -46.3858,
+      "camara": {
+        "name": "Câmara Municipal de Bandeira do Sul",
+        "site": "https://sapl.bandeiradosul.mg.leg.br/",
+        "kind": "sapl",
+        "api": "https://sapl.bandeiradosul.mg.leg.br"
+      }
+    },
+    {
+      "slug": "divinolandia",
+      "osm_rel": 298148,
+      "name": "Divinolândia",
+      "uf": "SP",
+      "ibge": 3513900,
+      "wiki": "Divinolândia",
+      "wiki_en": "Divinolândia",
+      "lat": -21.6614,
+      "lon": -46.7392,
+      "camara": {
+        "name": "Câmara Municipal de Divinolândia",
+        "site": "https://camaradivinolandia.sp.gov.br/",
+        "kind": "link"
+      }
+    },
+    {
+      "slug": "santo-antonio-do-jardim",
+      "osm_rel": 298484,
+      "name": "Santo Antônio do Jardim",
+      "uf": "SP",
+      "ibge": 3548104,
+      "wiki": "Santo_Antônio_do_Jardim",
+      "wiki_en": "Santo_Antônio_do_Jardim",
+      "lat": -22.1158,
+      "lon": -46.68,
+      "camara": {
+        "name": "Câmara Municipal de Santo Antônio do Jardim",
+        "site": "https://www.cmstojardim.sp.gov.br/",
+        "kind": "list",
+        "page": "https://www.cmstojardim.sp.gov.br/",
+        "split": "<a href=\"/noticia/",
+        "link": "^([^\"]+)",
+        "title": "title=\"([^\"]+)\"",
+        "date_in": "detail",
+        "link_prefix": "/noticia/"
+      }
+    },
+    {
+      "slug": "botelhos",
+      "osm_rel": 314894,
+      "name": "Botelhos",
+      "uf": "MG",
+      "ibge": 3108404,
+      "wiki": "Botelhos",
+      "wiki_en": "Botelhos",
+      "lat": -21.6424,
+      "lon": -46.3937,
+      "camara": {
+        "name": "Câmara Municipal de Botelhos",
+        "site": "https://www.botelhos.mg.leg.br/",
+        "kind": "rss",
+        "feed": "https://www.botelhos.mg.leg.br/RSS"
+      }
+    },
+    {
+      "slug": "sao-sebastiao-da-grama",
+      "osm_rel": 298006,
+      "name": "São Sebastião da Grama",
+      "uf": "SP",
+      "ibge": 3550803,
+      "wiki": "São_Sebastião_da_Grama",
+      "wiki_en": "São_Sebastião_da_Grama",
+      "lat": -21.7108,
+      "lon": -46.8208,
+      "camara": {
+        "name": "Câmara Municipal de São Sebastião da Grama",
+        "site": "https://www.camarassgrama.sp.gov.br/",
+        "kind": "link"
+      }
+    },
+    {
+      "slug": "vargem-grande-do-sul",
+      "osm_rel": 297971,
+      "name": "Vargem Grande do Sul",
+      "uf": "SP",
+      "ibge": 3556404,
+      "wiki": "Vargem_Grande_do_Sul",
+      "wiki_en": "Vargem_Grande_do_Sul",
+      "lat": -21.8319,
+      "lon": -46.8939,
+      "camara": {
+        "name": "Câmara Municipal de Vargem Grande do Sul",
+        "site": "https://www.vargemgrandedosul.sp.leg.br/",
+        "kind": "list",
+        "page": "https://www.vargemgrandedosul.sp.leg.br/imprensa/noticias",
+        "split": "pbw_gruponoticias-p\"",
+        "link": "<a href=\"([^\"]+)\"",
+        "title": "pbw_gruponoticias-presumo[^>]*>([\\s\\S]*?)</div>",
+        "date": "<span>(\\d{2}/\\d{2}/\\d{4})",
+        "ua": "browser"
+      }
+    }
+  ]
+}

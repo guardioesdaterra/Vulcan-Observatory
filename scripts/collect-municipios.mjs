@@ -122,6 +122,34 @@ async function dsNews(site, max) {
   }
   return items
 }
+const MESES_ABBR = { jan: '01', fev: '02', mar: '03', abr: '04', mai: '05', jun: '06', jul: '07', ago: '08', set: '09', out: '10', nov: '11', dez: '12' }
+function abbrDate(s) { const m = norm(s).match(/(\d{1,2})\s+([a-z]{3})\s+(\d{4})/); return m && MESES_ABBR[m[2]] ? `${m[3]}-${MESES_ABBR[m[2]]}-${m[1].padStart(2, '0')}` : null }
+// Generic listing collector for câmara sites with no feed/API: splits the page on a per-city
+// marker and pulls link/title/date from each block with the configured regexes. When the cards
+// carry no date (date_in: "detail"), the news page itself is read once, like dsNews does.
+const BROWSER_UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
+async function listNews(k, max = 8) {
+  const headers = k.ua === 'browser' ? { 'user-agent': BROWSER_UA } : {}
+  const html = await get(k.page, { as: 'text', headers })
+  const blocks = html.split(k.split).slice(1, max + 1)
+  const items = []
+  for (const b of blocks) {
+    const lm = b.match(new RegExp(k.link)); const tm = b.match(new RegExp(k.title))
+    if (!lm || !tm) continue
+    const title = strip(tm[1])
+    if (title.length < 10) continue
+    const url = new URL(decodeEntities((k.link_prefix || '') + lm[1]), k.page).href
+    let date = null
+    if (k.date) { const dm = b.match(new RegExp(k.date)); if (dm) date = ptDate(dm[1]) || dsDate(dm[1]) || abbrDate(dm[1]) }
+    if (!date && k.date_in === 'detail') {
+      try { const page = await get(url, { as: 'text', tries: 1, headers }); date = ptDate(page) || dsDate(page) || abbrDate(page) } catch {}
+      await sleep(400)
+    }
+    if (!date) continue
+    items.push({ title, date, url })
+  }
+  return items
+}
 async function camara(c) {
   const k = c.camara
   const out = { name: k.name, site: k.site, items: [], method: k.kind }
@@ -144,6 +172,9 @@ async function camara(c) {
   } else if (k.kind === 'ds') {
     out.items = await dsNews(k.site, 8)
     out.what = 'notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)'
+  } else if (k.kind === 'list') {
+    out.items = await listNews(k, 8)
+    out.what = 'notícias do site da Câmara (leitura da página de notícias, sem feed disponível)'
   } else if (k.kind === 'link') { out.what = 'sem coleta automática: o site da Câmara não oferece feed nem API aberta'; return out
   } else throw new Error('camara: unknown collector')
   if (!out.items.length) throw new Error('camara: nothing parsed')
