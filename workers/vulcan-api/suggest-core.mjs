@@ -6,7 +6,10 @@ import { cleanDoc } from './layout-core.mjs';
 export const KINDS = ['agente_cultural', 'espaco_cultural', 'ponto_turistico', 'nascente', 'outro'];
 export const LIMITS = { name: 160, city: 120, url: 500, description: 2000, community: 300, note: 600, contact: 200, layoutBytes: 120_000, layoutHtml: 20_000, layoutEls: 40 };
 // Extra, human facts a visitor may add (shown under "Informações da comunidade" on the page). Key -> max length.
-export const COMMUNITY = { endereco: 200, horario: 200, telefone: 40, instagram: 60, acessibilidade: 200, como_chegar: 300, atividades: 300 };
+export const COMMUNITY = { endereco: 200, horario: 200, telefone: 40, instagram: 60, acessibilidade: 200, como_chegar: 300, atividades: 300, links: 500 };
+// Community fields that accept a LIST of values (site links, Instagram handles, phones): the contributor can add as
+// many as the per-field cap. A single string is still accepted and stored as a one-item list (old clients stay valid).
+export const MULTI = { telefone: 5, instagram: 10, links: 50 };
 export const FIELD_KEYS = ['name', 'kind', 'city', 'lat', 'lon', 'url', 'description'];
 
 // Plain text: control characters out, HTML tags out, any leftover angle bracket out. Newlines kept only when asked.
@@ -24,7 +27,21 @@ export function httpsUrl(v) {
   try { const u = new URL(s); if (u.protocol !== 'https:' || u.username || u.password) return null; return u.toString(); } catch { return null; }
 }
 const numOrNull = (v) => (v === '' || v === null || v === undefined ? null : Number.isFinite(Number(v)) ? Number(v) : NaN);
-const same = (a, b) => (a ?? null) === (b ?? null);
+const same = (a, b) => {
+  const av = a ?? null, bv = b ?? null;
+  if (av !== null && bv !== null && (typeof av === 'object' || typeof bv === 'object')) return JSON.stringify(av) === JSON.stringify(bv);
+  return av === bv;
+};
+
+// Sanitise one community value. Returns the clean string ('' when empty) or { error }.
+function cleanCommunityValue (k, raw) {
+  let v = plain(String(raw ?? ''), COMMUNITY[k]);
+  if (!v) return '';
+  if (k === 'telefone' && !/^[0-9 ()+.\-]{6,40}$/.test(v)) return { error: 'bad_phone' };
+  if (k === 'instagram') { v = v.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@/, ''); if (!/^[a-zA-Z0-9._]{1,30}$/.test(v)) return { error: 'bad_instagram' }; v = '@' + v; }
+  if (k === 'links') { const u = httpsUrl(v); if (u === null) return { error: 'bad_url' }; v = u; }
+  return v;
+}
 
 export function communityOf(place) {
   const c = place && place.tags && typeof place.tags === 'object' ? place.tags.community : null;
@@ -52,10 +69,21 @@ export function cleanFieldChanges(input, cur, { keepSame = false } = {}) {
     const old = communityOf(cur), cc = {}, cb = {};
     for (const [k, raw] of Object.entries(input.community)) {
       if (!(k in COMMUNITY)) return { error: 'bad_community' };
-      let v = plain(String(raw ?? ''), COMMUNITY[k]);
-      if (k === 'telefone' && v && !/^[0-9 ()+.\-]{6,40}$/.test(v)) return { error: 'bad_phone' };
-      if (k === 'instagram' && v) { v = v.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@/, ''); if (!/^[a-zA-Z0-9._]{1,30}$/.test(v)) return { error: 'bad_instagram' }; v = '@' + v; }
-      if (keepSame || !same(v || null, old[k] ?? null)) { cc[k] = v || null; cb[k] = old[k] ?? null; }
+      if (k in MULTI && Array.isArray(raw)) {
+        if (raw.length > MULTI[k]) return { error: 'too_many:' + k };
+        const out = [];
+        for (const item of raw) {
+          const r = cleanCommunityValue(k, item);
+          if (typeof r === 'object') return r;
+          if (r) out.push(r);
+        }
+        const v = out.length ? out : null;
+        if (keepSame || !same(v, old[k] ?? null)) { cc[k] = v; cb[k] = old[k] ?? null; }
+        continue;
+      }
+      const r = cleanCommunityValue(k, raw);
+      if (typeof r === 'object') return r;
+      if (keepSame || !same(r || null, old[k] ?? null)) { cc[k] = r || null; cb[k] = old[k] ?? null; }
     }
     if (Object.keys(cc).length) { changes.community = cc; base.community = cb; }
   }

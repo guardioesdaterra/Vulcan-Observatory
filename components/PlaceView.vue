@@ -56,8 +56,9 @@
         <div v-else-if="!editorialAgent && (has('lat') || has('lon'))" class="chg"><dt class="mono">{{ t('Coordenadas') }}</dt><dd>—</dd></div>
         <div v-if="!editorialAgent && (site || has('url'))" :class="{ chg: has('url') }"><dt class="mono">{{ t('Site') }}</dt><dd><a v-if="site" :href="site" target="_blank" rel="noopener noreferrer nofollow">{{ host(site) }}</a><template v-else>—</template></dd></div>
         <div v-if="!editorialAgent && (com.horario || has('community.horario'))" :class="{ chg: has('community.horario') }"><dt class="mono">{{ t('Horário') }}</dt><dd>{{ com.horario || '—' }}</dd></div>
-        <div v-if="com.telefone || has('community.telefone')" :class="{ chg: has('community.telefone') }"><dt class="mono">{{ t('Telefone') }}</dt><dd><a v-if="tel" :href="'tel:' + tel">{{ com.telefone }}</a><template v-else>{{ com.telefone || '—' }}</template></dd></div>
-        <div v-if="(!editorialAgent || !ig) && (com.instagram || has('community.instagram'))" :class="{ chg: has('community.instagram') }"><dt class="mono">Instagram</dt><dd><a v-if="ig" :href="ig" target="_blank" rel="noopener noreferrer nofollow">{{ com.instagram }}</a><template v-else>{{ com.instagram || '—' }}</template></dd></div>
+        <div v-if="tels.length || has('community.telefone')" :class="{ chg: has('community.telefone') }"><dt class="mono">{{ t('Telefone') }}</dt><dd><template v-if="tels.length"><template v-for="(p, i) in tels" :key="i"><a v-if="telDigits(p)" :href="'tel:' + telDigits(p)">{{ p }}</a><template v-else>{{ p }}</template><br v-if="i < tels.length - 1" /></template></template><template v-else>—</template></dd></div>
+        <div v-if="(!editorialAgent || !ig) && (igs.length || has('community.instagram'))" :class="{ chg: has('community.instagram') }"><dt class="mono">Instagram</dt><dd><template v-if="igs.length"><template v-for="(h, i) in igs" :key="i"><a v-if="igUrl(h)" :href="igUrl(h)" target="_blank" rel="noopener noreferrer nofollow">{{ h }}</a><template v-else>{{ h }}</template><br v-if="i < igs.length - 1" /></template></template><template v-else>—</template></dd></div>
+        <div v-if="links.length || has('community.links')" :class="{ chg: has('community.links') }"><dt class="mono">{{ t('Links') }}</dt><dd><template v-if="links.length"><template v-for="(u, i) in links" :key="i"><a :href="u" target="_blank" rel="noopener noreferrer nofollow">{{ host(u) }}</a><br v-if="i < links.length - 1" /></template></template><template v-else>—</template></dd></div>
         <div v-if="!editorialAgent && (com.acessibilidade || has('community.acessibilidade'))" :class="{ chg: has('community.acessibilidade') }"><dt class="mono">{{ t('Acessibilidade') }}</dt><dd>{{ com.acessibilidade || '—' }}</dd></div>
         <div v-if="!editorialAgent && (com.como_chegar || has('community.como_chegar'))" :class="{ chg: has('community.como_chegar') }"><dt class="mono">{{ t('Como chegar') }}</dt><dd>{{ com.como_chegar || '—' }}</dd></div>
         <div v-if="com.atividades || has('community.atividades')" :class="{ chg: has('community.atividades') }"><dt class="mono">{{ t('Atividades') }}</dt><dd>{{ com.atividades || '—' }}</dd></div>
@@ -96,7 +97,7 @@
 
 <script setup lang="ts">
 import type { Place } from '~/composables/usePlaces'
-import { KIND_LABEL, SYSTEM_LABEL, communityOf, safeHttp, igUrl, telDigits, osmEmbed, osmLink, flatTags, type PlaceGeo } from '~/composables/placePage'
+import { KIND_LABEL, SYSTEM_LABEL, communityOf, listOf, safeHttp, igUrl, telDigits, osmEmbed, osmLink, flatTags, type PlaceGeo } from '~/composables/placePage'
 import { isEmptyDoc, type LayoutDoc } from '~/composables/layoutDoc'
 // One place, rendered from data only: every value goes through text interpolation (escaped), links are rebuilt from validated parts.
 // Used by the public page and, twice (before / after), by the admin review screen. `changed` highlights the fields of a suggestion.
@@ -121,8 +122,10 @@ const doc = computed(() => (props.layout && !isEmptyDoc(props.layout) ? props.la
 const address = computed(() => com.value.endereco || props.geo?.endereco || '')
 const geoBairro = computed(() => (props.geo && props.geo.bairro ? props.geo.bairro : ''))
 const site = computed(() => safeHttp(props.place.url))
-const tel = computed(() => telDigits(com.value.telefone))
-const ig = computed(() => igUrl(com.value.instagram))
+const tels = computed(() => listOf(com.value.telefone))
+const igs = computed(() => listOf(com.value.instagram))
+const links = computed(() => listOf(com.value.links).map((u) => safeHttp(u)).filter(Boolean))
+const ig = computed(() => igUrl(igs.value[0]))
 const map = computed(() => osmEmbed(props.place.lat, props.place.lon))
 const osmHref = computed(() => osmLink(props.place.lat, props.place.lon))
 const raw = computed(() => flatTags(props.place.tags))
