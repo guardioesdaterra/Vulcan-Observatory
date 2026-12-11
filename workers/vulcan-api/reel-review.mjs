@@ -67,5 +67,21 @@ export async function handleReels({ req, env, path, m, url, json, err, readJson,
     return json({ ok: true, reel, count: th.comments.length }, 201);
   }
 
+  if (path === '/api/reels/caption' && m === 'POST') {
+    const b = await readJson(req);
+    const reel = String(b?.reel || '');
+    const caption = plain(String(b?.caption ?? ''), 5000, { multiline: true });
+    if (!okReel(reel)) return err(400, 'bad_reel');
+    if (!caption) return err(400, 'empty');
+    const o = await env.VIDEOS.get(MANIFEST_KEY);
+    let manifest = { session: null, reels: [] };
+    if (o) { try { const j = await o.json(); if (j && Array.isArray(j.reels)) manifest = j; } catch { /* keep empty */ } }
+    const entry = manifest.reels.find((r) => r && r.id === reel);
+    if (!entry) return err(404, 'not_found');
+    entry.caption = caption;
+    await env.VIDEOS.put(MANIFEST_KEY, JSON.stringify(manifest), { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+    return json({ ok: true, reel, caption });
+  }
+
   return err(404, 'not_found');
 }

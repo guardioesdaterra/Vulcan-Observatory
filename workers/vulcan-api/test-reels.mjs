@@ -40,5 +40,16 @@ await t('wrong key rejected', async () => { assert.equal((await call('/api/reels
 await t('bad reel id rejected', async () => { assert.equal((await call('/api/reels/comments?reel=../x', 'GET')).status, 400); });
 await t('all-threads listing for polling', async () => { const r = await (await call('/api/reels/comments')).json(); assert.equal(r.threads.length, 1); assert.equal(r.threads[0].comments.length, 2); });
 await t('html stripped from comments', async () => { await call('/api/reels/comments', 'POST', { reel: 'teste', text: 'tirar <script>alert(1)</script> legenda' }); const th = await (await call('/api/reels/comments?reel=teste')).json(); assert.ok(!/[<>]/.test(th.comments.at(-1).text)); });
+await t('caption needs auth', async () => { assert.equal((await call('/api/reels/caption', 'POST', { reel: 'teste', caption: 'x' }, { me: async () => null })).status, 401); });
+await t('admin saves caption into manifest', async () => {
+  const r = await (await call('/api/reels/caption', 'POST', { reel: 'teste', caption: 'Legenda nova\ncom quebra @terraviva_aguarara' })).json();
+  assert.equal(r.ok, true);
+  const m = JSON.parse(store.get('reels/manifest.json'));
+  assert.equal(m.reels[0].caption, 'Legenda nova\ncom quebra @terraviva_aguarara');
+});
+await t('agent key saves caption', async () => { const r = await (await call('/api/reels/caption', 'POST', { reel: 'teste', caption: 'via agente' }, { me: async () => null, key: 'test-key-123' })).json(); assert.equal(r.caption, 'via agente'); });
+await t('caption for unknown reel 404', async () => { assert.equal((await call('/api/reels/caption', 'POST', { reel: 'fantasma', caption: 'x' })).status, 404); });
+await t('empty caption rejected', async () => { assert.equal((await call('/api/reels/caption', 'POST', { reel: 'teste', caption: '  ' })).status, 400); });
+await t('caption html stripped', async () => { await call('/api/reels/caption', 'POST', { reel: 'teste', caption: 'oi <b>negrito</b>' }); const m = JSON.parse(store.get('reels/manifest.json')); assert.ok(!/[<>]/.test(m.reels[0].caption)); });
 
 console.log(n + ' PASS — reel review OK');
