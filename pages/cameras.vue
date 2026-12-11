@@ -99,24 +99,24 @@ const cams: Cam[] = [
   // so these play directly even while the club's site (their only index) is down.
   {
     id: 'gaviao-cam2', city: 'Andradas · Águas da Prata', state: 'MG · SP',
-    spot: 'Pico do Gavião · Câmera 2', source: 'Clube de Voo Livre Pico do Gavião',
+    spot: 'Pico do Gavião · Oeste', source: 'Clube de Voo Livre Pico do Gavião',
     kind: 'hls', src: 'https://6836041ea1117.streamlock.net/picodogaviao2/picodogaviao2.stream/playlist.m3u8',
     href: 'https://picodogaviao.esp.br/camera-ao-vivo/',
-    note: 'Uma das câmeras do clube na rampa do Pico do Gavião, o mirante mais alto da região do vulcão.',
+    note: 'Vista oeste ao vivo da rampa do Pico do Gavião, o mirante mais alto da região do vulcão.',
   },
   {
     id: 'gaviao-cam3', city: 'Andradas · Águas da Prata', state: 'MG · SP',
-    spot: 'Pico do Gavião · Câmera 3', source: 'Clube de Voo Livre Pico do Gavião',
+    spot: 'Pico do Gavião · Sul', source: 'Clube de Voo Livre Pico do Gavião',
     kind: 'hls', src: 'https://6836041ea1117.streamlock.net/picodogaviao3/picodogaviao3.stream/playlist.m3u8',
     href: 'https://picodogaviao.esp.br/camera-ao-vivo/',
-    note: 'Outro ângulo ao vivo da rampa e do deck do Pico do Gavião.',
+    note: 'Vista sul ao vivo da rampa e do deck do Pico do Gavião.',
   },
   {
     id: 'gaviao-cam4', city: 'Andradas · Águas da Prata', state: 'MG · SP',
-    spot: 'Pico do Gavião · Câmera 4', source: 'Clube de Voo Livre Pico do Gavião',
+    spot: 'Pico do Gavião · Cordilheira Andradas', source: 'Clube de Voo Livre Pico do Gavião',
     kind: 'hls', src: 'https://6836041ea1117.streamlock.net/picodogaviao4/picodogaviao4.stream/playlist.m3u8',
     href: 'https://picodogaviao.esp.br/camera-ao-vivo/',
-    note: 'Mais um ângulo ao vivo do clube sobre a serra.',
+    note: 'Vista ao vivo da cordilheira de Andradas a partir do clube.',
   },
   {
     id: 'epr-rodovias', city: 'Rodovias do entorno', state: 'MG',
