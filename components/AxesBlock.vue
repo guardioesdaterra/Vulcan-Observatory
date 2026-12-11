@@ -5,13 +5,14 @@
       <h3 class="mono ax-k">{{ t(LABEL[g.kind] || g.kind) }}</h3>
       <ul>
         <li v-for="a in g.items" :key="a.label"><b>{{ a.label }}</b><span v-if="a.description">{{ a.description }}</span>
-          <span v-if="shared[a.label]?.length" class="ax-sh mono">{{ t('Também em') }}: <template v-for="(o, i) in shared[a.label]" :key="o.place_id"><NuxtLink :to="{ path: '/lugar', query: { id: o.place_id } }">{{ o.name }}</NuxtLink><template v-if="i < shared[a.label]!.length - 1">, </template></template></span></li>
+          <span v-if="shared[a.label]?.length" class="ax-sh mono">{{ t('Também em') }}: <template v-for="(o, i) in shared[a.label]" :key="o.place_id"><NuxtLink :to="placeProfileLink(o.place_id)">{{ o.name }}</NuxtLink><template v-if="i < shared[a.label]!.length - 1">, </template></template></span></li>
       </ul>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { placeProfileLink } from '~/composables/culturalAgentRoutes'
 export type Axis = { kind: string; label: string; description?: string | null; ord?: number | null }
 const props = defineProps<{ axes?: Axis[] | null; placeId?: string }>()
 const api = useApiBase()

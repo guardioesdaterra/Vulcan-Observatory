@@ -4,7 +4,7 @@
 // and activate below deletes every cache that does not start with it, so old deploys' pages/assets are purged.
 const V = 'vo-' + (new URL(self.location).searchParams.get('v') || 'v1'), PAGES = V + '-pages', ASSETS = V + '-assets'
 const SCOPE = self.registration.scope, SCOPE_PATH = new URL(SCOPE).pathname
-const PRE = ['offline.html', 'favicon.svg', 'icons/icon-192.png']
+const PRE = ['offline.html', 'favicon.svg', 'favicon.ico', 'icons/icon-192.png']
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(PRE.map((p) => SCOPE + p))).then(() => self.skipWaiting())) })
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => !k.startsWith(V)).map((k) => caches.delete(k)))).then(() => self.clients.claim())) })
 const trim = async (name, max) => { const c = await caches.open(name), ks = await c.keys(); for (let i = 0; i < ks.length - max; i++) await c.delete(ks[i]) }

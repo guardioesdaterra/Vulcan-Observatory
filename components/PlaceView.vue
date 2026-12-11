@@ -1,6 +1,25 @@
 <template>
   <article class="pv" :class="{ compact }" :aria-labelledby="hid">
-    <header class="pv-head">
+    <header v-if="editorialAgent" class="pa-head" :class="{ 'pa-with-photo': coverSrc && !brokenCover }">
+      <div class="pa-copy">
+        <p class="pv-kick mono"><span>{{ t(KIND_LABEL[place.kind] || 'Lugar') }}</span><template v-if="place.city"> · <span>{{ cityLabel(place.city) }}</span></template><b v-if="place.verified" class="pv-ok">{{ t('Verificado') }}</b></p>
+        <h1 :id="hid" class="display pv-title">{{ place.name }}</h1>
+        <p v-if="place.description" class="pv-desc pa-bio">{{ place.description }}</p>
+        <p v-if="comi" class="pv-com"><NuxtLink to="/evento-12-dez" class="mono">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><span v-if="comRole" class="mut small"> · {{ comRole }}</span></p>
+        <div v-if="site || ig || $slots.actions" class="pa-actions">
+          <a v-if="site" :href="site" class="btn line" target="_blank" rel="noopener noreferrer nofollow">{{ locale === 'en' ? 'Visit public profile' : 'Ver perfil público' }}</a>
+          <a v-if="ig && ig !== site" :href="ig" class="btn line" target="_blank" rel="noopener noreferrer nofollow">Instagram</a>
+          <slot name="actions" />
+        </div>
+      </div>
+      <figure v-if="coverSrc && !brokenCover" class="pa-portrait">
+        <img :src="coverSrc" :alt="t('Foto de') + ' ' + place.name" decoding="async" @error="brokenCover = true" />
+        <figcaption v-if="coverCredit.text || coverCredit.url" class="mono small mut">
+          {{ coverCredit.text }}<template v-if="coverCredit.url"><template v-if="coverCredit.text"> · </template><a :href="coverCredit.url" target="_blank" rel="noopener noreferrer">{{ t('perfil de origem') }}</a></template>
+        </figcaption>
+      </figure>
+    </header>
+    <header v-else class="pv-head">
       <p class="pv-kick mono"><span :class="{ chg: has('kind') }">{{ t(KIND_LABEL[place.kind] || 'Lugar') }}</span><template v-if="place.city"> · <span :class="{ chg: has('city') }">{{ cityLabel(place.city) }}</span></template><b v-if="place.verified" class="pv-ok">{{ t('Verificado') }}</b></p>
       <div class="pv-titlerow">
         <h1 :id="hid" class="display pv-title" :class="{ chg: has('name') }">{{ place.name }}</h1>
@@ -9,7 +28,7 @@
       <p v-if="comi" class="pv-com"><NuxtLink to="/evento-12-dez" class="mono">{{ t('Comitiva do Vulcão') }} · 12/12</NuxtLink><span v-if="comRole" class="mut small"> · {{ comRole }}</span></p>
     </header>
 
-    <figure v-if="coverSrc" class="pv-cover">
+    <figure v-if="!editorialAgent && coverSrc" class="pv-cover">
       <img :src="coverSrc" :alt="t('Foto de') + ' ' + place.name" loading="lazy" @error="hideImg" />
       <figcaption v-if="coverCredit.text" class="mono small mut">
         {{ coverCredit.text }}<template v-if="coverCredit.url"> · <a :href="coverCredit.url" target="_blank" rel="noopener noreferrer">{{ t('perfil de origem') }}</a></template>
@@ -18,27 +37,27 @@
 
     <div v-if="doc" class="pv-canvas"><LayoutPreview :doc="doc" :bp="bp" :label="t('Página montada no editor visual')" /></div>
 
-    <section v-if="place.description || has('description')" class="pv-s">
+    <section v-if="!editorialAgent && (place.description || has('description'))" class="pv-s">
       <h2 class="mono pv-h">{{ t('Sobre') }}</h2>
       <p v-if="place.description" class="pv-desc" :class="{ chg: has('description') }">{{ place.description }}</p>
       <p v-else class="mono mut" :class="{ chg: has('description') }">{{ t('Descrição removida') }}</p>
     </section>
 
-    <section class="pv-s">
+    <section v-if="!editorialAgent || hasAgentDetails" class="pv-s">
       <h2 class="mono pv-h">{{ t('Dados') }}</h2>
       <dl class="pv-dl">
-        <div :class="{ chg: has('kind') }"><dt class="mono">{{ t('Tipo') }}</dt><dd>{{ t(KIND_LABEL[place.kind] || 'Lugar') }}</dd></div>
+        <div v-if="!editorialAgent" :class="{ chg: has('kind') }"><dt class="mono">{{ t('Tipo') }}</dt><dd>{{ t(KIND_LABEL[place.kind] || 'Lugar') }}</dd></div>
         <div v-if="aliases.length"><dt class="mono">{{ t('Também chamado') }}</dt><dd>{{ aliases.join(', ') }}</dd></div>
-        <div v-if="place.city || has('city')" :class="{ chg: has('city') }"><dt class="mono">{{ t('Cidade') }}</dt><dd>{{ place.city || '—' }}</dd></div>
+        <div v-if="!editorialAgent && (place.city || has('city'))" :class="{ chg: has('city') }"><dt class="mono">{{ t('Cidade') }}</dt><dd>{{ place.city || '—' }}</dd></div>
         <div v-if="address || has('community.endereco')" :class="{ chg: has('community.endereco') }"><dt class="mono">{{ t('Endereço') }}</dt><dd>{{ address || '—' }}<span v-if="!com.endereco && geo?.address_source === 'osm_reverse'" class="mono mut small"> · {{ t('estimado pelo mapa') }}</span></dd></div>
         <div v-if="geoBairro"><dt class="mono">{{ t('Bairro') }}</dt><dd>{{ geoBairro }}</dd></div>
         <div v-if="geo?.cep"><dt class="mono">CEP</dt><dd>{{ geo.cep }}</dd></div>
         <div v-if="place.lat != null && place.lon != null" :class="{ chg: has('lat') || has('lon') }"><dt class="mono">{{ t('Coordenadas') }}</dt><dd>{{ place.lat }}, {{ place.lon }} <a v-if="osmHref" :href="osmHref" target="_blank" rel="noopener noreferrer" class="mono small">{{ t('abrir no mapa') }}</a></dd></div>
         <div v-else-if="has('lat') || has('lon')" class="chg"><dt class="mono">{{ t('Coordenadas') }}</dt><dd>—</dd></div>
-        <div v-if="site || has('url')" :class="{ chg: has('url') }"><dt class="mono">{{ t('Site') }}</dt><dd><a v-if="site" :href="site" target="_blank" rel="noopener noreferrer nofollow">{{ host(site) }}</a><template v-else>—</template></dd></div>
+        <div v-if="!editorialAgent && (site || has('url'))" :class="{ chg: has('url') }"><dt class="mono">{{ t('Site') }}</dt><dd><a v-if="site" :href="site" target="_blank" rel="noopener noreferrer nofollow">{{ host(site) }}</a><template v-else>—</template></dd></div>
         <div v-if="com.horario || has('community.horario')" :class="{ chg: has('community.horario') }"><dt class="mono">{{ t('Horário') }}</dt><dd>{{ com.horario || '—' }}</dd></div>
         <div v-if="com.telefone || has('community.telefone')" :class="{ chg: has('community.telefone') }"><dt class="mono">{{ t('Telefone') }}</dt><dd><a v-if="tel" :href="'tel:' + tel">{{ com.telefone }}</a><template v-else>{{ com.telefone || '—' }}</template></dd></div>
-        <div v-if="com.instagram || has('community.instagram')" :class="{ chg: has('community.instagram') }"><dt class="mono">Instagram</dt><dd><a v-if="ig" :href="ig" target="_blank" rel="noopener noreferrer nofollow">{{ com.instagram }}</a><template v-else>{{ com.instagram || '—' }}</template></dd></div>
+        <div v-if="(!editorialAgent || !ig) && (com.instagram || has('community.instagram'))" :class="{ chg: has('community.instagram') }"><dt class="mono">Instagram</dt><dd><a v-if="ig" :href="ig" target="_blank" rel="noopener noreferrer nofollow">{{ com.instagram }}</a><template v-else>{{ com.instagram || '—' }}</template></dd></div>
         <div v-if="com.acessibilidade || has('community.acessibilidade')" :class="{ chg: has('community.acessibilidade') }"><dt class="mono">{{ t('Acessibilidade') }}</dt><dd>{{ com.acessibilidade || '—' }}</dd></div>
         <div v-if="com.como_chegar || has('community.como_chegar')" :class="{ chg: has('community.como_chegar') }"><dt class="mono">{{ t('Como chegar') }}</dt><dd>{{ com.como_chegar || '—' }}</dd></div>
         <div v-if="com.atividades || has('community.atividades')" :class="{ chg: has('community.atividades') }"><dt class="mono">{{ t('Atividades') }}</dt><dd>{{ com.atividades || '—' }}</dd></div>
@@ -76,7 +95,17 @@
 </template>
 
 <script setup lang="ts">
+import type { Place } from '~/composables/usePlaces'
+import { KIND_LABEL, SYSTEM_LABEL, communityOf, safeHttp, igUrl, telDigits, osmEmbed, osmLink, flatTags, type PlaceGeo } from '~/composables/placePage'
+import { isEmptyDoc, type LayoutDoc } from '~/composables/layoutDoc'
+// One place, rendered from data only: every value goes through text interpolation (escaped), links are rebuilt from validated parts.
+// Used by the public page and, twice (before / after), by the admin review screen. `changed` highlights the fields of a suggestion.
+const props = withDefaults(defineProps<{ place: Place; geo?: PlaceGeo; layout?: LayoutDoc | null; changed?: string[]; compact?: boolean; editorialAgent?: boolean; bp?: 'auto' | 'd' | 'm'; hid?: string }>(), { geo: null, layout: null, changed: () => [], compact: false, bp: 'auto', hid: 'pv-title' })
+const { t, locale } = useLocale()
+const has = (k: string) => props.changed.includes(k)
 const coverSrc = computed(() => { const c = (props.place as any).cover; return mediaUrl(typeof c === 'string' ? c : null) })
+const brokenCover = ref(false)
+watch(coverSrc, () => { brokenCover.value = false })
 const { placeById: comitivaPlaces } = useComitiva()
 const comi = computed(() => comitivaPlaces.value.get(props.place.id) ?? null)
 const comRole = computed(() => (comi.value ? (locale.value === 'en' ? comi.value.role_en : comi.value.role_pt) : ''))
@@ -87,14 +116,6 @@ const coverCredit = computed(() => {
   const text = parts.filter((x) => x !== url).join(' · ')
   return { text, url }
 })
-import type { Place } from '~/composables/usePlaces'
-import { KIND_LABEL, SYSTEM_LABEL, communityOf, safeHttp, igUrl, telDigits, osmEmbed, osmLink, flatTags, type PlaceGeo } from '~/composables/placePage'
-import { isEmptyDoc, type LayoutDoc } from '~/composables/layoutDoc'
-// One place, rendered from data only: every value goes through text interpolation (escaped), links are rebuilt from validated parts.
-// Used by the public page and, twice (before / after), by the admin review screen. `changed` highlights the fields of a suggestion.
-const props = withDefaults(defineProps<{ place: Place; geo?: PlaceGeo; layout?: LayoutDoc | null; changed?: string[]; compact?: boolean; bp?: 'auto' | 'd' | 'm'; hid?: string }>(), { geo: null, layout: null, changed: () => [], compact: false, bp: 'auto', hid: 'pv-title' })
-const { t, locale } = useLocale()
-const has = (k: string) => props.changed.includes(k)
 const com = computed(() => communityOf(props.place))
 const doc = computed(() => (props.layout && !isEmptyDoc(props.layout) ? props.layout : null))
 const address = computed(() => com.value.endereco || props.geo?.endereco || '')
@@ -106,6 +127,7 @@ const map = computed(() => osmEmbed(props.place.lat, props.place.lon))
 const osmHref = computed(() => osmLink(props.place.lat, props.place.lon))
 const raw = computed(() => flatTags(props.place.tags))
 const aliases = computed(() => { const a = (props.place.tags as any)?.aliases; return Array.isArray(a) ? a.filter((x: unknown) => typeof x === 'string' && x).slice(0, 5) : [] })
+const hasAgentDetails = computed(() => !!(aliases.value.length || address.value || geoBairro.value || props.geo?.cep || (props.place.lat != null && props.place.lon != null) || com.value.horario || com.value.telefone || (com.value.instagram && !ig.value) || com.value.acessibilidade || com.value.como_chegar || com.value.atividades))
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u } }
 const day = (s?: string) => { try { return new Date(String(s)).toLocaleDateString(useLocale().locale.value === 'en' ? 'en-GB' : 'pt-BR') } catch { return '' } }
 </script>
@@ -139,4 +161,18 @@ const day = (s?: string) => { try { return new Date(String(s)).toLocaleDateStrin
 .pv-com { margin: .4rem 0 0; } .pv-com a { color: var(--acc-t); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
 .pv-cover img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 12px; display: block; }
 .pv-cover figcaption { margin-top: 6px; }
+</style>
+
+<style scoped>
+.pa-head { display: grid; gap: clamp(1rem, 4vw, 3rem); align-items: start; min-width: 0; padding-bottom: clamp(1.25rem, 3vw, 2rem); border-bottom: 1px solid var(--hair) }
+.pa-with-photo { grid-template-columns: minmax(0, 1.45fr) minmax(0, .72fr) }
+.pa-copy { min-width: 0; display: grid; gap: clamp(.7rem, 2vw, 1rem); align-content: start }
+.pa-copy .pv-kick, .pa-copy .pv-com { margin: 0 }
+.pa-copy .pv-title { font-size: clamp(2.6rem, 7vw, 5.8rem) }
+.pa-copy .pa-bio { line-height: 1.55; max-width: 57ch }
+.pa-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem }
+.pa-portrait { margin: 0; min-width: 0; max-width: 340px; justify-self: end; width: 100% }
+.pa-portrait img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: center; background: var(--surface); border: 1px solid var(--hair); border-radius: clamp(18px, 3vw, 28px) }
+.pa-portrait figcaption { margin-top: .65rem; overflow-wrap: anywhere }
+@media (max-width: 650px) { .pa-with-photo { grid-template-columns: 1fr } .pa-portrait { justify-self: start; width: min(78%, 280px) } }
 </style>
