@@ -90,25 +90,27 @@ useHead({ title: 'Vídeos · Observatório do Vulcão' })
 </script>
 
 <style scoped>
-main { position: relative; z-index: 1; color: #f3eee7; --hair: rgba(243, 238, 231, .16); --mut: rgba(243, 238, 231, .6); --acc-t: #FDAA59 }
-.folder { border: 1px solid rgba(253, 170, 89, .3); border-radius: var(--r); background: linear-gradient(160deg, rgba(22, 28, 48, .58), rgba(8, 11, 22, .46)); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); box-shadow: 0 24px 60px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08); overflow: hidden; margin-bottom: clamp(2rem, 5vw, 4rem) }
-.folder-tab { display: flex; align-items: center; gap: .7rem; padding: 1rem 1.5rem; border-bottom: 1px solid var(--hair); color: var(--mut) }
+main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 231, .22); --mut: rgba(243, 238, 231, .68); --acc-t: #FDAA59 }
+.folder { border: 1px solid rgba(253, 170, 89, .55); border-radius: var(--r); background: linear-gradient(160deg, rgba(13, 16, 32, .86), rgba(4, 6, 14, .82)); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 0 0 1px rgba(253, 170, 89, .12), 0 24px 70px rgba(0, 0, 0, .65), 0 0 42px rgba(253, 170, 89, .07), inset 0 1px 0 rgba(255, 255, 255, .1); overflow: hidden; margin-bottom: clamp(2rem, 5vw, 4rem) }
+.folder-tab { display: flex; align-items: center; gap: .7rem; padding: 1rem 1.5rem; border-bottom: 1px solid rgba(253, 170, 89, .3); color: #ffd9a8; background: rgba(253, 170, 89, .06) }
 .folder-count { margin-left: auto; color: var(--acc-t) }
 .folder-head { display: grid; grid-template-columns: 1fr 7rem 12rem; gap: 1rem; padding: .9rem 1.5rem; border-bottom: 1px solid var(--hair); color: var(--mut) }
 .fh-act { text-align: right }
 .folder-list { list-style: none; margin: 0; padding: 0 }
 .file + .file { border-top: 1px solid var(--hair) }
 .file-row { display: grid; grid-template-columns: 3rem 1fr 7rem 12rem; gap: 1rem; align-items: center; width: 100%; padding: 1.4rem 1.5rem; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: inherit }
-.file-row:not([disabled]):hover { background: rgba(253, 170, 89, .1) }
+.file-row:not([disabled]):hover { background: rgba(253, 170, 89, .16) }
 .file-row[disabled] { cursor: default; opacity: .65 }
 .file-idx { color: var(--acc-t) }
 .file-name { display: flex; flex-direction: column; gap: .25rem; min-width: 0 }
-.file-speaker { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.05 }
+.file-speaker { font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.05; color: #fff8ee }
 .file-title { font-size: .95rem }
 .file-dur { color: var(--mut) }
 .file-act { display: flex; justify-content: flex-end; align-items: center; gap: .8rem }
 .file-chev { transition: transform .3s }
 .file.open .file-chev { transform: rotate(180deg) }
+.file.open > .file-row { background: rgba(253, 170, 89, .08); box-shadow: inset 3px 0 0 #FDAA59 }
+.file-act .badge.ok { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .file-body { padding: 0 1.5rem 1.6rem calc(1.5rem + 3rem + 1rem) }
 .file-player { width: 100%; max-width: 56rem; aspect-ratio: 16 / 9; background: #000; border-radius: calc(var(--r) / 2); display: block }
 .file-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 56rem; margin-top: 1rem; flex-wrap: wrap }

@@ -14,7 +14,7 @@ type Star = { x: number; y: number; s: number; a: number; ph: number; sp: number
 type Planet = { x: number; y: number; r: number; cell: number; kind: 'ringed' | 'moon' | 'far'; depth: number }
 type Comet = { x: number; y: number; vx: number; vy: number; life: number }
 
-const STAR_COLORS = ['#ffffff', '#ffe9c9', '#FDAA59', '#ff8a5c', '#9fd8ff']
+const STAR_COLORS = ['#ffffff', '#ffd9a0', '#FDAA59', '#FDAA59', '#ff8a3d', '#ff7a1a', '#ffe9c9']
 
 onMounted(() => {
   const el = cv.value!
@@ -41,7 +41,7 @@ onMounted(() => {
       const layer = i % 3
       stars.push({
         x: Math.random() * w, y: Math.random() * h,
-        s: [2, 3, 4][layer], a: 0.25 + Math.random() * 0.6,
+        s: [2, 3, 4][layer], a: 0.45 + Math.random() * 0.55,
         ph: Math.random() * Math.PI * 2, sp: 0.4 + Math.random() * 1.4,
         c: STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)], layer,
       })
@@ -64,7 +64,7 @@ onMounted(() => {
   function drawPlanet(p: Planet, ox: number, oy: number) {
     const R = p.r, cell = p.cell, cx = p.x + ox, cy = p.y + oy
     const pal = p.kind === 'ringed'
-      ? { hi: '#ffd9a8', mid: '#FDAA59', lo: '#c96f2a', ring: '#ffca8a', rock: '' }
+      ? { hi: '#ffe4bd', mid: '#FDAA59', lo: '#d97a24', ring: '#ffcf92', rock: '' }
       : p.kind === 'moon'
         ? { hi: '#e8e2d4', mid: '#b9b2a4', lo: '#7d776c', ring: '', rock: '#8f897d' }
         : { hi: '#c9b8ff', mid: '#8a6fd8', lo: '#5a3fa8', ring: '', rock: '' }
@@ -94,9 +94,9 @@ onMounted(() => {
   function frame(t: number) {
     // deep space
     const g = ctx.createLinearGradient(0, 0, 0, h)
-    g.addColorStop(0, '#050912')
-    g.addColorStop(0.55, '#0a0f22')
-    g.addColorStop(1, '#170d2b')
+    g.addColorStop(0, '#02040a')
+    g.addColorStop(0.55, '#070a18')
+    g.addColorStop(1, '#120722')
     ctx.globalAlpha = 1
     ctx.fillStyle = g
     ctx.fillRect(0, 0, w, h)
@@ -139,14 +139,14 @@ onMounted(() => {
       c.x += c.vx; c.y += c.vy; c.life -= 0.012
       if (c.life <= 0 || c.y > h + 20) { comets.splice(i, 1); continue }
       for (let k = 0; k < 7; k++) {
-        px(c.x - c.vx * k * 2.2, c.y - c.vy * k * 2.2, 3, k === 0 ? '#ffffff' : '#FDAA59', c.life * (1 - k / 7))
+        px(c.x - c.vx * k * 2.2, c.y - c.vy * k * 2.2, k === 0 ? 4 : 3, k === 0 ? '#fff3e0' : '#FDAA59', c.life * (1 - k / 7))
       }
     }
 
     // cursor nebula glow + pixel sparkle
     if (mouse.active) {
       const rg = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 170)
-      rg.addColorStop(0, 'rgba(253,170,89,0.2)')
+      rg.addColorStop(0, 'rgba(253,170,89,0.3)')
       rg.addColorStop(1, 'rgba(253,170,89,0)')
       ctx.globalAlpha = 1
       ctx.fillStyle = rg
