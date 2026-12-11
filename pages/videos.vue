@@ -31,7 +31,7 @@
             </span>
           </button>
           <div v-if="openId === v.id && v.ok" class="file-body">
-            <video class="file-player" :src="v.url" controls preload="metadata" playsinline :aria-label="v.speaker + ' — ' + v.title" />
+            <VideoPlayer :src="v.url" :label="v.speaker + ' — ' + v.title" />
             <div class="file-meta">
               <span class="mono muted">{{ v.file }}</span>
               <a class="btn lava" :href="v.url" :download="v.file">
@@ -118,7 +118,7 @@ const copyCaption = async (v: { id: string; caption: string }) => {
   copiedTimer = setTimeout(() => { copiedId.value = '' }, 2500)
 }
 const prontos = computed(() => videos.value.filter((v) => v.ok))
-watch(prontos, (list) => { if (!openId.value && list.length) openId.value = list[0].id })
+watch(prontos, (list) => { if (!openId.value && list.length) openId.value = list[0].id }, { immediate: true })
 const toggle = (v: { id: string }) => { openId.value = openId.value === v.id ? '' : v.id }
 const fmt = (d?: string) => d ? new Date(d).toLocaleDateString('pt-BR') : t('sem data')
 const sessionDate = computed(() => data.value.date || (data.value.session || '').match(/(\d{4}-\d{2}-\d{2})/)?.[1] || '2026-12-10')
@@ -150,7 +150,6 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 .file.open > .file-row { background: rgba(253, 170, 89, .08); box-shadow: inset 3px 0 0 #FDAA59 }
 .file-act .badge.ok { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .file-body { padding: 0 1.5rem 1.6rem calc(1.5rem + 3rem + 1rem) }
-.file-player { width: 100%; max-width: 56rem; aspect-ratio: 16 / 9; background: #000; border-radius: calc(var(--r) / 2); display: block }
 .file-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 56rem; margin-top: 1rem; flex-wrap: wrap }
 .file-caption { max-width: 56rem; margin-top: 1.2rem; border: 1px solid rgba(253, 170, 89, .45); border-left: 3px solid #FDAA59; border-radius: calc(var(--r) / 2); background: rgba(6, 8, 18, .78); padding: 1.1rem 1.2rem }
 .caption-text { margin: 0 0 1rem; color: #fdf6ec; font-size: .95rem; line-height: 1.55; white-space: pre-line; max-height: 16rem; overflow-y: auto }

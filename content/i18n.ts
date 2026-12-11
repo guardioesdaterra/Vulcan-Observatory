@@ -1254,4 +1254,7 @@ export const EN: Record<string, string> = {
  "Baixar vídeo": "Download video",
  "Copiar legenda": "Copy caption",
  "Legenda copiada!": "Caption copied!",
+ "Reproduzir vídeo": "Play video",
+ "Volume": "Volume",
+ "Progresso do vídeo": "Video progress",
 }
