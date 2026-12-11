@@ -209,7 +209,7 @@ async function route(req, env) {
   if (path.startsWith('/api/likes/')) { const r = await likesPublic({ req, env, path, m, url, json, err, sbReady, sb, readJson }); if (r) return r; }
   if (path === '/api/posts' && m === 'GET') return postsPublic({ env, json, err, sbReady, sbAll });
   { const r = await peoplePublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, sbAll, me: async () => { const s = await readSession(req, env).catch(() => null); if (!s) return null; const ro = await roleOf(env, s.email); return { email: s.email, isAdmin: !!ro.isAdmin }; } }); if (r) return r; }
-  { const r = await expansionPublic({ req, env, path, m, url, json, err, sbReady, sbJson, sbAll }); if (r) return r; }
+  { const r = await expansionPublic({ req, env, path, m, url, json, err, sbReady, sbJson, sbAll, readJson, rateLimited, turnstileOk }); if (r) return r; }
   { const r = await nodesPublic({ req, env, path, m, url, json, err, sbReady, sbJson }); if (r) return r; }
 
   // everything below needs a valid session; roles come from storage on every call

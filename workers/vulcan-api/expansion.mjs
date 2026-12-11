@@ -5,7 +5,7 @@ import { entityRole } from './nodes.mjs';
 const esc = (v) => encodeURIComponent(String(v));
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const SLUG = /^[a-z0-9-]{1,80}$/;
-const cleanT = (v, n) => String(v ?? '').replace(/<[^>]*>/g, ' ').replace(/[-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) || '';
+const cleanT = (v, n) => String(v ?? '').replace(/<[^>]*>/g, ' ').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) || '';
 const cleanStrArr = (v, max, n) => (Array.isArray(v) ? v.map((x) => cleanT(x, n)).filter(Boolean).slice(0, max) : []);
 const cleanBlocks = (v) => {
   if (!Array.isArray(v)) return [];
@@ -35,10 +35,20 @@ const cleanSources = (v) => (Array.isArray(v) ? v.slice(0, 20).map((s) => ({
 const slugify = (v) => String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
 
 const OPP_COLS = 'id,title,kind,areas,org,city,scope,place_id,person_id,url,deadline,amount,description,sources,verified,updated_at';
+const UNLINKED_OWNER = '00000000-0000-0000-0000-000000000000';
+const projectOwnerView = (type) => type === 'person' ? 'vulcan_people_public' : 'vulcan_places_public';
+const validProjectOwner = async (env, sbJson, type, id) => !!(await sbJson(env, `${projectOwnerView(type)}?id=eq.${id}&select=id&limit=1`))?.some((row) => row.id === id);
+const normalizeProjectSource = (value) => {
+  if (typeof value !== 'string' || !value.trim() || value.trim().length > 500) return null;
+  try {
+    const u = new URL(value.trim());
+    return u.protocol === 'https:' && !u.username && !u.password && u.href.length <= 500 ? u.href : null;
+  } catch { return null; }
+};
 const PROJ_COLS = 'id,slug,title,summary,owner_type,owner_id,areas,city,blocks,sources,featured_rank,updated_at';
 
 export async function expansionPublic(c) {
-  const { env, path, m, url, json, err, sbReady, sbJson, sbAll } = c;
+  const { req, env, path, m, url, json, err, sbReady, sbJson, sbAll, readJson, rateLimited, turnstileOk } = c;
 
   if (path === '/api/opportunities' && m === 'GET') {
     if (!sbReady(env)) return err(503, 'not_configured');
@@ -48,6 +58,42 @@ export async function expansionPublic(c) {
     const area = url.searchParams.get('area') || ''; if (area) q.push('areas=cs.' + encodeURIComponent('{"' + area.replace(/["{}\\]/g, '').slice(0, 60) + '"}'));
     const rows = await sbAll(env, 'vulcan_opportunities_public?' + q.join('&'));
     return json({ generated_at: new Date().toISOString(), count: rows.length, opportunities: rows }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+  }
+
+  if (path === '/api/projects/suggest/config' && m === 'GET') {
+    const ready = !!(sbReady(env) && env.ALLOW && env.TURNSTILE_SECRET && env.TURNSTILE_SITE_KEY);
+    return json({ ready, siteKey: ready ? env.TURNSTILE_SITE_KEY : '' }, 200, { 'cache-control': 'public, max-age=60', 'access-control-allow-origin': '*' });
+  }
+
+  if (path === '/api/projects/suggest' && m === 'POST') {
+    if (!sbReady(env) || !env.ALLOW || !env.TURNSTILE_SECRET || !env.TURNSTILE_SITE_KEY) return err(503, 'not_configured');
+    const b = await readJson(req, 12000);
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return err(400, 'bad_request');
+    if (b.website) return json({ id: crypto.randomUUID(), status: 'pending' }, 201);
+    if (await rateLimited(req, env, 'project-suggest', 5, 3600)) return err(429, 'rate_limited');
+    if (b.consent !== true) return err(400, 'consent_required');
+    const field = (v, max) => typeof v === 'string' ? cleanT(v, max) : '';
+    const title = field(b.title, 160), summary = field(b.summary, 500), city = field(b.city, 120);
+    const name = field(b.responsible, 160), owner_type = b.owner_type;
+    if (title.length < 3 || summary.length < 10 || city.length < 2 || name.length < 2 || !['person', 'place'].includes(owner_type)) return err(400, 'missing_fields');
+    const source = normalizeProjectSource(b.source_url);
+    if (!source) return err(400, 'bad_source');
+    if (!(await turnstileOk(req, env, b.turnstile))) return err(400, 'captcha_failed');
+    const pending = await sbJson(env, 'vulcan_projects?status=eq.pending&origin=eq.public_form&select=id&limit=200');
+    if (pending?.length >= 200) return err(503, 'queue_full');
+    const id = crypto.randomUUID();
+    const detail = field(b.detail, 2500);
+    const row = {
+      id, slug: `${(slugify(title) || 'projeto').slice(0, 66)}-${id.replace(/-/g, '').slice(0, 12)}`,
+      title, summary, city, owner_type, owner_id: UNLINKED_OWNER,
+      areas: [...new Set(cleanStrArr(typeof b.areas === 'string' ? b.areas.split(',') : [], 6, 60))],
+      blocks: detail ? [{ type: 'descricao', body: detail }] : [],
+      sources: [{ system: 'public_form', url: source, collected_at: new Date().toISOString().slice(0, 10) }],
+      review_note: name, origin: 'public_form', status: 'pending',
+    };
+    const saved = await sbJson(env, 'vulcan_projects?select=id,status', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    if (saved?.[0]?.id !== id) return err(502, 'save_failed');
+    return json({ id, status: 'pending' }, 201);
   }
 
   if (path === '/api/projects' && m === 'GET') {
@@ -103,7 +149,7 @@ export async function expansionPublic(c) {
   return null;
 }
 
-const SESSION_PATHS = new Set(['/api/entity-messages', '/api/my/messages', '/api/my/messages/decide', '/api/admin/entity-messages', '/api/admin/cv', '/api/admin/axes', '/api/admin/opportunities', '/api/admin/projects', '/api/my/area-settings', '/api/my/default-area', '/api/claims', '/api/my/claims', '/api/admin/claims', '/api/admin/claims/review', '/api/my/entity-blocks', '/api/my/entity-blocks/reorder', '/api/my/entity-blocks/delete', '/api/admin/audit-log']);
+const SESSION_PATHS = new Set(['/api/entity-messages', '/api/my/messages', '/api/my/messages/decide', '/api/admin/entity-messages', '/api/admin/cv', '/api/admin/axes', '/api/admin/opportunities', '/api/admin/projects', '/api/admin/projects/reject', '/api/my/area-settings', '/api/my/default-area', '/api/claims', '/api/my/claims', '/api/admin/claims', '/api/admin/claims/review', '/api/my/entity-blocks', '/api/my/entity-blocks/reorder', '/api/my/entity-blocks/delete', '/api/admin/audit-log']);
 const audit = (env, sbJson, actor, action, entityType, entityId, detail) =>
   sbJson(env, 'vulcan_admin_audit', { method: 'POST', headers: { prefer: 'return=minimal' }, body: JSON.stringify([{ actor, action, entity_type: entityType || null, entity_id: entityId || null, detail: detail || {} }]) }).catch(() => null);
 const THEMES = new Set(['padrao', 'neo-brutal', 'editorial', 'velvet', 'neon', 'terra']);
@@ -468,7 +514,7 @@ export async function expansionSession(c) {
       sources: cleanSources(b.sources),
       verified: b.verified === true,
       status: ['draft', 'pending', 'approved', 'rejected', 'hidden'].includes(b.status) ? b.status : 'pending',
-      review_note: cleanT(b.review_note, 500) || null,
+      review_note: before?.origin === 'public_form' ? before.review_note : cleanT(b.review_note, 500) || null,
       updated_at: new Date().toISOString(),
     };
     if (!row.title) return err(400, 'missing_fields');
@@ -481,16 +527,32 @@ export async function expansionSession(c) {
     return json({ opportunity: out && out[0] }, UUID.test(id) ? 200 : 201);
   }
 
+  if (path === '/api/admin/projects/reject' && m === 'POST') {
+    if (!isAdmin) return err(403, 'forbidden');
+    const b = await readJson(req, 3000);
+    if (typeof b?.id !== 'string' || !UUID.test(b.id)) return err(400, 'bad_id');
+    const when = typeof b.expected_updated_at === 'string' && Number.isFinite(Date.parse(b.expected_updated_at)) ? '&updated_at=eq.' + esc(b.expected_updated_at) : '';
+    const [project] = (await sbJson(env, `vulcan_projects?id=eq.${b.id}&status=eq.pending&origin=eq.public_form${when}&select=id`, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify({ status: 'hidden', updated_at: new Date().toISOString() }) })) || [];
+    if (!project) return err(409, 'already_reviewed');
+    await audit(env, sbJson, actor, 'project.reject', 'project', b.id);
+    return json({ project });
+  }
+
   if (path === '/api/admin/projects' && m === 'POST') {
     if (!isAdmin) return err(403, 'forbidden');
     const b = await readJson(req, 30000);
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return err(400, 'bad_request');
     const ownerType = b.owner_type === 'place' ? 'place' : (b.owner_type === 'person' ? 'person' : '');
     const ownerId = String((b && b.owner_id) || '');
     if (!ownerType || !UUID.test(ownerId)) return err(400, 'bad_owner');
-    const before = UUID.test(String(b.id || '')) ? ((await sbJson(env, 'vulcan_projects?id=eq.' + String(b.id) + '&select=slug')) || [])[0] : null;
+    const id = String(b.id || '');
+    if (id && !UUID.test(id)) return err(400, 'bad_id');
+    const before = id ? ((await sbJson(env, 'vulcan_projects?id=eq.' + id + '&select=slug,status,origin,review_note,updated_at')) || [])[0] : null;
+    if (id && !before) return err(404, 'not_found');
+    if (before?.origin === 'public_form' && b.expected_updated_at && String(b.expected_updated_at) !== before.updated_at) return err(409, 'already_reviewed');
     let slug = slugify(cleanT(b.slug, 80) || (before && before.slug) || cleanT(b.title, 200)) || 'projeto';
     const clash = ((await sbJson(env, 'vulcan_projects?slug=eq.' + esc(slug) + '&select=id&limit=1')) || [])[0];
-    if (clash && (!before || clash.id !== String(b.id))) slug = (slug + '-' + crypto.randomUUID().slice(0, 6)).slice(0, 80);
+    if (clash && (!before || clash.id !== String(b.id))) slug = slug.slice(0, 73) + '-' + crypto.randomUUID().slice(0, 6);
     const row = {
       slug, title: cleanT(b.title, 200), summary: cleanT(b.summary, 500) || null,
       owner_type: ownerType, owner_id: ownerId,
@@ -498,14 +560,17 @@ export async function expansionSession(c) {
       blocks: cleanBlocks(b.blocks), sources: cleanSources(b.sources),
       featured_rank: (b.featured_rank === null || b.featured_rank === '' || b.featured_rank === undefined) ? null : (Number.isInteger(Number(b.featured_rank)) ? Number(b.featured_rank) : null),
       status: ['draft', 'pending', 'approved', 'hidden'].includes(b.status) ? b.status : 'pending',
-      review_note: cleanT(b.review_note, 500) || null,
+      review_note: before?.origin === 'public_form' ? before.review_note : cleanT(b.review_note, 500) || null,
       updated_at: new Date().toISOString(),
     };
     if (!row.title) return err(400, 'missing_fields');
-    const id = String(b.id || '');
-    const out = UUID.test(id)
-      ? await sbJson(env, 'vulcan_projects?id=eq.' + id, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
+    if (row.status === 'approved' && !(await validProjectOwner(env, sbJson, ownerType, ownerId))) return err(400, 'bad_owner');
+    if (row.status === 'approved' && before?.origin === 'public_form' && !row.sources.some((s) => normalizeProjectSource(s.url))) return err(400, 'bad_source');
+    const guard = before?.origin === 'public_form' ? '&updated_at=eq.' + esc(before.updated_at) : '';
+    const out = id
+      ? await sbJson(env, 'vulcan_projects?id=eq.' + id + guard, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: JSON.stringify(row) })
       : await sbJson(env, 'vulcan_projects', { method: 'POST', headers: { prefer: 'return=representation' }, body: JSON.stringify([row]) });
+    if (!out?.[0]) return err(id ? 409 : 502, id ? 'already_reviewed' : 'save_failed');
     await audit(env, sbJson, actor, UUID.test(id) ? 'project.update' : 'project.create', row.owner_type, ownerId, { project_id: out && out[0] && out[0].id, slug, status: row.status });
     return json({ project: out && out[0] }, UUID.test(id) ? 200 : 201);
   }
