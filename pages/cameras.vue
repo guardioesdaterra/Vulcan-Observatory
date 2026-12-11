@@ -118,6 +118,45 @@ const cams: Cam[] = [
     href: 'https://picodogaviao.esp.br/camera-ao-vivo/',
     note: 'Vista ao vivo da cordilheira de Andradas a partir do clube.',
   },
+  // DMAAE Ouro Fino publishes its river/dam cams through its own embeddable
+  // player (no frame restrictions); load only on click, like the other iframes.
+  {
+    id: 'ourofino-eden', city: 'Ouro Fino', state: 'MG',
+    spot: 'Ponte do Éden Clube', source: 'DMAAE Ouro Fino',
+    kind: 'iframe', embed: 'https://camera.dmaaeof.com.br/rio?autoplay=true&muted=true&controls=true&playsInline=true',
+    href: 'https://dmaaeof.com.br/cameras-dmaae/',
+    note: 'O rio na altura do Éden Clube, em tempo real: útil nas cheias.',
+  },
+  {
+    id: 'ourofino-gargata', city: 'Ouro Fino', state: 'MG',
+    spot: 'Represa do Gargatá', source: 'DMAAE Ouro Fino',
+    kind: 'iframe', embed: 'https://camera.dmaaeof.com.br/gargata?autoplay=true&muted=true&controls=true&playsInline=true',
+    href: 'https://dmaaeof.com.br/cameras-dmaae/',
+    note: 'A represa do Gargatá ao vivo, com o nível da água visível.',
+  },
+  {
+    id: 'ourofino-pontilhao', city: 'Ouro Fino', state: 'MG',
+    spot: 'Pontilhão', source: 'DMAAE Ouro Fino',
+    kind: 'iframe', embed: 'https://camera.dmaaeof.com.br/pontilhao?autoplay=true&muted=true&controls=true&playsInline=true',
+    href: 'https://dmaaeof.com.br/cameras-dmaae/',
+    note: 'O viaduto do Pontilhão ao vivo, 24 horas.',
+  },
+  // CSMVL (São Sebastião da Bela Vista) publishes unsigned, CORS-open HLS for
+  // its ramp cams via Portal do Voo; cam1 is offline today.
+  {
+    id: 'csmvl-cam2', city: 'São Sebastião da Bela Vista', state: 'MG',
+    spot: 'Rampa CSMVL · Câmera 2', source: 'Clube Sul Mineiro de Voo Livre',
+    kind: 'hls', src: 'https://csmvl.mywire.org/hls/cam2/live.m3u8',
+    href: 'https://www.portaldovoo.com.br/rampas/sao-sebastiao-da-bela-vista-csmvl',
+    note: 'Câmera ao vivo da rampa de voo livre da CSMVL, no anel de serras do vulcão.',
+  },
+  {
+    id: 'csmvl-cam3', city: 'São Sebastião da Bela Vista', state: 'MG',
+    spot: 'Rampa CSMVL · Câmera 3', source: 'Clube Sul Mineiro de Voo Livre',
+    kind: 'hls', src: 'https://csmvl.mywire.org/hls/cam3/live.m3u8',
+    href: 'https://www.portaldovoo.com.br/rampas/sao-sebastiao-da-bela-vista-csmvl',
+    note: 'Segundo ângulo ao vivo da rampa da CSMVL.',
+  },
   {
     id: 'epr-rodovias', city: 'Rodovias do entorno', state: 'MG',
     spot: 'BR-459 · MG-290 · MG-455', source: 'EPR Sul de Minas',
