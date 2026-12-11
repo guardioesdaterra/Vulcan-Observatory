@@ -1240,6 +1240,7 @@ export const EN: Record<string, string> = {
  "Páginas oficiais": "Official pages",
  "A INB não publica os resultados do monitoramento de Caldas e não há dados de radiação em tempo real. Quando um órgão publicar, entra aqui com data e link.": "INB does not publish the Caldas monitoring results and there is no real-time radiation data. When a body publishes, it appears here with a date and link.",
  "Páginas verificadas em": "Pages checked on",
+ "Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta pasta automaticamente.": "The cuts are leaving the edit one by one: every approved video lands in this folder automatically.",
  "Vídeos": "Videos",
  "Sessão da Câmara · 10 de dezembro de 2026": "City Council session · December 10, 2026",
  "As falas da sessão, um vídeo por speaker. Assista aqui ou baixe o arquivo: entradas novas entram nesta pasta assim que a edição finaliza.": "The session's speeches, one video per speaker. Watch here or download the file: new entries land in this folder as soon as editing finishes.",
