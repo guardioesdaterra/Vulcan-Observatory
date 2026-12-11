@@ -38,6 +38,10 @@
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" /></svg>
                 {{ t('Baixar vídeo') }}
               </a>
+              <a v-if="v.instagram" class="btn line file-ig" :href="v.instagram" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" /></svg>
+                {{ t('Ver no Instagram') }}
+              </a>
             </div>
             <div v-if="v.caption" class="file-caption">
               <p class="caption-text">{{ v.caption }}</p>
@@ -63,7 +67,7 @@ type Reel = {
   id?: string; speaker?: string; name?: string; title?: string; label?: string
   file?: string; url?: string; src?: string; mp4?: string
   duration?: number | string; duration_s?: number; status?: string
-  caption?: string
+  caption?: string; posted?: boolean; instagram_url?: string
 }
 type Manifest = { session?: string; date?: string; updated_at?: string; generated_at?: string; reels?: Reel[] }
 
@@ -93,6 +97,13 @@ const videos = computed(() => (data.value.reels || []).map((r, i) => {
     file: url.split('/').pop() || '',
     duration: typeof r.duration === 'number' ? fmtDur(r.duration) : (r.duration || (r.duration_s ? fmtDur(r.duration_s) : '')),
     caption: (r.caption || '').trim(),
+    instagram: (() => {
+      if (!r.posted || !r.instagram_url) return ''
+      try {
+        const u = new URL(r.instagram_url)
+        return u.protocol === 'https:' && (u.hostname === 'instagram.com' || u.hostname.endsWith('.instagram.com')) ? u.href : ''
+      } catch { return '' }
+    })(),
     ok,
   }
 }))
@@ -154,6 +165,8 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 .file-caption { max-width: 56rem; margin-top: 1.2rem; border: 1px solid rgba(253, 170, 89, .45); border-left: 3px solid #FDAA59; border-radius: calc(var(--r) / 2); background: rgba(6, 8, 18, .78); padding: 1.1rem 1.2rem }
 .caption-text { margin: 0 0 1rem; color: #fdf6ec; font-size: .95rem; line-height: 1.55; white-space: pre-line; max-height: 16rem; overflow-y: auto }
 .caption-copy { display: inline-flex; align-items: center; gap: .5rem; padding: 10px 18px; color: #ffd9a8; border-color: rgba(253, 170, 89, .55); min-height: 0 }
+.file-ig { color: #ffd9a8; border-color: rgba(253, 170, 89, .55); padding: 10px 18px; min-height: 0 }
+.file-ig:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .caption-copy:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .folder-note { padding: 1rem 1.5rem; border-top: 1px solid var(--hair); margin: 0 }
 .folder-empty { padding: 2.2rem 1.5rem; margin: 0; text-transform: none; letter-spacing: .04em; font-size: 0.95rem }
