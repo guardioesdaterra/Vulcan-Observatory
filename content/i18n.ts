@@ -1251,6 +1251,4 @@ export const EN: Record<string, string> = {
  "Disponível": "Available",
  "Em finalização": "Being finalized",
  "Baixar vídeo": "Download video",
- "Atualizado em": "Updated on",
- "sem data": "no date",
 }
