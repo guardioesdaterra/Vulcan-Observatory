@@ -44,9 +44,12 @@ export default {
     // Public videos (e.g. Câmara sessions) live in the VIDEOS bucket, outside the site mirror that r2-sync manages.
     if (u.pathname === '/videos' || u.pathname.startsWith('/videos/')) {
       const k = decodeURIComponent(u.pathname).replace(/^\/videos\/?/, '');
-      if (!k || k.includes('..')) return new Response('not found', { status: 404 });
-      const g = await getObject(env.VIDEOS, k, req);
-      return g ? objectResponse(g, req, 'public, max-age=86400', false) : new Response('not found', { status: 404 });
+      if (k) {
+        if (k.includes('..')) return new Response('not found', { status: 404 });
+        const g = await getObject(env.VIDEOS, k, req);
+        return g ? objectResponse(g, req, 'public, max-age=86400', false) : new Response('not found', { status: 404 });
+      }
+      // Empty key (/videos, /videos/): the public videos page lives in the site mirror below.
     }
     let p = decodeURIComponent(u.pathname).replace(/^\/+/, '');
     const cands = p === '' ? ['index.html'] : p.endsWith('/') ? [p + 'index.html'] : [p, p + '/index.html', p + '.html'];
