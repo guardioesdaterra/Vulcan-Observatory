@@ -13,11 +13,12 @@
       <ContributeBtn kind="noticia" note="Correção de dado" :text="t('Sugerir correção')" sm />
     </div>
   </footer>
-  <NuxtLink v-if="useRoute().name !== 'index'" to="/contribuir" class="fab" data-cursor=""><span aria-hidden="true">+</span><span class="fab-t"> {{ t('Contribuir') }}</span></NuxtLink>
+  <NuxtLink v-if="route.name !== 'index' && !route.meta.dedicatedContribution" to="/contribuir" class="fab" data-cursor=""><span aria-hidden="true">+</span><span class="fab-t"> {{ t('Contribuir') }}</span></NuxtLink>
 </template>
 
 <script setup lang="ts">
 const { t, locale } = useLocale()
+const route = useRoute()
 const reopen = () => window.dispatchEvent(new Event('vo:onboarding'))
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 </script>

@@ -11,6 +11,8 @@ const jwk = { ...(await crypto.subtle.exportKey('jwk', kp.publicKey)), kid: 'k1'
 const b64u = (b) => Buffer.from(b).toString('base64url');
 const h = b64u(JSON.stringify({ alg: 'RS256', kid: 'k1' })), pl = b64u(JSON.stringify({ iss: 'https://accounts.google.com', aud: 'cid', email: 'dev-admin@example.org', email_verified: true, exp: Math.floor(Date.now() / 1000) + 36000 }));
 const cred = h + '.' + pl + '.' + b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', kp.privateKey, new TextEncoder().encode(h + '.' + pl)));
+const projects = new Map();
+const projectCols = ['id','slug','title','summary','owner_type','owner_id','areas','city','blocks','sources','featured_rank','updated_at'];
 const layouts = new Map(), versions = [], audits = [];
 
 // ---- places and suggestions (dev only)
@@ -37,6 +39,22 @@ globalThis.fetch = async (u, init = {}) => {
   const j = (x, s = 200, hd = {}) => new Response(JSON.stringify(x), { status: s, headers: hd });
   if (u.includes('googleapis')) return j({ keys: [jwk] });
   if (u.includes('turnstile')) return j({ success: true });
+  if (new URL(u).pathname.match(/\/vulcan_projects(?:_public)?$/)) {
+    const parsed = new URL(u);
+    const isPublic = parsed.pathname.endsWith('_public');
+    const matches = (r) => (!isPublic || r.status === 'approved') && ['id', 'slug', 'origin', 'status', 'updated_at'].every((key) => {
+      const v = parsed.searchParams.get(key);
+      return !v || v === 'eq.' + r[key];
+    });
+    if (method === 'POST') {
+      const now = new Date().toISOString();
+      const row = { id: crypto.randomUUID(), origin: 'admin', created_at: now, updated_at: now, ...body[0] };
+      projects.set(row.id, row); return j([row], 201);
+    }
+    const rows = [...projects.values()].filter(matches);
+    if (method === 'PATCH') { rows.forEach((r) => Object.assign(r, body)); return j(rows); }
+    return j(isPublic ? rows.map((r) => Object.fromEntries(projectCols.map((k) => [k, r[k]]))) : rows);
+  }
   if (u.includes('/vulcan_place_geo')) return j([{ address_source: 'mapa_cultura_address', endereco: 'Rua Assis Figueiredo, 100', bairro: 'Centro', municipio: 'Poços de Caldas', uf: 'MG', cep: '37701-001' }]);
   if (u.includes('/vulcan_places_public')) { const id = pid(u); const rows = [...places.values()].filter((p) => p.status === 'approved' && (!id || p.id === id)); return j(rows, 200, { 'content-range': `0-0/${rows.length}` }); }
   if (u.includes('/vulcan_observatory')) return j([], 201);
@@ -73,7 +91,7 @@ http.createServer(async (req, res) => {
   const chunks = []; for await (const c of req) chunks.push(c);
   const origin = `http://${req.headers.host}`;
   const hd = new Headers(); for (const [k, v] of Object.entries(req.headers)) if (v && !['host', 'connection', 'content-length'].includes(k)) hd.set(k, String(v));
-  hd.set('cookie', cookie); hd.set('origin', origin); hd.set('cf-connecting-ip', '9.9.9.9');
+  if (process.env.VO_MOCK_ADMIN_ONLY_HEADER !== '1' || hd.get('x-dev-admin') === '1') hd.set('cookie', cookie); hd.set('origin', origin); hd.set('cf-connecting-ip', '9.9.9.9');
   const r = await handleApi(new Request(origin + req.url, { method: req.method, headers: hd, body: ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks) }), env);
   res.writeHead(r.status, Object.fromEntries([...r.headers].filter(([k]) => k !== 'set-cookie'))); res.end(Buffer.from(await r.arrayBuffer()));
-}).listen(port, () => console.log('dev mock api on', port));
+}).listen(port, '127.0.0.1', () => console.log('dev mock api on', port));
