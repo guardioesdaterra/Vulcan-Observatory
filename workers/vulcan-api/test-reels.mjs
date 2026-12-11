@@ -52,4 +52,22 @@ await t('caption for unknown reel 404', async () => { assert.equal((await call('
 await t('empty caption rejected', async () => { assert.equal((await call('/api/reels/caption', 'POST', { reel: 'teste', caption: '  ' })).status, 400); });
 await t('caption html stripped', async () => { await call('/api/reels/caption', 'POST', { reel: 'teste', caption: 'oi <b>negrito</b>' }); const m = JSON.parse(store.get('reels/manifest.json')); assert.ok(!/[<>]/.test(m.reels[0].caption)); });
 
+await t('posted needs auth', async () => assert.equal((await call('/api/reels/posted', 'POST', { reel: 'teste', posted: true }, { me: async () => null })).status, 401));
+await t('posted sets flag and instagram link', async () => {
+  const r = await (await call('/api/reels/posted', 'POST', { reel: 'teste', posted: true, instagram_url: 'https://www.instagram.com/reel/ABC123/' })).json();
+  assert.equal(r.posted, true);
+  assert.equal(r.instagram_url, 'https://www.instagram.com/reel/ABC123/');
+  const m = JSON.parse(store.get('reels/manifest.json'));
+  assert.equal(m.reels[0].posted, true);
+});
+await t('non-instagram url rejected', async () => assert.equal((await call('/api/reels/posted', 'POST', { reel: 'teste', posted: true, instagram_url: 'https://evil.example.com/x' })).status, 400));
+await t('http url rejected', async () => assert.equal((await call('/api/reels/posted', 'POST', { reel: 'teste', posted: true, instagram_url: 'http://instagram.com/x' })).status, 400));
+await t('empty link clears instagram_url and unposts', async () => {
+  const r = await (await call('/api/reels/posted', 'POST', { reel: 'teste', posted: false, instagram_url: '' })).json();
+  assert.equal(r.posted, false);
+  assert.equal(r.instagram_url, null);
+  const m = JSON.parse(store.get('reels/manifest.json'));
+  assert.ok(!('instagram_url' in m.reels[0]));
+});
+await t('posted on unknown reel 404', async () => assert.equal((await call('/api/reels/posted', 'POST', { reel: 'nope', posted: true })).status, 404));
 console.log(n + ' PASS — reel review OK');

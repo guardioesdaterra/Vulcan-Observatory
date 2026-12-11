@@ -3,6 +3,7 @@
 // Auth: the admin panel uses the normal Google session (isAdmin); the review agent polls and replies
 // with the REEL_REVIEW_KEY secret (its comments are stamped "agent").
 import { plain } from './suggest-core.mjs';
+import { liveEvent } from './live.mjs';
 
 const MANIFEST_KEY = 'reels/manifest.json';
 const THREAD_KEY = (reel) => 'reels/comments/' + reel + '.json';
@@ -64,6 +65,7 @@ export async function handleReels({ req, env, path, m, url, json, err, readJson,
     const th = await readThread(env, reel);
     th.comments.push({ ts: new Date().toISOString(), author, text });
     await env.VIDEOS.put(THREAD_KEY(reel), JSON.stringify(th), { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+    await liveEvent(env, author, 'reels', reel, 'comment');
     return json({ ok: true, reel, count: th.comments.length }, 201);
   }
 
@@ -80,7 +82,32 @@ export async function handleReels({ req, env, path, m, url, json, err, readJson,
     if (!entry) return err(404, 'not_found');
     entry.caption = caption;
     await env.VIDEOS.put(MANIFEST_KEY, JSON.stringify(manifest), { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+    await liveEvent(env, author, 'reels', reel, 'caption');
     return json({ ok: true, reel, caption });
+  }
+
+  if (path === '/api/reels/posted' && m === 'POST') {
+    const b = await readJson(req);
+    const reel = String(b?.reel || '');
+    if (!okReel(reel)) return err(400, 'bad_reel');
+    let ig = '';
+    if (b?.instagram_url !== undefined && b.instagram_url !== null && String(b.instagram_url).trim() !== '') {
+      try {
+        const u = new URL(String(b.instagram_url).trim());
+        if (u.protocol !== 'https:' || !/(^|\.)instagram\.com$/.test(u.hostname)) throw 0;
+        ig = u.toString().slice(0, 500);
+      } catch { return err(400, 'bad_url'); }
+    }
+    const o = await env.VIDEOS.get(MANIFEST_KEY);
+    let manifest = { session: null, reels: [] };
+    if (o) { try { const j = await o.json(); if (j && Array.isArray(j.reels)) manifest = j; } catch { /* keep empty */ } }
+    const entry = manifest.reels.find((r) => r && r.id === reel);
+    if (!entry) return err(404, 'not_found');
+    entry.posted = b?.posted === true;
+    if (ig) entry.instagram_url = ig; else delete entry.instagram_url;
+    await env.VIDEOS.put(MANIFEST_KEY, JSON.stringify(manifest), { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
+    await liveEvent(env, author, 'reels', reel, 'posted');
+    return json({ ok: true, reel, posted: entry.posted, instagram_url: entry.instagram_url || null });
   }
 
   return err(404, 'not_found');
