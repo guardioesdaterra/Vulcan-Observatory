@@ -31,7 +31,18 @@
             </span>
           </button>
           <div v-if="openId === v.id && v.ok" class="file-body">
-            <VideoPlayer :src="v.url" :label="v.speaker + ' — ' + v.title" />
+            <div v-if="v.versions.length > 1" class="ver-switch" role="group" :aria-label="t('Versões do vídeo')">
+              <button
+                v-for="ver in v.versions"
+                :key="ver.key"
+                type="button"
+                class="ver-btn mono"
+                :class="{ on: currentVer(v) === ver.key }"
+                :aria-pressed="currentVer(v) === ver.key"
+                @click="verSel[v.id] = ver.key"
+              >{{ ver.label || t('Versão') + ' ' + ver.key }}</button>
+            </div>
+            <VideoPlayer :key="v.id + ':' + activeUrl(v)" :src="activeUrl(v)" :label="v.speaker + ' — ' + v.title" />
             <div class="file-meta">
               <span class="mono muted">{{ v.file }}</span>
               <a class="btn lava" :href="v.url" :download="v.file">
@@ -63,11 +74,13 @@
 <script setup lang="ts">
 // The folder reads the public reels manifest served by the Worker (written as the
 // editors finalize each cut). No local manifest: new videos appear on their own.
+type ReelVersion = { key?: string; file?: string; label?: string; v?: number | string; uploaded_at?: string }
 type Reel = {
   id?: string; speaker?: string; name?: string; title?: string; label?: string
   file?: string; url?: string; src?: string; mp4?: string
   duration?: number | string; duration_s?: number; status?: string
   caption?: string; posted?: boolean; instagram_url?: string
+  versions?: ReelVersion[]; active_version?: string
 }
 type Manifest = { session?: string; date?: string; updated_at?: string; generated_at?: string; reels?: Reel[] }
 
@@ -97,6 +110,12 @@ const videos = computed(() => (data.value.reels || []).map((r, i) => {
     file: url.split('/').pop() || '',
     duration: typeof r.duration === 'number' ? fmtDur(r.duration) : (r.duration || (r.duration_s ? fmtDur(r.duration_s) : '')),
     caption: (r.caption || '').trim(),
+    versions: (r.versions || []).map((x, xi) => ({
+      key: x.key || String.fromCharCode(65 + xi),
+      label: x.label || '',
+      url: x.file ? VIDEOS_BASE + x.file.replace(/^\/+/, '') + (x.v !== undefined && x.v !== '' ? '?v=' + x.v : '') : '',
+    })).filter((x) => x.url),
+    activeVersion: r.active_version || r.versions?.[0]?.key || 'A',
     instagram: (() => {
       if (!r.posted || !r.instagram_url) return ''
       try {
@@ -129,6 +148,19 @@ const copyCaption = async (v: { id: string; caption: string }) => {
   copiedTimer = setTimeout(() => { copiedId.value = '' }, 2500)
 }
 const prontos = computed(() => videos.value.filter((v) => v.ok))
+
+// A/B versions: default is the manifest's active_version; switching only swaps
+// the player src (versions[X].file?v=versions[X].v). Selector shows only when
+// more than one version exists.
+const verSel = ref<Record<string, string>>({})
+const currentVer = (v: { id: string; activeVersion: string }) => verSel.value[v.id] || v.activeVersion
+const activeUrl = (v: { id: string; url: string; activeVersion: string; versions: { key: string; url: string }[] }) => {
+  if (v.versions.length > 1) {
+    const sel = v.versions.find((x) => x.key === currentVer(v))
+    if (sel) return sel.url
+  }
+  return v.url
+}
 watch(prontos, (list) => { if (!openId.value && list.length) openId.value = list[0].id }, { immediate: true })
 const toggle = (v: { id: string }) => { openId.value = openId.value === v.id ? '' : v.id }
 const fmt = (d?: string) => d ? new Date(d).toLocaleDateString('pt-BR') : t('sem data')
@@ -166,6 +198,10 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 .caption-text { margin: 0 0 1rem; color: #fdf6ec; font-size: .95rem; line-height: 1.55; white-space: pre-line; max-height: 16rem; overflow-y: auto }
 .caption-copy { display: inline-flex; align-items: center; gap: .5rem; padding: 10px 18px; color: #ffd9a8; border-color: rgba(253, 170, 89, .55); min-height: 0 }
 .file-ig { color: #ffd9a8; border-color: rgba(253, 170, 89, .55); padding: 10px 18px; min-height: 0 }
+.ver-switch { display: flex; gap: .5rem; margin-bottom: .9rem; flex-wrap: wrap }
+.ver-btn { padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(253, 170, 89, .4); background: rgba(6, 8, 18, .6); color: var(--mut); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: all .25s }
+.ver-btn:hover { border-color: #FDAA59; color: #ffd9a8 }
+.ver-btn.on { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .file-ig:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .caption-copy:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .folder-note { padding: 1rem 1.5rem; border-top: 1px solid var(--hair); margin: 0 }
