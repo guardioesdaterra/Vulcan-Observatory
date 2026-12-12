@@ -13,7 +13,7 @@
     <i v-if="wolfOn" class="orn-peg lobo" :style="loboS" aria-hidden="true" />
     <i v-if="sp.serra" class="orn-peg serra" :style="serraS" aria-hidden="true" />
   </div>
-  <button v-if="show" type="button" class="casc-mini" :class="{ on: off }" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true">{{ t('Cachoeiras') }}</button>
+  <button v-if="show && !isVideos" type="button" class="casc-mini" :class="{ on: off }" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true">{{ t('Cachoeiras') }}</button>
   <span v-if="hint && show" class="casc-hint" :class="hint" aria-hidden="true">{{ t('Ver as cachoeiras da região') }}</span>
 </template>
 
@@ -37,6 +37,9 @@ onBeforeUnmount(() => removeEventListener('scroll', onScroll))
 const site = useSiteConfig()
 const oc = computed(() => site.value.ornaments || {})
 const show = computed(() => !/^\/(?:mapa|pessoa|curriculo)(?:\/|$)/.test(route.path) && oc.value.enabled !== false)
+// Nas páginas de vídeos o player inline fica no canto inferior esquerdo em telas
+// estreitas; o atalho flutuante do guia cobriria os controles.
+const isVideos = computed(() => /^\/videos(?:\/|$)/.test(route.path))
 const sp = computed(() => ({ casc_a: true, casc_b: true, grove_a: true, grove_b: true, serra: true, ...(oc.value.sprites || {}) }))
 const cloudPos = computed(() => oc.value.place?.clouds || 'bottom')
 const wolfOn = computed(() => oc.value.wolf?.on !== false)

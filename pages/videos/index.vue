@@ -20,95 +20,103 @@
       </button>
     </nav>
 
-    <section v-if="people.length" ref="peopleDirectory" class="people-stage" aria-labelledby="reel-people-title">
-      <p v-if="current.description" class="event-description">{{ current.description }}</p>
-      <p class="step-label mono">02 · {{ t('Pessoas') }}</p>
-      <h2 id="reel-people-title" class="serif" tabindex="-1">{{ t('Quem você quer assistir?') }}</h2>
-      <ul class="people-grid">
-        <li v-for="person in people" :key="person.id">
-          <button type="button" class="person-tile" :aria-pressed="selectedPerson?.id === person.id" @click="choosePerson(person.id)">
-            <span class="serif">{{ person.name }}</span>
-            <span class="person-count mono">{{ reelCount(person.reels.length) }}</span>
-          </button>
-        </li>
-      </ul>
-    </section>
+    <div v-if="people.length" class="split">
+      <aside ref="peopleDirectory" class="dir" aria-labelledby="reel-people-title">
+        <p v-if="current.description" class="event-description">{{ current.description }}</p>
+        <p class="step-label mono">02 · {{ t('Pessoas') }}</p>
+        <h2 id="reel-people-title" class="visually-hidden">{{ t('Quem você quer assistir?') }}</h2>
+        <label class="dir-select-label mono">
+          {{ t('Escolha uma pessoa') }}
+          <select class="dir-select" :value="selectedPerson?.id || ''" @change="choosePerson(($event.target as HTMLSelectElement).value)">
+            <option v-for="person in people" :key="person.id" :value="person.id">{{ person.name }} · {{ reelCount(person.reels.length) }}</option>
+          </select>
+        </label>
+        <ul class="dir-list">
+          <li v-for="person in people" :key="person.id">
+            <button type="button" class="dir-btn" :class="{ on: selectedPerson?.id === person.id }" :aria-pressed="selectedPerson?.id === person.id" @click="choosePerson(person.id)">
+              <span class="dir-thumb">
+                <img v-if="thumbFor(person.reels[0])" :src="thumbFor(person.reels[0])" alt="" loading="lazy" @error="hideThumb">
+              </span>
+              <span class="dir-text">
+                <span class="serif">{{ person.name }}</span>
+                <span class="dir-count mono">{{ reelCount(person.reels.length) }}</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </aside>
 
-    <section v-if="selectedPerson || !people.length" class="stage" :aria-label="t('Grade de vídeos do evento')">
-      <button v-if="selectedPerson" type="button" class="back-to-people" @click="backToPeople">↑ {{ t('Escolher outra pessoa') }}</button>
-      <p v-if="selectedPerson" class="step-label mono">03 · {{ reelCount(selectedPerson.reels.length) }}</p>
-      <h2 v-if="selectedPerson" ref="clipsHeading" class="serial-heading serif" tabindex="-1">{{ selectedPerson.name }}</h2>
-      <ul v-if="visibleReels.length" class="bento">
-        <li
-          v-for="(v, i) in visibleReels"
-          :key="v.id"
-          class="tile"
-          :class="[spanClass(v, i), { pending: !v.ok }]"
-        >
-          <button type="button" class="tile-hit" :title="[v.speaker, v.title].filter(Boolean).join(' · ')" :disabled="!v.ok" :aria-label="v.ok ? t('Assistir') + ': ' + [v.speaker, v.title].filter(Boolean).join(' · ') : v.speaker + ' — ' + t('Em finalização')" @click="open(v, $event)">
-            <span class="tile-idx mono">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="tile-body">
-              <span class="tile-speaker serif">{{ v.title || v.speaker }}</span>
-            </span>
-            <span class="tile-foot mono">
-              <span v-if="v.duration" class="tile-dur">{{ v.duration }}</span>
-              <span v-if="v.versions.length > 1" class="tile-vers">{{ v.versions.length }} {{ t('versões') }}</span>
-              <span class="badge" :class="v.ok ? 'ok' : 'warn'">{{ v.ok ? t('Disponível') : t('Em finalização') }}</span>
-            </span>
-            <svg v-if="v.ok" class="tile-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" /></svg>
-          </button>
-        </li>
-      </ul>
-      <p v-else class="mono muted stage-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta grade automaticamente.') }}</p>
-
-      <p v-if="data.updated_at || data.generated_at" class="mono muted stage-note">{{ t('Atualizado em') }} {{ fmt(data.updated_at || data.generated_at) }}</p>
-    </section>
-
-    <Teleport to="body">
-      <div v-if="opened" class="veil" role="dialog" aria-modal="true" :aria-label="showSpeaker(opened)" @click.self="close">
-        <div class="panel">
+      <section v-if="selectedPerson" ref="watchPanel" class="watch" :aria-label="t('Grade de vídeos do evento')">
+        <div v-if="activeReel" class="watch-panel">
           <div class="panel-head">
             <div class="panel-id">
-              <span class="panel-speaker serif">{{ showSpeaker(opened) }}</span>
-              <span class="panel-title">{{ showTitle(opened) }}</span>
+              <span class="mono panel-now">{{ t('Tocando agora') }}</span>
+              <span class="panel-speaker serif" tabindex="-1" ref="watchHeading">{{ showSpeaker(activeReel) }}</span>
+              <span class="panel-title">{{ showTitle(activeReel) }}</span>
             </div>
-            <button type="button" class="panel-close" :aria-label="t('Fechar')" @click="close">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-            </button>
           </div>
-          <div v-if="opened.versions.length > 1" class="ver-switch" role="group" :aria-label="t('Versões do vídeo')">
+          <div v-if="activeReel.versions.length > 1" class="ver-switch" role="group" :aria-label="t('Versões do vídeo')">
             <button
-              v-for="ver in opened.versions"
+              v-for="ver in activeReel.versions"
               :key="ver.key"
               type="button"
               class="ver-btn mono"
-              :class="{ on: currentVer(opened) === ver.key }"
-              :aria-pressed="currentVer(opened) === ver.key"
-              @click="verSel[versionKey(opened)] = ver.key"
+              :class="{ on: currentVer(activeReel) === ver.key }"
+              :aria-pressed="currentVer(activeReel) === ver.key"
+              @click="verSel[versionKey(activeReel)] = ver.key"
             >{{ ver.label || t('Versão') + ' ' + ver.key }}</button>
           </div>
-          <VideoPlayer :key="opened.id + ':' + activeUrl(opened)" :src="activeUrl(opened)" :label="[showSpeaker(opened), showTitle(opened)].filter(Boolean).join(' · ')" />
+          <VideoPlayer :key="activeReel.id + ':' + activeUrl(activeReel)" :src="activeUrl(activeReel)" :poster="thumbFor(activeReel)" :label="[showSpeaker(activeReel), showTitle(activeReel)].filter(Boolean).join(' · ')" />
           <div class="panel-meta">
-            <span class="mono panel-filename">{{ activeFile(opened) }}</span>
-            <a class="btn lava" :href="downloadUrl(opened)" :download="activeFile(opened)">
+            <span class="mono panel-filename">{{ activeFile(activeReel) }}</span>
+            <a class="btn lava" :href="downloadUrl(activeReel)" :download="activeFile(activeReel)">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" /></svg>
               {{ t('Baixar vídeo') }}
             </a>
-            <a v-if="opened.instagram && !isAlternate(opened)" class="btn line panel-ig" :href="opened.instagram" target="_blank" rel="noopener noreferrer">
+            <a v-if="activeReel.instagram && !isAlternate(activeReel)" class="btn line panel-ig" :href="activeReel.instagram" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" /></svg>
               {{ t('Ver no Instagram') }}
             </a>
           </div>
-          <div v-if="showCaption(opened)" class="panel-caption">
-            <p class="caption-text">{{ showCaption(opened) }}</p>
-            <button type="button" class="btn line caption-copy" @click="copyCaption(captionKey(opened), showCaption(opened))">
+          <div v-if="showCaption(activeReel)" class="panel-caption">
+            <p class="caption-text">{{ showCaption(activeReel) }}</p>
+            <button type="button" class="btn line caption-copy" @click="copyCaption(captionKey(activeReel), showCaption(activeReel))">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
-              {{ copiedId === captionKey(opened) ? t('Legenda copiada!') : t('Copiar legenda') }}
+              {{ copiedId === captionKey(activeReel) ? t('Legenda copiada!') : t('Copiar legenda') }}
             </button>
           </div>
         </div>
-      </div>
-    </Teleport>
+        <p v-else class="mono muted stage-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta grade automaticamente.') }}</p>
+
+        <p class="step-label mono">03 · {{ reelCount(selectedPerson.reels.length) }}</p>
+        <ul v-if="selectedPerson.reels.length" class="clips">
+          <li
+            v-for="(v, i) in selectedPerson.reels"
+            :key="v.id"
+            class="clip"
+            :class="{ on: activeReel?.id === v.id, pending: !v.ok }"
+          >
+            <button type="button" class="clip-hit" :title="[v.speaker, v.title].filter(Boolean).join(' · ')" :disabled="!v.ok" :aria-current="activeReel?.id === v.id ? 'true' : undefined" :aria-label="v.ok ? t('Assistir') + ': ' + [v.speaker, v.title].filter(Boolean).join(' · ') : v.speaker + ' — ' + t('Em finalização')" @click="watchReel(v)">
+              <span class="clip-thumb">
+                <img v-if="thumbFor(v)" :src="thumbFor(v)" alt="" loading="lazy" @error="hideThumb">
+                <svg v-if="v.ok" class="clip-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" /></svg>
+              </span>
+              <span class="clip-body">
+                <span class="clip-idx mono">{{ String(i + 1).padStart(2, '0') }}</span>
+                <span class="clip-title serif">{{ v.title || v.speaker }}</span>
+                <span class="clip-foot mono">
+                  <span v-if="v.duration" class="clip-dur">{{ v.duration }}</span>
+                  <span v-if="v.versions.length > 1" class="clip-vers">{{ v.versions.length }} {{ t('versões') }}</span>
+                  <span class="badge" :class="v.ok ? 'ok' : 'warn'">{{ v.ok ? t('Disponível') : t('Em finalização') }}</span>
+                </span>
+              </span>
+            </button>
+          </li>
+        </ul>
+        <p v-if="data.updated_at || data.generated_at" class="mono muted stage-note">{{ t('Atualizado em') }} {{ fmt(data.updated_at || data.generated_at) }}</p>
+      </section>
+    </div>
+    <p v-else class="mono muted stage-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta grade automaticamente.') }}</p>
   </main>
 </template>
 
@@ -241,59 +249,51 @@ const people = computed(() => {
   return [...byPerson.values()].sort((a, b) => a.name.localeCompare(b.name, locale.value === 'en' ? 'en-US' : 'pt-BR'))
 })
 const personId = ref('')
-const selectedPerson = computed(() => people.value.find((p) => p.id === personId.value))
-const visibleReels = computed(() => selectedPerson.value?.reels || [])
-const clipsHeading = ref<HTMLElement | null>(null)
+// Selection always lands: when no person was explicitly picked (initial load,
+// manifest refresh, event switch), the directory's first person is selected.
+const selectedPerson = computed(() => people.value.find((p) => p.id === personId.value) || people.value[0])
+
+// The inline player always has a reel loaded: the first ready cut of the
+// selected person, or the cut the visitor explicitly picked.
+const activeId = ref('')
+const activeReel = computed<ReelVM | null>(() => {
+  const reels = selectedPerson.value?.reels || []
+  const picked = reels.find((v) => v.id === activeId.value && v.ok)
+  return picked || reels.find((v) => v.ok) || null
+})
+const watchPanel = ref<HTMLElement | null>(null)
+const watchHeading = ref<HTMLElement | null>(null)
 const peopleDirectory = ref<HTMLElement | null>(null)
-const backToPeople = () => {
-  const target = peopleDirectory.value?.querySelector<HTMLElement>('[aria-pressed="true"]')
-  target?.focus({ preventScroll: true })
-  target?.scrollIntoView({ block: 'center' })
-}
 const choosePerson = async (id: string) => {
   personId.value = id
+  activeId.value = ''
   await nextTick()
-  clipsHeading.value?.focus({ preventScroll: true })
-  clipsHeading.value?.scrollIntoView({ block: 'start' })
+  // On the stacked (narrow) layout the player sits below the directory: bring
+  // it into view. On the split layout it is already on screen.
+  if (import.meta.client && window.matchMedia('(max-width: 1080px)').matches) {
+    watchPanel.value?.scrollIntoView({ block: 'start' })
+  }
 }
+const watchReel = async (v: ReelVM) => {
+  if (!v.ok) return
+  activeId.value = v.id
+  await nextTick()
+  watchHeading.value?.focus({ preventScroll: true })
+  if (import.meta.client && window.matchMedia('(max-width: 1080px)').matches) {
+    watchPanel.value?.scrollIntoView({ block: 'start' })
+  }
+}
+// Switching events clears the explicit pick; the computed fallback selects
+// the new event's first person on its own.
+watch(selEvent, () => { personId.value = ''; activeId.value = '' })
 const reelCount = (n: number) => `${n} ${n === 1 ? t('vídeo') : t('vídeos')}`
 
-// Bento spans, fully automatic: the first ready reel is featured (2x2), reels
-// with multiple versions go wide (2x1), everything else is a unit tile.
-const spanClass = (v: ReelVM, i: number) => {
-  if (!v.ok) return ''
-  const firstReady = visibleReels.value.findIndex((r) => r.ok)
-  if (i === firstReady) return 'tile-feat'
-  if (v.versions.length > 1) return 'tile-wide'
-  return ''
-}
-
-// Overlay player.
-const openId = ref('')
-const opened = computed<ReelVM | null>(() => current.value.reels.find((v) => v.id === openId.value && v.ok) || null)
-let lastTrigger: HTMLElement | null = null
-const open = (v: ReelVM, e?: MouseEvent) => {
-  if (!v.ok) return
-  lastTrigger = (e?.currentTarget as HTMLElement | null) || null
-  openId.value = v.id
-  nextTick(() => (document.querySelector('.panel-close') as HTMLElement | null)?.focus())
-}
-const close = () => {
-  if (!openId.value) return
-  openId.value = ''
-  nextTick(() => lastTrigger?.focus())
-}
-watch(openId, (id) => {
-  if (!import.meta.client) return
-  document.body.style.overflow = id ? 'hidden' : ''
-})
-onMounted(() => {
-  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
-  document.addEventListener('keydown', onKey)
-  onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
-})
-// Switching events closes any open reel from the previous event.
-watch(selEvent, () => { personId.value = ''; close() })
+// Real frames extracted from each published reel, served as static assets
+// alongside the site. Reels published after the last frame batch simply fall
+// back to the plain card until the next batch lands.
+const appBase = useRuntimeConfig().app.baseURL.replace(/\/?$/, '/')
+const thumbFor = (v?: ReelVM) => v ? `${appBase}reels/thumbs/${encodeURIComponent(v.id)}.webp` : ''
+const hideThumb = (e: Event) => { (e.target as HTMLImageElement | null)?.remove() }
 
 // Copy the Instagram caption with one tap; transient "copied" feedback.
 const copiedId = ref('')
@@ -359,60 +359,37 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 .ev-meta { color: rgba(243, 238, 231, .78); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase }
 .ev-btn.on .ev-meta { color: #ffd9a8 }
 
-/* Person directory: real labels and counts, full names wrap. */
 .step-label { color: #ffd9a8; font-size: .77rem; letter-spacing: .12em; margin: 0 0 .65rem }
 .event-description { color: #eee8df; max-width: 60ch; margin: 0 0 1.5rem }
-.people-stage { margin: 2.2rem 0 3rem }
-.people-stage h2, .serial-heading { color: #fff8ee; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 1rem; scroll-margin-top: 7rem }
-.people-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; padding: 0; margin: 0; list-style: none }
-.person-tile { display: flex; flex-direction: column; justify-content: space-between; gap: .45rem; align-items: flex-start; width: 100%; height: 100%; min-height: 5.75rem; padding: .85rem 1rem; border: 1px solid #b682575e; color: #fff8ee; text-align: left; font: inherit; border-radius: 1rem; background: linear-gradient(145deg, #1a1d30ed, #0b0d1ae8); cursor: pointer; overflow-wrap: anywhere }
-.person-tile .serif { font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.1 }
-.person-tile:hover, .person-tile[aria-pressed="true"] { border-color: #fdaa59; background: linear-gradient(145deg, #422a23, #151728) }
-.person-tile:focus-visible { outline: 2px solid #fdaa59; outline-offset: 2px }
-.back-to-people { appearance: none; color: #ffdaa9; text-decoration: underline; font: inherit; padding: .65rem 0; background: none; border: 0; cursor: pointer; margin: 0 0 1rem }
-.person-count { font-size: .72rem; letter-spacing: .09em; color: #ffdaa9 }
-@media (max-width: 720px) { .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
 
-/* Bento grid */
-.stage { margin-bottom: clamp(2rem, 5vw, 4rem) }
-.bento { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 11.5rem; gap: 1rem }
-.tile { position: relative; border-radius: calc(var(--r) / 1.5); overflow: hidden }
-.tile-feat { grid-column: span 2; grid-row: span 2 }
-.tile:only-child { grid-column: 1 / -1; grid-row: span 1 }
-.bento:has(> .tile:nth-child(2):last-child) > .tile { grid-column: span 2; grid-row: span 1 }
-.tile-wide { grid-column: span 2 }
-.tile-hit { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: .6rem; width: 100%; padding: 1.15rem 1.25rem; text-align: left; color: inherit; font: inherit; cursor: pointer; border: 1px solid rgba(253, 170, 89, .3); border-radius: inherit; background: linear-gradient(160deg, rgba(13, 16, 32, .8), rgba(4, 6, 14, .68)); backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); transition: transform .45s cubic-bezier(.2, .9, .25, 1.2), border-color .3s, box-shadow .3s }
-.tile-hit::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(253, 170, 89, .14) 48%, rgba(253, 170, 89, .26) 52%, rgba(253, 170, 89, .14) 56%, transparent 72%); background-size: 260% 100%; background-position: 120% 0; transition: background-position 1.1s ease; pointer-events: none }
-.tile-hit:not([disabled]):hover { transform: translateY(-4px); border-color: rgba(253, 170, 89, .75); box-shadow: 0 18px 44px rgba(0, 0, 0, .5), 0 0 30px rgba(253, 170, 89, .12), inset 0 1px 0 rgba(255, 255, 255, .1) }
-.tile-hit:not([disabled]):hover::after { background-position: -40% 0 }
-.tile-hit[disabled] { cursor: default; opacity: .55 }
-.tile-idx { color: var(--acc-t); font-size: .8rem; letter-spacing: .12em }
-.tile-body { display: flex; flex-direction: column; gap: .35rem; min-width: 0; min-height: 0; overflow: hidden }
-.tile-speaker { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.08; color: #fff8ee; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
-.tile-feat .tile-speaker { font-size: clamp(1.6rem, 2.6vw, 2.2rem) }
-.tile-title { font-size: .88rem; color: rgba(243, 238, 231, .82); display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden }
-.tile-feat .tile-title { -webkit-line-clamp: 2; font-size: .95rem }
-.tile-foot { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; font-size: .75rem; flex: none }
-.tile-dur { color: rgba(243, 238, 231, .82) }
-.tile-vers { color: #ffd9a8; border: 1px solid rgba(253, 170, 89, .4); border-radius: 99px; padding: 2px 9px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase }
-.tile-foot .badge.ok { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
-.tile-play { position: absolute; right: 1rem; top: 1rem; color: rgba(253, 170, 89, .85); opacity: 0; transform: scale(.7); transition: opacity .3s, transform .3s }
-.tile-hit:not([disabled]):hover .tile-play { opacity: 1; transform: scale(1) }
-.stage-empty { padding: 2.2rem .5rem; margin: 0; text-transform: none; letter-spacing: .04em; font-size: .95rem }
-.stage-note { margin: 1.2rem 0 0; color: var(--mut) }
+/* Half-page split: people and entities on the left, player on the right. */
+.split { display: grid; grid-template-columns: minmax(17rem, .85fr) minmax(0, 1.15fr); gap: clamp(1rem, 2.4vw, 1.6rem); align-items: start; margin-bottom: clamp(2rem, 5vw, 4rem) }
 
-/* Overlay player (liquid glass panel over the universe) */
-.veil { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: clamp(.8rem, 3vw, 2.5rem); background: rgba(3, 5, 12, .72); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); animation: veil-in .3s ease }
-@keyframes veil-in { from { opacity: 0 } to { opacity: 1 } }
-.panel { width: min(56rem, 100%); max-height: 92vh; overflow-y: auto; border: 1px solid rgba(253, 170, 89, .55); border-radius: var(--r); background: linear-gradient(160deg, rgba(13, 16, 32, .94), rgba(4, 6, 14, .9)); box-shadow: 0 0 0 1px rgba(253, 170, 89, .12), 0 30px 80px rgba(0, 0, 0, .7), 0 0 42px rgba(253, 170, 89, .08); padding: clamp(1.1rem, 3vw, 1.8rem); animation: panel-in .38s cubic-bezier(.2, .9, .3, 1.15) }
-@keyframes panel-in { from { opacity: 0; transform: translateY(18px) scale(.97) } to { opacity: 1; transform: none } }
-.panel :deep(.vp.portrait .vp-video) { height: min(58vh, 40rem) }
-.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem }
+/* Left column: the directory of people. */
+.dir { position: sticky; top: 5.25rem; max-height: calc(100dvh - 6.5rem); overflow: auto; scrollbar-width: thin; padding-right: .2rem }
+.dir-select-label { display: none }
+.dir-list { display: grid; gap: .5rem; padding: 0; margin: 0; list-style: none }
+.dir-btn { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); align-items: center; gap: .75rem; width: 100%; padding: .5rem; text-align: left; color: #fff8ee; font: inherit; cursor: pointer; border: 1px solid rgba(253, 170, 89, .38); border-radius: 1rem; background: linear-gradient(145deg, rgba(26, 29, 48, .96), rgba(11, 13, 26, .94)); transition: border-color .25s, box-shadow .25s, transform .25s }
+.dir-btn:hover { border-color: #FDAA59; transform: translateY(-1px) }
+.dir-btn.on { border-color: #FDAA59; box-shadow: 0 0 0 1px rgba(253, 170, 89, .5), 0 10px 30px rgba(253, 170, 89, .14); background: linear-gradient(145deg, rgba(66, 42, 35, .96), rgba(21, 23, 40, .94)) }
+.dir-btn:focus-visible { outline: 2px solid #FDAA59; outline-offset: 2px }
+.dir-thumb { display: block; width: 4.4rem; height: 3.3rem; border-radius: .6rem; overflow: hidden; background: linear-gradient(160deg, #1a1d30, #0b0d1a) }
+.dir-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block }
+.dir-text { display: grid; gap: .2rem; min-width: 0 }
+.dir-text .serif { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.12; overflow-wrap: anywhere }
+.dir-count { font-size: .72rem; letter-spacing: .09em; color: #ffdaa9 }
+
+/* Right column: the inline player. */
+.watch { scroll-margin-top: 6rem; min-width: 0 }
+.watch-panel { border: 1px solid rgba(253, 170, 89, .55); border-radius: var(--r); background: linear-gradient(160deg, rgba(13, 16, 32, .94), rgba(4, 6, 14, .9)); box-shadow: 0 0 0 1px rgba(253, 170, 89, .12), 0 30px 80px rgba(0, 0, 0, .7), 0 0 42px rgba(253, 170, 89, .08); padding: clamp(1rem, 2.6vw, 1.6rem); margin-bottom: clamp(1.4rem, 3vw, 2rem) }
+.watch-panel :deep(.vp) { max-width: none }
+.watch-panel :deep(.vp.portrait .vp-video) { height: min(60vh, 38rem) }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem }
 .panel-id { display: flex; flex-direction: column; gap: .3rem; min-width: 0 }
-.panel-speaker { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.05; color: #fff8ee }
+.panel-now { color: var(--acc-t); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase }
+.panel-speaker { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.05; color: #fff8ee; outline: none }
 .panel-title { font-size: .95rem; color: #eee8df }
-.panel-close { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid rgba(253, 170, 89, .4); background: rgba(6, 8, 18, .6); color: #ffd9a8; cursor: pointer; transition: all .25s }
-.panel-close:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 .panel-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; flex-wrap: wrap }
 .panel-filename { color: #eee8df; overflow-wrap: anywhere; min-width: 0 }
 .panel-caption { margin-top: 1.2rem; border: 1px solid rgba(253, 170, 89, .45); border-left: 3px solid #FDAA59; border-radius: calc(var(--r) / 2); background: rgba(6, 8, 18, .78); padding: 1.1rem 1.2rem }
@@ -421,9 +398,32 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 .panel-ig { color: #ffd9a8; border-color: rgba(253, 170, 89, .55); padding: 10px 18px; min-height: 0 }
 .panel-ig:hover, .caption-copy:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 
+/* Clip cards: real frame on top, text on its own solid band below. */
+.clips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem }
+.clip { position: relative; border-radius: calc(var(--r) / 1.5); overflow: hidden }
+.clip-hit { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; border: 1px solid rgba(253, 170, 89, .38); border-radius: inherit; background: linear-gradient(165deg, rgba(13, 16, 32, .96), rgba(4, 6, 14, .92)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); transition: transform .3s, border-color .25s, box-shadow .25s }
+.clip-hit:not([disabled]):hover { transform: translateY(-3px); border-color: rgba(253, 170, 89, .8); box-shadow: 0 16px 40px rgba(0, 0, 0, .55), 0 0 26px rgba(253, 170, 89, .14) }
+.clip-hit[disabled] { cursor: default; opacity: .55 }
+.clip.on .clip-hit { border-color: #FDAA59; box-shadow: 0 0 0 1px rgba(253, 170, 89, .55), 0 12px 34px rgba(253, 170, 89, .16) }
+.clip-thumb { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(160deg, #14172a, #07080f) }
+.clip-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; display: block }
+.clip-play { position: absolute; right: .7rem; bottom: .7rem; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: .55rem; border-radius: 50%; border: 1px solid rgba(253, 170, 89, .75); background: rgba(6, 8, 18, .72); color: #FDAA59; box-sizing: content-box; transition: transform .25s, background .25s }
+.clip-hit:not([disabled]):hover .clip-play { transform: scale(1.08); background: rgba(253, 170, 89, .92); color: #200f00 }
+.clip-body { display: flex; flex-direction: column; gap: .45rem; padding: .85rem .95rem 1rem; min-width: 0; flex: 1 }
+.clip-idx { color: var(--acc-t); font-size: .78rem; letter-spacing: .12em }
+.clip-title { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.12; color: #fff8ee; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.clip-foot { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; font-size: .75rem; margin-top: auto }
+.clip-dur { color: rgba(243, 238, 231, .85) }
+.clip-vers { color: #ffd9a8; border: 1px solid rgba(253, 170, 89, .4); border-radius: 99px; padding: 2px 9px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase }
+.clip-foot .badge.ok { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
+.badge { display: inline-block; border: 1px solid rgba(253, 170, 89, .45); border-radius: 99px; padding: 2px 9px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #ffd9a8 }
+.badge.ok { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
+.stage-empty { padding: 2.2rem .5rem; margin: 0; text-transform: none; letter-spacing: .04em; font-size: .95rem }
+.stage-note { margin: 1.2rem 0 0; color: var(--mut) }
+
 /* Keyboard focus */
-.tile-hit:focus-visible { outline: 2px solid #FDAA59; outline-offset: -4px }
-.ev-btn:focus-visible, .ver-btn:focus-visible, .panel-close:focus-visible, .caption-copy:focus-visible, .panel-ig:focus-visible { outline: 2px solid #FDAA59; outline-offset: 2px }
+.clip-hit:focus-visible { outline: 2px solid #FDAA59; outline-offset: 2px }
+.ev-btn:focus-visible, .ver-btn:focus-visible, .caption-copy:focus-visible, .panel-ig:focus-visible { outline: 2px solid #FDAA59; outline-offset: 2px }
 
 /* A/B version switch */
 .ver-switch { display: flex; gap: .5rem; margin-bottom: .9rem; flex-wrap: wrap }
@@ -432,19 +432,18 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 .ver-btn.on { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 
 @media (max-width: 1080px) {
-  .bento { grid-template-columns: repeat(3, 1fr) }
+  .split { grid-template-columns: 1fr }
+  .dir { position: static; max-height: none; overflow: visible; padding-right: 0 }
+  .dir-list { display: none }
+  .dir-select-label { display: grid; gap: .45rem; color: #ffd9a8; font-size: .77rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.2rem }
+  .dir-select { width: 100%; padding: .8rem .95rem; border-radius: .75rem; border: 1px solid rgba(253, 170, 89, .55); background: #0d1020; color: #fff8ee; font: inherit; text-transform: none; letter-spacing: normal }
+  .clips { grid-template-columns: repeat(2, 1fr); gap: .75rem }
+  .watch-panel { overscroll-behavior: contain }
 }
 @media (max-width: 720px) {
-  .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(11rem, auto); gap: .75rem }
-  .tile-feat { grid-column: span 2; grid-row: span 1 }
-  .tile-wide { grid-column: span 2 }
-  .tile-speaker { font-size: 1.05rem }
-  .tile-feat .tile-speaker { font-size: 1.3rem }
-  .tile { scroll-margin-bottom: calc(var(--dock-h, 0px) + 1rem) }
-  .tile-hit { position: relative; min-height: 100%; scroll-margin-bottom: calc(var(--dock-h, 0px) + 1rem) }
-  .stage { padding-bottom: var(--dock-h, 0px) }
-  .tile-feat .tile-title { -webkit-line-clamp: 2 }
-  .tile-title { -webkit-line-clamp: 2; font-size: .8rem }
-  .panel { max-height: calc(100dvh - 1.6rem); overscroll-behavior: contain }
+  .clips { grid-template-columns: repeat(2, 1fr) }
+  .clip-title { font-size: 1rem }
+  .clip { scroll-margin-bottom: calc(var(--dock-h, 0px) + 1rem) }
+  .watch { padding-bottom: var(--dock-h, 0px) }
 }
 </style>

@@ -1261,6 +1261,8 @@ export const EN: Record<string, string> = {
  "Sem identificação": "Unidentified",
  "Escolher outra pessoa": "Choose another person",
  "Quem você quer assistir?": "Who would you like to watch?",
+ "Escolha uma pessoa": "Choose a person",
+ "Tocando agora": "Now playing",
  "Escolha um evento e uma pessoa para encontrar os vídeos. Abra um corte para assistir ou copiar o texto da publicação.": "Choose an event and a person to find their videos. Open a clip to watch it or copy the post text.",
  "Escolha o evento": "Choose the event",
  "Grade de vídeos do evento": "Event video grid",

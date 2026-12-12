@@ -10,6 +10,7 @@
       ref="vid"
       class="vp-video"
       :src="src"
+      :poster="poster || undefined"
       preload="metadata"
       playsinline
       :aria-label="label"
@@ -86,7 +87,7 @@
 // Custom player: own controls (play/pause, seek bar, volume, fullscreen),
 // glass + orange accent to match the site identity, controls auto-hide while
 // playing, portrait reels get a taller stage instead of a wide letterbox.
-const props = defineProps<{ src: string; label?: string }>()
+const props = defineProps<{ src: string; label?: string; poster?: string }>()
 const { t } = useLocale()
 
 const root = ref<HTMLDivElement | null>(null)
