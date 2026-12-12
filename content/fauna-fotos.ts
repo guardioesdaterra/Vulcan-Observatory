@@ -4,7 +4,7 @@
 import { FAUNA } from '~/content/fauna'
 export interface FaunaFoto {
   id: string; file: string; w: number; h: number
-  namePt: string; nameEn: string; sci: string
+  namePt: string; nameEn: string; sci: string; synonym?: string
   wherePt: string; whereEn: string; statusPt?: string; statusEn?: string
   cite: string; doi: string
   placePt: string; placeEn: string
@@ -19,6 +19,20 @@ export const FAUNA_FOTOS: FaunaFoto[] = [
     wherePt: f('perereca').wherePt, whereEn: f('perereca').whereEn, cite: f('perereca').cite, doi: f('perereca').doi,
     placePt: 'Local da foto não informado no arquivo.', placeEn: 'The file page does not say where the photo was taken.',
     author: 'Ariovaldo Giaretta', license: 'CC BY-SA 2.5', licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.5', page: 'https://commons.wikimedia.org/wiki/File:Bokermannohyla_vulcaniae.jpg',
+  },
+  {
+    id: 'pithecopus-ayeaye', file: 'pithecopus-ayeaye.webp', w: 1000, h: 705,
+    namePt: 'Perereca-de-folhagem-com-perna-reticulada', nameEn: 'Reticulate leaf frog', sci: 'Pithecopus ayeaye',
+    synonym: 'Phyllomedusa ayeaye',
+    wherePt: 'Morro do Ferro, no Planalto de Poços de Caldas, é a localidade-tipo da espécie: foi de lá que veio o material usado por Bertha Lutz na descrição de 1966.',
+    whereEn: 'Morro do Ferro, on the Poços de Caldas Plateau, is the type locality: the material Bertha Lutz used to describe the species in 1966 came from there.',
+    statusPt: 'A espécie está em Menos Preocupante (LC) na avaliação global da IUCN de 2023. A população local tem diversidade genética muito baixa; a classificação global não mede o risco no Morro do Ferro.',
+    statusEn: 'The 2023 global IUCN assessment lists the species as Least Concern. The local population has very low genetic diversity; the global category does not measure risk at Morro do Ferro.',
+    cite: 'Lutz, 1966', doi: '10.2307/1441130',
+    placePt: 'Foto de Minas Gerais (2007), segundo o arquivo. O local exato não é indicado aqui. Imagem redimensionada e convertida em WebP.',
+    placeEn: 'Photo from Minas Gerais (2007), according to the file. The exact location is not given here. Resized and converted to WebP.',
+    author: 'Reuber Brandão', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+    page: 'https://commons.wikimedia.org/wiki/File:Pithecopus_ayeaye,_Minas_Gerais,_BR_imported_from_iNaturalist_photo_461168119.jpg',
   },
   {
     id: 'sagui', file: 'sagui.webp', w: 1000, h: 662,

@@ -6,7 +6,7 @@
       : 'As fotos vêm do Wikimedia Commons, com licença de reuso, e cada uma mostra autor e licença. O texto de cada espécie vem do artigo citado. A maioria das fotos não foi tirada no planalto, e cada legenda diz o que a página do arquivo informa sobre o local.' }}</p>
     <FaunaSize class="ff-z" />
     <ul class="ff-g" :style="{ '--fz': fz + 'px' }">
-      <li v-for="p in FAUNA_FOTOS" :key="p.id" class="ff-c">
+      <li v-for="p in FAUNA_FOTOS" :id="p.synonym ? p.id : undefined" :key="p.id" class="ff-c">
         <figure>
           <img :src="base + 'fauna/foto/' + p.file" :width="p.w" :height="p.h" loading="lazy" decoding="async" :alt="(en ? p.nameEn : p.namePt) + ', ' + p.sci">
           <figcaption class="mono">
@@ -16,7 +16,7 @@
         </figure>
         <div class="ff-t">
           <b class="display ff-n">{{ en ? p.nameEn : p.namePt }}</b>
-          <i class="ff-s">{{ p.sci }}</i>
+          <span class="ff-s"><i>{{ p.sci }}</i><template v-if="p.synonym"> ({{ en ? "syn." : "sin." }} <i>{{ p.synonym }}</i>)</template></span>
           <p><u>{{ en ? 'Where' : 'Onde' }}</u> {{ en ? p.whereEn : p.wherePt }}</p>
           <p v-if="p.statusPt">{{ en ? p.statusEn : p.statusPt }}</p>
           <p class="ff-m"><a :href="'https://doi.org/' + p.doi" target="_blank" rel="noopener">{{ p.cite }}</a></p>

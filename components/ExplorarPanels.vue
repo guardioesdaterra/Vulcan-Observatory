@@ -82,6 +82,23 @@
         <VoGlassList variant="panel" tag="ul" class="xp-facts" :n="6">
           <li v-for="f in BIO_FACTS" :key="f.big + f.ref"><b class="display">{{ locale === 'en' ? f.big.replace('.', ',') : f.big }}</b><p><span v-html="ital(locale === 'en' ? f.en : f.pt)" /> <a :href="'#ref-' + f.ref" class="mono">{{ refOf(f.ref).cite }}</a></p></li>
         </VoGlassList>
+        <div class="xp-note" id="ayeaye-conservacao">
+          <template v-if="locale === 'en'">
+            <p><i>Pithecopus ayeaye</i> (formerly <i>Phyllomedusa ayeaye</i>) was described by Bertha Lutz in 1966 from Morro do Ferro, on the Poços de Caldas Plateau. Once treated as endemic to the plateau and Critically Endangered, it was listed as Least Concern (LC) in the IUCN assessment published in 2023. Its known range now includes the Espinhaço, Mantiqueira and Canastra ranges and Pedregulho, São Paulo; the assessment also recognizes <i>Phyllomedusa itacolomi</i> as a synonym. The Brazilian ICMBio assessment also lists LC and cites mining and farming pressures.</p>
+            <p>This global category does not remove the local concern. Magalhães and colleagues identified a distinct evolutionary unit at Morro do Ferro, with very low genetic diversity, and found that protected areas do not adequately safeguard the species' diversity. Mining, fire and pollution are among the threats cited for the species. IFSULDEMINAS Campus Poços de Caldas has studied the local population under Mireile Reis dos Santos, with Rufford Foundation funding; the institute reported completing the second stage in 2022.</p>
+          </template>
+          <template v-else>
+            <p>A <i>Pithecopus ayeaye</i> (antes <i>Phyllomedusa ayeaye</i>) foi descrita por Bertha Lutz em 1966 a partir de material do Morro do Ferro, no Planalto de Poços de Caldas. Por muito tempo foi tratada como endêmica do planalto e Criticamente Ameaçada. A avaliação global da IUCN publicada em 2023 passou a classificá-la como Menos Preocupante (LC). A distribuição conhecida inclui hoje as serras do Espinhaço, da Mantiqueira e da Canastra, além de Pedregulho (SP); a avaliação também reconhece <i>Phyllomedusa itacolomi</i> como sinônimo. A ficha brasileira do ICMBio também indica LC, mas cita a mineração e a agropecuária como pressões.</p>
+            <p>A classificação global não elimina o risco local. Magalhães e colaboradores identificaram no Morro do Ferro uma unidade evolutiva distinta, com diversidade genética muito baixa, e concluíram que as unidades de conservação não protegem adequadamente a diversidade da espécie. Mineração, queimadas e poluição estão entre as ameaças citadas para a espécie. No IFSULDEMINAS Campus Poços de Caldas, a equipe da professora Mireile Reis dos Santos estudou a população local com apoio da Fundação Rufford; o instituto anunciou a conclusão da segunda fase em 2022.</p>
+          </template>
+          <p class="mono">
+            <a href="https://doi.org/10.2307/1441130" target="_blank" rel="noopener">Lutz, 1966</a> ·
+            <a href="https://www.iucnredlist.org/species/88417239/107296013" target="_blank" rel="noopener">IUCN, 2023</a> ·
+            <a href="https://doi.org/10.37002/salve.ficha.21421" target="_blank" rel="noopener">ICMBio / SALVE</a> ·
+            <a href="https://doi.org/10.1002/ece3.3261" target="_blank" rel="noopener">Magalhães et al., 2017</a> ·
+            <a href="https://portal.pcs.ifsuldeminas.edu.br/noticias/4057" target="_blank" rel="noopener">IFSULDEMINAS, 2022</a>
+          </p>
+        </div>
         <h3 class="display xp-h3">{{ t(`O que os autores dizem sobre pressão e proteção`) }}</h3>
         <div class="fs-row" :class="(order.indexOf(id) + 1) % 2 ? 'fs-l' : 'fs-r'"><FaunaSil :id="SPC[(5 * order.indexOf(id) + 1) % 7]" /></div>
         <MoreList tag="ul" class="xp-notes" :n="4">
