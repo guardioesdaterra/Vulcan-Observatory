@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-11",
+ "generated_at": "2026-12-12",
  "sources": {
   "anm": {
    "file": "public/data/eg-claims.geojson",
    "processes": 2047,
    "info": {
-    "fetched_at": "2026-12-10T23:17:56.189Z",
+    "fetched_at": "2026-12-11T23:49:10.645Z",
     "source_url": "https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0",
     "official": {
      "checked": true,
@@ -21,7 +21,7 @@
    "name": "IBGE, Malhas territoriais, API de malhas v3 (municipios)",
    "url_template": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/<codigo_ibge>?formato=application/vnd.geo+json&qualidade=maxima",
    "docs": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
-   "retrieved": "2026-12-11",
+   "retrieved": "2026-12-12",
    "quality": "maxima (API)"
   }
  },

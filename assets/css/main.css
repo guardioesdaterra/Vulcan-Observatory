@@ -4,7 +4,7 @@ html.light, html:not(.dark) { --acc-t:#b33000; --bg:#f0dfd0; --paper:#e4c6b4; --
 html.dark { --g-bg:rgba(10,10,10,.72); --g-br:rgba(255,255,255,.14); --g-ink:#f5efe8; --g-sh:0 10px 34px rgba(0,0,0,.5); --acc-t:var(--acc); --bg:#0a0a0a; --paper:#1a1716; --ink:#f5efe8; --mut:#a8a09a; --hair:#3a3330; --dk:#120f0e; --dk-ink:#f5efe8; --dk-mut:#bdb5ae; --dk-hair:#322b28; --accent-2:#5fd08f; --surface:#1f1b19; --vn:var(--vn-d); color-scheme:dark }
 html { --shadow:color-mix(in srgb,var(--ink) 14%,transparent); --line:var(--hair); --edge:var(--ink); --edge2:var(--acc); --panel:var(--surface); --highlight:color-mix(in srgb,var(--acc) 18%,var(--bg)) }
 *,*::before,*::after { box-sizing:border-box }
-html { background:var(--bg); font-size:calc(100% * var(--fs, 1)); -webkit-text-size-adjust:100%; text-size-adjust:100% } html.lenis, html.lenis body { height:auto } .lenis.lenis-smooth { scroll-behavior:auto !important }
+html { background:var(--bg); font-size:calc(100% * var(--fs, 1.3)); -webkit-text-size-adjust:100%; text-size-adjust:100% } html.lenis, html.lenis body { height:auto } .lenis.lenis-smooth { scroll-behavior:auto !important }
 body { margin:0; background:var(--bg); color:var(--ink); font:400 1.0625rem/1.5 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip }
 a { color:inherit } img { display:block; max-width:100% }
 ::selection { background:var(--acc); color:#fff }
@@ -23,12 +23,10 @@ a { color:inherit } img { display:block; max-width:100% }
 .cur-ring { position:absolute; width:42px; height:42px; margin:-21px; border-radius:50%; border:1px solid #fff; display:grid; place-items:center; font:600 .6rem var(--sans); text-transform:uppercase; letter-spacing:.1em }
 @media (hover:none) { .cur { display:none } }
 /* Bloom transition: transparent WebGL canvas (plugins/curtain.client.ts) */
-.bloom-cv { position:fixed; inset:0; width:100%; height:100%; z-index:150; pointer-events:none; display:none; image-rendering:pixelated; image-rendering:crisp-edges } .bloom-cv.on { display:block }
-/* blend the bloom linework with the page instead of plain overlap: light adds on dark, ink multiplies on light; plain overlay when blend modes are unsupported */
-@supports (mix-blend-mode: plus-lighter) {
-  html.dark .bloom-cv.on { mix-blend-mode:plus-lighter }
-  html:not(.dark) .bloom-cv.on { mix-blend-mode:multiply }
-}
+/* Pointer feedback stays local and never covers or blocks the page. */
+.route-accent { position:fixed; z-index:150; width:44px; height:44px; border:2px solid var(--acc-t); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%) scale(.42); animation:route-accent 160ms ease-out both }
+@keyframes route-accent { from { opacity:.75; transform:translate(-50%,-50%) scale(.42) } to { opacity:0; transform:translate(-50%,-50%) scale(1) } }
+@media (prefers-reduced-motion:reduce) { .route-accent { display:none } }
 /* Layout */
 .sec { position:relative; padding:clamp(5rem,12vw,11rem) var(--pad) }
 main.home .sec { --dv:44px }
@@ -182,7 +180,6 @@ html.cur-foot .cur { mix-blend-mode:difference; color:inherit } html.cur-foot .c
 main.home > #biblioteca, main.home > #cidades, main.home > #news, main.home > #diretorio, main.home > #ciencia, main.home > #historia, main.home > #canais { content-visibility:auto; contain-intrinsic-size:auto 1600px }
 
 /* while the Bloom transition plays, page-level CSS loops pause so the compositor only has the canvas to do */
-html.bloom-busy *, html.bloom-busy *::before, html.bloom-busy *::after { animation-play-state:paused !important }
 
 /* sticky list filters: they dock just under the floating header, and slide to the top edge when the header hides on scroll down */
 html { --stk-top:82px } html.hdr-hide { --stk-top:10px }
@@ -229,7 +226,6 @@ html.mapa-pg .fab { bottom: calc(var(--dock-h) + 10px) }
 html.mapa-pg body { padding-bottom: 0 !important }
 
 /* perf: no live blur during the page transition (the curtain covers the swap) */
-html.bloom-busy * { -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
 /* perf: on phones the glass chrome uses a near-solid tint instead of a 24px live blur */
 @media (max-width:800px) {
   .dock, .dk-sub, .sn-fab, .sn-top, .sn-sheet { -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
@@ -304,3 +300,34 @@ html:not(.dark) :is(.dock,.dk-sub,.sn-dock,.sn-sheet,.snd) {
 html:not(.dark) :is(.dock,.dk-sub,.sn-fab,.sn-top,.snd) { -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
 html:not(.dark) main .filters.filters input, html:not(.dark) main .filters.filters select { background:#fff }
 html:not(.dark) :is(.cg-box,.cs-panel,.cm-box,.ec,.onb,.dlg-b,.page-sections-panel) :focus-visible { outline:2px solid #9f2c08; outline-offset:2px }
+
+/* White mode polish: warmer veil over video sections (no flat grey) and an onboarding that matches the solid paper theme.
+   The sticky nav used to fade to near-black (#0b0909) in every theme — the black band behind the Continuar button. */
+html:not(.dark) .bgv-scrim:not(.sec.dark *, .dam *) { background:linear-gradient(rgba(253,250,245,.92), rgba(253,250,245,.86) 50%, rgba(253,250,245,.94)) }
+html:not(.dark) .onb-bd { background:rgba(28,18,12,.42) }
+html:not(.dark) .onb-nav { background:linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.97) 45%); -webkit-backdrop-filter:none; backdrop-filter:none }
+html:not(.dark) :is(.onb-k,.onb-nums b,.onb-link) { color:var(--acc-t) }
+html:not(.dark) :is(.onb-b:not(.ghost),.onb-chip[aria-pressed=true],.onb-bar b) { background:var(--acc-t); border-color:var(--acc-t) }
+html:not(.dark) .onb-chip[aria-pressed=true]:hover { border-color:var(--acc-t) }
+html:not(.dark) .onb-chip { border-color:rgba(23,19,17,.42) }
+html:not(.dark) .onb-chip:hover { border-color:rgba(23,19,17,.72) }
+html:not(.dark) .onb-mode { border-color:rgba(23,19,17,.3); background:#faf6f0 }
+html:not(.dark) .onb-mode[aria-checked=true] { color:#7a2405; box-shadow:0 0 0 1px var(--acc,#ff4b1f), 0 14px 34px rgba(255,75,31,.16) }
+html:not(.dark) .onb-b.ghost { border-color:rgba(23,19,17,.5) }
+
+/* Muted search labels still need readable contrast on solid white. */
+html:not(.dark) .cs-panel :is(.cs-g,.cs-s,.cs-empty,.cs-foot),
+html:not(.dark) .cs-panel .cs-input::placeholder { color:var(--mut); opacity:1 }
+
+/* Larger type still fits the paired onboarding controls on narrow phones. */
+@media (max-width:420px) {
+  .onb-nav .onb-b { padding-inline:clamp(.35rem,2.3vw,.8rem); text-align:center; justify-content:center; min-width:0; letter-spacing:.05em }
+  .onb .onb-nav { gap:.35rem }
+  .onb-s, .onb-nums li, .onb-mode { min-width:0 }
+  .onb-h { overflow-wrap:anywhere }
+  .onb-nums, .onb-modes { grid-template-columns:minmax(0,1fr) }
+  .onb-nums span, .onb-mode span { overflow-wrap:anywhere }
+}
+
+/* The installation instructions must not compete with the page underneath. */
+html:not(.dark) .vh.open .vh-sheet { background:var(--surface) }

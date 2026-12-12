@@ -4,7 +4,7 @@ export type ThemeChoice = 'light' | 'dark' | 'auto'
 
 // Light, dark or follow the system. Stored in localStorage; an inline head script applies it before first paint.
 export function useTheme() {
-  const state = useColorMode({ modes: { light: 'light', dark: 'dark' }, storageKey: 'vo-theme', initialValue: 'light', emitAuto: true })
+  const state = useColorMode({ modes: { light: 'light', dark: 'dark' }, storageKey: 'vo-theme', initialValue: 'dark', emitAuto: true })
   const choice = computed<ThemeChoice>({ get: () => (state.store.value as ThemeChoice), set: (v) => { state.value = v as any } })
   const isDark = computed(() => state.value === 'dark')
   return { choice, isDark }

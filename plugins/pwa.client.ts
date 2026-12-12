@@ -1,7 +1,17 @@
-// PWA: service worker registration and live theme-color. The static head carries light and dark theme-color tags (for first paint);
-// once the page runs, every tag follows the theme the user actually sees, so the Android Chrome toolbar matches the site toggle.
+// PWA: service worker registration and live theme-color. Keep the browser toolbar in sync with the user theme.
+import { appInstalled, pendingInstallPrompt, type InstallPromptEvent } from '~/utils/installPrompt'
+
 const COLORS = { light: '#f6f1f4', dark: '#0c0912' }
 export default defineNuxtPlugin((nuxtApp) => {
+  appInstalled.value = matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault()
+    pendingInstallPrompt.value = event as InstallPromptEvent
+  })
+  window.addEventListener('appinstalled', () => {
+    appInstalled.value = true
+    pendingInstallPrompt.value = null
+  })
   const root = document.documentElement
   const apply = () => {
     const c = root.classList.contains('dark') ? COLORS.dark : COLORS.light

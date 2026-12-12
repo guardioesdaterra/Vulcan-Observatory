@@ -2,7 +2,10 @@
   <div ref="rootEl" class="hs" role="region" aria-roledescription="carousel" :aria-label="t('Destaques da Região')" @mouseenter="hold = true" @mouseleave="hold = false" @focusin="hold = true" @focusout="hold = false" @touchstart.passive="onTs" @touchend.passive="onTe" @touchcancel.passive="resumeTouch">
     <div class="hs-bg" :class="{ reelmode: isReel }" aria-hidden="true">
       <template v-if="isReel"><i v-for="(f, k) in sils" :key="k" class="hs-sil" :class="'s' + k" :style="{ '-webkit-mask-image': `url(${baseURL}/fauna/${f}.svg)`, 'mask-image': `url(${baseURL}/fauna/${f}.svg)` }" /></template>
-      <img v-for="(s, i) in (isReel ? [] : slides)" :key="s.id" :src="bgSrc(s)" alt="" :class="{ on: i === cur }" :loading="i === 0 ? 'eager' : 'lazy'" :fetchpriority="i === 0 ? 'high' : 'auto'" decoding="async" width="1800" height="1200" />
+      <img v-for="src in photoSources" :key="src" :src="src" alt=""
+        :class="{ on: src === visibleSrc, 'hs-out': src === outgoingSrc }"
+        :fetchpriority="src === initialSrc ? 'high' : 'auto'" decoding="async" width="1800" height="1200"
+        @load="photoLoaded(src, $event)" />
     </div>
     <div class="hs-shade" aria-hidden="true" />
     <div v-if="shadeA(cur) > 0" class="hs-shade2" aria-hidden="true" :style="{ opacity: shadeA(cur) }" />
@@ -70,6 +73,31 @@ const cur = ref(0), hold = ref(false), paused = ref(false), mounted = ref(false)
 const reduce = usePreferredReducedMotion(), visibility = useDocumentVisibility()
 const auto = computed(() => mounted.value && reduce.value !== 'reduce' && props.slides.length > 1)
 const isReel = computed(() => !!(props.slides[cur.value]?.layout === 'reel' && props.slides[cur.value]?.reel))
+// Opacity does not take full-screen images out of the lazy-loading viewport.
+// Only request the selected background. Keep the prior image under the incoming
+// one until it decodes and fades in; rapid selections cannot reveal a stale result.
+const targetSrc = computed(() => { const slide = props.slides[cur.value]; return slide && !isReel.value ? bgSrc(slide) : '' })
+const initialSrc = targetSrc.value
+const visibleSrc = ref(initialSrc), outgoingSrc = ref('')
+const photoSources = computed(() => isReel.value ? [] : [...new Set([outgoingSrc.value, visibleSrc.value, targetSrc.value].filter(Boolean))])
+const { start: dropOutgoing, stop: cancelOutgoing } = useTimeoutFn(() => { outgoingSrc.value = '' }, 1150, { immediate: false })
+function revealPhoto(src: string) {
+  if (src !== targetSrc.value || src === visibleSrc.value) return
+  outgoingSrc.value = visibleSrc.value
+  visibleSrc.value = src
+  dropOutgoing()
+}
+watch(targetSrc, (src) => {
+  if (!src) { cancelOutgoing(); visibleSrc.value = ''; outgoingSrc.value = ''; return }
+  // In a rapid A → B → A sequence the outgoing A may still be in the DOM.
+  if (src === outgoingSrc.value) revealPhoto(src)
+})
+async function photoLoaded(src: string, e: Event) {
+  const photo = e.currentTarget as HTMLImageElement
+  try { await photo.decode() } catch { /* A loaded image can still be painted by browsers without decode support. */ }
+  if (photo.isConnected && photo.naturalWidth) revealPhoto(src)
+}
+
 const go = (i: number) => { const n = props.slides.length; cur.value = n ? ((i % n) + n) % n : 0 }
 watch(() => props.slides.length, (n) => { if (cur.value >= n) go(0) })
 const { pause: pauseAuto, resume: resumeAuto } = useIntervalFn(() => go(cur.value + 1), 7000, { immediate: false })
@@ -91,7 +119,7 @@ onBeforeUnmount(() => { ro?.disconnect(); mo?.disconnect(); removeEventListener(
 
 <style scoped>
 .hs { position:absolute; inset:0; color:#fff }
-.hs-bg { position:absolute; inset:0; background:#000 }
+.hs-bg { position:absolute; inset:0; isolation:isolate; background:#000 }
 .hs-bg.reelmode { background:radial-gradient(120% 90% at 78% 40%, #3a1a10 0%, #14100c 55%, #070605 100%) }
 .hs-sil { position:absolute; background:rgba(239,234,226,.085); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; -webkit-mask-position:bottom; mask-position:bottom; pointer-events:none }
 .hs-sil.s0 { left:-2%; bottom:0; width:46%; height:20% } .hs-sil.s1 { left:34%; bottom:3%; width:20%; height:16% } .hs-sil.s2 { left:56%; bottom:0; width:12%; height:46% }
@@ -99,7 +127,8 @@ onBeforeUnmount(() => { ro?.disconnect(); mo?.disconnect(); removeEventListener(
 .hs-sil.s6 { left:22%; top:46%; width:6%; height:8% } .hs-sil.s7 { left:70%; bottom:2%; width:14%; height:12% }
 @media (max-width:800px) { .hs-sil.s0 { width:90%; height:12% } .hs-sil.s1 { left:56%; width:36%; height:9%; bottom:34% } .hs-sil.s2 { left:2%; width:22%; height:30% } .hs-sil.s3, .hs-sil.s4, .hs-sil.s6, .hs-sil.s7 { display:none } .hs-sil.s5 { left:84%; bottom:36% } }
 .hs-bg img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.1s ease }
-.hs-bg img.on { opacity:1; animation:hsk 14s ease-out both }
+.hs-bg img.on { z-index:1; opacity:1; animation:hsk 14s ease-out both }
+.hs-bg img.hs-out { opacity:1 }
 @keyframes hsk { from { transform:scale(1.07) } to { transform:scale(1) } }
 .hs-shade { position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.08) 32%, rgba(0,0,0,.82)) }
 .hs-shade2 { position:absolute; inset:0; background:#000; pointer-events:none }

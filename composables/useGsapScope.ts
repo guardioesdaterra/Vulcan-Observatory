@@ -9,10 +9,11 @@ type Ctx = { gsap: typeof import('gsap').gsap; ScrollTrigger: any; SplitText: an
 export function useGsapScope(root: Ref<HTMLElement | undefined | null>, build: (c: Ctx) => void) {
   const { $gsap: gsap, $ScrollTrigger: ScrollTrigger, $SplitText: SplitText, $Flip: Flip } = useNuxtApp() as any
   let ctx: any, mm: any, disposed = false
+  const ready = import.meta.client ? trackBootMotion() : undefined
   const refresh = () => { if (!disposed) ScrollTrigger.refresh() }
   onMounted(async () => {
     await nextTick()
-    if (disposed) return
+    if (disposed) { ready?.(); return }
     const html = document.documentElement
     try {
       mm = gsap.matchMedia()
@@ -28,7 +29,7 @@ export function useGsapScope(root: Ref<HTMLElement | undefined | null>, build: (
       mm?.revert(); ctx?.revert()
       console.error('gsap setup failed, showing static content', e)
       html.classList.remove('gsap-ready')
-    }
+    } finally { ready?.() }
   })
-  onBeforeUnmount(() => { disposed = true; if (import.meta.client) window.removeEventListener('load', refresh); mm?.revert(); ctx?.revert() })
+  onBeforeUnmount(() => { disposed = true; ready?.(); if (import.meta.client) window.removeEventListener('load', refresh); mm?.revert(); ctx?.revert() })
 }

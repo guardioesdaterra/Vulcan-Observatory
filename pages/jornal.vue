@@ -35,7 +35,7 @@
       <li v-for="c in cities" :key="c.slug" class="jn-cc">
         <h3 class="display">{{ c.name }}</h3>
         <div class="jn-ca">
-          <template v-for="i in [latest(c, 'weekly'), latest(c, 'monthly')]" :key="i.kind">
+          <template v-for="i in [c.weekly, c.monthly]" :key="i?.kind">
             <div v-if="i" class="jn-ce">
               <span class="mono jn-ck">{{ t(i.kind === 'weekly' ? 'Semanal' : 'Mensal') }} · nº {{ i.number }}</span>
               <span class="jn-cl">{{ i.label }}</span>
@@ -64,17 +64,29 @@ const issues = ref<Issue[]>([])
 const state = ref<'loading' | 'ok'>('loading')
 type CIssue = { id: string; kind: 'weekly' | 'monthly'; number: number; label: string; end: string; file?: string; html?: string; bytes?: number }
 type CCity = { slug: string; name: string; issues: CIssue[] }
-const cities = ref<CCity[]>([])
+const cities = shallowRef<{ slug: string; name: string; weekly?: CIssue; monthly?: CIssue }[]>([])
 const cstate = ref<'loading' | 'ok'>('loading')
-onMounted(async () => {
-  try { issues.value = ((await $fetch<{ issues: Issue[] }>(`${base}jornal/index.json`)).issues || []).slice().sort((a, b) => b.end.localeCompare(a.end)) } catch { issues.value = [] }
-  state.value = 'ok'
-  try { cities.value = ((await $fetch<{ cities: CCity[] }>(`${base}jornal/cidades/index.json`)).cities || []) } catch { cities.value = [] }
-  cstate.value = 'ok'
+onMounted(() => {
+  void $fetch<{ issues: Issue[] }>(`${base}jornal/index.json`)
+    .then((r) => { issues.value = (r.issues || []).slice().sort((a, b) => b.end.localeCompare(a.end)) })
+    .catch(() => { issues.value = [] })
+    .finally(() => { state.value = 'ok' })
+  void $fetch<{ cities: CCity[] }>(`${base}jornal/cidades/index.json`)
+    .then((r) => {
+      cities.value = (r.cities || []).map(({ slug, name, issues }) => {
+        const latest: { weekly?: CIssue; monthly?: CIssue } = {}
+        for (const issue of issues) {
+          const previous = latest[issue.kind]
+          if (!previous || previous.end < issue.end) latest[issue.kind] = issue
+        }
+        return { slug, name, ...latest }
+      })
+    })
+    .catch(() => { cities.value = [] })
+    .finally(() => { cstate.value = 'ok' })
 })
-const latest = (c: CCity, k: string) => c.issues.filter((i) => i.kind === k).sort((a, b) => b.end.localeCompare(a.end))[0]
-const cpdf = (c: CCity, i: CIssue) => `${base}jornal/cidades/${c.slug}/${i.file}`
-const chtml = (c: CCity, i: CIssue) => `${base}jornal/cidades/${c.slug}/${i.html}`
+const cpdf = (c: Pick<CCity, 'slug'>, i: CIssue) => `${base}jornal/cidades/${c.slug}/${i.file}`
+const chtml = (c: Pick<CCity, 'slug'>, i: CIssue) => `${base}jornal/cidades/${c.slug}/${i.html}`
 const list = computed(() => issues.value.filter((i) => kind.value === 'all' || i.kind === kind.value))
 const asOf = computed(() => { const d = issues.value[0]?.data_as_of; return d ? dd(d) : '-' })
 const loc = () => (locale.value === 'en' ? 'en-US' : 'pt-BR')

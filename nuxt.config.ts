@@ -1,20 +1,28 @@
+import { FONT_DEFAULT, FONT_KEY, FONT_LEGACY_KEY, FONT_LARGE } from './utils/fontScale'
 import agentRoutes from './content/agent-slugs.json'
 // Static site (SSG) served from GitHub Pages and mirrored on Cloudflare R2.
 const base = process.env.NUXT_APP_BASE_URL || '/Vulcan-Observatory/'
 const brandImage = new URL('/Vulcan-Observatory/icons/social-wolf.png', 'https://guardioesdaterra.github.io').href
 
 // Applied before first paint: theme class (dark by default) and the "js" flag.
-const boot = `(function(){try{var t=localStorage.getItem('vo-theme');var d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);var c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d);c.add('js');var f=parseFloat(localStorage.getItem('vo-fs'));if(f>=.8&&f<=1.6)document.documentElement.style.setProperty('--fs',f);if(f>=1.25)c.add('fs-lg')}catch(e){}})()`
+const boot = `(function(){try{var t=localStorage.getItem('vo-theme');var d=t==='auto'?matchMedia('(prefers-color-scheme: dark)').matches:t!=='light';var c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d);c.add('js');document.documentElement.style.colorScheme=d?'dark':'light';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d?'#0c0912':'#f6f1f4'});var f=Number(localStorage.getItem('${FONT_KEY}'));if(!(f>=.8&&f<=1.6)){var old=Number(localStorage.getItem('${FONT_LEGACY_KEY}'));f=old>=.8&&old<=1.6&&old!==1?old:${FONT_DEFAULT};localStorage.setItem('${FONT_KEY}',String(f))}document.documentElement.style.setProperty('--fs',f);c.toggle('fs-lg',f>=${FONT_LARGE})}catch(e){}})()`
+
+// Bootstrap before the first paint, then reveal SSR content even if the app bundle fails.
+const loadingBoot = `(function(){var root=document.documentElement;root.classList.add('vo-boot-loading');try{var l=localStorage.getItem('vo-lang');if(l==='en'||(l!=='pt'&&!/^pt/i.test(navigator.language||'pt')))root.dataset.voLoadingLang='en'}catch(e){}var limit=setTimeout(stop,10000);function stop(){if(!root.classList.contains('vo-boot-loading'))return;clearTimeout(limit);root.classList.remove('vo-boot-loading');delete root.dataset.voLoadingLang;window.dispatchEvent(new Event('vo:boot-revealed'))}window.addEventListener('vo:boot-ready',stop,{once:true});window.addEventListener('pagehide',stop,{once:true})})()`
+const loadingPaint = 'html.vo-boot-loading,html.vo-boot-loading body{background:#090807!important}html.vo-boot-loading .app>:not(.vo-loading){visibility:hidden}html.vo-boot-loading .vo-loading{display:grid;position:fixed;inset:0;z-index:10000;background:#090807}'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-01',
   ssr: true,
   modules: ['@vueuse/nuxt'],
+  // Visible links in the shared chrome and directories can otherwise fetch dozens of
+  // unrelated route chunks on first load. Keep prefetch for pointer and keyboard intent.
+  experimental: { defaults: { nuxtLink: { prefetchOn: { visibility: false, interaction: true } } } },
   css: ['@fontsource/instrument-serif/400.css', '@fontsource/instrument-serif/400-italic.css', '@fontsource-variable/inter-tight', '@fontsource-variable/oswald', '~/assets/css/main.css'],
   app: {
     baseURL: base,
     head: {
-      htmlAttrs: { lang: 'pt-BR', class: 'light' },
+      htmlAttrs: { lang: 'pt-BR', class: 'dark' },
       title: 'Observatório do Vulcão · Planalto Alcalino',
       meta: [
         { name: 'description', content: 'O vulcão que ainda fala: mapa vivo, território, pessoas e água do Planalto Alcalino (Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiúra de Minas, Bandeira do Sul, Divinolândia, Santo Antônio do Jardim, Botelhos, São Sebastião da Grama, Vargem Grande do Sul).' },
@@ -25,16 +33,16 @@ export default defineNuxtConfig({
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:image', content: brandImage },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#f6f1f4', media: '(prefers-color-scheme: light)' },
-        { name: 'theme-color', content: '#0c0912', media: '(prefers-color-scheme: dark)' },
-        { name: 'color-scheme', content: 'light dark' },
+        { name: 'theme-color', content: '#0c0912' },
+        { name: 'color-scheme', content: 'dark light' },
         { name: 'mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-title', content: 'Vulcão' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }, { rel: 'alternate icon', href: base + 'favicon.ico' }, { rel: 'manifest', href: base + 'manifest.json' }, { rel: 'apple-touch-icon', sizes: '180x180', href: base + 'icons/apple-touch-icon.png' }],
-      script: [{ innerHTML: boot, tagPriority: 'critical' }],
+      style: [{ innerHTML: loadingPaint, tagPriority: 'critical' }],
+      script: [{ innerHTML: boot, tagPriority: 'critical' }, { innerHTML: loadingBoot, tagPriority: 'critical' }],
     },
   },
   runtimeConfig: { public: { googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '', sessionZipOrigin: process.env.NUXT_PUBLIC_SESSION_ZIP_ORIGIN || '' } },

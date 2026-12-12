@@ -158,8 +158,17 @@ onMounted(() => {
   addEventListener('vo:onboarding', onEvt)
   const forced = new URLSearchParams(location.search).get('onboarding') === '1'
   let seen = ''; try { seen = localStorage.getItem('vo-onboarded') || '' } catch {}
-  if (forced || (!seen && route.path === '/')) setTimeout(show, 1400)
-  onBeforeUnmount(() => removeEventListener('vo:onboarding', onEvt))
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const queue = () => { timer = setTimeout(() => { if (forced || route.path === '/') show() }, 1400) }
+  if (forced || (!seen && route.path === '/')) {
+    if (document.documentElement.classList.contains('vo-boot-loading')) addEventListener('vo:boot-revealed', queue, { once: true })
+    else queue()
+  }
+  onBeforeUnmount(() => {
+    clearTimeout(timer)
+    removeEventListener('vo:boot-revealed', queue)
+    removeEventListener('vo:onboarding', onEvt)
+  })
 })
 </script>
 

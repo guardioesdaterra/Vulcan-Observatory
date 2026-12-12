@@ -1,5 +1,5 @@
 <template>
-  <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact, tight, 'ls-glass': lightGlass }" ref="hdr">
+  <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact, tight, 'vh-fit-pending': !fitReady, 'ls-glass': lightGlass }" ref="hdr">
     <div class="vh-bar">
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
         <span class="vh-v" :style="wolfMark" aria-hidden="true" />
@@ -63,6 +63,7 @@
           <button type="button" :tabindex="open ? 0 : -1" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
         </div>
         <FontScale :tab="open ? 0 : -1" />
+        <InstallApp :tab="open ? 0 : -1" />
       </div>
     </div>
   </header>
@@ -76,6 +77,7 @@ const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/ex
 const TOOLS = [{ to: '/isso-me-afeta', l: 'Isso me afeta?' }, { to: '/agua-em-numeros', l: 'Água em números' }, { to: '/quem-bebe', l: 'Quem bebe?' }, { to: '/boatos', l: 'Boatos e fatos' }, { to: '/oportunidades', l: 'Oportunidades' }, { to: '/perguntas', l: 'Perguntas' }]
 const open = ref(false), solid = ref(false), hidden = ref(false), compact = ref(false), tight = ref(false)
 const visCount = ref(LINKS.length)
+const fitReady = ref(false)
 const maisOpen = ref(false)
 const maisBox = ref<HTMLElement | null>(null)
 const li = (l: { to: string }) => LINKS.findIndex((x) => x.to === l.to)
@@ -105,13 +107,14 @@ const fit = async () => {
   const maisW = 74
   for (const tLevel of [false, true]) {
     const toolsW = tools.scrollWidth - (tLevel ? langFs + fs + 14 : 0)
-    if (toolsW + sum(LINKS.length) <= avail) { tight.value = tLevel; fitting = false; return }
+    if (toolsW + sum(LINKS.length) <= avail) { tight.value = tLevel; fitReady.value = true; fitting = false; return }
     for (let k = LINKS.length - 1; k >= 0; k--) {
-      if (toolsW + sum(k) + maisW + ngap <= avail) { visCount.value = k; tight.value = tLevel; fitting = false; return }
+      if (toolsW + sum(k) + maisW + ngap <= avail) { visCount.value = k; tight.value = tLevel; fitReady.value = true; fitting = false; return }
     }
   }
   compact.value = true
   visCount.value = 0
+  fitReady.value = true
   fitting = false
 }
 let fitRaf = 0, mounted = false
@@ -194,6 +197,13 @@ html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
 .vh-nav a[aria-current=page] { opacity:1; background:color-mix(in srgb, var(--acc) 20%, transparent); color:var(--acc-t) }
 .vh.hero .vh-nav a[aria-current=page] { color:#ffb199; background:rgba(255,75,31,.28) }
 .vh-nav a.off { display:none }
+/* Before measurement the static nav stays in its own grid cell. Links remain
+   reachable by Tab (which scrolls the rail) or horizontal scroll when JS waits. */
+@media (min-width:1001px) {
+  .vh-fit-pending .vh-nav { justify-content:flex-start; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; padding:3px }
+  .vh-fit-pending .vh-nav > a { flex:none }
+}
+
 .vh-mais { position:relative; display:inline-flex }
 .vh-mais-btn { all:unset; box-sizing:border-box; cursor:pointer; display:inline-flex; align-items:center; gap:5px; min-height:36px; padding:0 .95rem; border-radius:99px; white-space:nowrap; font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; opacity:.86; transition:background .25s, opacity .25s }
 .vh-mais-btn:hover, .vh-mais-btn[aria-expanded=true] { opacity:1; background:color-mix(in srgb, currentColor 11%, transparent) }

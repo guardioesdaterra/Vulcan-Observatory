@@ -1,7 +1,7 @@
 <template>
   <div class="lw">
     <div ref="el" class="lobo" role="button" tabindex="0" :aria-label="t('Lobo-guará andando. Toque para pular.')" @click="jump" @keydown.enter.prevent="jump" @keydown.space.prevent="jump">
-      <div class="lobo__sprite" :style="{ backgroundImage: `url(${base}fauna/lobo-walk-sprite.png)` }" />
+      <div class="lobo__sprite" :style="{ backgroundImage: `url(${base}fauna/lobo-walk-sprite.webp)` }" />
     </div>
     <p class="mono lw-c">{{ t('Silhueta') }}: <a href="https://www.phylopic.org" target="_blank" rel="noopener">PhyloPic</a>, Public Domain Mark 1.0</p>
   </div>

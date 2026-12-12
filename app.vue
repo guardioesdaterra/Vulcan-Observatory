@@ -1,5 +1,6 @@
 <template>
   <div class="app">
+    <SiteLoading />
     <Cursor />
     <SiteHeader />
     <EdgeOrnaments />
