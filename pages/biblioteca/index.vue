@@ -171,7 +171,10 @@ const abs = (url: string) => (url.startsWith('/') && !url.startsWith('//') ? use
 .lib-note { max-width:64ch; color:var(--mut); margin:-1rem 0 2rem }
 .lib-hero { border:1px solid var(--hair); border-radius:var(--r); padding:clamp(1.2rem,3vw,2.2rem); margin-bottom:clamp(3rem,7vw,5rem) }
 .lib-k { color:var(--acc-t); letter-spacing:.14em; text-transform:uppercase; font-size:.78rem; margin:0 0 .7rem }
-.lib-film { font-size:clamp(2.4rem,6vw,5rem); line-height:.94; margin:0; max-width:12ch }
+.lib-film { font-size:clamp(2.4rem,6vw,5rem); line-height:.94; margin:0; max-width:min(12ch, 100%); overflow-wrap:anywhere }
+@media (max-width: 480px) {
+  .lib-film { font-size:clamp(1.65rem, 7.5vw, 2.4rem); line-height:1.02; max-width:100% }
+}
 .lib-meta { color:var(--mut); margin:1rem 0 0 }
 .lib-p { line-height:1.55; max-width:68ch }
 .lib-actions { display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.4rem }
