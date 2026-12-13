@@ -57,6 +57,11 @@
           </div>
           </details>
           <p class="onb-p onb-note">{{ L('O envio por e-mail só começa depois de você entrar e dar o consentimento na sua conta.', 'Email delivery only starts after you sign in and give consent in your account.') }} <NuxtLink to="/conta" class="onb-link" @click="skip">{{ L('Entrar ou criar conta', 'Sign in or sign up') }}</NuxtLink></p>
+          <div class="onb-inst">
+            <p class="mono onb-lbl">{{ L('App na tela inicial', 'App on your home screen') }}</p>
+            <p class="onb-p">{{ L('O Observatório também funciona como app: instale para abrir direto da tela inicial, em tela cheia.', 'The Observatory also works as an app: install it to open straight from your home screen, full screen.') }}</p>
+            <InstallApp />
+          </div>
         </section>
 
         <footer class="onb-nav">

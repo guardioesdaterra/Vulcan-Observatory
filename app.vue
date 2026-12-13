@@ -4,6 +4,7 @@
     <Cursor />
     <SiteHeader />
     <EdgeOrnaments />
+    <BgTopo />
     <div class="page-wrap"><NuxtPage :key="locale" :transition="false" /></div>
     <SectionsNav />
     <BottomDock />
