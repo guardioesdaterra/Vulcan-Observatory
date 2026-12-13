@@ -82,6 +82,11 @@
         <p v-if="data.updated_at || data.generated_at" class="mono muted stage-note">{{ t('Atualizado em') }} {{ fmt(data.updated_at || data.generated_at) }}</p>
       </section>
     </div>
+    <p v-else-if="status === 'idle' || status === 'pending'" class="mono muted stage-empty" role="status">{{ locale === 'en' ? 'Loading events…' : 'Carregando eventos…' }}</p>
+    <div v-else-if="status === 'error'" class="stage-empty" role="status">
+      <p>{{ locale === 'en' ? 'Events could not be loaded. You can still open the December 10 gallery above.' : 'Não foi possível carregar os eventos. A galeria de 10/12 continua disponível no link acima.' }}</p>
+      <button type="button" class="btn line" @click="refresh()">{{ locale === 'en' ? 'Try again' : 'Tentar novamente' }}</button>
+    </div>
     <p v-else class="mono muted stage-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta grade automaticamente.') }}</p>
     <ReelsFeed v-if="reelsOpen && feedReels.length" :reels="feedReels" :start-id="feedStartId" :event-label="current.label" :event-date="fmtDate(current.date) || current.date" :api="reelsApi" @close="closeFeed" />
   </main>
@@ -114,7 +119,8 @@ type EventVM = { id: string; label: string; description: string; date: string; r
 const { t, locale } = useLocale()
 const MANIFEST_URL = 'https://vulcan-preview.earthguardians-host.workers.dev/api/reels/manifest'
 const VIDEOS_BASE = 'https://vulcan-preview.earthguardians-host.workers.dev/videos/reels/'
-const { data, refresh } = await useFetch<Manifest>(MANIFEST_URL, { server: false, default: () => ({ reels: [] }), getCachedData: () => undefined })
+// Keep the page mounted while the manifest loads, including on a locale remount.
+const { data, refresh, status } = useLazyFetch<Manifest>(MANIFEST_URL, { server: false, timeout: 12000, default: () => ({ reels: [] }), getCachedData: () => undefined })
 
 // New reels land on their own: refetch every 60s and when the tab regains focus.
 onMounted(() => {
