@@ -225,6 +225,12 @@ onBeforeUnmount(() => {
 .vp-spacer { flex: 1 }
 .vp-vol { width: 5.2rem; accent-color: #FDAA59; cursor: pointer }
 
+/* Fullscreen belongs to the stage: the video takes it whole. Layout caps
+   (portrait height, page max-width) are page concerns and reset here, so any
+   page that mounts the player gets correct fullscreen without its own fixes. */
+.vp:fullscreen { max-width: none; border: 0; border-radius: 0; box-shadow: none }
+.vp:fullscreen .vp-video, .vp.portrait:fullscreen .vp-video { width: 100%; height: 100%; max-width: none; aspect-ratio: auto; object-fit: contain; margin: 0 }
+
 @media (pointer: coarse) {
   .vp-vol { display: none } /* iOS/Android não deixam o JS controlar o volume */
 }
