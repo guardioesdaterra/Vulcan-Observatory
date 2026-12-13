@@ -34,7 +34,7 @@ export const waitGate = () => gate ||= new Promise<void>((res) => {
 const props = withDefaults(defineProps<{ clip: string; bg: string; poster?: string; limit?: number; bubble?: boolean }>(), { limit: 45, bubble: true })
 const { t } = useLocale()
 // Clips are not in the repo: the Cloudflare mirror serves them at /media/doc. GitHub Pages (a sub-path) has no copy, so it points at the mirror.
-const clipUrl = (name: string) => (location.pathname.startsWith('/Vulcan-Observatory/') ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '') + `/media/doc/${name}.mp4`
+const clipUrl = (name: string) => (/github\.io$/.test(location.hostname) || /(^|\.)vulcao\.org$/.test(location.hostname) ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '') + `/media/doc/${name}.mp4`
 const img = useImg()
 const poster = computed(() => img(props.poster || 'sc-' + props.clip.replace('scene-', '')))
 const box = ref<HTMLElement>(), vid = ref<HTMLVideoElement | null>(null)

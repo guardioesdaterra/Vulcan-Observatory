@@ -170,7 +170,7 @@ useHead(() => {
   const desc = (bio.value || [p.roles?.join(', '), p.city].filter(Boolean).join(' · ')).slice(0, 200)
   const meta = [{ name: 'description', content: desc }, { property: 'og:title', content: `${p.display_name} · Vulcan Observatory` }, { property: 'og:description', content: desc }, { property: 'og:type', content: 'profile' }]
   if (photoSrc.value) {
-    const image = new URL(photoSrc.value, 'https://guardioesdaterra.github.io/Vulcan-Observatory/').href
+    const image = new URL(photoSrc.value, 'https://vulcao.org/').href
     meta.push({ property: 'og:image', content: image }, { name: 'twitter:image', content: image })
   }
   return { title: `${p.display_name} · Vulcan Observatory`, meta }

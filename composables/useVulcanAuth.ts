@@ -9,7 +9,7 @@ export type VulcanMeResult = { kind: 'me'; me: VulcanMe } | { kind: 'out' } | { 
 // The API lives on the Worker. On the Worker origin the HttpOnly cookie is used. On GitHub Pages (static, cross-origin)
 // the front calls the Worker with a Bearer token kept in sessionStorage for the tab.
 const TOK = 'vo_tok'
-export const vulcanBase = () => (typeof location !== 'undefined' && /github\.io$/.test(location.hostname) ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '')
+export const vulcanBase = () => (typeof location !== 'undefined' && (/github\.io$/.test(location.hostname) || /(^|\.)vulcao\.org$/.test(location.hostname)) ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '')
 export const setVulcanToken = (t: string | null) => { try { t ? sessionStorage.setItem(TOK, t) : sessionStorage.removeItem(TOK) } catch { /* private mode */ } }
 export async function vulcanApi<T>(path: string, opts: any = {}): Promise<T> {
   const base = vulcanBase()

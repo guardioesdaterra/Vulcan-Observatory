@@ -77,10 +77,10 @@ const dlg = ref<null | 'fields' | 'layout'>(null), editor = ref(false), sendDoc 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 const id = computed(() => props.agentRoute ? agentId(route.params.slug) : typeof route.query.id === 'string' && UUID.test(route.query.id) ? route.query.id : '')
 const canonical = computed(() => {
-  if (props.agentRoute && typeof route.params.slug === 'string' && agentId(route.params.slug)) return canonicalOrigin + '/Vulcan-Observatory/agente/' + route.params.slug
-  return isAgent.value && detail.value && agentPath(detail.value.place.id) ? canonicalOrigin + '/Vulcan-Observatory' + agentPath(detail.value.place.id) : ''
+  if (props.agentRoute && typeof route.params.slug === 'string' && agentId(route.params.slug)) return canonicalOrigin + '/agente/' + route.params.slug
+  return isAgent.value && detail.value && agentPath(detail.value.place.id) ? canonicalOrigin + agentPath(detail.value.place.id) : ''
 })
-const canonicalOrigin = 'https://guardioesdaterra.github.io'
+const canonicalOrigin = 'https://vulcao.org'
 useHead(() => ({ title: detail.value ? `${detail.value.place.name} · Observatório do Vulcão` : `${props.agentRoute ? 'Agente cultural' : 'Lugar'} · Observatório do Vulcão`, link: canonical.value ? [{ rel: 'canonical', href: canonical.value }] : [], meta: [{ name: 'robots', content: detail.value && (props.agentRoute || !canonical.value) ? 'index,follow' : 'noindex' }, ...(detail.value?.place.description ? [{ name: 'description', content: detail.value.place.description.slice(0, 160) }] : [])] }))
 
 let pending: AbortController | undefined

@@ -28,7 +28,7 @@ const WORKER = 'https://vulcan-preview.earthguardians-host.workers.dev'
 export function useApiBase(): string {
   const cfg = useRuntimeConfig().public as any
   if (cfg.apiBase) return String(cfg.apiBase).replace(/\/$/, '')
-  if (import.meta.client && /github\.io$/.test(location.hostname)) return WORKER
+  if (import.meta.client && (/github\.io$/.test(location.hostname) || /(^|\.)vulcao\.org$/.test(location.hostname))) return WORKER
   return ''
 }
 

@@ -5,7 +5,7 @@ const NAMES = { 'caldas': 'Caldas', 'pocos-de-caldas': 'Poços de Caldas', 'agua
 const MAX = 5;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (d) => (d || '').slice(0, 10).split('-').reverse().join('/');
-const DEF_SITE = 'https://guardioesdaterra.github.io/Vulcan-Observatory/';
+const DEF_SITE = 'https://vulcao.org/';
 const DEF_API = 'https://vulcan-preview.earthguardians-host.workers.dev';
 
 export function build(user, kind, data, env = {}) {
