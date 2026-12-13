@@ -73,7 +73,8 @@
         <NuxtLink class="btn line" :to="prataDoc.statements">{{ locale === 'en' ? 'Statements with timestamps' : 'Falas com minuto e fonte' }}</NuxtLink>
         <NuxtLink class="btn line" to="/videos/prata-ativa/">{{ locale === 'en' ? 'Downloads and availability' : 'Downloads e disponibilidade' }}</NuxtLink>
       </div>
-      <p class="availability-note" role="status">{{ locale === 'en' ? 'Cuts and downloadable files are not published yet.' : 'Os cortes e arquivos para download ainda não estão publicados.' }}</p>
+      <PrataCuts listing />
+      <p v-if="!prataPublication" class="availability-note" role="status">{{ locale === 'en' ? 'Cuts and downloadable files are not published yet.' : 'Os cortes e arquivos para download ainda não estão publicados.' }}</p>
     </section>
 
     <template v-if="showPeopleDirectory">
@@ -174,6 +175,7 @@ type EventVM = { id: string; label: string; description: string; date: string; r
 
 const { t, locale } = useLocale()
 const prataDoc = PRATA_DOCUMENTARY
+const prataPublication = useRuntimeConfig().public.prataPublication
 const PRATA_ID = 'prata-ativa'
 const CHAMBER_ID = 'camara-2026-12-10'
 const ALMG_ID = 'almg-2025-11-18'
@@ -257,7 +259,7 @@ const events = computed<EventVM[]>(() => {
   const raw: ReelEvent[] = legacy
     ? [{ ...catalog.find((e) => e.id === legacy.id), ...legacy, date: legacy.date || catalog.find((e) => e.id === legacy.id)?.date }, ...catalog.filter((e) => e.id !== legacy.id)]
     : catalog.length ? catalog : m.reels?.length ? [{ date: m.date, reels: m.reels }] : []
-  return raw.map((e, ei) => {
+  return raw.filter(e => e.id !== 'prata-ativa-2024').map((e, ei) => {
     const id = e.id || `ev-${ei}`
     const reels = (e.reels || []).map((r, i) => mapReel(r, i, id))
     return {

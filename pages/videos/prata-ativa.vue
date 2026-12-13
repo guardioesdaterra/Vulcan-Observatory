@@ -16,9 +16,10 @@
         <NuxtLink class="btn line" to="/biblioteca/documentarios/prata-ativa/">{{ l('Abrir a ficha pública', 'Open the public record') }}</NuxtLink>
         <NuxtLink class="btn line" :to="doc.statements">{{ l('Ver falas com minuto e fonte', 'Browse statements with timestamps') }}</NuxtLink>
       </div>
-      <p class="availability" role="status">{{ l('Os cortes e arquivos para download ainda não estão publicados. Esta página não libera links internos ou não verificados.', 'Cuts and downloadable files are not published yet. This page does not expose internal or unverified links.') }}</p>
+      <p v-if="!prataPublication" class="availability" role="status">{{ l('Os cortes e arquivos para download ainda não estão publicados. Esta página não libera links internos ou não verificados.', 'Cuts and downloadable files are not published yet. This page does not expose internal or unverified links.') }}</p>
     </section>
 
+    <PrataCuts listing />
     <section class="resource-card" aria-labelledby="prata-credits-title">
       <p class="mono eyebrow">{{ l('Ficha técnica', 'Credits') }}</p>
       <h2 id="prata-credits-title" class="display">{{ l('Equipe principal', 'Core team') }}</h2>
@@ -33,6 +34,7 @@
 import { PRATA_DOCUMENTARY as doc } from '~/content/prata-documentary'
 
 definePageMeta({ dedicatedContribution: true })
+const prataPublication = useRuntimeConfig().public.prataPublication
 const { locale } = useLocale()
 const l = (pt: string, en: string) => locale.value === 'en' ? en : pt
 useHead({ title: `${doc.title} · Vídeos do Observatório` })

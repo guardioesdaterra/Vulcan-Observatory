@@ -1,6 +1,8 @@
 <template>
   <section class="pr" aria-labelledby="posts-reels-title">
     <h2 id="posts-reels-title" class="display">Reels</h2>
+    <PrataCuts listing />
+
     <p v-if="status === 'pending' || status === 'idle'" role="status">{{ text('Carregando reels…', 'Loading reels…') }}</p>
     <p v-else-if="!rows.length" role="status">{{ text('Os reels estão na página de vídeos.', 'Reels are on the videos page.') }} <NuxtLink to="/videos/">{{ text('Abrir Vídeos', 'Open Videos') }}</NuxtLink></p>
     <p v-if="msg" role="status" class="pr-msg">{{ msg }}</p>
