@@ -13,8 +13,8 @@ const { t } = useLocale()
 const host = ref<HTMLElement>()
 const msg = ref('')
 function onCredential(credential: string) {
-  vulcanApi<{ email: string; name: string; isAdmin: boolean; token?: string }>('/auth/session', { method: 'POST', body: { credential } })
-    .then((m) => { if (m?.token) setVulcanToken(m.token); invalidateVulcanMe(); if (m && typeof m.email === 'string') emit('signed', { email: m.email, name: m.name || '', isAdmin: !!m.isAdmin }); else msg.value = t('Não foi possível entrar agora.') })
+  vulcanApi<{ email: string; name: string; picture?: string; isAdmin: boolean; token?: string }>('/auth/session', { method: 'POST', body: { credential } })
+    .then((m) => { if (m?.token) setVulcanToken(m.token); invalidateVulcanMe(); if (m && typeof m.email === 'string') emit('signed', { email: m.email, name: m.name || '', picture: m.picture || '', isAdmin: !!m.isAdmin }); else msg.value = t('Não foi possível entrar agora.') })
     .catch(() => { msg.value = t('Não foi possível entrar agora.') })
 }
 onMounted(async () => {

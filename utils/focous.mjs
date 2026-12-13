@@ -36,7 +36,15 @@ export function signProfile(secretKey, profile) {
   if (!name) throw new Error('Nome do perfil é obrigatório.')
   if (name.length > 80) throw new Error('Nome do perfil passa de 80 caracteres.')
   if (about.length > 500) throw new Error('Bio passa de 500 caracteres.')
-  return finalizeEvent({ kind: 0, created_at: Math.floor(Date.now() / 1000), tags: [], content: JSON.stringify({ name, about }) }, secretKey)
+  let picture = ''
+  if (profile?.picture) {
+    try {
+      const u = new URL(String(profile.picture))
+      if (u.protocol === 'https:') picture = u.toString().slice(0, 500)
+    } catch { /* foto inválida fica fora do perfil */ }
+  }
+  const content = picture ? { name, about, picture } : { name, about }
+  return finalizeEvent({ kind: 0, created_at: Math.floor(Date.now() / 1000), tags: [], content: JSON.stringify(content) }, secretKey)
 }
 
 export function signPost(secretKey, text) {
@@ -145,7 +153,7 @@ export function parseProfile(event) {
   if (!event || event.kind !== 0 || !isValidEvent(event)) return null
   try {
     const data = JSON.parse(event.content)
-    return { pubkey: event.pubkey, npub: npubEncode(event.pubkey), name: String(data.name || ''), about: String(data.about || '') }
+    return { pubkey: event.pubkey, npub: npubEncode(event.pubkey), name: String(data.name || ''), about: String(data.about || ''), picture: String(data.picture || '') }
   } catch { return null }
 }
 
@@ -250,4 +258,41 @@ export function classifyNotifications(events, myPubkey) {
     if (type) out.push({ type, event })
   }
   return out.sort((a, b) => b.event.created_at - a.event.created_at)
+}
+
+// Reel = kind 22 short video (NIP-71) with an imeta tag clients render
+// inline, Instagram-style. The video file stays where it already lives;
+// the signed event is the fediverse post that carries it everywhere.
+export function signReel(secretKey, reel) {
+  const title = String(reel?.title || '').trim().slice(0, 200)
+  const caption = String(reel?.caption || title).trim().slice(0, 2000)
+  let url
+  try { url = new URL(String(reel?.url || '')) } catch { throw new Error('URL do reel inválida.') }
+  if (url.protocol !== 'https:') throw new Error('URL do reel precisa ser https.')
+  const tags = [
+    ['title', title || 'Reel do Vulcão'],
+    ['imeta', `url ${url.toString()}`, 'm video/mp4'],
+    ['t', 'vulcao'],
+    ['t', 'reels'],
+  ]
+  if (reel?.speaker) tags.push(['speaker', String(reel.speaker).slice(0, 120)])
+  if (reel?.poster) {
+    try {
+      const poster = new URL(String(reel.poster))
+      if (poster.protocol === 'https:') tags[1].push(`image ${poster.toString()}`)
+    } catch { /* poster inválido fica fora */ }
+  }
+  for (const pk of extractMentions(caption)) tags.push(['p', pk])
+  return finalizeEvent({ kind: 22, created_at: Math.floor(Date.now() / 1000), tags, content: caption }, secretKey)
+}
+
+export function reelVideoUrl(event) {
+  if (!event || (event.kind !== 22 && event.kind !== 21)) return ''
+  const imeta = (event.tags || []).find((t) => t[0] === 'imeta')
+  const part = imeta?.find((x) => typeof x === 'string' && x.startsWith('url '))
+  if (!part) return ''
+  try {
+    const url = new URL(part.slice(4))
+    return url.protocol === 'https:' ? url.toString() : ''
+  } catch { return '' }
 }

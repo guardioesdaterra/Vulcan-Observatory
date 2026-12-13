@@ -20,7 +20,7 @@ export function currentReels(m) {
     const title = [r.title,r.label].find(x=>typeof x==='string' && x.trim())?.trim()
     const speaker = [r.speaker_name,r.speaker,r.name].find(x=>typeof x==='string' && x.trim())?.trim()
     if (!title || !speaker) continue
-    rows.push({ eventId:e.id,id:r.id,title,speaker,eventLabel:typeof e.label==='string'?e.label:'',fallback:`/videos/?reel=${encodeURIComponent(r.id)}` })
+    rows.push({ eventId:e.id,id:r.id,title,speaker,url:u.toString(),eventLabel:typeof e.label==='string'?e.label:'',fallback:`/videos/?reel=${encodeURIComponent(r.id)}` })
   }
   return rows.filter(r=>multiplicity.get(r.id) === 1)
 }

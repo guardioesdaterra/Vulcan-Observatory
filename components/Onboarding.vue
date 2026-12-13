@@ -15,6 +15,14 @@
         </section>
 
         <section v-else-if="step === 1" class="onb-s">
+          <p class="mono onb-k">{{ L('Sua identidade', 'Your identity') }}</p>
+          <h2 class="display onb-h">{{ L('Entre e ganhe sua chave', 'Sign in and get your key') }}</h2>
+          <p class="onb-p">{{ L('Com o login Google, seu nome e foto viram seu perfil no fediverso do planalto. A chave é gerada no seu aparelho e guardada num cofre cifrado — no servidor só mora o cofre fechado, que só a sua senha abre.', 'With Google sign-in, your name and picture become your profile in the plateau fediverse. The key is generated on your device and kept in an encrypted vault — the server only holds the sealed vault, which only your password opens.') }}</p>
+          <GoogleSignIn @signed="onSigned" />
+          <p v-if="signedName" class="onb-p">{{ L('Você entrou como', 'You signed in as') }} <b>{{ signedName }}</b>. {{ L('Na sua conta você cria a senha do cofre e publica o perfil.', 'In your account you create the vault password and publish your profile.') }} <NuxtLink to="/conta#fediverso" class="onb-link" @click="skip">{{ L('Criar minha identidade', 'Create my identity') }}</NuxtLink></p>
+        </section>
+
+        <section v-else-if="step === 2" class="onb-s">
           <p class="mono onb-k">{{ L('Por onde começar', 'Where to start') }}</p>
           <h2 class="display onb-h">{{ L('Explore o planalto', 'Explore the plateau') }}</h2>
           <ul class="onb-feat">
@@ -24,7 +32,7 @@
           </ul>
         </section>
 
-        <section v-else-if="step === 2" class="onb-s">
+        <section v-else-if="step === 3" class="onb-s">
           <p class="mono onb-k">{{ L('Seus interesses', 'Your interests') }}</p>
           <h2 class="display onb-h">{{ L('O que você mais quer acompanhar?', 'What do you most want to follow?') }}</h2>
           <p class="onb-p">{{ L('Se quiser, marque seus temas. Guardamos suas escolhas com um identificador anônimo do navegador.', 'Pick any topics you like. We save your choices with an anonymous browser ID.') }}</p>
@@ -84,8 +92,8 @@ const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const pad = (n: number) => String(n).padStart(2, '0')
 const route = useRoute()
 const { mode } = useDockMode()
-const TOTAL = 4
-const open = ref(false), step = ref(0), picked = ref<string[]>([]), city = ref(''), visits = ref<string[]>([]), weekly = ref(true), monthly = ref(false)
+const TOTAL = 5
+const open = ref(false), step = ref(0), signedName = ref(''), picked = ref<string[]>([]), city = ref(''), visits = ref<string[]>([]), weekly = ref(true), monthly = ref(false)
 const box = ref<HTMLElement | null>(null)
 const INTERESTS = [
   { id: 'mapa', pt: 'Mapa', en: 'Map' }, { id: 'agua', pt: 'Água', en: 'Water' }, { id: 'barragens', pt: 'Barragens', en: 'Dams' },
@@ -94,6 +102,7 @@ const INTERESTS = [
   { id: 'biblioteca', pt: 'Biblioteca', en: 'Library' }, { id: 'diretorio', pt: 'Coletivos', en: 'Collectives' }, { id: 'canais', pt: 'Denúncia e acesso', en: 'Reports and access' },
   { id: 'boletim', pt: 'Boletim por e-mail', en: 'Email bulletin' }, { id: 'fauna', pt: 'Fauna e flora', en: 'Fauna and flora' },
 ]
+const onSigned = (me: { name: string; email: string }) => { signedName.value = me.name || me.email }
 const toggle = (id: string) => { picked.value = picked.value.includes(id) ? picked.value.filter((x) => x !== id) : [...picked.value, id] }
 const anon = () => {
   try { let a = localStorage.getItem('vo-anon'); if (!a || !/^[0-9a-f-]{36}$/.test(a)) { a = crypto.randomUUID(); localStorage.setItem('vo-anon', a) }; return a } catch { return crypto.randomUUID() }

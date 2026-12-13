@@ -3,7 +3,7 @@
 // duplicate /api/auth/me requests per visit. Explicitly invalidated on
 // login and logout; the "offline" result is never cached so a transient
 // failure retries on the next mount.
-export type VulcanMe = { email: string; name: string; isAdmin: boolean }
+export type VulcanMe = { email: string; name: string; picture?: string; isAdmin: boolean }
 export type VulcanMeResult = { kind: 'me'; me: VulcanMe } | { kind: 'out' } | { kind: 'offline' }
 
 // The API lives on the Worker. On the Worker origin the HttpOnly cookie is used. On GitHub Pages (static, cross-origin)

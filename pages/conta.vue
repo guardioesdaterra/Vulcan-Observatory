@@ -1,13 +1,13 @@
 <template>
   <main class="ct">
-    <PageHead :kicker="L('Boletim por cidade', 'City bulletin')" :title="L('Entre e monte o seu boletim', 'Sign in and set up your bulletin')" :lede="L('Diga em que cidade você mora e quais cidades frequenta. Toda semana ou todo mês, o boletim junta as notícias, as pautas da Câmara e os pedidos da população dessas cidades, cada item com fonte e data.', 'Tell us which city you live in and which cities you visit. Every week or month, the bulletin gathers the news, the City Council items and the population demands for those cities, each item with source and date.')" />
+    <PageHead kicker="FOCOUS FEDIVERSO" :title="L('Sua conta, sua chave, sua rede', 'Your account, your key, your network')" :lede="L('Entre com o Google, crie sua identidade do fediverso aqui dentro e monte seu boletim por cidade. Nome e foto do Google viram seu perfil; a chave nasce neste aparelho e o servidor só guarda o cofre cifrado.', 'Sign in with Google, create your fediverse identity right here and set up your city bulletin. Your Google name and picture become your profile; the key is born on this device and the server only keeps the encrypted vault.')" />
     <div class="ct-b">
       <section class="ct-s" aria-labelledby="ct-a">
         <p class="mono ct-n"><b>01</b><i /><span>{{ L('Conta', 'Account') }}</span></p>
         <h2 id="ct-a" class="display">{{ me ? L('Você está dentro', 'You are signed in') : L('Entrar com o Google', 'Sign in with Google') }}</h2>
         <p v-if="me" class="ct-p">{{ me.name || me.email }} <span class="mono mut">{{ me.email }}</span></p>
         <template v-else>
-          <p class="ct-p">{{ L('Uma conta guarda as suas cidades e a frequência do boletim. Só pedimos o nome e o e-mail da conta Google.', 'An account keeps your cities and the bulletin frequency. We only ask for the name and email of the Google account.') }}</p>
+          <p class="ct-p">{{ L('Entrar cria sua conta do Observatório e prepara sua identidade FOCOUS com nome e foto do Google. Você escolhe a senha do cofre; sem ela, ninguém abre sua chave — nem a gente.', 'Signing in creates your Observatory account and prepares your FOCOUS identity with your Google name and picture. You choose the vault password; without it, nobody opens your key — not even us.') }}</p>
           <GoogleSignIn @signed="onSigned" />
         </template>
       </section>
@@ -30,6 +30,7 @@
         </form>
       </section>
     </div>
+    <FocousPanel :me="me" />
   </main>
 </template>
 <script setup lang="ts">
@@ -39,7 +40,7 @@ import { fetchVulcanMe, type VulcanMe } from '~/composables/useVulcanAuth'
 import { loadPrefs, savePrefs, type BoletimPrefs } from '~/composables/useBoletimPrefs'
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: L('Entrar e montar o boletim · Vulcan Observatory', 'Sign in and set up the bulletin · Vulcan Observatory') }))
+useHead(() => ({ title: L('Conta e FOCOUS · Vulcan Observatory', 'Account and FOCOUS · Vulcan Observatory') }))
 const me = ref<VulcanMe | null>(null)
 const p = reactive<BoletimPrefs>({ home: '', visits: [], weekly: true, monthly: false, email_consent: false })
 const msg = ref('')
