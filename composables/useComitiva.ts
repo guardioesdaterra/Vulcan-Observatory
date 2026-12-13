@@ -19,7 +19,7 @@ export function useComitiva() {
   const doc = useState<ComitivaDoc | null>('vo-comitiva', () => null)
   if (import.meta.client && !started) {
     started = true
-    $fetch<ComitivaDoc>('/data/comitiva.json').then((r) => { if (r && r.event) doc.value = r }).catch(() => { /* no badge without the data */ })
+    $fetch<ComitivaDoc>(useRuntimeConfig().app.baseURL + 'data/comitiva.json').then((r) => { if (r && r.event) doc.value = r }).catch(() => { /* no badge without the data */ })
   }
   const placeById = computed(() => new Map((doc.value?.places ?? []).map((p) => [p.id, p])))
   const personBySlug = computed(() => new Map((doc.value?.people ?? []).map((p) => [p.slug, p])))

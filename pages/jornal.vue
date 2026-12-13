@@ -1,6 +1,6 @@
 <template>
   <main class="jn">
-    <PageHead :kicker="t('Edições semanais e mensais')" :title="t('Jornal do Vulcão')" :lede="t('Todo domingo e todo dia 1º, um PDF com o que mudou nos dados, no mapa e nas notícias do planalto. Cada número vem do fechamento diário dos dados do site, com fonte pública.')" />
+    <PageHead class="jn-head" :kicker="t('Edições semanais e mensais')" :title="t('Jornal do Vulcão')" :lede="t('Todo domingo e todo dia 1º, um PDF com o que mudou nos dados, no mapa e nas notícias do planalto. Cada número vem do fechamento diário dos dados do site, com fonte pública.')" />
     <div class="jn-f" role="group" :aria-label="t('Filtrar edições')">
       <button v-for="f in FILTERS" :key="f.k" type="button" class="jn-b" :class="{ on: kind === f.k }" :aria-pressed="kind === f.k" @click="kind = f.k">{{ t(f.l) }}</button>
     </div>
@@ -146,4 +146,11 @@ const summary = (i: Issue) => { const d = i.diff!; const p = locale.value === 'e
 .jn-cl { font-size:1.02rem; line-height:1.25 }
 .jn-cb { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.35rem }
 .jn-cm { color:var(--mut); font-size:.78rem; text-decoration:underline; text-underline-offset:3px }
+@media (min-width:600px) and (max-width:1100px) and (max-height:440px) {
+  .jn-head :deep(.divider-pixel) { display:none }
+  .jn-head :deep(h1) { font-size:clamp(1.75rem, 5.2vw, 2.15rem); margin-bottom:4px }
+  .jn-head :deep(.lede) { max-width:min(70ch, 100%); line-height:1.14 }
+  .jn-f { gap:8px; margin:6px 0 1.1rem }
+  .jn-b { padding-inline:12px }
+}
 </style>

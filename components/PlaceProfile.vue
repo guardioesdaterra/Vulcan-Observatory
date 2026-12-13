@@ -11,6 +11,7 @@
           <button type="button" class="pen" :title="t('Sugerir edição')" :aria-label="t('Sugerir edição desta página')" @click="openSuggest('fields')">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z" /><path d="M13.5 6.5l4 4" /></svg>
           </button>
+          <ShareButton class="pen" :title="detail.place.name" />
         </template>
         <AxesBlock :axes="(detail as any).axes" :place-id="detail.place.id" />
         <ProjectsList owner-type="place" :owner-id="detail.place.id" />

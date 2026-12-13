@@ -42,9 +42,9 @@
     <section id="cartaz" class="ev-s" aria-labelledby="ev-h-c">
       <p class="mono ev-n"><b>04</b><i /><span>{{ L('Cartaz e lambes', 'Flyer and posters') }}</span></p>
       <h2 id="ev-h-c" class="display">{{ L('Material dos movimentos', 'Movement material') }}</h2>
-      <figure class="ev-fl"><img src="/img/evento/flyer.jpg" width="900" height="1272" loading="lazy" decoding="async" :alt="L('Cartaz da passeata de 12 de dezembro: quem fica com o lucro, quem paga a conta. Concentração 16h30 na Alameda Poços.', 'Flyer for the 12 December march: who keeps the profit, who pays the bill. Meeting 4:30 pm at Alameda Poços.')" /><figcaption class="mono">{{ L('Cartaz: movimentos da Zona Sul (Rara é a Vida Zona Sul e Terra Viva Água Rara). Usado com autorização.', 'Flyer: Zona Sul movements (Rara é a Vida Zona Sul and Terra Viva Água Rara). Used with permission.') }}</figcaption></figure>
+      <figure class="ev-fl"><img :src="base + 'img/evento/flyer.jpg'" width="900" height="1272" loading="lazy" decoding="async" :alt="L('Cartaz da passeata de 12 de dezembro: quem fica com o lucro, quem paga a conta. Concentração 16h30 na Alameda Poços.', 'Flyer for the 12 December march: who keeps the profit, who pays the bill. Meeting 4:30 pm at Alameda Poços.')" /><figcaption class="mono">{{ L('Cartaz: movimentos da Zona Sul (Rara é a Vida Zona Sul e Terra Viva Água Rara). Usado com autorização.', 'Flyer: Zona Sul movements (Rara é a Vida Zona Sul and Terra Viva Água Rara). Used with permission.') }}</figcaption></figure>
       <h3 class="display ev-h3">{{ L('Lambes da Zona Sul', 'Zona Sul posters') }}</h3>
-      <ul class="ev-l"><li v-for="n in LAMBES" :key="n"><img :src="`/img/evento/lambe-${String(n).padStart(2, '0')}.jpg`" width="800" height="1130" loading="lazy" decoding="async" :alt="L('Lambe-lambe da Zona Sul, página ' + n, 'Zona Sul poster, page ' + n)" /></li></ul>
+      <ul class="ev-l"><li v-for="n in LAMBES" :key="n"><img :src="base + `img/evento/lambe-${String(n).padStart(2, '0')}.jpg`" width="800" height="1130" loading="lazy" decoding="async" :alt="L('Lambe-lambe da Zona Sul, página ' + n, 'Zona Sul poster, page ' + n)" /></li></ul>
       <p class="mono ev-src">{{ L('Lambes: pacote dos movimentos da Zona Sul, de 1 de dezembro de 2026. Crédito: Rara é a Vida Zona Sul e Terra Viva Água Rara, usado com autorização.', 'Posters: Zona Sul movements pack, 1 December 2026. Credit: Rara é a Vida Zona Sul and Terra Viva Água Rara, used with permission.') }}</p>
     </section>
 
@@ -66,6 +66,7 @@
 
 <script setup lang="ts">
 const { locale } = useLocale()
+const base = useRuntimeConfig().app.baseURL
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 useHead(() => ({ title: L('Passeata de 12 de dezembro · Vulcan Observatory', '12 December march · Vulcan Observatory') }))
 const NAV = computed(() => [

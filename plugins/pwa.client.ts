@@ -27,5 +27,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     // names its caches after that v, so a new deploy installs a fresh worker and purges the old caches on activate.
     const reg = () => navigator.serviceWorker.register(cfg.baseURL + 'sw.js?v=' + encodeURIComponent(cfg.buildId || ''), { scope: cfg.baseURL }).catch(() => { /* offline support is optional */ })
     document.readyState === 'complete' ? reg() : addEventListener('load', reg, { once: true })
+    // Ask the browser to keep the offline caches (pages + data) under storage pressure. Best-effort: the
+    // browser may grant silently, ask, or refuse; nothing to do with the answer either way.
+    try { void navigator.storage?.persist?.().catch(() => {}) } catch { /* persistence is optional */ }
   }
 })

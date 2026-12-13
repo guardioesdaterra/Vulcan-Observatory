@@ -55,6 +55,10 @@
               <span class="panel-title">{{ showTitle(activeReel) }}</span>
             </div>
           </div>
+          <button type="button" class="btn line reels-open" aria-haspopup="dialog" @click="openReels">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3" /><path d="M10.5 9.5v5l4-2.5-4-2.5Z" fill="currentColor" stroke="none" /></svg>
+            {{ locale === 'en' ? 'Reels mode' : 'Modo reels' }}
+          </button>
           <div v-if="activeReel.versions.length > 1" class="ver-switch" role="group" :aria-label="t('Versões do vídeo')">
             <button
               v-for="ver in activeReel.versions"
@@ -117,10 +121,12 @@
       </section>
     </div>
     <p v-else class="mono muted stage-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta grade automaticamente.') }}</p>
+    <ReelsFeed v-if="reelsOpen && feedReels.length" :reels="feedReels" :start-id="feedStartId" :event-label="current.label" :event-date="fmtDate(current.date) || current.date" :api="reelsApi" @close="reelsOpen = false" />
   </main>
 </template>
 
 <script setup lang="ts">
+import { chamberDownloadUrl, chamberSaveSource } from '~/utils/reelDownload.mjs'
 // The grid reads the public reels manifest served by the Worker (written as the
 // editors finalize each cut). No local manifest: new videos appear on their own.
 // Reels are grouped per event; today's manifest carries a single session, and a
@@ -138,7 +144,7 @@ type Manifest = { session?: string; date?: string; updated_at?: string; generate
 
 type ReelVM = {
   id: string; speaker: string; personId: string; personName: string; title: string; url: string; download: string; file: string
-  duration: string; caption: string; instagram: string; ok: boolean
+  duration: string; caption: string; instagram: string; ok: boolean; canonicalSave: boolean
   versions: { key: string; label: string; url: string; speaker: string; title: string; caption: string }[]; activeVersion: string
 }
 type EventVM = { id: string; label: string; description: string; date: string; reels: ReelVM[] }
@@ -209,6 +215,7 @@ const mapReel = (r: Reel, i: number, eventId: string): ReelVM => {
         return u.protocol === 'https:' && (u.hostname === 'instagram.com' || u.hostname.endsWith('.instagram.com')) ? u.href : ''
       } catch { return '' }
     })(),
+    canonicalSave: chamberSaveSource(r),
     ok,
   }
 }
@@ -261,6 +268,15 @@ const activeReel = computed<ReelVM | null>(() => {
   const picked = reels.find((v) => v.id === activeId.value && v.ok)
   return picked || reels.find((v) => v.ok) || null
 })
+const reelsOpen = ref(false)
+const feedReels = shallowRef<ReelVM[]>([])
+const feedStartId = ref('')
+const openReels = () => {
+  feedReels.value = current.value.reels.filter(v => v.ok)
+  feedStartId.value = activeReel.value?.id || ''
+  watchPanel.value?.querySelector('video')?.pause()
+  reelsOpen.value = true
+}
 const watchPanel = ref<HTMLElement | null>(null)
 const watchHeading = ref<HTMLElement | null>(null)
 const peopleDirectory = ref<HTMLElement | null>(null)
@@ -332,6 +348,9 @@ const showSpeaker = (v: ReelVM) => selVer(v)?.speaker || v.speaker
 const showTitle = (v: ReelVM) => selVer(v)?.title || (isAlternate(v) ? '' : v.title)
 const showCaption = (v: ReelVM) => selVer(v)?.caption || (isAlternate(v) ? '' : v.caption)
 const captionKey = (v: ReelVM) => `${versionKey(v)}:${currentVer(v)}`
+const setVersion = (v: ReelVM, key: string) => { verSel.value[versionKey(v)] = key }
+const saveUrl = (v: ReelVM) => chamberDownloadUrl(current.value.id, v.id, v.ok && v.canonicalSave, isAlternate(v) || activeUrl(v) !== v.url)
+const reelsApi = { saveUrl, currentVer, isAlternate, activeUrl, downloadUrl, showSpeaker, showTitle, showCaption, activeFile: (v: ReelVM) => activeFile(v), setVersion, poster: thumbFor }
 const activeFile = (v: ReelVM) => {
   const name = activeUrl(v).split(/[?#]/)[0].split('/').pop() || v.file
   try { return decodeURIComponent(name) } catch { return name }
@@ -446,4 +465,5 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
   .clip { scroll-margin-bottom: calc(var(--dock-h, 0px) + 1rem) }
   .watch { padding-bottom: var(--dock-h, 0px) }
 }
+.reels-open { align-self:flex-start; margin:0 0 .8rem }
 </style>

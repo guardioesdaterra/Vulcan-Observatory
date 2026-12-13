@@ -28,11 +28,7 @@
       <p v-else-if="!edCities.length" class="bl-note" role="status">{{ L('Ainda não há edições por cidade publicadas.', 'No city editions have been published yet.') }}</p>
       <div v-else class="bl-m">
         <h3 class="mono bl-h">{{ L('Um PDF só, das cidades que você escolher', 'One merged PDF, for the cities you choose') }}</h3>
-        <div class="bl-mc" role="group" :aria-label="L('Cidades do PDF único', 'Cities for the merged PDF')">
-          <button v-for="c in edCities" :key="c.slug" type="button" class="chip" :class="{ on: mergeSel.includes(c.slug) }" :aria-pressed="mergeSel.includes(c.slug)" @click="mergeToggle(c.slug)">{{ cityLabel(c.name) }}</button>
-          <button type="button" class="chip" :class="{ on: mergeSel.length === edCities.length }" @click="mergeSel = edCities.map((x) => x.slug)">{{ L('Todos', 'All') }}</button>
-          <button v-if="mergeSel.length" type="button" class="chip" @click="mergeSel = []">{{ L('Nenhum', 'None') }}</button>
-        </div>
+        <p class="mono bl-src">{{ L('Usa as cidades marcadas acima, em "Cidades do boletim".', 'Uses the cities ticked above, under "Bulletin cities".') }}</p>
         <p class="bl-mb"><button type="button" class="btn" :disabled="merging || !mergeItems.length" @click="mergePdf">{{ merging ? L('Montando o PDF…', 'Building the PDF…') : L('Baixar um PDF só', 'Download one merged PDF') + ' · ' + (kind === 'weekly' ? L('Semanal', 'Weekly') : L('Mensal', 'Monthly')) + (mergeItems.length ? ' · ' + mergeItems.length + ' ' + (mergeItems.length === 1 ? L('cidade', 'city') : L('cidades', 'cities')) : '') }}</button></p>
         <p v-if="mergeMsg" class="mono bl-note" role="status">{{ mergeMsg }}</p>
       </div>
@@ -144,7 +140,6 @@ async function setCities(sel: string[]) {
   const home = sel.includes(prefs.home) ? prefs.home : (sel[0] || '')
   prefs.home = home; prefs.visits = sel.filter((x) => x !== home)
   await loadCities(sel)
-  mergeSel.value = sel.filter((x) => edCities.value.some((c) => c.slug === x))
   void savePrefs({ ...prefs })
 }
 const pickToggle = (s: string) => setCities(cities.value.includes(s) ? cities.value.filter((x) => x !== s) : [...cities.value, s])
@@ -172,7 +167,6 @@ async function loadCityEditions() {
     const r = await $fetch<{ cities: EdCity[] }>(`${base}jornal/cidades/index.json`)
     if (!Array.isArray(r?.cities)) throw new Error('Invalid city editions index')
     edCities.value = r.cities.filter((c) => c.issues.some((i) => i.file))
-    mergeSel.value = cities.value.filter((s) => edCities.value.some((c) => c.slug === s))
     edState.value = 'ok'
   } catch { edState.value = 'error' }
 }
@@ -180,11 +174,9 @@ const edLatest = (c: EdCity, k: string) => c.issues.filter((i) => i.kind === k &
 const availableEditions = (c: EdCity) => [edLatest(c, 'weekly'), edLatest(c, 'monthly')].filter((i): i is Ed => !!i)
 const edUrl = (c: EdCity, f: string) => `${base}jornal/cidades/${c.slug}/${f}`
 // Merged PDF: one download with the latest edition (weekly/monthly, follows the period toggle) of each chosen city.
-const mergeSel = ref<string[]>([])
 const merging = ref(false)
 const mergeMsg = ref('')
-const mergeToggle = (s: string) => { mergeSel.value = mergeSel.value.includes(s) ? mergeSel.value.filter((x) => x !== s) : [...mergeSel.value, s] }
-const mergeItems = computed(() => mergeSel.value.map((s) => { const c = edCities.value.find((x) => x.slug === s); const i = c ? edLatest(c, kind.value) : null; return c && i ? { c, i } : null }).filter((x): x is { c: EdCity; i: Ed } => !!x))
+const mergeItems = computed(() => cities.value.map((s) => { const c = edCities.value.find((x) => x.slug === s); const i = c ? edLatest(c, kind.value) : null; return c && i ? { c, i } : null }).filter((x): x is { c: EdCity; i: Ed } => !!x))
 async function mergePdf() {
   if (merging.value || !mergeItems.value.length) return
   merging.value = true; mergeMsg.value = ''

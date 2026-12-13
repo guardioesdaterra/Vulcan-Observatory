@@ -38,6 +38,7 @@
         </ul>
       </section>
       <p class="ptags mono"><span v-for="tg in (post.tags || [])" :key="tg">{{ tg }}</span></p>
+      <p class="pshare"><ShareButton labeled :title="postTitle(post, en)" :text="postExcerpt(post, en) || postTitle(post, en)" /></p>
     </article>
   </main>
 </template>
