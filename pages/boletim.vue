@@ -193,20 +193,22 @@ async function mergePdf() {
     const out = await PDFDocument.create()
     out.setTitle(L('Jornal do Vulcão, edições das cidades escolhidas', 'Volcano Journal, editions of the chosen cities'))
     let n = 0
+    const skipped: string[] = []
     for (const { c, i } of mergeItems.value) {
       try {
         const r = await fetch(edUrl(c, i.file))
-        if (!r.ok) continue
+        if (!r.ok) { skipped.push(cityLabel(c.name)); continue }
         const src = await PDFDocument.load(await r.arrayBuffer(), { ignoreEncryption: true })
         for (const p of await out.copyPages(src, src.getPageIndices())) out.addPage(p)
         n++
-      } catch { /* skip a broken edition */ }
+      } catch { skipped.push(cityLabel(c.name)) }
     }
     if (!n) { mergeMsg.value = L('Nenhuma edição deste período nas cidades escolhidas.', 'No edition of this period in the chosen cities.'); return }
     const bytes = await out.save()
     const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type: 'application/pdf' }))
     const a = document.createElement('a')
     a.href = url; a.download = `jornal-vulcao-${kind.value}-${new Date().toISOString().slice(0, 10)}.pdf`; a.click()
+    if (skipped.length) mergeMsg.value = L('PDF montado sem ', 'PDF built without ') + skipped.join(', ') + '.'
     setTimeout(() => URL.revokeObjectURL(url), 8000)
   } catch { mergeMsg.value = L('Não consegui montar o PDF agora.', 'Could not build the PDF right now.') } finally { merging.value = false }
 }
