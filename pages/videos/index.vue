@@ -47,52 +47,14 @@
       </aside>
 
       <section v-if="selectedPerson" ref="watchPanel" class="watch" :aria-label="t('Grade de vídeos do evento')">
-        <div v-if="activeReel" class="watch-panel">
-          <div class="panel-head">
-            <div class="panel-id">
-              <span class="mono panel-now">{{ t('Tocando agora') }}</span>
-              <span class="panel-speaker serif" tabindex="-1" ref="watchHeading">{{ showSpeaker(activeReel) }}</span>
-              <span class="panel-title">{{ showTitle(activeReel) }}</span>
-            </div>
-          </div>
+
+        <div class="clips-head">
+          <p class="step-label mono">03 · {{ reelCount(selectedPerson.reels.length) }}</p>
           <button type="button" class="btn line reels-open" aria-haspopup="dialog" @click="openReels">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3" /><path d="M10.5 9.5v5l4-2.5-4-2.5Z" fill="currentColor" stroke="none" /></svg>
-            {{ locale === 'en' ? 'Reels mode' : 'Modo reels' }}
+            {{ locale === 'en' ? 'Play all · Reels mode' : 'Assistir tudo · Modo reels' }}
           </button>
-          <div v-if="activeReel.versions.length > 1" class="ver-switch" role="group" :aria-label="t('Versões do vídeo')">
-            <button
-              v-for="ver in activeReel.versions"
-              :key="ver.key"
-              type="button"
-              class="ver-btn mono"
-              :class="{ on: currentVer(activeReel) === ver.key }"
-              :aria-pressed="currentVer(activeReel) === ver.key"
-              @click="verSel[versionKey(activeReel)] = ver.key"
-            >{{ ver.label || t('Versão') + ' ' + ver.key }}</button>
-          </div>
-          <VideoPlayer :key="activeReel.id + ':' + activeUrl(activeReel)" :src="activeUrl(activeReel)" :poster="thumbFor(activeReel)" :label="[showSpeaker(activeReel), showTitle(activeReel)].filter(Boolean).join(' · ')" />
-          <div class="panel-meta">
-            <span class="mono panel-filename">{{ activeFile(activeReel) }}</span>
-            <a class="btn lava" :href="downloadUrl(activeReel)" :download="activeFile(activeReel)">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" /></svg>
-              {{ t('Baixar vídeo') }}
-            </a>
-            <a v-if="activeReel.instagram && !isAlternate(activeReel)" class="btn line panel-ig" :href="activeReel.instagram" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" /></svg>
-              {{ t('Ver no Instagram') }}
-            </a>
-          </div>
-          <div v-if="showCaption(activeReel)" class="panel-caption">
-            <p class="caption-text">{{ showCaption(activeReel) }}</p>
-            <button type="button" class="btn line caption-copy" @click="copyCaption(captionKey(activeReel), showCaption(activeReel))">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h10" /></svg>
-              {{ copiedId === captionKey(activeReel) ? t('Legenda copiada!') : t('Copiar legenda') }}
-            </button>
-          </div>
         </div>
-        <p v-else class="mono muted stage-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta grade automaticamente.') }}</p>
-
-        <p class="step-label mono">03 · {{ reelCount(selectedPerson.reels.length) }}</p>
         <ul v-if="selectedPerson.reels.length" class="clips">
           <li
             v-for="(v, i) in selectedPerson.reels"
@@ -121,7 +83,7 @@
       </section>
     </div>
     <p v-else class="mono muted stage-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta grade automaticamente.') }}</p>
-    <ReelsFeed v-if="reelsOpen && feedReels.length" :reels="feedReels" :start-id="feedStartId" :event-label="current.label" :event-date="fmtDate(current.date) || current.date" :api="reelsApi" @close="reelsOpen = false" />
+    <ReelsFeed v-if="reelsOpen && feedReels.length" :reels="feedReels" :start-id="feedStartId" :event-label="current.label" :event-date="fmtDate(current.date) || current.date" :api="reelsApi" @close="closeFeed" />
   </main>
 </template>
 
@@ -271,14 +233,49 @@ const activeReel = computed<ReelVM | null>(() => {
 const reelsOpen = ref(false)
 const feedReels = shallowRef<ReelVM[]>([])
 const feedStartId = ref('')
-const openReels = () => {
-  feedReels.value = current.value.reels.filter(v => v.ok)
-  feedStartId.value = activeReel.value?.id || ''
-  watchPanel.value?.querySelector('video')?.pause()
-  reelsOpen.value = true
+const route = useRoute()
+const router = useRouter()
+// The reel query param drives the overlay in BOTH directions: adding it
+// opens the feed at that reel, removing it closes. Clicking a card pushes a
+// history entry; closing goes back only for entries we pushed, otherwise it
+// rewrites the current URL keeping every other param.
+const feedPushed = ref(false)
+const openFeed = (startId: string) => {
+  if (!current.value.reels.some(v => v.ok)) return
+  if (route.query.reel === startId) { reelsOpen.value = true; return }
+  feedPushed.value = true
+  router.push({ query: { ...route.query, reel: startId } })
 }
+const openReels = () => openFeed(activeReel.value?.id || '')
+const closeFeed = () => {
+  if (feedPushed.value) {
+    feedPushed.value = false
+    router.back()
+  } else {
+    const query = { ...route.query }
+    delete query.reel
+    router.replace({ query })
+    reelsOpen.value = false
+  }
+}
+// Covers deep links (fires once the client-side manifest lands), browser
+// Back (param removed: close), and browser Forward (param restored: reopen).
+watch([() => route.query.reel, events], async ([id]) => {
+  if (typeof id !== 'string' || !id) { reelsOpen.value = false; return }
+  if (!events.value.length) return
+  const ev = events.value.find(e => e.reels.some(r => r.id === id))
+  const reel = ev?.reels.find(r => r.id === id)
+  if (!ev || !reel?.ok) return
+  if (ev.id !== current.value.id) {
+    selEvent.value = ev.id
+    await nextTick()
+  }
+  personId.value = reel.personId
+  feedReels.value = ev.reels.filter(x => x.ok)
+  feedStartId.value = id
+  reelsOpen.value = true
+}, { immediate: true })
 const watchPanel = ref<HTMLElement | null>(null)
-const watchHeading = ref<HTMLElement | null>(null)
 const peopleDirectory = ref<HTMLElement | null>(null)
 const choosePerson = async (id: string) => {
   personId.value = id
@@ -290,14 +287,10 @@ const choosePerson = async (id: string) => {
     watchPanel.value?.scrollIntoView({ block: 'start' })
   }
 }
-const watchReel = async (v: ReelVM) => {
+const watchReel = (v: ReelVM) => {
   if (!v.ok) return
   activeId.value = v.id
-  await nextTick()
-  watchHeading.value?.focus({ preventScroll: true })
-  if (import.meta.client && window.matchMedia('(max-width: 1080px)').matches) {
-    watchPanel.value?.scrollIntoView({ block: 'start' })
-  }
+  openFeed(v.id)
 }
 // Switching events clears the explicit pick; the computed fallback selects
 // the new event's first person on its own.
@@ -310,27 +303,6 @@ const reelCount = (n: number) => `${n} ${n === 1 ? t('vídeo') : t('vídeos')}`
 const appBase = useRuntimeConfig().app.baseURL.replace(/\/?$/, '/')
 const thumbFor = (v?: Pick<ReelVM, 'id'>) => v ? `${appBase}reels/thumbs/${encodeURIComponent(v.id)}.webp` : ''
 const hideThumb = (e: Event) => { (e.target as HTMLImageElement | null)?.remove() }
-
-// Copy the Instagram caption with one tap; transient "copied" feedback.
-const copiedId = ref('')
-let copiedTimer: ReturnType<typeof setTimeout> | undefined
-const copyCaption = async (id: string, caption: string) => {
-  try {
-    await navigator.clipboard.writeText(caption)
-  } catch {
-    const ta = document.createElement('textarea')
-    ta.value = caption
-    ta.style.position = 'fixed'
-    ta.style.opacity = '0'
-    document.body.appendChild(ta)
-    ta.select()
-    document.execCommand('copy')
-    ta.remove()
-  }
-  copiedId.value = id
-  clearTimeout(copiedTimer)
-  copiedTimer = setTimeout(() => { copiedId.value = '' }, 2500)
-}
 
 // Alternate cuts may have separate copy. Never reuse the active post caption
 // or headline for an alternate cut unless the manifest supplies it explicitly.
@@ -347,7 +319,6 @@ const downloadUrl = (v: ReelVM) => isAlternate(v) ? activeUrl(v) : v.download
 const showSpeaker = (v: ReelVM) => selVer(v)?.speaker || v.speaker
 const showTitle = (v: ReelVM) => selVer(v)?.title || (isAlternate(v) ? '' : v.title)
 const showCaption = (v: ReelVM) => selVer(v)?.caption || (isAlternate(v) ? '' : v.caption)
-const captionKey = (v: ReelVM) => `${versionKey(v)}:${currentVer(v)}`
 const setVersion = (v: ReelVM, key: string) => { verSel.value[versionKey(v)] = key }
 const saveUrl = (v: ReelVM) => chamberDownloadUrl(current.value.id, v.id, v.ok && v.canonicalSave, isAlternate(v) || activeUrl(v) !== v.url)
 const reelsApi = { saveUrl, currentVer, isAlternate, activeUrl, downloadUrl, showSpeaker, showTitle, showCaption, activeFile: (v: ReelVM) => activeFile(v), setVersion, poster: thumbFor }
@@ -401,21 +372,8 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 
 /* Right column: the inline player. */
 .watch { scroll-margin-top: 6rem; min-width: 0 }
-.watch-panel { border: 1px solid rgba(253, 170, 89, .55); border-radius: var(--r); background: linear-gradient(160deg, rgba(13, 16, 32, .94), rgba(4, 6, 14, .9)); box-shadow: 0 0 0 1px rgba(253, 170, 89, .12), 0 30px 80px rgba(0, 0, 0, .7), 0 0 42px rgba(253, 170, 89, .08); padding: clamp(1rem, 2.6vw, 1.6rem); margin-bottom: clamp(1.4rem, 3vw, 2rem) }
-.watch-panel :deep(.vp) { max-width: none }
-.watch-panel :deep(.vp.portrait .vp-video) { height: min(60vh, 38rem) }
-.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem }
-.panel-id { display: flex; flex-direction: column; gap: .3rem; min-width: 0 }
-.panel-now { color: var(--acc-t); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase }
-.panel-speaker { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.05; color: #fff8ee; outline: none }
-.panel-title { font-size: .95rem; color: #eee8df }
-.panel-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; flex-wrap: wrap }
-.panel-filename { color: #eee8df; overflow-wrap: anywhere; min-width: 0 }
-.panel-caption { margin-top: 1.2rem; border: 1px solid rgba(253, 170, 89, .45); border-left: 3px solid #FDAA59; border-radius: calc(var(--r) / 2); background: rgba(6, 8, 18, .78); padding: 1.1rem 1.2rem }
 .caption-text { margin: 0 0 1rem; color: #fdf6ec; font-size: .95rem; line-height: 1.55; white-space: pre-line; max-height: 16rem; overflow-y: auto }
 .caption-copy { display: inline-flex; align-items: center; gap: .5rem; padding: 10px 18px; color: #ffd9a8; border-color: rgba(253, 170, 89, .55); min-height: 0 }
-.panel-ig { color: #ffd9a8; border-color: rgba(253, 170, 89, .55); padding: 10px 18px; min-height: 0 }
-.panel-ig:hover, .caption-copy:hover { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 
 /* Clip cards: real frame on top, text on its own solid band below. */
 .clips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem }
@@ -442,13 +400,9 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 
 /* Keyboard focus */
 .clip-hit:focus-visible { outline: 2px solid #FDAA59; outline-offset: 2px }
-.ev-btn:focus-visible, .ver-btn:focus-visible, .caption-copy:focus-visible, .panel-ig:focus-visible { outline: 2px solid #FDAA59; outline-offset: 2px }
+.ev-btn:focus-visible { outline: 2px solid #FDAA59; outline-offset: 2px }
 
 /* A/B version switch */
-.ver-switch { display: flex; gap: .5rem; margin-bottom: .9rem; flex-wrap: wrap }
-.ver-btn { padding: 8px 16px; border-radius: 99px; border: 1px solid rgba(253, 170, 89, .5); background: rgba(6, 8, 18, .6); color: #eee8df; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: all .25s }
-.ver-btn:hover { border-color: #FDAA59; color: #ffd9a8 }
-.ver-btn.on { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
 
 @media (max-width: 1080px) {
   .split { grid-template-columns: 1fr }
@@ -457,7 +411,6 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
   .dir-select-label { display: grid; gap: .45rem; color: #ffd9a8; font-size: .77rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.2rem }
   .dir-select { width: 100%; padding: .8rem .95rem; border-radius: .75rem; border: 1px solid rgba(253, 170, 89, .55); background: #0d1020; color: #fff8ee; font: inherit; text-transform: none; letter-spacing: normal }
   .clips { grid-template-columns: repeat(2, 1fr); gap: .75rem }
-  .watch-panel { overscroll-behavior: contain }
 }
 @media (max-width: 720px) {
   .clips { grid-template-columns: repeat(2, 1fr) }
@@ -466,4 +419,5 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
   .watch { padding-bottom: var(--dock-h, 0px) }
 }
 .reels-open { align-self:flex-start; margin:0 0 .8rem }
+.clips-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap }
 </style>
