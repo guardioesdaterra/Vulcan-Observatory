@@ -1,5 +1,5 @@
 <template>
-  <section class="session-gallery-panel" aria-label="Galeria de vídeos da sessão de 10 de dezembro">
+  <section class="session-gallery-panel" :class="{ 'preview-open': opened }" aria-label="Galeria de vídeos da sessão de 10 de dezembro">
     <p v-if="status === 'pending' || status === 'idle'" role="status">Carregando os vídeos públicos…</p>
     <p v-else-if="!clips.length" role="status">Não foi possível carregar a sessão. <button type="button" @click="emit('retry')">Tentar de novo</button></p>
     <template v-else>
@@ -16,15 +16,17 @@
         </div>
       </div>
       <p v-if="!entities.length" class="none">Nenhum corte público nesta categoria.</p>
+      <div class="gallery-split">
+      <div class="gallery-list">
       <section v-for="group in entities" :key="group.name" class="folder">
         <header class="folder-head"><div><p class="mono eyebrow">{{ category }} · {{ group.clips.length }} {{ group.clips.length === 1 ? 'vídeo' : 'vídeos' }}</p><h2 class="display">{{ group.name }}</h2></div><button type="button" :disabled="!zipOrigin || !!job || !group.clips.every(c => c.canonicalSave)" @click="download(group.clips, group.name)">↓ ZIP da entidade</button></header>
         <details v-for="(person, i) in group.people" :key="person.name" :open="i === 0">
-          <summary><span>{{ person.name }}</span><small>{{ person.clips.length }} {{ person.clips.length === 1 ? 'vídeo' : 'vídeos' }}</small></summary>
+          <summary><img v-if="person.clips[0] && !missingFrames.has(person.clips[0].id)" class="profile-frame" :src="poster(person.clips[0])" alt="" loading="lazy" decoding="async" @error="missingFrames.add(person.clips[0].id)" /><span>{{ person.name }}</span><small>{{ person.clips.length }} {{ person.clips.length === 1 ? 'vídeo' : 'vídeos' }}</small></summary>
           <div class="person-tools tools"><button type="button" :aria-pressed="person.clips.every(c => selected.has(c.id))" @click="togglePerson(person.clips)">{{ person.clips.every(c => selected.has(c.id)) ? 'Limpar seleção da pasta' : 'Selecionar pasta' }}</button><button type="button" :disabled="!zipOrigin || !!job || !person.clips.every(c => c.canonicalSave)" @click="download(person.clips, person.name)">↓ ZIP da pasta</button></div>
           <ul class="clip-grid">
             <li v-for="clip in person.clips" :key="clip.id" class="clip" :class="{ picked: selected.has(clip.id) }" @pointerenter="paint($event, clip.id)">
               <label class="select-tile"><input type="checkbox" :checked="selected.has(clip.id)" :aria-label="`Selecionar: ${clip.title}`" @change="toggle(clip.id)" /><span>{{ selected.has(clip.id) ? 'Selecionado' : 'Selecionar' }}</span></label>
-              <button type="button" class="watch" :aria-label="`Assistir: ${clip.title}`" @click="openClip(clip)">
+              <button type="button" class="watch" :aria-label="`Assistir: ${clip.title}`" :aria-current="opened?.id === clip.id ? 'true' : undefined" @click="openClip(clip, $event)">
                 <span class="watch-frame" aria-hidden="true"><img v-if="!missingFrames.has(clip.id)" :src="poster(clip)" alt="" loading="lazy" decoding="async" @error="missingFrames.add(clip.id)" /><span class="watch-play">▶</span></span>
                 <span class="display">{{ clip.title }}</span>
               </button><small v-if="clip.note">{{ clip.note }}</small><small v-if="!clip.canonicalSave">Download indisponível para este corte.</small>
@@ -32,10 +34,25 @@
           </ul>
         </details>
       </section>
+      </div>
+      <section ref="preview" class="reader" aria-label="Prévia do vídeo">
+        <template v-if="opened">
+          <header>
+            <div><p class="mono eyebrow">{{ opened.entity }} · {{ opened.person }}</p><h2 ref="previewHeading" tabindex="-1" class="display">{{ opened.title }}</h2></div>
+            <button type="button" aria-label="Voltar à lista de vídeos" @click="closeClip(true)">↑ Voltar à lista</button>
+          </header>
+          <VideoPlayer :key="opened.id + ':' + opened.url" :src="opened.url" :poster="missingFrames.has(opened.id) ? undefined : poster(opened)" :label="opened.title" />
+          <div class="reader-actions">
+            <button v-if="!mp4Href" type="button" :disabled="mp4Busy || !opened.canonicalSave" @click="downloadMp4(opened)">{{ mp4Busy ? 'Preparando MP4…' : '↓ Baixar MP4' }}</button>
+            <a v-else :href="mp4Href" :download="mp4Name">↓ Salvar MP4</a>
+            <button type="button" :disabled="!zipOrigin || !!job || !opened.canonicalSave" @click="download([opened], opened.title)">↓ Baixar em ZIP</button>
+          </div>
+          <p v-if="mp4Message" class="reader-note" role="status">{{ mp4Message }}</p>
+        </template>
+        <p v-else class="reader-empty">Escolha um vídeo na lista para ver a prévia.</p>
+      </section>
+      </div>
     </template>
-    <dialog ref="dialog" class="reader" @pointerdown="readerDown" @click="readerClick" @close="closeClip">
-      <template v-if="opened"><header><div><p class="mono eyebrow">{{ opened.person }}</p><h2 class="display">{{ opened.title }}</h2></div><button type="button" autofocus aria-label="Fechar vídeo" @click="dialog?.close()">✕</button></header><VideoPlayer :key="opened.id" :src="opened.url" :label="opened.title" /><div class="reader-actions"><button v-if="!mp4Href" type="button" :disabled="mp4Busy || !opened.canonicalSave" @click="downloadMp4(opened)">{{ mp4Busy ? 'Preparando MP4…' : '↓ Baixar MP4' }}</button><a v-else :href="mp4Href" :download="mp4Name">↓ Salvar MP4</a><button type="button" :disabled="!zipOrigin || !!job || !opened.canonicalSave" @click="download([opened], opened.title); dialog?.close()">↓ Baixar em ZIP</button></div><p v-if="mp4Message" class="reader-note" role="status">{{ mp4Message }}</p></template>
-    </dialog>
   </section>
 </template>
 
@@ -62,28 +79,33 @@ const entities = computed(() => {
   const visible = category.value === allTab ? clips.value : clips.value.filter(c => c.category === category.value)
   return groupBy(visible, 'entity').map(group => ({ ...group, people: groupBy(group.clips, 'person') }))
 })
-const choose = (tab: GalleryTab) => { category.value = tab; if (!job.value) error.value = '' }
+const choose = (tab: GalleryTab) => { if (tab !== category.value) closeClip(); category.value = tab; if (!job.value) error.value = '' }
 const selected = ref(new Set<string>())
 const add = (id: string) => { if (!selected.value.has(id)) selected.value = new Set([...selected.value, id]) }
 const toggle = (id: string) => { const ids = new Set(selected.value); if (ids.has(id)) ids.delete(id); else ids.add(id); selected.value = ids }
 const paint = (ev: PointerEvent, id: string) => { if (ev.shiftKey && ev.pointerType === 'mouse') add(id) }
 const togglePerson = (group: Clip[]) => { const ids = new Set(selected.value); const clear = group.every(c => ids.has(c.id)); for (const c of group) { if (clear) ids.delete(c.id); else ids.add(c.id) }; selected.value = ids }
-const dialog = ref<HTMLDialogElement | null>(null)
+const preview = ref<HTMLElement | null>(null)
+const previewHeading = ref<HTMLElement | null>(null)
 const opened = ref<Clip | null>(null)
-let readerPointerOutside = false
-function outsideReader(event: MouseEvent) {
-  const reader = dialog.value
-  if (!reader || event.target !== reader) return false
-  const bounds = reader.getBoundingClientRect()
-  return event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom
+let clipOpener: HTMLElement | null = null
+watch(clips, value => {
+  if (!opened.value) return
+  const updated = value.find(clip => clip.id === opened.value?.id)
+  if (!updated) closeClip()
+  else {
+    if (updated.url !== opened.value.url || updated.canonicalSave !== opened.value.canonicalSave) clearMp4()
+    opened.value = updated
+  }
+})
+async function openClip(clip: Clip, event: MouseEvent) {
+  clipOpener = event.currentTarget as HTMLElement
+  if (opened.value?.id !== clip.id) { clearMp4(); opened.value = clip }
+  await nextTick()
+  previewHeading.value?.focus({ preventScroll: true })
+  const bounds = preview.value?.getBoundingClientRect()
+  if (bounds && (bounds.top < 80 || bounds.top > window.innerHeight - 160)) preview.value?.scrollIntoView({ block: 'start' })
 }
-function readerDown(event: PointerEvent) { readerPointerOutside = outsideReader(event) }
-function readerClick(event: MouseEvent) {
-  const outside = readerPointerOutside && outsideReader(event)
-  readerPointerOutside = false
-  if (outside) dialog.value?.close()
-}
-async function openClip(clip: Clip) { readerPointerOutside = false; clearMp4(); opened.value = clip; await nextTick(); dialog.value?.showModal() }
 const job = ref<{ controller: AbortController; done: number; total: number } | null>(null)
 const error = ref('')
 const lastZip = ref<{ url: string; name: string } | null>(null)
@@ -108,7 +130,17 @@ const mp4Message = ref('')
 const mp4Href = ref('')
 const mp4Name = ref('')
 let mp4Job: AbortController | undefined
-function closeClip() { opened.value = null; clearMp4() }
+function closeClip(returnFocus = false) {
+  const opener = clipOpener
+  clipOpener = null
+  opened.value = null
+  clearMp4()
+  if (returnFocus) nextTick(() => {
+    if (!opener?.isConnected) return
+    opener.focus({ preventScroll: true })
+    opener.scrollIntoView({ block: 'center' })
+  })
+}
 function clearMp4() {
   mp4Job?.abort()
   mp4Job = undefined
@@ -163,8 +195,11 @@ button:hover:not(:disabled) { border-color:#d6742b }
 .folder-head h2,.reader h2 { margin:0; font-size:clamp(1.7rem,4vw,3.4rem); line-height:1; overflow-wrap:anywhere }
 .eyebrow { font-size:.68rem; letter-spacing:.09em; margin:0 0 .35rem; text-transform:uppercase; opacity:.72 }
 details { margin-top:.8rem; border:1px solid var(--hair); border-radius:.58rem }
-summary { cursor:pointer; padding:.65rem .8rem; font-weight:650; overflow-wrap:anywhere }
-summary small { opacity:.72; margin-left:.55rem; font-size:.72rem; font-weight:400 }
+summary { cursor:pointer; display:flex; flex-wrap:wrap; align-items:center; gap:.35rem; padding:.65rem .8rem; font-weight:650; overflow-wrap:anywhere }
+summary::-webkit-details-marker { display:none }
+summary::before { content:''; width:0; height:0; border-block:.32rem solid transparent; border-inline-start:.45rem solid currentColor; flex:none }
+details[open] > summary::before { transform:rotate(90deg) }
+summary small { opacity:.72; font-size:.72rem; font-weight:400 }
 .person-tools { padding:0 .65rem; font-size:.8rem }
 .clip-grid { list-style:none; margin:0; padding:.65rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,13.1rem),1fr)); gap:.55rem }
 .clip { padding:.58rem; border:1px solid var(--hair); border-radius:.6rem; min-width:0; background:linear-gradient(145deg,#fdaa5923,#fdaa590a 70%); min-height:6.4rem }
@@ -178,13 +213,41 @@ summary small { opacity:.72; margin-left:.55rem; font-size:.72rem; font-weight:4
 .watch:focus-visible { outline:2px solid var(--acc-t); outline-offset:2px }
 .watch .display { font-size:clamp(1.13rem,2vw,1.4rem) }
 .clip small { display:block; opacity:.72; margin:.18rem .12rem }
-.reader { background:var(--paper,#fcf7ea); color:var(--ink,#25100c); width:min(43rem,94vw); border:1px solid var(--hair); border-radius:.8rem; padding:.85rem; max-height:90dvh; overflow:auto }
-.reader::backdrop { background:#100915d9 }
+.gallery-split { display:grid; grid-template-columns:minmax(16rem,.92fr) minmax(0,1.08fr); align-items:start; gap:clamp(.85rem,2vw,1.5rem) }
+.gallery-list,.reader { min-width:0 }
+.profile-frame { width:2rem; aspect-ratio:4 / 5; object-fit:cover; object-position:50% 30%; display:block; flex:none; border-radius:.28rem }
+.reader { position:sticky; top:5.25rem; scroll-margin-top:5.25rem; background:var(--paper,#fcf7ea); color:var(--ink,#25100c); border:1px solid var(--hair); border-radius:.8rem; padding:.85rem }
+.reader h2 { font-size:clamp(1.5rem,3vw,2.55rem) }
+.reader header button { min-height:44px }
+.reader-empty { margin:0 }
+.watch[aria-current=true] { outline:2px solid var(--acc-t); outline-offset:2px }
+@media (max-width:820px) {
+  .gallery-split { grid-template-columns:minmax(0,1fr) }
+  .reader { position:static; grid-row:1 }
+  .reader :deep(.vp:not(:fullscreen) .vp-video) { min-height:min(17rem,38dvh); max-height:42dvh }
+  :global(.app:has(.session-gallery-panel.preview-open) > .vdock), :global(.app:has(.session-gallery-panel.preview-open) > .dock) { display:none }
+  .select-tile { min-height:44px }
+}
 .reader header { margin-bottom:.75rem }
 .reader-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.75rem }
 .reader-actions a { color:inherit; font:inherit; background:var(--paper,transparent); border:1px solid var(--hair); border-radius:.6rem; padding:.52rem .72rem; text-decoration:none }
 .reader-note { margin:.5rem 0 0; font-size:.84rem }
-.reader :deep(video) { max-height:59dvh }
+.reader :deep(video) { max-height:50dvh }
+/* Only the actual controls receive input; the gradient must not catch taps
+   intended for the center of the video or the primary play button. */
+.reader :deep(.vp-ui) { pointer-events:none }
+.reader :deep(.vp-ui:not(.off) :is(.vp-bar,.vp-btn,.vp-vol)) { pointer-events:auto }
+@media (max-width:420px) {
+  .reader :deep(.vp-ui) { padding-inline:6px }
+  .reader :deep(.vp-controls) { gap:2px }
+  .reader :deep(.vp-btn) { flex:0 0 44px; width:44px; height:44px; padding:0 }
+  .reader :deep(.vp-time) { font-size:clamp(.5rem,4vw,.72rem); white-space:nowrap; letter-spacing:0 }
+}
+
+/* The persistent footer still has a contribution link. Restore the floating
+   shortcut as soon as the preview closes. */
+:global(.app:has(.session-gallery-panel.preview-open) .fab) { display:none }
+
 .reader :deep(.vp:fullscreen) { max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: #000 }
 .reader :deep(.vp.vp:fullscreen > .vp-video) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; aspect-ratio: auto; object-fit: contain; object-position: center; background: #000 }
 .reader :deep(.vp:fullscreen > .vp-ui) { padding-right: max(12px, env(safe-area-inset-right)); padding-bottom: max(8px, env(safe-area-inset-bottom)); padding-left: max(12px, env(safe-area-inset-left)) }
@@ -192,5 +255,5 @@ summary small { opacity:.72; margin-left:.55rem; font-size:.72rem; font-weight:4
 .hover-help kbd { display:inline-block; border:1px solid var(--hair); border-radius:.22rem; padding:0 .24rem; background:#fdaa5920; font-size:.74rem }
 @media (max-width:650px) and (pointer:coarse) { .selection .hover-help { display:none } .selection .touch-help { display:block } }
 @media (max-width:530px) { .clip-grid { grid-template-columns:1fr } .selection button,.folder-head button { font-size:.79rem } .folder-head { align-items:flex-end } }
-@media (max-width:420px) { .watch { grid-template-columns:minmax(0,1fr); align-items:start; gap:.48rem } .watch-frame { aspect-ratio:3 / 2 } }
+@media (max-width:420px) { .watch { grid-template-columns:3.6rem minmax(0,1fr); gap:.48rem } }
 </style>
