@@ -1,9 +1,8 @@
 <template>
   <main class="videos-index">
     <VideosUniverse />
-    <PageHead :kicker="kicker" :title="t('Vídeos')" :lede="t('Escolha um evento e uma pessoa para encontrar os vídeos. Abra um corte para assistir ou copiar o texto da publicação.')" />
+    <PageHead :kicker="kicker" :title="t('Vídeos')" :lede="locale === 'en' ? 'Choose an event to watch, download available files and see the details on this page.' : 'Escolha um evento para assistir, baixar os arquivos disponíveis e abrir as informações na mesma tela.'" />
 
-    <p class="session-gallery-link"><NuxtLink to="/videos/10.12/">Galeria de 10/12 · seleção e downloads ↗</NuxtLink></p>
     <p v-if="events.length" class="step-label mono">01 · {{ t('Eventos') }}</p>
     <nav class="ev-switch" :aria-label="locale === 'en' ? 'Events and documentaries' : 'Eventos e documentários'">
       <button
@@ -13,17 +12,71 @@
         class="ev-btn"
         :class="{ on: selEvent === ev.id }"
         :aria-pressed="selEvent === ev.id"
-        @click="selEvent = ev.id"
+        @click="chooseEvent(ev.id)"
       >
         <span class="ev-label">{{ ev.label }}</span>
         <span class="ev-meta mono">{{ [fmtDate(ev.date), reelCount(ev.reels.length)].filter(Boolean).join(' · ') }}</span>
       </button>
-      <NuxtLink class="ev-btn ev-documentary" to="/biblioteca/documentarios/prata-ativa/">
+      <button
+        type="button"
+        class="ev-btn ev-documentary"
+        :class="{ on: isPrata }"
+        :aria-pressed="isPrata"
+        @click="chooseEvent(PRATA_ID)"
+      >
         <span class="ev-label">Prata Ativa</span>
         <span class="ev-meta mono">{{ locale === 'en' ? 'Documentary · 2024' : 'Documentário · 2024' }}</span>
-      </NuxtLink>
+      </button>
     </nav>
 
+    <section v-if="!isPrata && current.id" class="event-panel" :aria-labelledby="'event-title-' + current.id">
+      <div>
+        <p class="step-label mono">02 · {{ locale === 'en' ? 'Watch, download and sources' : 'Assistir, baixar e fontes' }}</p>
+        <h2 :id="'event-title-' + current.id" class="event-heading">{{ current.label }}</h2>
+        <p v-if="current.description" class="event-description">{{ current.description }}</p>
+        <p class="event-meta mono">{{ [fmtDate(current.date), reelCount(current.reels.length)].filter(Boolean).join(' · ') }}</p>
+      </div>
+      <div class="event-actions">
+        <button v-if="isChamber" type="button" class="btn line" :disabled="!current.reels.some(v => v.ok)" @click="openCurrentReels">
+          {{ locale === 'en' ? 'Play all · Reels mode' : 'Assistir tudo · Modo reels' }}
+        </button>
+        <NuxtLink v-if="isChamber" class="btn line" to="/videos/10.12/">{{ locale === 'en' ? 'Open the dedicated session page' : 'Abrir a página dedicada da sessão' }}</NuxtLink>
+        <NuxtLink v-if="isAlmg" class="btn line" to="/videos/almg/">{{ locale === 'en' ? 'Open downloads and sources' : 'Abrir downloads e fontes' }}</NuxtLink>
+        <a v-if="isAlmg" class="btn line" href="https://www.youtube.com/watch?v=Ae3-z0W7oKM" target="_blank" rel="noopener noreferrer">{{ locale === 'en' ? 'Watch the official recording' : 'Assistir à gravação oficial' }}</a>
+        <a v-if="isAlmg" class="btn line" href="https://www.almg.gov.br/participe/painel/19493" target="_blank" rel="noopener noreferrer">{{ locale === 'en' ? 'Open the official agenda' : 'Abrir a pauta oficial' }}</a>
+      </div>
+      <p v-if="isAlmg" class="availability-note" role="status">{{ locale === 'en' ? 'The 27 MP4 cuts are temporarily unavailable. Watch and download actions stay off until the files pass a new verification.' : 'Os 27 cortes em MP4 estão temporariamente indisponíveis. As ações de assistir e baixar ficam desligadas até uma nova verificação dos arquivos.' }}</p>
+    </section>
+
+    <SessionGallery v-if="isChamber" initial-all :manifest="data" :status="status" @retry="refresh()" />
+
+    <section v-else-if="isAlmg" class="unavailable-list" aria-labelledby="almg-inline-title">
+      <h2 id="almg-inline-title" class="event-heading">{{ locale === 'en' ? 'Identified cuts' : 'Cortes identificados' }}</h2>
+      <ol>
+        <li v-for="(v, i) in current.reels" :key="v.id">
+          <span class="cut-index mono">{{ String(i + 1).padStart(2, '0') }}</span>
+          <span class="cut-main"><strong>{{ v.title || v.speaker }}</strong><small>{{ v.speaker }}</small></span>
+          <span class="badge warn">{{ locale === 'en' ? 'File unavailable' : 'Arquivo indisponível' }}</span>
+        </li>
+      </ol>
+    </section>
+
+    <section v-else-if="isPrata" class="event-panel prata-panel" aria-labelledby="prata-panel-title">
+      <div>
+        <p class="step-label mono">02 · {{ locale === 'en' ? 'Documentary' : 'Documentário' }}</p>
+        <h2 id="prata-panel-title" class="event-heading">{{ prataDoc.title }}</h2>
+        <p class="event-description">{{ locale === 'en' ? 'Water, radioactivity and disputes over territory on the alkaline plateau.' : 'Água, radioatividade e as disputas pelo território no Planalto Alcalino.' }}</p>
+      </div>
+      <div class="event-actions">
+        <a class="btn line" :href="prataDoc.source" target="_blank" rel="noopener noreferrer">{{ locale === 'en' ? 'Watch the official film' : 'Assistir ao filme oficial' }}</a>
+        <NuxtLink class="btn line" to="/biblioteca/documentarios/prata-ativa/">{{ locale === 'en' ? 'Open the public record' : 'Abrir a ficha pública' }}</NuxtLink>
+        <NuxtLink class="btn line" :to="prataDoc.statements">{{ locale === 'en' ? 'Statements with timestamps' : 'Falas com minuto e fonte' }}</NuxtLink>
+        <NuxtLink class="btn line" to="/videos/prata-ativa/">{{ locale === 'en' ? 'Downloads and availability' : 'Downloads e disponibilidade' }}</NuxtLink>
+      </div>
+      <p class="availability-note" role="status">{{ locale === 'en' ? 'Cuts and downloadable files are not published yet.' : 'Os cortes e arquivos para download ainda não estão publicados.' }}</p>
+    </section>
+
+    <template v-if="showPeopleDirectory">
     <div v-if="people.length" class="split">
       <aside ref="peopleDirectory" class="dir" aria-labelledby="reel-people-title">
         <p v-if="current.description" class="event-description">{{ current.description }}</p>
@@ -89,12 +142,14 @@
       </section>
     </div>
     <p v-else class="mono muted stage-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta grade automaticamente.') }}</p>
-    <ReelsFeed v-if="reelsOpen && feedReels.length" :reels="feedReels" :start-id="feedStartId" :event-label="current.label" :event-date="fmtDate(current.date) || current.date" :api="reelsApi" @close="closeFeed" />
+    </template>
+    <ReelsFeed v-if="reelsOpen && feedReels.length" :key="feedStartId" :reels="feedReels" :start-id="feedStartId" :event-label="current.label" :event-date="fmtDate(current.date) || current.date" :api="reelsApi" @close="closeFeed" />
   </main>
 </template>
 
 <script setup lang="ts">
 import { chamberDownloadUrl, chamberSaveSource } from '~/utils/reelDownload.mjs'
+import { PRATA_DOCUMENTARY } from '~/content/prata-documentary'
 // The grid reads the public reels manifest served by the Worker (written as the
 // editors finalize each cut). No local manifest: new videos appear on their own.
 // Reels are grouped per event; today's manifest carries a single session, and a
@@ -118,9 +173,13 @@ type ReelVM = {
 type EventVM = { id: string; label: string; description: string; date: string; reels: ReelVM[] }
 
 const { t, locale } = useLocale()
+const prataDoc = PRATA_DOCUMENTARY
+const PRATA_ID = 'prata-ativa'
+const CHAMBER_ID = 'camara-2026-12-10'
+const ALMG_ID = 'almg-2025-11-18'
 const MANIFEST_URL = 'https://vulcan-preview.earthguardians-host.workers.dev/api/reels/manifest'
 const VIDEOS_BASE = 'https://vulcan-preview.earthguardians-host.workers.dev/videos/reels/'
-const { data, refresh } = await useFetch<Manifest>(MANIFEST_URL, { server: false, default: () => ({ reels: [] }), getCachedData: () => undefined })
+const { data, status, refresh } = await useFetch<Manifest>(MANIFEST_URL, { server: false, default: () => ({ reels: [] }), getCachedData: () => undefined })
 
 // New reels land on their own: refetch every 60s and when the tab regains focus.
 onMounted(() => {
@@ -148,7 +207,9 @@ const mapReel = (r: Reel, i: number, eventId: string): ReelVM => {
   const speaker = r.speaker?.trim() || r.name?.trim() || t('Sem identificação')
   const personName = r.speaker_name?.trim() || (eventId === 'camara-2026-12-10' ? (camaraAliases[speaker] || speaker) : speaker)
   const url = r.url || r.src || r.mp4 || (r.file ? mediaUrl(r.file, r.v) : '')
-  const ok = !!url && (r.status === undefined || ['ok', 'ready', 'final', 'done', 'published', 'live'].includes(String(r.status).toLowerCase()))
+  // ALMG metadata remains visible while its pinned MP4 objects fail verification.
+  // Media actions return only after a reviewed pin update, not from manifest membership.
+  const ok = eventId !== ALMG_ID && !!url && (r.status === undefined || ['ok', 'ready', 'final', 'done', 'published', 'live'].includes(String(r.status).toLowerCase()))
   return {
     id: r.id || `reel-${i}`,
     speaker,
@@ -210,8 +271,12 @@ const events = computed<EventVM[]>(() => {
   })
 })
 const selEvent = ref('')
-watch(events, (list) => { if (list.length && !list.some((e) => e.id === selEvent.value)) selEvent.value = list[0].id }, { immediate: true })
+watch(events, (list) => { if (selEvent.value !== PRATA_ID && list.length && !list.some((e) => e.id === selEvent.value)) selEvent.value = list[0].id }, { immediate: true })
 const current = computed<EventVM>(() => events.value.find((e) => e.id === selEvent.value) || events.value[0] || { id: '', label: '', description: '', date: '', reels: [] })
+const isPrata = computed(() => selEvent.value === PRATA_ID)
+const isChamber = computed(() => !isPrata.value && current.value.id === CHAMBER_ID)
+const isAlmg = computed(() => !isPrata.value && current.value.id === ALMG_ID)
+const showPeopleDirectory = computed(() => !isPrata.value && !isChamber.value && !isAlmg.value)
 
 type PersonGroup = { id: string; name: string; reels: ReelVM[] }
 const people = computed(() => {
@@ -239,8 +304,19 @@ const activeReel = computed<ReelVM | null>(() => {
 const reelsOpen = ref(false)
 const feedReels = shallowRef<ReelVM[]>([])
 const feedStartId = ref('')
-const route = useRoute()
 const router = useRouter()
+const route = router.currentRoute
+const ignoredReel = ref<string>()
+const chooseEvent = (id: string) => {
+  selEvent.value = id
+  const reel = route.value.query.reel
+  if (reel === undefined) return
+  ignoredReel.value = typeof reel === 'string' ? reel : undefined
+  feedPushed.value = false
+  const query = { ...route.value.query }
+  delete query.reel
+  void router.replace({ query })
+}
 // The reel query param drives the overlay in BOTH directions: adding it
 // opens the feed at that reel, removing it closes. Clicking a card pushes a
 // history entry; closing goes back only for entries we pushed, otherwise it
@@ -248,17 +324,23 @@ const router = useRouter()
 const feedPushed = ref(false)
 const openFeed = (startId: string) => {
   if (!current.value.reels.some(v => v.ok)) return
-  if (route.query.reel === startId) { reelsOpen.value = true; return }
+  if (route.value.query.reel === startId) {
+    feedReels.value = current.value.reels.filter(v => v.ok)
+    feedStartId.value = startId
+    reelsOpen.value = true
+    return
+  }
   feedPushed.value = true
-  router.push({ query: { ...route.query, reel: startId } })
+  router.push({ query: { ...route.value.query, reel: startId } })
 }
 const openReels = () => openFeed(activeReel.value?.id || '')
+const openCurrentReels = () => openFeed(current.value.reels.find(v => v.ok)?.id || '')
 const closeFeed = () => {
   if (feedPushed.value) {
     feedPushed.value = false
     router.back()
   } else {
-    const query = { ...route.query }
+    const query = { ...route.value.query }
     delete query.reel
     router.replace({ query })
     reelsOpen.value = false
@@ -266,17 +348,17 @@ const closeFeed = () => {
 }
 // Covers deep links (fires once the client-side manifest lands), browser
 // Back (param removed: close), and browser Forward (param restored: reopen).
-watch([() => route.query.reel, events], async ([id]) => {
-  if (typeof id !== 'string' || !id) { reelsOpen.value = false; return }
+watch([() => route.value.query.reel, events], ([id]) => {
+  if (typeof id !== 'string' || !id) { ignoredReel.value = undefined; reelsOpen.value = false; return }
+  if (id === ignoredReel.value) return
+  ignoredReel.value = undefined
   if (!events.value.length) return
   const ev = events.value.find(e => e.reels.some(r => r.id === id))
   const reel = ev?.reels.find(r => r.id === id)
-  if (!ev || !reel?.ok) return
-  if (ev.id !== current.value.id) {
-    selEvent.value = ev.id
-    await nextTick()
-  }
+  if (!ev || !reel) { reelsOpen.value = false; return }
+  selEvent.value = ev.id
   personId.value = reel.personId
+  if (!reel.ok) { reelsOpen.value = false; return }
   feedReels.value = ev.reels.filter(x => x.ok)
   feedStartId.value = id
   reelsOpen.value = true
@@ -324,7 +406,7 @@ const watchReel = (v: ReelVM) => {
 }
 // Switching events clears the explicit pick; the computed fallback selects
 // the new event's first person on its own.
-watch(selEvent, () => { personId.value = ''; activeId.value = ''; peopleExpanded.value = false })
+watch(selEvent, () => { personId.value = ''; activeId.value = ''; peopleExpanded.value = false; reelsOpen.value = false }, { flush: 'sync' })
 const reelCount = (n: number) => `${n} ${n === 1 ? t('vídeo') : t('vídeos')}`
 
 // Real frames extracted from each published reel, served as static assets
@@ -382,6 +464,22 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 
 .step-label { color: #ffd9a8; font-size: .77rem; letter-spacing: .12em; margin: 0 0 .65rem }
 .event-description { color: #eee8df; max-width: 60ch; margin: 0 0 1.5rem }
+.event-panel { display:grid; gap:1rem; border:1px solid rgba(253,170,89,.34); border-radius:calc(var(--r) / 1.3); background:linear-gradient(160deg,rgba(13,16,32,.78),rgba(4,6,14,.68)); backdrop-filter:blur(14px) saturate(1.35); -webkit-backdrop-filter:blur(14px) saturate(1.35); padding:clamp(1rem,2.6vw,1.6rem); margin:0 0 1.25rem }
+.event-heading { margin:0; color:#fff4e2; font:400 clamp(1.8rem,4vw,3.4rem)/1 var(--serif); overflow-wrap:anywhere }
+.event-meta { margin:.65rem 0 0; color:#ffd9a8; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase }
+.event-actions { display:flex; flex-wrap:wrap; gap:.65rem }
+.event-actions .btn { min-height:44px; color:#fff4e2; border-color:rgba(253,170,89,.56); background:#120e0b; text-decoration:none }
+.event-actions .btn:hover { background:#ffc381; color:#211207; border-color:#ffc381 }
+.event-actions .btn[disabled] { opacity:.45; pointer-events:none }
+.availability-note { margin:0; max-width:72ch; border:1px solid rgba(253,170,89,.32); border-radius:.8rem; padding:.75rem .9rem; color:#ffe0b8; background:rgba(253,170,89,.09) }
+.prata-panel { margin-bottom:clamp(2rem,5vw,4rem) }
+.unavailable-list { margin:0 0 clamp(2rem,5vw,4rem) }
+.unavailable-list ol { list-style:none; margin:1rem 0 0; padding:0; display:grid; gap:.55rem }
+.unavailable-list li { display:grid; grid-template-columns:3rem minmax(0,1fr) auto; align-items:center; gap:.75rem; border:1px solid rgba(243,238,231,.18); border-radius:.75rem; background:rgba(13,16,32,.62); padding:.75rem .85rem }
+.cut-index { color:#ffd9a8; letter-spacing:.1em }
+.cut-main { display:grid; min-width:0 }
+.cut-main strong, .cut-main small { overflow-wrap:anywhere }
+.cut-main small { color:rgba(243,238,231,.68); margin-top:.18rem }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
 
 /* Half-page split: people and entities on the left, player on the right. */
@@ -455,6 +553,8 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 }
 @media (max-width:340px) { .dir-text { padding-inline:.32rem; } .dir-name { font-size:.84rem; } }
 @media (max-width: 720px) {
+  .unavailable-list li { grid-template-columns:2.2rem minmax(0,1fr); align-items:start }
+  .unavailable-list .badge { grid-column:2; width:max-content; max-width:100% }
   .clips { grid-template-columns: repeat(2, 1fr) }
   .clip-title { font-size: 1rem }
   .clip { scroll-margin-bottom: calc(var(--dock-h, 0px) + 1rem) }
