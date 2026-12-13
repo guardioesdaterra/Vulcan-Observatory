@@ -9,8 +9,9 @@
 
     <form class="hn-search" role="search" @submit.prevent="submitSearch">
       <label class="mono hn-k" for="hn-q">{{ t('Buscar no Observatório') }}</label>
+      <p id="hn-search-hint" class="hn-search-hint mut">{{ t('Tema, nascente, post…') }}</p>
       <div class="hn-srow">
-        <input id="hn-q" v-model="q" class="hn-q" type="search" autocomplete="off" :placeholder="t('Tema, nascente, post…')" />
+        <input id="hn-q" v-model="q" class="hn-q" type="search" autocomplete="off" aria-describedby="hn-search-hint" />
         <button class="btn hn-sgo" type="submit">{{ t('Buscar') }}</button>
       </div>
       <p class="mono mut hn-empty" role="status">{{ q.trim().length >= 2 ? resultCount : '' }}</p>
@@ -155,10 +156,17 @@ const postMedia = (p: any) => cover(p.poster || p.cover)
 .hn-go { color:var(--acc-t); letter-spacing:.12em; text-transform:uppercase; font-size:.8rem; text-decoration:underline; text-underline-offset:3px; width:fit-content }
 .hn-dl { font-size:clamp(1.6rem,4vw,2.6rem); line-height:1; margin:0 0 .5rem }
 .hn-dam p { margin:0 0 .8rem }
-.hn-search { margin-bottom:clamp(1rem,2.5vw,2rem); padding:clamp(1rem,2.4vw,1.7rem); border:1px solid var(--hair); border-radius:var(--r) }
+.hn-search { container-type:inline-size; margin-bottom:clamp(1rem,2.5vw,2rem); padding:clamp(1rem,2.4vw,1.7rem); border:1px solid var(--hair); border-radius:var(--r) }
+.hn-search-hint { margin:.25rem 0 .65rem; line-height:1.35; overflow-wrap:anywhere }
 .hn-srow { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.7rem }
 .hn-q { min-height:48px; padding:0 1rem; border:1.5px solid var(--ink); border-radius:99px; background:var(--bg); color:inherit; font:inherit }
 .hn-sgo { border-color:var(--ink) }
+/* The rem threshold tracks text size as well as the available search width. */
+@container (max-width:19rem) {
+  .hn-srow { grid-template-columns:minmax(0,1fr) }
+  .hn-q { width:100%; padding-inline:.65rem }
+  .hn-sgo { justify-self:start }
+}
 .hn-results { list-style:none; margin:1rem 0 0; padding:0; display:grid; gap:.5rem }
 .hn-results a { display:grid; gap:.15rem; padding:.7rem .9rem; border:1px solid var(--hair); border-radius:12px; color:inherit; text-decoration:none }
 .hn-results a:hover { border-color:var(--acc) }
