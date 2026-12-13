@@ -1,5 +1,5 @@
 <template>
-  <main>
+  <main class="videos-index">
     <VideosUniverse />
     <PageHead :kicker="kicker" :title="t('Vídeos')" :lede="t('Escolha um evento e uma pessoa para encontrar os vídeos. Abra um corte para assistir ou copiar o texto da publicação.')" />
 
@@ -28,37 +28,39 @@
       <aside ref="peopleDirectory" class="dir" aria-labelledby="reel-people-title">
         <p v-if="current.description" class="event-description">{{ current.description }}</p>
         <p class="step-label mono">02 · {{ t('Pessoas') }}</p>
-        <h2 id="reel-people-title" class="visually-hidden">{{ t('Quem você quer assistir?') }}</h2>
-        <label class="dir-select-label mono">
-          {{ t('Escolha uma pessoa') }}
-          <select class="dir-select" :value="selectedPerson?.id || ''" @change="choosePerson(($event.target as HTMLSelectElement).value)">
-            <option v-for="person in people" :key="person.id" :value="person.id">{{ person.name }} · {{ reelCount(person.reels.length) }}</option>
-          </select>
-        </label>
-        <ul class="dir-list">
-          <li v-for="person in people" :key="person.id">
+        <h2 id="reel-people-title" class="dir-heading">{{ t('Quem você quer assistir?') }}</h2>
+        <ul id="reel-people-grid" class="dir-list">
+          <li v-for="person in visiblePeople" :key="person.id">
             <button type="button" class="dir-btn" :class="{ on: selectedPerson?.id === person.id }" :aria-pressed="selectedPerson?.id === person.id" @click="choosePerson(person.id)">
-              <span class="dir-thumb">
-                <img v-if="thumbFor(person.reels[0])" :src="thumbFor(person.reels[0])" alt="" loading="lazy" @error="hideThumb">
+              <span class="dir-emblem" aria-hidden="true">
+                <span class="dir-initials">{{ initialsFor(person.name) }}</span>
               </span>
               <span class="dir-text">
-                <span class="serif">{{ person.name }}</span>
+                <span class="dir-name">{{ person.name }}</span>
                 <span class="dir-count mono">{{ reelCount(person.reels.length) }}</span>
               </span>
             </button>
           </li>
         </ul>
+        <button v-if="people.length > PEOPLE_PREVIEW" ref="peopleToggle" type="button" class="dir-toggle" :aria-expanded="peopleExpanded" aria-controls="reel-people-grid" @click="togglePeople">
+          {{ peopleExpanded ? (locale === 'en' ? 'Show fewer people' : 'Mostrar menos pessoas') : (locale === 'en' ? `See all ${people.length} people` : `Ver todas as ${people.length} pessoas`) }}
+          <span aria-hidden="true">{{ peopleExpanded ? '−' : '+' }}</span>
+        </button>
       </aside>
 
       <section v-if="selectedPerson" ref="watchPanel" class="watch" :aria-label="t('Grade de vídeos do evento')">
 
         <div class="clips-head">
-          <p class="step-label mono">03 · {{ reelCount(selectedPerson.reels.length) }}</p>
+          <div>
+            <p class="step-label mono">03 · {{ reelCount(selectedPerson.reels.length) }}</p>
+            <h2 ref="watchHeading" tabindex="-1" class="watch-heading">{{ selectedPerson.name }}</h2>
+          </div>
           <button type="button" class="btn line reels-open" aria-haspopup="dialog" @click="openReels">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3" /><path d="M10.5 9.5v5l4-2.5-4-2.5Z" fill="currentColor" stroke="none" /></svg>
             {{ locale === 'en' ? 'Play all · Reels mode' : 'Assistir tudo · Modo reels' }}
           </button>
         </div>
+        <button type="button" class="dir-back" @click="returnToPeople">↑ {{ locale === 'en' ? 'Choose another person' : 'Escolher outra pessoa' }}</button>
         <ul v-if="selectedPerson.reels.length" class="clips">
           <li
             v-for="(v, i) in selectedPerson.reels"
@@ -279,17 +281,41 @@ watch([() => route.query.reel, events], async ([id]) => {
   feedStartId.value = id
   reelsOpen.value = true
 }, { immediate: true })
+const PEOPLE_PREVIEW = 4
+const peopleExpanded = ref(false)
+const visiblePeople = computed(() => {
+  if (peopleExpanded.value) return people.value
+  const first = people.value.slice(0, PEOPLE_PREVIEW)
+  const selected = selectedPerson.value
+  return selected && !first.includes(selected) ? [...first.slice(0, -1), selected] : first
+})
+const initialsFor = (name: string) => name.trim().split(/\s+/).slice(0, 2).map(word => [...word][0] || '').join('').toUpperCase()
 const watchPanel = ref<HTMLElement | null>(null)
+const watchHeading = ref<HTMLElement | null>(null)
 const peopleDirectory = ref<HTMLElement | null>(null)
+const peopleToggle = ref<HTMLButtonElement | null>(null)
+const togglePeople = async () => {
+  const previous = new Set(visiblePeople.value.map(person => person.id))
+  peopleExpanded.value = !peopleExpanded.value
+  await nextTick()
+  if (peopleExpanded.value) {
+    const index = people.value.findIndex(person => !previous.has(person.id))
+    peopleDirectory.value?.querySelectorAll<HTMLButtonElement>('.dir-btn')[index]?.focus()
+  } else peopleToggle.value?.focus()
+}
 const choosePerson = async (id: string) => {
   personId.value = id
   activeId.value = ''
   await nextTick()
-  // On the stacked (narrow) layout the player sits below the directory: bring
-  // it into view. On the split layout it is already on screen.
   if (import.meta.client && window.matchMedia('(max-width: 1080px)').matches) {
     watchPanel.value?.scrollIntoView({ block: 'start' })
+    watchHeading.value?.focus({ preventScroll: true })
   }
+}
+const returnToPeople = () => {
+  const selected = peopleDirectory.value?.querySelector<HTMLButtonElement>('.dir-btn[aria-pressed="true"]')
+  selected?.scrollIntoView({ block: 'center' })
+  selected?.focus({ preventScroll: true })
 }
 const watchReel = (v: ReelVM) => {
   if (!v.ok) return
@@ -298,7 +324,7 @@ const watchReel = (v: ReelVM) => {
 }
 // Switching events clears the explicit pick; the computed fallback selects
 // the new event's first person on its own.
-watch(selEvent, () => { personId.value = ''; activeId.value = '' })
+watch(selEvent, () => { personId.value = ''; activeId.value = ''; peopleExpanded.value = false })
 const reelCount = (n: number) => `${n} ${n === 1 ? t('vídeo') : t('vídeos')}`
 
 // Real frames extracted from each published reel, served as static assets
@@ -361,19 +387,26 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 /* Half-page split: people and entities on the left, player on the right. */
 .split { display: grid; grid-template-columns: minmax(17rem, .85fr) minmax(0, 1.15fr); gap: clamp(1rem, 2.4vw, 1.6rem); align-items: start; margin-bottom: clamp(2rem, 5vw, 4rem) }
 
-/* Left column: the directory of people. */
-.dir { position: sticky; top: 5.25rem; max-height: calc(100dvh - 6.5rem); overflow: auto; scrollbar-width: thin; padding-right: .2rem }
-.dir-select-label { display: none }
-.dir-list { display: grid; gap: .5rem; padding: 0; margin: 0; list-style: none }
-.dir-btn { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); align-items: center; gap: .75rem; width: 100%; padding: .5rem; text-align: left; color: #fff8ee; font: inherit; cursor: pointer; border: 1px solid rgba(253, 170, 89, .38); border-radius: 1rem; background: linear-gradient(145deg, rgba(26, 29, 48, .96), rgba(11, 13, 26, .94)); transition: border-color .25s, box-shadow .25s, transform .25s }
-.dir-btn:hover { border-color: #FDAA59; transform: translateY(-1px) }
-.dir-btn.on { border-color: #FDAA59; box-shadow: 0 0 0 1px rgba(253, 170, 89, .5), 0 10px 30px rgba(253, 170, 89, .14); background: linear-gradient(145deg, rgba(66, 42, 35, .96), rgba(21, 23, 40, .94)) }
-.dir-btn:focus-visible { outline: 2px solid #FDAA59; outline-offset: 2px }
-.dir-thumb { display: block; width: 4.4rem; height: 3.3rem; border-radius: .6rem; overflow: hidden; background: linear-gradient(160deg, #1a1d30, #0b0d1a) }
-.dir-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block }
-.dir-text { display: grid; gap: .2rem; min-width: 0 }
-.dir-text .serif { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.12; overflow-wrap: anywhere }
-.dir-count { font-size: .72rem; letter-spacing: .09em; color: #ffdaa9 }
+/* People use the same thumbnail grid on touch and desktop. */
+.dir { position:sticky; top:5.25rem; max-height:calc(100dvh - 6.5rem); overflow:auto; scrollbar-width:thin; padding:0 .35rem .35rem; min-width:0; scroll-margin-top:6rem; }
+.dir-heading, .watch-heading { margin:0 0 .8rem; color:#fff4e2; font:400 clamp(1.5rem,3vw,2.2rem)/1.05 var(--serif); overflow-wrap:anywhere; }
+.dir-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; padding:0; margin:0; list-style:none; }
+.dir-btn { position:relative; display:grid; grid-template-rows:auto 1fr; min-width:0; width:100%; height:100%; padding:0; color:#fff8ee; text-align:left; font:inherit; cursor:pointer; border:1px solid #70523a; background:#100e0c; box-shadow:3px 3px #0009; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+.dir-btn::after { content:''; position:absolute; top:4px; right:4px; width:10px; height:10px; border-top:2px solid #ffd096; border-right:2px solid #ffd096; pointer-events:none; }
+.dir-btn.on { border-color:#fdaa59; box-shadow:0 0 0 1px #fdaa59,3px 3px #6e3b1e; }
+.dir-btn.on .dir-text { background:#2a1a11; }
+.dir-btn:focus-visible, .dir-toggle:focus-visible, .dir-back:focus-visible { outline:2px solid #ffce94; outline-offset:3px; }
+.dir-emblem { position:relative; display:grid; place-items:center; min-width:0; width:100%; min-height:44px; aspect-ratio:2.4 / 1; overflow:hidden; background:radial-gradient(#805129 1px,transparent 1px) 0 0 / 9px 9px,linear-gradient(145deg,#231711,#0e0b09); border-bottom:1px solid #70523a; }
+.dir-initials { display:grid; place-items:center; min-width:2.5rem; min-height:1.8rem; padding:.22rem .35rem; font:750 clamp(.95rem,2vw,1.2rem)/1 ui-monospace,monospace; letter-spacing:.07em; color:#ffe2bc; background:#21140c; border:1px solid #ad7648; box-shadow:3px 3px #0009; }
+.dir-btn.on .dir-initials { color:#251309; background:#ffc381; border-color:#ffc381; }
+.dir-text { display:flex; flex-direction:column; justify-content:space-between; gap:.28rem; min-width:0; padding:.5rem .65rem .6rem; }
+.dir-name { color:#fff4e2; font-size:.95rem; line-height:1.2; font-weight:700; overflow-wrap:anywhere; }
+.dir-count { color:#ffdaa9; font-size:.75rem; line-height:1.15; }
+.dir-toggle, .dir-back { display:inline-flex; align-items:center; gap:.65rem; min-height:44px; margin-top:.8rem; padding:.45rem .75rem; color:#ffdaa9; background:#120e0b; border:1px solid #70523a; text-align:left; font:inherit; font-size:.83rem; cursor:pointer; }
+.dir-toggle span { color:#fdaa59; font-weight:700; }
+.dir-back { display:none; margin:0 0 .85rem; }
+@media (hover:hover) and (pointer:fine) { .dir-btn:hover { transform:translateY(-2px); border-color:#ffb874; box-shadow:3px 5px #754123; } .dir-toggle:hover,.dir-back:hover { border-color:#ffb874; } }
+@media (prefers-reduced-motion:reduce) { .dir-btn { transition:none; } .dir-btn:hover { transform:none; } }
 
 /* Right column: the inline player. */
 .watch { scroll-margin-top: 6rem; min-width: 0 }
@@ -412,17 +445,30 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 @media (max-width: 1080px) {
   .split { grid-template-columns: 1fr }
   .dir { position: static; max-height: none; overflow: visible; padding-right: 0 }
-  .dir-list { display: none }
-  .dir-select-label { display: grid; gap: .45rem; color: #ffd9a8; font-size: .77rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.2rem }
-  .dir-select { width: 100%; padding: .8rem .95rem; border-radius: .75rem; border: 1px solid rgba(253, 170, 89, .55); background: #0d1020; color: #fff8ee; font: inherit; text-transform: none; letter-spacing: normal }
+  .dir-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
+  .dir-back { display:inline-flex; }
   .clips { grid-template-columns: repeat(2, 1fr); gap: .75rem }
 }
+@media (max-width: 600px) {
+  .dir-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
+  .dir-text { padding:.45rem .5rem .55rem; }
+}
+@media (max-width:340px) { .dir-text { padding-inline:.32rem; } .dir-name { font-size:.84rem; } }
 @media (max-width: 720px) {
   .clips { grid-template-columns: repeat(2, 1fr) }
   .clip-title { font-size: 1rem }
   .clip { scroll-margin-bottom: calc(var(--dock-h, 0px) + 1rem) }
   .watch { padding-bottom: var(--dock-h, 0px) }
 }
-.reels-open { align-self:flex-start; margin:0 0 .8rem }
+/* Keep the nearby controls readable over the animated sky and clear of the dock. */
+.reels-open.btn.line { align-self:flex-start; margin:0 0 .8rem; position:relative; z-index:4; background:#120e0b; color:#fff4e2; border-color:#bc8657; }
+.reels-open.btn.line:hover { background:#ffc381; color:#211207; border-color:#ffc381; }
+.reels-open:focus-visible { outline:2px solid #ffce94; outline-offset:3px; }
+.reels-open svg { flex:none; }
+@media (max-width:800px) {
+  :global(html:has(.videos-index)) { --videos-controls-clearance:calc(max(var(--dock-h,0px),env(safe-area-inset-bottom,0px)) + 76px); scroll-padding-bottom:var(--videos-controls-clearance); }
+  .watch { padding-bottom:var(--videos-controls-clearance); }
+  .dir-list li, .dir-toggle, .clip-hit { scroll-margin-bottom:.35rem; }
+}
 .clips-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap }
 </style>
