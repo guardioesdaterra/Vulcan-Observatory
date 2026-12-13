@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div v-if="open" class="cm" @mousedown.self="hide">
+    <div v-if="open" class="cm" @click.self="hide">
       <div ref="box" class="cm-box" role="dialog" aria-modal="true" :aria-labelledby="'cm-t'" tabindex="-1" @keydown="onKey">
         <header class="cm-h">
           <h2 id="cm-t" class="display">{{ photo ? t('Enviar uma foto de espécie') : t('Sugerir um lugar, coletivo ou ponto') }}</h2>

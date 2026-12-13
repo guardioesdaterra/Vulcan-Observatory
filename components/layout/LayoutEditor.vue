@@ -179,15 +179,15 @@
     </div>
 
     <!-- dialogs -->
-    <div v-if="askPublish" class="dlg" role="dialog" aria-modal="true" :aria-label="t('Publicar')"><div class="dlg-b">
+    <div v-if="askPublish" class="dlg" @click.self="!busy && (askPublish = false)" role="dialog" aria-modal="true" :aria-label="t('Publicar')"><div class="dlg-b">
       <h3 class="display">{{ t('Publicar este layout?') }}</h3>
       <p>{{ ctx.label }} · {{ doc.els.length }} {{ t('elementos') }}. {{ t('A versão atual vira histórico e esta passa a aparecer no site em até um minuto.') }}</p>
       <p class="mono safe">{{ t('Só administradores publicam. A ação é gravada na auditoria com o seu e-mail.') }}</p>
       <div class="acts"><button type="button" class="btn line" @click="askPublish = false">{{ t('Cancelar') }}</button><button type="button" class="btn lava" :disabled="busy" @click="publish">{{ busy ? t('Publicando…') : t('Publicar agora') }}</button></div></div></div>
-    <div v-if="askDiscard" class="dlg" role="dialog" aria-modal="true"><div class="dlg-b">
+    <div v-if="askDiscard" class="dlg" @click.self="!busy && (askDiscard = false)" role="dialog" aria-modal="true"><div class="dlg-b">
       <h3 class="display">{{ t('Descartar o rascunho?') }}</h3><p>{{ t('O editor volta para a versão publicada. Isso não pode ser desfeito.') }}</p>
       <div class="acts"><button type="button" class="btn line" @click="askDiscard = false">{{ t('Cancelar') }}</button><button type="button" class="btn danger" :disabled="busy" @click="discard">{{ t('Descartar') }}</button></div></div></div>
-    <div v-if="showHist" class="dlg" role="dialog" aria-modal="true"><div class="dlg-b wide">
+    <div v-if="showHist" class="dlg" @click.self="!busy && (showHist = false)" role="dialog" aria-modal="true"><div class="dlg-b wide">
       <h3 class="display">{{ t('Histórico de versões') }}</h3>
       <p v-if="!versions.length" class="mut">{{ t('Nenhuma versão publicada ainda.') }}</p>
       <ul class="vers"><li v-for="v in versions" :key="v.version"><b class="mono">v{{ v.version }}</b><span>{{ v.action === 'restore' ? t('restaurada') : v.action === 'unpublish' ? t('despublicada') : t('publicada') }} · {{ fmt(v.at) }} · {{ v.by }}</span>

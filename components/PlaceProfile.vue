@@ -23,7 +23,7 @@
       <EntityComment target-type="place" :target-id="detail.place.id" :name="detail.place.name" />
 
       <!-- suggestion dialog: nothing is applied from here -->
-      <div v-if="dlg && !editor" class="dlg" role="dialog" aria-modal="true" :aria-label="t('Sugerir edição')" @keydown.escape="closeDlg">
+      <div v-if="dlg && !editor" class="dlg" role="dialog" aria-modal="true" :aria-label="t('Sugerir edição')" @click.self="closeDlg" @keydown.escape="closeDlg">
         <div class="dlg-b" ref="dlgEl" tabindex="-1" data-lenis-prevent>
           <header class="dlg-h">
             <div>
@@ -48,7 +48,7 @@
           <LayoutEditor :scope="'page:lugar:' + detail.place.id" :ctx="edCtx" mode="suggest" :base-doc="detail.layout?.doc || null" @submit="onEditorSubmit" />
         </div>
       </div>
-      <div v-if="sendDoc" class="dlg" role="dialog" aria-modal="true" :aria-label="t('Enviar sugestão')">
+      <div v-if="sendDoc" class="dlg" role="dialog" aria-modal="true" :aria-label="t('Enviar sugestão')" @click.self="sendDoc = null">
         <div class="dlg-b" data-lenis-prevent><header class="dlg-h"><div><p class="mono kick">{{ t('Enviar sugestão') }}</p><h2 class="display">{{ t('Página montada no editor') }}</h2></div><button type="button" class="x" :aria-label="t('Fechar')" @click="sendDoc = null">×</button></header>
           <SuggestSend :body="layoutBody" @sent="afterLayoutSent"><template #done><button type="button" class="btn line" @click="sendDoc = null; editor = false; dlg = null">{{ t('Fechar') }}</button></template></SuggestSend></div>
       </div>

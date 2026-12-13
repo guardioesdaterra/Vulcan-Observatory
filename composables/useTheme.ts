@@ -1,11 +1,12 @@
 import { useColorMode, useStorage, usePreferredReducedMotion } from '@vueuse/core'
 
-export type ThemeChoice = 'light' | 'dark' | 'auto'
+import { normalizeTheme, THEME_DEFAULT, THEME_KEY, type ThemeChoice } from '~/utils/themeDefault'
 
-// Light, dark or follow the system. Stored in localStorage; an inline head script applies it before first paint.
+// Follow the system only when explicitly selected. Keep a fresh browser unmarked.
 export function useTheme() {
-  const state = useColorMode({ modes: { light: 'light', dark: 'dark' }, storageKey: 'vo-theme', initialValue: 'dark', emitAuto: true })
-  const choice = computed<ThemeChoice>({ get: () => (state.store.value as ThemeChoice), set: (v) => { state.value = v as any } })
+  const preference = useStorage<string>(THEME_KEY, THEME_DEFAULT, undefined, { writeDefaults: false })
+  const choice = computed<ThemeChoice>({ get: () => normalizeTheme(preference.value), set: (value) => { preference.value = value } })
+  const state = useColorMode({ storageRef: choice, initialValue: THEME_DEFAULT })
   const isDark = computed(() => state.value === 'dark')
   return { choice, isDark }
 }

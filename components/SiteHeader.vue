@@ -46,7 +46,7 @@
         </button>
       </div>
     </div>
-    <div id="vh-sheet" class="vh-sheet" :aria-hidden="!open" @click="onNav">
+    <div id="vh-sheet" class="vh-sheet" :aria-hidden="!open" @click.self="open = false" @click="onNav">
       <nav class="vh-big" :aria-label="t('Principal')"><NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to" :tabindex="open ? 0 : -1">{{ t(l.l) }}</NuxtLink></nav>
       <div class="vh-tidx" :aria-label="t('Ferramentas')">
         <span class="vh-tidx-k">{{ t('Ferramentas') }}</span>

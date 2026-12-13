@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div v-if="open" class="cg" @mousedown.self="hide">
+    <div v-if="open" class="cg" @click.self="hide">
       <div ref="box" class="cg-box" role="dialog" aria-modal="true" aria-labelledby="cg-t" tabindex="-1" @keydown="onKey">
         <header class="cg-h">
           <p class="mono cg-k">{{ t('Água do planalto') }}</p>

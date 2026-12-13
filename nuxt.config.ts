@@ -1,3 +1,4 @@
+import { THEME_DEFAULT, THEME_KEY } from './utils/themeDefault'
 import { FONT_DEFAULT, FONT_KEY, FONT_LEGACY_KEY, FONT_LARGE } from './utils/fontScale'
 import agentRoutes from './content/agent-slugs.json'
 // Static site (SSG) served from GitHub Pages and mirrored on Cloudflare R2.
@@ -5,7 +6,7 @@ const base = process.env.NUXT_APP_BASE_URL || '/Vulcan-Observatory/'
 const brandImage = new URL('/Vulcan-Observatory/icons/social-wolf.png', 'https://guardioesdaterra.github.io').href
 
 // Applied before first paint: theme class (dark by default) and the "js" flag.
-const boot = `(function(){try{var t=localStorage.getItem('vo-theme');var d=t==='auto'?matchMedia('(prefers-color-scheme: dark)').matches:t!=='light';var c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d);c.add('js');document.documentElement.style.colorScheme=d?'dark':'light';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d?'#0c0912':'#f6f1f4'});var f=Number(localStorage.getItem('${FONT_KEY}'));if(!(f>=.8&&f<=1.6)){var old=Number(localStorage.getItem('${FONT_LEGACY_KEY}'));f=old>=.8&&old<=1.6&&old!==1?old:${FONT_DEFAULT};localStorage.setItem('${FONT_KEY}',String(f))}document.documentElement.style.setProperty('--fs',f);c.toggle('fs-lg',f>=${FONT_LARGE})}catch(e){}})()`
+const boot = `(function(){try{var t=localStorage.getItem('${THEME_KEY}');var d=t==='auto'?matchMedia('(prefers-color-scheme: dark)').matches:t==='light'?false:'${THEME_DEFAULT}'==='dark';var c=document.documentElement.classList;c.toggle('dark',d);c.toggle('light',!d);c.add('js');document.documentElement.style.colorScheme=d?'dark':'light';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d?'#0c0912':'#f6f1f4'});var f=Number(localStorage.getItem('${FONT_KEY}'));if(!(f>=.8&&f<=1.6)){var old=Number(localStorage.getItem('${FONT_LEGACY_KEY}'));f=old>=.8&&old<=1.6&&old!==1?old:${FONT_DEFAULT};localStorage.setItem('${FONT_KEY}',String(f))}document.documentElement.style.setProperty('--fs',f);c.toggle('fs-lg',f>=${FONT_LARGE})}catch(e){}})()`
 
 // Bootstrap before the first paint, then reveal SSR content even if the app bundle fails.
 const loadingBoot = `(function(){var root=document.documentElement;root.classList.add('vo-boot-loading');try{var l=localStorage.getItem('vo-lang');if(l==='en'||(l!=='pt'&&!/^pt/i.test(navigator.language||'pt')))root.dataset.voLoadingLang='en'}catch(e){}var limit=setTimeout(stop,10000);function stop(){if(!root.classList.contains('vo-boot-loading'))return;clearTimeout(limit);root.classList.remove('vo-boot-loading');delete root.dataset.voLoadingLang;window.dispatchEvent(new Event('vo:boot-revealed'))}window.addEventListener('vo:boot-ready',stop,{once:true});window.addEventListener('pagehide',stop,{once:true})})()`
@@ -22,7 +23,7 @@ export default defineNuxtConfig({
   app: {
     baseURL: base,
     head: {
-      htmlAttrs: { lang: 'pt-BR', class: 'dark' },
+      htmlAttrs: { lang: 'pt-BR', class: THEME_DEFAULT },
       title: 'Observatório do Vulcão · Planalto Alcalino',
       meta: [
         { name: 'description', content: 'O vulcão que ainda fala: mapa vivo, território, pessoas e água do Planalto Alcalino (Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiúra de Minas, Bandeira do Sul, Divinolândia, Santo Antônio do Jardim, Botelhos, São Sebastião da Grama, Vargem Grande do Sul).' },

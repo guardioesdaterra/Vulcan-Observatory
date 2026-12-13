@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div v-if="open" class="onb-bd" @keydown.esc="skip">
+    <div v-if="open" class="onb-bd" @click.self="skip" @keydown.esc="skip">
       <div ref="box" class="onb" role="dialog" aria-modal="true" :aria-label="L('Boas-vindas', 'Welcome')" tabindex="-1">
         <header class="onb-top mono">
           <span>{{ pad(step + 1) }} / {{ pad(TOTAL) }}</span>
@@ -39,7 +39,7 @@
         <section v-else class="onb-s">
           <p class="mono onb-k">{{ L('Boletim por cidade', 'City bulletin') }}</p>
           <h2 class="display onb-h">{{ L('Receba o que acontece na sua cidade', 'Get what happens in your city') }}</h2>
-          <p class="onb-p">{{ L('Escolha as cidades que quer acompanhar. O boletim reúne notícias, Câmara e pedidos da população, sempre com fonte e data.', 'Sign in, tell us where you live and which cities you visit. Every week or every month, a bulletin with news, City Council and residents\' requests, each item with source and date.') }}</p>
+          <p class="onb-p">{{ L('Escolha as cidades que quer acompanhar. O boletim reúne notícias, Câmara e pedidos da população, sempre com fonte e data.', 'Choose the cities you want to follow. The bulletin covers news, City Council and local requests, with sources and dates.') }}</p>
           <details class="onb-prefs">
             <summary>{{ L('Ajustar cidades e frequência (opcional)', 'Set cities and frequency (optional)') }}</summary>
           <p class="mono onb-lbl">{{ L('Onde você mora', 'Where you live') }}</p>

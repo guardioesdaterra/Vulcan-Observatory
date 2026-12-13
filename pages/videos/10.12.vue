@@ -33,7 +33,7 @@
       </section>
     </template>
     <p class="gallery-footer"><NuxtLink to="/contribuir/">Contribuir com o Observatório</NuxtLink></p>
-    <dialog ref="dialog" class="reader" @close="opened = null">
+    <dialog ref="dialog" class="reader" @pointerdown="readerDown" @click="readerClick" @close="opened = null">
       <template v-if="opened"><header><div><p class="mono eyebrow">{{ opened.person }}</p><h2 class="display">{{ opened.title }}</h2></div><button type="button" autofocus aria-label="Fechar vídeo" @click="dialog?.close()">✕</button></header><VideoPlayer :key="opened.id" :src="opened.url" :label="opened.title" /><button type="button" :disabled="!zipOrigin || !!job" @click="download([opened], opened.title); dialog?.close()">↓ Baixar em ZIP</button></template>
     </dialog>
   </main>
@@ -58,7 +58,20 @@ const paint = (ev: PointerEvent, id: string) => { if (ev.shiftKey && ev.pointerT
 const togglePerson = (group: Clip[]) => { const ids = new Set(selected.value); const clear = group.every(c => ids.has(c.id)); for (const c of group) { if (clear) ids.delete(c.id); else ids.add(c.id) }; selected.value = ids }
 const dialog = ref<HTMLDialogElement | null>(null)
 const opened = ref<Clip | null>(null)
-async function openClip(clip: Clip) { opened.value = clip; await nextTick(); dialog.value?.showModal() }
+let readerPointerOutside = false
+function outsideReader(event: MouseEvent) {
+  const reader = dialog.value
+  if (!reader || event.target !== reader) return false
+  const bounds = reader.getBoundingClientRect()
+  return event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom
+}
+function readerDown(event: PointerEvent) { readerPointerOutside = outsideReader(event) }
+function readerClick(event: MouseEvent) {
+  const outside = readerPointerOutside && outsideReader(event)
+  readerPointerOutside = false
+  if (outside) dialog.value?.close()
+}
+async function openClip(clip: Clip) { readerPointerOutside = false; opened.value = clip; await nextTick(); dialog.value?.showModal() }
 const job = ref<{ controller: AbortController; done: number; total: number } | null>(null)
 const error = ref('')
 const lastZip = ref<{ url: string; name: string } | null>(null)
