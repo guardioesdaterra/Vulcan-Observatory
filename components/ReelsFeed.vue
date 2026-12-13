@@ -8,7 +8,7 @@
       <span class="rf-count mono">{{ current + 1 }} / {{ reels.length }}</span>
     </header>
 
-    <div ref="track" class="rf-track" data-lenis-prevent tabindex="0" :inert="!!captionText" :aria-label="label('Vídeos em sequência', 'Video feed')" @scroll.passive="onScroll" @touchstart.passive="touchStart" @touchcancel.passive="gesture = null" @touchend.passive="touchEnd">
+    <div ref="track" class="rf-track" data-lenis-prevent tabindex="0" :inert="!!captionText" :aria-label="label('Vídeos em sequência. Use as setas para navegar e Espaço para reproduzir ou pausar.', 'Video feed. Use the arrow keys to navigate and Space to play or pause.')" @scroll.passive="onScroll" @touchstart.passive="touchStart" @touchmove="touchMove" @touchcancel.passive="gesture = null" @touchend.passive="touchEnd">
       <div v-for="(v, i) in reels" :key="v.id" class="rf-slide" :class="{ 'rf-current': i === current }" :aria-label="`${api.showSpeaker(v)} · ${api.showTitle(v) || t('vídeo')}`">
         <video
           v-if="i === current"
@@ -39,9 +39,6 @@
 
         <div class="rf-hud" :inert="i !== current">
         <div class="rf-rail" role="group" :aria-label="label('Controles do vídeo', 'Video controls')">
-          <button type="button" class="rf-act" :aria-label="playing[i] ? label('Pausar', 'Pause') : label('Reproduzir', 'Play')" @click="toggle(i)"><span class="rf-act-icon" aria-hidden="true">{{ playing[i] ? 'Ⅱ' : '▶' }}</span></button>
-          <button type="button" class="rf-act" :disabled="i === 0" :aria-label="label('Reel anterior', 'Previous reel')" @click="goTo(i - 1)"><span class="rf-act-icon" aria-hidden="true">↑</span></button>
-          <button type="button" class="rf-act" :disabled="i === reels.length - 1" :aria-label="label('Próximo reel', 'Next reel')" @click="goTo(i + 1)"><span class="rf-act-icon" aria-hidden="true">↓</span></button>
           <button type="button" class="rf-act" :aria-pressed="!muted" :aria-label="muted ? t('Ativar som') : t('Silenciar')" @click="muted = !muted">
             <svg v-if="muted" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor" stroke="none" /><path d="m16 9 5 6m0-6-5 6" /></svg>
             <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor" stroke="none" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.4 5.6a9.4 9.4 0 0 1 0 12.8" /></svg>
@@ -248,9 +245,18 @@ const goTo = (i: number, smooth = true) => {
 let gesture: { x: number; y: number; start: number; id: number } | null = null
 const touchStart = (e: TouchEvent) => {
   gesture = null
-  if (e.touches.length !== 1 || (e.target as HTMLElement).closest('button, a')) return
+  if (e.touches.length !== 1 || (e.target as HTMLElement).closest('button, a, .rf-hud')) return
   const touch = e.touches[0]
   gesture = { x: touch.clientX, y: touch.clientY, start: current.value, id: touch.identifier }
+}
+const touchMove = (e: TouchEvent) => {
+  if (!gesture || e.touches.length !== 1) return
+  const touch = e.touches[0]
+  if (touch.identifier !== gesture.id) return
+  const dy = Math.abs(gesture.y - touch.clientY)
+  const dx = Math.abs(gesture.x - touch.clientX)
+  // Do not let a native fling compete with the one-card scroll on release.
+  if (dy > 8 && dy > dx && e.cancelable) e.preventDefault()
 }
 const touchEnd = (e: TouchEvent) => {
   const begin = gesture
@@ -261,8 +267,7 @@ const touchEnd = (e: TouchEvent) => {
   const dy = begin.y - end.clientY
   if (Math.abs(dy) < Math.max(64, track.value.clientHeight * .14) || Math.abs(dy) < Math.abs(begin.x - end.clientX) * 1.3) return
   const target = Math.max(0, Math.min(props.reels.length - 1, begin.start + Math.sign(dy)))
-  // Native drag remains on. Settle at one card on release, including slow drags
-  // that would otherwise snap back to the original card at half a viewport.
+  // Settle exactly one card from the gesture start, not the intermediate scroll position.
   goTo(target)
 }
 const onScroll = () => {
@@ -319,6 +324,7 @@ onBeforeUnmount(() => {
 .rf-slide { display:grid; grid-template-rows:minmax(0,1fr) auto; position:relative; height:100dvh; padding-top:calc(44px + 1.2rem + env(safe-area-inset-top)); scroll-snap-align:start; scroll-snap-stop:always; overflow:clip }
 .rf-video { grid-area:1 / 1; width:100%; height:100%; min-height:0; object-fit:contain; background:#000 }
 .rf-video.wide { object-fit:contain }
+video.rf-video { touch-action:pinch-zoom }
 .rf-shade { grid-area:1 / 1; align-self:end; z-index:1; height:min(2rem,10%); pointer-events:none; background:linear-gradient(transparent,#0004) }
 .rf-flash { grid-area:1 / 1; z-index:2; display:grid; place-items:center; color:rgba(242,238,231,.9); pointer-events:none; text-shadow:0 2px 18px rgba(0,0,0,.6) }
 .rf-flash-enter-active, .rf-flash-leave-active { transition:opacity .45s }
@@ -328,7 +334,6 @@ onBeforeUnmount(() => {
 .rf-act { display:flex; flex-direction:column; align-items:center; gap:.12rem; min-width:44px; min-height:44px; justify-content:center; padding:.18rem; border:0; background:none; color:inherit; text-decoration:none; cursor:pointer }
 .rf-act svg { width:18px; height:18px }
 .rf-act span { font-size:clamp(9px,.55rem,12px); letter-spacing:.05em }
-.rf-act .rf-act-icon { font-size:19px; line-height:1 }
 .rf-act:hover, .rf-act:focus-visible { color:#FDAA59 }
 .rf-act:focus-visible { outline:2px solid #FDAA59; outline-offset:-2px; border-radius:8px }
 .rf-info { padding:.45rem 0 .18rem; }
