@@ -3,7 +3,7 @@
     <div class="pwrap">
       <PageHead :kicker="t('Blog do Observatório')" :title="t('Posts')" :lede="t('Matérias, registros e novidades do planalto, com fontes citadas. Um post pode virar destaque no topo da home pelo painel.')" />
       <span class="mandala m1"><InkMandala /></span>
-      <nav v-if="showReels" class="posts-switch" :aria-label="en ? 'Post formats' : 'Formatos de publicação'">
+      <nav class="posts-switch" :aria-label="en ? 'Post formats' : 'Formatos de publicação'">
         <NuxtLink :to="{path:'/posts',query:{}}" :aria-current="!reelsSelected ? 'page' : undefined">{{ en ? 'Articles' : 'Matérias' }}</NuxtLink>
         <NuxtLink :to="{path:'/posts',query:{view:'reels'}}" :aria-current="reelsSelected ? 'page' : undefined">Reels</NuxtLink>
       </nav>
@@ -37,8 +37,7 @@ import { postTitle, postExcerpt, postAlt, usePostVideo } from '~/composables/use
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const route = useRoute()
-const showReels = Boolean(useRuntimeConfig().public.reelsIndexUrl)
-const reelsSelected = computed(() => showReels && route.query.view === 'reels')
+const reelsSelected = computed(() => route.query.view === 'reels')
 const posts = await usePosts()
 const cover = usePostCover()
 const video = usePostVideo()
