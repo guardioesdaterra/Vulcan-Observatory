@@ -3,20 +3,50 @@
     <h2 id="posts-reels-title" class="display">Reels</h2>
     <p v-if="status === 'pending' || status === 'idle'" role="status">{{ text('Carregando reels…', 'Loading reels…') }}</p>
     <p v-else-if="!rows.length" role="status">{{ text('Os reels estão na página de vídeos.', 'Reels are on the videos page.') }} <NuxtLink to="/videos/">{{ text('Abrir Vídeos', 'Open Videos') }}</NuxtLink></p>
+    <p v-if="msg" role="status" class="pr-msg">{{ msg }}</p>
     <ul v-else class="pr-list">
-      <li v-for="reel in rows" :key="reel.eventId + ':' + reel.id">
-        <a class="pr-card" :href="config.app.baseURL.replace(/\/$/, '') + reel.fallback" @click="switchIfPublished($event, reel)">
+      <li v-for="reel in rows" :key="reel.eventId + ':' + reel.id" class="pr-item">
+        <video class="pr-video" :src="reel.url" controls playsinline preload="metadata" />
+        <div class="pr-meta">
           <span class="pr-kicker mono">{{ reel.eventLabel || 'Vulcan' }}</span>
           <strong class="display">{{ reel.title }}</strong>
           <span>{{ reel.speaker }}</span>
-          <span class="pr-watch">{{ text('Assistir reel', 'Watch reel') }}</span>
-        </a>
+          <span class="pr-actions">
+            <a class="pr-watch" :href="config.app.baseURL.replace(/\/$/, '') + reel.fallback" @click="switchIfPublished($event, reel)">{{ text('Assistir reel', 'Watch reel') }}</a>
+            <button v-if="identity" type="button" class="chip" :disabled="busy" @click="publishReel(reel)">{{ text('Publicar no fediverso', 'Publish to the fediverse') }}</button>
+            <NuxtLink v-else to="/conta#fediverso" class="pr-watch">{{ text('Entrar para publicar no fediverso', 'Sign in to publish to the fediverse') }}</NuxtLink>
+          </span>
+        </div>
       </li>
     </ul>
   </section>
 </template>
 <script setup lang="ts">
 import { MANIFEST_URL, currentReels, canonicalFor, hasPublicationProof, type CurrentReel } from '~/utils/postsReelLinks.mjs'
+import { signReel, publishToRelays } from '~/utils/focous.mjs'
+const identity = useFocousIdentity()
+const busy = ref(false)
+const msg = ref('')
+async function publishReel(reel: CurrentReel) {
+  if (!identity.value || busy.value) return
+  busy.value = true
+  msg.value = ''
+  try {
+    const event = signReel(identity.value.secretKey, {
+      title: reel.title,
+      caption: `${reel.title} — ${reel.speaker}`,
+      url: reel.url,
+      speaker: reel.speaker,
+    })
+    const results = await publishToRelays(event)
+    const accepted = results.filter((r) => r.ok).length
+    msg.value = accepted
+      ? text(`Reel publicado no fediverso: ${accepted} relay(s) aceitaram.`, `Reel published to the fediverse: ${accepted} relay(s) accepted.`)
+      : text('Nenhum relay aceitou agora. Tente de novo em instantes.', 'No relay accepted right now. Try again in a moment.')
+  } catch {
+    msg.value = text('Não deu para publicar agora.', 'Could not publish right now.')
+  } finally { busy.value = false }
+}
 const { locale } = useLocale()
 const text = (pt: string, en: string) => locale.value === 'en' ? en : pt
 const { data, status } = useFetch<unknown>(MANIFEST_URL, { key: 'posts-public-video-manifest', server: false, credentials: 'omit', redirect: 'error' })
@@ -50,7 +80,13 @@ async function switchIfPublished(event: MouseEvent, row: CurrentReel) {
 </script>
 <style scoped>
 .pr { padding-block:1.5rem }
-.pr-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.5rem; max-width:52rem }
+.pr-list { list-style:none; margin:0; padding:0; display:grid; gap:1.2rem; grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr)) }
+.pr-item { display:flex; flex-direction:column; gap:.7rem }
+.pr-video { width:100%; aspect-ratio:9/16; max-height:75dvh; object-fit:cover; border-radius:20px; background:#000 }
+.pr-meta { display:flex; flex-direction:column; align-items:flex-start; gap:.3rem }
+.pr-meta strong { font-size:1.35rem; line-height:1.1 }
+.pr-actions { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; margin-top:.3rem }
+.pr-msg { margin:0 0 1rem }
 .pr-card { color:var(--ink); background:var(--surface); border:1px solid var(--hair); width:100%; height:100%; border-radius:1rem; padding:.85rem 1rem; display:flex; flex-direction:column; align-items:flex-start; gap:.35rem; text-align:left; font:inherit; text-decoration:none }
 .pr-card strong { font-size:1.45rem; line-height:1.1 }
 .pr-kicker { font-size:.7rem; color:var(--mut) }

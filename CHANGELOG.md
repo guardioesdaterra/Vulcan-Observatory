@@ -2,6 +2,18 @@
 
 ## 2026-12-13
 
+- FOCOUS dentro do app: `/focous` virou porta para `/conta#fediverso`;
+  identidade, feed, índice de npubs e notificações moram na conta, junto
+  do login Google e do boletim. Onboarding ganhou passo de login Google.
+- Cofre sincronizado: ao entrar e criar a identidade, o cofre cifrado sobe
+  para o servidor (`/api/me/focous-vault`, migration 059) e desce em
+  aparelho novo pedindo a senha. Servidor recusa nsec em texto puro.
+- Índice do planalto: `/api/focous/npubs` lista nome, foto, slug e npub de
+  todo mundo registrado, com busca e botão seguir. Sem e-mail, sem cofre.
+- Reels no fediverso: cada reel aprovado pode ser publicado como kind 22
+  assinado pela chave do usuário; feed mostra vídeo vertical e a página de
+  posts virou grade estilo Instagram com botão de publicar.
+
 - FOCOUS FEDIVERSO ciclo 1: página `/focous` com identidade soberana
   (criar/importar nsec, cofre local cifrado com PBKDF2 + AES-GCM),
   perfil e post assinados (kind 0/1) publicados em relays abertos.

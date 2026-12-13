@@ -7,6 +7,7 @@ import { handlePublic as suggestPublic, handleAdmin as suggestAdmin } from './su
 import { postsPublic, postsAdmin } from './posts.mjs';
 import { likesPublic } from './likes.mjs';
 import { prefsSession, unsubscribePublic } from './prefs.mjs';
+import { focousPublic, focousSession } from './focous.mjs';
 import { gmapsAdmin } from './gmaps.mjs';
 import { coveragePublic, coverageAdmin } from './coverage.mjs';
 import { leitorPublic, leitorAdmin } from './leitor.mjs';
@@ -226,6 +227,7 @@ async function route(req, env) {
   if (path === '/api/leitor' || path === '/api/leitor/config') { const r = await leitorPublic({ req, env, path, m, url, json, err, sbReady, sb, sbJson, readJson, turnstileOk }); if (r) return r; }
   if (path.startsWith('/api/likes/')) { const r = await likesPublic({ req, env, path, m, url, json, err, sbReady, sb, readJson }); if (r) return r; }
   if (path === '/api/posts' && m === 'GET') return postsPublic({ env, json, err, sbReady, sbAll });
+  { const r = await focousPublic({ path, m, url, json, err, sbJson, sbReady, env }); if (r) return r; }
   { const r = await peoplePublic({ req, env, path, m, url, json, err, sbReady, readJson, rateLimited, turnstileOk, sbJson, sbAll, me: async () => { const s = await readSession(req, env).catch(() => null); if (!s) return null; const ro = await roleOf(env, s.email); return { email: s.email, isAdmin: !!ro.isAdmin }; } }); if (r) return r; }
   { const r = await expansionPublic({ req, env, path, m, url, json, err, sbReady, sbJson, sbAll, readJson, rateLimited, turnstileOk }); if (r) return r; }
   { const r = await nodesPublic({ req, env, path, m, url, json, err, sbReady, sbJson }); if (r) return r; }
@@ -243,6 +245,7 @@ async function route(req, env) {
   // Profile owner (claimed_by, allowlisted member) or admin: save and publish the page layout.
   { const r = await peopleSession({ req, env, path, m, json, err, readJson, sb, sbJson, sbReady, placeAudit, actor: sess.email, isAdmin: role.isAdmin }); if (r) return r; }
   { const r = await prefsSession({ req, env, path, m, json, err, readJson, sbJson, sbReady, actor: sess.email }); if (r) return r; }
+  { const r = await focousSession({ path, m, req, json, err, readJson, sbJson, sbReady, env, actor: sess.email }); if (r) return r; }
   { const r = await expansionSession({ req, env, path, m, url, json, err, readJson, sbJson, sbReady, rateLimited, actor: sess.email, isAdmin: role.isAdmin }); if (r) return r; }
   { const r = await nodesSession({ req, env, path, m, url, json, err, readJson, sbJson, sbReady, rateLimited, actor: sess.email, isAdmin: role.isAdmin }); if (r) return r; }
 

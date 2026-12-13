@@ -178,3 +178,16 @@ test('menções e notificações: npub no texto vira p tag e notifica local', ()
   ], me.publicKey)
   assert.deepEqual(notes.map((n) => n.type).sort(), ['mention', 'reaction', 'reply'])
 })
+
+import { signReel, reelVideoUrl } from './focous.mjs'
+
+test('reel kind 22 com imeta de vídeo e perfil com foto do Google', () => {
+  const id = createIdentity()
+  const reel = signReel(id.secretKey, { title: 'Fala na Câmara', url: 'https://vulcao.org/videos/reels/x.mp4', speaker: 'Tupã' })
+  assert.equal(reel.kind, 22)
+  assert.equal(isValidEvent(reel), true)
+  assert.equal(reelVideoUrl(reel), 'https://vulcao.org/videos/reels/x.mp4')
+  assert.throws(() => signReel(id.secretKey, { title: 'x', url: 'http://inseguro.test/x.mp4' }))
+  const profile = parseProfile(signProfile(id.secretKey, { name: 'Tupã', about: '', picture: 'https://lh3.googleusercontent.com/a/foto' }))
+  assert.equal(profile.picture, 'https://lh3.googleusercontent.com/a/foto')
+})

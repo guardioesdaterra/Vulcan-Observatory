@@ -17,6 +17,14 @@ CHANGELOG atualizados.
   (lista local + kind 3 assinado quando desbloqueado).
 - **FOCOUS ciclo 3 — interação**: reações kind 7 com contagem dos relays
   e respostas kind 1 ligadas ao post pai, direto no feed.
+- **FOCOUS ciclos 4–5**: vínculo de perfil por prova de posse (kind 30078),
+  menções NIP-27 e notificações locais.
+- **FOCOUS ciclo 6 — dentro do app**: `/focous` e `/conta` fundidos; login
+  Google no onboarding e na conta gera a identidade com nome/foto do Google,
+  cofre cifrado sincronizado no servidor (só o blob fechado, nsec em texto
+  puro é recusada), índice público de todas as npubs do planalto
+  (`/api/focous/npubs`, migration 059) e reels publicáveis como posts do
+  fediverso (kind 22) com player vertical estilo Instagram no feed.
 - **FOCOUS ciclo 4 — vínculo de perfil (prova de posse)**: evento kind 30078
   assinado pela chave apontando para o slug em `/pessoa/`, publicado nos
   relays, com verificação reutilizável (`parseProfileLink`). Prova posse da
