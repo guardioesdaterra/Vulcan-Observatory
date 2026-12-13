@@ -306,13 +306,11 @@ html:not(.dark) :is(.cg-box,.cs-panel,.cm-box,.ec,.onb,.dlg-b,.page-sections-pan
 html:not(.dark) .bgv-scrim:not(.sec.dark *, .dam *) { background:linear-gradient(rgba(253,250,245,.92), rgba(253,250,245,.86) 50%, rgba(253,250,245,.94)) }
 html:not(.dark) .onb-bd { background:rgba(28,18,12,.42) }
 html:not(.dark) .onb-nav { background:linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.97) 45%); -webkit-backdrop-filter:none; backdrop-filter:none }
-html:not(.dark) :is(.onb-k,.onb-nums b,.onb-link) { color:var(--acc-t) }
+html:not(.dark) :is(.onb-k,.onb-link) { color:var(--acc-t) }
 html:not(.dark) :is(.onb-b:not(.ghost),.onb-chip[aria-pressed=true],.onb-bar b) { background:var(--acc-t); border-color:var(--acc-t) }
 html:not(.dark) .onb-chip[aria-pressed=true]:hover { border-color:var(--acc-t) }
 html:not(.dark) .onb-chip { border-color:rgba(23,19,17,.42) }
 html:not(.dark) .onb-chip:hover { border-color:rgba(23,19,17,.72) }
-html:not(.dark) .onb-mode { border-color:rgba(23,19,17,.3); background:#faf6f0 }
-html:not(.dark) .onb-mode[aria-checked=true] { color:#7a2405; box-shadow:0 0 0 1px var(--acc,#ff4b1f), 0 14px 34px rgba(255,75,31,.16) }
 html:not(.dark) .onb-b.ghost { border-color:rgba(23,19,17,.5) }
 
 /* Muted search labels still need readable contrast on solid white. */
@@ -323,10 +321,8 @@ html:not(.dark) .cs-panel .cs-input::placeholder { color:var(--mut); opacity:1 }
 @media (max-width:420px) {
   .onb-nav .onb-b { padding-inline:clamp(.35rem,2.3vw,.8rem); text-align:center; justify-content:center; min-width:0; letter-spacing:.05em }
   .onb .onb-nav { gap:.35rem }
-  .onb-s, .onb-nums li, .onb-mode { min-width:0 }
+  .onb-s { min-width:0 }
   .onb-h { overflow-wrap:anywhere }
-  .onb-nums, .onb-modes { grid-template-columns:minmax(0,1fr) }
-  .onb-nums span, .onb-mode span { overflow-wrap:anywhere }
 }
 
 /* The installation instructions must not compete with the page underneath. */

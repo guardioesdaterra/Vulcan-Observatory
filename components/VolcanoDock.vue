@@ -3,7 +3,9 @@
 // Dock vulcão: protótipo A/B/C do usuário (3 triângulos na base, 9 opções, shader WebGL 8-bit),
 // vindo do teste vulcan-dock-test.pages.dev. Aparece quando a navegação escolhida no onboarding é 'vulcao'.
 // Segurar e arrastar escolhe a categoria e a opção; soltar navega (a cortina bloom cuida da troca de rota).
+import { createDockPerformanceProbe } from '~/utils/dockPerformance'
 const { locale } = useLocale()
+const { useLightDock } = useDockMode()
 const route = useRoute()
 const router = useRouter()
 const nuxtApp = useNuxtApp()
@@ -57,7 +59,7 @@ const on = (t: any, ev: string, fn: any, o?: any) => { t.addEventListener(ev, fn
 onMounted(async () => {
   await nextTick()
   if (!rootEl.value || !cvEl.value || !svgEl.value) return
-  document.documentElement.classList.add('has-dock')
+
 
 // Edite os nomes aqui: 3 categorias (A, B, C) × 3 opções. A ordem dos .panel segue esta lista.
 const $=s=>document.querySelector(s),S=4;
@@ -80,7 +82,9 @@ const regs=polys.map(r=>{const n=r.u.length;let a=0,cx=0,cy=0;
  return{...r,sg:a>0?1:-1,cx,cy}});
 
 // ---------- WebGL: vulcão com floresta, montanhas e cachoeiras (pixel art) ----------
-const gl=cv.getContext("webgl",{antialias:false,powerPreference:"low-power"});
+let gl;
+try { gl=cv.getContext("webgl",{antialias:false,powerPreference:"low-power",failIfMajorPerformanceCaveat:true}); } catch {}
+if(!gl){ useLightDock(); return; }
 // máscara de cada categoria, gerada a partir das mesmas regiões usadas no toque
 const f=v=>v.toFixed(4);
 const inPoly=r=>r.u.map(([x0,y0],i)=>{const[x1,y1]=r.u[(i+1)%r.u.length];
@@ -190,20 +194,20 @@ let U={};
 function initGL(){
  const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s};
  const pr=gl.createProgram();
- gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
- gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
- if(!gl.getProgramParameter(pr,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(pr));
+ const vert=sh(gl.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"),frag=sh(gl.FRAGMENT_SHADER,FS);
+ gl.attachShader(pr,vert);gl.attachShader(pr,frag);gl.linkProgram(pr);
+ gl.deleteShader(vert);gl.deleteShader(frag);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){ gl.deleteProgram(pr); return false; }
  gl.useProgram(pr);
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  const loc=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
  ["res","P","A","t","R","press","rip","G","dim","lift"].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
  gl.clearColor(0,0,0,0);
+ offs.push(()=>{gl.deleteBuffer(b);gl.deleteProgram(pr);});
+ return true;
 }
-if(gl){
- initGL();
- cv.addEventListener("webglcontextlost",ev=>ev.preventDefault());
- cv.addEventListener("webglcontextrestored",()=>{initGL();gl.viewport(0,0,cv.width,cv.height);});
-}else dock.classList.add("nogl");
+try { if (!initGL()) { useLightDock(); return; } } catch { useLightDock(); return; }
+on(cv,"webglcontextlost",()=>useLightDock());
 
 // ---------- Dock ----------
 let Rmax,W,H,cx,cy,sel=[],els=[],gs=[],hv=-1,hs=0,hz=0,home=0,ox=0,oy=0,z=REST,pid=null,drawn=0;
@@ -313,9 +317,18 @@ on(window,"scroll",()=>dirty=true,{passive:true});
 let rz=0;on(window,"resize",()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(size);});
 
 const seen=new Map();
+const measure=createDockPerformanceProbe();
+const initializedAt=performance.now();
+let sampleAfter=initializedAt+2500;
+on(document,"visibilitychange",()=>{measure(performance.now(),false);sampleAfter=performance.now()+1000;});
+watch(()=>route.fullPath,()=>{measure(performance.now(),false);sampleAfter=performance.now()+1200;});
 function css(el,p,v){const k=el.id+p;if(seen.get(k)!==v){seen.set(k,v);el.style[p]=v;}}
 function frame(now){
- if(!alive)return;raf=requestAnimationFrame(frame);
+ if(!alive)return;
+ // Ignore hidden/covered routes and onboarding, and never swap while someone is holding the dock.
+ const eligible=now>=sampleAfter&&!document.hidden&&!drag&&!document.documentElement.matches('.mapa-pg,.menu-open,.cm-lock,.vdock-hold')&&!document.querySelector('.onb-bd');
+ if(measure(now,eligible)){ useLightDock(); return; }
+ raf=requestAnimationFrame(frame);
  const busy=drag||e>0||hz>0||hv>=0||dirty;
  if(!busy&&now-drawn<32)return;
  drawn=now;
@@ -353,14 +366,14 @@ size();raf=requestAnimationFrame(frame);
   cur = curOf(); mark()
   watch(() => route.path, () => { cur = curOf(); mark(); dirty = true })
   watch(locale, () => { D = mkD(); build(); mark(); drawHint() })
-  offs.push(() => { gl = null })
+
 })
 onBeforeUnmount(() => {
   alive = false
   cancelAnimationFrame(raf)
   offs.forEach((f) => f())
   const h = document.documentElement
-  h.classList.remove('has-dock'); h.classList.remove('vdock-hold')
+  h.classList.remove('vdock-hold')
   h.style.removeProperty('--dock-h'); h.style.removeProperty('--vdock-full-h'); h.style.removeProperty('--vdock-oy')
 })
 </script>

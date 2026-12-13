@@ -21,8 +21,9 @@
 
 <script setup lang="ts">
 const { locale, setLocale, t } = useLocale()
-const { mode: dockMode, load: loadDockMode } = useDockMode()
-onMounted(loadDockMode)
+const { mode: dockMode } = useDockMode()
+onMounted(() => document.documentElement.classList.add('has-dock'))
+onBeforeUnmount(() => document.documentElement.classList.remove('has-dock'))
 // Detect the language once Nuxt is ready (the static HTML is Portuguese). A saved choice wins over the browser language.
 onNuxtReady(() => { const l = detectLocale(); if (l !== locale.value) setLocale(l); else document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR' })
 useHead(() => ({ title: t('Observatório do Vulcão · Planalto Alcalino') }))

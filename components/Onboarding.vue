@@ -15,35 +15,33 @@
         </section>
 
         <section v-else-if="step === 1" class="onb-s">
-          <p class="mono onb-k">{{ L('Os dados', 'The data') }}</p>
-          <h2 class="display onb-h">{{ L('O território em quatro números', 'The territory in four numbers') }}</h2>
-          <ul class="onb-nums">
-            <li v-for="n in NUMS" :key="n.v"><b class="display">{{ n.v }}</b><span>{{ L(n.pt, n.en) }}</span></li>
-          </ul>
-          <p class="onb-p onb-note">{{ L('Cada número do site traz a fonte e a data da publicação de onde veio. A lista completa está em Fontes.', 'Every number on the site carries the source and date of the publication it came from. The full list is under Sources.') }}</p>
-        </section>
-
-        <section v-else-if="step >= 2 && step <= 4" class="onb-s">
-          <p class="mono onb-k">{{ L('O que tem no site', 'What is on the site') }} {{ step - 1 }}/3</p>
-          <h2 class="display onb-h">{{ L(PAGES[step - 2].pt, PAGES[step - 2].en) }}</h2>
+          <p class="mono onb-k">{{ L('Por onde começar', 'Where to start') }}</p>
+          <h2 class="display onb-h">{{ L('Explore o planalto', 'Explore the plateau') }}</h2>
           <ul class="onb-feat">
-            <li v-for="f in PAGES[step - 2].items" :key="f.pt"><b>{{ L(f.pt, f.en) }}</b><span>{{ L(f.dpt, f.den) }}</span></li>
+            <li><b>{{ L('Mapa', 'Map') }}</b><span>{{ L('Veja as 13 cidades da caldeira, as águas e os lugares da região.', 'See the 13 cities around the caldera, local waters and places.') }}</span></li>
+            <li><b>{{ L('Explorar', 'Explore') }}</b><span>{{ L('Consulte painéis de água, mineração e cultura com fonte e data.', 'Browse water, mining and culture data with sources and dates.') }}</span></li>
+            <li><b>{{ L('Jornal e vídeos', 'Journal and videos') }}</b><span>{{ L('Acompanhe notícias e falas das sessões da Câmara.', 'Follow local news and watch City Council sessions.') }}</span></li>
           </ul>
         </section>
 
-        <section v-else-if="step === 5" class="onb-s">
+        <section v-else-if="step === 2" class="onb-s">
           <p class="mono onb-k">{{ L('Seus interesses', 'Your interests') }}</p>
           <h2 class="display onb-h">{{ L('O que você mais quer acompanhar?', 'What do you most want to follow?') }}</h2>
-          <p class="onb-p">{{ L('Marque quantos quiser. Guardamos só as escolhas e o identificador anônimo deste navegador, para saber quais partes do site importam mais.', 'Pick as many as you like. We store only your choices and this browser\'s anonymous identifier, to learn which parts of the site matter most.') }}</p>
-          <div class="onb-chips" role="group" :aria-label="L('Interesses', 'Interests')">
-            <button v-for="i in INTERESTS" :key="i.id" type="button" class="onb-chip" :aria-pressed="picked.includes(i.id)" @click="toggle(i.id)">{{ L(i.pt, i.en) }}</button>
-          </div>
+          <p class="onb-p">{{ L('Se quiser, marque seus temas. Guardamos suas escolhas com um identificador anônimo do navegador.', 'Pick any topics you like. We save your choices with an anonymous browser ID.') }}</p>
+          <details class="onb-prefs">
+            <summary>{{ L('Escolher temas (opcional)', 'Choose topics (optional)') }}</summary>
+            <div class="onb-chips" role="group" :aria-label="L('Interesses', 'Interests')">
+              <button v-for="i in INTERESTS" :key="i.id" type="button" class="onb-chip" :aria-pressed="picked.includes(i.id)" @click="toggle(i.id)">{{ L(i.pt, i.en) }}</button>
+            </div>
+          </details>
         </section>
 
-        <section v-else-if="step === 6" class="onb-s">
+        <section v-else class="onb-s">
           <p class="mono onb-k">{{ L('Boletim por cidade', 'City bulletin') }}</p>
           <h2 class="display onb-h">{{ L('Receba o que acontece na sua cidade', 'Get what happens in your city') }}</h2>
-          <p class="onb-p">{{ L('Entre, diga onde você mora e quais cidades frequenta. Toda semana ou todo mês, um boletim com notícias, Câmara e pedidos da população, cada item com fonte e data.', 'Sign in, tell us where you live and which cities you visit. Every week or every month, a bulletin with news, City Council and residents\' requests, each item with source and date.') }}</p>
+          <p class="onb-p">{{ L('Escolha as cidades que quer acompanhar. O boletim reúne notícias, Câmara e pedidos da população, sempre com fonte e data.', 'Sign in, tell us where you live and which cities you visit. Every week or every month, a bulletin with news, City Council and residents\' requests, each item with source and date.') }}</p>
+          <details class="onb-prefs">
+            <summary>{{ L('Ajustar cidades e frequência (opcional)', 'Set cities and frequency (optional)') }}</summary>
           <p class="mono onb-lbl">{{ L('Onde você mora', 'Where you live') }}</p>
           <div class="onb-chips" role="group" :aria-label="L('Cidade onde mora', 'City where you live')">
             <button v-for="c in CITIES" :key="c.slug" type="button" class="onb-chip" :aria-pressed="city === c.name" @click="city = city === c.name ? '' : c.name">{{ c.name }}</button>
@@ -57,32 +55,15 @@
             <button type="button" class="onb-chip" :aria-pressed="weekly" @click="weekly = !weekly">{{ L('Semanal', 'Weekly') }}</button>
             <button type="button" class="onb-chip" :aria-pressed="monthly" @click="monthly = !monthly">{{ L('Mensal', 'Monthly') }}</button>
           </div>
+          </details>
           <p class="onb-p onb-note">{{ L('O envio por e-mail só começa depois de você entrar e dar o consentimento na sua conta.', 'Email delivery only starts after you sign in and give consent in your account.') }} <NuxtLink to="/conta" class="onb-link" @click="skip">{{ L('Entrar ou criar conta', 'Sign in or sign up') }}</NuxtLink></p>
-        </section>
-
-        <section v-else class="onb-s">
-          <p class="mono onb-k">{{ L('Como navegar', 'How to navigate') }}</p>
-          <h2 class="display onb-h">{{ L('Dock ou Vulcão?', 'Dock or Volcano?') }}</h2>
-          <div class="onb-modes" role="radiogroup" :aria-label="L('Estilo de navegação', 'Navigation style')">
-            <button type="button" role="radio" class="onb-mode" :aria-checked="dock === 'dock'" @click="dock = 'dock'">
-              <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="2" width="116" height="66" fill="none" stroke="currentColor" stroke-width="2"/><rect x="18" y="52" width="84" height="12" rx="6" fill="currentColor"/></svg>
-              <b>Dock</b>
-              <span>{{ L('Barra na base da tela, com Início, Mapa, Explorar, Fontes e Sobre. Some ao rolar para baixo e volta ao rolar para cima, no celular e no computador. Passe o mouse ou segure um ícone para ver as seções.', 'A bar at the bottom of the screen with Home, Map, Explore, Sources and About. It hides when you scroll down and returns when you scroll up, on phone and desktop. Hover with the mouse or hold an icon to see its sections.') }}</span>
-            </button>
-            <button type="button" role="radio" class="onb-mode" :aria-checked="dock === 'vulcao'" @click="dock = 'vulcao'">
-              <svg viewBox="0 0 120 70" aria-hidden="true"><rect x="2" y="2" width="116" height="66" fill="none" stroke="currentColor" stroke-width="2"/><path d="M38 62 60 22 82 62Z" fill="currentColor"/><path d="M55 30 60 20 65 30Z" fill="#ff4b1f"/></svg>
-              <b>{{ L('Vulcão', 'Volcano') }}</b>
-              <span>{{ L('Um vulcão 8-bit na base da tela. Segure e arraste para escolher a trilha — Explorar, Cidades e ação ou Notícias e sobre — e solte para abrir. Funciona com toque, mouse e teclado.', 'An 8-bit volcano at the bottom of the screen. Hold and drag to pick a trail — Explore, Cities and action or News and about — and release to open. Works with touch, mouse and keyboard.') }}</span>
-            </button>
-          </div>
-          <p class="onb-p onb-note">{{ L('Dá para mudar depois em Ver a apresentação, no rodapé.', 'You can change it later under Watch the introduction, in the footer.') }}</p>
         </section>
 
         <footer class="onb-nav">
           <button v-if="step > 0" type="button" class="onb-b ghost" @click="step--">{{ L('Voltar', 'Back') }}</button>
           <span class="onb-sp" />
           <button v-if="step < TOTAL - 1" type="button" class="onb-b" @click="step++">{{ L('Continuar', 'Continue') }}</button>
-          <button v-else type="button" class="onb-b" :disabled="!dock" @click="finish">{{ L('Concluir', 'Finish') }}</button>
+          <button v-else type="button" class="onb-b" @click="finish">{{ L('Concluir', 'Finish') }}</button>
         </footer>
       </div>
     </div>
@@ -97,33 +78,10 @@ const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const pad = (n: number) => String(n).padStart(2, '0')
 const route = useRoute()
-const { mode, load: loadMode, set: setMode } = useDockMode()
-const TOTAL = 8
-const open = ref(false), step = ref(0), picked = ref<string[]>([]), city = ref(''), visits = ref<string[]>([]), weekly = ref(true), monthly = ref(false), dock = ref<'' | 'dock' | 'vulcao'>('')
+const { mode } = useDockMode()
+const TOTAL = 4
+const open = ref(false), step = ref(0), picked = ref<string[]>([]), city = ref(''), visits = ref<string[]>([]), weekly = ref(true), monthly = ref(false)
 const box = ref<HTMLElement | null>(null)
-const NUMS = [
-  { v: '13', pt: 'cidades em volta da caldeira', en: 'cities around the caldera' },
-  { v: '33 km', pt: 'de diâmetro da caldeira', en: 'caldera diameter' },
-  { v: '1.300 m', pt: 'de altitude média do planalto', en: 'average plateau altitude' },
-  { v: '800 km²', pt: 'de área do Maciço Alcalino', en: 'area of the Alkaline Massif' },
-]
-const PAGES = [
-  { pt: 'Ver e entender o território', en: 'See and understand the territory', items: [
-    { pt: 'Mapa', en: 'Map', dpt: 'O território em camadas: cidades, águas, áreas protegidas e lugares cadastrados.', den: 'The territory in layers: cities, waters, protected areas and registered places.' },
-    { pt: 'Explorar', en: 'Explore', dpt: 'Painéis de dados por tema, cada um com a fonte citada.', den: 'Data panels by theme, each with its cited source.' },
-    { pt: 'Camadas do vulcão', en: 'Volcano layers', dpt: 'A geologia da caldeira, da rocha às águas.', den: 'The caldera geology, from rock to water.' },
-  ] },
-  { pt: 'Água, minério e cidades', en: 'Water, mining and cities', items: [
-    { pt: 'Barragens', en: 'Dams', dpt: 'Situação das barragens em Caldas, a partir do boletim da ANM.', den: 'Status of the dams in Caldas, from the ANM bulletin.' },
-    { pt: 'Terras raras', en: 'Rare earths', dpt: 'O que se sabe publicamente sobre a mineração de terras raras na região.', den: 'What is publicly known about rare earth mining in the region.' },
-    { pt: 'Treze cidades e boletim', en: 'Thirteen cities and bulletin', dpt: 'Uma página por município e um boletim com notícias e pedidos da sua cidade.', den: 'A page for each municipality and a bulletin with news and requests from your city.' },
-  ] },
-  { pt: 'Gente, ciência e memória', en: 'People, science and memory', items: [
-    { pt: 'Cultura, coletivos e movimentos', en: 'Culture, collectives and movements', dpt: 'Pontos de cultura e organizações da região, com crédito às fontes.', den: 'Culture points and organizations in the region, with source credit.' },
-    { pt: 'Ciência, história e biblioteca', en: 'Science, history and library', dpt: 'Artigos, linha do tempo e documentos reunidos em um lugar.', den: 'Articles, timeline and documents gathered in one place.' },
-    { pt: 'Notícias e canais', en: 'News and channels', dpt: 'Manchetes da região e canais oficiais de denúncia e acesso.', den: 'Regional headlines and official channels for reports and access.' },
-  ] },
-]
 const INTERESTS = [
   { id: 'mapa', pt: 'Mapa', en: 'Map' }, { id: 'agua', pt: 'Água', en: 'Water' }, { id: 'barragens', pt: 'Barragens', en: 'Dams' },
   { id: 'terras-raras', pt: 'Terras raras', en: 'Rare earths' }, { id: 'cidades', pt: 'Minha cidade', en: 'My city' }, { id: 'cultura', pt: 'Cultura', en: 'Culture' },
@@ -138,23 +96,22 @@ const anon = () => {
 const send = async (completed: boolean) => {
   try { localStorage.setItem('vo-onboarded', completed ? 'done' : 'skipped'); localStorage.setItem('vo-interests', JSON.stringify(picked.value)) } catch {}
   try {
-    await vulcanApi('/onboarding', { method: 'POST', body: { v: 1, anon_id: anon(), interests: picked.value, dock_mode: dock.value || undefined, city: city.value || undefined, locale: locale.value, completed, steps_seen: step.value + 1 } })
+    await vulcanApi('/onboarding', { method: 'POST', body: { v: 1, anon_id: anon(), interests: picked.value, dock_mode: mode.value, city: city.value || undefined, locale: locale.value, completed, steps_seen: step.value + 1 } })
   } catch { /* the backend may be behind; the choices stay in this browser */ }
 }
 const close = () => { open.value = false; document.documentElement.classList.remove('cm-lock') }
 const skip = () => { send(false); close() }
-const finish = async () => {
-  setMode(dock.value)
+const finish = () => {
   if (city.value || visits.value.length) { const p = loadLocalPrefs(); savePrefs({ ...p, home: city.value || p.home, visits: visits.value, weekly: weekly.value, monthly: monthly.value }).catch(() => {}) }
-  await send(true); close()
+  send(true); close()
 }
 const show = () => {
-  step.value = 0; dock.value = mode.value; { const p = loadLocalPrefs(); city.value = p.home; visits.value = p.visits; weekly.value = p.weekly; monthly.value = p.monthly } try { picked.value = JSON.parse(localStorage.getItem('vo-interests') || '[]') } catch { picked.value = [] }
+  step.value = 0; { const p = loadLocalPrefs(); city.value = p.home; visits.value = p.visits; weekly.value = p.weekly; monthly.value = p.monthly } try { picked.value = JSON.parse(localStorage.getItem('vo-interests') || '[]') } catch { picked.value = [] }
   open.value = true; nextTick(() => box.value?.focus())
 }
+watch(step, () => { if (box.value) box.value.scrollTop = 0 })
 const onEvt = () => show()
 onMounted(() => {
-  loadMode()
   addEventListener('vo:onboarding', onEvt)
   const forced = new URLSearchParams(location.search).get('onboarding') === '1'
   let seen = ''; try { seen = localStorage.getItem('vo-onboarded') || '' } catch {}
@@ -183,23 +140,19 @@ onMounted(() => {
 .onb-k { margin:0; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:#ff7a4d }
 .onb-h { margin:0; font-size:clamp(2rem,6.4vw,3.8rem); line-height:.98; letter-spacing:-.02em }
 .onb-p { margin:0; font-size:1.02rem; line-height:1.5; max-width:56ch } .onb-note { font-size:.9rem; opacity:.8 }
-.onb-nums { list-style:none; margin:.4rem 0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:12px }
-.onb-nums li { border-top:3px solid currentColor; padding-top:.5rem; display:flex; flex-direction:column; gap:.2rem } .onb-nums b { font-size:clamp(2rem,6vw,3.4rem); line-height:1; color:var(--acc,#ff4b1f); font-weight:400 } .onb-nums span { font-size:.88rem }
 .onb-feat { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.8rem } .onb-feat li { display:flex; flex-direction:column; gap:.15rem; border-left:4px solid var(--acc,#ff4b1f); padding-left:.8rem } .onb-feat b { font-size:1rem } .onb-feat span { font-size:.92rem; line-height:1.4; opacity:.85 }
+.onb-prefs summary { cursor:pointer; min-height:44px; padding:.45rem .2rem; font-size:.86rem; font-weight:700; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair); overflow-wrap:anywhere }
+.onb-prefs[open] .onb-chips { margin:.45rem 0 .85rem }
 .onb-lbl { margin:.4rem 0 0; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; opacity:.75 }
 .onb-link { text-decoration:underline; font-weight:700 }
 .onb-chips { display:flex; flex-wrap:wrap; gap:8px }
 .onb-chip { all:unset; box-sizing:border-box; cursor:pointer; min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid rgba(255,255,255,.3); border-radius:99px; font:600 .85rem/1 var(--sans); transition:border-color .25s, background .25s } .onb-chip:hover { border-color:rgba(255,255,255,.6) }
 .onb-chip[aria-pressed=true] { background:var(--acc,#ff4b1f); border-color:var(--acc,#ff4b1f); color:#fff }
-.onb-chip:focus-visible, .onb-b:focus-visible, .onb-mode:focus-visible, .onb-x:focus-visible { outline:3px solid var(--acc,#ff4b1f); outline-offset:2px }
-.onb-modes { display:grid; grid-template-columns:1fr 1fr; gap:14px }
-.onb-mode { all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; gap:.5rem; padding:14px; border:1px solid rgba(255,255,255,.22); border-radius:18px; background:rgba(255,255,255,.04); transition:border-color .25s, box-shadow .25s }
-.onb-mode svg { width:100%; height:auto; max-height:90px } .onb-mode b { font-size:1.15rem } .onb-mode span { font-size:.86rem; line-height:1.4; opacity:.85 }
-.onb-mode[aria-checked=true] { border-color:var(--acc,#ff4b1f); box-shadow:0 0 0 1px var(--acc,#ff4b1f), 0 14px 34px rgba(255,75,31,.22); color:#ffb199 }
+.onb-chip:focus-visible, .onb-b:focus-visible, .onb-prefs summary:focus-visible, .onb-x:focus-visible { outline:3px solid var(--acc,#ff4b1f); outline-offset:2px }
 .onb > * { flex:none; position:relative; z-index:1 }
 .onb-nav { display:flex; align-items:center; gap:.6rem; position:sticky; bottom:-1px; z-index:2; margin-top:.4rem; padding:.7rem 0 .2rem; background:linear-gradient(180deg, rgba(11,9,9,0), rgba(11,9,9,.98) 45%); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) } .onb-sp { flex:1 }
 .onb-b { all:unset; box-sizing:border-box; cursor:pointer; min-height:48px; display:inline-flex; align-items:center; padding:0 1.5rem; background:var(--acc,#ff4b1f); color:#fff; font:700 .85rem/1 var(--sans); letter-spacing:.1em; text-transform:uppercase }
 .onb-b.ghost { background:none; color:inherit; border:1px solid rgba(255,255,255,.35); border-radius:99px } .onb-b { border-radius:99px } .onb-b[disabled] { opacity:.45; cursor:not-allowed }
-@media (max-width:640px) { .onb-modes, .onb-nums { grid-template-columns:1fr } .onb-s { min-height:0 } }
+@media (max-width:640px) { .onb-s { min-height:0 } }
 @media (prefers-reduced-motion:reduce) { .onb-bar b { transition:none } }
 </style>

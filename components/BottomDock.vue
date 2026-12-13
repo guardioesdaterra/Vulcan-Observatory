@@ -35,7 +35,6 @@ const DOCK = [
 ]
 const clean = (p: string) => p.replace(/\/+$/, '') || '/'
 const isOn = (to: string) => clean(route.path) === clean(to)
-const narrow = ref(false)
 const sub = ref('')
 const subs = (to: string) => navFor(to)
 let timer = 0, held = false, sx = 0, sy = 0
@@ -52,8 +51,9 @@ const move = (e: PointerEvent) => { if (Math.hypot(e.clientX - sx, e.clientY - s
 const click = (e: Event) => { if (held) { e.preventDefault(); held = false } else sub.value = '' }
 const key = (e: KeyboardEvent, to: string) => { if (e.key === 'ArrowUp' || (e.key === 'F10' && e.shiftKey)) { e.preventDefault(); openSub(to) } else if (e.key === 'Escape') sub.value = '' }
 watch(() => route.fullPath, () => (sub.value = ''))
-const { mode: dockMode, load: loadDockMode } = useDockMode()
-const show = computed(() => dockMode.value === 'dock' || (dockMode.value === '' && narrow.value))
+const { mode: dockMode } = useDockMode()
+const show = computed(() => dockMode.value === 'dock')
+watch(show, (visible) => { if (visible) { away.value = false; lastY = window.scrollY } })
 // Auto-hide: slides away while scrolling down, returns on scroll up, near the page bottom, or when the pointer reaches the bottom edge
 const away = ref(false)
 let lastY = 0
@@ -65,19 +65,9 @@ const onScroll = () => {
 }
 const onMove = (e: PointerEvent) => { if (e.pointerType === 'mouse' && e.clientY > innerHeight - 90) away.value = false }
 onMounted(() => {
-  loadDockMode()
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('pointermove', onMove, { passive: true })
   onBeforeUnmount(() => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', onMove) })
 })
-onMounted(() => {
-  const mq = matchMedia('(max-width: 800px)')
-  const f = () => { narrow.value = mq.matches }
-  f(); mq.addEventListener('change', f)
-  onBeforeUnmount(() => mq.removeEventListener('change', f))
-})
-// html.has-dock reserves the space (body padding) and lifts the floating buttons above the dock
-watch(show, (v) => { if (import.meta.client) document.documentElement.classList.toggle('has-dock', v) }, { immediate: true })
-onBeforeUnmount(() => { if (import.meta.client) document.documentElement.classList.remove('has-dock') })
 </script>
 
 <style>
