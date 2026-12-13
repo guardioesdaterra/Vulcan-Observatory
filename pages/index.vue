@@ -14,6 +14,7 @@
 
     <Marquee class="band display" :speed="90"><span>{{ t(`Água é bem comum`) }}</span><i class="dot" aria-hidden="true" /><span>{{ t(`Evidência da comunidade`) }}</span><i class="dot" aria-hidden="true" /><span>{{ t(`Planalto Vulcânico`) }}</span><i class="dot" aria-hidden="true" /></Marquee>
 
+    <HomeNow :news="news" :posts="posts" :entities="entities.entities" :dam-levels="damLevels" :dam-until="damUntil" />
 
     <!-- 01 MANIFESTO -->
     <section id="manifesto" class="vbg sec manifesto">
@@ -169,19 +170,6 @@
         <div class="fs-row fs-l lb-sep"><FaunaSil id="sagui" /></div>
         <div class="fs-row fs-r lb-sep"><FaunaSil id="libelula" /></div>
       </div>
-    </section>
-
-    <!-- 10 NEWS -->
-    <section id="news" class="vbg sec news">
-      <BgVideo clip="scene-05" bg="bg-05" :bubble="false" />
-      <div class="chap mono"><b>09</b><i /><span>{{ t(`Agora na região`) }}</span></div>
-      <h2 class="display big">{{ t(`Manchetes`) }}</h2>
-      <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
-      <Defer><LazyVoGlassList hydrate-on-visible variant="panel" tag="ul" class="n-list" :n="4" :step="8" lazy>
-        <li v-for="n in news" :key="n.id" class="n-item"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ (n.published_at || n.source.collected_at).slice(0, 10) }}</span><span class="n-t display">{{ n.title }}</span><span class="mono mut">{{ n.city }} · {{ n.source.name }}</span></a><ContributeBtn :city="n.city" kind="noticia" :note="n.title" :text="t('Sugerir fonte')" sm /></li>
-      </LazyVoGlassList></Defer>
-      <p class="mono mut cap">{{ t(`Só título e link, com cidade, fonte e data de publicação. Filtrado por município e tema (água, mineração, terras raras, radioatividade, ambiente). Coleta a cada 6 horas.`) }}</p>
-      <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
     </section>
 
     <!-- 11 DIRETORIO -->
@@ -341,7 +329,7 @@ const LIB = computed(() => [
   { l: 'Agentes', to: '#diretorio', c: String(agents.value.length || eg.value?.agents || '') },
   { l: 'Pontos de cultura e turismo', to: '/explorar?tipo=ponto_turistico#dir', c: String(ents('ponto_turistico').length) },
   { l: 'Nascentes', to: '/explorar?tipo=nascente#dir', c: String(ents('nascente').length) },
-  { l: 'Manchetes', to: '#news', c: String(ents('noticia').length) },
+  { l: 'Manchetes', to: '#agora', c: String(ents('noticia').length) },
   { l: 'Posts', to: '/posts', c: String(posts.value.length || '') },
   { l: 'Canais oficiais', to: '#canais', c: String(canais.value?.items?.length ?? '') },
 ])
