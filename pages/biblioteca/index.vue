@@ -1,6 +1,6 @@
 <template>
   <main class="lib">
-    <PageHead :kicker="t('Acervo do Observatório')" :title="t('Biblioteca do Vulcão')" :lede="t('Documentário, pessoas e instituições, pesquisas e território, sempre com fonte e data. Esta é a primeira fatia navegável.')" />
+    <PageHead :kicker="t('Acervo do Observatório')" :title="t('Biblioteca do Vulcão')" :lede="t('Documentário, pessoas e instituições, pesquisas e registros sobre o território, com links para as fontes.')" />
     <p class="lib-note mono">{{ note }}</p>
 
     <section class="lib-hero gl gl-panel">
@@ -63,7 +63,7 @@
     <section aria-labelledby="lib-culture">
       <div class="lib-head">
         <h2 id="lib-culture" class="display">{{ t('Território, cultura e história') }}</h2>
-        <p class="mono mut">{{ cultureData?.records?.length || 0 }} {{ t('fichas selecionadas para prévia') }}</p>
+        <p class="mono mut">{{ cultureData?.records?.length || 0 }} {{ t('fichas selecionadas') }}</p>
       </div>
       <div v-for="g in previewGroups" :key="g.id" class="lib-cat">
         <h3 class="display lib-cat-h">{{ g.title }}</h3>
@@ -93,7 +93,7 @@ const en = computed(() => locale.value === 'en')
 const english: Record<string,string> = {
   'Acervo do Observatório': 'Observatory collections',
   'Biblioteca do Vulcão': 'Volcano Library',
-  'Documentário, pessoas e instituições, pesquisas e território, sempre com fonte e data. Esta é a primeira fatia navegável.': 'Browse the documentary, people and organizations, research and regional history. Records link to their sources.',
+  'Documentário, pessoas e instituições, pesquisas e registros sobre o território, com links para as fontes.': 'Browse the documentary, people and organizations, research and records about the region, with links to their sources.',
   'Documentário': 'Documentary',
   'Bhumisparsha School, publicado no YouTube': 'Bhumisparsha School, published on YouTube',
   'transcrito em': 'transcribed on',
@@ -113,7 +113,7 @@ const english: Record<string,string> = {
   'Só metadados e link da fonte; acesso e PDF seguem a fonte.': 'Metadata and source link only. Check the original source for access and any PDF.',
   'Fonte verificada': 'Verified source',
   'Território, cultura e história': 'Territory, culture and history',
-  'fichas selecionadas para prévia': 'selected preview records',
+  'fichas selecionadas': 'selected records',
   'Região': 'Region',
   'fonte pública': 'public source',
   'ficha técnica': 'credits',
@@ -163,6 +163,10 @@ const abs = (url: string) => (url.startsWith('/') && !url.startsWith('//') ? use
 </script>
 
 <style scoped>
+.lib :deep(.page-head h1) { overflow-wrap:anywhere }
+@media (max-width: 600px) {
+  .lib :deep(.page-head h1) { font-size:clamp(2.8rem, 12vw, 4rem); line-height:.96; text-wrap:balance }
+}
 .lib { color: var(--ink) }
 .lib-note { max-width:64ch; color:var(--mut); margin:-1rem 0 2rem }
 .lib-hero { border:1px solid var(--hair); border-radius:var(--r); padding:clamp(1.2rem,3vw,2.2rem); margin-bottom:clamp(3rem,7vw,5rem) }

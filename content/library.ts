@@ -68,6 +68,6 @@ export const PEOPLE: LibraryPerson[] = [
 ]
 
 export const SOURCES_NOTE = {
-  pt: 'Primeira fatia local: reúne uma seleção de registros e suas fontes.',
-  en: 'First local slice: a selection of records and their sources.',
+  pt: 'Seleção editorial inicial do Observatório.',
+  en: 'An initial editorial selection from the Observatory.',
 }
