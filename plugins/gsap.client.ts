@@ -1,14 +1,8 @@
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText } from 'gsap/SplitText'
-import { Flip } from 'gsap/Flip'
-import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 import Lenis from 'lenis'
 
-// GSAP 3 (all plugins are free). Lenis only schedules frames while scrolling and reports them to ScrollTrigger.
+// Lenis only schedules frames while scrolling. GSAP is loaded on demand by loadGsap()
+// (composables/useGsap.ts), which wires ScrollTrigger to Lenis once it arrives.
 export default defineNuxtPlugin(() => {
-  gsap.registerPlugin(ScrollTrigger, SplitText, Flip, ScrollToPlugin)
-  gsap.defaults({ ease: 'power3.out', duration: 0.9 })
   let lenis: Lenis | null = null
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     lenis = new Lenis({
@@ -20,7 +14,6 @@ export default defineNuxtPlugin(() => {
       // Other nested scroll containers (panes, rails and lists) remain native too.
       allowNestedScroll: true,
     })
-    lenis.on('scroll', ScrollTrigger.update)
   }
-  return { provide: { gsap, ScrollTrigger, SplitText, Flip, lenis } }
+  return { provide: { lenis } }
 })
