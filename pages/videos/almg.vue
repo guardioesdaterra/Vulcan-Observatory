@@ -18,31 +18,16 @@
       <p v-if="!ready" class="availability" role="status">{{ l('Os 27 cortes em MP4 estão temporariamente indisponíveis. Não há botão de download ativo enquanto os arquivos não passam por uma nova verificação.', 'The 27 MP4 cuts are temporarily unavailable. No download button is active until the files pass a new verification.') }}</p>
     </section>
 
-    <section class="resource-card" aria-labelledby="almg-cuts-title">
-      <p class="mono eyebrow">{{ l('Metadados públicos', 'Public metadata') }}</p>
-      <h2 id="almg-cuts-title" class="display">{{ l('Cortes identificados', 'Identified cuts') }}</h2>
-      <p v-if="status === 'pending' || status === 'idle'" role="status">{{ l('Carregando a lista pública…', 'Loading the public list…') }}</p>
-      <p v-else-if="!cuts.length" role="status">{{ l('Não foi possível carregar a lista agora.', 'The list could not be loaded right now.') }} <button type="button" class="text-btn" @click="refresh()">{{ l('Tentar de novo', 'Try again') }}</button></p>
-      <ol v-else class="cut-list">
-        <li v-for="cut in cuts" :key="cut.id">
-          <span class="cut-title">{{ cut.title }}</span>
-          <span class="cut-speaker">{{ cut.speaker }}</span>
-          <div v-if="ready" class="resource-actions">
-            <NuxtLink class="btn line" :to="{ path: '/videos/', query: { reel: cut.id } }">{{ l('Assistir', 'Watch') }}</NuxtLink>
-            <a class="btn line" :href="cut.download" target="_blank" rel="noopener noreferrer">{{ l('Baixar MP4', 'Download MP4') }}</a>
-          </div>
-          <span v-else class="badge warn">{{ l('Arquivo indisponível', 'File unavailable') }}</span>
-        </li>
-      </ol>
-    </section>
+    <AlmgArchiveGallery :clips="cuts" :status="status" @retry="refresh()" />
   </main>
 </template>
 
 <script setup lang="ts">
-import { ALMG_ID, almgReady, almgCutLabel } from '~/utils/almgPublication.mjs'
+import { almgGalleryReadyIds } from '~/utils/almgGalleryReady.mjs'
+import { ALMG_ID, almgCutLabel } from '~/utils/almgPublication.mjs'
 import { manifestUrl } from '~/utils/sessionGallery'
 
-type PublicCut = { id?: string; speaker?: string; title?: string; download_url?: string }
+type PublicCut = { id?: string; speaker?: string; title?: string; url?: string; download_url?: string }
 type PublicEvent = { id?: string; reels?: PublicCut[] }
 type PublicManifest = { events?: PublicEvent[] }
 
@@ -52,12 +37,14 @@ const l = (pt: string, en: string) => locale.value === 'en' ? en : pt
 useHead({ title: 'Assembleia Legislativa de MG · Vídeos do Observatório' })
 const { data, status, refresh } = await useFetch<PublicManifest>(manifestUrl, { server: false, getCachedData: () => undefined })
 const matches = computed(() => (data.value?.events || []).filter(event => event.id === ALMG_ID))
-const event = computed(() => matches.value[0])
+const event = computed(() => matches.value.length === 1 ? matches.value[0] : undefined)
 const revision = useRuntimeConfig().public.almgPublication
-const ready = computed(() => matches.value.length === 1 && almgReady(event.value, revision))
+const readyIds = computed(() => almgGalleryReadyIds(data.value?.events, revision))
+const ready = computed(() => readyIds.value.size === 27)
 const cuts = computed(() => event.value?.reels?.flatMap((cut, index) => {
   if (!cut.id) return []
-  return [{ id: cut.id, title: almgCutLabel(index, locale.value), speaker: 'ALMG', download: ready.value ? cut.download_url : undefined }]
+  const playable = readyIds.value.has(cut.id)
+  return [{ id: cut.id, title: almgCutLabel(index, locale.value), url: playable ? cut.url || '' : '', download: playable ? cut.download_url : undefined }]
 }) || [])
 </script>
 

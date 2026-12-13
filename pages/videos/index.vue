@@ -50,20 +50,7 @@
 
     <SessionGallery v-if="isChamber" initial-all :manifest="data" :status="status" @retry="refresh()" />
 
-    <section v-else-if="isAlmg" class="unavailable-list" aria-labelledby="almg-inline-title">
-      <h2 id="almg-inline-title" class="event-heading">{{ locale === 'en' ? 'Identified cuts' : 'Cortes identificados' }}</h2>
-      <ol>
-        <li v-for="(v, i) in current.reels" :key="v.id">
-          <span class="cut-index mono">{{ String(i + 1).padStart(2, '0') }}</span>
-          <span class="cut-main"><strong>{{ v.title || v.speaker }}</strong><small>{{ v.speaker }}</small></span>
-          <div v-if="almgAvailable" class="event-actions">
-            <button type="button" class="btn line" @click="openFeed(v.id)">{{ locale === 'en' ? 'Watch' : 'Assistir' }}</button>
-            <a class="btn line" :href="v.download" target="_blank" rel="noopener noreferrer">{{ locale === 'en' ? 'Download MP4' : 'Baixar MP4' }}</a>
-          </div>
-          <span v-else class="badge warn">{{ locale === 'en' ? 'File unavailable' : 'Arquivo indisponível' }}</span>
-        </li>
-      </ol>
-    </section>
+    <AlmgArchiveGallery v-else-if="isAlmg" :clips="current.reels" :status="status" @retry="refresh()" />
 
     <section v-else-if="isPrata" class="event-panel prata-panel" aria-labelledby="prata-panel-title">
       <div>
@@ -154,7 +141,8 @@
 
 <script setup lang="ts">
 import { chamberDownloadUrl, chamberSaveSource } from '~/utils/reelDownload.mjs'
-import { ALMG_ID, almgReady, almgCutLabel } from '~/utils/almgPublication.mjs'
+import { almgGalleryReadyIds } from '~/utils/almgGalleryReady.mjs'
+import { ALMG_ID, almgCutLabel } from '~/utils/almgPublication.mjs'
 import { PRATA_DOCUMENTARY } from '~/content/prata-documentary'
 // The grid reads the public reels manifest served by the Worker (written as the
 // editors finalize each cut). No local manifest: new videos appear on their own.
@@ -268,10 +256,10 @@ const events = computed<EventVM[]>(() => {
   const raw: ReelEvent[] = legacy
     ? [{ ...catalog.find((e) => e.id === legacy.id), ...legacy, date: legacy.date || catalog.find((e) => e.id === legacy.id)?.date }, ...catalog.filter((e) => e.id !== legacy.id)]
     : catalog.length ? catalog : m.reels?.length ? [{ date: m.date, reels: m.reels }] : []
+  const readyIds = almgGalleryReadyIds(raw, almgRevision)
   return raw.filter(e => e.id !== 'prata-ativa-2024').map((e, ei) => {
     const id = e.id || `ev-${ei}`
-    const ready = raw.filter(event => event.id === ALMG_ID).length === 1 && almgReady(e, almgRevision)
-    const reels = (e.reels || []).map((r, i) => mapReel(r, i, id, ready))
+    const reels = (e.reels || []).map((r, i) => mapReel(r, i, id, readyIds.has(r.id || '')))
     return {
       id,
       label: e.label || e.name || e.title || (id === 'camara-2026-12-10' ? t('Sessão da Câmara') : t('Evento')),
