@@ -7,6 +7,7 @@
         <a class="btn line" :href="doc.source" target="_blank" rel="noopener noreferrer">{{ l('Ver o filme completo', 'Watch the full film') }}</a>
         <NuxtLink class="btn line" :to="doc.statements">{{ l('Consultar falas com minuto e fonte', 'Browse statements with timestamps and sources') }}</NuxtLink>
       </p>
+      <PrataCuts />
       <section aria-labelledby="prata-doc-credits">
         <h2 id="prata-doc-credits" class="display">{{ l('Ficha técnica', 'Credits') }}</h2>
         <p>{{ l('Créditos publicados na descrição do filme. Apoio ao filme não é o mesmo que prestar depoimento.', 'Credits from the film description. Supporting the film is not the same as giving testimony.') }}</p>

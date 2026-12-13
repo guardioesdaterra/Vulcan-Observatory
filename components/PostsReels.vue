@@ -13,6 +13,7 @@
         </a>
       </li>
     </ul>
+    <PrataCuts listing />
   </section>
 </template>
 <script setup lang="ts">
