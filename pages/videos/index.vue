@@ -308,7 +308,7 @@ const reelCount = (n: number) => `${n} ${n === 1 ? t('vídeo') : t('vídeos')}`
 // alongside the site. Reels published after the last frame batch simply fall
 // back to the plain card until the next batch lands.
 const appBase = useRuntimeConfig().app.baseURL.replace(/\/?$/, '/')
-const thumbFor = (v?: ReelVM) => v ? `${appBase}reels/thumbs/${encodeURIComponent(v.id)}.webp` : ''
+const thumbFor = (v?: Pick<ReelVM, 'id'>) => v ? `${appBase}reels/thumbs/${encodeURIComponent(v.id)}.webp` : ''
 const hideThumb = (e: Event) => { (e.target as HTMLImageElement | null)?.remove() }
 
 // Copy the Instagram caption with one tap; transient "copied" feedback.
