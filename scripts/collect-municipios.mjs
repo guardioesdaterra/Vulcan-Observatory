@@ -326,6 +326,7 @@ function heritage(c) {
 const OSMCAT = { attraction: 'atração', viewpoint: 'mirante', museum: 'museu', gallery: 'galeria', zoo: 'zoo', theme_park: 'parque temático', artwork: 'arte pública', hotel: 'hotel', guest_house: 'pousada', hostel: 'hostel', motel: 'motel', chalet: 'chalé', apartment: 'apartamento', camp_site: 'camping', waterfall: 'cachoeira', peak: 'pico', monument: 'monumento', memorial: 'memorial', church: 'igreja', ruins: 'ruínas', building: 'edifício histórico', spring: 'fonte', cave_entrance: 'gruta' }
 const OSMSTAY = new Set(['hotel', 'guest_house', 'hostel', 'motel', 'chalet', 'apartment', 'camp_site'])
 async function osmplaces(c) {
+  if (overpassDown) throw new Error('osmplaces: overpass unavailable (skipped after earlier failure in this run)')
   if (!c.osm_rel) throw new Error('osmplaces: no OSM relation id')
   const q = `[out:json][timeout:90];area(${3600000000 + c.osm_rel})->.a;(nwr(area.a)["tourism"~"^(attraction|viewpoint|museum|gallery|zoo|theme_park|hotel|guest_house|hostel|motel|chalet|apartment|camp_site)$"]["name"];nwr(area.a)["natural"~"^(waterfall|peak|cave_entrance)$"]["name"];nwr(area.a)["historic"~"^(monument|memorial|ruins|building)$"]["name"];);out center tags 400;`
   const hosts = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
@@ -334,7 +335,7 @@ async function osmplaces(c) {
     try { const r = await fetch(hosts[i % 3], { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(60000) }); if (r.ok) { const x = await r.json(); if (!/runtime error/.test(x.remark ?? '')) j = x } } catch {}
     if (!j) await sleep(3000 * 2 ** i)
   }
-  if (!j) throw new Error('osmplaces: overpass unavailable')
+  if (!j) { overpassDown = true; throw new Error('osmplaces: overpass unavailable') }
   const seen = new Set(), see = [], stay = []
   for (const e of j.elements) {
     const t = e.tags, key = t.natural === 'waterfall' || t.waterway === 'waterfall' ? 'waterfall' : (t.tourism ?? t.natural ?? t.historic), name = t.name
@@ -351,6 +352,7 @@ async function osmplaces(c) {
 // approved Maps places already on the site whose name says so. Each item keeps its source link. Nothing is invented.
 const FALLRE = /cachoeira|cascata|queda|salto |véu da noiva/i
 async function falls(c, ctx) {
+  if (overpassDown) throw new Error('falls: overpass unavailable (skipped after earlier failure in this run)')
   if (!c.osm_rel) throw new Error('falls: no OSM relation id')
   const q = `[out:json][timeout:60];area(${3600000000 + c.osm_rel})->.a;(nwr(area.a)["waterway"="waterfall"]["name"];nwr(area.a)["natural"="waterfall"]["name"];);out center tags 200;`
   const hosts = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
@@ -359,7 +361,7 @@ async function falls(c, ctx) {
     try { const r = await fetch(hosts[i % hosts.length], { method: 'POST', headers: { 'user-agent': UA, 'content-type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(q), signal: AbortSignal.timeout(60000) }); if (r.ok) { const x = await r.json(); if (Array.isArray(x.elements) && !/runtime error/.test(x.remark ?? '')) j = x } } catch {}
     if (!j) await sleep(3000 * 2 ** i)
   }
-  if (!j) throw new Error('falls: overpass unavailable')
+  if (!j) { overpassDown = true; throw new Error('falls: overpass unavailable') }
   const seen = new Set(), items = []
   for (const e of j.elements) {
     const name = e.tags?.name, url = `https://www.openstreetmap.org/${e.type}/${e.id}`
@@ -415,6 +417,12 @@ if (existsSync('public/data/entities.json')) ctx.entities = JSON.parse(readFileS
 for (const f of ['public/data/news.json', 'public/data/noticias.json']) if (existsSync(f)) { const j = JSON.parse(readFileSync(f, 'utf8')); ctx.news = j.items ?? j.entities ?? (Array.isArray(j) ? j : []); break }
 
 const BLOCKS = [['wikipedia', wikipedia], ['wikidata', wikidata], ['photos', photos], ['inat', inat], ['camara', camara], ['culture', culture], ['munic', munic], ['pnab', pnab], ['osm', overpass], ['wikisections', wikisections], ['ibge', ibge], ['heritage', heritage], ['spots', spots], ['geopark', geopark], ['osmplaces', osmplaces], ['falls', falls], ['gmapsplaces', gmapsplaces], ['visit', visit], ['cnuc', cnuc], ['news', news]]
+// Watchdog: the Actions job used to sit for hours and end "cancelled" with no diagnostics. Past the
+// deadline the run stops by itself, saying exactly which city/block it was on, so a stall is a failed
+// run with a reason instead of a silent cancellation. COLLECT_MAX_MINUTES overrides the default.
+const START = Date.now()
+const DEADLINE = START + (Number(process.env.COLLECT_MAX_MINUTES) || 25) * 60000
+const fmtS = (ms) => `${(ms / 1000).toFixed(1)}s`
 const index = { generated_at: now, cities: [] }
 let failed = 0
 for (const c of CITIES) {
@@ -424,8 +432,13 @@ for (const c of CITIES) {
   const doc = { slug: c.slug, name: c.name, uf: c.uf, ibge: c.ibge, lat: c.lat, lon: c.lon, generated_at: now, blocks: {}, status: [] }
   for (const [id, fn] of BLOCKS) {
     if (onlyBlocks.length && !onlyBlocks.includes(id)) { if (prev.blocks?.[id]) doc.blocks[id] = prev.blocks[id]; doc.status.push({ id, ok: true, kept: true }); continue }
-    try { const r = await fn(c, ctx); if (r === null) { doc.status.push({ id, ok: true, skipped: true }); continue } doc.blocks[id] = { fetched_at: now, ...r }; doc.status.push({ id, ok: true }) }
-    catch (e) { failed++; console.error(`FAIL ${c.slug}/${id}: ${e.message}`); if (prev.blocks?.[id]) doc.blocks[id] = { ...prev.blocks[id], stale: true }; doc.status.push({ id, ok: false, error: String(e.message).slice(0, 160), kept_previous: !!prev.blocks?.[id] }) }
+    if (Date.now() > DEADLINE) {
+      console.error(`STOP watchdog: ${Math.round((Date.now() - START) / 60000)} min elapsed, stopping at ${c.slug}/${id}. Cities already written keep fresh data; the rest keep the previous files.`)
+      process.exit(2)
+    }
+    const t0 = Date.now()
+    try { const r = await fn(c, ctx); if (r === null) { doc.status.push({ id, ok: true, skipped: true }); console.log(`ok ${c.slug}/${id} ${fmtS(Date.now() - t0)} (skipped)`); continue } doc.blocks[id] = { fetched_at: now, ...r }; doc.status.push({ id, ok: true }); console.log(`ok ${c.slug}/${id} ${fmtS(Date.now() - t0)}`) }
+    catch (e) { failed++; console.error(`FAIL ${c.slug}/${id} ${fmtS(Date.now() - t0)}: ${e.message}`); if (prev.blocks?.[id]) doc.blocks[id] = { ...prev.blocks[id], stale: true }; doc.status.push({ id, ok: false, error: String(e.message).slice(0, 160), kept_previous: !!prev.blocks?.[id] }) }
     await sleep(250)
   }
   applyEditor(doc)
