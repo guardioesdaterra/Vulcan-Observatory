@@ -5,7 +5,7 @@
 
     <p class="session-gallery-link"><NuxtLink to="/videos/10.12/">Galeria de 10/12 · seleção e downloads ↗</NuxtLink></p>
     <p v-if="events.length" class="step-label mono">01 · {{ t('Eventos') }}</p>
-    <nav v-if="events.length" class="ev-switch" :aria-label="t('Escolha o evento')">
+    <nav class="ev-switch" :aria-label="locale === 'en' ? 'Events and documentaries' : 'Eventos e documentários'">
       <button
         v-for="ev in events"
         :key="ev.id"
@@ -18,6 +18,10 @@
         <span class="ev-label">{{ ev.label }}</span>
         <span class="ev-meta mono">{{ [fmtDate(ev.date), reelCount(ev.reels.length)].filter(Boolean).join(' · ') }}</span>
       </button>
+      <NuxtLink class="ev-btn ev-documentary" to="/biblioteca/documentarios/prata-ativa/">
+        <span class="ev-label">Prata Ativa</span>
+        <span class="ev-meta mono">{{ locale === 'en' ? 'Documentary · 2024' : 'Documentário · 2024' }}</span>
+      </NuxtLink>
     </nav>
 
     <div v-if="people.length" class="split">
@@ -343,6 +347,7 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 /* Event switch */
 .ev-switch { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: clamp(1.4rem, 3vw, 2.2rem) }
 .ev-btn { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; padding: .9rem 1.3rem; border-radius: calc(var(--r) / 1.5); border: 1px solid rgba(253, 170, 89, .35); background: linear-gradient(160deg, rgba(13, 16, 32, .72), rgba(4, 6, 14, .6)); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); color: #f7f2ea; cursor: pointer; text-align: left; transition: border-color .3s, box-shadow .3s, transform .3s; font: inherit }
+.ev-documentary { text-decoration: none }
 .ev-btn:hover { border-color: #FDAA59; transform: translateY(-2px) }
 .ev-btn.on { border-color: #FDAA59; box-shadow: 0 0 0 1px rgba(253, 170, 89, .35), 0 10px 34px rgba(253, 170, 89, .16); background: linear-gradient(160deg, rgba(253, 170, 89, .16), rgba(13, 16, 32, .7)) }
 .ev-label { font-size: 1.05rem; letter-spacing: .01em; color: #fff4e2 }
