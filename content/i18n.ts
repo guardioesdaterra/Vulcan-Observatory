@@ -1,5 +1,7 @@
 // English dictionary, keyed by the Portuguese source text. Missing keys fall back to Portuguese.
 export const EN: Record<string, string> = {
+ "Biblioteca do Vulcão": "Volcano Library",
+ "Ficha do documentário": "Documentary record",
  "Agora no planalto": "On the plateau now",
  "O que está acontecendo": "What’s happening",
  "Abrir o mapa vivo": "Open the live map",

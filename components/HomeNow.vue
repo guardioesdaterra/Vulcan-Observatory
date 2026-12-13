@@ -3,7 +3,7 @@
     <div class="chap mono"><b>02</b><i /><span>{{ t('Agora no planalto') }}</span></div>
     <div class="hn-head">
       <h2 id="hn-h" class="display hn-h">{{ t('O que está acontecendo') }}</h2>
-      <div class="hn-actions"><NuxtLink to="/mapa" class="btn hn-map">{{ t('Abrir o mapa vivo') }}</NuxtLink><NuxtLink to="/explorar" class="btn line">{{ t('Explorar os dados') }}</NuxtLink></div>
+      <div class="hn-actions"><NuxtLink to="/mapa" class="btn hn-map">{{ t('Abrir o mapa vivo') }}</NuxtLink><NuxtLink to="/explorar" class="btn line">{{ t('Explorar os dados') }}</NuxtLink><NuxtLink :to="libraryPath" class="btn line hn-library">{{ t('Biblioteca do Vulcão') }}</NuxtLink></div>
     </div>
 
 
@@ -96,10 +96,14 @@ const score = (it: { label: string; kw: string }, nq: string) => {
   if (norm(it.kw).includes(nq)) return 1
   return 0
 }
+const libraryPath = '/biblioteca/'
+const prataPath = `${libraryPath}documentarios/prata-ativa/`
 const postLink = (p: any) => ({ path: '/post', query: { id: p.slug } })
 const pool = computed<HomeResult[]>(() => {
   const P = t('Páginas'), Gp = 'Posts', Gn = t('Manchetes'), Gg = t('Lugares')
   const rows: HomeResult[] = [
+    { g: P, label: t('Biblioteca do Vulcão'), to: libraryPath, kw: 'biblioteca library acervo catalog catálogo documentary documentário pesquisa research' },
+    { g: P, label: 'Prata Ativa', sub: t('Ficha do documentário'), to: prataPath, kw: 'prata ativa documentary documentário film filme' },
     { g: P, label: t('Mapa'), sub: t('processos e camadas'), to: '/mapa', kw: 'map mapa territorio' },
     { g: P, label: t('Explorar'), sub: t('dados'), to: '/explorar', kw: 'explore explorar dados data' },
     { g: P, label: 'Posts', to: '/posts', kw: 'posts noticias artigos reels videos' },
@@ -133,6 +137,7 @@ const postMedia = (p: any) => cover(p.poster || p.cover)
 .hn-head { display:flex; flex-wrap:wrap; gap:1.2rem 2rem; align-items:end; justify-content:space-between; margin-bottom:1.6rem }
 .hn-h { font-size:clamp(2.6rem,7vw,6.5rem); line-height:.92; margin:0 }
 .hn-actions { display:flex; flex-wrap:wrap; gap:.7rem }
+.hn-library { min-width:0; white-space:normal; text-align:center }
 .hn-map { background:var(--acc); border-color:var(--acc); color:#fff }
 .hn-map:hover { background:var(--ink); border-color:var(--ink); color:var(--bg) }
 .hn :is(a,button,input):focus-visible { outline:2px solid var(--acc-t); outline-offset:3px }
