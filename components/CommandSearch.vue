@@ -86,6 +86,7 @@ const base = computed<Item[]>(() => {
     { id: 'boletim', g: A, label: L('Montar meu boletim', 'Build my bulletin'), to: '/boletim', icon: ICON.mail, kw: 'boletim bulletin newsletter cidade' },
     { id: 'contribuir', g: A, label: L('Contribuir', 'Contribute'), to: '/contribuir', icon: ICON.plus, kw: 'contribuir contribute enviar ajudar' },
     { id: 'conta', g: A, label: L('Entrar na minha conta', 'Sign in to my account'), to: '/conta', icon: ICON.user, kw: 'conta account entrar login perfil' },
+    { id: 'focous', g: A, label: 'FOCOUS FEDIVERSO', to: '/focous', icon: ICON.user, kw: 'focous fediverso rede social identidade chave npub nsec post publicar soberana' },
     { id: 'tema', g: A, label: L('Alternar tema claro/escuro', 'Toggle light/dark theme'), icon: ICON.moon, kw: 'tema theme dark light escuro claro', act: () => { choice.value = isDark.value ? 'light' : 'dark' } },
     { id: 'lang', g: A, label: L('Mudar para English', 'Mudar para Português'), icon: ICON.globe, kw: 'idioma language english portugues pt en', act: () => setLocale(locale.value === 'en' ? 'pt' : 'en') },
   ]

@@ -17,5 +17,16 @@ Só fontes públicas e permitidas. Sem texto integral de notícias. Sem telefone
     pnpm collect      # atualiza public/data
     pnpm generate     # build estático em .output/public
 
-## Próximas fases
-F2 mais fontes (Mapa da Cultura Viva, editais, órgãos e canais de denúncia verificados), F3 cadastro colaborativo (login Google, lista de e-mails autorizados gerida por admins, checada no servidor), F4 pesquisas científicas, F5 PWA e espelho automático.
+## FOCOUS FEDIVERSO
+
+A camada social soberana do Observatório vive em `/focous`: identidade por
+chaves do próprio usuário (Nostr), cofre local cifrado, perfil e posts
+assinados publicados em relays abertos. Sem conta alugada e sem servidor
+dono da identidade. Decisão e alternativas em `docs/adr/0001-focous-protocolo.md`;
+ordem de construção em `ROADMAP.md`.
+
+## Estado
+
+Território, pessoas, projetos, posts/reels, jornal e coletas automatizadas
+já rodam. PWA e espelho em R2 idem. O login Google serve boletim e
+curadoria; a identidade social é a chave FOCOUS.

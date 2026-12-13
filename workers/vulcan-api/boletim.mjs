@@ -8,9 +8,9 @@ const fmt = (d) => (d || '').slice(0, 10).split('-').reverse().join('/');
 const DEF_SITE = 'https://vulcao.org/';
 const DEF_API = 'https://vulcan-preview.earthguardians-host.workers.dev';
 
-export function build(user, kind, data, env = {}) {
+export function build(user, kind, data, env = {}, now = new Date()) {
   const SITE = env.SITE_URL || DEF_SITE, API = env.PUBLIC_API_URL || DEF_API;
-  const days = kind === 'weekly' ? 7 : 31, since = Date.now() - days * 864e5;
+  const days = kind === 'weekly' ? 7 : 31, since = now.getTime() - days * 864e5;
   const fresh = (it) => it.date && new Date(it.date).getTime() >= since;
   const dam = data.dam;
   const slugs = [...new Set([user.home, ...(user.visits || [])].filter((s) => NAMES[s]))];
@@ -68,7 +68,7 @@ export async function runBoletim(env, { now = new Date(), log = console.log, onl
     let sent = 0, empty = 0, failed = 0, deferred = 0;
     for (const u of users) {
       for (const s of new Set([u.home, ...(u.visits || [])])) if (NAMES[s] && !data.cities[s]) data.cities[s] = await getJson(`municipios/${s}.json`);
-      const m = build(u, p.kind, data, env);
+      const m = build(u, p.kind, data, env, now);
       if (!m.total) { empty++; if (send) await sb(`vulcan_user_prefs?email=eq.${encodeURIComponent(u.email)}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ [col]: now.toISOString() }) }).catch(() => {}); continue; }
       if (budget <= 0) { deferred++; continue; }
       if (!send) { sent++; budget--; log(`[dry-run] ${p.kind} -> ${u.email}: ${m.subject} (${m.total} items)`); continue; }
