@@ -806,6 +806,7 @@ type TopographySettings = {
   intro: boolean;
   lightMode: boolean;
   dpr?: number;
+  fps: number;
 };
 
 const P = withDefaults(defineProps<TopographyProps>(), {
