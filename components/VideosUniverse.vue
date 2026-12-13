@@ -95,9 +95,9 @@ onMounted(() => {
   function frame(t: number) {
     // deep space
     const g = ctx.createLinearGradient(0, 0, 0, h)
-    g.addColorStop(0, '#02040a')
-    g.addColorStop(0.55, '#070a18')
-    g.addColorStop(1, '#120722')
+    g.addColorStop(0, '#000000')
+    g.addColorStop(0.55, '#030304')
+    g.addColorStop(1, '#080605')
     ctx.globalAlpha = 1
     ctx.fillStyle = g
     ctx.fillRect(0, 0, w, h)
@@ -186,7 +186,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.universe { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; pointer-events: none; image-rendering: pixelated }
+.universe { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; pointer-events: none; image-rendering: pixelated; background: #000 }
 .spark { position: fixed; left: 0; top: 0; z-index: 3; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .25s; mix-blend-mode: screen }
 .spark i, .spark b { position: absolute; width: 5px; height: 5px; background: #ffd9a8 }
 .spark i:nth-child(1) { left: -11px; top: -2px }
