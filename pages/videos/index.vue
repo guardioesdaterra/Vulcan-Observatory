@@ -1,5 +1,5 @@
 <template>
-  <main>
+  <main class="videos-index">
     <VideosUniverse />
     <PageHead :kicker="kicker" :title="t('Vídeos')" :lede="t('Escolha um evento e uma pessoa para encontrar os vídeos. Abra um corte para assistir ou copiar o texto da publicação.')" />
 
@@ -429,10 +429,24 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 @media (max-width: 720px) {
   .clips { grid-template-columns: repeat(2, 1fr) }
   .clip-title { font-size: 1rem }
-  .clip { scroll-margin-bottom: calc(var(--dock-h, 0px) + 1rem) }
-  .watch { padding-bottom: var(--dock-h, 0px) }
 }
-.reels-open { align-self:flex-start; margin:0 0 .8rem }
+.reels-open.btn.line {
+  align-self:flex-start; margin:0 0 .8rem;
+  position:relative; z-index:4;
+  background:#120e0b; color:#fff4e2; border-color:#bc8657;
+}
+.reels-open.btn.line:hover { background:#ffc381; color:#211207; border-color:#ffc381; }
+.reels-open:focus-visible { outline:2px solid #ffce94; outline-offset:3px; }
+.reels-open svg { flex:none; }
+@media (max-width:800px) {
+  /* The floating contribution button sits above the dock on phones. Leave room for both. */
+  :global(html:has(.videos-index)) {
+    --videos-controls-clearance:calc(max(var(--dock-h, 0px), env(safe-area-inset-bottom, 0px)) + 76px);
+    scroll-padding-bottom:var(--videos-controls-clearance);
+  }
+  .watch { padding-bottom:var(--videos-controls-clearance); }
+  .clip-hit { scroll-margin-bottom:.35rem; }
+}
 .clips-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap }
 
 .film-shelf { margin:1rem 0 clamp(1.6rem,4vw,2.2rem); }
