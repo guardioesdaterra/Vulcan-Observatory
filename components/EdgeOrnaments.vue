@@ -138,7 +138,6 @@ html.dark .orn-cloud { opacity:.55 }
 @media (max-width:767px) {
   .orn-off .orn-peg.casc { opacity:0; visibility:hidden }
   .orn-off .orn-peg-hit { pointer-events:none; visibility:hidden }
-  .orn .orn-peg.casc, .orn .orn-peg-hit { bottom:calc(84px + env(safe-area-inset-bottom, 0px)) }
   /* no celular o cartão do hero cobre o centro do sprite: o toque fica em L —
      faixa da borda + faixa abaixo do cartão, nunca por cima dos controles */
   .orn .orn-peg-hit { height:calc(var(--casc,110px) + 6px) }
