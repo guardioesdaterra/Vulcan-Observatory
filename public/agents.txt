@@ -1,0 +1,16 @@
+Observatório do Vulcão | Guia de navegação pública para agentes
+
+Origem canônica: https://vulcao.org/
+Mapa de URLs públicas: https://vulcao.org/sitemap.xml
+Guia resumido: https://vulcao.org/llms.txt
+Diretivas para rastreadores: https://vulcao.org/robots.txt
+
+O português do Brasil é o idioma principal. Consulte o conteúdo público e cite
+os endereços canônicos e as fontes originais associadas aos dados. Preserve o
+período da edição, a data de corte e a data da fonte quando estiverem disponíveis.
+Não apresente dados históricos como medições atuais.
+
+O sitemap reúne páginas e edições publicadas. Acervos interativos e perfis que
+carregam pelo navegador podem não aparecer integralmente nele. Use os diretórios
+públicos e siga somente os links publicados. Este guia não amplia acesso, concede
+licenças de reutilização nem garante rastreamento ou indexação.

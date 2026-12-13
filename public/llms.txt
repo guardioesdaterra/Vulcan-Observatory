@@ -1,0 +1,26 @@
+# Observatório do Vulcão
+
+> Observatório público do Planalto Alcalino de Poços de Caldas, com mapas, documentos, notícias, vídeos e ferramentas de acompanhamento territorial. O idioma principal é português do Brasil.
+
+## Território e fontes
+
+- [Início](https://vulcao.org/): visão geral e contexto do Observatório.
+- [Explorar](https://vulcao.org/explorar/): municípios, documentário e caminhos para explorar o acervo.
+- [Mapa](https://vulcao.org/mapa/): camadas e pontos do território.
+- [Fontes](https://vulcao.org/fontes/): referências e documentos para conferir os dados.
+- [Soberania](https://vulcao.org/soberania/): contexto sobre território, água e mineração.
+
+## Acompanhamento público
+
+- [Jornal do Vulcão](https://vulcao.org/jornal/): edições públicas, com período e data de corte próprios.
+- [Posts](https://vulcao.org/posts/): publicações do Observatório.
+- [Vídeos](https://vulcao.org/videos/): acervo audiovisual e sessões públicas.
+- [Água em números](https://vulcao.org/agua-em-numeros/): dados e fontes sobre a água; as declarações de licenciamento não são medições independentes.
+- [Leitor de estudos](https://vulcao.org/leitor/): estudos e pareceres.
+- [Perguntas sem resposta](https://vulcao.org/perguntas/): questões ainda em aberto.
+
+## Optional
+
+- [Pessoas](https://vulcao.org/pessoas/): diretório público, com perfis carregados na navegação.
+- [Sobre](https://vulcao.org/sobre/): contexto do projeto.
+- [Sitemap](https://vulcao.org/sitemap.xml): endereços públicos incluídos no índice de descoberta.
