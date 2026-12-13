@@ -3,6 +3,12 @@
     <div class="pwrap">
       <PageHead :kicker="t('Blog do Observatório')" :title="t('Posts')" :lede="t('Matérias, registros e novidades do planalto, com fontes citadas. Um post pode virar destaque no topo da home pelo painel.')" />
       <span class="mandala m1"><InkMandala /></span>
+      <nav v-if="showReels" class="posts-switch" :aria-label="en ? 'Post formats' : 'Formatos de publicação'">
+        <NuxtLink :to="{path:'/posts',query:{}}" :aria-current="!reelsSelected ? 'page' : undefined">{{ en ? 'Articles' : 'Matérias' }}</NuxtLink>
+        <NuxtLink :to="{path:'/posts',query:{view:'reels'}}" :aria-current="reelsSelected ? 'page' : undefined">Reels</NuxtLink>
+      </nav>
+      <LazyPostsReels v-if="reelsSelected" />
+      <template v-else>
       <p v-if="!posts.length" class="mono mut empty">{{ t('Nenhum post publicado ainda.') }}</p>
       <ol v-else class="bento">
         <li v-for="(p, i) in posts" :key="p.slug" :class="{ lead: i === 0 && hasCover(p) }">
@@ -20,6 +26,7 @@
           </NuxtLink>
         </li>
       </ol>
+      </template>
       <p class="cta-row"><ContributeBtn kind="noticia" :text="t('Sugerir pauta')" solid /></p>
     </div>
   </main>
@@ -29,6 +36,9 @@
 import { postTitle, postExcerpt, postAlt, usePostVideo } from '~/composables/usePosts'
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
+const route = useRoute()
+const showReels = Boolean(useRuntimeConfig().public.reelsIndexUrl)
+const reelsSelected = computed(() => showReels && route.query.view === 'reels')
 const posts = await usePosts()
 const cover = usePostCover()
 const video = usePostVideo()
@@ -62,4 +72,7 @@ useHead(() => ({ title: `${t('Posts')} · Vulcan Observatory` }))
 .cta-row { margin-top: clamp(2rem, 5vw, 3rem) }
 @media (max-width: 700px) { .bento { grid-template-columns: 1fr } .m1 { width: 150px; right: -1rem } }
 @media (prefers-reduced-motion: reduce) { .pcard { transition: none } .pcard:hover { transform: none } }
+.posts-switch { display:flex; gap:.55rem; margin:1.1rem 0 }
+.posts-switch a { min-height:44px; padding:.45rem .95rem; display:inline-flex; align-items:center; border:1px solid var(--hair); border-radius:1em }
+.posts-switch a[aria-current="page"] { background:var(--acc); color:#130b08; border-color:var(--acc) }
 </style>
