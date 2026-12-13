@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-12T22:42:35.320Z",
+ "fetched_at": "2026-12-13T22:14:03.913Z",
  "source": "ONS, Energia Armazenada Diária por Reservatório (dados abertos, CC-BY)",
  "source_url": "https://dados.ons.org.br/dataset/ear-diario-por-reservatorio",
  "note": "Percentual de energia armazenada (EAR). Furnas e Caconde ficam na bacia do Rio Grande.",
@@ -7,14 +7,10 @@
   {
    "reservoir": "Caconde",
    "latest": [
-    "2026-12-10",
-    81
+    "2026-12-11",
+    80.7
    ],
    "series": [
-    [
-     "2026-08-13",
-     68.6
-    ],
     [
      "2026-08-14",
      68.3
@@ -490,20 +486,20 @@
     [
      "2026-12-10",
      81
+    ],
+    [
+     "2026-12-11",
+     80.7
     ]
    ]
   },
   {
    "reservoir": "Furnas",
    "latest": [
-    "2026-12-10",
-    78.8
+    "2026-12-11",
+    79.4
    ],
    "series": [
-    [
-     "2026-08-13",
-     65.5
-    ],
     [
      "2026-08-14",
      65.4
@@ -979,6 +975,10 @@
     [
      "2026-12-10",
      78.8
+    ],
+    [
+     "2026-12-11",
+     79.4
     ]
    ]
   }
