@@ -15,7 +15,7 @@
         <a class="btn line" href="https://www.youtube.com/watch?v=Ae3-z0W7oKM" target="_blank" rel="noopener noreferrer">{{ l('Assistir à gravação oficial', 'Watch the official recording') }}</a>
         <a class="btn line" href="https://www.almg.gov.br/participe/painel/19493" target="_blank" rel="noopener noreferrer">{{ l('Abrir a pauta oficial', 'Open the official agenda') }}</a>
       </div>
-      <p class="availability" role="status">{{ l('Os 27 cortes em MP4 estão temporariamente indisponíveis. Não há botão de download ativo enquanto os arquivos não passam por uma nova verificação.', 'The 27 MP4 cuts are temporarily unavailable. No download button is active until the files pass a new verification.') }}</p>
+      <p v-if="!ready" class="availability" role="status">{{ l('Os 27 cortes em MP4 estão temporariamente indisponíveis. Não há botão de download ativo enquanto os arquivos não passam por uma nova verificação.', 'The 27 MP4 cuts are temporarily unavailable. No download button is active until the files pass a new verification.') }}</p>
     </section>
 
     <section class="resource-card" aria-labelledby="almg-cuts-title">
@@ -27,7 +27,11 @@
         <li v-for="cut in cuts" :key="cut.id">
           <span class="cut-title">{{ cut.title }}</span>
           <span class="cut-speaker">{{ cut.speaker }}</span>
-          <span class="badge warn">{{ l('Arquivo indisponível', 'File unavailable') }}</span>
+          <div v-if="ready" class="resource-actions">
+            <NuxtLink class="btn line" :to="{ path: '/videos/', query: { reel: cut.id } }">{{ l('Assistir', 'Watch') }}</NuxtLink>
+            <a class="btn line" :href="cut.download" target="_blank" rel="noopener noreferrer">{{ l('Baixar MP4', 'Download MP4') }}</a>
+          </div>
+          <span v-else class="badge warn">{{ l('Arquivo indisponível', 'File unavailable') }}</span>
         </li>
       </ol>
     </section>
@@ -35,9 +39,10 @@
 </template>
 
 <script setup lang="ts">
+import { ALMG_ID, almgReady, almgCutLabel } from '~/utils/almgPublication.mjs'
 import { manifestUrl } from '~/utils/sessionGallery'
 
-type PublicCut = { id?: string; speaker?: string; title?: string }
+type PublicCut = { id?: string; speaker?: string; title?: string; download_url?: string }
 type PublicEvent = { id?: string; reels?: PublicCut[] }
 type PublicManifest = { events?: PublicEvent[] }
 
@@ -46,9 +51,13 @@ const { locale } = useLocale()
 const l = (pt: string, en: string) => locale.value === 'en' ? en : pt
 useHead({ title: 'Assembleia Legislativa de MG · Vídeos do Observatório' })
 const { data, status, refresh } = await useFetch<PublicManifest>(manifestUrl, { server: false, getCachedData: () => undefined })
-const cuts = computed(() => (data.value?.events || []).find(event => event.id === 'almg-2025-11-18')?.reels?.flatMap((cut, index) => {
+const matches = computed(() => (data.value?.events || []).filter(event => event.id === ALMG_ID))
+const event = computed(() => matches.value[0])
+const revision = useRuntimeConfig().public.almgPublication
+const ready = computed(() => matches.value.length === 1 && almgReady(event.value, revision))
+const cuts = computed(() => event.value?.reels?.flatMap((cut, index) => {
   if (!cut.id) return []
-  return [{ id: cut.id, title: cut.title?.trim() || `Corte ${index + 1}`, speaker: cut.speaker?.trim() || 'Sem identificação' }]
+  return [{ id: cut.id, title: almgCutLabel(index, locale.value), speaker: 'ALMG', download: ready.value ? cut.download_url : undefined }]
 }) || [])
 </script>
 

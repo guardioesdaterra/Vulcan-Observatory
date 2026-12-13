@@ -1,4 +1,5 @@
 import { PRATA_RELEASE_REVISION } from './utils/prataReleaseRevision'
+import { ALMG_RELEASE_REVISION } from './utils/almgReleaseRevision'
 import { THEME_DEFAULT, THEME_KEY } from './utils/themeDefault'
 import { FONT_DEFAULT, FONT_KEY, FONT_LEGACY_KEY, FONT_LARGE } from './utils/fontScale'
 import agentRoutes from './content/agent-slugs.json'
@@ -48,7 +49,7 @@ export default defineNuxtConfig({
       script: [{ innerHTML: boot, tagPriority: 'critical' }, { innerHTML: loadingBoot, tagPriority: 'critical' }],
     },
   },
-  runtimeConfig: { public: { googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '', sessionZipOrigin: process.env.NUXT_PUBLIC_SESSION_ZIP_ORIGIN || '', reelsIndexUrl: process.env.NUXT_PUBLIC_REELS_INDEX_URL || '', prataPublication: process.env.NUXT_PUBLIC_PRATA_PUBLICATION || PRATA_RELEASE_REVISION } },
+  runtimeConfig: { public: { googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '', sessionZipOrigin: process.env.NUXT_PUBLIC_SESSION_ZIP_ORIGIN || '', reelsIndexUrl: process.env.NUXT_PUBLIC_REELS_INDEX_URL || '', prataPublication: process.env.NUXT_PUBLIC_PRATA_PUBLICATION || PRATA_RELEASE_REVISION, almgPublication: process.env.NUXT_PUBLIC_ALMG_PUBLICATION || ALMG_RELEASE_REVISION } },
   nitro: { devProxy: process.env.VO_DEV_API ? { '/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true } } : undefined, prerender: { routes: ['/', '/biblioteca', '/biblioteca/documentarios/prata-ativa', '/conta', '/focous', '/boletim', '/mapa', '/explorar', '/sobre', '/fontes', '/perguntas', '/soberania', '/privacidade', '/termos', '/jornal', '/videos', '/videos/10.12', '/videos/almg', '/videos/prata-ativa', '/radio', '/links', '/cameras', '/superficie-exposta', '/admin-superficie', '/contribuir', '/lugar', ...Object.values(agentRoutes.active).map((slug) => '/agente/' + slug), '/posts', '/post', '/pessoa', '/pessoas', '/oportunidades', '/projetos', '/projetos/enviar', '/evento-12-dez', '/isso-me-afeta', '/leitor', '/boatos', '/agua-em-numeros', '/projeto', '/quem-bebe', '/curriculo', '/adicionar-pessoa', ...['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas', 'bandeira-do-sul', 'divinolandia', 'santo-antonio-do-jardim', 'botelhos', 'sao-sebastiao-da-grama', 'vargem-grande-do-sul'].map((c) => '/municipio/' + c)], crawlLinks: false, ignore: ['/legacy'] } },
   hooks: {
     // Static hosts need real HTML files for direct profile links. Fetch only the

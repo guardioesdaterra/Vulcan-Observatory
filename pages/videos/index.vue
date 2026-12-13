@@ -45,7 +45,7 @@
         <a v-if="isAlmg" class="btn line" href="https://www.youtube.com/watch?v=Ae3-z0W7oKM" target="_blank" rel="noopener noreferrer">{{ locale === 'en' ? 'Watch the official recording' : 'Assistir à gravação oficial' }}</a>
         <a v-if="isAlmg" class="btn line" href="https://www.almg.gov.br/participe/painel/19493" target="_blank" rel="noopener noreferrer">{{ locale === 'en' ? 'Open the official agenda' : 'Abrir a pauta oficial' }}</a>
       </div>
-      <p v-if="isAlmg" class="availability-note" role="status">{{ locale === 'en' ? 'The 27 MP4 cuts are temporarily unavailable. Watch and download actions stay off until the files pass a new verification.' : 'Os 27 cortes em MP4 estão temporariamente indisponíveis. As ações de assistir e baixar ficam desligadas até uma nova verificação dos arquivos.' }}</p>
+      <p v-if="isAlmg && !almgAvailable" class="availability-note" role="status">{{ locale === 'en' ? 'The 27 MP4 cuts are temporarily unavailable. Watch and download actions stay off until the files pass a new verification.' : 'Os 27 cortes em MP4 estão temporariamente indisponíveis. As ações de assistir e baixar ficam desligadas até uma nova verificação dos arquivos.' }}</p>
     </section>
 
     <SessionGallery v-if="isChamber" initial-all :manifest="data" :status="status" @retry="refresh()" />
@@ -56,7 +56,11 @@
         <li v-for="(v, i) in current.reels" :key="v.id">
           <span class="cut-index mono">{{ String(i + 1).padStart(2, '0') }}</span>
           <span class="cut-main"><strong>{{ v.title || v.speaker }}</strong><small>{{ v.speaker }}</small></span>
-          <span class="badge warn">{{ locale === 'en' ? 'File unavailable' : 'Arquivo indisponível' }}</span>
+          <div v-if="almgAvailable" class="event-actions">
+            <button type="button" class="btn line" @click="openFeed(v.id)">{{ locale === 'en' ? 'Watch' : 'Assistir' }}</button>
+            <a class="btn line" :href="v.download" target="_blank" rel="noopener noreferrer">{{ locale === 'en' ? 'Download MP4' : 'Baixar MP4' }}</a>
+          </div>
+          <span v-else class="badge warn">{{ locale === 'en' ? 'File unavailable' : 'Arquivo indisponível' }}</span>
         </li>
       </ol>
     </section>
@@ -144,12 +148,13 @@
     </div>
     <p v-else class="mono muted stage-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta grade automaticamente.') }}</p>
     </template>
-    <ReelsFeed v-if="reelsOpen && feedReels.length" :key="feedStartId" :reels="feedReels" :start-id="feedStartId" :event-label="current.label" :event-date="fmtDate(current.date) || current.date" :api="reelsApi" @close="closeFeed" />
+    <ReelsFeed v-if="reelsOpen && feedReels.length" :key="feedStartId" :reels="feedReels" :start-id="feedStartId" :event-label="current.label" :event-date="fmtDate(current.date) || current.date" :api="isAlmg ? almgReelsApi : reelsApi" @close="closeFeed" />
   </main>
 </template>
 
 <script setup lang="ts">
 import { chamberDownloadUrl, chamberSaveSource } from '~/utils/reelDownload.mjs'
+import { ALMG_ID, almgReady, almgCutLabel } from '~/utils/almgPublication.mjs'
 import { PRATA_DOCUMENTARY } from '~/content/prata-documentary'
 // The grid reads the public reels manifest served by the Worker (written as the
 // editors finalize each cut). No local manifest: new videos appear on their own.
@@ -163,7 +168,7 @@ type Reel = {
   caption?: string; posted?: boolean; instagram_url?: string; shared_variant_speaker?: boolean
   versions?: ReelVersion[]; active_version?: string
 }
-type ReelEvent = { id?: string; label?: string; name?: string; title?: string; description?: string; date?: string; reels?: Reel[] }
+type ReelEvent = { id?: string; label?: string; name?: string; title?: string; description?: string; date?: string; reels?: Reel[]; publication_revision?: string }
 type Manifest = { session?: string; date?: string; updated_at?: string; generated_at?: string; reels?: Reel[]; events?: ReelEvent[] }
 
 type ReelVM = {
@@ -178,7 +183,7 @@ const prataDoc = PRATA_DOCUMENTARY
 const prataPublication = useRuntimeConfig().public.prataPublication
 const PRATA_ID = 'prata-ativa'
 const CHAMBER_ID = 'camara-2026-12-10'
-const ALMG_ID = 'almg-2025-11-18'
+const almgRevision = useRuntimeConfig().public.almgPublication
 const MANIFEST_URL = 'https://vulcan-preview.earthguardians-host.workers.dev/api/reels/manifest'
 const VIDEOS_BASE = 'https://vulcan-preview.earthguardians-host.workers.dev/videos/reels/'
 const { data, status, refresh } = await useFetch<Manifest>(MANIFEST_URL, { server: false, default: () => ({ reels: [] }), getCachedData: () => undefined })
@@ -205,13 +210,17 @@ const camaraAliases: Record<string, string> = {
   'Pastora Mel (UNIÃO)': 'Pastora Mel',
   Stefano: 'Stefano Zincone',
 }
-const mapReel = (r: Reel, i: number, eventId: string): ReelVM => {
+const mapReel = (r: Reel, i: number, eventId: string, archiveReady = false): ReelVM => {
+  if (eventId === ALMG_ID) {
+    const id = r.id || `reel-${i}`, url = archiveReady ? r.url || '' : ''
+    return { id, title: almgCutLabel(i, locale.value), speaker: 'ALMG', personId: ALMG_ID, personName: 'ALMG', url, download: archiveReady ? r.download_url || '' : '', file: url.split('/').pop() || '', duration: '', caption: '', versions: [], activeVersion: 'A', instagram: '', canonicalSave: false, ok: !!url }
+  }
   const speaker = r.speaker?.trim() || r.name?.trim() || t('Sem identificação')
   const personName = r.speaker_name?.trim() || (eventId === 'camara-2026-12-10' ? (camaraAliases[speaker] || speaker) : speaker)
   const url = r.url || r.src || r.mp4 || (r.file ? mediaUrl(r.file, r.v) : '')
   // ALMG metadata remains visible while its pinned MP4 objects fail verification.
   // Media actions return only after a reviewed pin update, not from manifest membership.
-  const ok = eventId !== ALMG_ID && !!url && (r.status === undefined || ['ok', 'ready', 'final', 'done', 'published', 'live'].includes(String(r.status).toLowerCase()))
+  const ok = (eventId !== ALMG_ID || archiveReady) && !!url && (r.status === undefined || ['ok', 'ready', 'final', 'done', 'published', 'live'].includes(String(r.status).toLowerCase()))
   return {
     id: r.id || `reel-${i}`,
     speaker,
@@ -261,7 +270,8 @@ const events = computed<EventVM[]>(() => {
     : catalog.length ? catalog : m.reels?.length ? [{ date: m.date, reels: m.reels }] : []
   return raw.filter(e => e.id !== 'prata-ativa-2024').map((e, ei) => {
     const id = e.id || `ev-${ei}`
-    const reels = (e.reels || []).map((r, i) => mapReel(r, i, id))
+    const ready = raw.filter(event => event.id === ALMG_ID).length === 1 && almgReady(e, almgRevision)
+    const reels = (e.reels || []).map((r, i) => mapReel(r, i, id, ready))
     return {
       id,
       label: e.label || e.name || e.title || (id === 'camara-2026-12-10' ? t('Sessão da Câmara') : t('Evento')),
@@ -278,6 +288,7 @@ const current = computed<EventVM>(() => events.value.find((e) => e.id === selEve
 const isPrata = computed(() => selEvent.value === PRATA_ID)
 const isChamber = computed(() => !isPrata.value && current.value.id === CHAMBER_ID)
 const isAlmg = computed(() => !isPrata.value && current.value.id === ALMG_ID)
+const almgAvailable = computed(() => isAlmg.value && current.value.reels.length === 27 && current.value.reels.every(v => v.ok))
 const showPeopleDirectory = computed(() => !isPrata.value && !isChamber.value && !isAlmg.value)
 
 type PersonGroup = { id: string; name: string; reels: ReelVM[] }
@@ -360,7 +371,7 @@ watch([() => route.value.query.reel, events], ([id]) => {
   if (!ev || !reel) { reelsOpen.value = false; return }
   selEvent.value = ev.id
   personId.value = reel.personId
-  if (!reel.ok) { reelsOpen.value = false; return }
+  if (!reel.ok) { reelsOpen.value = false; feedReels.value = []; return }
   feedReels.value = ev.reels.filter(x => x.ok)
   feedStartId.value = id
   reelsOpen.value = true
@@ -436,6 +447,8 @@ const showCaption = (v: ReelVM) => selVer(v)?.caption || (isAlternate(v) ? '' : 
 const setVersion = (v: ReelVM, key: string) => { verSel.value[versionKey(v)] = key }
 const saveUrl = (v: ReelVM) => chamberDownloadUrl(current.value.id, v.id, v.ok && v.canonicalSave, isAlternate(v) || activeUrl(v) !== v.url)
 const reelsApi = { saveUrl, currentVer, isAlternate, activeUrl, downloadUrl, showSpeaker, showTitle, showCaption, activeFile: (v: ReelVM) => activeFile(v), setVersion, poster: thumbFor }
+// The old per-ID posters are not tied to the new ALMG media revisions.
+const almgReelsApi = { ...reelsApi, poster: undefined }
 const activeFile = (v: ReelVM) => {
   const name = activeUrl(v).split(/[?#]/)[0].split('/').pop() || v.file
   try { return decodeURIComponent(name) } catch { return name }

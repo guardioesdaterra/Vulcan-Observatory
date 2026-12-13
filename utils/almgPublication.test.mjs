@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict'; import {test} from 'node:test'; import { almgReady, ALMG_ID } from './almgPublication.mjs';
+const revision='a'.repeat(64), fixture=()=>({id:ALMG_ID,publication_revision:revision,reels:Array.from({length:27},(_,i)=>{ const id=`${ALMG_ID}-reel-${String(i+1).padStart(2,'0')}`,url=`https://vulcan-preview.earthguardians-host.workers.dev/api/reels/archive/${id}.mp4`;return {id,url,download_url:url+'?download=1'}; })});
+test('off by default; exact reviewed publication only',()=>{const m=fixture();assert.equal(almgReady(m,''),false);assert.equal(almgReady(m,revision),true);});
+test('fails closed on stale, incomplete, held or forged rows',()=>{for(const corrupt of [m=>m.reels.pop(),m=>m.reels.reverse(),m=>m.publication_revision='b'.repeat(64),m=>m.reels[0].held=true,m=>m.reels[0].download_url+='&x=1',m=>m.reels[0].url='https://example.invalid/x.mp4']){ const m=fixture();corrupt(m);assert.equal(almgReady(m,revision),false); }});
