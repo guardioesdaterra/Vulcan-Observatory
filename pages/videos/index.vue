@@ -4,16 +4,8 @@
     <PageHead :kicker="kicker" :title="t('Vídeos')" :lede="t('Escolha um evento e uma pessoa para encontrar os vídeos. Abra um corte para assistir ou copiar o texto da publicação.')" />
 
     <p class="session-gallery-link"><NuxtLink to="/videos/10.12/">Galeria de 10/12 · seleção e downloads ↗</NuxtLink></p>
-    <aside class="film-shelf" aria-labelledby="videos-documentary">
-      <h2 id="videos-documentary" class="step-label mono">{{ locale === 'en' ? 'From the library' : 'Da Biblioteca' }}</h2>
-      <NuxtLink to="/biblioteca/documentarios/prata-ativa/" class="film-card">
-        <span class="ev-meta mono">{{ locale === 'en' ? 'Documentary · 2024' : 'Documentário · 2024' }}</span>
-        <span class="ev-label">Prata Ativa <span aria-hidden="true">↗</span></span>
-        <span class="film-card-sub">{{ locale === 'en' ? 'Water and radioactivity on the Alkaline Plateau' : 'Água e radioatividade no Planalto Alcalino' }}</span>
-      </NuxtLink>
-    </aside>
-    <p v-if="events.length" class="step-label mono">01 · {{ t('Eventos') }}</p>
-    <nav v-if="events.length" class="ev-switch" :aria-label="t('Escolha o evento')">
+    <p id="videos-catalog" class="step-label mono">01 · {{ locale === 'en' ? 'Events and documentary' : 'Eventos e documentário' }}</p>
+    <nav class="ev-switch" aria-labelledby="videos-catalog">
       <button
         v-for="ev in events"
         :key="ev.id"
@@ -26,6 +18,10 @@
         <span class="ev-label">{{ ev.label }}</span>
         <span class="ev-meta mono">{{ [fmtDate(ev.date), reelCount(ev.reels.length)].filter(Boolean).join(' · ') }}</span>
       </button>
+      <NuxtLink to="/biblioteca/documentarios/prata-ativa/" class="ev-btn ev-documentary">
+        <span class="ev-label">Prata Ativa <span aria-hidden="true">↗</span></span>
+        <span class="ev-meta mono">{{ locale === 'en' ? 'Documentary · 2024' : 'Documentário · 2024' }}</span>
+      </NuxtLink>
     </nav>
 
     <div v-if="people.length" class="split">
@@ -449,22 +445,10 @@ main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 23
 }
 .clips-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap }
 
-.film-shelf { margin:1rem 0 clamp(1.6rem,4vw,2.2rem); }
-.film-card {
-  position:relative; display:grid; gap:.25rem; width:min(100%,28rem); padding:.75rem 1rem;
-  text-decoration:none; border:1px solid #6b4e37; color:#fff4e2;
-  background:linear-gradient(145deg,#21160f,#0d0b0a 70%);
-  box-shadow:3px 3px #0009; scroll-margin-bottom:calc(var(--dock-h,0px) + 1rem);
-  transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
-}
-.film-card::after { content:''; position:absolute; inset:3px 3px auto auto; width:10px; height:10px; border-top:2px solid #bc8657; border-right:2px solid #bc8657; pointer-events:none; }
-.film-card:focus-visible { outline:2px solid #ffce94; outline-offset:3px; }
-@media (hover:hover) and (pointer:fine) { .film-card:hover { border-color:#fdaa59; transform:translateY(-2px); box-shadow:3px 5px #754123; } }
-@media (prefers-reduced-motion:reduce) { .film-card { transition:none; } .film-card:hover { transform:none; } }
-.film-card-sub { color:#dec5b2; font-size:.82rem; line-height:1.25; }
+.ev-documentary { text-decoration:none }
 
 /* Pixel-cut frames. Keep the text and thumbnails on separate surfaces. */
-.ev-switch { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); max-width:46rem; }
+.ev-switch { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); max-width:64rem; }
 .ev-btn, .dir-btn, .clip-hit {
   position:relative;
   border-radius:0;
