@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "preview": true,
+  "screenedAt": "2026-12-13",
+  "records": [
+    {
+      "id": "geo-caldeira-planalto",
+      "category": "geografia",
+      "title": {
+        "pt": "Planalto de Poços de Caldas: o maciço alcalino",
+        "en": "Poços de Caldas plateau: the alkaline complex"
+      },
+      "summary": {
+        "pt": "O maciço alcalino de Poços de Caldas tem forma aproximadamente circular a elíptica, com cerca de 30 a 35 km de extensão. Estudos descrevem rochas vulcânicas, como tufos e lavas, e rochas intrusivas. O geólogo Reinholt Ellert propôs que o centro do maciço sofreu abatimento durante ou após a atividade vulcânica.",
+        "en": "The Poços de Caldas alkaline complex is roughly circular to elliptical, about 30 to 35 km across. Studies describe volcanic rocks such as tuffs and lavas alongside intrusive rocks. Geologist Reinholt Ellert proposed that the center of the complex subsided during or after volcanic activity."
+      },
+      "status": "documentado",
+      "municipality": "Poços de Caldas",
+      "sources": [
+        {
+          "title": "Contribuição à Geologia do Maciço Alcalino de Poços de Caldas",
+          "publisher": "Reinholt Ellert / USP",
+          "url": "https://revistas.usp.br/bffcluspgeologia/article/view/121851",
+          "date": "1959-12-03",
+          "accessed_at": "2026-12-13"
+        },
+        {
+          "title": "The regional geology, mineralogy and geochemistry of the Poços de Caldas alkaline caldera complex",
+          "publisher": "Nagra / NTB 90-19",
+          "url": "https://www.nagra.ch/en/reports/technical-report-ntb-90-19",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "geo-aguas-termais",
+      "category": "geografia",
+      "title": {
+        "pt": "Águas termais e minerais: a origem do nome e do povoamento",
+        "en": "Thermal and mineral waters: the origin of the name and the settlement"
+      },
+      "summary": {
+        "pt": "As fontes sulfurosas já atraíam visitantes no século XIX e marcaram a formação da cidade termal de Poços de Caldas. O histórico do IBGE associa o nome Caldas à tradição portuguesa ligada às águas termais.",
+        "en": "Sulfurous springs already drew visitors in the nineteenth century and shaped the spa town of Poços de Caldas. IBGE’s history connects the name Caldas to Portuguese thermal-water traditions."
+      },
+      "status": "documentado",
+      "sources": [
+        {
+          "title": "História",
+          "publisher": "Prefeitura de Poços de Caldas",
+          "url": "https://pocosdecaldas.mg.gov.br/a-cidade/historia/",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        },
+        {
+          "title": "Poços de Caldas: histórico",
+          "publisher": "IBGE",
+          "url": "https://biblioteca.ibge.gov.br/visualizacao/dtb/minasgerais/pocosdecaldas.pdf",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "lenda-fonte-dos-amores",
+      "category": "lenda",
+      "title": {
+        "pt": "A lenda da Fonte dos Amores",
+        "en": "The legend of the Fountain of Loves"
+      },
+      "summary": {
+        "pt": "Uma versão da lenda, recontada por Rafaela Viveiros no Tudo EP em 2023, apresenta a Fonte dos Amores como refúgio de um casal cujo namoro não era aceito pelas famílias. A reportagem também identifica Giulio Starace como autor da escultura em mármore.",
+        "en": "In a version retold by Rafaela Viveiros in Tudo EP in 2023, the Fonte dos Amores is a refuge for two lovers whose families opposed their relationship. The article credits Giulio Starace with the marble sculpture."
+      },
+      "status": "lenda_atribuida",
+      "municipality": "Poços de Caldas",
+      "attribution": {
+        "pt": "Relato de lenda local publicado no Tudo EP; não é registro histórico.",
+        "en": "A version of a local legend published by Tudo EP; not a historical account."
+      },
+      "sources": [
+        {
+          "title": "Fonte dos Amores: conheça a lenda de Romeu e Julieta em Poços de Caldas",
+          "publisher": "Tudo EP / acidade on",
+          "url": "https://www.acidadeon.com/tudoep/tudo-viagem/viva-pocos-de-caldas/fonte-dos-amores-conheca-a-lenda-de-romeu-e-julieta-em-pocos-de-caldas/",
+          "date": "2023-11-18",
+          "accessed_at": "2026-12-13"
+        },
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "hist-fundacao-pocos",
+      "category": "historia",
+      "title": {
+        "pt": "Formação de Poços de Caldas",
+        "en": "The founding of Poços de Caldas"
+      },
+      "summary": {
+        "pt": "As fontes sulfurosas marcaram a formação da cidade. O dia 6 de novembro de 1872 é considerado a data de fundação de Poços de Caldas. O IBGE registra a elevação do povoado à categoria de vila em 1888.",
+        "en": "Sulfurous springs shaped the town. November 6, 1872 is considered the founding date of Poços de Caldas. IBGE records that the settlement was elevated to town status in 1888."
+      },
+      "status": "documentado",
+      "municipality": "Poços de Caldas",
+      "sources": [
+        {
+          "title": "História",
+          "publisher": "Prefeitura de Poços de Caldas",
+          "url": "https://pocosdecaldas.mg.gov.br/a-cidade/historia/",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        },
+        {
+          "title": "Poços de Caldas: histórico",
+          "publisher": "IBGE",
+          "url": "https://biblioteca.ibge.gov.br/visualizacao/dtb/minasgerais/pocosdecaldas.pdf",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        },
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "hist-pedroii-ferrovia",
+      "category": "historia",
+      "title": {
+        "pt": "D. Pedro II e o ramal da Mogiana (1886)",
+        "en": "Pedro II and the Mogiana railway branch (1886)"
+      },
+      "summary": {
+        "pt": "A Prefeitura registra a inauguração do ramal da Mogiana por D. Pedro II em 1886 como um marco no desenvolvimento urbano. O acervo do Observatório cataloga a antiga estação e o virador de locomotivas.",
+        "en": "The city government describes Pedro II’s inauguration of the Mogiana railway branch in 1886 as a milestone in urban development. The Observatory catalog lists the old station and locomotive turntable."
+      },
+      "status": "documentado",
+      "municipality": "Poços de Caldas",
+      "sources": [
+        {
+          "title": "História",
+          "publisher": "Prefeitura de Poços de Caldas",
+          "url": "https://pocosdecaldas.mg.gov.br/a-cidade/historia/",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        },
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "hist-imigracao-andradas",
+      "category": "historia",
+      "title": {
+        "pt": "Andradas: Capital Mineira do Vinho",
+        "en": "Andradas: Minas Gerais Wine Capital"
+      },
+      "summary": {
+        "pt": "A Lei estadual nº 25.466, de 8 de setembro de 2025, concedeu a Andradas o título de Capital Mineira do Vinho.",
+        "en": "State Law 25,466 of September 8, 2025 granted Andradas the title of Minas Gerais Wine Capital."
+      },
+      "status": "documentado",
+      "municipality": "Andradas",
+      "sources": [
+        {
+          "title": "Lei estadual nº 25.466",
+          "publisher": "ALMG",
+          "url": "https://www.almg.gov.br/legislacao-mineira/texto/LEI/25466/2025/original",
+          "date": "2025-09-08",
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "cach-veu-da-noiva",
+      "category": "cachoeira",
+      "title": {
+        "pt": "Cachoeira do Véu da Noiva (Poços de Caldas)",
+        "en": "Véu da Noiva waterfall (Poços de Caldas)"
+      },
+      "summary": {
+        "pt": "A cachoeira e o Trenzinho do Véu da Noiva constam no acervo de lugares do Observatório.",
+        "en": "The waterfall and Véu da Noiva miniature train are listed in the Observatory’s place catalog."
+      },
+      "status": "documentado",
+      "municipality": "Poços de Caldas",
+      "sources": [
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "cach-cascata-das-antas",
+      "category": "cachoeira",
+      "title": {
+        "pt": "Cascata das Antas (Poços de Caldas)",
+        "en": "Cascata das Antas (Poços de Caldas)"
+      },
+      "summary": {
+        "pt": "O acervo do Observatório registra a Cascata das Antas, a represa da Usina Antas II e as ruínas da primeira usina hidrelétrica da cidade.",
+        "en": "The Observatory catalog lists Cascata das Antas, the Antas II reservoir and the ruins of the city’s first hydroelectric station."
+      },
+      "status": "documentado",
+      "municipality": "Poços de Caldas",
+      "sources": [
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "cach-sete-quedas",
+      "category": "cachoeira",
+      "title": {
+        "pt": "Cachoeira Sete Quedas (Poços de Caldas)",
+        "en": "Sete Quedas waterfall (Poços de Caldas)"
+      },
+      "summary": {
+        "pt": "O editor do Observatório propõe que esta cachoeira se torne uma reserva. O registro da seção Explorar não identifica ato legal de proteção.",
+        "en": "The Observatory editor proposes that this waterfall become a reserve. The Explorar record does not identify a legal act establishing protection."
+      },
+      "status": "proposta_editorial",
+      "municipality": "Poços de Caldas",
+      "attribution": {
+        "pt": "Proposta editorial do Observatório do Vulcão.",
+        "en": "Vulcan Observatory editorial proposal."
+      },
+      "sources": [
+        {
+          "title": "Áreas protegidas: registros e propostas",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcao.org/data/explorar/unidades-status.json",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "loc-cristo-serra-sao-domingos",
+      "category": "local_emblematico",
+      "title": {
+        "pt": "Cristo Redentor e Serra de São Domingos (Poços de Caldas)",
+        "en": "Christ the Redeemer and Serra de São Domingos (Poços de Caldas)"
+      },
+      "summary": {
+        "pt": "O monumento do Cristo Redentor fica na Serra de São Domingos. O acervo do Observatório registra o complexo turístico, o teleférico e a rampa de voo livre.",
+        "en": "The Christ the Redeemer monument stands on Serra de São Domingos. The Observatory lists the visitor complex, cable car and free-flight launch in its catalog."
+      },
+      "status": "documentado",
+      "municipality": "Poços de Caldas",
+      "sources": [
+        {
+          "title": "Montanhas, cachoeiras, águas termais: vulcão extinto formou as paisagens que atraem turistas em Poços de Caldas",
+          "publisher": "G1 Sul de Minas / EPTV",
+          "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/01/13/montanhas-cachoeiras-e-aguas-termais-em-pocos-de-caldas-vulcao-extinto-formou-as-paisagens-que-atraem-turistas.ghtml",
+          "date": "2026-01-13",
+          "accessed_at": "2026-12-13"
+        },
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "loc-pedra-balao",
+      "category": "local_emblematico",
+      "title": {
+        "pt": "Pedra Balão (Poços de Caldas)",
+        "en": "Pedra Balão (Poços de Caldas)"
+      },
+      "summary": {
+        "pt": "Monumento natural de grandes pedras sobrepostas com cerca de 10 metros de altura, resultado de erosões eólicas e pluviais, no Parque da Serra de São Domingos, próximo ao Cristo Redentor e à Rampa de Voo Livre.",
+        "en": "A natural monument of large stacked stones about 10 meters high, the result of wind and rain erosion, in the Serra de São Domingos park, near the Christ monument and the free-flight ramp."
+      },
+      "status": "documentado",
+      "municipality": "Poços de Caldas",
+      "sources": [
+        {
+          "title": "Pedra Balão",
+          "publisher": "Descubra Poços (Convention & Visitors Bureau)",
+          "url": "https://www.descubrapocos.com.br/onde-ir/pedra-bal%C3%A3o",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        },
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "loc-aguas-da-prata",
+      "category": "local_emblematico",
+      "title": {
+        "pt": "Águas da Prata: fontes e marcos locais",
+        "en": "Águas da Prata: springs and local landmarks"
+      },
+      "summary": {
+        "pt": "O acervo do Observatório reúne fichas da Fonte Vilela, do Fontanário Prata, da Ponte de Pedra, da Gruta Nossa Senhora de Lourdes e do Cristo Redentor de Águas da Prata.",
+        "en": "The Observatory catalog includes Fonte Vilela, Fontanário Prata, Ponte de Pedra, Gruta Nossa Senhora de Lourdes and the Águas da Prata Christ the Redeemer."
+      },
+      "status": "documentado",
+      "municipality": "Águas da Prata",
+      "sources": [
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "loc-pico-do-gaviao",
+      "category": "local_emblematico",
+      "title": {
+        "pt": "Pico do Gavião (Andradas)",
+        "en": "Pico do Gavião (Andradas)"
+      },
+      "summary": {
+        "pt": "Pico emblemático de Andradas, registrado no acervo do site como ponto turístico do planalto.",
+        "en": "Andradas' emblematic peak, recorded in the site's archive as a plateau tourist spot."
+      },
+      "status": "documentado",
+      "municipality": "Andradas",
+      "sources": [
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "loc-gruta-santa-rita",
+      "category": "local_emblematico",
+      "title": {
+        "pt": "Gruta Santa Rita (Santa Rita de Caldas)",
+        "en": "Gruta Santa Rita (Santa Rita de Caldas)"
+      },
+      "summary": {
+        "pt": "A Gruta Santa Rita é catalogada pelo Observatório como ponto turístico de Santa Rita de Caldas.",
+        "en": "The Observatory catalogs Gruta Santa Rita as a landmark in Santa Rita de Caldas."
+      },
+      "status": "documentado",
+      "municipality": "Santa Rita de Caldas",
+      "sources": [
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "loc-memoria-pocos",
+      "category": "local_emblematico",
+      "title": {
+        "pt": "Memória e cultura de Poços de Caldas: museus, teatro e jardins",
+        "en": "Memory and culture in Poços de Caldas: museums, theater and gardens"
+      },
+      "summary": {
+        "pt": "Conjunto de espaços que guardam a memória da cidade: o Museu Histórico e Geográfico de Poços de Caldas, o Theatro Municipal Pedro Sanches, o Jardim Botânico, o Recanto Japonês e o Complexo Cultural da Urca.",
+        "en": "The spaces holding the city's memory: the Poços de Caldas Historical and Geographic Museum, the Pedro Sanches Municipal Theater, the Botanical Garden, the Japanese Retreat and the Urca Cultural Complex."
+      },
+      "status": "documentado",
+      "municipality": "Poços de Caldas",
+      "sources": [
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "loc-sjboa-vista",
+      "category": "local_emblematico",
+      "title": {
+        "pt": "São João da Boa Vista: museu e espaços de arte",
+        "en": "São João da Boa Vista: museum and art spaces"
+      },
+      "summary": {
+        "pt": "Museu Histórico de São João da Boa Vista, Estação das Artes, Teatro Municipal, Anfiteatro Emilio Caslini e a Biblioteca Comunitária Wolgran Junqueira Ferreira.",
+        "en": "São João da Boa Vista's Historical Museum, Estação das Artes, Municipal Theater, Emilio Caslini Amphitheater and the Wolgran Junqueira Ferreira Community Library."
+      },
+      "status": "documentado",
+      "municipality": "São João da Boa Vista",
+      "sources": [
+        {
+          "title": "Acervo de lugares",
+          "publisher": "Observatório do Vulcão",
+          "url": "https://vulcan-preview.earthguardians-host.workers.dev/api/places?limit=3000",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "doc-colcha-de-retalhos",
+      "category": "documental",
+      "title": {
+        "pt": "Colcha de Retalhos (documentário)",
+        "en": "Colcha de Retalhos (documentary)"
+      },
+      "summary": {
+        "pt": "Documentário sobre tradições, memórias e saberes da Comunidade Quilombola dos Barreirinhos, em Caldas. A ficha técnica do Projeto Curas inclui a Comunidade Barreirinhos na equipe de produção.",
+        "en": "A documentary about the traditions, memories and knowledge of the Barreirinhos quilombola community in Caldas. Projeto Curas credits the Barreirinhos community as part of the production team."
+      },
+      "status": "ficha_tecnica",
+      "municipality": "Caldas",
+      "sources": [
+        {
+          "title": "Colcha de Retalhos: ficha técnica",
+          "publisher": "Projeto Curas, com participação da Comunidade Barreirinhos na produção",
+          "url": "https://projetocuras.com.br/colchaderetalhos/",
+          "date": null,
+          "accessed_at": "2026-12-13"
+        }
+      ]
+    }
+  ]
+}

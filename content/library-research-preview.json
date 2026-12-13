@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-13",
+  "records": [
+    {
+      "id": "pesquisa-plantas-campos-altitude",
+      "title": "Plant community on a volcano mountaintop reveals unique high-altitude vegetation in southeastern Brazil",
+      "authors": [
+        "Igor Musauer Kessous",
+        "Ruy José Valka Alves",
+        "Nílber Gonçalves da Silva",
+        "Amilcar Walter Saporetti Junior"
+      ],
+      "kind": "article",
+      "year": 2024,
+      "tags": [
+        "biodiversidade",
+        "botânica"
+      ],
+      "doi": "10.1007/s11629-024-8761-2",
+      "url": "https://jms.imde.ac.cn/article/doi/10.1007/s11629-024-8761-2",
+      "aboutPlateau": {
+        "status": "confirmed",
+        "basis": "study_area",
+        "url": "https://jms.imde.ac.cn/article/doi/10.1007/s11629-024-8761-2",
+        "note": "O resumo identifica a vegetação de altitude do Planalto de Poços de Caldas como objeto do estudo."
+      },
+      "producedInPlateau": {
+        "status": "unverified"
+      },
+      "publicationState": "preview_only",
+      "rights": "metadata_and_source_link_only"
+    },
+    {
+      "id": "pesquisa-agua-osamu-utsumi-morro-do-ferro",
+      "title": "Ground water chemistry and geochemical modeling of water-rock interactions at the Osamu Utsumi mine and the Morro do Ferro analogue study sites, Poços de Caldas, Minas Gerais, Brazil",
+      "authors": [
+        "D. K. Nordstrom",
+        "R. McNutt",
+        "I. Puigdomenech",
+        "J. A. Smellie",
+        "M. Wolf"
+      ],
+      "kind": "article",
+      "year": 1992,
+      "tags": [
+        "hidrogeologia",
+        "mineração"
+      ],
+      "doi": "10.1016/b978-0-444-89934-7.50011-6",
+      "url": "https://pubs.usgs.gov/publication/70017096",
+      "aboutPlateau": {
+        "status": "confirmed",
+        "basis": "study_area",
+        "url": "https://pubs.usgs.gov/publication/70017096",
+        "note": "O registro USGS identifica as duas áreas de estudo e três anos de amostragem. Trata-se de estudo histórico, não de monitoramento atual ou evidência de potabilidade."
+      },
+      "producedInPlateau": {
+        "status": "unverified"
+      },
+      "publicationState": "preview_only",
+      "rights": "metadata_and_source_link_only"
+    },
+    {
+      "id": "pesquisa-evolucao-do-relevo-dois-planaltos",
+      "title": "Comparação da dinâmica evolutiva, a longo e curto prazo, entre o Planalto de Poços de Caldas e o Planalto de São Pedro de Caldas",
+      "authors": [
+        "Daniel Henrique de Souza",
+        "Peter Christian Hackspacher",
+        "Carolina Doranti-Tiritan",
+        "Daniel Françoso de Godoy"
+      ],
+      "kind": "article",
+      "year": 2014,
+      "tags": [
+        "geomorfologia",
+        "drenagem"
+      ],
+      "doi": null,
+      "url": "https://rbgeomorfologia.org.br/rbg/article/view/481",
+      "aboutPlateau": {
+        "status": "confirmed",
+        "basis": "study_area",
+        "url": "https://rbgeomorfologia.org.br/rbg/article/view/481",
+        "note": "O resumo compara explicitamente dois planaltos, que não devem ser tratados como uma única área."
+      },
+      "producedInPlateau": {
+        "status": "unverified"
+      },
+      "publicationState": "preview_only",
+      "rights": "metadata_and_source_link_only"
+    },
+    {
+      "id": "pesquisa-analise-espacial-macico-alcalino",
+      "title": "Integração, manipulação e análise espacial de dados na pesquisa mineral através de modelos empíricos de prospecção: um exemplo no Planalto de Poços de Caldas",
+      "authors": [
+        "Raimundo Almeida Filho"
+      ],
+      "kind": "article",
+      "year": 2018,
+      "tags": [
+        "geologia",
+        "mineração"
+      ],
+      "doi": "10.22564/rbgf.v13i2.1189",
+      "url": "https://brjg.sbgf.org.br/rbgf/pt_BR/article/view/1189",
+      "aboutPlateau": {
+        "status": "confirmed",
+        "basis": "study_area",
+        "url": "https://brjg.sbgf.org.br/rbgf/pt_BR/article/view/1189",
+        "note": "O resumo identifica o maciço alcalino como área estudada. Ano de publicação exibido no site e no Crossref; não é ano de coleta."
+      },
+      "producedInPlateau": {
+        "status": "unverified"
+      },
+      "publicationState": "preview_only",
+      "rights": "metadata_and_source_link_only"
+    },
+    {
+      "id": "pesquisa-flora-ameacada-herbarios",
+      "title": "Flora ameaçada de extinção de uma região no Sudeste brasileiro: registros em herbários virtuais",
+      "authors": [
+        "Jerônimo Schultz da Silva",
+        "Rafael de Souza Mendes da Silva",
+        "Angela Liberali Pinheiro",
+        "Flávia Nogueira Pereira",
+        "Victor Navarro da Silva",
+        "Gabriela Cristina de Moraes Acciari"
+      ],
+      "kind": "article",
+      "year": null,
+      "tags": [
+        "biodiversidade",
+        "conservação"
+      ],
+      "doi": null,
+      "url": "https://revistaeletronica.icmbio.gov.br/BioBR/article/view/2815",
+      "aboutPlateau": {
+        "status": "confirmed",
+        "basis": "study_area",
+        "url": "https://revistaeletronica.icmbio.gov.br/BioBR/article/view/2815",
+        "note": "O resumo identifica o planalto como o recorte de registros de herbários. Uma afiliação local não comprova onde a análise foi realizada."
+      },
+      "producedInPlateau": {
+        "status": "unverified"
+      },
+      "publicationState": "preview_only",
+      "rights": "metadata_and_source_link_only"
+    },
+    {
+      "id": "pesquisa-membranas-microporosas-fibras-vegetais",
+      "title": "Desenvolvimento de membranas microporosas com compósitos poliméricos de PVC, PEG e fibras vegetais",
+      "authors": [
+        "Pedro Emanuel Vieira Moura"
+      ],
+      "kind": "masters_dissertation",
+      "year": 2017,
+      "tags": [
+        "materiais",
+        "engenharia química"
+      ],
+      "doi": null,
+      "url": "https://repositorio.unifal-mg.edu.br/items/21b7bc3a-6ebf-4470-b722-28bfe0d82d60",
+      "aboutPlateau": {
+        "status": "unverified"
+      },
+      "producedInPlateau": {
+        "status": "unverified"
+      },
+      "publicationState": "preview_only",
+      "rights": "metadata_and_source_link_only",
+      "localAcademicLink": {
+        "status": "confirmed",
+        "basis": "local_degree_award",
+        "url": "https://repositorio.unifal-mg.edu.br/items/21b7bc3a-6ebf-4470-b722-28bfe0d82d60",
+        "note": "A citação institucional registra a dissertação de Engenharia Química da UNIFAL-MG em Poços de Caldas. Não prova a localização de cada ensaio."
+      }
+    },
+    {
+      "id": "pesquisa-lipideos-estruturados-acidolise",
+      "title": "Obtenção de lipídeos estruturados por acidólise enzimática em reatores de tanque agitado e leito fixo",
+      "authors": [
+        "Julia Batista Botelho Laschi"
+      ],
+      "kind": "masters_dissertation",
+      "year": 2020,
+      "tags": [
+        "engenharia química",
+        "bioprocessos"
+      ],
+      "doi": null,
+      "url": "https://repositorio.unifal-mg.edu.br/items/87862533-fc05-442e-a457-6f395b598d01",
+      "aboutPlateau": {
+        "status": "unverified"
+      },
+      "producedInPlateau": {
+        "status": "unverified"
+      },
+      "publicationState": "preview_only",
+      "rights": "metadata_and_source_link_only",
+      "localAcademicLink": {
+        "status": "confirmed",
+        "basis": "local_degree_award",
+        "url": "https://repositorio.unifal-mg.edu.br/items/87862533-fc05-442e-a457-6f395b598d01",
+        "note": "A citação institucional registra a dissertação de Engenharia Química da UNIFAL-MG em Poços de Caldas. Não prova a localização de cada ensaio."
+      }
+    },
+    {
+      "id": "pesquisa-leveduras-cerveja-ale",
+      "title": "Emprego de duas novas cepas de levedura nacional na produção de cerveja artesanal tipo Ale",
+      "authors": [
+        "Augusto César Januario"
+      ],
+      "kind": "masters_dissertation",
+      "year": 2019,
+      "tags": [
+        "engenharia química",
+        "fermentação"
+      ],
+      "doi": null,
+      "url": "https://repositorio.unifal-mg.edu.br/items/180d237c-8326-4c09-9833-f97351e59c4e",
+      "aboutPlateau": {
+        "status": "unverified"
+      },
+      "producedInPlateau": {
+        "status": "unverified"
+      },
+      "publicationState": "preview_only",
+      "rights": "metadata_and_source_link_only",
+      "localAcademicLink": {
+        "status": "confirmed",
+        "basis": "local_degree_award",
+        "url": "https://repositorio.unifal-mg.edu.br/items/180d237c-8326-4c09-9833-f97351e59c4e",
+        "note": "A citação institucional registra a dissertação de Engenharia Química da UNIFAL-MG em Poços de Caldas. Não prova onde foi feita cada etapa."
+      }
+    }
+  ]
+}
