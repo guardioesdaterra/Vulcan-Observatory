@@ -26,7 +26,10 @@
           <ul class="clip-grid">
             <li v-for="clip in person.clips" :key="clip.id" class="clip" :class="{ picked: selected.has(clip.id) }" @pointerenter="paint($event, clip.id)">
               <label class="select-tile"><input type="checkbox" :checked="selected.has(clip.id)" :aria-label="`Selecionar: ${clip.title}`" @change="toggle(clip.id)" /><span>{{ selected.has(clip.id) ? 'Selecionado' : 'Selecionar' }}</span></label>
-              <button type="button" class="watch" :aria-label="`Assistir: ${clip.title}`" @click="openClip(clip)"><span aria-hidden="true">▶</span><span class="display">{{ clip.title }}</span></button><small v-if="clip.note">{{ clip.note }}</small>
+              <button type="button" class="watch" :aria-label="`Assistir: ${clip.title}`" @click="openClip(clip)">
+                <span class="watch-frame" aria-hidden="true"><img v-if="!missingFrames.has(clip.id)" :src="poster(clip)" alt="" loading="lazy" decoding="async" @error="missingFrames.add(clip.id)" /><span class="watch-play">▶</span></span>
+                <span class="display">{{ clip.title }}</span>
+              </button><small v-if="clip.note">{{ clip.note }}</small>
             </li>
           </ul>
         </details>
@@ -46,6 +49,9 @@ definePageMeta({ dedicatedContribution:true })
 useHead({ title: 'Sessão de 10/12 · Galeria de vídeos do Observatório' })
 const { data, status, refresh } = await useFetch<unknown>(manifestUrl, { server:false, getCachedData: () => undefined })
 const clips = computed(() => galleryClips(data.value))
+const appBase = useRuntimeConfig().app.baseURL
+const missingFrames = reactive(new Set<string>())
+const poster = (clip: Clip) => `${appBase}reels/thumbs/${encodeURIComponent(clip.id)}.webp`
 const zipOrigin = useRuntimeConfig().public.sessionZipOrigin.replace(/\/$/, '')
 const category = ref<(typeof categories)[number]>('Empresa')
 const groupBy = (set: Clip[], field: 'entity' | 'person') => [...new Set(set.map(c => c[field]))].sort((a,b) => a.localeCompare(b,'pt-BR')).map(name => ({ name, clips: set.filter(c => c[field] === name) }))
@@ -123,9 +129,12 @@ summary small { opacity:.72; margin-left:.55rem; font-size:.72rem; font-weight:4
 .clip.picked { border-color:#c87834; background:#fdaa5960 }
 .select-tile { display:flex; align-items:center; gap:.28rem; font-size:.76rem; cursor:pointer; width:max-content; min-height:1.68rem; max-width:100% }
 .select-tile input { accent-color:#b6581f; width:1.12rem; height:1.12rem; margin:0 }
-.watch { display:flex; align-items:center; text-align:left; gap:.42rem; margin-top:.3rem; border:none; background:transparent; padding:.25rem .1rem; width:100%; line-height:1.1; overflow-wrap:anywhere }
+.watch { display:grid; grid-template-columns:4.4rem minmax(0,1fr); align-items:center; text-align:left; gap:.65rem; margin-top:.3rem; border:none; background:transparent; padding:.25rem .1rem; width:100%; line-height:1.1; overflow-wrap:anywhere; cursor:pointer }
+.watch-frame { position:relative; display:grid; place-items:center; width:100%; aspect-ratio:1; border-radius:.45rem; overflow:hidden; background:#19130f }
+.watch-frame img { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:50% 30% }
+.watch-play { position:absolute; right:.24rem; bottom:.24rem; display:grid; place-items:center; width:1.7rem; height:1.7rem; border-radius:50%; background:#160e09e8; color:#fff7ed; font-size:.7rem }
+.watch:focus-visible { outline:2px solid var(--acc-t); outline-offset:2px }
 .watch .display { font-size:clamp(1.13rem,2vw,1.4rem) }
-.watch > span:first-child { font-size:.75rem; color:inherit; flex:none }
 .clip small { display:block; opacity:.72; margin:.18rem .12rem }
 .reader { background:var(--paper,#fcf7ea); color:var(--ink,#25100c); width:min(43rem,94vw); border:1px solid var(--hair); border-radius:.8rem; padding:.85rem; max-height:90dvh; overflow:auto }
 .reader::backdrop { background:#100915d9 }
@@ -140,5 +149,9 @@ summary small { opacity:.72; margin-left:.55rem; font-size:.72rem; font-weight:4
 .hover-help kbd { display:inline-block; border:1px solid var(--hair); border-radius:.22rem; padding:0 .24rem; background:#fdaa5920; font-size:.74rem }
 @media (max-width:650px) and (pointer:coarse) { .selection .hover-help { display:none } .selection .touch-help { display:block } }
 @media (max-width:767px) { :global(.app:has(.session-gallery) > .orn), :global(.app:has(.session-gallery) > .casc-mini), :global(.app:has(.session-gallery) > .casc-hint) { display:none } }
-@media (max-width:530px) { .clip-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } .selection button,.folder-head button { font-size:.79rem } .folder-head { align-items:flex-end } }
+@media (max-width:530px) { .clip-grid { grid-template-columns:1fr } .selection button,.folder-head button { font-size:.79rem } .folder-head { align-items:flex-end } }
+@media (max-width:420px) {
+  .watch { grid-template-columns:minmax(0,1fr); align-items:start; gap:.48rem }
+  .watch-frame { aspect-ratio:3 / 2 }
+}
 </style>
