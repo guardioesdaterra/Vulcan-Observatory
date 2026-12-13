@@ -13,7 +13,7 @@
         <input id="hn-q" v-model="q" class="hn-q" type="search" autocomplete="off" :placeholder="t('Tema, nascente, post…')" />
         <button class="btn hn-sgo" type="submit">{{ t('Buscar') }}</button>
       </div>
-      <p class="mono mut hn-empty" role="status">{{ q.trim().length >= 2 ? (en ? `${results.length} results` : `${results.length} resultados`) : '' }}</p>
+      <p class="mono mut hn-empty" role="status">{{ q.trim().length >= 2 ? resultCount : '' }}</p>
       <ul v-if="results.length" class="hn-results" :aria-label="t('Resultados')">
         <li v-for="r in results" :key="r.g + r.label + JSON.stringify(r.to)">
           <NuxtLink :to="r.to" :external="typeof r.to === 'string' && /^https?:/.test(r.to)" class="gl gl-panel"><span class="mono">{{ r.g }}</span><b>{{ r.label }}</b><span v-if="r.sub" class="mono mut">{{ r.sub }}</span></NuxtLink>
@@ -35,7 +35,7 @@
           </li>
         </ul>
         <p v-if="!news.length" class="mono mut">{{ t('Nenhuma manchete disponível nesta seleção.') }}</p>
-        <p class="mono hn-note">{{ t('Só título e link, com cidade, fonte e data. Filtrado por município e tema. Coleta a cada 6 horas.') }}</p>
+        <p class="mono hn-note">{{ t('Títulos e links, com cidade, fonte e data por item. A coleta é programada a cada 6 horas; as datas exibidas não indicam a última execução.') }}</p>
       </article>
 
       <div class="hn-side">
@@ -84,6 +84,7 @@ const news = computed(() => props.news.slice(0, 3))
 const p0 = computed(() => props.posts[0])
 const { requestOpen } = useCommandSearch()
 const q = ref('')
+const resultCount = computed(() => `${results.value.length} ${results.value.length === 1 ? t('resultado') : t('resultados')}`)
 type HomeResult = { g: string; label: string; sub?: string; to: string | Record<string, any>; kw: string }
 const norm = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 const score = (it: { label: string; kw: string }, nq: string) => {
@@ -101,7 +102,7 @@ const pool = computed<HomeResult[]>(() => {
     { g: P, label: t('Mapa'), sub: t('processos e camadas'), to: '/mapa', kw: 'map mapa territorio' },
     { g: P, label: t('Explorar'), sub: t('dados'), to: '/explorar', kw: 'explore explorar dados data' },
     { g: P, label: 'Posts', to: '/posts', kw: 'posts noticias artigos reels videos' },
-    { g: P, label: 'Fontes', to: '/fontes', kw: 'fontes sources dados abertos' },
+    { g: P, label: t('Fontes'), to: '/fontes', kw: 'fontes sources dados abertos' },
     { g: P, label: t('Jornal'), to: '/jornal', kw: 'jornal journal edicao' },
     { g: P, label: t('Boletim'), sub: t('por cidade'), to: '/boletim', kw: 'boletim newsletter email cidade' },
   ]
