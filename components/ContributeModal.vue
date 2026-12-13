@@ -30,7 +30,7 @@ function onKey(e: KeyboardEvent) {
   if (e.shiftKey && (document.activeElement === first || document.activeElement === box.value)) { e.preventDefault(); last.focus() }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
 }
-watch(open, async (v) => {
+const applyOpen = async (v: boolean) => {
   if (!import.meta.client) return
   const { $lenis: lenis } = useNuxtApp() as any
   if (v) {
@@ -41,12 +41,15 @@ watch(open, async (v) => {
     document.documentElement.classList.remove('cm-lock'); lenis?.start?.()
     opener?.focus?.(); opener = null
   }
-})
-onBeforeUnmount(() => { if (import.meta.client) document.documentElement.classList.remove('cm-lock') })
-// ?contribuir=1&tipo=foto&especie=... on any page opens the overlay with those args
-onNuxtReady(() => {
-  const q = useRoute().query
-  if (q.contribuir !== undefined) { const p: Record<string, string> = {}; for (const [k, v] of Object.entries(q)) if (k !== 'contribuir' && typeof v === 'string') p[k] = v; useContributeModal().show(p) }
+}
+// The modal mounts already open (render gate in app.vue), so the open effects run on mount too.
+onMounted(() => { if (open.value) void applyOpen(true) })
+watch(open, (v) => void applyOpen(v))
+onBeforeUnmount(() => {
+  if (!import.meta.client) return
+  document.documentElement.classList.remove('cm-lock')
+  ;(useNuxtApp() as any).$lenis?.start?.()
+  opener?.focus?.(); opener = null
 })
 </script>
 

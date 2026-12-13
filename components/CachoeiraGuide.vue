@@ -58,7 +58,7 @@ function onKey(e: KeyboardEvent) {
   if (e.shiftKey && (document.activeElement === first || document.activeElement === box.value)) { e.preventDefault(); last.focus() }
   else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
 }
-watch(open, async (v) => {
+const applyOpen = async (v: boolean) => {
   if (!import.meta.client) return
   const { $lenis: lenis } = useNuxtApp() as any
   if (v) {
@@ -75,8 +75,16 @@ watch(open, async (v) => {
     document.documentElement.classList.remove('cm-lock'); lenis?.start?.()
     opener?.focus?.(); opener = null
   }
+}
+// The guide mounts already open (render gate in app.vue), so the open effects run on mount too.
+onMounted(() => { if (open.value) void applyOpen(true) })
+watch(open, (v) => void applyOpen(v))
+onBeforeUnmount(() => {
+  if (!import.meta.client) return
+  document.documentElement.classList.remove('cm-lock')
+  ;(useNuxtApp() as any).$lenis?.start?.()
+  opener?.focus?.(); opener = null
 })
-onBeforeUnmount(() => { if (import.meta.client) document.documentElement.classList.remove('cm-lock') })
 </script>
 
 <style>

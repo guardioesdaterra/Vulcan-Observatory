@@ -140,7 +140,7 @@ const go = (idx: number) => {
   else if (it.to) router.push(it.to)
 }
 
-const { openReq, requestOpen } = useCommandSearch()
+const { openReq, toggleReq } = useCommandSearch()
 const openPalette = () => {
   open.value = true
   q.value = ''
@@ -154,13 +154,13 @@ const openPalette = () => {
 }
 const close = () => { open.value = false }
 watch(openReq, () => { if (!open.value) openPalette() })
-void requestOpen
+watch(toggleReq, () => { open.value ? close() : openPalette() })
 
+// The palette mounts only after the first request (render gate in app.vue); the global
+// Cmd/Ctrl+K toggle lives there too, so it works before this component exists.
 onMounted(() => {
-  const onKey = (e: KeyboardEvent) => {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open.value ? close() : openPalette() }
-    else if (e.key === 'Escape' && open.value) close()
-  }
+  if (openReq.value > 0 || toggleReq.value > 0) openPalette()
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open.value) close() }
   addEventListener('keydown', onKey)
   onBeforeUnmount(() => removeEventListener('keydown', onKey))
 })
