@@ -20,7 +20,7 @@
 // With reduced motion, data saver or an error it stays a poster and the play button starts it on request.
 // Sound is one shared control: the mute button here toggles the global bg-audio state (useBgAudio), the same switch the
 // fixed speaker button and the section background clips follow, so one tap silences or unmutes every clip on the home.
-// On phones the clip goes full-bleed behind the hero and its controls park just under the measured header height (--hh), clear of the title and the highlights card.
+// Keep playback controls in the media pane rather than under the document layers or text card.
 import { useDocumentVisibility, usePreferredReducedMotion } from '@vueuse/core'
 const props = defineProps<{ src: string; poster: string; fallback?: string; active: boolean; label?: string }>()
 const { t } = useLocale()
@@ -68,18 +68,12 @@ onBeforeUnmount(() => { vid.value?.pause() })
 </script>
 
 <style scoped>
-.reel { position:absolute; z-index:3; margin:0; aspect-ratio:9/16; height:min(76svh, 780px); right:calc(max(0px, (100vw - 1440px) / 2) + var(--pad)); bottom:clamp(1.5rem,4vw,3rem); transform:translateY(8px) scale(.97); opacity:0; pointer-events:none; border-radius:26px; overflow:hidden; background:#000; border:1px solid rgba(239,234,226,.3); box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 7px rgba(255,255,255,.06); transition:opacity .6s, transform .6s }
-.reel.on { opacity:1; transform:none; pointer-events:auto }
-.reel-p, .reel-v { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
-.reel-v { opacity:0; pointer-events:none; transition:opacity .5s } .reel-v.ok { opacity:1 }
-.reel-ctl { position:absolute; left:10px; bottom:10px; display:flex; gap:8px }
-.reel-b { width:40px; height:40px; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(10,9,7,.55); color:#fff; cursor:pointer; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) }
-.reel-b:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
-@media (max-width:1100px) and (min-width:801px) { .reel { height:min(34svh, 300px); bottom:auto; top:96px } }
-@media (min-width:801px) and (max-width:1100px) and (min-height:541px) and (max-height:896px) { .reel { display:none } }
-@media (min-width:801px) and (max-width:1100px) and (max-height:540px) { .reel-ctl { flex-direction:column; gap:4px; left:50%; bottom:6px; transform:translateX(-50%) } .reel-b { width:44px; height:44px } }
-@media (max-width:800px) { .reel { inset:0; width:100%; height:100%; aspect-ratio:auto; z-index:auto; border:0; border-radius:0; box-shadow:none; transform:none; transition:none } .reel.on { pointer-events:none } .reel-p,.reel-v { z-index:1; pointer-events:none } .reel::after { content:''; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.57) 36%, rgba(0,0,0,.43) 58%, rgba(0,0,0,.76) 100%) } .reel-ctl { z-index:4; flex-direction:column; left:auto; right:10px; bottom:auto; top:calc(var(--hh, 76px) + 8px); gap:8px } .reel.on .reel-b { pointer-events:auto } .reel-b { width:44px; height:44px } }
-@media (max-width:800px) and (max-height:600px) { .reel-ctl { top:calc(var(--hh, 76px) + 64px) } }
-@media (max-width:540px) and (max-height:540px) and (orientation:landscape) { .reel-ctl { top:calc(max(var(--hh, 60px), 60px) + 8px); right:8px; gap:8px } }
-@media (prefers-reduced-motion:reduce) { .reel { transition:none } }
+.reel{display:none}
+.reel.on{display:block;position:relative;aspect-ratio:9/16;height:min(42svh,330px);min-height:152px;max-width:100%;margin:12px 0;border:1px solid #79523b;border-radius:13px;background:#000}
+.reel-p,.reel-v{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover;pointer-events:none}
+.reel-v{opacity:0;transition:opacity .35s}.reel-v.ok{opacity:1}
+.reel-ctl{position:absolute;z-index:4;top:8px;right:8px;display:flex;flex-direction:column;gap:6px}
+.reel-b{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff65;background:#100905e8;color:#fff;cursor:pointer;scroll-margin-block:72px max(120px,var(--dock-h,0px))}
+.reel-b:focus-visible{outline:2px solid #ffc1a4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.reel-v{transition:none}}
 </style>

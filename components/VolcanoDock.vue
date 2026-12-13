@@ -449,6 +449,6 @@ html.vdock-hold .page-wrap { transform:scale(.9); transform-origin:50% var(--vdo
 .page-wrap { transition:transform .35s ease }
 html.menu-open .vdock, html.cm-lock .vdock { display:none }
 html.menu-open .vdock-hint, html.cm-lock .vdock-hint { display:none }
-@media (max-width: 800px) { html.has-dock .hs-card { bottom: calc(clamp(1.5rem, 4vw, 3rem) + var(--dock-h, 0px)) } }
+
 @media (prefers-reduced-motion: reduce) { .page-wrap { transition:none } html.vdock-hold .page-wrap { transform:none } }
 </style>
