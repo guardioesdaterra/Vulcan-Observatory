@@ -20,7 +20,12 @@
     <section class="bl-c bl-ed" aria-labelledby="bl-ed">
       <h2 id="bl-ed" class="display">{{ L('Edições em PDF e dados abertos', 'PDF editions and open data') }}</h2>
       <p class="bl-p">{{ L('Toda semana (domingo) e todo dia 1º, o Jornal do Vulcão fecha uma edição por cidade. Cada edição sai em PDF, em página web e com os dados brutos (JSON e CSV), tudo aberto para ler e baixar sem login.', 'Every week (Sunday) and every 1st of the month, the Jornal do Vulcão closes one edition per city. Each edition comes out as a PDF, a web page and the raw data (JSON and CSV), all open to read and download without login.') }}</p>
-      <p v-if="!edCities.length" class="mono bl-note" role="status">{{ L('Carregando edições…', 'Loading editions…') }}</p>
+      <p v-if="edState === 'loading'" class="mono bl-note" role="status">{{ L('Carregando edições…', 'Loading editions…') }}</p>
+      <div v-else-if="edState === 'error'" class="bl-note bl-empty">
+        <p class="bl-p" role="status">{{ L('Não foi possível carregar as edições por cidade.', 'Could not load the city editions.') }}</p>
+        <button type="button" class="btn line" @click="loadCityEditions">{{ L('Tentar de novo', 'Try again') }}</button>
+      </div>
+      <p v-else-if="!edCities.length" class="bl-note" role="status">{{ L('Ainda não há edições por cidade publicadas.', 'No city editions have been published yet.') }}</p>
       <div v-else class="bl-m">
         <h3 class="mono bl-h">{{ L('Um PDF só, das cidades que você escolher', 'One merged PDF, for the cities you choose') }}</h3>
         <div class="bl-mc" role="group" :aria-label="L('Cidades do PDF único', 'Cities for the merged PDF')">
@@ -33,16 +38,14 @@
       </div>
       <div v-for="c in edCities" :key="c.slug" class="bl-ec">
         <h3 class="display">{{ cityLabel(c.name) }}</h3>
-        <div v-for="i in [edLatest(c, 'weekly'), edLatest(c, 'monthly')]" :key="i.kind" class="bl-ee">
-          <template v-if="i">
+        <div v-for="i in availableEditions(c)" :key="i.id" class="bl-ee">
             <span class="mono bl-ek">{{ (i.kind === 'weekly' ? L('Semanal', 'Weekly') : L('Mensal', 'Monthly')) }} · nº {{ i.number }} · {{ i.label }}</span>
             <span class="bl-eb">
-              <a class="btn line" :href="edUrl(c, i.file)" target="_blank" rel="noopener">PDF</a>
-              <a class="btn line" :href="edUrl(c, i.html)" target="_blank" rel="noopener">{{ L('Web', 'Web') }}</a>
-              <a class="btn line" :href="edUrl(c, i.data_json)" target="_blank" rel="noopener">JSON</a>
-              <a class="btn line" :href="edUrl(c, i.data_csv)" download>CSV</a>
+              <a v-if="i.file" class="btn line" :href="edUrl(c, i.file)" target="_blank" rel="noopener">PDF</a>
+              <a v-if="i.html" class="btn line" :href="edUrl(c, i.html)" target="_blank" rel="noopener">{{ L('Web', 'Web') }}</a>
+              <a v-if="i.data_json" class="btn line" :href="edUrl(c, i.data_json)" target="_blank" rel="noopener">JSON</a>
+              <a v-if="i.data_csv" class="btn line" :href="edUrl(c, i.data_csv)" download>CSV</a>
             </span>
-          </template>
         </div>
         <NuxtLink class="mono bl-src" :to="'/municipio/' + c.slug + '#mp-jornal'">{{ L('Arquivo de edições de', 'Edition archive of') }} {{ cityLabel(c.name) }}</NuxtLink>
       </div>
@@ -156,14 +159,25 @@ onMounted(async () => {
   inst.value = await get('data/institucional.json')
   damBoard.value = await get('data/dam-board.json')
   issues.value = (await get('jornal/index.json'))?.issues || []
-  edCities.value = (await get('jornal/cidades/index.json'))?.cities || []
-  mergeSel.value = cities.value.filter((s) => edCities.value.some((c) => c.slug === s))
+  await loadCityEditions()
   ready.value = true
 })
 type Ed = { id: string; kind: 'weekly' | 'monthly'; number: number; label: string; end: string; file: string; html: string; data_json: string; data_csv: string }
 type EdCity = { slug: string; name: string; issues: Ed[] }
 const edCities = ref<EdCity[]>([])
+const edState = ref<'loading' | 'ok' | 'error'>('loading')
+async function loadCityEditions() {
+  edState.value = 'loading'
+  try {
+    const r = await $fetch<{ cities: EdCity[] }>(`${base}jornal/cidades/index.json`)
+    if (!Array.isArray(r?.cities)) throw new Error('Invalid city editions index')
+    edCities.value = r.cities.filter((c) => c.issues.some((i) => i.file))
+    mergeSel.value = cities.value.filter((s) => edCities.value.some((c) => c.slug === s))
+    edState.value = 'ok'
+  } catch { edState.value = 'error' }
+}
 const edLatest = (c: EdCity, k: string) => c.issues.filter((i) => i.kind === k && i.file).sort((a, b) => b.end.localeCompare(a.end))[0]
+const availableEditions = (c: EdCity) => [edLatest(c, 'weekly'), edLatest(c, 'monthly')].filter((i): i is Ed => !!i)
 const edUrl = (c: EdCity, f: string) => `${base}jornal/cidades/${c.slug}/${f}`
 // Merged PDF: one download with the latest edition (weekly/monthly, follows the period toggle) of each chosen city.
 const mergeSel = ref<string[]>([])

@@ -4,8 +4,13 @@
     <div class="jn-f" role="group" :aria-label="t('Filtrar edições')">
       <button v-for="f in FILTERS" :key="f.k" type="button" class="jn-b" :class="{ on: kind === f.k }" :aria-pressed="kind === f.k" @click="kind = f.k">{{ t(f.l) }}</button>
     </div>
-    <p v-if="state === 'loading'" class="mono jn-m">{{ t('Carregando…') }}</p>
-    <p v-else-if="!list.length" class="jn-m">{{ t('Ainda não há edições publicadas.') }}</p>
+    <p v-if="state === 'loading'" class="mono jn-m" role="status">{{ t('Carregando…') }}</p>
+    <div v-else-if="state === 'error'" class="jn-m jn-state">
+      <p role="status">{{ L('Não foi possível carregar as edições regionais.', 'Could not load the regional editions.') }}</p>
+      <button type="button" class="btn line" @click="loadRegional">{{ L('Tentar de novo', 'Try again') }}</button>
+    </div>
+    <p v-else-if="!issues.length" class="jn-m" role="status">{{ t('Ainda não há edições publicadas.') }}</p>
+    <p v-else-if="!list.length" class="jn-m" role="status">{{ L('Não há edições publicadas neste período.', 'There are no published editions for this period.') }}</p>
     <ul v-else class="jn-g">
       <li v-for="(i, n) in list" :key="i.id" class="jn-c">
         <a class="jn-cover" :class="[i.kind, { alt: n % 2 }]" :href="pdf(i)" target="_blank" rel="noopener" :aria-label="t('Abrir PDF') + ': ' + i.label">
@@ -30,18 +35,23 @@
     </ul>
     <h2 class="display jn-ct">{{ t('Edições por cidade') }}</h2>
     <p class="jn-m">{{ t('Toda semana (domingo) e todo dia 1º, cada cidade ganha uma edição própria, em PDF e em página web, aberta para ler sem login.') }}</p>
-    <p v-if="cstate === 'loading'" class="mono jn-m">{{ t('Carregando…') }}</p>
+    <p v-if="cstate === 'loading'" class="mono jn-m" role="status">{{ t('Carregando…') }}</p>
+    <div v-else-if="cstate === 'error'" class="jn-m jn-state">
+      <p role="status">{{ L('Não foi possível carregar as edições por cidade.', 'Could not load the city editions.') }}</p>
+      <button type="button" class="btn line" @click="loadCityEditions">{{ L('Tentar de novo', 'Try again') }}</button>
+    </div>
+    <p v-else-if="!cities.length" class="jn-m" role="status">{{ L('Ainda não há edições por cidade publicadas.', 'No city editions have been published yet.') }}</p>
     <ul v-else class="jn-cg">
       <li v-for="c in cities" :key="c.slug" class="jn-cc">
         <h3 class="display">{{ c.name }}</h3>
         <div class="jn-ca">
           <template v-for="i in [c.weekly, c.monthly]" :key="i?.kind">
-            <div v-if="i" class="jn-ce">
+            <div v-if="i?.file || i?.html" class="jn-ce">
               <span class="mono jn-ck">{{ t(i.kind === 'weekly' ? 'Semanal' : 'Mensal') }} · nº {{ i.number }}</span>
               <span class="jn-cl">{{ i.label }}</span>
               <span class="jn-cb">
-                <a class="btn" :href="cpdf(c, i)" target="_blank" rel="noopener">{{ t('Ler PDF') }}</a>
-                <a class="btn" :href="chtml(c, i)" target="_blank" rel="noopener">{{ t('Ler na web') }}</a>
+                <a v-if="i.file" class="btn" :href="cpdf(c, i)" target="_blank" rel="noopener">{{ t('Ler PDF') }}</a>
+                <a v-if="i.html" class="btn" :href="chtml(c, i)" target="_blank" rel="noopener">{{ t('Ler na web') }}</a>
               </span>
             </div>
           </template>
@@ -49,46 +59,56 @@
         <NuxtLink class="mono jn-cm" :to="'/municipio/' + c.slug + '#mp-jornal'">{{ t('Todas as edições de') }} {{ c.name }}</NuxtLink>
       </li>
     </ul>
-    <p class="mono jn-m">{{ t('Dados coletados até') }} {{ asOf }}. {{ t('Só fontes públicas, sem contatos pessoais.') }}</p>
+    <p class="mono jn-m"><template v-if="asOf">{{ t('Dados coletados até') }} {{ asOf }}. </template> {{ t('Só fontes públicas, sem contatos pessoais.') }}</p>
   </main>
 </template>
 
 <script setup lang="ts">
 type Issue = { id: string; kind: 'weekly' | 'monthly'; number: number; label: string; start: string; end: string; complete: boolean; data_as_of?: string; pages: number; file: string; bytes: number; cover?: string; headline_metrics?: { processos?: number; terras_raras?: number; noticias?: number }; diff?: { processos_novos: number; processos_saidas: number; fase_mudou: number; noticias_novas: number } }
 const { t, locale } = useLocale()
+const L = (pt: string, en: string) => locale.value === 'en' ? en : pt
+type LoadState = 'loading' | 'ok' | 'error'
 useHead({ title: 'Jornal do Vulcão · Vulcan Observatory' })
 const base = useRuntimeConfig().app.baseURL
 const FILTERS = [{ k: 'all', l: 'Todas' }, { k: 'weekly', l: 'Semanais' }, { k: 'monthly', l: 'Mensais' }]
 const kind = ref('all')
 const issues = ref<Issue[]>([])
-const state = ref<'loading' | 'ok'>('loading')
+const state = ref<LoadState>('loading')
 type CIssue = { id: string; kind: 'weekly' | 'monthly'; number: number; label: string; end: string; file?: string; html?: string; bytes?: number }
 type CCity = { slug: string; name: string; issues: CIssue[] }
 const cities = shallowRef<{ slug: string; name: string; weekly?: CIssue; monthly?: CIssue }[]>([])
-const cstate = ref<'loading' | 'ok'>('loading')
-onMounted(() => {
-  void $fetch<{ issues: Issue[] }>(`${base}jornal/index.json`)
-    .then((r) => { issues.value = (r.issues || []).slice().sort((a, b) => b.end.localeCompare(a.end)) })
-    .catch(() => { issues.value = [] })
-    .finally(() => { state.value = 'ok' })
-  void $fetch<{ cities: CCity[] }>(`${base}jornal/cidades/index.json`)
-    .then((r) => {
-      cities.value = (r.cities || []).map(({ slug, name, issues }) => {
-        const latest: { weekly?: CIssue; monthly?: CIssue } = {}
-        for (const issue of issues) {
-          const previous = latest[issue.kind]
-          if (!previous || previous.end < issue.end) latest[issue.kind] = issue
-        }
-        return { slug, name, ...latest }
-      })
+const cstate = ref<LoadState>('loading')
+async function loadRegional() {
+  state.value = 'loading'
+  try {
+    const r = await $fetch<{ issues: Issue[] }>(`${base}jornal/index.json`)
+    if (!Array.isArray(r?.issues)) throw new Error('Invalid editions index')
+    issues.value = r.issues.slice().sort((a, b) => b.end.localeCompare(a.end))
+    state.value = 'ok'
+  } catch { state.value = 'error' }
+}
+async function loadCityEditions() {
+  cstate.value = 'loading'
+  try {
+    const r = await $fetch<{ cities: CCity[] }>(`${base}jornal/cidades/index.json`)
+    if (!Array.isArray(r?.cities)) throw new Error('Invalid city editions index')
+    cities.value = r.cities.flatMap(({ slug, name, issues }) => {
+      const latest: { weekly?: CIssue; monthly?: CIssue } = {}
+      for (const issue of issues) {
+        if (!issue.file && !issue.html) continue
+        const previous = latest[issue.kind]
+        if (!previous || previous.end < issue.end) latest[issue.kind] = issue
+      }
+      return latest.weekly || latest.monthly ? [{ slug, name, ...latest }] : []
     })
-    .catch(() => { cities.value = [] })
-    .finally(() => { cstate.value = 'ok' })
-})
+    cstate.value = 'ok'
+  } catch { cstate.value = 'error' }
+}
+onMounted(() => { void loadRegional(); void loadCityEditions() })
 const cpdf = (c: Pick<CCity, 'slug'>, i: CIssue) => `${base}jornal/cidades/${c.slug}/${i.file}`
 const chtml = (c: Pick<CCity, 'slug'>, i: CIssue) => `${base}jornal/cidades/${c.slug}/${i.html}`
 const list = computed(() => issues.value.filter((i) => kind.value === 'all' || i.kind === kind.value))
-const asOf = computed(() => { const d = issues.value[0]?.data_as_of; return d ? dd(d) : '-' })
+const asOf = computed(() => { const d = issues.value[0]?.data_as_of; return d ? dd(d) : '' })
 const loc = () => (locale.value === 'en' ? 'en-US' : 'pt-BR')
 const dd = (s: string) => new Date(s + 'T12:00:00').toLocaleDateString(loc(), { day: '2-digit', month: 'short', year: 'numeric' })
 const range = (i: Issue) => `${dd(i.start)} – ${dd(i.end)}`
@@ -115,6 +135,7 @@ const summary = (i: Issue) => { const d = i.diff!; const p = locale.value === 'e
 .jn-i h2 { font-size:1.9rem; line-height:1; margin:0 0 .4rem; font-weight:400 }
 .jn-d { margin:.2rem 0; color:var(--mut); font-size:.78rem } .jn-s { margin:.6rem 0; line-height:1.5; font-size:.95rem }
 .jn-a { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem } .jn-m { margin:1.6rem 0; color:var(--mut) }
+.jn-state { display:grid; gap:.55rem; justify-items:start } .jn-state p { margin:0 }
 .jn-ct { font-size:clamp(2rem,6vw,3.2rem); margin:3rem 0 .4rem; font-weight:400 }
 .jn-cg { list-style:none; padding:0; margin:1.2rem 0 0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap:1.2rem }
 .jn-cc { display:grid; gap:.9rem; align-content:start; padding:1.1rem 1.2rem; border:1px solid var(--hair); border-radius:26px; background:var(--surface) }
