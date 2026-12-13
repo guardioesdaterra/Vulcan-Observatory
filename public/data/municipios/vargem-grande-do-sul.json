@@ -1,0 +1,390 @@
+{
+ "slug": "vargem-grande-do-sul",
+ "name": "Vargem Grande do Sul",
+ "uf": "SP",
+ "ibge": 3556404,
+ "lat": -21.8319,
+ "lon": -46.8939,
+ "generated_at": "2026-12-09T13:20:27.374Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "title": "Vargem Grande do Sul",
+   "description": "município brasileiro do estado de São Paulo",
+   "extract": "Vargem Grande do Sul é um município brasileiro do Estado de São Paulo. Sua população estimada em 2024 pelo IBGE era de 41.226 habitantes.",
+   "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul",
+   "revised": "2026-10-31",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "Vargem Grande do Sul is a municipality in the northeast of the state of São Paulo in Brazil. The population is 43,110 in an area of 267 km2 (103 sq mi). The elevation is 721 m. Access through state roads SP-344 and SP-215. The Human Development Index is 0.802.",
+    "url": "https://en.wikipedia.org/wiki/Vargem_Grande_do_Sul"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bandeira_vgsul.jpg/330px-Bandeira_vgsul.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "qid": "Q767854",
+   "url": "https://www.wikidata.org/wiki/Q767854",
+   "population": {
+    "value": 41256,
+    "year": 2025
+   },
+   "area_km2": 266.53,
+   "elevation_m": 721,
+   "website": "http://www.vgsul.sp.gov.br/",
+   "ibge": "3556404",
+   "license": "CC0"
+  },
+  "camara": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "name": "Câmara Municipal de Vargem Grande do Sul",
+   "site": "https://www.vargemgrandedosul.sp.leg.br/",
+   "items": [],
+   "method": "link",
+   "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
+  },
+  "culture": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "counts": {},
+   "total": 0,
+   "items": [],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
+  },
+  "munic": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Em elaboração"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Na fase de discussão com a sociedade"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "links": [],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3556404"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "wikisections": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "Desde meados do século XVII, bandeirantes e tropeiros percorriam a chamada Estrada Grande, Boiadeira ou Francana rumo a Goiás, entre elas a de Bartolomeu Bueno, o Anhanguera, e de seu filho, Bartolomeu Bueno da Silva. Ao longo desta estrada, vão se instalando fazendas necessárias para o fornecimento de alimentos aos Bandeirantes e casas para seu abrigo e repouso. Estas fazendas são resultantes das Semarias que foram sendo concedidas ao longo do traçado da estrada. Entre outras, são concedidas Sesmarias ao Padre João José Vieira Ramalho e ao Sargento Mor José Garcia Leal. Da Sesmaria de João José Vieira Ramalho surgiria São João da Boa Vista.",
+     "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul#Hist%C3%B3ria",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Planta_da_Cidade_de_Vargem_Grande_do_Sul_-_1%2C_Acervo_do_Museu_Paulista_da_USP.jpg/960px-Planta_da_Cidade_de_Vargem_Grande_do_Sul_-_1%2C_Acervo_do_Museu_Paulista_da_USP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Planta_da_Cidade_de_Vargem_Grande_do_Sul_-_1,_Acervo_do_Museu_Paulista_da_USP.jpg",
+      "title": "Planta da Cidade de Vargem Grande do Sul - 1, Acervo do Museu Paulista da USP.jpg",
+      "author": "José Rosael/HélioNobre/Museu Paulista da USP",
+      "license": "Public domain",
+      "license_url": null
+     }
+    },
+    {
+     "title": "Formação territorial-administrativa",
+     "level": 3,
+     "text": "Histórico da formação do município: Distrito criado com a denominação de Vargem Grande, pela Lei Provincial n.º 14, de 18/02/1888, subordinado ao município de São João da Boa Vista. Elevado à categoria de município com a denominação de Vargem Grande, pela Lei Estadual n.º 1.804, de 01/12/1921, desmembrado do município de São João da Boa Vista. Instalado em 24/02/1922. Pelo Decreto Estadual n.º 7.595, de 14/03/1936, é criado o distrito policial de Vila Polar, com sede no bairro de mesmo nome, mas pertencendo ao município de Casa Branca, já que a divisa entre os dois municípios nessa época era o rio Verde.",
+     "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul#Forma%C3%A7%C3%A3o_territorial-administrativa",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Planta_da_Cidade_de_Vargem_Grande_do_Sul_-_1%2C_Acervo_do_Museu_Paulista_da_USP.jpg/960px-Planta_da_Cidade_de_Vargem_Grande_do_Sul_-_1%2C_Acervo_do_Museu_Paulista_da_USP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Planta_da_Cidade_de_Vargem_Grande_do_Sul_-_1,_Acervo_do_Museu_Paulista_da_USP.jpg",
+      "title": "Planta da Cidade de Vargem Grande do Sul - 1, Acervo do Museu Paulista da USP.jpg",
+      "author": "José Rosael/HélioNobre/Museu Paulista da USP",
+      "license": "Public domain",
+      "license_url": null
+     }
+    },
+    {
+     "title": "Geografia",
+     "level": 2,
+     "text": "Localiza-se na região nordeste do estado, a uma latitude 21º49'56\" sul e a uma longitude 46º53'37\" oeste, estando a uma altitude de 721 metros.",
+     "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul#Geografia",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Alckmin_entrega_256_casas_e_recupera%C3%A7%C3%A3o_de_rodovia_em_Vargem_Grande_do_Sul._%2815849473068%29.jpg/960px-Alckmin_entrega_256_casas_e_recupera%C3%A7%C3%A3o_de_rodovia_em_Vargem_Grande_do_Sul._%2815849473068%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Alckmin_entrega_256_casas_e_recupera%C3%A7%C3%A3o_de_rodovia_em_Vargem_Grande_do_Sul._(15849473068).jpg",
+      "title": "Alckmin entrega 256 casas e recuperação de rodovia em Vargem Grande do Sul. (15849473068).jpg",
+      "author": "Governo do Estado de São Paulo",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    },
+    {
+     "title": "Variação linguística",
+     "level": 3,
+     "text": "Especialmente no decorrer do século XIX, o português brasileiro sofreu influências de imigrantes europeus que se instalaram no centro e sul do país. Isso explica certas modalidades de pronúncia e algumas mudanças superficiais de léxico que existem entre as regiões do Brasil, que variam de acordo com o fluxo migratório que cada uma recebeu. De acordo com a classificação de Antenor Nascentes, de 1922 e ainda hoje estudada, Vargem Grande do Sul enquadra-se na isoglossa referente ao \"Dialeto Sulista\". Segundo classificação mais específica feita por Amadeu Amaral em 1976, o município pertence a região em que é falada uma variante do \"Dialeto caipira\".",
+     "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul#Varia%C3%A7%C3%A3o_lingu%C3%ADstica"
+    },
+    {
+     "title": "Política e administração",
+     "level": 2,
+     "text": "Gestão atual (2025/2028): Prefeito: Celso Luís Ribeiro (Republicanos) Vice-prefeito: Guilherme Brunetti Nicolau (MDB) Presidente da câmara: Maicon do Carmo Canato (Republicanos)",
+     "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul#Pol%C3%ADtica_e_administra%C3%A7%C3%A3o"
+    },
+    {
+     "title": "Comunicações",
+     "level": 3,
+     "text": "O sistema de telefones automáticos foi inaugurado na cidade em 1966. Já o sistema de discagem direta à distância (DDD) foi implantado em 1981 pela Telecomunicações de São Paulo (TELESP) com o código de área (0196). Na década de 90 o código DDD da cidade foi alterado para (019), para padronização do sistema telefônico com a telefonia celular que estava sendo implantada em todo o estado.",
+     "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul#Comunica%C3%A7%C3%B5es"
+    },
+    {
+     "title": "Filmagens na cidade",
+     "level": 3,
+     "text": "A cidade já foi palco de um filme brasileiro premiado no exterior. Trata-se de O Cangaceiro, filme de 1953 escrito e dirigido por Lima Barreto, com diálogos criados por Rachel de Queiroz. O filme foi rodado em Vargem Grande do Sul, pois segundo o diretor a paisagem da cidade se parecia muito com a nordestina.",
+     "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul#Filmagens_na_cidade"
+    },
+    {
+     "title": "Pessoas ilustres",
+     "level": 2,
+     "text": "João Pinto Fontão Washington Novaes - jornalista brasileiro que tratou com especial destaque os temas de meio ambiente e culturas indígenas.",
+     "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul#Pessoas_ilustres"
+    },
+    {
+     "title": "Igrejas Evangélicas",
+     "level": 3,
+     "text": "Entre as igrejas protestantes históricas, pentecostais e neopentecostais, encontram-se na cidade: Assembleia de Deus Ministério do Belém. Congregação Cristã no Brasil.",
+     "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul#Igrejas_Evang%C3%A9licas"
+    }
+   ],
+   "article": "Vargem Grande do Sul",
+   "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "population": {
+    "value": 40133,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 267.178,
+    "year": 2022
+   },
+   "density": {
+    "value": 150.21,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 41283,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
+  "heritage": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "items": [],
+   "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "visit": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "items": [
+    {
+     "kind": "guia",
+     "label": "Wikivoyage: guia de viagem",
+     "url": "https://pt.wikivoyage.org/wiki/Vargem_Grande_do_Sul",
+     "note": "Texto colaborativo, CC BY-SA 4.0.",
+     "source": "Wikivoyage",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=Vargem%20Grande%20do%20Sul%2C%20S%C3%A3o%20Paulo%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=Vargem%20Grande%20do%20Sul%2C%20S%C3%A3o%20Paulo%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/Vargem%20Grande%20do%20Sul--SP--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=Vargem%20Grande%20do%20Sul%20SP",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "items": [],
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
+  },
+  "news": {
+   "fetched_at": "2026-12-09T13:20:27.374Z",
+   "items": []
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true
+  },
+  {
+   "id": "photos",
+   "ok": false,
+   "error": "commons: no licensed images with author near the city",
+   "kept_previous": false
+  },
+  {
+   "id": "camara",
+   "ok": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true
+  },
+  {
+   "id": "pnab",
+   "ok": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
+   "id": "ibge",
+   "ok": true
+  },
+  {
+   "id": "heritage",
+   "ok": true
+  },
+  {
+   "id": "spots",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "geopark",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "gmapsplaces",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "visit",
+   "ok": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

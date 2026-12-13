@@ -1,0 +1,276 @@
+{
+  "cities": [
+    "Caldas",
+    "Poços de Caldas",
+    "Águas da Prata",
+    "Andradas",
+    "Santa Rita de Caldas",
+    "São João da Boa Vista",
+    "Ibitiura de Minas",
+    "Bandeira do Sul",
+    "Divinolândia",
+    "Santo Antônio do Jardim",
+    "Botelhos",
+    "São Sebastião da Grama",
+    "Vargem Grande do Sul"
+  ],
+  "feeds": [
+    {
+      "id": "caldas-prefeitura",
+      "name": "Prefeitura Municipal de Caldas",
+      "url": "https://www.caldas.mg.gov.br/feed/",
+      "city": "Caldas",
+      "kind": "prefeitura"
+    },
+    {
+      "id": "pocos-prefeitura",
+      "name": "Prefeitura de Poços de Caldas",
+      "url": "https://pocosdecaldas.mg.gov.br/feed/",
+      "city": "Poços de Caldas",
+      "kind": "prefeitura"
+    },
+    {
+      "id": "g1-sul-de-minas",
+      "name": "g1 Sul de Minas",
+      "url": "https://g1.globo.com/rss/g1/mg/sul-de-minas/",
+      "kind": "jornal regional"
+    },
+    {
+      "id": "agencia-minas",
+      "name": "Agência Minas",
+      "url": "https://www.agenciaminas.mg.gov.br/rss",
+      "kind": "governo de Minas"
+    },
+    {
+      "id": "camara-pocos",
+      "name": "Câmara Municipal de Poços de Caldas",
+      "url": "https://www.pocosdecaldas.mg.leg.br/RSS",
+      "city": "Poços de Caldas",
+      "kind": "câmara"
+    },
+    {
+      "id": "ibama-noticias",
+      "name": "Ibama",
+      "url": "https://www.gov.br/ibama/pt-br/assuntos/noticias/RSS",
+      "kind": "órgão federal"
+    },
+    {
+      "id": "santarita-camara",
+      "name": "Câmara Municipal de Santa Rita de Caldas",
+      "url": "https://www.santaritadecaldas.mg.gov.br/feed/",
+      "city": "Santa Rita de Caldas",
+      "kind": "câmara"
+    }
+  ],
+  "queries": {
+    "core": [
+      "\"Poços de Caldas\" água OR nascente OR barragem OR represa OR chuva OR abastecimento",
+      "\"Poços de Caldas\" mineração OR \"terras raras\" OR urânio OR radioativo OR bauxita OR INB OR Alcoa",
+      "\"Poços de Caldas\" \"meio ambiente\" OR desmatamento OR fauna OR geologia OR vulcão",
+      "\"Caldas\" MG água OR barragem OR INB OR urânio OR mineração OR \"terras raras\"",
+      "\"Caldas\" MG \"meio ambiente\" OR chuva OR rio OR nascente",
+      "\"Águas da Prata\" água OR fonte OR mineral OR ambiente OR mineração",
+      "\"Andradas\" MG água OR mineração OR \"meio ambiente\" OR chuva OR rio",
+      "\"Santa Rita de Caldas\" água OR usina OR mineração OR \"meio ambiente\" OR rio",
+      "\"São João da Boa Vista\" água OR rio OR \"meio ambiente\" OR mineração OR chuva",
+      "\"Ibitiúra de Minas\" água OR \"meio ambiente\" OR mineração OR rio",
+      "\"Planalto de Poços de Caldas\"",
+      "\"maciço alcalino\" Poços de Caldas",
+      "\"terras raras\" Caldas OR \"Poços de Caldas\" OR Minas",
+      "INB Caldas urânio OR barragem OR descomissionamento",
+      "radioatividade OR radioativo Caldas OR \"Poços de Caldas\"",
+      "Alcoa OR bauxita \"Poços de Caldas\" OR Andradas OR Caldas",
+      "\"Bandeira do Sul\" MG água OR \"meio ambiente\" OR mineração OR rio OR chuva",
+      "\"Divinolândia\" SP água OR \"meio ambiente\" OR mineração OR rio OR chuva",
+      "\"Santo Antônio do Jardim\" SP água OR \"meio ambiente\" OR mineração OR rio OR chuva",
+      "\"Botelhos\" MG água OR \"meio ambiente\" OR mineração OR rio OR chuva",
+      "\"São Sebastião da Grama\" SP água OR \"meio ambiente\" OR mineração OR rio OR chuva",
+      "\"Vargem Grande do Sul\" SP água OR \"meio ambiente\" OR mineração OR rio OR chuva"
+    ],
+    "wide": {
+      "Águas da Prata": [
+        "\"Águas da Prata\"",
+        "\"Águas da Prata\" SP prefeitura OR turismo OR fonte"
+      ],
+      "Andradas": [
+        "\"Andradas\" MG",
+        "Andradas Minas Gerais prefeitura OR obra OR rio"
+      ],
+      "Santa Rita de Caldas": [
+        "\"Santa Rita de Caldas\"",
+        "\"Santa Rita de Caldas\" MG prefeitura OR usina OR hidrelétrica"
+      ],
+      "São João da Boa Vista": [
+        "\"São João da Boa Vista\"",
+        "\"São João da Boa Vista\" SP prefeitura OR SAEE OR rio"
+      ],
+      "Ibitiura de Minas": [
+        "\"Ibitiúra de Minas\"",
+        "Ibitiura de Minas MG"
+      ],
+      "Caldas": [
+        "\"Caldas\" Minas Gerais município",
+        "\"Caldas\" MG prefeitura"
+      ],
+      "Poços de Caldas": [
+        "\"Poços de Caldas\" DME OR DMAE OR SAAE OR Copasa",
+        "\"Poços de Caldas\" prefeitura"
+      ],
+      "Bandeira do Sul": [
+        "\"Bandeira do Sul\"",
+        "\"Bandeira do Sul\" MG prefeitura OR obra OR rio"
+      ],
+      "Divinolândia": [
+        "\"Divinolândia\"",
+        "\"Divinolândia\" SP prefeitura OR obra OR rio"
+      ],
+      "Santo Antônio do Jardim": [
+        "\"Santo Antônio do Jardim\"",
+        "\"Santo Antônio do Jardim\" SP prefeitura OR obra OR rio"
+      ],
+      "Botelhos": [
+        "\"Botelhos\"",
+        "\"Botelhos\" MG prefeitura OR obra OR rio"
+      ],
+      "São Sebastião da Grama": [
+        "\"São Sebastião da Grama\"",
+        "\"São Sebastião da Grama\" SP prefeitura OR obra OR rio"
+      ],
+      "Vargem Grande do Sul": [
+        "\"Vargem Grande do Sul\"",
+        "\"Vargem Grande do Sul\" SP prefeitura OR obra OR rio"
+      ]
+    },
+    "wideAll": [
+      "MG prefeitura obra OR saneamento OR meio ambiente",
+      "turismo OR patrimônio OR cultura OR agricultura"
+    ]
+  },
+  "official": [
+    {
+      "name": "DME Poços de Caldas",
+      "site": "dme-pc.com.br",
+      "kind": "autarquia municipal",
+      "q": "site:dme-pc.com.br",
+      "city": "Poços de Caldas"
+    },
+    {
+      "name": "Prefeitura de Poços de Caldas",
+      "site": "pocosdecaldas.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:pocosdecaldas.mg.gov.br",
+      "city": "Poços de Caldas"
+    },
+    {
+      "name": "Prefeitura de Caldas",
+      "site": "caldas.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:caldas.mg.gov.br",
+      "city": "Caldas"
+    },
+    {
+      "name": "Prefeitura de Andradas",
+      "site": "andradas.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:andradas.mg.gov.br",
+      "city": "Andradas"
+    },
+    {
+      "name": "Prefeitura de Águas da Prata",
+      "site": "aguasdaprata.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:aguasdaprata.sp.gov.br",
+      "city": "Águas da Prata"
+    },
+    {
+      "name": "Prefeitura de São João da Boa Vista",
+      "site": "saojoaodaboavista.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:saojoaodaboavista.sp.gov.br",
+      "city": "São João da Boa Vista"
+    },
+    {
+      "name": "Prefeitura de Santa Rita de Caldas",
+      "site": "santaritadecaldas.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:santaritadecaldas.mg.gov.br",
+      "city": "Santa Rita de Caldas"
+    },
+    {
+      "name": "Prefeitura de Ibitiúra de Minas",
+      "site": "ibituramg.com.br",
+      "kind": "prefeitura",
+      "q": "site:ibitiurademinas.mg.gov.br",
+      "city": "Ibitiura de Minas"
+    },
+    {
+      "name": "INB",
+      "site": "inb.gov.br",
+      "kind": "empresa pública (urânio)",
+      "q": "site:inb.gov.br Caldas"
+    },
+    {
+      "name": "Copasa",
+      "site": "copasa.com.br",
+      "kind": "saneamento",
+      "q": "site:copasa.com.br Caldas OR Andradas OR \"Poços de Caldas\""
+    },
+    {
+      "name": "Semad Minas",
+      "site": "meioambiente.mg.gov.br",
+      "kind": "governo de Minas",
+      "q": "site:meioambiente.mg.gov.br \"Poços de Caldas\" OR Caldas OR Andradas"
+    },
+    {
+      "name": "Prefeitura de Bandeira do Sul",
+      "site": "bandeiradosul.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:bandeiradosul.mg.gov.br",
+      "city": "Bandeira do Sul"
+    },
+    {
+      "name": "Prefeitura de Divinolândia",
+      "site": "divinolandia.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:divinolandia.sp.gov.br",
+      "city": "Divinolândia"
+    },
+    {
+      "name": "Prefeitura de Santo Antônio do Jardim",
+      "site": "sajardim.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:sajardim.sp.gov.br",
+      "city": "Santo Antônio do Jardim"
+    },
+    {
+      "name": "Prefeitura de Botelhos",
+      "site": "botelhos.mg.gov.br",
+      "kind": "prefeitura",
+      "q": "site:botelhos.mg.gov.br",
+      "city": "Botelhos"
+    },
+    {
+      "name": "Prefeitura de São Sebastião da Grama",
+      "site": "ssgrama.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:ssgrama.sp.gov.br",
+      "city": "São Sebastião da Grama"
+    },
+    {
+      "name": "Prefeitura de Vargem Grande do Sul",
+      "site": "vgsul.sp.gov.br",
+      "kind": "prefeitura",
+      "q": "site:vgsul.sp.gov.br",
+      "city": "Vargem Grande do Sul"
+    }
+  ],
+  "plone": [
+    {
+      "id": "anm-noticias",
+      "name": "ANM",
+      "url": "https://www.gov.br/anm/pt-br/assuntos/noticias",
+      "kind": "agência federal",
+      "pages": 4
+    }
+  ]
+}

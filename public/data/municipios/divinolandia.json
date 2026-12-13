@@ -1,0 +1,384 @@
+{
+ "slug": "divinolandia",
+ "name": "Divinolândia",
+ "uf": "SP",
+ "ibge": 3513900,
+ "lat": -21.6614,
+ "lon": -46.7392,
+ "generated_at": "2026-12-09T13:20:27.301Z",
+ "blocks": {
+  "wikipedia": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "title": "Divinolândia",
+   "description": "município brasileiro do estado de São Paulo",
+   "extract": "Divinolândia é um município brasileiro do estado de São Paulo. Sua população estimada em 2024 era de 11.314 habitantes. O município é formado pela sede, pelo distrito de Campestrinho e pelo povoado de Ribeirão do Santo Antônio.",
+   "url": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia",
+   "revised": "2026-10-05",
+   "license": "CC BY-SA 4.0",
+   "en": {
+    "extract": "Divinolândia is a municipality in the state of São Paulo in Brazil. The population is 11,086 in an area of 224 km2. The elevation is 1,040 m.",
+    "url": "https://en.wikipedia.org/wiki/Divinol%C3%A2ndia"
+   },
+   "image": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Divinol%C3%A2ndia-SP_-_panoramio.jpg/330px-Divinol%C3%A2ndia-SP_-_panoramio.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "page": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia"
+   }
+  },
+  "wikidata": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "qid": "Q588987",
+   "url": "https://www.wikidata.org/wiki/Q588987",
+   "population": {
+    "value": 11305,
+    "year": 2025
+   },
+   "area_km2": 222.257,
+   "elevation_m": 1040,
+   "website": "http://www.divinolandia.sp.gov.br",
+   "ibge": "3513900",
+   "license": "CC0"
+  },
+  "photos": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "items": [
+    {
+     "title": "Divinolândia-SP - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Divinol%C3%A2ndia-SP_-_panoramio.jpg/960px-Divinol%C3%A2ndia-SP_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Divinol%C3%A2ndia-SP_-_panoramio.jpg",
+     "author": "Luiz Xavier Estradei…",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 4 February 2014",
+     "description": "Divinolândia-SP"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.6614,-46.7392"
+  },
+  "camara": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "name": "Câmara Municipal de Divinolândia",
+   "site": "https://camaradivinolandia.sp.gov.br/",
+   "items": [],
+   "method": "link",
+   "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
+  },
+  "culture": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "counts": {},
+   "total": 0,
+   "items": [],
+   "api": "https://vulcan-preview.earthguardians-host.workers.dev/api/places",
+   "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
+  },
+  "munic": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
+   "items": [
+    {
+     "table": 9703,
+     "label": "Plano Municipal de Cultura",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9703"
+    },
+    {
+     "table": 9706,
+     "label": "Fundo Municipal (cultura e saúde)",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Sem Fundo Municipal de Cultura"
+       ]
+      },
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Com Fundo Municipal de Saúde"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9706"
+    },
+    {
+     "table": 9702,
+     "label": "Conferência Municipal de Cultura nos últimos 4 anos",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9702"
+    },
+    {
+     "table": 9705,
+     "label": "Legislação municipal de proteção ao patrimônio cultural",
+     "year": "2021",
+     "answers": [
+      {
+       "variable": "Número de municípios",
+       "value": 1,
+       "cats": [
+        "Não"
+       ]
+      }
+     ],
+     "url": "https://sidra.ibge.gov.br/tabela/9705"
+    }
+   ]
+  },
+  "pnab": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "links": [],
+   "snc": {
+    "name": "Sistema Nacional de Cultura, adesão do município",
+    "url": "https://snc.cultura.gov.br/adesao/detalhar/3513900"
+   },
+   "note": "Links oficiais e de imprensa levantados por cidade. O \"status\" diz o que cada link é. Valores e prazos devem ser lidos na fonte.",
+   "checked": "2026-12-05"
+  },
+  "wikisections": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "items": [
+    {
+     "title": "História",
+     "level": 2,
+     "text": "Antes de tornar-se município, a localidade recebia o nome de Sapecado. O município pertenceu a São José do Rio Pardo até conseguir sua emancipação no ano de 1953. O aniversário é comemorado no dia 30 de Dezembro.",
+     "url": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia#Hist%C3%B3ria",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Carta_da_Divis%C3%A3o_Administrativa_e_Judici%C3%A1ria_Estado_de_S%C3%A3o_Paulo_%281954%29%2C_Arquivo_P%C3%BAblico_do_Estado_de_S%C3%A3o_Paulo.jpg/960px-Carta_da_Divis%C3%A3o_Administrativa_e_Judici%C3%A1ria_Estado_de_S%C3%A3o_Paulo_%281954%29%2C_Arquivo_P%C3%BAblico_do_Estado_de_S%C3%A3o_Paulo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Carta_da_Divis%C3%A3o_Administrativa_e_Judici%C3%A1ria_Estado_de_S%C3%A3o_Paulo_(1954),_Arquivo_P%C3%BAblico_do_Estado_de_S%C3%A3o_Paulo.jpg",
+      "title": "Carta da Divisão Administrativa e Judiciária Estado de São Paulo (1954), Arquivo Público do Estado de São Paulo.jpg",
+      "author": "Instituto Geográfico e Geológico",
+      "license": "Public domain",
+      "license_url": null
+     }
+    },
+    {
+     "title": "Formação territorial-administrativa",
+     "level": 3,
+     "text": "Histórico da formação do município: Capela Curada do Espírito Santo do Rio do Peixe elevada a freguesia pela Lei nº 25, de 28/03/1865. Denominação alterada para Sapecado pelo Decreto nº 9.775, de 30/11/1938. Município criado pela Lei nº 2.456, de 30/12/1953.",
+     "url": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia#Forma%C3%A7%C3%A3o_territorial-administrativa",
+     "photo": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Carta_da_Divis%C3%A3o_Administrativa_e_Judici%C3%A1ria_Estado_de_S%C3%A3o_Paulo_%281954%29%2C_Arquivo_P%C3%BAblico_do_Estado_de_S%C3%A3o_Paulo.jpg/960px-Carta_da_Divis%C3%A3o_Administrativa_e_Judici%C3%A1ria_Estado_de_S%C3%A3o_Paulo_%281954%29%2C_Arquivo_P%C3%BAblico_do_Estado_de_S%C3%A3o_Paulo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "page": "https://commons.wikimedia.org/wiki/File:Carta_da_Divis%C3%A3o_Administrativa_e_Judici%C3%A1ria_Estado_de_S%C3%A3o_Paulo_(1954),_Arquivo_P%C3%BAblico_do_Estado_de_S%C3%A3o_Paulo.jpg",
+      "title": "Carta da Divisão Administrativa e Judiciária Estado de São Paulo (1954), Arquivo Público do Estado de São Paulo.jpg",
+      "author": "Instituto Geográfico e Geológico",
+      "license": "Public domain",
+      "license_url": null
+     }
+    },
+    {
+     "title": "Geografia",
+     "level": 2,
+     "text": "Localiza-se a uma latitude 21°39'41\" sul e a uma longitude 46°44'21\" oeste, estando a uma altitude de 1058 metros. O relevo é acidentado, devido à posição da cidade, situada na Serra da Mantiqueira. O ponto mais alto do município se situa no bairro Campo Redondo, e é chamado de \"Morro do Canelá\", cuja altitude é de 1490 metros acima do nível do mar. O clima é ameno, com verões mornos e invernos frescos, com geadas ocorrendo todo ano, especialmente na zona rural, onde o fenômeno acontece várias vezes ao ano devido às altitudes, que lá são maiores.",
+     "url": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia#Geografia"
+    },
+    {
+     "title": "Dados demográficos",
+     "level": 3,
+     "text": "População Total: 12.016 Urbana: 6.875 Rural: 5.141 Homens: 6.136 Mulheres: 5.880 Densidade demográfica (hab./km²): 54,05 Mortalidade infantil até 1 ano (por mil): 11,20 Expectativa de vida (anos): 73,93 Taxa de fecundidade (filhos por mulher): 2,35 Taxa de Alfabetização: 90,08% Índice de Desenvolvimento Humano (IDH-M): 0,788 IDH-M Renda: 0,686 IDH-M Longevidade: 0,815 IDH-M Educação: 0,862 (Fonte: IPEADATA)",
+     "url": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia#Dados_demogr%C3%A1ficos"
+    },
+    {
+     "title": "Economia",
+     "level": 2,
+     "text": "A principal fonte de renda do município se baseia na agricultura, principalmente no cultivo de batata e café.",
+     "url": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia#Economia"
+    },
+    {
+     "title": "Comunicações",
+     "level": 3,
+     "text": "O sistema de telefones automáticos foi inaugurado na cidade em 1982 pela Telecomunicações de São Paulo (TELESP), que também implantou o sistema de discagem direta à distância (DDD) em 1982 com o código de área (0196). Na década de 90 o código DDD da cidade foi alterado para (019), para padronização do sistema telefônico com a telefonia celular que estava sendo implantada em todo o estado.",
+     "url": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia#Comunica%C3%A7%C3%B5es"
+    },
+    {
+     "title": "Igreja Católica",
+     "level": 3,
+     "text": "O município pertence à Diocese de São João da Boa Vista. Existem duas paróquias: Divino Espírito Santo, cuja matriz se localiza no centro do município, e cujo pároco é o Pe. Marcos Antonio Campanhari, e a de Nossa Senhora Aparecida, cujo pároco é o Pe. José João Minussi e cuja matriz se situa no distrito de Campestrinho, abrangendo também os bairros Três Barras, Campo Redondo e Ribeirão do Santo Antônio.",
+     "url": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia#Igreja_Cat%C3%B3lica"
+    },
+    {
+     "title": "Igrejas Evangélicas",
+     "level": 3,
+     "text": "Entre as igrejas protestantes históricas, pentecostais e neopentecostais, encontram-se na cidade: Assembleia de Deus Ministério do Belém. Congregação Cristã no Brasil.",
+     "url": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia#Igrejas_Evang%C3%A9licas"
+    }
+   ],
+   "article": "Divinolândia",
+   "url": "https://pt.wikipedia.org/wiki/Divinol%C3%A2ndia",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
+  },
+  "ibge": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "population": {
+    "value": 11158,
+    "year": 2022
+   },
+   "area_km2": {
+    "value": 223.749,
+    "year": 2022
+   },
+   "density": {
+    "value": 49.87,
+    "year": 2022
+   },
+   "estimate": {
+    "value": 11296,
+    "year": 2026
+   },
+   "url": "https://sidra.ibge.gov.br/tabela/4714",
+   "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
+  },
+  "heritage": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "items": [],
+   "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
+  },
+  "visit": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "items": [
+    {
+     "kind": "guia",
+     "label": "Wikivoyage: guia de viagem",
+     "url": "https://pt.wikivoyage.org/wiki/Divinol%C3%A2ndia",
+     "note": "Texto colaborativo, CC BY-SA 4.0.",
+     "source": "Wikivoyage",
+     "license": "CC BY-SA 4.0"
+    },
+    {
+     "kind": "mapa",
+     "label": "Mapa e lugares no OpenStreetMap",
+     "url": "https://www.openstreetmap.org/search?query=Divinol%C3%A2ndia%2C%20S%C3%A3o%20Paulo%2C%20Brasil",
+     "note": "Mapa colaborativo, ODbL.",
+     "source": "OpenStreetMap",
+     "license": "ODbL"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Booking.com",
+     "url": "https://www.booking.com/searchresults.pt-br.html?ss=Divinol%C3%A2ndia%2C%20S%C3%A3o%20Paulo%2C%20Brasil",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Booking.com"
+    },
+    {
+     "kind": "hospedagem",
+     "label": "Hospedagem no Airbnb",
+     "url": "https://www.airbnb.com.br/s/Divinol%C3%A2ndia--SP--Brasil/homes",
+     "note": "Link para a busca do site. Preços e avaliações são do site.",
+     "source": "Airbnb"
+    },
+    {
+     "kind": "atrações",
+     "label": "Atrações e roteiros no Tripadvisor",
+     "url": "https://www.tripadvisor.com.br/Search?q=Divinol%C3%A2ndia%20SP",
+     "note": "Link para a busca do site. Avaliações são do site.",
+     "source": "Tripadvisor"
+    }
+   ],
+   "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
+  },
+  "cnuc": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "items": [],
+   "extra": [],
+   "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
+   "source_url": "https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/72dd3d2d-3cca-4b97-b382-a1c90531e379/download/cnuc_2026_07.csv",
+   "list_url": "https://dados.mma.gov.br/dataset/unidadesdeconservacao",
+   "total_in_cnuc": 3576
+  },
+  "news": {
+   "fetched_at": "2026-12-09T13:20:27.301Z",
+   "items": []
+  }
+ },
+ "status": [
+  {
+   "id": "wikipedia",
+   "ok": true
+  },
+  {
+   "id": "wikidata",
+   "ok": true
+  },
+  {
+   "id": "photos",
+   "ok": true
+  },
+  {
+   "id": "camara",
+   "ok": true
+  },
+  {
+   "id": "culture",
+   "ok": true
+  },
+  {
+   "id": "munic",
+   "ok": true
+  },
+  {
+   "id": "pnab",
+   "ok": true
+  },
+  {
+   "id": "wikisections",
+   "ok": true
+  },
+  {
+   "id": "ibge",
+   "ok": true
+  },
+  {
+   "id": "heritage",
+   "ok": true
+  },
+  {
+   "id": "spots",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "geopark",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "gmapsplaces",
+   "ok": true,
+   "skipped": true
+  },
+  {
+   "id": "visit",
+   "ok": true
+  },
+  {
+   "id": "cnuc",
+   "ok": true
+  },
+  {
+   "id": "news",
+   "ok": true
+  }
+ ]
+}

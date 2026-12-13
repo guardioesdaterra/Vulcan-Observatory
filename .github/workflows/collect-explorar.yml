@@ -1,0 +1,22 @@
+name: Collect Explorar data
+on:
+  schedule: [{ cron: '41 6 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # Exits non-zero (and keeps the last good JSON) when a source fails its guard.
+      - name: Collect
+        run: node scripts/collect-explorar.mjs
+      - name: Commit when changed
+        if: success()
+        run: |
+          git config user.name guardioesdaterra
+          git config user.email guardioesdaterra@users.noreply.github.com
+          git add public/data/explorar
+          git diff --cached --quiet || (git commit -m "data: explorar collection" && git pull --rebase --autostash -q && git push)

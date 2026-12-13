@@ -1,0 +1,20 @@
+{
+  "note": "Protected areas created by municipal law that the CNUC (MMA) does not list. Each entry cites the legal text and a press or academic source. Checked on 2026-12-06 against CNUC 2026-07, which has no entry for them.",
+  "cities": {
+    "caldas": [
+      {
+        "name": "APA Municipal Santuário Ecológico da Pedra Branca",
+        "sphere": "Municipal",
+        "category": "Área de Proteção Ambiental",
+        "year": 2006,
+        "act": "Lei municipal 1.973 de 29/12/2006",
+        "date": "2006-12-29",
+        "covers": "Caldas (MG); o limite sul acompanha as divisas com Santa Rita de Caldas e Ibitiúra de Minas",
+        "cnuc": false,
+        "url": "https://app.sogi.com.br/Manager/texto/arquivo/exibir/arquivo?eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9AFFIjAvNTY1NTcvU0dfUmVxdWlzaXRvX0xlZ2FsX1RleHRvLzAvMC9MRUkgTsK6IDEuOTczLCBERSAyOS0xMi0yMDA2LmRvYy8wLzAiAFF1I1bDEjQpi5CGaNbEwzV806jz_bcjTzTWuyZVZLSwfE=",
+        "source": "Texto da lei (Câmara Municipal de Caldas)",
+        "also": [{ "label": "G1 Sul de Minas, 23/03/2017", "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2017/03/associacoes-se-unem-para-defender-area-de-protecao-ambiental-em-mg.html" }]
+      }
+    ]
+  }
+}

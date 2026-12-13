@@ -1,0 +1,102 @@
+{
+ "schema": 1,
+ "as_of": "2026-12-08",
+ "generated_at": "2026-12-08T20:54:47.462Z",
+ "data_stamps": {
+  "summary": "2026-12-08T19:34:17.329Z",
+  "entities": null,
+  "news": null,
+  "health": "2026-12-08T19:34:19.784Z"
+ },
+ "metrics": {
+  "processos": 2047,
+  "terras_raras": 236,
+  "area_ha": 576096,
+  "poligonos": 2186,
+  "anm_conferido": true,
+  "agentes": 136,
+  "agentes_cultura": 114,
+  "agentes_floresta": 22,
+  "areas_protegidas": 6,
+  "lugares": 68,
+  "noticias": 139,
+  "posts": 5,
+  "pnab_links": 11,
+  "canais": 41,
+  "fontes_ok": 20,
+  "fontes_total": 23
+ },
+ "breakdowns": {
+  "processos_por_fase": {
+   "AUTORIZAÇÃO DE PESQUISA": 660,
+   "CONCESSÃO DE LAVRA": 462,
+   "REQUERIMENTO DE LAVRA": 385,
+   "DISPONIBILIDADE": 159,
+   "LICENCIAMENTO": 116,
+   "REQUERIMENTO DE PESQUISA": 96,
+   "DIREITO DE REQUERER A LAVRA": 64,
+   "REQUERIMENTO DE LICENCIAMENTO": 45,
+   "APTO PARA DISPONIBILIDADE": 40,
+   "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 12,
+   "REGISTRO DE EXTRAÇÃO": 7,
+   "RECONHECIMENTO GEOLÓGICO": 1
+  },
+  "processos_por_substancia": {
+   "AREIA": 526,
+   "BAUXITA": 299,
+   "MINÉRIO DE ALUMÍNIO": 202,
+   "TERRAS RARAS": 181,
+   "ARGILA": 138,
+   "DADO NÃO CADASTRADO": 116,
+   "GRANITO": 81,
+   "ÁGUA MINERAL": 73,
+   "ARGILA REFRATÁRIA": 57,
+   "CASCALHO": 47,
+   "SIENITO": 39,
+   "MINÉRIO DE FERRO": 32,
+   "Outras": 256
+  },
+  "claims_por_categoria": {
+   "unknown": 1811,
+   "direct_ree": 181,
+   "heavy_mineral_associated": 34,
+   "carbonatite_associated": 9,
+   "pegmatite_associated": 9,
+   "phosphate_associated": 2,
+   "strategic_associated": 1
+  },
+  "noticias_por_cidade": {
+   "Andradas": 40,
+   "Poços de Caldas": 40,
+   "Caldas": 34,
+   "Águas da Prata": 12,
+   "São João da Boa Vista": 5,
+   "Ibitiura de Minas": 4,
+   "Santa Rita de Caldas": 4
+  },
+  "noticias_por_tema": {
+   "poder público": 54,
+   "clima": 46,
+   "água": 39,
+   "mineração": 8,
+   "radioatividade": 8,
+   "ambiente": 6,
+   "ciência": 6,
+   "terras raras": 5,
+   "barragens": 1
+  },
+  "lugares_por_tipo": {
+   "ponto_turistico": 50,
+   "espaco_cultural": 15,
+   "nascente": 3
+  },
+  "lugares_por_cidade": {
+   "Poços de Caldas": 43,
+   "Águas da Prata": 10,
+   "São João da Boa Vista": 7,
+   "Andradas": 6,
+   "Caldas": 1,
+   "Santa Rita de Caldas": 1
+  }
+ }
+}

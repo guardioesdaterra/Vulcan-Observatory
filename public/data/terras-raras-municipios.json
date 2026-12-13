@@ -1,0 +1,667 @@
+{
+ "generated_at": "2026-12-12",
+ "sources": {
+  "anm": {
+   "file": "public/data/eg-claims.geojson",
+   "processes": 2047,
+   "info": {
+    "fetched_at": "2026-12-12T22:34:22.242Z",
+    "source_url": "https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0",
+    "official": {
+     "checked": true,
+     "polygons": 2186,
+     "unique_processes": 2047,
+     "missing_in_ours": 0,
+     "extra_in_ours": 0
+    }
+   },
+   "note": "poligonos ANM/SIGMINE coletados pelo projeto (scripts/collect-eg.mjs)"
+  },
+  "ibge": {
+   "name": "IBGE, Malhas territoriais, API de malhas v3 (municipios)",
+   "url_template": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/<codigo_ibge>?formato=application/vnd.geo+json&qualidade=maxima",
+   "docs": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
+   "retrieved": "2026-12-12",
+   "quality": "maxima (API)"
+  }
+ },
+ "method": {
+  "principal": "cada processo conta uma vez, no municipio com a maior area de sobreposicao; soma dos sete + fora = total",
+  "tocando": "conta em todo municipio cruzado com >= 1 ha de sobreposicao; processo de divisa entra em mais de um, soma pode passar do total",
+  "ree": "flag ree do coletor ANM (terras raras e minerais associados: terras raras, zirconio, litio, fonolito, tinguaito, apatita, ilmenita, uranio)",
+  "terras_raras": "substancia declarada TERRAS RARAS",
+  "projection": "EPSG:5880 (SIRGAS 2000 / Brazil Polyconic) para areas",
+  "caveat": "malha municipal generalizada do IBGE; divisas aproximadas"
+ },
+ "phases": [
+  "REQUERIMENTO DE PESQUISA",
+  "AUTORIZAÇÃO DE PESQUISA",
+  "DIREITO DE REQUERER A LAVRA",
+  "REQUERIMENTO DE LAVRA",
+  "CONCESSÃO DE LAVRA",
+  "LICENCIAMENTO",
+  "REQUERIMENTO DE LICENCIAMENTO",
+  "DISPONIBILIDADE"
+ ],
+ "municipios": [
+  {
+   "slug": "caldas",
+   "name": "Caldas",
+   "uf": "MG",
+   "ibge": "3110301",
+   "area_km2": 716.9,
+   "principal": {
+    "total": 294,
+    "ree": 71,
+    "terras_raras": 41,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 82,
+     "DISPONIBILIDADE": 20,
+     "DIREITO DE REQUERER A LAVRA": 9,
+     "REQUERIMENTO DE LAVRA": 76,
+     "AUTORIZAÇÃO DE PESQUISA": 81,
+     "REQUERIMENTO DE PESQUISA": 17,
+     "REQUERIMENTO DE LICENCIAMENTO": 1,
+     "RECONHECIMENTO GEOLÓGICO": 1,
+     "LICENCIAMENTO": 3,
+     "APTO PARA DISPONIBILIDADE": 4
+    },
+    "ree_by_phase": {
+     "CONCESSÃO DE LAVRA": 28,
+     "AUTORIZAÇÃO DE PESQUISA": 41,
+     "REQUERIMENTO DE LAVRA": 1,
+     "LICENCIAMENTO": 1
+    }
+   },
+   "tocando": {
+    "total": 343,
+    "ree": 80,
+    "terras_raras": 48,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 99,
+     "DISPONIBILIDADE": 22,
+     "DIREITO DE REQUERER A LAVRA": 10,
+     "REQUERIMENTO DE LAVRA": 92,
+     "AUTORIZAÇÃO DE PESQUISA": 90,
+     "REQUERIMENTO DE PESQUISA": 21,
+     "REQUERIMENTO DE LICENCIAMENTO": 1,
+     "RECONHECIMENTO GEOLÓGICO": 1,
+     "LICENCIAMENTO": 3,
+     "APTO PARA DISPONIBILIDADE": 4
+    },
+    "ree_by_phase": {
+     "CONCESSÃO DE LAVRA": 28,
+     "AUTORIZAÇÃO DE PESQUISA": 49,
+     "REQUERIMENTO DE PESQUISA": 1,
+     "REQUERIMENTO DE LAVRA": 1,
+     "LICENCIAMENTO": 1
+    }
+   }
+  },
+  {
+   "slug": "pocos-de-caldas",
+   "name": "Poços de Caldas",
+   "uf": "MG",
+   "ibge": "3151800",
+   "area_km2": 550.9,
+   "principal": {
+    "total": 446,
+    "ree": 47,
+    "terras_raras": 42,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 172,
+     "DISPONIBILIDADE": 23,
+     "AUTORIZAÇÃO DE PESQUISA": 85,
+     "LICENCIAMENTO": 5,
+     "REQUERIMENTO DE LAVRA": 112,
+     "REQUERIMENTO DE PESQUISA": 35,
+     "DIREITO DE REQUERER A LAVRA": 9,
+     "REQUERIMENTO DE LICENCIAMENTO": 2,
+     "APTO PARA DISPONIBILIDADE": 3
+    },
+    "ree_by_phase": {
+     "CONCESSÃO DE LAVRA": 2,
+     "REQUERIMENTO DE PESQUISA": 12,
+     "AUTORIZAÇÃO DE PESQUISA": 33
+    }
+   },
+   "tocando": {
+    "total": 508,
+    "ree": 55,
+    "terras_raras": 48,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 195,
+     "DISPONIBILIDADE": 27,
+     "AUTORIZAÇÃO DE PESQUISA": 102,
+     "LICENCIAMENTO": 6,
+     "REQUERIMENTO DE LAVRA": 121,
+     "REQUERIMENTO DE PESQUISA": 39,
+     "DIREITO DE REQUERER A LAVRA": 11,
+     "REQUERIMENTO DE LICENCIAMENTO": 4,
+     "APTO PARA DISPONIBILIDADE": 3
+    },
+    "ree_by_phase": {
+     "CONCESSÃO DE LAVRA": 2,
+     "REQUERIMENTO DE PESQUISA": 13,
+     "AUTORIZAÇÃO DE PESQUISA": 39,
+     "LICENCIAMENTO": 1
+    }
+   }
+  },
+  {
+   "slug": "aguas-da-prata",
+   "name": "Águas da Prata",
+   "uf": "SP",
+   "ibge": "3500402",
+   "area_km2": 143.7,
+   "principal": {
+    "total": 69,
+    "ree": 16,
+    "terras_raras": 10,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 20,
+     "DISPONIBILIDADE": 1,
+     "REQUERIMENTO DE LAVRA": 11,
+     "AUTORIZAÇÃO DE PESQUISA": 28,
+     "APTO PARA DISPONIBILIDADE": 3,
+     "REQUERIMENTO DE PESQUISA": 3,
+     "DIREITO DE REQUERER A LAVRA": 3
+    },
+    "ree_by_phase": {
+     "CONCESSÃO DE LAVRA": 4,
+     "AUTORIZAÇÃO DE PESQUISA": 11,
+     "REQUERIMENTO DE PESQUISA": 1
+    }
+   },
+   "tocando": {
+    "total": 100,
+    "ree": 23,
+    "terras_raras": 14,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 30,
+     "DISPONIBILIDADE": 1,
+     "REQUERIMENTO DE LAVRA": 17,
+     "AUTORIZAÇÃO DE PESQUISA": 40,
+     "APTO PARA DISPONIBILIDADE": 3,
+     "REQUERIMENTO DE PESQUISA": 6,
+     "DIREITO DE REQUERER A LAVRA": 3
+    },
+    "ree_by_phase": {
+     "CONCESSÃO DE LAVRA": 5,
+     "AUTORIZAÇÃO DE PESQUISA": 15,
+     "REQUERIMENTO DE PESQUISA": 2,
+     "REQUERIMENTO DE LAVRA": 1
+    }
+   }
+  },
+  {
+   "slug": "andradas",
+   "name": "Andradas",
+   "uf": "MG",
+   "ibge": "3102605",
+   "area_km2": 472.8,
+   "principal": {
+    "total": 133,
+    "ree": 33,
+    "terras_raras": 24,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 27,
+     "DISPONIBILIDADE": 12,
+     "REQUERIMENTO DE LAVRA": 30,
+     "DIREITO DE REQUERER A LAVRA": 4,
+     "AUTORIZAÇÃO DE PESQUISA": 49,
+     "REQUERIMENTO DE PESQUISA": 6,
+     "LICENCIAMENTO": 2,
+     "APTO PARA DISPONIBILIDADE": 1,
+     "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 1,
+     "REGISTRO DE EXTRAÇÃO": 1
+    },
+    "ree_by_phase": {
+     "REQUERIMENTO DE LAVRA": 1,
+     "AUTORIZAÇÃO DE PESQUISA": 31,
+     "CONCESSÃO DE LAVRA": 1
+    }
+   },
+   "tocando": {
+    "total": 173,
+    "ree": 38,
+    "terras_raras": 26,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 38,
+     "DISPONIBILIDADE": 12,
+     "REQUERIMENTO DE LAVRA": 38,
+     "DIREITO DE REQUERER A LAVRA": 5,
+     "AUTORIZAÇÃO DE PESQUISA": 62,
+     "LICENCIAMENTO": 5,
+     "REQUERIMENTO DE PESQUISA": 9,
+     "APTO PARA DISPONIBILIDADE": 2,
+     "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 1,
+     "REGISTRO DE EXTRAÇÃO": 1
+    },
+    "ree_by_phase": {
+     "CONCESSÃO DE LAVRA": 2,
+     "REQUERIMENTO DE LAVRA": 1,
+     "AUTORIZAÇÃO DE PESQUISA": 35
+    }
+   }
+  },
+  {
+   "slug": "santa-rita-de-caldas",
+   "name": "Santa Rita de Caldas",
+   "uf": "MG",
+   "ibge": "3159209",
+   "area_km2": 506.9,
+   "principal": {
+    "total": 93,
+    "ree": 22,
+    "terras_raras": 22,
+    "by_phase": {
+     "DISPONIBILIDADE": 5,
+     "AUTORIZAÇÃO DE PESQUISA": 41,
+     "REQUERIMENTO DE LAVRA": 25,
+     "REQUERIMENTO DE LICENCIAMENTO": 4,
+     "LICENCIAMENTO": 5,
+     "DIREITO DE REQUERER A LAVRA": 6,
+     "CONCESSÃO DE LAVRA": 4,
+     "APTO PARA DISPONIBILIDADE": 1,
+     "REQUERIMENTO DE PESQUISA": 2
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 22
+    }
+   },
+   "tocando": {
+    "total": 113,
+    "ree": 27,
+    "terras_raras": 27,
+    "by_phase": {
+     "DISPONIBILIDADE": 6,
+     "AUTORIZAÇÃO DE PESQUISA": 49,
+     "REQUERIMENTO DE LAVRA": 28,
+     "REQUERIMENTO DE LICENCIAMENTO": 4,
+     "LICENCIAMENTO": 5,
+     "DIREITO DE REQUERER A LAVRA": 7,
+     "CONCESSÃO DE LAVRA": 9,
+     "APTO PARA DISPONIBILIDADE": 2,
+     "REQUERIMENTO DE PESQUISA": 3
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 27
+    }
+   }
+  },
+  {
+   "slug": "sao-joao-da-boa-vista",
+   "name": "São João da Boa Vista",
+   "uf": "SP",
+   "ibge": "3549102",
+   "area_km2": 519.8,
+   "principal": {
+    "total": 101,
+    "ree": 4,
+    "terras_raras": 1,
+    "by_phase": {
+     "DISPONIBILIDADE": 12,
+     "REQUERIMENTO DE PESQUISA": 5,
+     "CONCESSÃO DE LAVRA": 10,
+     "LICENCIAMENTO": 8,
+     "AUTORIZAÇÃO DE PESQUISA": 44,
+     "DIREITO DE REQUERER A LAVRA": 8,
+     "APTO PARA DISPONIBILIDADE": 2,
+     "REQUERIMENTO DE LICENCIAMENTO": 4,
+     "REQUERIMENTO DE LAVRA": 8
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 4
+    }
+   },
+   "tocando": {
+    "total": 120,
+    "ree": 9,
+    "terras_raras": 3,
+    "by_phase": {
+     "DISPONIBILIDADE": 14,
+     "REQUERIMENTO DE PESQUISA": 6,
+     "CONCESSÃO DE LAVRA": 12,
+     "LICENCIAMENTO": 10,
+     "AUTORIZAÇÃO DE PESQUISA": 52,
+     "DIREITO DE REQUERER A LAVRA": 10,
+     "APTO PARA DISPONIBILIDADE": 2,
+     "REQUERIMENTO DE LICENCIAMENTO": 4,
+     "REQUERIMENTO DE LAVRA": 10
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 9
+    }
+   }
+  },
+  {
+   "slug": "ibitiura-de-minas",
+   "name": "Ibitiúra de Minas",
+   "uf": "MG",
+   "ibge": "3129905",
+   "area_km2": 68.8,
+   "principal": {
+    "total": 7,
+    "ree": 2,
+    "terras_raras": 2,
+    "by_phase": {
+     "REQUERIMENTO DE LAVRA": 4,
+     "APTO PARA DISPONIBILIDADE": 1,
+     "AUTORIZAÇÃO DE PESQUISA": 2
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 2
+    }
+   },
+   "tocando": {
+    "total": 19,
+    "ree": 9,
+    "terras_raras": 7,
+    "by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 12,
+     "REQUERIMENTO DE LAVRA": 5,
+     "CONCESSÃO DE LAVRA": 1,
+     "APTO PARA DISPONIBILIDADE": 1
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 9
+    }
+   }
+  },
+  {
+   "slug": "bandeira-do-sul",
+   "name": "Bandeira do Sul",
+   "uf": "MG",
+   "ibge": "3105301",
+   "area_km2": 47.6,
+   "principal": {
+    "total": 15,
+    "ree": 1,
+    "terras_raras": 1,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 1,
+     "AUTORIZAÇÃO DE PESQUISA": 4,
+     "REQUERIMENTO DE PESQUISA": 1,
+     "REQUERIMENTO DE LICENCIAMENTO": 3,
+     "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 4,
+     "LICENCIAMENTO": 1,
+     "REGISTRO DE EXTRAÇÃO": 1
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 1
+    }
+   },
+   "tocando": {
+    "total": 26,
+    "ree": 1,
+    "terras_raras": 1,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 3,
+     "AUTORIZAÇÃO DE PESQUISA": 10,
+     "REQUERIMENTO DE PESQUISA": 1,
+     "REQUERIMENTO DE LICENCIAMENTO": 4,
+     "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 4,
+     "LICENCIAMENTO": 1,
+     "DISPONIBILIDADE": 1,
+     "REGISTRO DE EXTRAÇÃO": 1,
+     "REQUERIMENTO DE LAVRA": 1
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 1
+    }
+   }
+  },
+  {
+   "slug": "divinolandia",
+   "name": "Divinolândia",
+   "uf": "SP",
+   "ibge": "3513900",
+   "area_km2": 225.3,
+   "principal": {
+    "total": 38,
+    "ree": 9,
+    "terras_raras": 9,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 16,
+     "REQUERIMENTO DE LAVRA": 2,
+     "AUTORIZAÇÃO DE PESQUISA": 14,
+     "REQUERIMENTO DE LICENCIAMENTO": 3,
+     "LICENCIAMENTO": 2,
+     "DISPONIBILIDADE": 1
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 9
+    }
+   },
+   "tocando": {
+    "total": 50,
+    "ree": 10,
+    "terras_raras": 10,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 20,
+     "LICENCIAMENTO": 3,
+     "REQUERIMENTO DE LAVRA": 6,
+     "AUTORIZAÇÃO DE PESQUISA": 17,
+     "REQUERIMENTO DE LICENCIAMENTO": 3,
+     "DISPONIBILIDADE": 1
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 10
+    }
+   }
+  },
+  {
+   "slug": "santo-antonio-do-jardim",
+   "name": "Santo Antônio do Jardim",
+   "uf": "SP",
+   "ibge": "3548104",
+   "area_km2": 110.7,
+   "principal": {
+    "total": 22,
+    "ree": 1,
+    "terras_raras": 1,
+    "by_phase": {
+     "LICENCIAMENTO": 7,
+     "REQUERIMENTO DE PESQUISA": 1,
+     "REQUERIMENTO DE LICENCIAMENTO": 2,
+     "AUTORIZAÇÃO DE PESQUISA": 11,
+     "CONCESSÃO DE LAVRA": 1
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 1
+    }
+   },
+   "tocando": {
+    "total": 29,
+    "ree": 4,
+    "terras_raras": 2,
+    "by_phase": {
+     "LICENCIAMENTO": 7,
+     "REQUERIMENTO DE PESQUISA": 1,
+     "REQUERIMENTO DE LICENCIAMENTO": 2,
+     "AUTORIZAÇÃO DE PESQUISA": 18,
+     "CONCESSÃO DE LAVRA": 1
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 4
+    }
+   }
+  },
+  {
+   "slug": "botelhos",
+   "name": "Botelhos",
+   "uf": "MG",
+   "ibge": "3108404",
+   "area_km2": 336.6,
+   "principal": {
+    "total": 39,
+    "ree": 2,
+    "terras_raras": 2,
+    "by_phase": {
+     "DISPONIBILIDADE": 4,
+     "REQUERIMENTO DE LICENCIAMENTO": 1,
+     "LICENCIAMENTO": 4,
+     "AUTORIZAÇÃO DE PESQUISA": 23,
+     "DIREITO DE REQUERER A LAVRA": 2,
+     "REQUERIMENTO DE LAVRA": 3,
+     "REQUERIMENTO DE PESQUISA": 1,
+     "REGISTRO DE EXTRAÇÃO": 1
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 2
+    }
+   },
+   "tocando": {
+    "total": 61,
+    "ree": 5,
+    "terras_raras": 5,
+    "by_phase": {
+     "DISPONIBILIDADE": 6,
+     "AUTORIZAÇÃO DE PESQUISA": 32,
+     "REQUERIMENTO DE PESQUISA": 3,
+     "REQUERIMENTO DE LICENCIAMENTO": 2,
+     "LICENCIAMENTO": 6,
+     "DIREITO DE REQUERER A LAVRA": 2,
+     "REQUERIMENTO DE LAVRA": 8,
+     "CONCESSÃO DE LAVRA": 1,
+     "REGISTRO DE EXTRAÇÃO": 1
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 5
+    }
+   }
+  },
+  {
+   "slug": "sao-sebastiao-da-grama",
+   "name": "São Sebastião da Grama",
+   "uf": "SP",
+   "ibge": "3550803",
+   "area_km2": 254.1,
+   "principal": {
+    "total": 37,
+    "ree": 9,
+    "terras_raras": 9,
+    "by_phase": {
+     "DISPONIBILIDADE": 1,
+     "CONCESSÃO DE LAVRA": 4,
+     "AUTORIZAÇÃO DE PESQUISA": 22,
+     "REQUERIMENTO DE LAVRA": 8,
+     "APTO PARA DISPONIBILIDADE": 1,
+     "REQUERIMENTO DE PESQUISA": 1
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 8,
+     "REQUERIMENTO DE PESQUISA": 1
+    }
+   },
+   "tocando": {
+    "total": 56,
+    "ree": 10,
+    "terras_raras": 10,
+    "by_phase": {
+     "CONCESSÃO DE LAVRA": 16,
+     "DISPONIBILIDADE": 1,
+     "AUTORIZAÇÃO DE PESQUISA": 24,
+     "REQUERIMENTO DE LAVRA": 10,
+     "APTO PARA DISPONIBILIDADE": 1,
+     "DIREITO DE REQUERER A LAVRA": 2,
+     "REQUERIMENTO DE PESQUISA": 2
+    },
+    "ree_by_phase": {
+     "AUTORIZAÇÃO DE PESQUISA": 8,
+     "REQUERIMENTO DE PESQUISA": 2
+    }
+   }
+  },
+  {
+   "slug": "vargem-grande-do-sul",
+   "name": "Vargem Grande do Sul",
+   "uf": "SP",
+   "ibge": "3556404",
+   "area_km2": 269.0,
+   "principal": {
+    "total": 49,
+    "ree": 0,
+    "terras_raras": 0,
+    "by_phase": {
+     "DISPONIBILIDADE": 11,
+     "REQUERIMENTO DE LAVRA": 8,
+     "LICENCIAMENTO": 9,
+     "AUTORIZAÇÃO DE PESQUISA": 10,
+     "DIREITO DE REQUERER A LAVRA": 3,
+     "CONCESSÃO DE LAVRA": 7,
+     "REQUERIMENTO DE PESQUISA": 1
+    },
+    "ree_by_phase": {}
+   },
+   "tocando": {
+    "total": 66,
+    "ree": 0,
+    "terras_raras": 0,
+    "by_phase": {
+     "DISPONIBILIDADE": 13,
+     "REQUERIMENTO DE LAVRA": 10,
+     "LICENCIAMENTO": 10,
+     "DIREITO DE REQUERER A LAVRA": 6,
+     "AUTORIZAÇÃO DE PESQUISA": 17,
+     "CONCESSÃO DE LAVRA": 9,
+     "REQUERIMENTO DE PESQUISA": 1
+    },
+    "ree_by_phase": {}
+   }
+  }
+ ],
+ "fora": {
+  "principal": {
+   "total": 704,
+   "ree": 19,
+   "terras_raras": 17,
+   "by_phase": {
+    "CONCESSÃO DE LAVRA": 118,
+    "DISPONIBILIDADE": 69,
+    "REQUERIMENTO DE LAVRA": 98,
+    "APTO PARA DISPONIBILIDADE": 24,
+    "AUTORIZAÇÃO DE PESQUISA": 246,
+    "LICENCIAMENTO": 70,
+    "REQUERIMENTO DE LICENCIAMENTO": 25,
+    "DIREITO DE REQUERER A LAVRA": 20,
+    "REQUERIMENTO DE PESQUISA": 23,
+    "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 7,
+    "REGISTRO DE EXTRAÇÃO": 4
+   },
+   "ree_by_phase": {
+    "AUTORIZAÇÃO DE PESQUISA": 18,
+    "CONCESSÃO DE LAVRA": 1
+   }
+  },
+  "tocando": {
+   "total": 704,
+   "ree": 19,
+   "terras_raras": 17,
+   "by_phase": {
+    "CONCESSÃO DE LAVRA": 118,
+    "DISPONIBILIDADE": 69,
+    "REQUERIMENTO DE LAVRA": 98,
+    "APTO PARA DISPONIBILIDADE": 24,
+    "AUTORIZAÇÃO DE PESQUISA": 246,
+    "LICENCIAMENTO": 70,
+    "REQUERIMENTO DE LICENCIAMENTO": 25,
+    "DIREITO DE REQUERER A LAVRA": 20,
+    "REQUERIMENTO DE PESQUISA": 23,
+    "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 7,
+    "REGISTRO DE EXTRAÇÃO": 4
+   },
+   "ree_by_phase": {
+    "AUTORIZAÇÃO DE PESQUISA": 18,
+    "CONCESSÃO DE LAVRA": 1
+   }
+  }
+ },
+ "totals": {
+  "processes": 2047,
+  "ree": 236,
+  "terras_raras": 181,
+  "in_region_principal": 1343
+ }
+}

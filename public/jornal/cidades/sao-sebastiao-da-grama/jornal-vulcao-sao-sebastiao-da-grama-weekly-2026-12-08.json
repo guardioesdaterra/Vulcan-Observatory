@@ -1,0 +1,58 @@
+{
+ "id": "sao-sebastiao-da-grama-weekly-2026-12-08",
+ "kind": "weekly",
+ "number": 1,
+ "city": "sao-sebastiao-da-grama",
+ "city_name": "São Sebastião da Grama",
+ "label": "2 de dezembro a 8 de dezembro de 2026 (semana)",
+ "start": "2026-12-02",
+ "end": "2026-12-08",
+ "complete": true,
+ "generated_at": "2026-12-09T13:25:17.701Z",
+ "data_as_of": "2026-12-09",
+ "featured": null,
+ "items": [
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "PAOLY ALMEIDA BAPTISTELLA",
+   "source": "floresta_ativista",
+   "url": "https://rede.florestaativista.org/agente/328476/",
+   "license": "ODbL"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Imprensa (Google News, Bing News, feeds oficiais)",
+   "collected": "2026-12-09",
+   "license": "títulos e links"
+  },
+  {
+   "name": "Câmara Municipal de São Sebastião da Grama",
+   "collected": "2026-12-09",
+   "license": "link",
+   "url": "https://www.camarassgrama.sp.gov.br/"
+  },
+  {
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
+   "collected": "2026-12-09",
+   "license": "ODbL"
+  },
+  {
+   "name": "Wikipédia",
+   "collected": "2026-12-09",
+   "license": "CC BY-SA 4.0",
+   "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Sebasti%C3%A3o_da_Grama"
+  },
+  {
+   "name": "IBGE · MUNIC",
+   "collected": "2026-12-09",
+   "license": "pesquisa pública"
+  },
+  {
+   "name": "PNAB / SNIC",
+   "collected": "2026-12-05",
+   "license": "links oficiais e de imprensa"
+  }
+ ]
+}

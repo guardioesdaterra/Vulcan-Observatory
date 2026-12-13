@@ -1,0 +1,66 @@
+{
+ "id": "bandeira-do-sul-weekly-2026-12-08",
+ "kind": "weekly",
+ "number": 1,
+ "city": "bandeira-do-sul",
+ "city_name": "Bandeira do Sul",
+ "label": "2 de dezembro a 8 de dezembro de 2026 (semana)",
+ "start": "2026-12-02",
+ "end": "2026-12-08",
+ "complete": true,
+ "generated_at": "2026-12-09T13:25:10.161Z",
+ "data_as_of": "2026-12-09",
+ "featured": null,
+ "items": [
+  {
+   "section": "camara",
+   "date": "2022-11-03",
+   "title": "Projeto de Resolução nº 6 de 2022",
+   "source": "Câmara Municipal de Bandeira do Sul",
+   "url": "https://sapl.bandeiradosul.mg.leg.br/materia/2",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2022-08-12",
+   "title": "Projeto de Lei nº 8 de 2022",
+   "source": "Câmara Municipal de Bandeira do Sul",
+   "url": "https://sapl.bandeiradosul.mg.leg.br/materia/1",
+   "license": ""
+  }
+ ],
+ "sources": [
+  {
+   "name": "Imprensa (Google News, Bing News, feeds oficiais)",
+   "collected": "2026-12-09",
+   "license": "títulos e links"
+  },
+  {
+   "name": "Câmara Municipal de Bandeira do Sul",
+   "collected": "2026-12-09",
+   "license": "sapl",
+   "url": "https://sapl.bandeiradosul.mg.leg.br/"
+  },
+  {
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
+   "collected": "2026-12-09",
+   "license": "ODbL"
+  },
+  {
+   "name": "Wikipédia",
+   "collected": "2026-12-09",
+   "license": "CC BY-SA 4.0",
+   "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul"
+  },
+  {
+   "name": "IBGE · MUNIC",
+   "collected": "2026-12-09",
+   "license": "pesquisa pública"
+  },
+  {
+   "name": "PNAB / SNIC",
+   "collected": "2026-12-05",
+   "license": "links oficiais e de imprensa"
+  }
+ ]
+}

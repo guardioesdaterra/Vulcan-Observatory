@@ -1,0 +1,56 @@
+{
+ "city": "vargem-grande-do-sul",
+ "city_name": "Vargem Grande do Sul",
+ "issues": [
+  {
+   "id": "vargem-grande-do-sul-monthly-2026-12-08",
+   "kind": "monthly",
+   "number": 1,
+   "city": "vargem-grande-do-sul",
+   "city_name": "Vargem Grande do Sul",
+   "label": "1 a 8 de dezembro de 2026 (até hoje)",
+   "start": "2026-12-01",
+   "end": "2026-12-08",
+   "complete": false,
+   "data_as_of": "2026-12-09",
+   "pages": 4,
+   "headline": {
+    "noticias": 0,
+    "noticias_periodo": 0,
+    "camara": 0,
+    "cultura": 0
+   },
+   "file": "jornal-vulcao-vargem-grande-do-sul-monthly-2026-12-08.pdf",
+   "bytes": 698887,
+   "html": "jornal-vulcao-vargem-grande-do-sul-monthly-2026-12-08.html",
+   "data_json": "jornal-vulcao-vargem-grande-do-sul-monthly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-vargem-grande-do-sul-monthly-2026-12-08.csv",
+   "generated_at": "2026-12-09T13:25:21.439Z"
+  },
+  {
+   "id": "vargem-grande-do-sul-weekly-2026-12-08",
+   "kind": "weekly",
+   "number": 1,
+   "city": "vargem-grande-do-sul",
+   "city_name": "Vargem Grande do Sul",
+   "label": "2 de dezembro a 8 de dezembro de 2026 (semana)",
+   "start": "2026-12-02",
+   "end": "2026-12-08",
+   "complete": true,
+   "data_as_of": "2026-12-09",
+   "pages": 4,
+   "headline": {
+    "noticias": 0,
+    "noticias_periodo": 0,
+    "camara": 0,
+    "cultura": 0
+   },
+   "file": "jornal-vulcao-vargem-grande-do-sul-weekly-2026-12-08.pdf",
+   "bytes": 700708,
+   "html": "jornal-vulcao-vargem-grande-do-sul-weekly-2026-12-08.html",
+   "data_json": "jornal-vulcao-vargem-grande-do-sul-weekly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-vargem-grande-do-sul-weekly-2026-12-08.csv",
+   "generated_at": "2026-12-09T13:25:20.451Z"
+  }
+ ]
+}

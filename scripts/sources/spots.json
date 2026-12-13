@@ -1,0 +1,175 @@
+{
+ "note": "Situação dos pontos turísticos segundo a Prefeitura e fontes citadas. Cada item mostra fonte e data. Ideias de uso aparecem separadas e marcadas como sugestões.",
+ "cities": {
+  "aguas-da-prata": [
+   {
+    "name": "Cristo Redentor (Complexo do Cristo)",
+    "slug": "cristo-redentor",
+    "status": {
+     "label": "FECHADO",
+     "pt": "Interditado para veículos e pedestres desde fevereiro de 2024, por motivo de segurança durante as obras, segundo a Prefeitura. A Prefeitura diz manter a previsão de reabertura para dezembro de 2026, condicionada à liberação de recursos do Estado. Não encontramos, nas fontes consultadas, aviso de reabertura.",
+     "en": "Closed to vehicles and pedestrians since February 2024 for safety during works, according to the city hall. The city hall says the reopening forecast is still December 2026, conditional on the State releasing funds. We found no reopening notice in the sources consulted.",
+     "source": "Prefeitura Municipal de Águas da Prata",
+     "url": "https://www.aguasdaprata.sp.gov.br/noticia/6376/prefeitura-esclarece-situacao-das-obras-de-revitalizacao-e-mirante-do-complexo-do-cristo/",
+     "when": "24/06/2026"
+    },
+    "facts": [
+     {
+      "pt": "A Prefeitura informa duas frentes de obra, ambas com recursos do Governo do Estado: acesso e entorno do Cristo (convênio de R$ 1 milhão) e Complexo Turístico do Mirante do Cristo (verba do DADETUR, cerca de R$ 2,5 milhões).",
+      "en": "The city hall reports two works fronts, both State-funded: access and surroundings (R$ 1 million agreement) and the Mirante do Cristo tourist complex (DADETUR funds, about R$ 2.5 million).",
+      "source": "Prefeitura Municipal de Águas da Prata",
+      "url": "https://www.aguasdaprata.sp.gov.br/noticia/6376/prefeitura-esclarece-situacao-das-obras-de-revitalizacao-e-mirante-do-complexo-do-cristo/",
+      "when": "24/06/2026"
+     },
+     {
+      "pt": "Segundo a Prefeitura, o ritmo das obras decorre de pendências na prestação de contas de etapas anteriores, e o avanço depende de parcelas retidas pelo Estado (R$ 500 mil da Secretaria de Governo e cerca de R$ 1,6 milhão do DADETUR).",
+      "en": "According to the city hall, the pace of the works stems from accountability pending items from earlier stages, and progress depends on instalments withheld by the State (R$ 500,000 from the Secretaria de Governo and about R$ 1.6 million from DADETUR).",
+      "source": "Prefeitura Municipal de Águas da Prata",
+      "url": "https://www.aguasdaprata.sp.gov.br/noticia/6376/prefeitura-esclarece-situacao-das-obras-de-revitalizacao-e-mirante-do-complexo-do-cristo/",
+      "when": "24/06/2026"
+     },
+     {
+      "pt": "Em março de 2026 a Prefeitura já havia informado que o acesso ao Cristo Redentor e ao Balneário seguia proibido, por serem oficialmente obras em andamento.",
+      "en": "In March 2026 the city hall had already said access to the Cristo Redentor and the Balneário remained prohibited, since both are officially works in progress.",
+      "source": "Fala São João, reproduzindo informe da Prefeitura",
+      "url": "https://falasaojoao.com.br/obras-do-balneario-e-do-cristo-seguem-interditadas-em-aguas-da-prata-apos-bloqueio-de-recursos-estaduais",
+      "when": "03/03/2026"
+     }
+    ],
+    "ideas": []
+   },
+   {
+    "name": "Balneário Teotônio Vilela (antigo Balneário Municipal)",
+    "slug": "balneario",
+    "status": {
+     "label": "FECHADO",
+     "pt": "Acesso proibido, por ser oficialmente obra em andamento, segundo a Prefeitura. O prédio funcionou como balneário até 1998 e segue sem reabertura.",
+     "en": "Access prohibited because it is officially a work in progress, according to the city hall. The building worked as a bathhouse until 1998 and has not reopened.",
+     "source": "Fala São João, reproduzindo informe da Prefeitura de Águas da Prata",
+     "url": "https://falasaojoao.com.br/obras-do-balneario-e-do-cristo-seguem-interditadas-em-aguas-da-prata-apos-bloqueio-de-recursos-estaduais",
+     "when": "03/03/2026"
+    },
+    "facts": [
+     {
+      "pt": "Projeto de João Walter Toscano, Odiléa Setti Toscano e Massayoshi Kamimura, inaugurado em 1974.",
+      "en": "Designed by João Walter Toscano, Odiléa Setti Toscano and Massayoshi Kamimura, opened in 1974.",
+      "source": "Vitruvius, revista Minha Cidade (Maria Isabel Pereira)",
+      "url": "https://vitruvius.com.br/revistas/read/minhacidade/23.272/8735",
+      "when": "mar. 2023"
+     },
+     {
+      "pt": "Em 2009, a Comissão do Departamento de Arquitetura do Centre Georges Pompidou, em Paris, o escolheu para integrar o acervo permanente da instituição.",
+      "en": "In 2009 the architecture department committee of the Centre Georges Pompidou in Paris chose it for the institution's permanent collection.",
+      "source": "Vitruvius, revista Minha Cidade",
+      "url": "https://vitruvius.com.br/revistas/read/minhacidade/23.272/8735",
+      "when": "mar. 2023"
+     },
+     {
+      "pt": "Em 1984 foi considerado o melhor balneário da América do Sul pelo Prêmio APCA, segundo o considerando de uma deliberação do CAU/SP.",
+      "en": "In 1984 it was named the best bathhouse in South America by the APCA Prize, according to a recital in a CAU/SP resolution.",
+      "source": "CAU/SP, Comissão de Patrimônio Cultural, Deliberação 050/2023",
+      "url": "https://transparencia.causp.gov.br/wp-content/uploads/Deliberacao-no-050.2023-CPC-CAUSP-09.05.2023-Tombamento-do-Balneario-Teotonio-Vilela-00179.0011292023-06.pdf",
+      "when": "09/05/2023"
+     },
+     {
+      "pt": "O programa original reunia atividades culturais, esportivas, recreação e lazer, com instalações termais, auditório, espaços esportivos e comerciais, segundo o Núcleo Docomomo SP. O anfiteatro tem iluminação zenital e longarinas desenhadas por Sérgio Rodrigues, segundo o Vitruvius.",
+      "en": "The original programme combined cultural and sports activities, recreation and leisure, with thermal facilities, an auditorium, sports and commercial spaces, according to Núcleo Docomomo SP. The amphitheatre has zenithal lighting and seating designed by Sérgio Rodrigues, according to Vitruvius.",
+      "source": "Núcleo Docomomo SP (nota sem data) e Vitruvius",
+      "url": "https://www.nucleodocomomosp.com.br/balnearioaguasdapratasp",
+      "when": "nota sem data; mar. 2023"
+     },
+     {
+      "pt": "Fechado como balneário desde 1998. Em dezembro de 2015, a reportagem registrava o prédio em ruínas e a Câmara sem aprovar o projeto de revitalização enviado pela Prefeitura (investimento mínimo de R$ 5 milhões, segundo a Prefeitura).",
+      "en": "Closed as a bathhouse since 1998. In December 2015 the report described the building in ruins and the Council not approving the city hall's revitalisation project (minimum investment R$ 5 million, according to the city hall).",
+      "source": "G1 São Carlos e Araraquara (EPTV)",
+      "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2015/12/balneario-cartao-postal-de-aguas-da-prata-esta-abandonado-ha-17-anos.html",
+      "when": "02/12/2015"
+     },
+     {
+      "pt": "Em fevereiro de 2017, o Ministério Público Federal em São João da Boa Vista abriu investigação sobre o abandono do balneário e pediu informações à Prefeitura sobre a desativação, repasses e processo de tombamento.",
+      "en": "In February 2017 the federal prosecutors' office in São João da Boa Vista opened an investigation into the abandonment and asked the city hall about the closure, funding transfers and the heritage-listing process.",
+      "source": "Mococa 24 Horas, com nota da Procuradoria da República em SP",
+      "url": "https://mococa24horas.com.br/noticias/det/3098/justica-apura-abandono-de-balneario-em-aguas-da-prata",
+      "when": "24/02/2017"
+     },
+     {
+      "pt": "O tombamento municipal (Lei 2.080/2014, pelo Comdephicn) foi revogado em 2017, segundo o CAU/SP, que registra a revogação como feita sem justificativas. A mesma deliberação apoia o pedido de tombamento.",
+      "en": "The municipal heritage listing (Law 2,080/2014, by Comdephicn) was revoked in 2017, according to CAU/SP, which records the revocation as made without justification. The same resolution supports the listing request.",
+      "source": "CAU/SP, Comissão de Patrimônio Cultural, Deliberação 050/2023",
+      "url": "https://transparencia.causp.gov.br/wp-content/uploads/Deliberacao-no-050.2023-CPC-CAUSP-09.05.2023-Tombamento-do-Balneario-Teotonio-Vilela-00179.0011292023-06.pdf",
+      "when": "09/05/2023"
+     },
+     {
+      "pt": "Em setembro de 2022, a Câmara debateu a falta de projeto para a reforma do balneário, que já estava em andamento.",
+      "en": "In September 2022 the Municipal Council debated the lack of a project for the bathhouse renovation, which was already under way.",
+      "source": "Câmara Municipal de Águas da Prata",
+      "url": "https://www.cmaguasdaprata.sp.gov.br/noticia/376/falta-de-projeto-para-reforma-do-balneario-teotonio-vilela-ja-em-andamento-e-a-falta-de-projeto-para-a-reforma-do-cristo-redentor-estiveram-em-debate-na-sessao/",
+      "when": "23/09/2022"
+     },
+     {
+      "pt": "Segundo a ONG Amigos da Arte (APAA), a primeira etapa da revitalização, financiada pelo DADETUR, foi concluída em 3 de julho de 2024, e o bem está em processo de tombamento.",
+      "en": "According to the APAA arts association, the first stage of the revitalisation, funded by DADETUR, was completed on 3 July 2024, and the building is in a heritage-listing process.",
+      "source": "Amigos da Arte (APAA)",
+      "url": "https://amigosdaarte.org.br/patrimonio/complexo-turistico-eventos-e-convencoes-de-aguas-de-prata-antigo-balneario/",
+      "when": "página sem data; etapa de 03/07/2024"
+     },
+     {
+      "pt": "Em março de 2026, a Prefeitura atribuiu a interrupção das obras a pendências de prestação de contas da gestão anterior e ao bloqueio de repasses do Estado, e disse que a empresa contratada segue responsável pelos equipamentos instalados.",
+      "en": "In March 2026 the city hall attributed the stoppage to accountability pending items from the previous administration and to blocked State transfers, and said the contractor remains responsible for the equipment installed.",
+      "source": "Fala São João, reproduzindo informe da Prefeitura",
+      "url": "https://falasaojoao.com.br/obras-do-balneario-e-do-cristo-seguem-interditadas-em-aguas-da-prata-apos-bloqueio-de-recursos-estaduais",
+      "when": "03/03/2026"
+     }
+    ],
+    "issues_title_pt": "Críticas à reforma (posições de terceiros, não verificadas por nós)",
+    "issues_title_en": "Criticism of the renovation (third-party positions, not verified by us)",
+    "issues": [
+     {
+      "pt": "A autora do artigo afirma que a reforma descaracteriza uma das obras-primas do brutalismo paulista.",
+      "en": "The article's author states that the renovation disfigures one of the masterpieces of São Paulo brutalism.",
+      "source": "Maria Isabel Pereira, Vitruvius, Minha Cidade 272.01",
+      "url": "https://vitruvius.com.br/revistas/read/minhacidade/23.272/8735",
+      "when": "mar. 2023"
+     },
+     {
+      "pt": "O Núcleo Docomomo SP, em nota de repúdio, cita entre as alterações a pintura do concreto armado, a retirada dos brise-soleil e a colocação de forro de gesso sobre a estrutura aparente, e defende o restauro e o tombamento. A nota diz ainda que irregularidades foram denunciadas ao Ministério Público; não encontramos fonte independente sobre o resultado dessa apuração.",
+      "en": "Núcleo Docomomo SP, in a statement of repudiation, lists among the changes the painting of the reinforced concrete, the removal of the brise-soleil and a plasterboard ceiling over the exposed structure, and defends restoration and heritage listing. It adds that irregularities were reported to the prosecutors; we found no independent source on the outcome.",
+      "source": "Núcleo Docomomo SP (FAU USP)",
+      "url": "https://www.nucleodocomomosp.com.br/balnearioaguasdapratasp",
+      "when": "nota sem data"
+     }
+    ],
+    "ideas_title_pt": "Sugestões de uso (ideias do observatório, não são fatos nem proposta oficial)",
+    "ideas_title_en": "Ideas for the space (the observatory's suggestions, not facts or an official proposal)",
+    "ideas_note_pt": "Cada ideia parte do programa original do prédio, descrito nas fontes acima. Não há estudo de viabilidade por trás delas. Um uso cultural de grande porte, como uma unidade do Sesc, depende de demanda e orçamento que não conseguimos confirmar para uma cidade deste tamanho; por isso as ideias abaixo são de escala local e regional.",
+    "ideas_note_en": "Each idea starts from the building's original programme, described in the sources above. No feasibility study stands behind them. A large cultural use, such as an Sesc unit, depends on demand and budget we could not confirm for a town of this size; the ideas below are therefore local and regional in scale.",
+    "ideas": [
+     {
+      "pt": "Centro de memória e cultura das águas: exposição permanente sobre o Circuito das Águas e as nascentes, e uso do auditório de 1974 para cinema, música e palestras.",
+      "en": "Water memory and culture centre: a permanent exhibition on the Circuito das Águas and its springs, and use of the 1974 auditorium for film, music and talks."
+     },
+     {
+      "pt": "Reabertura parcial dos banhos e áreas de lazer por concessão, como a Prefeitura já propôs em 2015 (licitação para uso do espaço), mantendo o restauro conforme o projeto original.",
+      "en": "Partial reopening of the baths and leisure areas under concession, as the city hall proposed in 2015 (a tender for use of the space), keeping restoration true to the original design."
+     },
+     {
+      "pt": "Centro de eventos e convenções, uso que a APAA já associa ao complexo, com agenda compartilhada entre as cidades da região.",
+      "en": "Events and convention centre, a use the APAA already associates with the complex, with a shared calendar among the region's towns."
+     },
+     {
+      "pt": "Centro de visitantes da estância e do circuito turístico, com informação sobre o Cristo, a Cascatinha e as fontes.",
+      "en": "Visitor centre for the spa town and tourist circuit, with information on the Cristo, the Cascatinha and the springs."
+     },
+     {
+      "pt": "Espaço de formação em parceria com universidades e escolas de arquitetura: visitas técnicas, documentação do projeto e oficinas de restauro do concreto aparente.",
+      "en": "Training space in partnership with universities and architecture schools: technical visits, documentation of the design and workshops on restoring exposed concrete."
+     },
+     {
+      "pt": "Retomada do uso esportivo e de recreação previsto no projeto, aberto à população da cidade.",
+      "en": "Resuming the sports and recreation use foreseen in the design, open to the town's residents."
+     }
+    ]
+   }
+  ]
+ }
+}

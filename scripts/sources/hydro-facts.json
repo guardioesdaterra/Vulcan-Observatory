@@ -1,0 +1,29 @@
+{
+  "note": "Fatos de hidrografia por cidade, cada um com fonte e data. Escritos a partir de documentos oficiais lidos em 2026-12-06. O bloco 'auto' do build junta contagens e listas calculadas das bases oficiais (ANA BHO, IDE-Sisema/FBDS, IBGE).",
+  "cities": {
+    "pocos-de-caldas": [
+      { "pt": "Grande parte do município pertence à bacia do ribeirão das Antas, nome dado ao curso médio e alto do rio Lambari, afluente do rio Pardo. O Antas nasce a cerca de 1.400 m na borda sul do planalto e, depois de 55 km, cruza a borda norte na cachoeira das Antas, a 1.180 m. Sua bacia tem 466 km², cerca de 70% do Planalto de Poços de Caldas.",
+        "en": "Most of the municipality belongs to the Ribeirão das Antas basin, the name given to the middle and upper course of the Lambari river, a tributary of the Pardo river. The Antas rises at about 1,400 m on the southern rim of the plateau and, after 55 km, crosses the northern rim at the Antas waterfall, at 1,180 m. Its basin covers 466 km², about 70% of the Poços de Caldas plateau.",
+        "source": "Câmara Municipal de Poços de Caldas, Projeto Hidrogeoambiental, relatório final (2002)", "url": "https://www.pocosdecaldas.mg.leg.br/legislacao/plano-diretor/projeto-hidrogeoambiental/proj_hidrogeo_relat_final.doc/view", "date": "2002" },
+      { "pt": "Os ribeirões Ponte Alta e da Serra, após confluírem, formam o ribeirão dos Poços, que drena toda a área urbana e recebe o córrego Vai e Volta ao lado das Termas Antônio Carlos. Esses cursos drenam as principais áreas de recarga dos aquíferos rasos e intermediários da cidade.",
+        "en": "The Ponte Alta and Serra streams join to form the Ribeirão dos Poços, which drains the whole urban area and receives the Vai e Volta stream beside the Termas Antônio Carlos. These courses drain the main recharge areas of the city's shallow and intermediate aquifers.",
+        "source": "Câmara Municipal de Poços de Caldas, Projeto Hidrogeoambiental, relatório final (2002)", "url": "https://www.pocosdecaldas.mg.leg.br/legislacao/plano-diretor/projeto-hidrogeoambiental/proj_hidrogeo_relat_final.doc/view", "date": "2002" },
+      { "pt": "O inventário do projeto cadastrou, na área urbana e adjacências, 3 conjuntos de fontes termais sulfurosas (Fonte dos Macacos e o conjunto Pedro Botelho: Pedro Botelho, Mariquinhas e Chiquinha), 28 fontes e nascentes frias e 6 poços tubulares. As termais, no centro, mediram 39,7 °C a 44,8 °C em 2001 e abastecem as Termas Antônio Carlos, o Palace Hotel e o balneário Mário Mourão; a captação data de 1882.",
+        "en": "The project's inventory registered, in the urban area and surroundings, 3 sulfurous thermal spring sets (Fonte dos Macacos and the Pedro Botelho set: Pedro Botelho, Mariquinhas and Chiquinha), 28 cold springs and 6 tubular wells. The thermal springs, downtown, measured 39.7 °C to 44.8 °C in 2001 and supply the Termas Antônio Carlos, the Palace Hotel and the Mário Mourão bathhouse; the intake works date from 1882.",
+        "source": "Câmara Municipal de Poços de Caldas, Projeto Hidrogeoambiental, relatório final (2002)", "url": "https://www.pocosdecaldas.mg.leg.br/legislacao/plano-diretor/projeto-hidrogeoambiental/proj_hidrogeo_relat_final.doc/view", "date": "2002" },
+      { "pt": "O mapa hidrogeológico oficial do projeto está publicado em formato CAD (DWG). Não convertemos o arquivo para o mapa acima: os vetores do mapa vêm das bases abertas da ANA, do IBGE e da IDE-Sisema, citadas nas fontes.",
+        "en": "The project's official hydrogeological map is published as a CAD file (DWG). We did not convert that file into the map above: the map's vectors come from the open ANA, IBGE and IDE-Sisema datasets cited in the sources.",
+        "source": "Câmara Municipal de Poços de Caldas, mapa_hidrogeologico.dwg", "url": "https://www.pocosdecaldas.mg.leg.br/legislacao/plano-diretor/projeto-hidrogeoambiental/mapa_hidrogeologico.dwg/view", "date": "2002" }
+    ],
+    "caldas": [
+      { "pt": "A bacia do Antas tinha, no inventário fluviométrico oficial, uma estação de medição no ribeirão de Caldas (série de fev/1959 a dez/1960), hoje desativada.",
+        "en": "The Antas basin had, in the official streamflow inventory, a gauging station on the Ribeirão de Caldas (series from Feb/1959 to Dec/1960), now deactivated.",
+        "source": "Câmara Municipal de Poços de Caldas, Projeto Hidrogeoambiental, relatório final (2002), citando inventário DNAAE (1983)", "url": "https://www.pocosdecaldas.mg.leg.br/legislacao/plano-diretor/projeto-hidrogeoambiental/proj_hidrogeo_relat_final.doc/view", "date": "2002" }
+    ],
+    "andradas": [],
+    "santa-rita-de-caldas": [],
+    "ibitiura-de-minas": [],
+    "aguas-da-prata": [],
+    "sao-joao-da-boa-vista": []
+  }
+}

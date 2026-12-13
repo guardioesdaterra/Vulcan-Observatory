@@ -1,0 +1,329 @@
+/* Editorial magazine system, following the reference page: warm paper, ink, one orange accent, big serif display. */
+:root { --dock-h:0px; --g-bg:rgba(246,222,206,.78); --g-br:rgba(60,25,30,.16); --g-ink:#120f0e; --g-sh:0 10px 34px rgba(0,0,0,.16); --px:4px; --pad:clamp(20px,4vw,56px); --serif:'Instrument Serif',Georgia,'Times New Roman',serif; --sans:'Inter Tight Variable','Inter Tight',system-ui,sans-serif; --display:var(--serif); --body:var(--sans); --mono:var(--sans); --acc:#ff4b1f; --lava:var(--acc); --accent:var(--acc); --step:6px; --geo:none; --r:28px; --ease:cubic-bezier(.2,.8,.2,1) }
+html.light, html:not(.dark) { --acc-t:#b33000; --bg:#f0dfd0; --paper:#e4c6b4; --ink:#1a1210; --mut:#5e4443; --hair:#cba998; --dk:#120f0e; --dk-ink:#f5efe8; --dk-mut:#bdb5ae; --dk-hair:#322b28; --accent-2:#1f7a4d; --surface:#f7e6d9; --vn:var(--vn-l); color-scheme:light }
+html.dark { --g-bg:rgba(10,10,10,.72); --g-br:rgba(255,255,255,.14); --g-ink:#f5efe8; --g-sh:0 10px 34px rgba(0,0,0,.5); --acc-t:var(--acc); --bg:#0a0a0a; --paper:#1a1716; --ink:#f5efe8; --mut:#a8a09a; --hair:#3a3330; --dk:#120f0e; --dk-ink:#f5efe8; --dk-mut:#bdb5ae; --dk-hair:#322b28; --accent-2:#5fd08f; --surface:#1f1b19; --vn:var(--vn-d); color-scheme:dark }
+html { --shadow:color-mix(in srgb,var(--ink) 14%,transparent); --line:var(--hair); --edge:var(--ink); --edge2:var(--acc); --panel:var(--surface); --highlight:color-mix(in srgb,var(--acc) 18%,var(--bg)) }
+*,*::before,*::after { box-sizing:border-box }
+html { background:var(--bg); font-size:calc(100% * var(--fs, 1.3)); -webkit-text-size-adjust:100%; text-size-adjust:100% } html.lenis, html.lenis body { height:auto } .lenis.lenis-smooth { scroll-behavior:auto !important }
+body { margin:0; background:var(--bg); color:var(--ink); font:400 1.0625rem/1.5 var(--sans); -webkit-font-smoothing:antialiased; overflow-x:clip }
+a { color:inherit } img { display:block; max-width:100% }
+::selection { background:var(--acc); color:#fff }
+.serif { font-family:var(--serif); font-weight:400 }
+.display { font-family:var(--serif); font-weight:400; line-height:.9; letter-spacing:-.02em; text-transform:none }
+.display i, .display em { font-style:italic }
+.mono, .lbl { font:500 0.8125rem/1.2 var(--sans); letter-spacing:.12em; text-transform:uppercase }
+.mut, .muted { color:var(--mut) }
+.o { font-style:italic; color:var(--acc); -webkit-text-stroke:0 }
+.gsap-ready .rv { opacity:0 } .mask { overflow:hidden } .mask-line { display:block; overflow:hidden }
+/* Shell */
+.glass { background:color-mix(in srgb,var(--bg) 80%,transparent); border:1px solid var(--hair); backdrop-filter:blur(10px) }
+/* Cursor */
+.cur { position:fixed; left:0; top:0; z-index:100; pointer-events:none; mix-blend-mode:difference; color:#fff }
+.cur-dot { position:absolute; width:12px; height:12px; margin:-6px; border-radius:50%; background:#fff }
+.cur-ring { position:absolute; width:42px; height:42px; margin:-21px; border-radius:50%; border:1px solid #fff; display:grid; place-items:center; font:600 .6rem var(--sans); text-transform:uppercase; letter-spacing:.1em }
+@media (hover:none) { .cur { display:none } }
+/* Bloom transition: transparent WebGL canvas (plugins/curtain.client.ts) */
+/* Pointer feedback stays local and never covers or blocks the page. */
+.route-accent { position:fixed; z-index:150; width:44px; height:44px; border:2px solid var(--acc-t); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%) scale(.42); animation:route-accent 160ms ease-out both }
+@keyframes route-accent { from { opacity:.75; transform:translate(-50%,-50%) scale(.42) } to { opacity:0; transform:translate(-50%,-50%) scale(1) } }
+@media (prefers-reduced-motion:reduce) { .route-accent { display:none } }
+/* Layout */
+.sec { position:relative; padding:clamp(5rem,12vw,11rem) var(--pad) }
+main.home .sec { --dv:44px }
+main.home > .sec, main.home .dm .sec { margin-top:calc(-1 * var(--dv)); padding-top:calc(clamp(5rem,12vw,11rem) + var(--dv));
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q12.5 4 25 22 T50 22 T75 22 T100 22 V40 H0 Z' fill='%23000'/%3E%3C/svg%3E"),linear-gradient(#000,#000);
+  -webkit-mask-size:100% var(--dv),100% calc(100% - var(--dv)); -webkit-mask-position:0 0,0 var(--dv); -webkit-mask-repeat:no-repeat,no-repeat;
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q12.5 4 25 22 T50 22 T75 22 T100 22 V40 H0 Z' fill='%23000'/%3E%3C/svg%3E"),linear-gradient(#000,#000);
+  mask-size:100% var(--dv),100% calc(100% - var(--dv)); mask-position:0 0,0 var(--dv); mask-repeat:no-repeat,no-repeat }
+main.home > .sec::before, main.home .dm .sec::before { content:''; position:absolute; z-index:6; left:0; top:calc(var(--dv) + clamp(.9rem,2vw,1.5rem)); height:26px; width:100%; background:color-mix(in srgb, currentColor 42%, transparent); pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 26'%3E%3Cpath d='M0 13 Q37.5 3 75 13 T150 13' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center/150px 26px repeat-x;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 26'%3E%3Cpath d='M0 13 Q37.5 3 75 13 T150 13' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center/150px 26px repeat-x }
+/* seções com clipe de fundo: a onda mora só na camada do clipe (.bgv). Mascarar a seção inteira força repaint de texto, sapos e cartões a cada frame de vídeo — custo alto em mobile. O fundo da seção nunca aparece (a .bgv é opaca e cobre tudo), então limpar ele não muda o visual: nos vales da onda continua aparecendo a seção anterior. */
+main.home > .vbg.sec { -webkit-mask-image:none; mask-image:none; background-color:transparent; background-image:none }
+main.home .vbg.sec .bgv { -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q12.5 4 25 22 T50 22 T75 22 T100 22 V40 H0 Z' fill='%23000'/%3E%3C/svg%3E"),linear-gradient(#000,#000);
+  -webkit-mask-size:100% var(--dv),100% calc(100% - var(--dv)); -webkit-mask-position:0 0,0 var(--dv); -webkit-mask-repeat:no-repeat,no-repeat;
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q12.5 4 25 22 T50 22 T75 22 T100 22 V40 H0 Z' fill='%23000'/%3E%3C/svg%3E"),linear-gradient(#000,#000);
+  mask-size:100% var(--dv),100% calc(100% - var(--dv)); mask-position:0 0,0 var(--dv); mask-repeat:no-repeat,no-repeat }
+.chap { display:flex; gap:1rem; align-items:center; margin-bottom:2rem } .chap b { color:var(--acc-t); font-weight:500 } .chap i { flex:0 0 clamp(2rem,8vw,6rem); height:1px; background:currentColor; opacity:.5 }
+.fx { position:absolute; inset:0; overflow:hidden; pointer-events:none } .fx > * { position:absolute; inset:0; width:100%; height:100% }
+.btn { display:inline-flex; align-items:center; gap:.7rem; padding:14px 26px; border-radius:99px; background:transparent; color:var(--ink); text-decoration:none; font:500 0.875rem/1 var(--sans); letter-spacing:.04em; border:1px solid currentColor; cursor:pointer; transition:background .3s,color .3s,border-color .3s }
+.btn:hover { background:var(--ink); color:var(--bg); border-color:var(--ink) } .btn[disabled] { opacity:.45; pointer-events:none }
+.btn.lava { background:#d1380e; color:#fff; border-color:#d1380e } .btn.lava:hover { background:var(--ink); border-color:var(--ink); color:var(--bg) } .btn.line { background:transparent }
+.pill, .chip { display:inline-block; padding:10px 16px; border:1px solid currentColor; border-radius:99px; font:500 0.8125rem/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; background:none; color:inherit; cursor:pointer; transition:background .25s,color .25s }
+.chip:hover, .chip.on { background:var(--ink); color:var(--bg); border-color:var(--ink) } .chip.on { background:#d03608; border-color:#d03608; color:#fff } .chip i { font-style:normal; opacity:.6; margin-left:.3rem }
+.badge { display:inline-block; font:500 0.8125rem/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; padding:6px 10px; border:1px solid var(--hair); border-radius:99px; color:var(--ink) }
+.badge.ok { background:#d03608; border-color:#d03608; color:#fff } .badge.warn { border-color:var(--acc-t); color:var(--acc-t) }
+main { min-height:100vh }
+.foot { background:var(--acc); color:#0e0e0c; padding:14vh var(--pad) 28px; overflow:hidden }
+.foot .big { font:400 clamp(60px,14vw,240px)/.85 var(--serif); letter-spacing:-.03em }
+.foot a { text-underline-offset:3px }
+.fab { position:fixed; right:20px; bottom:calc(20px + var(--dock-h)); z-index:70; background:#d03608; color:#fff; border-radius:99px; padding:16px 24px; text-decoration:none; font:600 0.8125rem/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; box-shadow:0 8px 30px rgba(0,0,0,.3) }
+@media (prefers-reduced-motion:reduce) { .gsap-ready .rv { opacity:1 } }
+/* Inner pages */
+main:not(.home):not(.mapa) { padding:0 var(--pad) clamp(4rem,10vw,8rem); max-width:1440px; margin:0 auto }
+.lede { font:400 clamp(1.3rem,2.4vw,2rem)/1.2 var(--serif); max-width:40ch }
+.filters { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:0 0 3rem }
+.filters input[type=search], .filters select { background:transparent; border:0; border-bottom:1px solid var(--ink); color:var(--ink); padding:10px 0; font:400 1.125rem var(--sans); outline:0; min-width:12rem }
+.filters select { padding-right:1.4rem } .filters select option { color:#0e0e0c }
+.filters .badge { margin-left:auto }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr)); gap:clamp(14px,2vw,28px) }
+.card { border:1px solid var(--hair); background:var(--surface); border-radius:var(--r); padding:1.4rem 1.5rem 1.5rem; transition:transform .5s var(--ease), border-color .3s }
+.card:hover { transform:translateY(-4px); border-color:var(--ink) }
+.card h3 { margin:1rem 0 .6rem; font:400 clamp(1.5rem,2vw,2rem)/1.05 var(--serif); letter-spacing:-.01em }
+.tbl-wrap { border-top:1px solid var(--ink); overflow-x:auto }
+table.velvet { width:100%; border-collapse:collapse }
+table.velvet th { font:500 0.8125rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:var(--mut); padding:18px 12px; text-align:left }
+table.velvet td { padding:20px 12px; border-top:1px solid var(--hair) }
+table.velvet tbody tr:hover td { background:color-mix(in srgb,var(--acc) 7%,transparent) }
+.divider-pixel { height:14px; margin:clamp(2rem,5vw,4rem) 0; background:var(--hair); -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='14' viewBox='0 0 96 14'><path d='M0 7C16 1.5 32 1.5 48 7S80 12.5 96 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/></svg>") repeat-x center/96px 14px; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='14' viewBox='0 0 96 14'><path d='M0 7C16 1.5 32 1.5 48 7S80 12.5 96 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/></svg>") repeat-x center/96px 14px }
+
+/* Background-video veil: beige in light mode, black in dark mode and in always-dark sections */
+.bgv-scrim { position:absolute; inset:0; background:linear-gradient(rgba(239,234,226,.88), rgba(239,234,226,.8) 50%, rgba(239,234,226,.9)) }
+html.dark .bgv-scrim, .sec.dark .bgv-scrim, .dam .bgv-scrim { background:linear-gradient(rgba(8,7,5,.66), rgba(8,7,5,.56) 50%, rgba(8,7,5,.76)) }
+@media (max-width:800px) {
+}
+
+/* second review: small accent text on dark blocks keeps the bright accent; touch targets >= 44px on touch screens */
+.sec.dark, .vbg.dark, .vbg.dam, .foot { --acc-t:var(--acc) }
+@media (max-width:800px), (pointer:coarse) {
+  .logo, .burger, .rail-all, .foot a, .dm-s, .dm-big a, .egm-open, .ph-kick a, .hdr .nav a, .mono[href] { min-height:44px; display:inline-flex; align-items:center }
+  .logo { padding-inline:.4rem } .burger { min-width:56px; justify-content:center }
+  .foot a { padding-block:.5rem }
+  .chip, main a[target=_blank], .egm a { min-height:44px; display:inline-flex; align-items:center }
+}
+@media (max-width:800px), (pointer:coarse) { .fs-link { display:inline-flex; align-items:center; min-height:44px; padding-inline:.3rem } }
+
+/* External-link marker drawn with CSS (no glyph, so no emoji rendering on any platform) */
+a[target="_blank"]:not(.fab):not(.hs-go):not(.cb):not(.btn):not(.dhc-i)::after { content:''; display:inline-block; width:.62em; height:.62em; margin-left:.35em; background:currentColor; vertical-align:baseline; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M3 9l6-6M4 3h5v5'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M3 9l6-6M4 3h5v5'/%3E%3C/svg%3E") center/contain no-repeat }
+
+.fs-row { display:flex; padding:clamp(1rem,3vw,2rem) var(--pad) 0; pointer-events:auto; position:relative; z-index:3 }
+.fs-row.fs-r { justify-content:flex-end } .fs-row.fs-l { justify-content:flex-start }
+.fs-row.fs-hero { padding:0 0 1rem; justify-content:flex-start }
+/* Hero tagline: pages/index.vue (hero agent's file) inlines .hero-p2 after the first sentence and the template compiler condenses its leading space away; restore the separation here instead of editing that file. */
+.hero .hero-p2 { margin-left:.32ch } .fs-row.fs-foot { padding:0 0 1rem; color:#0e0e0c }
+.xp-s .fs-row { padding-left:0; padding-right:0 }
+.hero-in:has(.fs.open), .fs-row:has(.fs.open) { z-index:60 }
+@media (max-width:700px) { .fs-row.fs-r .fs { left:calc(var(--o, 0vw) * -.7) } .fs-row.fs-l .fs { left:calc(var(--o, 0vw) * .7) } }
+
+/* Hero meta vs reel: an active reel panel covers the coordinates span (its right edge stuck a few px past the panel). Hide the span the instant a panel turns on (.reel.on / reelmode), and only let it return .7s after the panel starts fading out (its opacity transition is .6s), so the label never sits on the panel, even mid-transition. pages/index.vue owns the hero; this mirrors the .hero-h reel rule there. */
+.hero-meta span:last-child { transition:visibility 0s .7s }
+.hero:has(.hs-bg.reelmode) .hero-meta span:last-child, .hero:has(.reel.on) .hero-meta span:last-child { visibility:hidden; transition:none }
+
+/* Anchor targets sit below the fixed header and flash briefly when reached by a link. */
+.xp-s, .film, .anm, .ff, #dir, #xp-municipios-biota, [id^="film-"], [id^="xp-h-"] { scroll-margin-top: 96px }
+.anchor-hit { outline: 2px solid var(--acc); outline-offset: 10px; border-radius: 6px; animation: anchor-hit 2.4s ease-out forwards }
+.anchor-hit:focus { outline: 2px solid var(--acc) }
+@keyframes anchor-hit { 0%, 70% { outline-color: var(--acc) } 100% { outline-color: transparent } }
+@media (prefers-reduced-motion: reduce) { .anchor-hit { animation: none } }
+
+/* Explorar: comfortable touch targets for timestamp pills and chips on touch screens. */
+@media (pointer: coarse), (max-width: 800px) {
+  .film-t, .film .chip { min-height: 44px; display: inline-flex; align-items: center; justify-content: center }
+  .xp-s .xp-src a, .xp-s .xp-note a { display: inline-block; padding-block: 6px }
+}
+.ml:not(.ml-open) > .ml-x { display:none }
+.ml-m { margin:1.1rem 0 1.6rem } .ml-b { min-height:48px; padding:0 1.6rem; cursor:pointer; display:inline-flex; align-items:center; gap:.6rem } .ml-c { opacity:.7; font-size:.78rem }
+@media (max-width:700px) { .ml-b { width:100%; justify-content:center } }
+.fdata { margin-top:6vh; padding-top:1.4rem; border-top:1px solid #0e0e0c; display:grid; gap:1rem; justify-items:start } .fdata p { margin:0; max-width:70ch; font-size:0.8125rem; line-height:1.6; letter-spacing:.02em }
+.fdata { padding-bottom:3.5rem }
+/* header and cursor over the orange footer: dark ink instead of the difference blend (which renders cyan on orange) */
+html.cur-foot .cur { mix-blend-mode:normal; color:#0e0e0c } html.cur-foot .cur-dot { background:#0e0e0c } html.cur-foot .cur-ring { border-color:#0e0e0c }
+.fdata p { font-size:0.9375rem; line-height:1.65; letter-spacing:0; text-transform:none; max-width:64ch; font-weight:500 }
+.fs-row.fs-pg { padding-left:0; padding-right:0 }
+
+html.has-dock { --dock-h:calc(80px + env(safe-area-inset-bottom)) }
+html.has-dock body { padding-bottom:calc(var(--dock-h) + 84px) }
+html:has(.fab):not(.has-dock) body { padding-bottom:110px }
+
+.fs-row.fs-r .fs { left:calc(var(--o, 0vw) * -1) } .fs-row.fs-l .fs { left:var(--o, 0vw) }
+.fs-row.fs-hero .fs, .fs-row.fs-foot .fs { left:0 }
+/* home mobile: lobo maior e respiro distribuído entre o bloco de texto e o cartão de destaques (telas altas) */
+@media (max-width:800px) and (min-height:761px) {
+  main.home .hero .fs-row.fs-hero { margin-top:clamp(2rem, 7vh, 4.5rem) }
+  main.home .hero .fs-row.fs-hero .fs.big .fs-b { width:clamp(140px, 38vw, 190px) }
+}
+
+/* Velvet: a fine pile (layered noise) plus a soft inner light on every solid surface. Pure CSS, one tiny tiled SVG, no images to load. */
+:root { --nf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.3 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --ns:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --pile:radial-gradient(130% 90% at 50% -10%, rgba(255,255,255,.12), transparent 62%), linear-gradient(115deg, rgba(255,255,255,.07), transparent 38%, rgba(0,0,0,.07) 70%, rgba(255,255,255,.05)), linear-gradient(rgba(0,0,0,0) 50%, rgba(0,0,0,.13)) }
+html.dark { --nf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .62 0 0 0 0 .62 0 0 0 .36 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --ns:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .62 0 0 0 0 .62 0 0 0 .2 -.07'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --pile:radial-gradient(130% 90% at 50% -10%, rgba(255,255,255,.1), transparent 62%), linear-gradient(115deg, rgba(255,255,255,.06), transparent 38%, rgba(0,0,0,.18) 70%, rgba(255,255,255,.04)), linear-gradient(rgba(0,0,0,0) 50%, rgba(0,0,0,.2)) }
+body { background-color:transparent; background-image:var(--vn); background-size:180px 180px }
+.dark, .vbg.dark, .vbg.dam, .dm, .hs-card, .hs-bg.reelmode, .btn.lava, .cb.solid, .chip.on, .man-l.c1, .man-l.c2, .dm-board li, .st-grid > div { background-image:var(--nf), var(--ns), var(--pile); background-size:160px 160px, 220px 220px, 100% 100% }
+
+/* Bottom bars (dock, sections pill and sheet, long-press submenu, sound toggle) are black glass in every theme. */
+.dock, .dk-sub, .sn-dock, .sn-sheet, .snd { --g-bg:rgba(8,8,8,.88); --g-br:rgba(255,255,255,.16); --g-ink:#efeae2; --g-sh:0 10px 34px rgba(0,0,0,.5); --acc-t:var(--acc); --bg:#0b0a08; --ink:#efeae2; --mut:#a79f92; --hair:rgba(255,255,255,.18); --surface:rgba(255,255,255,.06) }
+.dock, .dk-sub, .sn-fab, .sn-top, .sn-sheet { -webkit-backdrop-filter:blur(24px) saturate(1.5) !important; backdrop-filter:blur(24px) saturate(1.5) !important }
+
+/* Mobile pass: buttons fit their label, sit centered, and never stretch edge to edge or clip. */
+@media (max-width:800px) {
+  .btn { padding:12px 22px; font-size:0.8125rem; min-height:44px; justify-content:center; max-width:100% }
+  .ml-m { display:flex; justify-content:center } .ml-b { width:auto !important; min-width:11rem; justify-content:center; padding:0 1.6rem }
+}
+
+/* Floating buttons sit just above the mobile dock (about 10px gap). */
+@media (max-width:800px) {
+  html.has-dock .fab { bottom:calc(var(--dock-h) + 2px) }
+}
+
+/* editorial footer: one flat ink card, no grain or gradient layers, rounded, clear of the dock and the Contribute button */
+footer.foot { background:var(--dk) !important; background-image:none !important; color:var(--dk-ink); margin:clamp(40px,8vh,96px) clamp(10px,2vw,28px) calc(var(--dock-h,0px) + 84px); border-radius:28px; padding:clamp(28px,6vw,72px) clamp(20px,4vw,64px) 24px; overflow:hidden; border:1px solid var(--dk-hair); --acc-t:var(--acc) }
+footer.foot .fs-row.fs-foot { color:var(--dk-ink); padding:0 0 .5rem }
+footer.foot .big { font:400 clamp(44px,9vw,148px)/.92 var(--serif); letter-spacing:-.03em; color:var(--dk-ink) }
+footer.foot .big i { color:var(--acc) }
+footer.foot .mono { color:var(--dk-mut); margin-top:clamp(24px,5vh,56px) !important }
+footer.foot a { color:var(--dk-ink); text-decoration:none; border-bottom:1px solid var(--dk-hair); transition:border-color .2s, color .2s }
+footer.foot a:hover { color:var(--acc); border-color:var(--acc) }
+footer.foot .fdata { margin-top:clamp(20px,4vh,40px); padding:1.4rem 0 0; border-top:1px solid var(--dk-hair) }
+footer.foot .fdata p { color:var(--dk-mut); font-size:0.875rem; font-weight:400 }
+html.cur-foot .cur { mix-blend-mode:difference; color:inherit } html.cur-foot .cur-dot { background:currentColor } html.cur-foot .cur-ring { border-color:currentColor }
+
+/* home perf: long below-the-fold sections skip style/layout/paint until they near the viewport (size is remembered once seen) */
+main.home > #biblioteca, main.home > #cidades, main.home > #news, main.home > #diretorio, main.home > #ciencia, main.home > #historia, main.home > #canais { content-visibility:auto; contain-intrinsic-size:auto 1600px }
+
+/* while the Bloom transition plays, page-level CSS loops pause so the compositor only has the canvas to do */
+
+/* sticky list filters: they dock just under the floating header, and slide to the top edge when the header hides on scroll down */
+html { --stk-top:82px } html.hdr-hide { --stk-top:10px }
+@media (max-width:800px) { html { --stk-top:76px } html.hdr-hide { --stk-top:8px } }
+main .filters.filters { position:sticky; top:var(--stk-top); z-index:30; transition:top .45s var(--ease); margin:0 0 1.2rem; padding:.55rem; gap:.5rem; align-items:center; border-radius:26px; background:var(--g-bg); border:1px solid var(--g-br); box-shadow:var(--g-sh); -webkit-backdrop-filter:blur(22px) saturate(1.6); backdrop-filter:blur(22px) saturate(1.6) }
+main .filters.filters input, main .filters.filters select { min-height:44px; border:1px solid var(--g-br); border-radius:99px; background:color-mix(in srgb, var(--g-ink) 6%, transparent); color:var(--g-ink); padding:0 1.1rem; font:inherit; font-size:0.9375rem; min-width:0 }
+main .filters.filters input::placeholder { color:color-mix(in srgb, var(--g-ink) 55%, transparent) }
+main .filters.filters input:focus-visible, main .filters.filters select:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
+main .filters.filters select option { color:#0e0e0c; background:#efeae2 }
+main .filters.filters .chip, main .filters.filters .btn-clear { border-radius:99px }
+@media (max-width:640px) {
+  main .filters.filters { padding:.4rem; gap:.35rem; border-radius:22px }
+  main .filters.filters input, main .filters.filters select { min-height:40px; font-size:0.875rem; padding:0 .85rem }
+  main .filters.filters input { flex:1 1 100% }
+  main .filters.filters select { flex:1 1 calc(50% - .2rem) }
+  main .filters.filters .badge { margin-left:auto }
+}
+
+/* large text steps: the header keeps only the logo mark on phones so the bar never overflows */
+@media (max-width:800px) { html.fs-lg .vh-wm { display:none } html.fs-lg .vh-logo { padding-right:.3rem } }
+main .filters.filters input, main .filters.filters select { box-sizing:border-box; max-width:100% }
+html.fs-lg .vh-tools > .vh-more { display:none }
+
+/* modern palette: warm blush light, plum velvet dark; fine violet pile instead of the grey grain; soft colour bubbles on a fixed static layer */
+:root { --vn-l:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .14 0 0 0 0 .1 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --vn-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .85 0 0 0 0 .8 0 0 0 0 .75 0 0 0 .22 -.07'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --b1:rgba(255,96,64,.46); --b2:rgba(255,75,31,.40); --b3:rgba(34,184,164,.36); --b4:rgba(255,170,50,.40) }
+html.dark { --b1:rgba(255,96,64,.36); --b2:rgba(255,75,31,.52); --b3:rgba(34,184,164,.28); --b4:rgba(255,75,31,.36) }
+body::before { content:''; position:fixed; inset:-10vmax; z-index:-1; pointer-events:none;
+  background:radial-gradient(34vmax 30vmax at 6% 8%, var(--b1), transparent 72%), radial-gradient(38vmax 34vmax at 98% 22%, var(--b2), transparent 72%), radial-gradient(34vmax 30vmax at 80% 88%, var(--b3), transparent 72%), radial-gradient(36vmax 32vmax at 2% 70%, var(--b4), transparent 72%) }
+
+/* UI review: compact floating contribute button on phones (no covering of content), global keyboard focus ring, smaller header wordmark */
+.fab .fab-t { margin-left:.35em }
+@media (max-width:800px) { .fab { width:52px; height:52px; padding:0; display:grid; place-items:center; font-size:26px; line-height:1 } .fab .fab-t { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0 } }
+@media (max-width:480px) { .vh .vh-logo .vh-wm { display:none !important } .vh .vh-logo { flex:0 0 auto; justify-content:center; padding:0 .85rem } }
+:where(a, button, summary, [tabindex]):focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:4px }
+select:focus-visible, input:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
+
+main h2 { text-wrap:balance }
+
+/* external-link cue: inline SVG, no text glyph */
+.ext-ind::after { content:''; display:inline-block; width:.62em; height:.62em; margin-left:.32em; background:currentColor; -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>') center/contain no-repeat; mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>') center/contain no-repeat }
+
+/* /mapa: Contribute button sits inside the reserved strip below the map frame */
+html.mapa-pg .fab { bottom: calc(var(--dock-h) + 10px) }
+html.mapa-pg body { padding-bottom: 0 !important }
+
+/* perf: no live blur during the page transition (the curtain covers the swap) */
+/* perf: on phones the glass chrome uses a near-solid tint instead of a 24px live blur */
+@media (max-width:800px) {
+  .dock, .dk-sub, .sn-fab, .sn-top, .sn-sheet { -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
+  .dock, .dk-sub, .sn-dock, .sn-sheet, .snd { --g-bg:rgba(8,8,8,.94) }
+  main .filters.filters { -webkit-backdrop-filter:none; backdrop-filter:none }
+}
+
+/* admin "Localizar campo" highlight (plugins/focus-field.client.ts) */
+.ff-hit { outline: 3px solid #ff5a1f !important; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(255,90,31,.28) !important; animation: ffp 1.2s ease-in-out 4 }
+@keyframes ffp { 50% { box-shadow: 0 0 0 11px rgba(255,90,31,.08) } }
+@media (prefers-reduced-motion: reduce) { .ff-hit { animation: none } }
+
+/* Cor e textura: papel com grão e lavagens de rosa, laranja e terra no lugar de áreas lisas claras */
+html.light, html:not(.dark) { background:radial-gradient(120% 70% at 12% 0%, rgba(240,150,120,.28), transparent 60%), radial-gradient(90% 60% at 100% 35%, rgba(255,122,69,.16), transparent 62%), radial-gradient(100% 60% at 0% 85%, rgba(86,120,70,.14), transparent 60%), var(--bg) }
+html.dark { background:radial-gradient(110% 60% at 10% 0%, rgba(255,75,31,.2), transparent 60%), radial-gradient(90% 60% at 100% 40%, rgba(255,75,31,.1), transparent 62%), var(--bg) }
+body { background:transparent }
+body::after { content:''; position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.34; mix-blend-mode:multiply; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>") }
+html.dark body::after { mix-blend-mode:screen; opacity:.22; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .75  0 0 0 0 .5  0 0 0 0 .7  0 0 0 .4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>") }
+@media (prefers-reduced-motion: reduce) { body::after { opacity:.2 } }
+/* header always black, readable in light mode */
+html .vh, html.light .vh, html.light .vh.hero:not(.ls-glass), html .vh.ls-glass, html .vh.hero, html .vh.solid { --vh-ink:#fff !important; --vh-bg:rgba(14,11,9,.94) !important; --vh-br:rgba(255,255,255,.18) !important; --vh-sh:0 8px 28px rgba(0,0,0,.35) !important; --acc-t:#ffb199 }
+html.light .vh .vh-nav a[aria-current=page], html.light .vh.hero:not(.ls-glass) .vh-nav a[aria-current=page] { color:#ffb199 !important; background:rgba(255,75,31,.28) !important }
+html.light .vh .vh-lang, html.light .vh.hero:not(.ls-glass) .vh-lang { background:rgba(255,255,255,.12) !important }
+html.light .vh .vh-more { border-color:rgba(255,255,255,.35) !important }
+html.light .vh .vh-more { border-color:rgba(255,255,255,.35) !important }
+.onb-re{all:unset;cursor:pointer;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}.onb-re:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* mid-screen pixel art and odd pattern squares removed; only waterfalls and groves stay on the bottom edge */
+.fs-row, .orn-cloud, .orn-peg.lobo, .orn-peg.serra, .orn-peg.ipe, .pd { display:none !important }
+
+/* Barra de rolagem Vulcan: laranja com listras diagonais, no site inteiro (viewport e áreas com rolagem própria) */
+@supports (-moz-appearance:none) {
+  :root { scrollbar-color:#d1380e transparent; scrollbar-width:thin }
+  * { scrollbar-color:#d1380e transparent; scrollbar-width:thin }
+}
+::-webkit-scrollbar { width:7px; height:7px }
+::-webkit-scrollbar-track { background:transparent }
+::-webkit-scrollbar-thumb { background:repeating-linear-gradient(45deg,#ff4b1f 0 4px,#d1380e 4px 8px); border-radius:6px }
+::-webkit-scrollbar-thumb:hover { background:repeating-linear-gradient(45deg,#ff6a3d 0 4px,#e04415 4px 8px) }
+::-webkit-scrollbar-corner { background:transparent }
+
+/* White mode: solid paper for content and controls. Keep photography and the video artwork intact. */
+html:not(.dark) {
+  --bg:#fff; --surface:#fff; --paper:#f6f2ec;
+  --ink:#171311; --mut:#50453d; --hair:#83756b;
+  --acc-t:#9f2c08; --g-bg:#fff; --g-ink:#171311; --g-br:#6e6056;
+  --g-sh:0 1px 0 #342b25, 0 12px 30px #25180e22;
+  --vn:none; background:#fff;
+}
+html:not(.dark) body::before, html:not(.dark) body::after { content:none }
+html:not(.dark) .o { color:var(--acc-t) }
+html:not(.dark) :is(.glass,.cg-box,.cs-panel,.cm-box,.ec,.onb,.dlg-b,.page-sections-panel,.sn-sheet, dialog) {
+  background:#fff; color:#171311; border:1px solid #6e6056;
+  box-shadow:0 1px 0 #342b25, 0 18px 50px #1e100e40;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+html:not(.dark) :is(.cg-box,.cs-panel,.cm-box,.ec,.onb,.dlg-b,.page-sections-panel,dialog) { --ink:#171311; --mut:#50453d; --acc-t:#9f2c08 }
+html:not(.dark) .onb::before { content:none }
+html:not(.dark) :is(.cg-bg,.cs,.cm-back,.onb-bg,.ec-back,.sn-bd) { -webkit-backdrop-filter:none; backdrop-filter:none }
+html:not(.dark) :is(.vh-bar,.vh-logo,.vh-tools,.vh-mais-panel,.vh-sheet,main .filters.filters) { -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
+html:not(.dark) :is(.vh,.vh.solid,.vh.ls-glass,.vh.hero:not(.ls-glass)) {
+  --vh-ink:#171311 !important; --vh-bg:#fff !important; --vh-br:#6e6056 !important;
+  --vh-sh:0 1px 0 #342b25, 0 8px 22px #25180e22 !important; --acc-t:#9f2c08;
+}
+html:not(.dark) .vh .vh-nav a[aria-current=page] { color:#9f2c08 !important; background:#ffede3 !important }
+html:not(.dark) .vh :is(.vh-lang,.vh-more) { background:#fff !important; border-color:#6e6056 !important }
+html:not(.dark) .vh .vh-v { background:#a53712 }
+html:not(.dark) .vh .vh-cta { background:#a12d08; color:#fff; border-color:#a12d08 }
+html:not(.dark) :is(.dock,.dk-sub,.sn-dock,.sn-sheet,.snd) {
+  --g-bg:#fff; --g-br:#6e6056; --g-ink:#171311; --g-sh:0 1px 0 #342b25, 0 10px 26px #25180e30;
+  --acc-t:#9f2c08; --bg:#fff; --ink:#171311; --mut:#50453d; --hair:#83756b; --surface:#fff;
+}
+html:not(.dark) :is(.dock,.dk-sub,.sn-fab,.sn-top,.snd) { -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
+html:not(.dark) main .filters.filters input, html:not(.dark) main .filters.filters select { background:#fff }
+html:not(.dark) :is(.cg-box,.cs-panel,.cm-box,.ec,.onb,.dlg-b,.page-sections-panel) :focus-visible { outline:2px solid #9f2c08; outline-offset:2px }
+
+/* White mode polish: warmer veil over video sections (no flat grey) and an onboarding that matches the solid paper theme.
+   The sticky nav used to fade to near-black (#0b0909) in every theme — the black band behind the Continuar button. */
+html:not(.dark) .bgv-scrim:not(.sec.dark *, .dam *) { background:linear-gradient(rgba(253,250,245,.92), rgba(253,250,245,.86) 50%, rgba(253,250,245,.94)) }
+html:not(.dark) .onb-bd { background:rgba(28,18,12,.42) }
+html:not(.dark) .onb-nav { background:linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.97) 45%); -webkit-backdrop-filter:none; backdrop-filter:none }
+html:not(.dark) :is(.onb-k,.onb-link) { color:var(--acc-t) }
+html:not(.dark) :is(.onb-b:not(.ghost),.onb-chip[aria-pressed=true],.onb-bar b) { background:var(--acc-t); border-color:var(--acc-t) }
+html:not(.dark) .onb-chip[aria-pressed=true]:hover { border-color:var(--acc-t) }
+html:not(.dark) .onb-chip { border-color:rgba(23,19,17,.42) }
+html:not(.dark) .onb-chip:hover { border-color:rgba(23,19,17,.72) }
+html:not(.dark) .onb-b.ghost { border-color:rgba(23,19,17,.5) }
+
+/* Muted search labels still need readable contrast on solid white. */
+html:not(.dark) .cs-panel :is(.cs-g,.cs-s,.cs-empty,.cs-foot),
+html:not(.dark) .cs-panel .cs-input::placeholder { color:var(--mut); opacity:1 }
+
+/* Larger type still fits the paired onboarding controls on narrow phones. */
+@media (max-width:420px) {
+  .onb-nav .onb-b { padding-inline:clamp(.35rem,2.3vw,.8rem); text-align:center; justify-content:center; min-width:0; letter-spacing:.05em }
+  .onb .onb-nav { gap:.35rem }
+  .onb-s { min-width:0 }
+  .onb-h { overflow-wrap:anywhere }
+}
+
+/* The installation instructions must not compete with the page underneath. */
+html:not(.dark) .vh.open .vh-sheet { background:var(--surface) }

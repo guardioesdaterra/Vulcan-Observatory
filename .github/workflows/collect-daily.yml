@@ -1,0 +1,24 @@
+name: Collect data (daily)
+on:
+  schedule: [{ cron: '17 7 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Collect public sources
+        run: node scripts/collect.mjs
+      - name: Terras raras counts per municipality (spatial join on the fresh ANM polygons)
+        run: |
+          pip install shapely pyproj
+          python3 scripts/terras-raras-municipios.py || echo "terras-raras-municipios failed, keeping previous file"
+      - name: Commit data when it changed
+        run: |
+          git config user.name guardioesdaterra
+          git config user.email guardioesdaterra@users.noreply.github.com
+          git add public/data
+          git diff --cached --quiet || (git commit -m "data: daily collection" && git push)

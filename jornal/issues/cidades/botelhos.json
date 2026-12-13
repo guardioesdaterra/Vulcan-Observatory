@@ -1,0 +1,56 @@
+{
+ "city": "botelhos",
+ "city_name": "Botelhos",
+ "issues": [
+  {
+   "id": "botelhos-monthly-2026-12-08",
+   "kind": "monthly",
+   "number": 1,
+   "city": "botelhos",
+   "city_name": "Botelhos",
+   "label": "1 a 8 de dezembro de 2026 (até hoje)",
+   "start": "2026-12-01",
+   "end": "2026-12-08",
+   "complete": false,
+   "data_as_of": "2026-12-09",
+   "pages": 4,
+   "headline": {
+    "noticias": 0,
+    "noticias_periodo": 0,
+    "camara": 0,
+    "cultura": 3
+   },
+   "file": "jornal-vulcao-botelhos-monthly-2026-12-08.pdf",
+   "bytes": 705656,
+   "html": "jornal-vulcao-botelhos-monthly-2026-12-08.html",
+   "data_json": "jornal-vulcao-botelhos-monthly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-botelhos-monthly-2026-12-08.csv",
+   "generated_at": "2026-12-09T13:25:17.627Z"
+  },
+  {
+   "id": "botelhos-weekly-2026-12-08",
+   "kind": "weekly",
+   "number": 1,
+   "city": "botelhos",
+   "city_name": "Botelhos",
+   "label": "2 de dezembro a 8 de dezembro de 2026 (semana)",
+   "start": "2026-12-02",
+   "end": "2026-12-08",
+   "complete": true,
+   "data_as_of": "2026-12-09",
+   "pages": 4,
+   "headline": {
+    "noticias": 0,
+    "noticias_periodo": 0,
+    "camara": 0,
+    "cultura": 3
+   },
+   "file": "jornal-vulcao-botelhos-weekly-2026-12-08.pdf",
+   "bytes": 704345,
+   "html": "jornal-vulcao-botelhos-weekly-2026-12-08.html",
+   "data_json": "jornal-vulcao-botelhos-weekly-2026-12-08.json",
+   "data_csv": "jornal-vulcao-botelhos-weekly-2026-12-08.csv",
+   "generated_at": "2026-12-09T13:25:16.722Z"
+  }
+ ]
+}

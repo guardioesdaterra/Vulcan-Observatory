@@ -1,0 +1,26 @@
+name: Collect headlines (every 6 hours)
+on:
+  schedule: [{ cron: '23 */6 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: collect-news, cancel-in-progress: false }
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Filter tests
+        run: node --test scripts/news-filter.test.mjs
+      - name: Collect and filter headlines
+        run: node scripts/collect-news.mjs
+      - name: Commit when changed (rebase first, other workflows push here too)
+        run: |
+          git config user.name guardioesdaterra
+          git config user.email guardioesdaterra@users.noreply.github.com
+          git add public/data
+          git diff --cached --quiet && exit 0
+          git commit -m "data: headlines (filtered by city and topic)"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
+          exit 1

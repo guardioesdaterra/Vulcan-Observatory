@@ -1,0 +1,6 @@
+{
+  "affects": ["processos", "area_ha", "terras_raras", "poligonos"],
+  "series": [
+    { "date": "2026-12-06", "discontinuity": true, "text": "o site passou a consumir o registro completo da ANM (SIGMINE), por isso o salto de 238 para 2.047 não é variação real" }
+  ]
+}

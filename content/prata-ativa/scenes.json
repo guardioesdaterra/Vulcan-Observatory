@@ -1,0 +1,93 @@
+{
+  "video": "https://www.youtube.com/watch?v=4u-1omWU3iI",
+  "title": "PRATA ATIVA - Agua e Radioatividade no Planalto Alcalino (Documentario | 2024)",
+  "channel": "Bhumisparsha School",
+  "durationSeconds": 3600,
+  "transcriptSource": "youtube-asr-pt",
+  "scenes": [
+    {
+      "id": "agua-conta-historia",
+      "title": "A agua conta a historia",
+      "start": 5,
+      "end": 100,
+      "section": "hero"
+    },
+    {
+      "id": "ciclo-e-territorio",
+      "title": "O ciclo e o territorio",
+      "start": 100,
+      "end": 287,
+      "section": "territorio"
+    },
+    {
+      "id": "ocupacao-e-cultura",
+      "title": "Ocupacao e cultura",
+      "start": 287,
+      "end": 420,
+      "section": "sete-cidades"
+    },
+    {
+      "id": "uranio-no-planalto",
+      "title": "Uranio no planalto",
+      "start": 420,
+      "end": 660,
+      "section": "camadas-geologia"
+    },
+    {
+      "id": "caldas-e-a-inb",
+      "title": "Caldas e a INB",
+      "start": 660,
+      "end": 950,
+      "section": "alerta-inb"
+    },
+    {
+      "id": "monitorar-para-sempre",
+      "title": "Monitorar para sempre",
+      "start": 950,
+      "end": 1230,
+      "section": "vigilancia"
+    },
+    {
+      "id": "vozes-da-comunidade",
+      "title": "Vozes da comunidade",
+      "start": 1230,
+      "end": 1680,
+      "section": "comunidade"
+    },
+    {
+      "id": "pesquisa-nos-bairros",
+      "title": "Pesquisa nos bairros",
+      "start": 1680,
+      "end": 1980,
+      "section": "pesquisa"
+    },
+    {
+      "id": "fonte-vilela-e-propostas",
+      "title": "Fonte Vilela e propostas",
+      "start": 1980,
+      "end": 2266,
+      "section": "solucoes"
+    },
+    {
+      "id": "mesa-redonda",
+      "title": "Mesa-redonda",
+      "start": 2266,
+      "end": 2829,
+      "section": "entrevistas"
+    },
+    {
+      "id": "historia-das-fontes",
+      "title": "Historia das fontes",
+      "start": 2829,
+      "end": 3290,
+      "section": "historia"
+    },
+    {
+      "id": "cuidado-e-acao",
+      "title": "Cuidado e acao",
+      "start": 3290,
+      "end": 3590,
+      "section": "acao"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: Jornal snapshot (diário)
+# Roda depois da coleta diária (07:17 UTC). Grava retrato + diff em jornal/ e copia para o R2.
+on:
+  schedule: [{ cron: '47 8 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: jornal-data, cancel-in-progress: false }
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Retroativo (só preenche dias que faltam, a partir do git)
+        run: node scripts/jornal/backfill.mjs
+      - name: Snapshot e diff de hoje
+        run: node scripts/jornal/snapshot.mjs
+      - name: Commit
+        run: |
+          git config user.name guardioesdaterra
+          git config user.email guardioesdaterra@users.noreply.github.com
+          git add jornal
+          git diff --cached --quiet || (git commit -m "jornal: snapshot e diff diário" && git pull --rebase && git push)
+      - name: Cópia no R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: aws s3 sync jornal/ "s3://${{ secrets.R2_BUCKET }}/jornal/vulcan/data/" --exclude "out/*" --endpoint-url "https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com"
