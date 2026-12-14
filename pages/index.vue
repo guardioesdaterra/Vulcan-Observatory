@@ -233,10 +233,10 @@
       <p class="dir-stats"><LiveStat :value="stChannels" :label="t(`canais oficiais`)" :stale="liveStale" /></p>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" type="button" :class="{ on: ctipo === k2 }" :aria-pressed="ctipo === k2" @click="ctipo = k2; canaisExpanded = false">{{ t(CHIP[k2] || 'todos') }}</button></div>
       <p class="mono canais-count" role="status">{{ locale === 'en' ? `Showing ${canaisVisible.length} of ${canaisShown.length} ${ctipo ? 'matching channels' : 'channels'}` : `Exibindo ${canaisVisible.length} de ${canaisShown.length} ${ctipo ? 'canais no filtro' : 'canais'}` }}</p>
-      <ul id="canais-list" class="dir-list" @focusin="clearCanaisFocus">
+      <ul id="canais-list" class="dir-list">
         <li v-for="c in canaisVisible" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(CHIP[c.tipo] || c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial' : 'Site oficial (confirmar)') }}</span></a></li>
       </ul>
-      <button v-if="canaisShown.length > canaisInitial" type="button" class="btn line canais-more" aria-controls="canais-list" :aria-expanded="canaisExpanded" @focus="clearCanaisFocus" @click="canaisExpanded = !canaisExpanded">
+      <button v-if="canaisShown.length > canaisInitial" type="button" class="btn line canais-more" aria-controls="canais-list" :aria-expanded="canaisExpanded" @click="canaisExpanded = !canaisExpanded">
         {{ canaisExpanded ? t('Ver menos') : `${t('Ver todos')} (${canaisShown.length})` }}
       </button>
       <p class="mono dir-c">{{ t('Só canais institucionais públicos, sem telefones pessoais. Verificado em') }} {{ canais?.checked_at }}. {{ t('Números só quando publicados na página oficial.') }}</p>
@@ -275,17 +275,6 @@ const canaisExpanded = ref(false)
 const ctipo = ref('')
 const canaisShown = computed(() => (canais.items ?? []).filter((c) => !ctipo.value || c.tipo === ctipo.value))
 const canaisVisible = computed(() => canaisExpanded.value ? canaisShown.value : canaisShown.value.slice(0, canaisInitial))
-function clearCanaisFocus(event: FocusEvent) {
-  const target = event.target
-  if (!(target instanceof HTMLElement)) return
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (document.activeElement !== target) return
-    const rect = target.getBoundingClientRect()
-    if (rect.top < 70 || rect.bottom > window.innerHeight - 150) {
-      window.scrollBy({ top: rect.top - Math.max(70, (window.innerHeight - rect.height) / 2 - 20), behavior: 'instant' })
-    }
-  }))
-}
 const q = ref(''); const kind = ref(''); const limit = ref(8)
 watch([q, kind], () => (limit.value = 8))
 const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
@@ -528,6 +517,9 @@ html.dark .man-l.c1 { background:#c4300f; color:#fff1e8 } html.dark .man-l.c1 em
 .canais-count { margin:0 0 .75rem; color:var(--ink) }
 .canais-more { margin-top:1rem; color:var(--ink); border-color:currentColor }
 .canais .dir-list a:focus-visible, .canais-more:focus-visible { outline:2px solid var(--acc); outline-offset:3px }
+@media (max-width:800px) {
+  .canais .dir-list a, .canais-more { scroll-margin-block: 72px min(150px, 30dvh) }
+}
 .dir-bar { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0 }
 .dir-q { flex:1 1 16rem; background:transparent; border:1px solid var(--ink); color:var(--ink); padding:.8rem 1.2rem; font:inherit; border-radius:99px; outline:none } .dir-q:focus-visible { border-color:var(--acc) }
 .dir-list { list-style:none; padding:0; margin:0; border-top:1px solid var(--ink) } .dir-list a:not(.cb) { display:grid; grid-template-columns:12rem 1fr 14rem; gap:1rem; padding:.9rem 0; border-bottom:1px solid var(--hair); color:inherit; text-decoration:none; align-items:baseline; transition:padding .4s var(--ease), color .3s } .dir-list a:not(.cb):hover { padding-left:1rem; color:var(--acc) }
