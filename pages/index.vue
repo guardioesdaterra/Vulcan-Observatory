@@ -231,10 +231,13 @@
       <h2 class="display big">{{ t(`Canais de`) }}<br /><i class="o">{{ t(`denúncia e acesso`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
       <p class="dir-stats"><LiveStat :value="stChannels" :label="t(`canais oficiais`)" :stale="liveStale" /></p>
-      <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
-      <Defer><LazyVoGlassList hydrate-on-visible variant="panel" tag="ul" class="dir-list" :n="6" :step="12" lazy :key="ctipo">
-        <li v-for="c in canaisShown" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial' : 'Site oficial (confirmar)') }}</span></a></li>
-      </LazyVoGlassList></Defer>
+      <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" type="button" :class="{ on: ctipo === k2 }" :aria-pressed="ctipo === k2" @click="ctipo = k2; canaisExpanded = false">{{ t(CHIP[k2] || 'todos') }}</button></div>
+      <ul id="canais-list" class="dir-list">
+        <li v-for="c in canaisVisible" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(CHIP[c.tipo] || c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial' : 'Site oficial (confirmar)') }}</span></a></li>
+      </ul>
+      <button v-if="canaisShown.length > canaisInitial" type="button" class="btn line canais-more" aria-controls="canais-list" :aria-expanded="canaisExpanded" @click="canaisExpanded = !canaisExpanded">
+        {{ canaisExpanded ? t('Ver menos') : `${t('Ver todos')} (${canaisShown.length})` }}
+      </button>
       <p class="mono dir-c">{{ t('Só canais institucionais públicos, sem telefones pessoais. Verificado em') }} {{ canais?.checked_at }}. {{ t('Números só quando publicados na página oficial.') }}</p>
       <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
     </section>
@@ -242,6 +245,7 @@
 </template>
 
 <script setup lang="ts">
+import canaisDirectory from '~/public/data/canais.json'
 import type { HeroSlide } from '~/components/HeroSlider.vue'
 import { applyHero } from '~/content/hero-defaults'
 import { postTitle, postExcerpt } from '~/composables/usePosts'
@@ -264,9 +268,12 @@ const { places: apiPlaces, loaded: placesLoaded } = usePlaces()
 const agents = computed<any[]>(() => placesLoaded.value
   ? apiPlaces.value.filter((p) => p.kind === 'agente_cultural' && p.scope === 'plateau' && p.lat != null && p.lon != null).map((p) => [p.lon, p.lat, p.name, p.sources?.some((s) => s.system === 'floresta_ativista') ? 'f' : 'm', p.url || '', p.tags?.subtype || 'cultural_center'])
   : (agentsData.value ?? []))
-const { data: canais } = await useFetch<any>(`${base0}data/canais.json`, { server: false, default: () => ({ items: [] }) })
+const canais = canaisDirectory
+const canaisInitial = 6
+const canaisExpanded = ref(false)
 const ctipo = ref('')
-const canaisShown = computed(() => (canais.value?.items ?? []).filter((c: any) => !ctipo.value || c.tipo === ctipo.value))
+const canaisShown = computed(() => (canais.items ?? []).filter((c) => !ctipo.value || c.tipo === ctipo.value))
+const canaisVisible = computed(() => canaisExpanded.value ? canaisShown.value : canaisShown.value.slice(0, canaisInitial))
 const q = ref(''); const kind = ref(''); const limit = ref(8)
 watch([q, kind], () => (limit.value = 8))
 const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
@@ -326,7 +333,7 @@ const LIB = computed(() => [
   { l: 'Nascentes', to: '/explorar?tipo=nascente#dir', c: String(ents('nascente').length) },
   { l: 'Manchetes', to: '#agora', c: String(ents('noticia').length) },
   { l: 'Posts', to: '/posts', c: String(posts.value.length || '') },
-  { l: 'Canais oficiais', to: '#canais', c: String(canais.value?.items?.length ?? '') },
+  { l: 'Canais oficiais', to: '#canais', c: String(canais.items?.length ?? '') },
 ])
 const hue = (s: string) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
 const initials = (s: string) => s.replace(/[^\p{L}\s]/gu, '').split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || s[0]
@@ -374,7 +381,7 @@ const egNow = computed<any>(() => liveEg.value || eg.value)
 const stAgents = computed(() => Number(egNow.value?.agents || agents.value.length || 0))
 const stClaims = computed(() => Number(egNow.value?.claims || 0))
 const stProt = computed(() => Number(egNow.value?.protected_areas || 0))
-const stChannels = computed(() => Number(canais.value?.items?.length || 0))
+const stChannels = computed(() => Number(canais.items?.length || 0))
 useGsapScope(root, ({ gsap, SplitText, mm }) => {
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.utils.toArray<HTMLElement>('.man-b').forEach((b) => {
@@ -506,6 +513,8 @@ html.dark .man-l.c1 { background:#c4300f; color:#fff1e8 } html.dark .man-l.c1 em
 .n-list { list-style:none; padding:0; margin:2rem 0 0; border-top:1px solid var(--ink) } .n-item a:not(.cb) { display:grid; grid-template-columns:7rem 1fr 12rem; gap:1rem; align-items:baseline; padding:1.1rem 0; border-bottom:1px solid var(--hair); color:inherit; text-decoration:none; transition:padding .4s var(--ease), color .3s } .n-item a:not(.cb):hover { padding-left:1rem; color:var(--acc) } .n-t { font-size:clamp(1.4rem,2.6vw,2.3rem); line-height:1.05 }
 .n-item { display:flex; align-items:center; gap:1rem; border-bottom:1px solid var(--hair) } .n-item a:not(.cb) { flex:1; border-bottom:0 !important }
 @media (max-width:800px) { .n-item a:not(.cb) { grid-template-columns:1fr } .n-item { flex-direction:column; align-items:stretch; gap:.2rem; padding-bottom:.9rem } .n-item .cb { align-self:flex-start } }
+.canais-more { margin-top:1rem; color:var(--ink); border-color:currentColor }
+.canais .dir-list a:focus-visible, .canais-more:focus-visible { outline:2px solid var(--acc); outline-offset:3px }
 .dir-bar { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.5rem 0 }
 .dir-q { flex:1 1 16rem; background:transparent; border:1px solid var(--ink); color:var(--ink); padding:.8rem 1.2rem; font:inherit; border-radius:99px; outline:none } .dir-q:focus-visible { border-color:var(--acc) }
 .dir-list { list-style:none; padding:0; margin:0; border-top:1px solid var(--ink) } .dir-list a:not(.cb) { display:grid; grid-template-columns:12rem 1fr 14rem; gap:1rem; padding:.9rem 0; border-bottom:1px solid var(--hair); color:inherit; text-decoration:none; align-items:baseline; transition:padding .4s var(--ease), color .3s } .dir-list a:not(.cb):hover { padding-left:1rem; color:var(--acc) }

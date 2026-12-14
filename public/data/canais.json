@@ -1,12 +1,12 @@
 {
- "checked_at": "2026-12-07",
+ "checked_at": "2026-12-14",
  "note": "Canais institucionais públicos. Números só quando publicados na página oficial. status ok: o link respondeu na checagem mais recente (checked_at).",
  "items": [
   {
    "tipo": "ambiental",
    "nome": "CETESB, ouvidoria",
    "quem": "Denúncias ambientais no estado de São Paulo (Águas da Prata, São João da Boa Vista)",
-   "url": "https://cetesb.sp.gov.br/ouvidoria/",
+   "url": "https://www.cetesb.sp.gov.br/cetesb/fale_conosco/ouvidoria",
    "status": "ok",
    "ambito": ""
   },
@@ -38,8 +38,8 @@
    "tipo": "comunitario",
    "nome": "Ministério Público de São Paulo",
    "quem": "Mesmo papel nas cidades paulistas",
-   "url": "https://www.mpsp.mp.br/",
-   "status": "blocked",
+   "url": "https://sis.mpsp.mp.br/atendimentocidadao/Ouvidoria/Manifestacao",
+   "status": "ok",
    "ambito": ""
   },
   {
@@ -54,7 +54,7 @@
    "tipo": "prefeitura",
    "nome": "Prefeitura de Poços de Caldas",
    "quem": "Executivo municipal",
-   "url": "https://www.pocosdecaldas.mg.gov.br/",
+   "url": "https://servicos.pocosdecaldas.mg.gov.br/ouvidoria",
    "status": "ok",
    "ambito": ""
   },
@@ -70,8 +70,8 @@
    "tipo": "prefeitura",
    "nome": "Prefeitura de Caldas",
    "quem": "Executivo municipal",
-   "url": "https://www.caldas.mg.gov.br/",
-   "status": "blocked",
+   "url": "https://caldas.mg.gov.br/ouvidoria/",
+   "status": "ok",
    "ambito": ""
   },
   {
@@ -86,8 +86,8 @@
    "tipo": "prefeitura",
    "nome": "Prefeitura de São João da Boa Vista",
    "quem": "Executivo municipal (SP)",
-   "url": "https://www.saojoao.sp.gov.br/",
-   "status": "blocked",
+   "url": "https://www.saojoao.sp.gov.br/cidadao/ouvidoria",
+   "status": "ok",
    "ambito": ""
   },
   {
@@ -133,7 +133,7 @@
    "tipo": "criminal",
    "nome": "Disque Denúncia Unificado (DDU) MG",
    "quem": "Denúncia anônima às forças de segurança de Minas Gerais.",
-   "url": "https://www.denuncia181.mg.gov.br/inicio",
+   "url": "https://www.mg.gov.br/servico/denunciar-um-crime-anonimamente-no-181",
    "tel": "181",
    "ambito": "MG",
    "http": "200",
@@ -207,7 +207,7 @@
    "tipo": "criminal",
    "nome": "Delegacia Digital SP",
    "quem": "Boletim de ocorrência online, Polícia Civil de São Paulo.",
-   "url": "http://delegaciadigital.policia-civil.sp.gov.br/",
+   "url": "https://delegaciadigital.policia-civil.sp.gov.br/",
    "ambito": "SP",
    "http": "200",
    "status": "ok"
@@ -343,7 +343,7 @@
    "tipo": "camara",
    "nome": "Câmara de Águas da Prata",
    "quem": "Fale conosco.",
-   "url": "http://www.cmaguasdaprata.sp.gov.br/fale-conosco",
+   "url": "https://www.cmaguasdaprata.sp.gov.br/fale-conosco",
    "ambito": "Águas da Prata",
    "http": "200",
    "status": "ok"
@@ -352,7 +352,7 @@
    "tipo": "camara",
    "nome": "Câmara de Santa Rita de Caldas",
    "quem": "Contato.",
-   "url": "https://santaritadecaldas.mg.gov.br/contato/",
+   "url": "https://santaritadecaldas.mg.gov.br/ouvidoria/",
    "ambito": "Santa Rita de Caldas",
    "http": "200",
    "status": "ok"
