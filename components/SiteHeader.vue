@@ -38,7 +38,7 @@
           <button type="button" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
         </div>
         <FontScale class="vh-fs" />
-        <button type="button" class="vh-ic vh-search" :aria-label="t('Buscar')" :title="t('Buscar') + ' (Ctrl K)'" @click="requestOpen">
+        <button type="button" class="vh-ic vh-search" :aria-label="t('Buscar')" :title="t('Buscar') + ' (Ctrl K)'" @click="requestOpen()">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
         </button>
         <button type="button" class="vh-ic" :aria-label="isDark ? t('Tema claro') : t('Tema escuro')" :title="isDark ? t('Tema claro') : t('Tema escuro')" @click="choice = isDark ? 'light' : 'dark'">

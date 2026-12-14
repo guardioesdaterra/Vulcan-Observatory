@@ -9,18 +9,25 @@
 
     <form class="hn-search" role="search" @submit.prevent="submitSearch">
       <label class="mono hn-k" for="hn-q">{{ t('Buscar no Observatório') }}</label>
-      <p id="hn-search-hint" class="hn-search-hint mut">{{ t('Tema, nascente, post…') }}</p>
+      <p id="hn-search-hint" class="hn-search-hint mut">{{ t('Tema, nascente, perfil, Jornal ou post…') }}</p>
       <div class="hn-srow">
-        <input id="hn-q" v-model="q" class="hn-q" type="search" autocomplete="off" aria-describedby="hn-search-hint" />
+        <input id="hn-q" v-model="q" class="hn-q" type="search" autocomplete="off" maxlength="120" aria-describedby="hn-search-hint" />
         <button class="btn hn-sgo" type="submit">{{ t('Buscar') }}</button>
       </div>
-      <p class="mono mut hn-empty" role="status">{{ q.trim().length >= 2 ? resultCount : '' }}</p>
+      <p v-if="active" class="mono mut hn-empty" role="status">{{ pending ? t('Carregando resultados…') : resultCount }}{{ partial ? ` · ${t('Algumas fontes não carregaram.')}` : '' }}</p>
       <ul v-if="results.length" class="hn-results" :aria-label="t('Resultados')">
-        <li v-for="r in results" :key="r.g + r.label + JSON.stringify(r.to)">
-          <NuxtLink :to="r.to" :external="typeof r.to === 'string' && /^https?:/.test(r.to)" class="gl gl-panel"><span class="mono">{{ r.g }}</span><b>{{ r.label }}</b><span v-if="r.sub" class="mono mut">{{ r.sub }}</span></NuxtLink>
+        <li v-for="r in results" :key="r.kind + r.label + JSON.stringify(r.to)">
+          <NuxtLink :to="r.to" :external="r.external || (typeof r.to === 'string' && /^https?:/.test(r.to))" class="gl gl-panel">
+            <span class="mono">{{ group(r.kind) }}</span><b>{{ r.label }}</b>
+            <ObservatorySearchQuote v-if="r.quote" :quote="r.quote" />
+            <span v-if="r.sub" class="mono mut">{{ r.sub }}</span>
+          </NuxtLink>
         </li>
       </ul>
-      <p v-else-if="q.trim()" class="mono mut hn-empty">{{ t('Ainda não achei nos dados carregados; a busca completa continua no topo do site.') }}</p>
+      <div v-if="active" class="hn-search-actions">
+        <button v-if="ranked.length > limit" class="btn line hn-more" type="button" @click="limit += 12">{{ t('Mostrar mais resultados') }}</button>
+        <button class="btn line hn-more" type="button" @click="requestOpen(q)">{{ t('Buscar no site inteiro') }}</button>
+      </div>
     </form>
 
     <div class="hn-grid">
@@ -67,69 +74,59 @@
 </template>
 
 <script setup lang="ts">
-import { postTitle, postExcerpt, postAlt } from '~/composables/usePosts'
+import { postTitle, postExcerpt, postAlt, type Post } from '~/composables/usePosts'
+import { matchLabel, normalizeSearch, rankSearch, type SearchQuote } from '~/utils/observatorySearch.mjs'
 import { TYPE_LABEL } from '~/composables/useEntities'
-import { useCommandSearch } from '~/composables/useCommandSearch'
 type NewsEntity = { id?: string; title?: string; url?: string; city?: string; published_at?: string; source?: { name?: string; collected_at?: string } }
 type AnyEntity = Record<string, any>
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const props = defineProps<{
   news: NewsEntity[]
-  posts: any[]
+  posts: Post[]
   entities: AnyEntity[]
   damLevels: string
   damUntil: string
 }>()
 const news = computed(() => props.news.slice(0, 3))
 const p0 = computed(() => props.posts[0])
-const { requestOpen } = useCommandSearch()
 const q = ref('')
-const resultCount = computed(() => `${results.value.length} ${results.value.length === 1 ? t('resultado') : t('resultados')}`)
-type HomeResult = { g: string; label: string; sub?: string; to: string | Record<string, any>; kw: string }
-const norm = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-const score = (it: { label: string; kw: string }, nq: string) => {
-  const l = norm(it.label)
-  if (l.startsWith(nq)) return 4
-  if (l.split(/\s+/).some((w) => w.startsWith(nq))) return 3
-  if (l.includes(nq)) return 2
-  if (norm(it.kw).includes(nq)) return 1
-  return 0
-}
+const { requestOpen } = useCommandSearch()
+const nq = computed(() => normalizeSearch(q.value))
+const active = computed(() => nq.value.length >= 2)
+const limit = ref(8)
+watch(q, () => { limit.value = 8 })
+const { matches, pending, partial, load } = useObservatorySearch(q, toRef(props, 'posts'))
+const resultCount = computed(() => `${ranked.value.length} ${ranked.value.length === 1 ? t('resultado') : t('resultados')}`)
+type Kind = 'page' | 'place' | 'news' | 'profile' | 'post' | 'jornal'
+type HomeResult = { kind: Kind; label: string; sub?: string; to: string; external?: boolean; quote?: SearchQuote; score: number; order?: number }
+const group = (kind: Kind) => t({ page: 'Páginas', place: 'Lugares', news: 'Manchetes', profile: 'Perfis', post: 'Posts', jornal: 'Jornal' }[kind])
 const libraryPath = '/biblioteca/'
 const prataPath = `${libraryPath}documentarios/prata-ativa/`
-const postLink = (p: any) => ({ path: '/post', query: { id: p.slug } })
-const pool = computed<HomeResult[]>(() => {
-  const P = t('Páginas'), Gp = 'Posts', Gn = t('Manchetes'), Gg = t('Lugares')
-  const rows: HomeResult[] = [
-    { g: P, label: t('Biblioteca do Vulcão'), to: libraryPath, kw: 'biblioteca library acervo catalog catálogo documentary documentário pesquisa research' },
-    { g: P, label: 'Prata Ativa', sub: t('Ficha do documentário'), to: prataPath, kw: 'prata ativa documentary documentário film filme' },
-    { g: P, label: t('Mapa'), sub: t('processos e camadas'), to: '/mapa', kw: 'map mapa territorio' },
-    { g: P, label: t('Explorar'), sub: t('dados'), to: '/explorar', kw: 'explore explorar dados data' },
-    { g: P, label: 'Posts', to: '/posts', kw: 'posts noticias artigos reels videos' },
-    { g: P, label: t('Fontes'), to: '/fontes', kw: 'fontes sources dados abertos' },
-    { g: P, label: t('Jornal'), to: '/jornal', kw: 'jornal journal edicao' },
-    { g: P, label: t('Boletim'), sub: t('por cidade'), to: '/boletim', kw: 'boletim newsletter email cidade' },
+const pool = computed(() => {
+  const rows: (Omit<HomeResult, 'score'> & { kw: string })[] = [
+    { kind: 'page', label: t('Biblioteca do Vulcão'), to: libraryPath, kw: 'biblioteca library acervo catalog catálogo documentary documentário pesquisa research' },
+    { kind: 'page', label: 'Prata Ativa', sub: t('Ficha do documentário'), to: prataPath, kw: 'prata ativa documentary documentário film filme' },
+    { kind: 'page', label: t('Mapa'), sub: t('processos e camadas'), to: '/mapa', kw: 'map mapa territorio' },
+    { kind: 'page', label: t('Explorar'), sub: t('dados'), to: '/explorar', kw: 'explore explorar dados data' },
+    { kind: 'page', label: t('Pessoas'), to: '/pessoas', kw: 'perfis pessoas directory profiles' },
+    { kind: 'page', label: 'Posts', to: '/posts', kw: 'posts noticias artigos reels videos' },
+    { kind: 'page', label: t('Fontes'), to: '/fontes', kw: 'fontes sources dados abertos' },
+    { kind: 'page', label: t('Jornal'), to: '/jornal', kw: 'jornal journal edicao' },
+    { kind: 'page', label: t('Boletim'), sub: t('por cidade'), to: '/boletim', kw: 'boletim newsletter email cidade' },
   ]
-  for (const p of props.posts.slice(0, 25)) rows.push({ g: Gp, label: postTitle(p, en.value), sub: t('Post'), to: postLink(p), kw: `${postExcerpt(p, en.value)} ${(p.tags || []).join(' ')}` })
-  for (const n of props.news.slice(0, 12)) if (n.title && /^https?:\/\//.test(n.url || '')) rows.push({ g: Gn, label: n.title || '', sub: n.city, to: n.url || '#', kw: `${n.city || ''} ${n.source?.name || ''}` })
-  for (const e of props.entities.filter((x: AnyEntity) => ['nascente', 'espaco_cultural', 'ponto_turistico'].includes(x.type) && x.name && /^(https?:\/\/|\/(?!\/))/.test(x.url || '')).slice(0, 150)) rows.push({ g: Gg, label: e.name || '', sub: `${t(TYPE_LABEL[e.type] || e.type)} · ${e.city}`, to: e.url || '#', kw: `${e.type} ${e.city} ${Object.values(e.tags || {}).join(' ')}` })
+  for (const n of props.news.slice(0, 12)) if (n.title && n.url && /^https?:\/\//.test(n.url)) rows.push({ kind: 'news', label: n.title, sub: n.city, to: n.url, kw: `${n.city || ''} ${n.source?.name || ''}` })
+  for (const e of props.entities.filter((x: AnyEntity) => ['nascente', 'espaco_cultural', 'ponto_turistico'].includes(x.type) && x.name && /^(https?:\/\/|\/(?!\/))/.test(x.url || '')).slice(0, 150)) rows.push({ kind: 'place', label: e.name, sub: `${t(TYPE_LABEL[e.type] || e.type)} · ${e.city}`, to: e.url, kw: `${e.type} ${e.city} ${Object.values(e.tags || {}).join(' ')}` })
   return rows
 })
-const results = computed(() => {
-  const nq = norm(q.value.trim())
-  if (nq.length < 2) return []
-  const caps: Record<string, number> = { [t('Cidades')]: 4, [t('Lugares')]: 4, Posts: 3, [t('Manchetes')]: 3 }
-  const seen: Record<string, number> = {}
-  return pool.value.map((i) => ({ i, s: score(i, nq) })).filter((x) => x.s).sort((a, b) => b.s - a.s || a.i.label.localeCompare(b.i.label)).filter(({ i }) => { const c = caps[i.g]; if (!c) return true; seen[i.g] = (seen[i.g] || 0) + 1; return seen[i.g] <= c }).slice(0, 8).map(({ i }) => i)
-})
-function submitSearch() {
-  if (results.value[0]) { const to = results.value[0].to; navigateTo(to, { external: typeof to === 'string' && /^https?:/.test(to) }) }
-  else { q.value = ''; requestOpen() }
-}
+const ranked = computed(() => active.value ? rankSearch<HomeResult>([
+  ...pool.value.map((r) => ({ ...r, score: matchLabel(r.label, nq.value, r.kw) })), ...matches.value,
+], {}) : [])
+const results = computed(() => ranked.value.slice(0, limit.value))
+function submitSearch() { load() }
 const newsDate = (n: NewsEntity) => n.published_at?.slice(5, 10).split('-').reverse().join('/') || n.source?.collected_at || ''
 const cover = usePostCover()
-const postMedia = (p: any) => cover(p.poster || p.cover)
+const postMedia = (p: Post) => cover(p.poster || p.cover)
 </script>
 
 <style scoped>
@@ -176,7 +173,8 @@ const postMedia = (p: any) => cover(p.poster || p.cover)
 .hn-results a { display:grid; gap:.15rem; padding:.7rem .9rem; border:1px solid var(--hair); border-radius:12px; color:inherit; text-decoration:none }
 .hn-results a:hover { border-color:var(--acc) }
 .hn-results .mono { font-size:.75rem; color:var(--mut) }
-.hn-empty { margin-top:.8rem }
+.hn-empty, .hn-more { margin-top:.8rem }
+.hn-search-actions { display:flex; flex-wrap:wrap; gap:0 .65rem }
 .hn-lanes { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(.8rem,2vw,1.4rem); margin-top:clamp(1rem,2.5vw,2rem) }
 .hn-lane { display:grid; gap:.6rem; align-content:start; min-height:100%; padding:clamp(1rem,2.4vw,1.6rem); border:1px solid var(--hair); border-radius:var(--r); color:inherit; text-decoration:none; transition:border-color .25s, transform .25s }
 .hn-lane:hover { border-color:var(--acc); transform:translateY(-2px) }

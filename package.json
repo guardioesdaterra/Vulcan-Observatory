@@ -5,11 +5,11 @@
   "type": "module",
   "packageManager": "pnpm@10.9.0",
   "scripts": {
-    "dev": "nuxt dev",
-    "generate": "nuxt generate && node scripts/discoverability.mjs",
+    "dev": "node scripts/jornal/search-index.mjs && nuxt dev",
+    "generate": "node scripts/jornal/search-index.mjs && nuxt generate && node scripts/discoverability.mjs",
     "preview": "nuxt preview",
     "typecheck": "nuxi prepare && vue-tsc --noEmit",
-    "test": "node --test scripts/lib.test.mjs scripts/protected-areas-public.test.mjs scripts/jornal/jornal.test.mjs scripts/discoverability.test.mjs scripts/agent-slugs.test.mjs scripts/news-filter.test.mjs utils/postsReelLinks.test.mjs utils/reelDownload.test.mjs utils/focous.test.mjs && for f in workers/vulcan-api/test*.mjs; do echo \"== $f\"; node \"$f\" || exit 1; done",
+    "test": "node --test scripts/lib.test.mjs scripts/protected-areas-public.test.mjs scripts/jornal/jornal.test.mjs scripts/discoverability.test.mjs scripts/agent-slugs.test.mjs scripts/news-filter.test.mjs utils/postsReelLinks.test.mjs utils/reelDownload.test.mjs utils/focous.test.mjs utils/observatorySearch.test.mjs && for f in workers/vulcan-api/test*.mjs; do echo \"== $f\"; node \"$f\" || exit 1; done",
     "collect": "node scripts/collect.mjs",
     "collect:osm": "node scripts/collect-osm.mjs",
     "collect:rss": "node scripts/collect-rss.mjs"
@@ -35,6 +35,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "pdfjs-dist": "5.4.624",
     "typescript": "^5.8.0",
     "vue-tsc": "^2.2.0"
   }

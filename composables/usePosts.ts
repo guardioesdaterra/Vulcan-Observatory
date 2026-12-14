@@ -18,18 +18,36 @@ export const postAlt = (p: Post, en: boolean) => (en ? p.cover_alt_en || p.cover
 
 const sortPosts = (list: Post[]) => [...list].sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? ''))
 
-export async function usePosts() {
-  const base = useRuntimeConfig().app.baseURL
-  const posts = useState<Post[]>('vo-posts', () => [])
-  const loaded = useState<boolean>('vo-posts-loaded', () => false)
-  const { data } = await useFetch<{ generated_at: string; posts: Post[] }>(`${base}data/posts.json`, { server: false, default: () => ({ generated_at: '', posts: [] }) })
-  if (import.meta.client && !loaded.value) {
-    loaded.value = true
-    $fetch<{ posts: Post[] }>(`${useApiBase()}/api/posts`)
-      .then((r) => { if (Array.isArray(r?.posts) && r.posts.length) posts.value = sortPosts(r.posts) })
-      .catch(() => { /* keep the static file */ })
+type LiveStatus = 'idle' | 'loading' | 'ready' | 'error'
+
+export function usePostLoadState() {
+  return {
+    live: useState<LiveStatus>('vo-posts-live-state', () => 'idle'),
+    fallback: useState<LiveStatus>('vo-posts-static-state', () => 'idle'),
   }
-  return computed<Post[]>(() => (posts.value.length ? posts.value : sortPosts(data.value?.posts ?? [])))
+}
+
+export function usePosts() {
+  const base = useRuntimeConfig().app.baseURL
+  const posts = useState<Post[] | null>('vo-posts', () => null)
+  const { live, fallback } = usePostLoadState()
+  const api = useApiBase()
+  const request = useFetch<{ generated_at: string; posts: Post[] }>(`${base}data/posts.json`, { server: false, timeout: 7000, retry: 0 })
+  if (import.meta.client) {
+    watch(request.status, (s) => { fallback.value = s === 'pending' ? 'loading' : s === 'success' ? 'ready' : s }, { immediate: true })
+    if (live.value === 'idle') {
+      live.value = 'loading'
+      $fetch<{ posts: Post[] }>(`${api}/api/posts`, { timeout: 7000, retry: 0 })
+        .then((r) => {
+          if (!Array.isArray(r?.posts)) throw new Error('Invalid public post list')
+          posts.value = sortPosts(r.posts)
+          live.value = 'ready'
+        })
+        .catch(() => { live.value = 'error' })
+    }
+  }
+  const { data } = request
+  return computed<Post[]>(() => posts.value ?? sortPosts(data.value?.posts ?? []))
 }
 
 export function usePostCover() {

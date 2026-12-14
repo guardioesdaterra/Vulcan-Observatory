@@ -5,7 +5,8 @@
 export function useCommandSearch() {
   const openReq = useState<number>('vo-cs-req', () => 0)
   const toggleReq = useState<number>('vo-cs-toggle', () => 0)
-  const requestOpen = () => { openReq.value++ }
+  const openQuery = useState<string>('vo-cs-open-query', () => '')
+  const requestOpen = (query = '') => { openQuery.value = query; openReq.value++ }
   const requestToggle = () => { toggleReq.value++ }
-  return { openReq, toggleReq, requestOpen, requestToggle }
+  return { openReq, openQuery, toggleReq, requestOpen, requestToggle }
 }

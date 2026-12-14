@@ -4,7 +4,7 @@
       <div class="cs-panel" role="dialog" aria-modal="true" :aria-label="L('Busca do site','Site search')" @click.stop>
         <div class="cs-inrow">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
-          <input ref="inp" v-model="q" class="cs-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" :placeholder="L('Buscar páginas, ferramentas, cidades, posts…','Search pages, tools, cities, posts…')" :aria-label="L('Buscar no site','Search the site')" role="combobox" aria-expanded="true" aria-controls="cs-list" :aria-activedescendant="cur >= 0 ? 'cs-o' + cur : undefined" @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.enter.prevent="go(cur)" />
+          <input ref="inp" v-model="q" class="cs-input" type="search" maxlength="120" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" :placeholder="L('Buscar páginas, cidades, perfis, Jornal ou posts…','Search pages, cities, profiles, Journal or posts…')" :aria-label="L('Buscar no site','Search the site')" role="combobox" aria-expanded="true" aria-controls="cs-list" :aria-activedescendant="cur >= 0 ? 'cs-o' + cur : undefined" @keydown.down.prevent="move(1)" @keydown.up.prevent="move(-1)" @keydown.enter.prevent="go(cur)" />
           <kbd class="cs-kbd">esc</kbd>
         </div>
         <div id="cs-list" class="cs-list" role="listbox">
@@ -12,11 +12,16 @@
             <div class="cs-g">{{ g.g }}</div>
             <button v-for="it in g.items" :key="it.id" :id="'cs-o' + it.idx" type="button" class="cs-row" :class="{ on: it.idx === cur }" role="option" :aria-selected="it.idx === cur" @click="go(it.idx)" @pointermove="cur = it.idx">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="it.icon" /></svg>
-              <span class="cs-l">{{ it.label }}</span>
-              <span v-if="it.sub" class="cs-s">{{ it.sub }}</span>
+              <span class="cs-body">
+                <span class="cs-l">{{ it.label }}</span>
+                <ObservatorySearchQuote v-if="it.quote" :quote="it.quote" />
+                <span v-if="it.sub" class="cs-s">{{ it.sub }}</span>
+              </span>
             </button>
           </template>
-          <div v-if="!groups.length" class="cs-empty">{{ L('Nada encontrado. Tente outro termo.','Nothing found. Try another term.') }}</div>
+          <div v-if="nq && searchPending" class="cs-empty" role="status">{{ L('Carregando resultados…','Loading results…') }}</div>
+          <div v-else-if="nq && searchPartial" class="cs-empty" role="status">{{ L('Algumas fontes não carregaram.','Some sources could not load.') }}</div>
+          <div v-else-if="!groups.length" class="cs-empty" role="status">{{ L('Nada encontrado. Tente outro termo.','Nothing found. Try another term.') }}</div>
         </div>
         <div class="cs-foot"><kbd class="cs-kbd">Ctrl K</kbd><span>{{ L('abre esta busca em qualquer página','opens this search on any page') }}</span></div>
       </div>
@@ -25,14 +30,19 @@
 </template>
 
 <script setup lang="ts">
-type Item = { id: string; g: string; label: string; sub?: string; to?: string; act?: () => void; icon: string; kw: string; idx: number }
+import { matchLabel, normalizeSearch, rankSearch, type SearchQuote } from '~/utils/observatorySearch.mjs'
+
+type Item = { external?: boolean; quote?: SearchQuote; id: string; g: string; label: string; sub?: string; to?: string; act?: () => void; icon: string; kw: string; idx: number }
 
 const open = ref(false)
 const q = ref('')
 const cur = ref(-1)
 const inp = ref<HTMLInputElement | null>(null)
 const cities = ref<{ slug: string; name: string }[]>([])
-const posts = ref<{ slug: string; title_pt: string; title_en?: string }[]>([])
+const appBase = useRuntimeConfig().app.baseURL
+const posts = usePosts()
+const nq = computed(() => normalizeSearch(q.value))
+const { matches: searchMatches, pending: searchPending, partial: searchPartial } = useObservatorySearch(q, posts)
 let fetched = false
 
 const { locale, setLocale } = useLocale()
@@ -93,39 +103,26 @@ const base = computed<Item[]>(() => {
   return rows as Item[]
 })
 
-const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-const score = (it: { label: string; kw: string }, nq: string) => {
-  const l = norm(it.label)
-  if (l.startsWith(nq)) return 4
-  if (l.split(/\s+/).some((w) => w.startsWith(nq))) return 3
-  if (l.includes(nq)) return 2
-  if (norm(it.kw).includes(nq)) return 1
-  return 0
-}
-
 const groups = computed(() => {
-  const nq = norm(q.value.trim())
-  let pool: Omit<Item, 'idx'>[] = [...base.value]
-  const Gc = L('Municípios', 'Cities'), Gp = 'Posts'
+  const query = nq.value
+  const Gc = L('Municípios', 'Cities'), Gp = 'Posts', Gpr = L('Perfis', 'Profiles'), Gj = 'Jornal'
+  const pool: Omit<Item, 'idx'>[] = [...base.value]
   for (const c of cities.value) pool.push({ id: 'c-' + c.slug, g: Gc, label: c.name, sub: 'MG', to: '/municipio/' + c.slug, icon: ICON.city, kw: 'cidade municipio city ' + c.slug })
-  for (const p of posts.value) pool.push({ id: 'p-' + p.slug, g: Gp, label: locale.value === 'en' ? (p.title_en || p.title_pt) : p.title_pt, sub: 'Post', to: '/post?id=' + p.slug, icon: ICON.doc, kw: 'post' })
-  let out: Omit<Item, 'idx'>[]
-  if (!nq) out = pool.filter((i) => i.g !== Gp && i.g !== Gc)
-  else {
-    const scored = pool.map((i) => ({ i, s: score(i as Item, nq) })).filter((x) => x.s > 0)
-    scored.sort((a, b) => b.s - a.s || (a.i.label > b.i.label ? 1 : -1))
-    const cap = { [Gc]: 5, [Gp]: 5 } as Record<string, number>
-    const seen: Record<string, number> = {}
-    out = scored.filter((x) => { const g = x.i.g; const c = cap[g]; if (!c) return true; seen[g] = (seen[g] || 0) + 1; return seen[g] <= c }).map((x) => x.i)
-  }
-  const order = [L('Ações', 'Actions'), L('Páginas', 'Pages'), L('Ferramentas', 'Tools'), Gc, Gp]
+  const general = pool.map((i) => ({ ...i, kind: i.g, score: matchLabel(i.label, query, i.kw) }))
+  const entries = searchMatches.value.map((i) => {
+    const g = i.kind === 'profile' ? Gpr : i.kind === 'post' ? Gp : Gj
+    return { ...i, g, kind: g, icon: i.kind === 'profile' ? ICON.user : i.kind === 'jornal' ? ICON.news : ICON.doc, kw: '' }
+  })
+  const out = !query ? pool.filter((i) => i.g !== Gc) : rankSearch([...general, ...entries], { [Gc]: 5, [Gp]: 8, [Gpr]: 8, [Gj]: 8 })
+  const order = [L('Ações', 'Actions'), L('Páginas', 'Pages'), L('Ferramentas', 'Tools'), Gc, Gpr, Gp, Gj]
+  if (query) order.sort((a, b) => out.findIndex((x) => x.g === a) - out.findIndex((x) => x.g === b))
   const gs: { g: string; items: Item[] }[] = []
   let idx = 0
   for (const g of order) {
     const items = out.filter((i) => i.g === g).map((i) => ({ ...i, idx: idx++ })) as Item[]
     if (items.length) gs.push({ g, items })
   }
-  if (!nq) gs.sort((a, b) => (a.g === L('Páginas', 'Pages') ? -1 : b.g === L('Páginas', 'Pages') ? 1 : 0))
+  if (!query) gs.sort((a, b) => (a.g === L('Páginas', 'Pages') ? -1 : b.g === L('Páginas', 'Pages') ? 1 : 0))
   return gs
 })
 
@@ -138,29 +135,27 @@ const go = (idx: number) => {
   const it = flat.value[idx]; if (!it) return
   close()
   if (it.act) it.act()
-  else if (it.to) router.push(it.to)
+  else if (it.to) { if (it.external) void navigateTo(it.to, { external: true }); else void router.push(it.to) }
 }
 
-const { openReq, toggleReq } = useCommandSearch()
-const openPalette = () => {
+const { openReq, openQuery, toggleReq } = useCommandSearch()
+const openPalette = (query = '') => {
   open.value = true
-  q.value = ''
+  q.value = query
   if (!fetched) {
     fetched = true
-    const b = useRuntimeConfig().app.baseURL
-    $fetch<{ cities: { slug: string; name: string }[] }>(`${b}data/municipios/index.json`).then((r) => { cities.value = r?.cities ?? [] }).catch(() => {})
-    $fetch<{ posts: { slug: string; title_pt: string; title_en?: string }[] }>(`${b}data/posts.json`).then((r) => { posts.value = (r?.posts ?? []).slice(0, 40) }).catch(() => {})
+    $fetch<{ cities: { slug: string; name: string }[] }>(`${appBase}data/municipios/index.json`).then((r) => { cities.value = r?.cities ?? [] }).catch(() => { fetched = false })
   }
   nextTick(() => inp.value?.focus())
 }
 const close = () => { open.value = false }
-watch(openReq, () => { if (!open.value) openPalette() })
+watch(openReq, () => openPalette(openQuery.value))
 watch(toggleReq, () => { open.value ? close() : openPalette() })
 
 // The palette mounts only after the first request (render gate in app.vue); the global
 // Cmd/Ctrl+K toggle lives there too, so it works before this component exists.
 onMounted(() => {
-  if (openReq.value > 0 || toggleReq.value > 0) openPalette()
+  if (openReq.value > 0 || toggleReq.value > 0) openPalette(openReq.value ? openQuery.value : '')
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && open.value) close() }
   addEventListener('keydown', onKey)
   onBeforeUnmount(() => removeEventListener('keydown', onKey))
@@ -183,8 +178,9 @@ onMounted(() => {
 .cs-row svg { flex:none; opacity:.75 }
 .cs-row.on { background:color-mix(in srgb, var(--acc) 16%, transparent) }
 .cs-row.on svg { color:var(--acc-t); opacity:1 }
-.cs-l { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.cs-s { margin-left:auto; flex:none; font:500 12px/1 var(--sans); opacity:.5 }
+.cs-body { display:grid; gap:.25rem; min-width:0 }
+.cs-l { overflow-wrap:anywhere }
+.cs-s { font:500 12px/1.3 var(--sans); opacity:.7 }
 .cs-empty { padding:2rem 1rem; text-align:center; font:400 14px/1.5 var(--sans); opacity:.6 }
 .cs-foot { display:flex; align-items:center; gap:.5rem; padding:.6rem 1.1rem; border-top:1px solid color-mix(in srgb, currentColor 10%, transparent); font:400 12px/1 var(--sans); opacity:.65 }
 @media (max-width:520px) { .cs { padding-top:8vh } .cs-panel { max-height:76vh } .cs-foot { display:none } }

@@ -9,3 +9,4 @@ dist
 public/data/municipios/_places.json
 jornal/out/
 scripts/.cache
+public/data/jornal-search.json
