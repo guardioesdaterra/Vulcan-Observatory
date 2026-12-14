@@ -3,6 +3,31 @@
  "city_name": "Bandeira do Sul",
  "issues": [
   {
+   "id": "bandeira-do-sul-weekly-2026-12-13",
+   "kind": "weekly",
+   "number": 2,
+   "city": "bandeira-do-sul",
+   "city_name": "Bandeira do Sul",
+   "label": "7 de dezembro a 13 de dezembro de 2026 (semana)",
+   "start": "2026-12-07",
+   "end": "2026-12-13",
+   "complete": true,
+   "data_as_of": "2026-12-09",
+   "pages": 4,
+   "headline": {
+    "noticias": 0,
+    "noticias_periodo": 0,
+    "camara": 2,
+    "cultura": 0
+   },
+   "file": "jornal-vulcao-bandeira-do-sul-weekly-2026-12-13.pdf",
+   "bytes": 719087,
+   "html": "jornal-vulcao-bandeira-do-sul-weekly-2026-12-13.html",
+   "data_json": "jornal-vulcao-bandeira-do-sul-weekly-2026-12-13.json",
+   "data_csv": "jornal-vulcao-bandeira-do-sul-weekly-2026-12-13.csv",
+   "generated_at": "2026-12-14T02:36:43.578Z"
+  },
+  {
    "id": "bandeira-do-sul-monthly-2026-12-08",
    "kind": "monthly",
    "number": 1,
