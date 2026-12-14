@@ -1,15 +1,14 @@
 <template>
-  <dialog ref="rootEl" class="rf" :class="{ 'rf-clean': clean }" :aria-label="label('Reels do Vulcan', 'Vulcan Reels')" @cancel.prevent="captionText ? closeCaption() : emit('close')" @keydown="onKey">
+  <dialog ref="rootEl" class="rf" :aria-label="label('Reels do Vulcan', 'Vulcan Reels')" @cancel.prevent="captionText ? closeCaption() : emit('close')" @keydown="onKey">
     <header class="rf-top" :inert="!!captionText">
       <button type="button" class="rf-close" :aria-label="label('Fechar reels', 'Close reels')" @click="emit('close')">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
       </button>
       <span class="rf-brand mono">REELS · VULCAN</span>
-      <button type="button" class="rf-art-toggle" :aria-pressed="clean" @click="clean = !clean">{{ clean ? label('Mostrar HUD', 'Show HUD') : label('Ver arte', 'View artwork') }}</button>
       <span class="rf-count mono">{{ current + 1 }} / {{ reels.length }}</span>
     </header>
 
-    <div ref="track" class="rf-track" data-lenis-prevent tabindex="0" :inert="!!captionText" :aria-label="label('Vídeos em sequência', 'Video feed')" @scroll.passive="onScroll" @touchstart.passive="touchStart" @touchcancel.passive="gesture = null" @touchend.passive="touchEnd">
+    <div ref="track" class="rf-track" data-lenis-prevent tabindex="0" :inert="!!captionText" :aria-label="label('Vídeos em sequência. Use as setas para navegar e Espaço para reproduzir ou pausar.', 'Video feed. Use the arrow keys to navigate and Space to play or pause.')" @scroll.passive="onScroll" @touchstart.passive="touchStart" @touchmove="touchMove" @touchcancel.passive="gesture = null" @touchend.passive="touchEnd">
       <div v-for="(v, i) in reels" :key="v.id" class="rf-slide" :class="{ 'rf-current': i === current }" :aria-label="`${api.showSpeaker(v)} · ${api.showTitle(v) || t('vídeo')}`">
         <video
           v-if="i === current"
@@ -30,7 +29,7 @@
           @click="toggle(i)"
         />
         <img v-else-if="Math.abs(i - current) === 1 && api.poster" class="rf-video wide" :src="api.poster(v)" alt="" loading="lazy" />
-        <div v-if="!clean" class="rf-shade" aria-hidden="true" />
+        <div class="rf-shade" aria-hidden="true" />
         <transition name="rf-flash">
           <div v-if="flash === i" class="rf-flash" aria-hidden="true">
             <svg v-if="playing[i]" viewBox="0 0 24 24" width="44" height="44" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
@@ -38,7 +37,8 @@
           </div>
         </transition>
 
-        <div v-if="!clean" class="rf-rail" :inert="i !== current">
+        <div class="rf-hud" :inert="i !== current">
+        <div class="rf-rail" role="group" :aria-label="label('Controles do vídeo', 'Video controls')">
           <button type="button" class="rf-act" :aria-pressed="!muted" :aria-label="muted ? t('Ativar som') : t('Silenciar')" @click="muted = !muted">
             <svg v-if="muted" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor" stroke="none" /><path d="m16 9 5 6m0-6-5 6" /></svg>
             <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z" fill="currentColor" stroke="none" /><path d="M15.5 8.5a5 5 0 0 1 0 7" /><path d="M18.4 5.6a9.4 9.4 0 0 1 0 12.8" /></svg>
@@ -66,10 +66,9 @@
           </button>
         </div>
 
-        <div v-if="!clean" class="rf-info" :inert="i !== current">
-          <p class="rf-speaker serif">{{ api.showSpeaker(v) }}</p>
-          <p v-if="api.showTitle(v)" class="rf-title">{{ api.showTitle(v) }}</p>
-          <p v-if="api.showCaption(v)" class="rf-caption">{{ api.showCaption(v) }}</p>
+        <div class="rf-info">
+          <h2 class="rf-title serif">{{ api.showTitle(v) || api.showSpeaker(v) }}</h2>
+          <p v-if="api.showTitle(v)" class="rf-speaker">{{ api.showSpeaker(v) }}</p>
           <button v-if="api.showCaption(v)" class="rf-read" type="button" @click="openCaption(v, $event)">{{ label('Ler legenda completa', 'Read full caption') }}</button>
           <p v-if="i === current && saveMessage" class="rf-save-note" role="status">{{ saveMessage }} <a v-if="saveError" :href="api.downloadUrl(v)" target="_blank" rel="noopener noreferrer">{{ label('Abrir MP4', 'Open MP4') }}</a></p>
           <p class="rf-meta mono">{{ [eventLabel, eventDate, v.duration].filter(Boolean).join(' · ') }}</p>
@@ -86,15 +85,10 @@
           </div>
         </div>
 
+        </div>
         <div class="rf-progress" aria-hidden="true"><i :style="{ width: (prog[i] || 0) + '%' }" /></div>
       </div>
     </div>
-    <footer v-if="clean" class="rf-art-controls" :inert="!!captionText">
-      <button type="button" @click="toggle(current)">{{ playing[current] ? label('Pausar', 'Pause') : label('Reproduzir', 'Play') }}</button>
-      <button type="button" @click="muted = !muted">{{ muted ? label('Ativar som', 'Unmute') : label('Silenciar', 'Mute') }}</button>
-      <button type="button" :disabled="current === 0" :aria-label="label('Reel anterior', 'Previous reel')" @click="goTo(current - 1)">↑</button>
-      <button type="button" :disabled="current === reels.length - 1" :aria-label="label('Próximo reel', 'Next reel')" @click="goTo(current + 1)">↓</button>
-    </footer>
     <section v-if="captionText" class="rf-transcript" role="region" :aria-label="label('Legenda completa', 'Full caption')" data-lenis-prevent>
       <div class="rf-transcript-head"><h2>{{ label('Legenda completa', 'Full caption') }}</h2><button ref="captionClose" type="button" class="rf-close" :aria-label="label('Fechar legenda', 'Close caption')" @click="closeCaption">×</button></div>
       <div class="rf-transcript-body" tabindex="0">{{ captionText }}</div>
@@ -128,7 +122,6 @@ const track = ref<HTMLElement | null>(null)
 const rootEl = ref<HTMLDialogElement | null>(null)
 const current = ref(Math.max(0, props.reels.findIndex(v => v.id === props.startId)))
 const muted = ref(true)
-const clean = ref(false)
 const playing = reactive<Record<number, boolean>>({})
 const prog = reactive<Record<number, number>>({})
 const portraits = reactive<Record<string, boolean>>({})
@@ -252,9 +245,18 @@ const goTo = (i: number, smooth = true) => {
 let gesture: { x: number; y: number; start: number; id: number } | null = null
 const touchStart = (e: TouchEvent) => {
   gesture = null
-  if (e.touches.length !== 1 || (e.target as HTMLElement).closest('button, a')) return
+  if (e.touches.length !== 1 || (e.target as HTMLElement).closest('button, a, .rf-hud')) return
   const touch = e.touches[0]
   gesture = { x: touch.clientX, y: touch.clientY, start: current.value, id: touch.identifier }
+}
+const touchMove = (e: TouchEvent) => {
+  if (!gesture || e.touches.length !== 1) return
+  const touch = e.touches[0]
+  if (touch.identifier !== gesture.id) return
+  const dy = Math.abs(gesture.y - touch.clientY)
+  const dx = Math.abs(gesture.x - touch.clientX)
+  // Do not let a native fling compete with the one-card scroll on release.
+  if (dy > 8 && dy > dx && e.cancelable) e.preventDefault()
 }
 const touchEnd = (e: TouchEvent) => {
   const begin = gesture
@@ -265,8 +267,7 @@ const touchEnd = (e: TouchEvent) => {
   const dy = begin.y - end.clientY
   if (Math.abs(dy) < Math.max(64, track.value.clientHeight * .14) || Math.abs(dy) < Math.abs(begin.x - end.clientX) * 1.3) return
   const target = Math.max(0, Math.min(props.reels.length - 1, begin.start + Math.sign(dy)))
-  // Native drag remains on. Settle at one card on release, including slow drags
-  // that would otherwise snap back to the original card at half a viewport.
+  // Settle exactly one card from the gesture start, not the intermediate scroll position.
   goTo(target)
 }
 const onScroll = () => {
@@ -314,50 +315,46 @@ onBeforeUnmount(() => {
 .rf { position:fixed; inset:0; margin:0; padding:0; width:100%; height:100dvh; max-width:none; max-height:none; border:0; background:#0b0a08; color:#f2eee7; flex-direction:column }
 .rf[open] { display:flex }
 .rf::backdrop { background:#0b0a08 }
-.rf-top { position:absolute; inset:0 0 auto; z-index:3; display:grid; grid-template-columns:44px minmax(0,1fr) max-content max-content; align-items:center; gap:clamp(6px,1.8vw,14px); padding:calc(.6rem + env(safe-area-inset-top)) .9rem .6rem; background:linear-gradient(180deg,rgba(11,10,8,.75),transparent) }
+.rf-top { position:absolute; inset:0 0 auto; z-index:3; display:grid; grid-template-columns:44px minmax(0,1fr) max-content; align-items:center; gap:clamp(6px,1.8vw,14px); padding:calc(.6rem + env(safe-area-inset-top)) .9rem .6rem; background:linear-gradient(180deg,rgba(11,10,8,.75),transparent) }
 .rf-close { display:grid; place-items:center; width:44px; height:44px; border:1px solid rgba(242,238,231,.35); border-radius:999px; background:rgba(11,10,8,.45); color:inherit; cursor:pointer }
 .rf-brand { min-width:0; overflow-wrap:anywhere; line-height:1.12; font-size:clamp(11px,3.5vw,15px); letter-spacing:.12em; color:#FDAA59 }
 .rf-count { white-space:nowrap; font-size:clamp(11px,3.3vw,15px); letter-spacing:.04em; color:rgba(242,238,231,.8) }
 .rf-track { flex:1; min-height:0; overflow-y:auto; scroll-snap-type:y mandatory; touch-action:pan-y pinch-zoom; scrollbar-width:none; overscroll-behavior:contain }
 .rf-track::-webkit-scrollbar { display:none }
-.rf-slide { display:block; position:relative; height:100dvh; scroll-snap-align:start; scroll-snap-stop:always; overflow:clip }
-.rf-video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000 }
+.rf-slide { display:grid; grid-template-rows:minmax(0,1fr) auto; position:relative; height:100dvh; padding-top:calc(44px + 1.2rem + env(safe-area-inset-top)); scroll-snap-align:start; scroll-snap-stop:always; overflow:clip }
+.rf-video { grid-area:1 / 1; width:100%; height:100%; min-height:0; object-fit:contain; background:#000 }
 .rf-video.wide { object-fit:contain }
-.rf-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(11,10,8,.4),transparent 22%,transparent 60%,rgba(11,10,8,.82)) }
-.rf-flash { position:absolute; inset:0; display:grid; place-items:center; color:rgba(242,238,231,.9); pointer-events:none; text-shadow:0 2px 18px rgba(0,0,0,.6) }
+video.rf-video { touch-action:pinch-zoom }
+.rf-shade { grid-area:1 / 1; align-self:end; z-index:1; height:min(2rem,10%); pointer-events:none; background:linear-gradient(transparent,#0004) }
+.rf-flash { grid-area:1 / 1; z-index:2; display:grid; place-items:center; color:rgba(242,238,231,.9); pointer-events:none; text-shadow:0 2px 18px rgba(0,0,0,.6) }
 .rf-flash-enter-active, .rf-flash-leave-active { transition:opacity .45s }
 .rf-flash-enter-from, .rf-flash-leave-to { opacity:0 }
-.rf-rail { position:absolute; right:max(.25rem, env(safe-area-inset-right)); bottom:calc(6.2rem + env(safe-area-inset-bottom)); z-index:2; display:flex; flex-direction:column; gap:clamp(.1rem, 2dvh, 1rem) }
-.rf-act { display:flex; flex-direction:column; align-items:center; gap:.2rem; min-width:52px; min-height:52px; justify-content:center; padding:.3rem; border:0; background:none; color:#f2eee7; text-decoration:none; cursor:pointer; text-shadow:0 1px 10px rgba(0,0,0,.75) }
-.rf-act span { font-size:.58rem; letter-spacing:.12em }
-.rf-act:hover, .rf-act:focus-visible { color:#FDAA59; outline:none }
-.rf-act:focus-visible { outline:2px solid #FDAA59; outline-offset:2px; border-radius:10px }
-.rf-info { position:absolute; left:max(.95rem, env(safe-area-inset-left)); right:4.4rem; bottom:calc(1.15rem + env(safe-area-inset-bottom)); z-index:2; text-shadow:0 1px 12px rgba(0,0,0,.7) }
-.rf-speaker { margin:0; font-size:1.3rem; line-height:1.15 }
-.rf-title { margin:.15rem 0 0; font-weight:600 }
-.rf-caption { margin:.35rem 0 0; font-size:.92rem; line-height:1.35; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
-.rf-meta { margin:.5rem 0 0; font-size:.68rem; letter-spacing:.1em; color:rgba(242,238,231,.78); text-transform:uppercase }
+.rf-hud { grid-area:2 / 1; display:flex; flex-direction:column; max-height:58dvh; min-height:0; overflow:auto; overscroll-behavior:contain; padding:0 max(.75rem, env(safe-area-inset-right)) max(.5rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left)); background:#080808; }
+.rf-rail { order:2; display:flex; flex-wrap:wrap; align-items:center; gap:.1rem; }
+.rf-act { display:flex; flex-direction:column; align-items:center; gap:.12rem; min-width:44px; min-height:44px; justify-content:center; padding:.18rem; border:0; background:none; color:inherit; text-decoration:none; cursor:pointer }
+.rf-act svg { width:18px; height:18px }
+.rf-act span { font-size:clamp(9px,.55rem,12px); letter-spacing:.05em }
+.rf-act:hover, .rf-act:focus-visible { color:#FDAA59 }
+.rf-act:focus-visible { outline:2px solid #FDAA59; outline-offset:-2px; border-radius:8px }
+.rf-info { padding:.45rem 0 .18rem; }
+.rf-title { margin:0; font-size:clamp(1.15rem,4vw,1.55rem); line-height:1.05; overflow-wrap:anywhere; }
+.rf-speaker { margin:.22rem 0 0; font-size:.79rem; font-weight:600; line-height:1.25; color:#ffd4b6; overflow-wrap:anywhere; }
+.rf-meta { margin:.18rem 0 0; font-size:.62rem; letter-spacing:.075em; color:#c9bfb8; text-transform:uppercase }
 .rf-vers { display:flex; gap:.4rem; margin-top:.55rem; flex-wrap:wrap }
 .rf-ver { min-height:44px; padding:.2rem .8rem; border:1px solid rgba(242,238,231,.5); border-radius:999px; background:rgba(11,10,8,.4); color:inherit; font-size:.7rem; letter-spacing:.1em; cursor:pointer }
 .rf-ver.on { background:#FDAA59; border-color:#FDAA59; color:#200f00 }
 .rf-progress { position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(242,238,231,.18); z-index:2 }
 .rf-progress i { display:block; height:100%; background:#FDAA59 }
 
-.rf-read { min-height:44px; padding:0; border:0; background:none; color:#f2eee7; font:inherit; font-size:.8rem; text-align:left; text-decoration:underline; cursor:pointer }
+.rf-read { min-height:36px; padding:0; border:0; background:none; color:#f2eee7; font:inherit; font-size:.73rem; text-align:left; text-decoration:underline; cursor:pointer }
 .rf-transcript { position:absolute; z-index:5; inset:auto .55rem max(.55rem, env(safe-area-inset-bottom)); max-height:75dvh; display:flex; flex-direction:column; background:#1d1712; color:#f2eee7; border:1px solid #88674d; border-radius:18px; padding:.9rem; box-shadow:0 0 0 100vmax #0009 }
 .rf-transcript-head { display:flex; gap:1rem; align-items:center; justify-content:space-between; margin-bottom:.6rem }
 .rf-transcript-head h2 { margin:0; font-size:1.05rem }
 .rf-transcript-body { overflow:auto; overscroll-behavior:contain; white-space:pre-wrap; overflow-wrap:anywhere; min-height:0; font-size:1rem; line-height:1.5; touch-action:pan-y pinch-zoom }
-@media (min-width: 680px) { .rf { margin-inline:auto; width:min(100%, max(390px, 56.25dvh)) } }
-@media (max-height: 630px) { .rf-rail { bottom:calc(3.1rem + env(safe-area-inset-bottom)) } .rf-info .rf-caption { -webkit-line-clamp:2 } }
+@media (min-width: 680px) { .rf { margin-inline:auto; width:min(100%, max(520px, 56.25dvh)) } }
+@media (max-height: 480px) and (orientation: landscape) { .rf-slide { grid-template-columns:minmax(0,1.2fr) minmax(200px,1fr); grid-template-rows:minmax(0,1fr) } .rf-hud { grid-area:1 / 2; align-self:stretch; max-height:none } }
 .rf-save-note { margin:.2rem 0; font-size:.75rem; line-height:1.35; color:#fff; background:#211912; border-radius:8px; padding:.3rem .5rem; overflow-wrap:anywhere }
 .rf-act:disabled { opacity:.78; cursor:progress }
 
-.rf-art-toggle, .rf-art-controls button { min-height:44px; min-width:44px; padding:.25rem .55rem; border:1px solid #ac8a6c; border-radius:.6rem; background:#1d1712; color:#f2eee7; font:inherit; font-size:.7rem; cursor:pointer; white-space:nowrap }
-.rf-art-controls button:disabled { opacity:.5; cursor:default }
-.rf-clean { --rf-top-space:calc(64px + env(safe-area-inset-top)); --rf-bottom-space:calc(62px + env(safe-area-inset-bottom)); }
-.rf-clean .rf-top { background:#0b0a08; box-sizing:border-box; height:var(--rf-top-space); padding-block:env(safe-area-inset-top) 0 }
-.rf-clean .rf-video { inset:var(--rf-top-space) 0 var(--rf-bottom-space); height:calc(100% - var(--rf-top-space) - var(--rf-bottom-space)) }
-.rf-art-controls { position:absolute; inset:auto 0 0; z-index:3; height:var(--rf-bottom-space); padding:0 6px env(safe-area-inset-bottom); display:flex; justify-content:center; align-items:center; gap:5px; background:#0b0a08 }
 @media (max-width: 360px) { .rf-top { gap:.45rem; padding-inline:.55rem } .rf-brand { letter-spacing:.08em } .rf-count { white-space:nowrap } }
 </style>

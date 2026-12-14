@@ -33,8 +33,10 @@ export default defineNuxtPlugin((nuxtApp) => {
       if (cancelled || my !== run) return done()
       const el = resolve(hash)
       if (el) {
-        const off = ((document.querySelector('.vh-bar') as HTMLElement | null)?.offsetHeight ?? 56) + 24
-        const y = Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - off - 16))
+        const headerOff = ((document.querySelector('.vh-bar') as HTMLElement | null)?.offsetHeight ?? 56) + 24
+        const preferred = el.dataset.anchorScrollMargin === "true" ? Number.parseFloat(getComputedStyle(el).scrollMarginTop) : 0
+        const off = Math.max(headerOff + 16, preferred || 0)
+        const y = Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - off))
         if (Math.abs(scrollY - y) > 4) {
           stable = 0
           const l = (nuxtApp as any).$lenis

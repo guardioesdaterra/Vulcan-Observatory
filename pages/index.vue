@@ -1,25 +1,21 @@
 <template>
-  <main ref="root" class="home">
-    <!-- HERO -->
-    <section class="hero">
-      <HeroSlider :slides="slides">
-        <div class="hero-in">
-          <p class="mono hero-meta"><span>{{ t(`PLANALTO VULCÂNICO`) }}</span><span>{{ t(`21°47′S 46°33′O`) }} · {{ t(`ALT. 1300 M`) }}</span></p>
-          <h1 class="display hero-h">{{ t(`Observatório do Vulcão`) }}</h1>
-          <p class="hero-p">{{ t(`Uma caldeira, treze cidades e a água que sai dela.`) }}<span class="hero-p2"> {{ t(`Evidência pública para defender`) }} <VoRotatingText :words="[t(`as nascentes`), t(`a água`), t(`o território`)]" suffix="." /></span></p>
-          <div class="fs-row fs-hero"><FaunaSil id="lobo" big /></div>
-        </div>
-      </HeroSlider>
+  <main ref="root" class="home home-remake">
+    <HomeFront />
+
+    <section class="hero home-highlights" :aria-label="t('Destaques da Região')">
+      <HeroSlider :slides="slides" />
     </section>
 
-    <Marquee class="band display" :speed="90"><span>{{ t(`Água é bem comum`) }}</span><i class="dot" aria-hidden="true" /><span>{{ t(`Evidência da comunidade`) }}</span><i class="dot" aria-hidden="true" /><span>{{ t(`Planalto Vulcânico`) }}</span><i class="dot" aria-hidden="true" /></Marquee>
+    <Marquee class="home-band mono" :speed="60"><span>{{ t(`Água é bem comum`) }}</span><i aria-hidden="true" /><span>{{ t(`Evidência da comunidade`) }}</span><i aria-hidden="true" /><span>{{ t(`Planalto Vulcânico`) }}</span><i aria-hidden="true" /></Marquee>
 
+    <HomeNow :news="news" :posts="posts" :entities="entities.entities" :dam-levels="damLevels" :dam-until="damUntil" />
 
     <!-- 01 MANIFESTO -->
     <section id="manifesto" class="vbg sec manifesto">
       <BgVideo clip="scene-01" bg="bg-01" :bubble="false" />
       <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
-      <div class="chap mono"><b>01</b><i /><span>{{ t(`Manifesto`) }}</span></div>
+      <div class="chap mono"><b>01</b><i /></div>
+      <h2 class="display home-manifesto-h">{{ t(`Manifesto`) }}</h2>
       <div ref="manifesto" class="man-beats">
         <div v-for="(b, i) in MAN" :key="i" class="man-b">
           <span class="mono man-k">{{ locale === 'en' ? b.ken : b.kpt }}</span>
@@ -169,19 +165,6 @@
         <div class="fs-row fs-l lb-sep"><FaunaSil id="sagui" /></div>
         <div class="fs-row fs-r lb-sep"><FaunaSil id="libelula" /></div>
       </div>
-    </section>
-
-    <!-- 10 NEWS -->
-    <section id="news" class="vbg sec news">
-      <BgVideo clip="scene-05" bg="bg-05" :bubble="false" />
-      <div class="chap mono"><b>09</b><i /><span>{{ t(`Agora na região`) }}</span></div>
-      <h2 class="display big">{{ t(`Manchetes`) }}</h2>
-      <div class="fs-row fs-l"><FaunaSil id="puma" /></div>
-      <Defer><LazyVoGlassList hydrate-on-visible variant="panel" tag="ul" class="n-list" :n="4" :step="8" lazy>
-        <li v-for="n in news" :key="n.id" class="n-item"><a :href="n.url" target="_blank" rel="noopener"><span class="mono">{{ (n.published_at || n.source.collected_at).slice(0, 10) }}</span><span class="n-t display">{{ n.title }}</span><span class="mono mut">{{ n.city }} · {{ n.source.name }}</span></a><ContributeBtn :city="n.city" kind="noticia" :note="n.title" :text="t('Sugerir fonte')" sm /></li>
-      </LazyVoGlassList></Defer>
-      <p class="mono mut cap">{{ t(`Só título e link, com cidade, fonte e data de publicação. Filtrado por município e tema (água, mineração, terras raras, radioatividade, ambiente). Coleta a cada 6 horas.`) }}</p>
-      <div class="fs-row fs-r"><FaunaSil id="perereca" /></div>
     </section>
 
     <!-- 11 DIRETORIO -->
@@ -341,7 +324,7 @@ const LIB = computed(() => [
   { l: 'Agentes', to: '#diretorio', c: String(agents.value.length || eg.value?.agents || '') },
   { l: 'Pontos de cultura e turismo', to: '/explorar?tipo=ponto_turistico#dir', c: String(ents('ponto_turistico').length) },
   { l: 'Nascentes', to: '/explorar?tipo=nascente#dir', c: String(ents('nascente').length) },
-  { l: 'Manchetes', to: '#news', c: String(ents('noticia').length) },
+  { l: 'Manchetes', to: '#agora', c: String(ents('noticia').length) },
   { l: 'Posts', to: '/posts', c: String(posts.value.length || '') },
   { l: 'Canais oficiais', to: '#canais', c: String(canais.value?.items?.length ?? '') },
 ])
@@ -413,63 +396,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 .bl-cta-k { margin:0; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--acc-t) }
 .bl-cta-p { max-width:52ch; line-height:1.5; margin:0 }
 .bl-cta-a { display:flex; flex-wrap:wrap; gap:.6rem }
-.hero { position:relative; min-height:100svh; color:#fff; display:flex; align-items:flex-end; overflow:hidden; background:#000 }
-.hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:kb 22s ease-out both }
-@keyframes kb { from { transform:scale(1.08) } to { transform:scale(1) } }
-.hero-shade { position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.05) 35%, rgba(0,0,0,.7)) }
-.hero::after { content:''; position:absolute; left:0; right:0; bottom:0; height:36px; background:linear-gradient(transparent, var(--bg)); z-index:6; pointer-events:none }
-.hero-in { position:absolute; bottom:0; left:0; z-index:2; pointer-events:none; width:100%; padding:0 var(--pad) clamp(1.5rem,4vw,3rem); animation:up 1s var(--ease) .15s both }
-@keyframes up { from { opacity:0; transform:translateY(30px) } to { opacity:1; transform:none } }
-.hero-meta { display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:space-between; margin-bottom:1.2rem }
-.hero-in a { pointer-events:auto } @media (min-width:1101px) { .hero:has(.hs-card.has-reel) .hero-h { font-size:clamp(3.4rem,6vw,6.2rem) } .hero:has(.hs-card.has-reel) .hero-p { max-width:24ch } } .hero-h { font-size:clamp(3.4rem,9.5vw,9rem); line-height:.88; margin:0; max-width:8ch }
-.hero-p { font:400 clamp(1.1rem,1.8vw,1.5rem)/1.25 var(--serif); max-width:30ch; margin:1.2rem 0 1.5rem; opacity:.92 }
-@media (max-width:800px), (max-width:1100px) and (max-height:540px) {
-  .hero { display:block; min-height:0 }
-  .hero-in { position:relative; display:flex; flex-direction:column; align-items:flex-start; padding:0; margin:0; animation:none }
-  .hero:has(.hs-card.has-reel) .hero-in { padding-inline-end:48px }
-  .hero-h { order:1; font-size:clamp(2.5rem,12vw,3.4rem); line-height:.94; max-width:100% }
-  .hero-p { order:2; max-width:32ch; margin:.55rem 0 .65rem; font-size:clamp(1rem,4.4vw,1.25rem) }
-  .hero-meta { order:3; margin:0; gap:.35rem 1.1rem; justify-content:flex-start; font-size:.8125rem; letter-spacing:.1em; opacity:.85 }
-  .hero-p2 { display:none }
-  .fs-row.fs-hero { order:4 }
-}
-@media (max-width:800px) and (max-height:760px) { .fs-row.fs-hero { display:none } }
-@media (max-width:800px) and (max-height:620px) { .hero-h { font-size:clamp(2rem,10vw,2.6rem) } }
-@media (max-width:800px) and (max-height:600px), (max-width:1100px) and (max-height:600px) {
-  .hero-p { display:none }
-  .hero-h { font-size:clamp(1.9rem,9vw,2.4rem) }
-  .hero-meta { font-size:.75rem }
-}
-@media (max-width:1100px) and (max-height:400px) {
-  .hero-meta { display:none }
-}
-@media (min-width:620px) and (max-width:1100px) and (max-height:600px) {
-  .hero-h { font-size:clamp(2rem,5.7vw,3.4rem) }
-  .hero-p { font-size:1rem }
-  .hero:has(.hs-card.has-reel) .hero-in { padding-inline-end:0 }
-}
-@media (max-width:1100px) and (max-height:540px) and (orientation:landscape) {
-  .hero-h { font-size:clamp(1.3rem, 5vw, 2rem) }
-  .hero-meta, .hero-p { display:none }
-  .fs-row.fs-hero { display:none }
-}
-.hero-hl { list-style:none; margin:0; padding:0; border-top:1px solid rgba(255,255,255,.5) }
-.hero-hl a { display:grid; grid-template-columns:3rem 1fr auto; align-items:baseline; gap:1rem; padding:.9rem 0; border-bottom:1px solid rgba(255,255,255,.5); color:#fff; text-decoration:none; transition:padding .4s var(--ease), color .3s }
-.hero-hl a:hover { padding-left:1rem; color:var(--acc) }
-.hero-hl b { font-weight:400; font-size:clamp(1.8rem,4vw,3.2rem); line-height:1 }
-@media (min-width:801px) and (max-width:1100px) and (min-height:541px) {
-  /* keep the site heading left of the slider card (and of the reel) */
-  .hero-h { max-width:calc(100vw - 430px - var(--pad) * 2 - 20px) }
-  .hero:has(.hs-card.has-reel) .hero-h { max-width:calc(100vw - 430px - min(34svh, 300px) * .5625 - var(--pad) * 2 - 36px) }
-}
-@media (min-width:801px) and (max-width:1100px) and (min-height:541px) and (max-height:760px) {
-  .hero-h { font-size:clamp(1.6rem, 4.6vw, 2.4rem) }
-  .hero-p { display:none }
-}
-@media (max-width:700px) { .hero-hl a { grid-template-columns:2rem 1fr } .hero-hl a > span:last-child { display:none } }
 .dir-stats, .ms-stats { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 0 } .dir-add { margin:1.2rem 0 0 } @media (max-width:800px) { .dir-add { display:flex; flex-direction:column; align-items:center; gap:.7rem } .dir-add > * { width:min(100%, 21rem) } }
-.band { padding:1.4rem 0; font-size:clamp(2.2rem,6vw,5rem); border-block:1px solid var(--hair); line-height:1 }
-.band i { color:var(--acc); font-style:normal } .band .dot { display:inline-block; width:.3em; height:.3em; background:var(--acc); transform:rotate(45deg); margin:0 .7em; vertical-align:middle }
 .manifesto .man-beats { display:grid; gap:clamp(3rem,8vw,6.5rem) }
 .man-b { display:grid; gap:1rem; grid-template-columns:1fr; align-items:start } .man-k { color:var(--acc-t); padding-top:.9rem; letter-spacing:.14em; text-transform:uppercase; font-size:0.8125rem } .vbg .man-k { color:inherit }
 .manifesto .man-t { font-size:clamp(1.6rem,3.8vw,3.4rem); line-height:1.08; margin:0; display:flex; flex-direction:column; gap:.28em; overflow:hidden; padding-block:.1em }
@@ -599,4 +526,29 @@ html.dark .man-l.c1 { background:#c4300f; color:#fff1e8 } html.dark .man-l.c1 em
 .tl .badge { align-self:start; justify-self:start; white-space:nowrap }
 .dam :deep(.bgv-scrim) { background:rgba(0,0,0,.74) }
 @media (max-width:800px) { .mapsec .ms-act { top:auto; bottom:1rem; height:auto } }
+.home-remake{--home-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='152' height='152'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.19'/%3E%3C/svg%3E");background:var(--bg);color:var(--ink)}
+:global(html.dark) .home-remake{--bg:#000;--paper:#17100d;--ink:#f6eee7;--mut:#c2b5ad;--hair:#3f3029;--dk:#080605;--dk-hair:#3f3029;--surface:#140e0b;--acc-t:#ff784f;--g-bg:#160f0dd9;--g-br:#624436}
+.home-remake > .sec{scroll-margin-top:80px;padding-block-end:clamp(4rem,8vw,8rem)}
+.home-remake > .sec:before{opacity:.48}
+.home-remake :deep(.chap){max-width:100%;gap:.67rem;margin-bottom:clamp(.75rem,2vw,1.45rem)}
+.home-remake :deep(.chap b){display:inline-grid;place-items:center;padding:.27rem .45rem;border:1px solid currentColor;border-radius:6px;font-variant-numeric:tabular-nums;color:inherit}
+.home-remake :deep(.chap i){flex:0 1 4rem}
+.home-remake > .sec :is(h2,h3){overflow-wrap:anywhere}
+.home-remake .big{font-size:clamp(2.3rem,8.8vw,7.4rem)}
+.home-highlights{background:#000;color:#f7efe7;padding:0 clamp(16px,5vw,76px) 54px;position:relative;overflow:hidden}
+.home-band{padding:1.1rem 0 1.6rem;color:#f58b64;background:#080504;border-top:1px solid #3e2a20;font-weight:650;letter-spacing:.14em}.home-band i{height:6px;width:6px;transform:rotate(45deg);background:currentColor}.home-band :deep(.mq-i){gap:1.1rem;padding-inline-end:1.1rem}
+@media(prefers-reduced-motion:reduce){.home-band :deep(.mq-t){transform:none!important}}
+.home-remake :deep(.hn){--dv:44px;background:var(--home-grain),radial-gradient(ellipse at 90% 10%,color-mix(in srgb,var(--acc) 14%,var(--bg)),var(--bg) 65%)}
+.home-remake :deep(.hn-search){background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.home-remake :deep(.hn-map){color:#180700;background:#ff784f;border-color:#ff784f}
+.home-remake :deep(.hn-map:hover){color:var(--bg);background:var(--ink);border-color:var(--ink)}
+:global(html.dark) .home-remake > :deep(.vbg .bgv-scrim){background:linear-gradient(152deg,#090402f0 2%,#1c0c06b3 44%,#000e 96%)}
+.home-manifesto-h{font-size:clamp(2.9rem,10vw,8.6rem);margin:0 0 clamp(1.5rem,5vw,4.5rem)}
+.home-remake .manifesto .man-l{border-radius:.18em;background:var(--paper);color:var(--ink);clip-path:none;padding:.2em .44em .26em;overflow-wrap:anywhere}
+:global(html.dark) .home-remake .manifesto .man-l{background:#17100df5;color:#fff0e3}
+:global(html.dark) .home-remake .manifesto .man-l.c0{background:#572212;color:#fff0e3}
+:global(html.dark) .home-remake .manifesto .man-l.c2{background:#35190f;color:#ffe3cd}
+:global(html.dark) .home-remake .manifesto .man-l em{color:#ff996e}
+.home-remake .manifesto .man-l.big{border-inline-start:.08em solid #ff784f}
+.home-remake .mapsec .ms-text,.home-remake .rush-cases,.home-remake .lib-rows,.home-remake .d-wrap{min-width:0}
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <div v-if="show" class="orn" :class="[cloudPos === 'top' ? 'cl-top' : 'cl-bot', { nowolf: !wolfOn, nosway: !swayOn, noclouds: !cloudsOn, 'orn-off': off }]" :style="orn_vars">
+  <div v-if="show" class="orn" :data-quiet-library="route.meta.quietLibraryOrnaments || undefined" :class="[cloudPos === 'top' ? 'cl-top' : 'cl-bot', { nowolf: !wolfOn, nosway: !swayOn, noclouds: !cloudsOn, 'orn-off': off }]" :style="orn_vars">
     <i class="orn-cloud oc1" :style="nuvem" aria-hidden="true" />
     <i class="orn-cloud oc2" :style="cloud2Style" aria-hidden="true" />
     <i class="orn-cloud oc3" :style="nuvem" aria-hidden="true" />
@@ -13,8 +13,8 @@
     <i v-if="wolfOn" class="orn-peg lobo" :style="loboS" aria-hidden="true" />
     <i v-if="sp.serra" class="orn-peg serra" :style="serraS" aria-hidden="true" />
   </div>
-  <button v-if="show && !isVideos" type="button" class="casc-mini" :class="{ on: off }" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true">{{ t('Cachoeiras') }}</button>
-  <span v-if="hint && show" class="casc-hint" :class="hint" aria-hidden="true">{{ t('Ver as cachoeiras da região') }}</span>
+  <button v-if="show && !isVideos && !route.meta.quietLibraryOrnaments" type="button" class="casc-mini" :class="{ on: off }" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true">{{ t('Cachoeiras') }}</button>
+  <span v-if="hint && show && !route.meta.quietLibraryOrnaments" class="casc-hint" :class="hint" aria-hidden="true">{{ t('Ver as cachoeiras da região') }}</span>
 </template>
 
 <script setup lang="ts">
@@ -150,5 +150,8 @@ html.dark .orn-cloud { opacity:.55 }
   .orn-cloud { animation:none; transform:none; left:12px }
   .orn-peg.lobo, .orn-peg.grove { animation:none; transform:none }
   .orn-peg.lobo { left:0; bottom:10px }
+}
+@media (max-width: 800px) {
+  .orn[data-quiet-library] :is(.orn-peg.casc,.orn-peg-hit) { display:none }
 }
 </style>

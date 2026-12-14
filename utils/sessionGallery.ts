@@ -1,10 +1,12 @@
+import { chamberSaveSource } from './reelDownload.mjs'
+
 export const sessionId = 'camara-2026-12-10'
 export const manifestUrl = 'https://vulcan-preview.earthguardians-host.workers.dev/api/reels/manifest'
 const mediaBase = 'https://vulcan-preview.earthguardians-host.workers.dev/videos/reels/'
 const publicStatus = new Set(['ok', 'ready', 'final', 'done', 'published', 'live'])
 export const categories = ['Empresa', 'Prefeitura', 'Vereadores', 'Coletivos e movimentos', 'Participação do público', 'Outras falas'] as const
 type Category = typeof categories[number]
-export type Clip = { id: string; title: string; category: Category; entity: string; person: string; url: string; note?: string }
+export type Clip = { id: string; title: string; category: Category; entity: string; person: string; url: string; canonicalSave: boolean; note?: string }
 type Assignment = [Category, string, string]
 const terra = 'Terra Viva Água Rara', rara = 'Rara é a Vida', camara = 'Câmara Municipal'
 const council = (name: string): Assignment => ['Vereadores', camara, name]
@@ -51,7 +53,12 @@ export function galleryClips(data: unknown): Clip[] {
     const verified = special?.file === r.file ? special : undefined
     const [category, entity, person] = verified?.assignment ?? (special ? undefined : bySpeaker.get(speaker)) ?? ['Outras falas', 'Sem categoria confirmada', special ? 'Crédito a confirmar' : speaker || 'Sem identificação']
     const version = (typeof r.v === 'string' || typeof r.v === 'number') ? `?v=${encodeURIComponent(r.v)}` : ''
-    out.set(r.id, { id:r.id, title, category, entity, person, url: mediaBase + r.file + version, note: verified?.note || (speaker === 'Leitura por Tiago Mafra' ? 'Leitura de pergunta recebida' : undefined) })
+    out.set(r.id, { id:r.id, title, category, entity, person, url: mediaBase + r.file + version, canonicalSave: chamberSaveSource({
+      file: r.file, v: typeof r.v === 'string' || typeof r.v === 'number' ? r.v : undefined,
+      url: r.url == null ? undefined : 'custom', src: r.src == null ? undefined : 'custom',
+      mp4: r.mp4 == null ? undefined : 'custom', download_url: r.download_url == null ? undefined : 'custom',
+      active_version: active.key, versions: [active],
+    }), note: verified?.note || (speaker === 'Leitura por Tiago Mafra' ? 'Leitura de pergunta recebida' : undefined) })
   }
   return [...out.values()].filter(clip => !repeated.has(clip.id))
 }

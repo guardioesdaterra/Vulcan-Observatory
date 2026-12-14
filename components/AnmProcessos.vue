@@ -64,4 +64,9 @@ watch([ree, q], () => (limit.value = 6))
 .anm-tag { margin-left:.6rem; padding:.1rem .5rem; border:1px solid var(--acc-t); border-radius:99px; color:var(--acc-t); font:600 0.7812rem var(--sans); letter-spacing:.08em; text-transform:uppercase }
 .anm-m { margin:1.5rem 0 }
 @media (max-width:800px) { .anm-l li { grid-template-columns:1fr; gap:.2rem } }
+@media (max-width:480px) {
+  .anm .chap { gap:.5rem }
+  .anm .chap i { flex:0 1 2rem }
+  .anm .chap span { min-width:0; overflow-wrap:anywhere }
+}
 </style>

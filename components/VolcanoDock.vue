@@ -314,7 +314,16 @@ svg.addEventListener("lostpointercapture",abort);
 dock.addEventListener("contextmenu",ev=>ev.preventDefault());
 on(window,"blur",()=>end(false));
 on(window,"scroll",()=>dirty=true,{passive:true});
-let rz=0;on(window,"resize",()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(size);});
+let resizePending=false,rz=0;
+on(window,"resize",()=>{
+ resizePending=true;
+ cancelAnimationFrame(rz);
+ rz=requestAnimationFrame(()=>{
+  if(document.hidden||document.documentElement.matches('.menu-open,.cm-lock'))return;
+  resizePending=false;size();
+ });
+});
+offs.push(()=>cancelAnimationFrame(rz));
 
 const seen=new Map();
 const measure=createDockPerformanceProbe();
@@ -325,10 +334,14 @@ watch(()=>route.fullPath,()=>{measure(performance.now(),false);sampleAfter=perfo
 function css(el,p,v){const k=el.id+p;if(seen.get(k)!==v){seen.set(k,v);el.style[p]=v;}}
 function frame(now){
  if(!alive)return;
- // Ignore hidden/covered routes and onboarding, and never swap while someone is holding the dock.
- const eligible=now>=sampleAfter&&!document.hidden&&!drag&&!document.documentElement.matches('.mapa-pg,.menu-open,.cm-lock,.vdock-hold')&&!document.querySelector('.onb-bd');
+ // Do not render behind overlays that hide the dock. Keep sampling frames so
+ // the next visible frame resumes without remounting or resetting navigation.
+ const covered=document.hidden||document.documentElement.matches('.menu-open,.cm-lock');
+ const eligible=!covered&&now>=sampleAfter&&!drag&&!document.documentElement.matches('.mapa-pg,.vdock-hold')&&!document.querySelector('.onb-bd');
  if(measure(now,eligible)){ useLightDock(); return; }
  raf=requestAnimationFrame(frame);
+ if(covered)return;
+ if(resizePending){cancelAnimationFrame(rz);resizePending=false;size();}
  const busy=drag||e>0||hz>0||hv>=0||dirty;
  if(!busy&&now-drawn<32)return;
  drawn=now;
@@ -449,6 +462,6 @@ html.vdock-hold .page-wrap { transform:scale(.9); transform-origin:50% var(--vdo
 .page-wrap { transition:transform .35s ease }
 html.menu-open .vdock, html.cm-lock .vdock { display:none }
 html.menu-open .vdock-hint, html.cm-lock .vdock-hint { display:none }
-@media (max-width: 800px) { html.has-dock .hs-card { bottom: calc(clamp(1.5rem, 4vw, 3rem) + var(--dock-h, 0px)) } }
+
 @media (prefers-reduced-motion: reduce) { .page-wrap { transition:none } html.vdock-hold .page-wrap { transform:none } }
 </style>

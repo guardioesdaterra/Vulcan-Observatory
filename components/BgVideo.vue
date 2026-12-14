@@ -39,6 +39,18 @@ const img = useImg()
 const poster = computed(() => img(props.poster || 'sc-' + props.clip.replace('scene-', '')))
 const box = ref<HTMLElement>(), vid = ref<HTMLVideoElement | null>(null)
 const enabled = ref(false), ready = ref(false)
+const documentarySurfaces = useDocumentarySurfaces()
+const onScreen = ref(false)
+let reported = false
+let viewportObserver: IntersectionObserver | undefined
+function reportDocumentary(showing: boolean) {
+  if (showing === reported) return
+  reported = showing
+  documentarySurfaces.value += showing ? 1 : -1
+}
+watch([onScreen, enabled, ready], ([visible, hasVideo, showing]) => {
+  reportDocumentary(visible && hasVideo && showing)
+}, { flush: 'sync' })
 // Floating "bubble": the same clip drawn on a canvas in a soft shape, so the film can be watched clearly while the section background stays blurred.
 // No extra download (it paints frames of the background video). Shape and side follow the clip number.
 const cv = ref<HTMLCanvasElement | null>(null)
@@ -135,6 +147,10 @@ onMounted(() => {
   if (reduce || !('IntersectionObserver' in window)) return
   const c = (navigator as any).connection
   if (c?.saveData) return
+  viewportObserver = new IntersectionObserver((entries) => {
+    onScreen.value = entries.at(-1)?.isIntersecting === true
+  })
+  viewportObserver.observe(box.value!)
   io = new IntersectionObserver(async (es) => {
     const on = es[es.length - 1]?.isIntersecting
     inView = !!on
@@ -155,7 +171,7 @@ onMounted(() => {
     io2.observe(box.value!)
   }, { immediate: true })
 })
-onBeforeUnmount(() => { disposed = true; inView = false; cancelAudioRetry?.(); cancelAnimationFrame(raf); io?.disconnect(); io2?.disconnect(); forget(props.bg); vid.value?.pause() })
+onBeforeUnmount(() => { disposed = true; inView = false; viewportObserver?.disconnect(); reportDocumentary(false); cancelAudioRetry?.(); cancelAnimationFrame(raf); io?.disconnect(); io2?.disconnect(); forget(props.bg); vid.value?.pause() })
 </script>
 
 <style scoped>

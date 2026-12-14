@@ -67,4 +67,13 @@ const f = (n: number) => n.toLocaleString(en.value ? 'en-US' : 'pt-BR', { minimu
 .cr-tb thead th { font:600 .75rem var(--mono, monospace); letter-spacing:.1em; text-transform:uppercase; border-bottom:2px solid currentColor }
 .cr-tb tbody th { font:400 1.25rem/1.1 var(--serif, serif) } .cr-tb tbody th a { color:inherit; text-decoration:none } .cr-tb tbody th a:hover { color:var(--acc-t); text-decoration:underline }
 .cr-s { font-size:.72rem; margin:1rem 0 0; opacity:.75 }
+@media (max-width:480px) {
+ .cr-tb th,.cr-tb td {padding-inline:.2rem;overflow-wrap:anywhere}
+ .cr-tb :is(th,td):first-child { width:32px; white-space:nowrap }
+ .cr-tb thead th { font-size:.6rem; letter-spacing:0; text-transform:none; overflow-wrap:normal }
+ .cr-tb thead th:nth-child(2) { width:35% }
+ .cr-tb :is(th,td):last-child { padding-inline-start:.55rem }
+ .cr-tb tbody th { font-size:.95rem }
+ .cr-tb tbody td:nth-last-child(-n+2) { font-size:.64rem; letter-spacing:0; white-space:nowrap }
+}
 </style>
