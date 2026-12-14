@@ -60,5 +60,5 @@ const ha = (n: number) => n.toLocaleString(en.value ? 'en-GB' : 'pt-BR') + ' ha'
 .pa-meta, .pa-attr, .pa-src { font-size:.78rem } .pa-attr { color:var(--mut) }
 .pa-src a { display:inline-flex; align-items:center; min-height:44px; margin-right:.9rem; color:var(--acc-t); overflow-wrap:anywhere }
 .pa-note { font-size:.75rem; max-width:70ch }
-@media (max-width:640px) { .pa-sel { margin-left:0; width:100% } .pa-sel select { flex:1; max-width:none } }
+@media (max-width:640px) { .pa-sel { margin-left:0; width:100% } .pa-sel select { flex:1 1 0; min-width:0; max-width:100% } }
 </style>

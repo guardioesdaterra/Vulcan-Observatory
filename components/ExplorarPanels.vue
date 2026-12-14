@@ -314,4 +314,9 @@ onMounted(() => {
 @media (min-width:641px) and (max-width:900px) { .xp-facts { grid-template-columns:repeat(2,1fr) } .xp-facts li { text-align:left } }
 @media (max-width:600px) { .xp-bars li { grid-template-columns:1fr 5rem } .xp-bar { grid-column:1 / -1; order:3 } }
 .xp-stats { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0 0 }
+@media (max-width:480px) {
+  .xp-s .chap { gap:.5rem }
+  .xp-s .chap i { flex:0 1 2rem }
+  .xp-s .chap span { min-width:0; overflow-wrap:anywhere }
+}
 </style>
