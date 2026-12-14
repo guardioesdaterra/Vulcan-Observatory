@@ -49,7 +49,7 @@ useHead(() => ({ title: `${t('Posts')} · Vulcan Observatory` }))
 <style scoped>
 .pwrap { position: relative }
 .mandala { position: absolute; pointer-events: none; opacity: .08; color: var(--acc-t, #d03608) }
-.m1 { width: clamp(180px, 26vw, 340px); top: -2rem; right: -4vw }
+.m1 { width: clamp(180px, 26vw, 340px); top: -2rem; right: max(calc(-1 * var(--pad)), -4vw) }
 .empty { padding: 2rem 0 }
 
 /* Bento: first covered post leads full-width, the rest flow in two columns. */
@@ -69,7 +69,7 @@ useHead(() => ({ title: `${t('Posts')} · Vulcan Observatory` }))
 .ptags { display: flex; flex-wrap: wrap; gap: .45rem; font-size: 0.7812rem; letter-spacing: .06em; text-transform: uppercase; opacity: .6 }
 .ptags span { border: 1px solid var(--hair); border-radius: 99px; padding: .15rem .55rem }
 .cta-row { margin-top: clamp(2rem, 5vw, 3rem) }
-@media (max-width: 700px) { .bento { grid-template-columns: 1fr } .m1 { width: 150px; right: -1rem } }
+@media (max-width: 700px) { .bento { grid-template-columns: 1fr } .m1 { width: 150px; right: max(calc(-1 * var(--pad)), -1rem) } }
 @media (prefers-reduced-motion: reduce) { .pcard { transition: none } .pcard:hover { transform: none } }
 .posts-switch { display:flex; gap:.55rem; margin:1.1rem 0 }
 .posts-switch a { min-height:44px; padding:.45rem .95rem; display:inline-flex; align-items:center; border:1px solid var(--hair); border-radius:1em }
