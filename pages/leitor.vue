@@ -5,6 +5,7 @@
       <div class="lt-tabs" role="tablist" :aria-label="L('Documento', 'Document')">
         <button v-for="d in docs" :key="d.id" type="button" role="tab" :aria-selected="doc === d.id" class="lt-tab" :class="{ on: doc === d.id }" @click="doc = d.id">{{ d.short }}</button>
       </div>
+      <p class="lt-lede-fold">{{ L('Trechos literais de documentos públicos sobre a mineração de terras raras no planalto, ao lado das afirmações que eles fazem. Cada afirmação traz a página, quem fala e como conferir. A citação é sempre do documento; o resto é nosso resumo.', 'Exact passages from public documents about rare earth mining on the plateau, next to the claims they make. Each claim gives the page, who is speaking and how to check it. The quote is always from the document; the rest is our summary.') }}</p>
       <p class="mono lt-meta">{{ cur.title }} · {{ cur.by }} · {{ fmtDate(cur.date) }} · <a :href="cur.url" target="_blank" rel="noopener" class="ext-ind">{{ L('Abrir o documento', 'Open the document') }}</a></p>
       <div class="lt-filters" role="group" :aria-label="L('Filtrar por situação', 'Filter by status')">
         <button v-for="f in filters" :key="f.id" type="button" class="lt-f" :class="{ on: st === f.id }" :aria-pressed="st === f.id" @click="st = f.id">{{ f.label }} <span class="mono">{{ f.n }}</span></button>
@@ -32,7 +33,6 @@
           </div>
         </li>
       </ol>
-      <p class="lt-lede-fold">{{ L('Trechos literais de documentos públicos sobre a mineração de terras raras no planalto, ao lado das afirmações que eles fazem. Cada afirmação traz a página, quem fala e como conferir. A citação é sempre do documento; o resto é nosso resumo.', 'Exact passages from public documents about rare earth mining on the plateau, next to the claims they make. Each claim gives the page, who is speaking and how to check it. The quote is always from the document; the rest is our summary.') }}</p>
       <section class="lt-send" aria-labelledby="lt-send-h">
         <h2 id="lt-send-h" class="display">{{ L('Leia junto', 'Read along') }}</h2>
         <p class="mut">{{ L('Achou um trecho que merece estar aqui? Envie com a página e como conferir. A equipe confere o trecho no documento antes de publicar. Respostas de empresas e órgãos entram com link e data.', 'Found a passage that belongs here? Send it with the page and how to check it. The team checks the passage against the document before publishing. Replies from companies and agencies go in with a link and a date.') }}</p>
@@ -105,18 +105,18 @@ useHead(() => ({ title: `${L('Leitor de estudos', 'Study reader')} · Vulcan Obs
 .lt-send { margin-top: 3rem; display: grid; gap: 1rem } .lt-send h2 { margin: 0; font-size: 2.4rem; font-weight: 400 } .lt-lede-fold { display:none; margin:2.5rem 0 0; max-width:70ch; font-size:.9375rem; line-height:1.55; opacity:.85 }
 @media (max-width: 760px) { .lt-row { grid-template-columns: minmax(0, 1fr); padding: 1rem } .lt-tab { flex: 1 1 100% } }
 @media (min-width:600px) and (max-width:1100px) and (max-height:440px) {
+  .lt-head.lt-head { padding-top:80px }
+  .lt-head.lt-head :deep(.ph-kick) { margin-bottom:.4rem }
   .lt-head :deep(.divider-pixel) { display:none }
-  .lt-head :deep(h1) { font-size:clamp(1.75rem, 5.2vw, 2.15rem); margin-bottom:4px }
-  .lt-head :deep(.lede) { max-width:min(70ch, 100%); line-height:1.14 }
+  .lt-head.lt-head :deep(h1) { font-size:clamp(1.75rem, 5.2vw, 2.15rem); margin-bottom:4px }
+  .lt-head :deep(.lede) { display:none }
   .lt-tabs { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:8px; margin:6px 0 .9rem; max-width:min(calc(100% - 96px), 620px) }
   .lt-tab { padding-inline:8px; line-height:1.15 }
-  /* WebGL dock: the hold-to-explore hint paints over the lower first fold, so the intro lede moves below the fold and the tabs sit above its band */
-  html:has(.vdock) .lt-head :deep(.lede) { display:none }
-  html:has(.vdock) .lt-lede-fold { display:block }
+  .lt-lede-fold { display:block; margin:0 0 .9rem }
 }
 @media (min-width:801px) and (max-width:1100px) and (max-height:440px) {
-  /* wide Contribuir pill at these widths needs more right clearance */
-  .lt-tabs { max-width:min(calc(100% - 250px), 620px) }
+  /* Keep the tabs clear of the floating Contribuir button. */
+  .lt-tabs { max-width:min(calc(100% - 112px), 620px) }
 }
 </style>
 <style>
