@@ -55,6 +55,10 @@ export function usePostCover() {
   const up = useHeroUploads()
   return (cover?: string | null): string => {
     if (!cover) return ''
+    // The legacy /videos/* Worker handles Câmara media, not this editorial reel.
+    if (cover === '/videos/rara-e-a-vida-reel.mp4' || cover === '/videos/rara-e-a-vida-reel.jpg') {
+      cover = cover.replace('/videos/', '/media/')
+    }
     if (cover.startsWith('up-')) return up.value[cover]?.url || ''
     if (cover.startsWith('/')) return base.replace(/\/$/, '') + cover
     return cover
