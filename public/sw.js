@@ -34,7 +34,31 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(r).then((res) => { if (res.ok) { const cp = res.clone(); caches.open(ASSETS).then((c) => c.put(r, cp)) } return res }).catch(() => caches.open(ASSETS).then((cache) => cache.match(r))))
     return
   }
-  if (p.startsWith('_nuxt/') || /\.(woff2?|webp|png|jpe?g|svg|ico)$/i.test(p)) { // hashed or static files: cache first, refresh in the background
+  // Fingerprinted Nuxt files are immutable. Metadata under _nuxt/builds and
+  // unfingerprinted public assets still use the refresh path below.
+  if (/^_nuxt\/(?:[\w-]{8}\.js|[^/]+\.[\w-]{8}\.(?:css|woff2?))$/.test(p)) {
+    const valid = (res) => {
+      if (res?.status !== 200 || res.redirected) return false
+      const mime = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase()
+      if (p.endsWith('.js')) return /^(?:text|application)\/(?:java|ecma)script$/.test(mime)
+      if (p.endsWith('.css')) return mime === 'text/css'
+      return p.endsWith('.woff2') ? /^(?:font\/woff2|application\/font-woff2)$/.test(mime) : /^(?:font\/woff|application\/(?:x-)?font-woff)$/.test(mime)
+    }
+    const immutable = (async () => {
+      const cache = await caches.open(ASSETS).catch(() => null)
+      const hit = await cache?.match(r).catch(() => undefined)
+      if (valid(hit)) return { response: hit }
+      const response = await fetch(r).catch(() => Response.error())
+      const stored = cache && valid(response)
+        ? cache.put(r, response.clone()).then(() => trim(ASSETS, 160)).catch(() => {})
+        : undefined
+      return { response, stored }
+    })()
+    e.waitUntil(immutable.then(({ stored }) => stored))
+    e.respondWith(immutable.then(({ response }) => response))
+    return
+  }
+  if (p.startsWith('_nuxt/') || /\.(woff2?|webp|png|jpe?g|svg|ico)$/i.test(p)) { // static files: cache first, refresh in the background
     e.respondWith(caches.open(ASSETS).then((cache) => cache.match(r)).then((m) => {
       const net = fetch(r).then((res) => { if (res.ok) { const cp = res.clone(); caches.open(ASSETS).then((c) => c.put(r, cp)).then(() => trim(ASSETS, 160)) } return res }).catch(() => m)
       return m || net
