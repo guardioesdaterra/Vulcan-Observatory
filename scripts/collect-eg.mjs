@@ -2,6 +2,7 @@
 // ANM mining claims and protected areas around Poços de Caldas. Trimmed to the plateau and rounded to keep the files small.
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { fetchText } from './lib.mjs'
+import { publicProtectedFeatures } from './protected-areas-public.mjs'
 
 const BASE = 'https://guardioesdaterra.github.io/EG-Maps/data'
 // Full ANM register (all active processes in the bbox, REE flag) written daily by the EG-Maps anm-sync action. ANM_BASE overrides the location.
@@ -30,7 +31,7 @@ export async function collectEg() {
   }
   if (!anmGeo.features?.length || anm.meta?.official?.missing_in_ours > 0) throw new Error('ANM register looks incomplete: ' + JSON.stringify(anm.meta?.official))
   const claims = { type: 'FeatureCollection', features: anmGeo.features.map((f) => ({ type: 'Feature', properties: { PROCESSO: f.properties.processo, FASE: f.properties.fase, NOME: f.properties.nome, SUBS: f.properties.substancia, AREA_HA: f.properties.area_ha, ree: !!f.properties.ree }, geometry: roundGeom(f.geometry) })) }
-  const protectedAreas = { type: 'FeatureCollection', features: prot.features.map((f) => ({ type: 'Feature', properties: Object.fromEntries(['name', 'kind', 'category', 'color', 'municipality', 'state', 'area_ha'].map((k) => [k, f.properties[k]])), geometry: roundGeom(f.geometry) })) }
+  const protectedAreas = { type: 'FeatureCollection', features: publicProtectedFeatures(prot.features).map((f) => ({ type: 'Feature', properties: Object.fromEntries(['name', 'kind', 'category', 'color', 'municipality', 'state', 'area_ha'].map((k) => [k, f.properties[k]])), geometry: roundGeom(f.geometry) })) }
   const byCat = {}
   for (const p of anm.processes) byCat[p.category ?? 'unknown'] = (byCat[p.category ?? 'unknown'] ?? 0) + 1
   const summary = {
