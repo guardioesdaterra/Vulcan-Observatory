@@ -52,6 +52,13 @@ export default defineNuxtConfig({
   runtimeConfig: { public: { googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '', sessionZipOrigin: process.env.NUXT_PUBLIC_SESSION_ZIP_ORIGIN || '', reelsIndexUrl: process.env.NUXT_PUBLIC_REELS_INDEX_URL || '', prataPublication: process.env.NUXT_PUBLIC_PRATA_PUBLICATION || PRATA_RELEASE_REVISION, almgPublication: process.env.NUXT_PUBLIC_ALMG_PUBLICATION || ALMG_RELEASE_REVISION } },
   nitro: { devProxy: process.env.VO_DEV_API ? { '/api': { target: process.env.VO_DEV_API + '/api', changeOrigin: true } } : undefined, prerender: { routes: ['/', '/biblioteca', '/biblioteca/documentarios/prata-ativa', '/conta', '/focous', '/boletim', '/mapa', '/explorar', '/sobre', '/fontes', '/perguntas', '/soberania', '/privacidade', '/termos', '/jornal', '/videos', '/videos/10.12', '/videos/almg', '/videos/prata-ativa', '/radio', '/links', '/cameras', '/superficie-exposta', '/admin-superficie', '/contribuir', '/lugar', ...Object.values(agentRoutes.active).map((slug) => '/agente/' + slug), '/posts', '/post', '/pessoa', '/pessoas', '/oportunidades', '/projetos', '/projetos/enviar', '/evento-12-dez', '/isso-me-afeta', '/leitor', '/boatos', '/agua-em-numeros', '/projeto', '/quem-bebe', '/curriculo', '/adicionar-pessoa', ...['caldas', 'pocos-de-caldas', 'aguas-da-prata', 'andradas', 'santa-rita-de-caldas', 'sao-joao-da-boa-vista', 'ibitiura-de-minas', 'bandeira-do-sul', 'divinolandia', 'santo-antonio-do-jardim', 'botelhos', 'sao-sebastiao-da-grama', 'vargem-grande-do-sul'].map((c) => '/municipio/' + c)], crawlLinks: false, ignore: ['/legacy'] } },
   hooks: {
+    'build:manifest'(manifest) {
+      // Combining editions is optional. Do not fetch the PDF library until the
+      // reader uses the merge button; Vite still resolves the dynamic import.
+      for (const [id, chunk] of Object.entries(manifest)) {
+        if (chunk.isDynamicEntry && /(?:^|\/)pdf-lib\/es\/index\.js$/.test(id)) chunk.prefetch = false
+      }
+    },
     // Static hosts need real HTML files for direct profile links. Fetch only the
     // published directory at build time; the profile/CV data still loads live.
     async 'prerender:routes'(ctx) {
