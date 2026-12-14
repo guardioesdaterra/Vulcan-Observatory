@@ -97,4 +97,9 @@ main.an .an-h3 { font-size:1.6rem; font-weight:400; margin:2rem 0 .4rem }
 main.an a { color:inherit }
 main.an .an-more { margin:1.2rem 0 0 }
 main.an .an-b { display:inline-flex; align-items:center; min-height:44px; padding:0 1.1rem; border:2px solid var(--ink); border-radius:99px; color:var(--ink); text-decoration:none; font-size:.8rem; font-weight:600 } main.an .an-b:hover { border-color:var(--acc); color:var(--acc-t) }
+@media (max-width:480px) {
+  main.an .an-n { gap:.45rem }
+  main.an .an-n i { flex:0 1 1.5rem }
+  main.an .an-n span { min-width:0; overflow-wrap:anywhere }
+}
 </style>

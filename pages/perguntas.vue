@@ -92,4 +92,9 @@ main.pq .pq-n { font-size:.85rem; overflow-wrap:anywhere }
 main.pq .pq-a, main.pq .pq-src a { color:var(--ink); overflow-wrap:anywhere } main.pq .pq-a:hover, main.pq .pq-src a:hover { color:var(--acc-t) }
 main.pq .pq-src { font-size:.7rem; color:var(--mut); max-width:70ch; margin:.2rem 0 0 }
 main.pq .pq-end { margin-top:2.5rem }
+@media (max-width:480px) {
+  main.pq .pq-sum { gap:.55rem }
+  main.pq .pq-sum li { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
+  main.pq .pq-sum .mono { font-size:.75rem; line-height:1.25 }
+}
 </style>
