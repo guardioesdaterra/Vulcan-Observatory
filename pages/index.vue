@@ -233,7 +233,7 @@
       <p class="dir-stats"><LiveStat :value="stChannels" :label="t(`canais oficiais`)" :stale="liveStale" /></p>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" type="button" :class="{ on: ctipo === k2 }" :aria-pressed="ctipo === k2" @click="ctipo = k2; canaisExpanded = false">{{ t(CHIP[k2] || 'todos') }}</button></div>
       <p class="mono canais-count" role="status">{{ locale === 'en' ? `Showing ${canaisVisible.length} of ${canaisShown.length} ${ctipo ? 'matching channels' : 'channels'}` : `Exibindo ${canaisVisible.length} de ${canaisShown.length} ${ctipo ? 'canais no filtro' : 'canais'}` }}</p>
-      <ul id="canais-list" class="dir-list">
+      <ul id="canais-list" class="dir-list" @focusin="placeTallCanaisFocus">
         <li v-for="c in canaisVisible" :key="c.url"><a :href="c.url" target="_blank" rel="noopener"><span class="mono">{{ t(CHIP[c.tipo] || c.tipo) }}<br />{{ c.ambito }}</span><span class="dir-n">{{ t(c.nome) }}<b v-if="c.tel" class="can-t mono">{{ c.tel }}</b><b v-if="c.app" class="can-t mono">APP</b><small class="can-q">{{ t(c.quem) }}</small></span><span class="mono">{{ t(c.status === 'ok' ? 'Site oficial' : 'Site oficial (confirmar)') }}</span></a></li>
       </ul>
       <button v-if="canaisShown.length > canaisInitial" type="button" class="btn line canais-more" aria-controls="canais-list" :aria-expanded="canaisExpanded" @click="canaisExpanded = !canaisExpanded">
@@ -275,6 +275,22 @@ const canaisExpanded = ref(false)
 const ctipo = ref('')
 const canaisShown = computed(() => (canais.items ?? []).filter((c) => !ctipo.value || c.tipo === ctipo.value))
 const canaisVisible = computed(() => canaisExpanded.value ? canaisShown.value : canaisShown.value.slice(0, canaisInitial))
+function placeTallCanaisFocus(event: FocusEvent) {
+  const row = event.target
+  if (!(row instanceof HTMLAnchorElement) || !row.matches(':focus-visible')) return
+  // Check after native focus scrolling. Keep it untouched whenever the whole row fits.
+  queueMicrotask(() => {
+    if (document.activeElement !== row) return
+    const style = getComputedStyle(row)
+    const top = parseFloat(style.scrollMarginBlockStart)
+    const end = parseFloat(style.scrollMarginBlockEnd)
+    if (!top || !end) return
+    const rect = row.getBoundingClientRect()
+    if (rect.height > window.innerHeight - top - end && rect.top < top - 1) {
+      window.scrollBy({ top: rect.top - top, behavior: 'instant' })
+    }
+  })
+}
 const q = ref(''); const kind = ref(''); const limit = ref(8)
 watch([q, kind], () => (limit.value = 8))
 const kinds = computed(() => { const m: Record<string, number> = {}; agents.value.forEach((a) => (m[a[5]] = (m[a[5]] || 0) + 1)); return Object.entries(m).map(([k, n]) => ({ k, n, label: labelOf(k) })).sort((a, b) => b.n - a.n) })
