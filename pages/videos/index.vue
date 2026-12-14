@@ -1,140 +1,59 @@
 <template>
-  <main class="videos-index">
-    <VideosUniverse />
-    <PageHead :kicker="kicker" :title="t('Vídeos')" :lede="locale === 'en' ? 'Choose an event to watch, download available files and see the details on this page.' : 'Escolha um evento para assistir, baixar os arquivos disponíveis e abrir as informações na mesma tela.'" />
-
-    <p v-if="events.length" class="step-label mono">01 · {{ t('Eventos') }}</p>
-    <nav class="ev-switch" :aria-label="locale === 'en' ? 'Events and documentaries' : 'Eventos e documentários'">
-      <button
-        v-for="ev in events"
-        :key="ev.id"
-        type="button"
-        class="ev-btn"
-        :class="{ on: selEvent === ev.id }"
-        :aria-pressed="selEvent === ev.id"
-        @click="chooseEvent(ev.id)"
-      >
-        <span class="ev-label">{{ ev.label }}</span>
-        <span class="ev-meta mono">{{ [fmtDate(ev.date), reelCount(ev.reels.length)].filter(Boolean).join(' · ') }}</span>
-      </button>
-      <button
-        type="button"
-        class="ev-btn ev-documentary"
-        :class="{ on: isPrata }"
-        :aria-pressed="isPrata"
-        @click="chooseEvent(PRATA_ID)"
-      >
-        <span class="ev-label">Prata Ativa</span>
-        <span class="ev-meta mono">{{ locale === 'en' ? 'Documentary · 2024' : 'Documentário · 2024' }}</span>
-      </button>
-    </nav>
-
-    <section v-if="!isPrata && current.id" class="event-panel" :aria-labelledby="'event-title-' + current.id">
-      <div>
-        <p class="step-label mono">02 · {{ locale === 'en' ? 'Watch, download and sources' : 'Assistir, baixar e fontes' }}</p>
-        <h2 :id="'event-title-' + current.id" class="event-heading">{{ current.label }}</h2>
-        <p v-if="current.description" class="event-description">{{ current.description }}</p>
-        <p class="event-meta mono">{{ [fmtDate(current.date), reelCount(current.reels.length)].filter(Boolean).join(' · ') }}</p>
-      </div>
-      <div class="event-actions">
-        <button v-if="isChamber" type="button" class="btn line" :disabled="!current.reels.some(v => v.ok)" @click="openCurrentReels">
-          {{ locale === 'en' ? 'Play all · Reels mode' : 'Assistir tudo · Modo reels' }}
-        </button>
-        <NuxtLink v-if="isChamber" class="btn line" to="/videos/10.12/">{{ locale === 'en' ? 'Open the dedicated session page' : 'Abrir a página dedicada da sessão' }}</NuxtLink>
-        <NuxtLink v-if="isAlmg" class="btn line" to="/videos/almg/">{{ locale === 'en' ? 'Open downloads and sources' : 'Abrir downloads e fontes' }}</NuxtLink>
-        <a v-if="isAlmg" class="btn line" href="https://www.youtube.com/watch?v=Ae3-z0W7oKM" target="_blank" rel="noopener noreferrer">{{ locale === 'en' ? 'Watch the official recording' : 'Assistir à gravação oficial' }}</a>
-        <a v-if="isAlmg" class="btn line" href="https://www.almg.gov.br/participe/painel/19493" target="_blank" rel="noopener noreferrer">{{ locale === 'en' ? 'Open the official agenda' : 'Abrir a pauta oficial' }}</a>
-      </div>
-      <p v-if="isAlmg && !almgAvailable" class="availability-note" role="status">{{ locale === 'en' ? 'The 27 MP4 cuts are temporarily unavailable. Watch and download actions stay off until the files pass a new verification.' : 'Os 27 cortes em MP4 estão temporariamente indisponíveis. As ações de assistir e baixar ficam desligadas até uma nova verificação dos arquivos.' }}</p>
-    </section>
-
-    <SessionGallery v-if="isChamber" initial-all :manifest="data" :status="status" @retry="refresh()" />
-
-    <AlmgArchiveGallery v-else-if="isAlmg" :clips="current.reels" :status="status" @retry="refresh()" />
-
-    <section v-else-if="isPrata" class="event-panel prata-panel" aria-labelledby="prata-panel-title">
-      <div>
-        <p class="step-label mono">02 · {{ locale === 'en' ? 'Documentary' : 'Documentário' }}</p>
-        <h2 id="prata-panel-title" class="event-heading">{{ prataDoc.title }}</h2>
-        <p class="event-description">{{ locale === 'en' ? 'Water, radioactivity and disputes over territory on the alkaline plateau.' : 'Água, radioatividade e as disputas pelo território no Planalto Alcalino.' }}</p>
-      </div>
-      <div class="event-actions">
-        <a class="btn line" :href="prataDoc.source" target="_blank" rel="noopener noreferrer">{{ locale === 'en' ? 'Watch the official film' : 'Assistir ao filme oficial' }}</a>
-        <NuxtLink class="btn line" to="/biblioteca/documentarios/prata-ativa/">{{ locale === 'en' ? 'Open the public record' : 'Abrir a ficha pública' }}</NuxtLink>
-        <NuxtLink class="btn line" :to="prataDoc.statements">{{ locale === 'en' ? 'Statements with timestamps' : 'Falas com minuto e fonte' }}</NuxtLink>
-        <NuxtLink class="btn line" to="/videos/prata-ativa/">{{ locale === 'en' ? 'Downloads and availability' : 'Downloads e disponibilidade' }}</NuxtLink>
-      </div>
-      <PrataCuts listing />
-      <p v-if="!prataPublication" class="availability-note" role="status">{{ locale === 'en' ? 'Cuts and downloadable files are not published yet.' : 'Os cortes e arquivos para download ainda não estão publicados.' }}</p>
-    </section>
-
-    <template v-if="showPeopleDirectory">
-    <div v-if="people.length" class="split">
-      <aside ref="peopleDirectory" class="dir" aria-labelledby="reel-people-title">
-        <p v-if="current.description" class="event-description">{{ current.description }}</p>
-        <p class="step-label mono">02 · {{ t('Pessoas') }}</p>
-        <h2 id="reel-people-title" class="dir-heading">{{ t('Quem você quer assistir?') }}</h2>
-        <ul id="reel-people-grid" class="dir-list">
-          <li v-for="person in visiblePeople" :key="person.id">
-            <button type="button" class="dir-btn" :class="{ on: selectedPerson?.id === person.id }" :aria-pressed="selectedPerson?.id === person.id" @click="choosePerson(person.id)">
-              <span class="dir-emblem" aria-hidden="true">
-                <span class="dir-initials">{{ initialsFor(person.name) }}</span>
-              </span>
-              <span class="dir-text">
-                <span class="dir-name">{{ person.name }}</span>
-                <span class="dir-count mono">{{ reelCount(person.reels.length) }}</span>
-              </span>
-            </button>
-          </li>
-        </ul>
-        <button v-if="people.length > PEOPLE_PREVIEW" ref="peopleToggle" type="button" class="dir-toggle" :aria-expanded="peopleExpanded" aria-controls="reel-people-grid" @click="togglePeople">
-          {{ peopleExpanded ? (locale === 'en' ? 'Show fewer people' : 'Mostrar menos pessoas') : (locale === 'en' ? `See all ${people.length} people` : `Ver todas as ${people.length} pessoas`) }}
-          <span aria-hidden="true">{{ peopleExpanded ? '−' : '+' }}</span>
-        </button>
-      </aside>
-
-      <section v-if="selectedPerson" ref="watchPanel" class="watch" :aria-label="t('Grade de vídeos do evento')">
-
-        <div class="clips-head">
-          <div>
-            <p class="step-label mono">03 · {{ reelCount(selectedPerson.reels.length) }}</p>
-            <h2 ref="watchHeading" tabindex="-1" class="watch-heading">{{ selectedPerson.name }}</h2>
+  <main class="watch-page">
+    <div class="watch-shell">
+      <header class="watch-mast">
+        <div class="watch-brand"><span class="mark" aria-hidden="true" /><h1 class="display">{{ l('Vídeos', 'Videos') }}</h1><span class="micro mast-label">{{ l('Observatório do Vulcão', 'Volcano Observatory') }}</span></div>
+        <label class="collection"><span class="micro">{{ l('Coleção', 'Collection') }}</span><select :value="selEvent" @change="chooseCollection(($event.target as HTMLSelectElement).value)"><option v-for="item in collections" :key="item.id" :value="item.id">{{ item.label }}</option></select></label>
+      </header>
+      <div class="watch-layout">
+        <section class="screen" :class="{ portrait: !!picked, 'has-poster': !!poster, 'is-playing': !!armed && !problem }" :aria-label="l('Player principal', 'Main player')">
+          <div v-if="poster && !armed" class="ambient" aria-hidden="true"><img :src="poster" alt="" /></div>
+          <img v-if="sourceUrl" class="source-still" :src="sourceStill" alt="" width="960" height="540" decoding="async" />
+          <img v-if="poster && !armed" class="still" :src="poster" alt="" width="480" height="854" fetchpriority="high" decoding="async" @error="hidePoster" />
+          <video v-if="armed && picked && !problem" :key="activeUrl(picked)" ref="media" class="watch-video" :src="activeUrl(picked)" controls playsinline preload="none" :aria-label="watchTitle" @error="problem = true" />
+          <div v-if="!armed || problem" class="screen-center" :class="{ 'status-center': !picked || problem }">
+            <template v-if="picked">
+              <p v-if="problem" class="screen-msg" role="status">{{ l('Este vídeo não abriu.', 'This video did not load.') }}</p>
+              <button type="button" class="play" :aria-label="problem ? l('Tentar reproduzir novamente', 'Try playback again') : l('Reproduzir vídeo', 'Play video')" @click="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z" fill="currentColor" /></svg><span>{{ problem ? l('Tentar de novo', 'Try again') : l('Assistir', 'Watch') }}</span></button>
+            </template>
+            <template v-else-if="sourceUrl">
+              <span class="screen-dossier micro">{{ l('ARQUIVO ORIGINAL', 'ORIGINAL RECORD') }}</span>
+              <a class="play" :href="sourceUrl" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l12-7z" fill="currentColor" /></svg><span>{{ l('Assistir na fonte', 'Watch at the source') }}</span></a>
+            </template>
+            <template v-else>
+              <p class="screen-msg" role="status">{{ ready ? l('Não foi possível abrir o acervo.', 'The archive could not be loaded.') : l('Carregando o acervo…', 'Loading the archive…') }}</p>
+              <button v-if="ready" type="button" class="screen-retry" @click="refresh()">{{ l('Tentar de novo', 'Try again') }}</button>
+            </template>
           </div>
-          <button type="button" class="btn line reels-open" aria-haspopup="dialog" @click="openReels">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3" /><path d="M10.5 9.5v5l4-2.5-4-2.5Z" fill="currentColor" stroke="none" /></svg>
-            {{ locale === 'en' ? 'Play all · Reels mode' : 'Assistir tudo · Modo reels' }}
-          </button>
-        </div>
-        <button type="button" class="dir-back" @click="returnToPeople">↑ {{ locale === 'en' ? 'Choose another person' : 'Escolher outra pessoa' }}</button>
-        <ul v-if="selectedPerson.reels.length" class="clips">
-          <li
-            v-for="(v, i) in selectedPerson.reels"
-            :key="v.id"
-            class="clip"
-            :class="{ on: activeReel?.id === v.id, pending: !v.ok }"
-          >
-            <button type="button" class="clip-hit" :title="[v.speaker, v.title].filter(Boolean).join(' · ')" :disabled="!v.ok" :aria-current="activeReel?.id === v.id ? 'true' : undefined" :aria-label="v.ok ? t('Assistir') + ': ' + [v.speaker, v.title].filter(Boolean).join(' · ') : v.speaker + ' — ' + t('Em finalização')" @click="watchReel(v)">
-              <span class="clip-thumb">
-                <img v-if="thumbFor(v)" :src="thumbFor(v)" alt="" loading="lazy" @error="hideThumb">
-                <svg v-if="v.ok" class="clip-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" /></svg>
-              </span>
-              <span class="clip-body">
-                <span class="clip-idx mono">{{ String(i + 1).padStart(2, '0') }}</span>
-                <span class="clip-title serif">{{ v.title || v.speaker }}</span>
-                <span class="clip-foot mono">
-                  <span v-if="v.duration" class="clip-dur">{{ v.duration }}</span>
-                  <span v-if="v.versions.length > 1" class="clip-vers">{{ v.versions.length }} {{ t('versões') }}</span>
-                  <span class="badge" :class="v.ok ? 'ok' : 'warn'">{{ v.ok ? t('Disponível') : t('Em finalização') }}</span>
-                </span>
-              </span>
-            </button>
-          </li>
-        </ul>
-        <p v-if="data.updated_at || data.generated_at" class="mono muted stage-note">{{ t('Atualizado em') }} {{ fmt(data.updated_at || data.generated_at) }}</p>
-      </section>
+        </section>
+        <aside class="watch-side">
+          <div class="watch-info" aria-live="polite">
+            <p class="micro watch-kicker"><i aria-hidden="true" /><span>{{ collectionKicker }}</span><span v-if="picked" class="watch-count">{{ formatN(position + 1) }} / {{ formatN(sequence.length) }}</span></p>
+            <h2 class="display watch-title">{{ watchTitle }}</h2>
+            <p v-if="picked && showSpeaker(picked)" class="watch-byline">{{ showSpeaker(picked) }}<template v-if="picked.duration"> <span aria-hidden="true">·</span> {{ picked.duration }}</template></p>
+            <p v-else-if="sourceUrl" class="watch-byline">{{ l('A reprodução abre na fonte oficial.', 'Playback opens at the official source.') }}</p>
+          </div>
+          <nav v-if="picked" class="watch-nav" :aria-label="l('Sequência de vídeos', 'Video sequence')">
+            <button type="button" :disabled="position <= 0" :aria-label="l('Corte anterior', 'Previous clip')" @click="step(-1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+            <div><span class="micro">{{ position + 1 < sequence.length ? l('A seguir', 'Up next') : l('Último corte', 'Last clip') }}</span><strong>{{ upcoming?.title || upcoming?.speaker || l('Fim da sequência', 'End of the sequence') }}</strong></div>
+            <button type="button" :disabled="!upcoming" :aria-label="l('Próximo corte', 'Next clip')" @click="step(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5 7 7-7 7"/></svg></button>
+          </nav>
+          <div v-if="picked" class="watch-tools">
+            <label class="select-clip"><span class="micro">{{ l('Ir para um corte', 'Jump to a clip') }}</span><select :value="picked.id" @change="selectClip(($event.target as HTMLSelectElement).value)"><option v-for="(clip,i) in sequence" :key="clip.id" :value="clip.id">{{ formatN(i+1) }} · {{ clip.title || clip.speaker }}</option></select></label>
+            <button type="button" class="reels-mode" @click="openFeed(picked.id)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="m11 9 4 3-4 3z"/></svg>{{ l('Modo reels', 'Reels mode') }}</button>
+          </div>
+          <LazyChamberBulkDownloads v-if="isChamber && ready && chamberClips.length" :clips="chamberClips" :current-id="picked?.id" />
+          <p v-else-if="isAlmg || isPrata" class="watch-byline source-note">{{ l('Os cortes em MP4 não estão disponíveis para download em massa. Consulte a fonte oficial e a ficha abaixo.', 'The MP4 clips are not available for bulk download. See the official source and record below.') }}</p>
+          <div class="watch-links">
+            <NuxtLink v-if="isChamber" to="/videos/10.12/">{{ l('Sessão completa e downloads', 'Full session and downloads') }}</NuxtLink>
+            <NuxtLink v-if="isAlmg" to="/videos/almg/">{{ l('Ficha e fontes da ALMG', 'ALMG record and sources') }}</NuxtLink>
+            <NuxtLink v-if="isPrata" to="/biblioteca/documentarios/prata-ativa/">{{ l('Ficha do documentário', 'Documentary record') }}</NuxtLink>
+            <NuxtLink v-if="isPrata" to="/videos/prata-ativa/">{{ l('Cortes e disponibilidade', 'Clips and availability') }}</NuxtLink>
+            <a v-if="isAlmg" href="https://www.almg.gov.br/participe/painel/19493" target="_blank" rel="noopener noreferrer">{{ l('Pauta oficial', 'Official agenda') }}</a>
+          </div>
+        </aside>
+      </div>
     </div>
-    <p v-else class="mono muted stage-empty">{{ t('Os cortes estão saindo da edição um a um: cada vídeo aprovado entra nesta grade automaticamente.') }}</p>
-    </template>
     <ReelsFeed v-if="reelsOpen && feedReels.length" :key="feedStartId" :reels="feedReels" :start-id="feedStartId" :event-label="current.label" :event-date="fmtDate(current.date) || current.date" :api="isAlmg ? almgReelsApi : reelsApi" @close="closeFeed" />
   </main>
 </template>
@@ -143,6 +62,7 @@
 import { chamberDownloadUrl, chamberSaveSource } from '~/utils/reelDownload.mjs'
 import { almgGalleryReadyIds } from '~/utils/almgGalleryReady.mjs'
 import { ALMG_ID, almgCutLabel } from '~/utils/almgPublication.mjs'
+import { galleryClips } from '~/utils/sessionGallery'
 import { PRATA_DOCUMENTARY } from '~/content/prata-documentary'
 // The grid reads the public reels manifest served by the Worker (written as the
 // editors finalize each cut). No local manifest: new videos appear on their own.
@@ -168,7 +88,6 @@ type EventVM = { id: string; label: string; description: string; date: string; r
 
 const { t, locale } = useLocale()
 const prataDoc = PRATA_DOCUMENTARY
-const prataPublication = useRuntimeConfig().public.prataPublication
 const PRATA_ID = 'prata-ativa'
 const CHAMBER_ID = 'camara-2026-12-10'
 const almgRevision = useRuntimeConfig().public.almgPublication
@@ -270,38 +189,12 @@ const events = computed<EventVM[]>(() => {
     }
   })
 })
-const selEvent = ref('')
-watch(events, (list) => { if (selEvent.value !== PRATA_ID && list.length && !list.some((e) => e.id === selEvent.value)) selEvent.value = list[0].id }, { immediate: true })
-const current = computed<EventVM>(() => events.value.find((e) => e.id === selEvent.value) || events.value[0] || { id: '', label: '', description: '', date: '', reels: [] })
+const selEvent = ref(CHAMBER_ID)
+const current = computed<EventVM>(() => events.value.find(e => e.id === selEvent.value) || { id: '', label: '', description: '', date: '', reels: [] })
 const isPrata = computed(() => selEvent.value === PRATA_ID)
-const isChamber = computed(() => !isPrata.value && current.value.id === CHAMBER_ID)
-const isAlmg = computed(() => !isPrata.value && current.value.id === ALMG_ID)
-const almgAvailable = computed(() => isAlmg.value && current.value.reels.length === 27 && current.value.reels.every(v => v.ok))
-const showPeopleDirectory = computed(() => !isPrata.value && !isChamber.value && !isAlmg.value)
-
-type PersonGroup = { id: string; name: string; reels: ReelVM[] }
-const people = computed(() => {
-  const byPerson = new Map<string, PersonGroup>()
-  for (const reel of current.value.reels) {
-    const group = byPerson.get(reel.personId)
-    if (group) group.reels.push(reel)
-    else byPerson.set(reel.personId, { id: reel.personId, name: reel.personName, reels: [reel] })
-  }
-  return [...byPerson.values()].sort((a, b) => a.name.localeCompare(b.name, locale.value === 'en' ? 'en-US' : 'pt-BR'))
-})
-const personId = ref('')
-// Selection always lands: when no person was explicitly picked (initial load,
-// manifest refresh, event switch), the directory's first person is selected.
-const selectedPerson = computed(() => people.value.find((p) => p.id === personId.value) || people.value[0])
-
-// The inline player always has a reel loaded: the first ready cut of the
-// selected person, or the cut the visitor explicitly picked.
+const isChamber = computed(() => selEvent.value === CHAMBER_ID)
+const isAlmg = computed(() => selEvent.value === ALMG_ID)
 const activeId = ref('')
-const activeReel = computed<ReelVM | null>(() => {
-  const reels = selectedPerson.value?.reels || []
-  const picked = reels.find((v) => v.id === activeId.value && v.ok)
-  return picked || reels.find((v) => v.ok) || null
-})
 const reelsOpen = ref(false)
 const feedReels = shallowRef<ReelVM[]>([])
 const feedStartId = ref('')
@@ -324,9 +217,9 @@ const chooseEvent = (id: string) => {
 // rewrites the current URL keeping every other param.
 const feedPushed = ref(false)
 const openFeed = (startId: string) => {
-  if (!current.value.reels.some(v => v.ok)) return
+  if (!sequence.value.some(v => v.id === startId)) return
   if (route.value.query.reel === startId) {
-    feedReels.value = current.value.reels.filter(v => v.ok)
+    feedReels.value = sequence.value
     feedStartId.value = startId
     reelsOpen.value = true
     return
@@ -334,8 +227,6 @@ const openFeed = (startId: string) => {
   feedPushed.value = true
   router.push({ query: { ...route.value.query, reel: startId } })
 }
-const openReels = () => openFeed(activeReel.value?.id || '')
-const openCurrentReels = () => openFeed(current.value.reels.find(v => v.ok)?.id || '')
 const closeFeed = () => {
   if (feedPushed.value) {
     feedPushed.value = false
@@ -358,64 +249,21 @@ watch([() => route.value.query.reel, events], ([id]) => {
   const reel = ev?.reels.find(r => r.id === id)
   if (!ev || !reel) { reelsOpen.value = false; return }
   selEvent.value = ev.id
-  personId.value = reel.personId
-  if (!reel.ok) { reelsOpen.value = false; feedReels.value = []; return }
-  feedReels.value = ev.reels.filter(x => x.ok)
+  activeId.value = reel.id
+  const safe = ev.id === CHAMBER_ID ? new Set(galleryClips(data.value).map(v => v.id)) : null
+  const playable = ev.reels.filter(x => x.ok && (!safe || safe.has(x.id)))
+  if (!playable.includes(reel)) { reelsOpen.value = false; feedReels.value = []; return }
+  feedReels.value = playable
   feedStartId.value = id
   reelsOpen.value = true
 }, { immediate: true })
-const PEOPLE_PREVIEW = 4
-const peopleExpanded = ref(false)
-const visiblePeople = computed(() => {
-  if (peopleExpanded.value) return people.value
-  const first = people.value.slice(0, PEOPLE_PREVIEW)
-  const selected = selectedPerson.value
-  return selected && !first.includes(selected) ? [...first.slice(0, -1), selected] : first
-})
-const initialsFor = (name: string) => name.trim().split(/\s+/).slice(0, 2).map(word => [...word][0] || '').join('').toUpperCase()
-const watchPanel = ref<HTMLElement | null>(null)
-const watchHeading = ref<HTMLElement | null>(null)
-const peopleDirectory = ref<HTMLElement | null>(null)
-const peopleToggle = ref<HTMLButtonElement | null>(null)
-const togglePeople = async () => {
-  const previous = new Set(visiblePeople.value.map(person => person.id))
-  peopleExpanded.value = !peopleExpanded.value
-  await nextTick()
-  if (peopleExpanded.value) {
-    const index = people.value.findIndex(person => !previous.has(person.id))
-    peopleDirectory.value?.querySelectorAll<HTMLButtonElement>('.dir-btn')[index]?.focus()
-  } else peopleToggle.value?.focus()
-}
-const choosePerson = async (id: string) => {
-  personId.value = id
-  activeId.value = ''
-  await nextTick()
-  if (import.meta.client && window.matchMedia('(max-width: 1080px)').matches) {
-    watchPanel.value?.scrollIntoView({ block: 'start' })
-    watchHeading.value?.focus({ preventScroll: true })
-  }
-}
-const returnToPeople = () => {
-  const selected = peopleDirectory.value?.querySelector<HTMLButtonElement>('.dir-btn[aria-pressed="true"]')
-  selected?.scrollIntoView({ block: 'center' })
-  selected?.focus({ preventScroll: true })
-}
-const watchReel = (v: ReelVM) => {
-  if (!v.ok) return
-  activeId.value = v.id
-  openFeed(v.id)
-}
-// Switching events clears the explicit pick; the computed fallback selects
-// the new event's first person on its own.
-watch(selEvent, () => { personId.value = ''; activeId.value = ''; peopleExpanded.value = false; reelsOpen.value = false }, { flush: 'sync' })
-const reelCount = (n: number) => `${n} ${n === 1 ? t('vídeo') : t('vídeos')}`
+watch(selEvent, () => { activeId.value = ''; reelsOpen.value = false }, { flush: 'sync' })
 
 // Real frames extracted from each published reel, served as static assets
 // alongside the site. Reels published after the last frame batch simply fall
 // back to the plain card until the next batch lands.
 const appBase = useRuntimeConfig().app.baseURL.replace(/\/?$/, '/')
 const thumbFor = (v?: Pick<ReelVM, 'id'>) => v ? `${appBase}reels/thumbs/${encodeURIComponent(v.id)}.webp` : ''
-const hideThumb = (e: Event) => { (e.target as HTMLImageElement | null)?.remove() }
 
 // Alternate cuts may have separate copy. Never reuse the active post caption
 // or headline for an alternate cut unless the manifest supplies it explicitly.
@@ -442,136 +290,69 @@ const activeFile = (v: ReelVM) => {
   try { return decodeURIComponent(name) } catch { return name }
 }
 
-const fmt = (d?: string) => d ? new Date(d).toLocaleDateString(locale.value === 'en' ? 'en-US' : 'pt-BR') : t('sem data')
-const kicker = computed(() => events.value.length > 1
-  ? `${events.value.length} ${t('eventos')}`
-  : events.value[0] ? [events.value[0].label, fmtDate(events.value[0].date)].filter(Boolean).join(' · ') : t('Vídeos'))
-
 const fmtDate = (d?: string) => d ? new Date(d + 'T12:00:00').toLocaleDateString(locale.value === 'en' ? 'en-US' : 'pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }) : ''
 
+const l = (pt: string, en: string) => locale.value === 'en' ? en : pt
+const collections = computed(() => [
+  { id: CHAMBER_ID, label: l('Câmara · 10/12', 'City Council · 12/10') },
+  { id: ALMG_ID, label: l('ALMG · 18/11', 'ALMG · 11/18') },
+  { id: PRATA_ID, label: 'Prata Ativa' },
+  ...events.value.filter(e => e.id !== CHAMBER_ID && e.id !== ALMG_ID).map(e => ({ id: e.id, label: e.label })),
+])
+const ready = computed(() => status.value !== 'idle' && status.value !== 'pending')
+const img = useImg()
+const sourceStill = computed(() => img(isPrata.value ? 'sc-01' : 'agua-nao-de-minerio'))
+const sourceUrl = computed(() => isPrata.value ? prataDoc.source : isAlmg.value ? 'https://www.youtube.com/watch?v=Ae3-z0W7oKM' : '')
+const chamberClips = computed(() => galleryClips(data.value))
+const chamberSafe = computed(() => new Set(chamberClips.value.map(v => v.id)))
+const sequence = computed(() => isPrata.value || isAlmg.value ? [] : current.value.reels.filter(v => v.ok && (!isChamber.value || chamberSafe.value.has(v.id))))
+const picked = computed(() => sequence.value.find(v => v.id === activeId.value) || sequence.value[0] || null)
+const position = computed(() => picked.value ? sequence.value.indexOf(picked.value) : -1)
+const upcoming = computed(() => sequence.value[position.value + 1])
+const formatN = (n: number) => String(n).padStart(2, '0')
+const collectionKicker = computed(() => isChamber.value ? l('Câmara municipal · 10.12.2026', 'City Council · Dec 10, 2026') : isPrata.value ? l('Documentário · 2024', 'Documentary · 2024') : isAlmg.value ? l('Audiência pública · 18.11.2025', 'Public hearing · Nov 18, 2025') : current.value.label || l('Acervo do Vulcão', 'Volcano Archive'))
+const watchTitle = computed(() => picked.value ? showTitle(picked.value) || showSpeaker(picked.value) : isPrata.value ? 'Prata Ativa' : isAlmg.value ? l('Assembleia Legislativa de Minas Gerais', 'Minas Gerais Legislative Assembly') : l('Sessão da Câmara', 'City Council session'))
+const poster = computed(() => picked.value && !missing.value.has(picked.value.id) ? thumbFor(picked.value) : '')
+const missing = ref(new Set<string>())
+function hidePoster() { if (picked.value) missing.value = new Set([...missing.value, picked.value.id]) }
+const armedUrl = ref(''), problem = ref(false)
+const armed = computed(() => !!picked.value && armedUrl.value === activeUrl(picked.value))
+const media = ref<HTMLVideoElement | null>(null)
+const dismissPlayer = () => { media.value?.pause(); armedUrl.value = ''; problem.value = false }
+watch(reelsOpen, v => { if (v) dismissPlayer() })
+async function play() {
+  if (!picked.value) return
+  problem.value = false
+  armedUrl.value = activeUrl(picked.value)
+  await nextTick()
+  try { await media.value?.play() } catch { /* Native controls remain available if autoplay policy rejects play. */ }
+}
+function chooseCollection(id: string) { if (!collections.value.some(item => item.id === id)) return; dismissPlayer(); chooseEvent(id) }
+function selectClip(id: string) { if (id !== picked.value?.id && sequence.value.some(v => v.id === id)) { dismissPlayer(); activeId.value = id } }
+function step(offset: number) { const next = sequence.value[position.value + offset]; if (next) selectClip(next.id) }
+
+definePageMeta({ dedicatedContribution: true })
 useHead({ title: 'Vídeos · Observatório do Vulcão' })
 </script>
 
 <style scoped>
-main { position: relative; z-index: 1; color: #f7f2ea; --hair: rgba(243, 238, 231, .22); --mut: rgba(243, 238, 231, .68); --acc-t: #FDAA59 }
-
-/* Event switch */
-.ev-switch { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: clamp(1.4rem, 3vw, 2.2rem) }
-.ev-btn { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; padding: .9rem 1.3rem; border-radius: calc(var(--r) / 1.5); border: 1px solid rgba(253, 170, 89, .35); background: linear-gradient(160deg, rgba(13, 16, 32, .72), rgba(4, 6, 14, .6)); backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5); color: #f7f2ea; cursor: pointer; text-align: left; transition: border-color .3s, box-shadow .3s, transform .3s; font: inherit }
-.ev-documentary { text-decoration: none }
-.ev-btn:hover { border-color: #FDAA59; transform: translateY(-2px) }
-.ev-btn.on { border-color: #FDAA59; box-shadow: 0 0 0 1px rgba(253, 170, 89, .35), 0 10px 34px rgba(253, 170, 89, .16); background: linear-gradient(160deg, rgba(253, 170, 89, .16), rgba(13, 16, 32, .7)) }
-.ev-label { font-size: 1.05rem; letter-spacing: .01em; color: #fff4e2 }
-.ev-meta { color: rgba(243, 238, 231, .78); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase }
-.ev-btn.on .ev-meta { color: #ffd9a8 }
-
-.step-label { color: #ffd9a8; font-size: .77rem; letter-spacing: .12em; margin: 0 0 .65rem }
-.event-description { color: #eee8df; max-width: 60ch; margin: 0 0 1.5rem }
-.event-panel { display:grid; gap:1rem; border:1px solid rgba(253,170,89,.34); border-radius:calc(var(--r) / 1.3); background:linear-gradient(160deg,rgba(13,16,32,.78),rgba(4,6,14,.68)); backdrop-filter:blur(14px) saturate(1.35); -webkit-backdrop-filter:blur(14px) saturate(1.35); padding:clamp(1rem,2.6vw,1.6rem); margin:0 0 1.25rem }
-.event-heading { margin:0; color:#fff4e2; font:400 clamp(1.8rem,4vw,3.4rem)/1 var(--serif); overflow-wrap:anywhere }
-.event-meta { margin:.65rem 0 0; color:#ffd9a8; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase }
-.event-actions { display:flex; flex-wrap:wrap; gap:.65rem }
-.event-actions .btn { min-height:44px; color:#fff4e2; border-color:rgba(253,170,89,.56); background:#120e0b; text-decoration:none }
-.event-actions .btn:hover { background:#ffc381; color:#211207; border-color:#ffc381 }
-.event-actions .btn[disabled] { opacity:.45; pointer-events:none }
-.availability-note { margin:0; max-width:72ch; border:1px solid rgba(253,170,89,.32); border-radius:.8rem; padding:.75rem .9rem; color:#ffe0b8; background:rgba(253,170,89,.09) }
-.prata-panel { margin-bottom:clamp(2rem,5vw,4rem) }
-.unavailable-list { margin:0 0 clamp(2rem,5vw,4rem) }
-.unavailable-list ol { list-style:none; margin:1rem 0 0; padding:0; display:grid; gap:.55rem }
-.unavailable-list li { display:grid; grid-template-columns:3rem minmax(0,1fr) auto; align-items:center; gap:.75rem; border:1px solid rgba(243,238,231,.18); border-radius:.75rem; background:rgba(13,16,32,.62); padding:.75rem .85rem }
-.cut-index { color:#ffd9a8; letter-spacing:.1em }
-.cut-main { display:grid; min-width:0 }
-.cut-main strong, .cut-main small { overflow-wrap:anywhere }
-.cut-main small { color:rgba(243,238,231,.68); margin-top:.18rem }
-.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 }
-
-/* Half-page split: people and entities on the left, player on the right. */
-.split { display: grid; grid-template-columns: minmax(17rem, .85fr) minmax(0, 1.15fr); gap: clamp(1rem, 2.4vw, 1.6rem); align-items: start; margin-bottom: clamp(2rem, 5vw, 4rem) }
-
-/* People use the same thumbnail grid on touch and desktop. */
-.dir { position:sticky; top:5.25rem; max-height:calc(100dvh - 6.5rem); overflow:auto; scrollbar-width:thin; padding:0 .35rem .35rem; min-width:0; scroll-margin-top:6rem; }
-.dir-heading, .watch-heading { margin:0 0 .8rem; color:#fff4e2; font:400 clamp(1.5rem,3vw,2.2rem)/1.05 var(--serif); overflow-wrap:anywhere; }
-.dir-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; padding:0; margin:0; list-style:none; }
-.dir-btn { position:relative; display:grid; grid-template-rows:auto 1fr; min-width:0; width:100%; height:100%; padding:0; color:#fff8ee; text-align:left; font:inherit; cursor:pointer; border:1px solid #70523a; background:#100e0c; box-shadow:3px 3px #0009; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
-.dir-btn::after { content:''; position:absolute; top:4px; right:4px; width:10px; height:10px; border-top:2px solid #ffd096; border-right:2px solid #ffd096; pointer-events:none; }
-.dir-btn.on { border-color:#fdaa59; box-shadow:0 0 0 1px #fdaa59,3px 3px #6e3b1e; }
-.dir-btn.on .dir-text { background:#2a1a11; }
-.dir-btn:focus-visible, .dir-toggle:focus-visible, .dir-back:focus-visible { outline:2px solid #ffce94; outline-offset:3px; }
-.dir-emblem { position:relative; display:grid; place-items:center; min-width:0; width:100%; min-height:44px; aspect-ratio:2.4 / 1; overflow:hidden; background:radial-gradient(#805129 1px,transparent 1px) 0 0 / 9px 9px,linear-gradient(145deg,#231711,#0e0b09); border-bottom:1px solid #70523a; }
-.dir-initials { display:grid; place-items:center; min-width:2.5rem; min-height:1.8rem; padding:.22rem .35rem; font:750 clamp(.95rem,2vw,1.2rem)/1 ui-monospace,monospace; letter-spacing:.07em; color:#ffe2bc; background:#21140c; border:1px solid #ad7648; box-shadow:3px 3px #0009; }
-.dir-btn.on .dir-initials { color:#251309; background:#ffc381; border-color:#ffc381; }
-.dir-text { display:flex; flex-direction:column; justify-content:space-between; gap:.28rem; min-width:0; padding:.5rem .65rem .6rem; }
-.dir-name { color:#fff4e2; font-size:.95rem; line-height:1.2; font-weight:700; overflow-wrap:anywhere; }
-.dir-count { color:#ffdaa9; font-size:.75rem; line-height:1.15; }
-.dir-toggle, .dir-back { display:inline-flex; align-items:center; gap:.65rem; min-height:44px; margin-top:.8rem; padding:.45rem .75rem; color:#ffdaa9; background:#120e0b; border:1px solid #70523a; text-align:left; font:inherit; font-size:.83rem; cursor:pointer; }
-.dir-toggle span { color:#fdaa59; font-weight:700; }
-.dir-back { display:none; margin:0 0 .85rem; }
-@media (hover:hover) and (pointer:fine) { .dir-btn:hover { transform:translateY(-2px); border-color:#ffb874; box-shadow:3px 5px #754123; } .dir-toggle:hover,.dir-back:hover { border-color:#ffb874; } }
-@media (prefers-reduced-motion:reduce) { .dir-btn { transition:none; } .dir-btn:hover { transform:none; } }
-
-/* Right column: the inline player. */
-.watch { scroll-margin-top: 6rem; min-width: 0 }
-.caption-text { margin: 0 0 1rem; color: #fdf6ec; font-size: .95rem; line-height: 1.55; white-space: pre-line; max-height: 16rem; overflow-y: auto }
-.caption-copy { display: inline-flex; align-items: center; gap: .5rem; padding: 10px 18px; color: #ffd9a8; border-color: rgba(253, 170, 89, .55); min-height: 0 }
-
-/* Clip cards: real frame on top, text on its own solid band below. */
-.clips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem }
-.clip { position: relative; border-radius: calc(var(--r) / 1.5); overflow: hidden }
-.clip-hit { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; border: 1px solid rgba(253, 170, 89, .38); border-radius: inherit; background: linear-gradient(165deg, rgba(13, 16, 32, .96), rgba(4, 6, 14, .92)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07); transition: transform .3s, border-color .25s, box-shadow .25s }
-.clip-hit:not([disabled]):hover { transform: translateY(-3px); border-color: rgba(253, 170, 89, .8); box-shadow: 0 16px 40px rgba(0, 0, 0, .55), 0 0 26px rgba(253, 170, 89, .14) }
-.clip-hit[disabled] { cursor: default; opacity: .55 }
-.clip.on .clip-hit { border-color: #FDAA59; box-shadow: 0 0 0 1px rgba(253, 170, 89, .55), 0 12px 34px rgba(253, 170, 89, .16) }
-.clip-thumb { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(160deg, #14172a, #07080f) }
-.clip-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; display: block }
-.clip-play { position: absolute; right: .7rem; bottom: .7rem; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: .55rem; border-radius: 50%; border: 1px solid rgba(253, 170, 89, .75); background: rgba(6, 8, 18, .72); color: #FDAA59; box-sizing: content-box; transition: transform .25s, background .25s }
-.clip-hit:not([disabled]):hover .clip-play { transform: scale(1.08); background: rgba(253, 170, 89, .92); color: #200f00 }
-.clip-body { display: flex; flex-direction: column; gap: .45rem; padding: .85rem .95rem 1rem; min-width: 0; flex: 1 }
-.clip-idx { color: var(--acc-t); font-size: .78rem; letter-spacing: .12em }
-.clip-title { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.12; color: #fff8ee; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
-.clip-foot { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; font-size: .75rem; margin-top: auto }
-.clip-dur { color: rgba(243, 238, 231, .85) }
-.clip-vers { color: #ffd9a8; border: 1px solid rgba(253, 170, 89, .4); border-radius: 99px; padding: 2px 9px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase }
-.clip-foot .badge.ok { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
-.badge { display: inline-block; border: 1px solid rgba(253, 170, 89, .45); border-radius: 99px; padding: 2px 9px; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #ffd9a8 }
-.badge.ok { background: #FDAA59; border-color: #FDAA59; color: #200f00 }
-.stage-empty { padding: 2.2rem .5rem; margin: 0; text-transform: none; letter-spacing: .04em; font-size: .95rem }
-.stage-note { margin: 1.2rem 0 0; color: var(--mut) }
-
-/* Keyboard focus */
-.clip-hit:focus-visible { outline: 2px solid #FDAA59; outline-offset: 2px }
-.ev-btn:focus-visible { outline: 2px solid #FDAA59; outline-offset: 2px }
-
-/* A/B version switch */
-
-@media (max-width: 1080px) {
-  .split { grid-template-columns: 1fr }
-  .dir { position: static; max-height: none; overflow: visible; padding-right: 0 }
-  .dir-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); }
-  .dir-back { display:inline-flex; }
-  .clips { grid-template-columns: repeat(2, 1fr); gap: .75rem }
-}
-@media (max-width: 600px) {
-  .dir-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.6rem; }
-  .dir-text { padding:.45rem .5rem .55rem; }
-}
-@media (max-width:340px) { .dir-text { padding-inline:.32rem; } .dir-name { font-size:.84rem; } }
-@media (max-width: 720px) {
-  .unavailable-list li { grid-template-columns:2.2rem minmax(0,1fr); align-items:start }
-  .unavailable-list .badge { grid-column:2; width:max-content; max-width:100% }
-  .clips { grid-template-columns: repeat(2, 1fr) }
-  .clip-title { font-size: 1rem }
-  .clip { scroll-margin-bottom: calc(var(--dock-h, 0px) + 1rem) }
-  .watch { padding-bottom: var(--dock-h, 0px) }
-}
-/* Keep the nearby controls readable over the animated sky and clear of the dock. */
-.reels-open.btn.line { align-self:flex-start; margin:0 0 .8rem; position:relative; z-index:4; background:#120e0b; color:#fff4e2; border-color:#bc8657; }
-.reels-open.btn.line:hover { background:#ffc381; color:#211207; border-color:#ffc381; }
-.reels-open:focus-visible { outline:2px solid #ffce94; outline-offset:3px; }
-.reels-open svg { flex:none; }
-@media (max-width:800px) {
-  :global(html:has(.videos-index)) { --videos-controls-clearance:calc(max(var(--dock-h,0px),env(safe-area-inset-bottom,0px)) + 76px); scroll-padding-bottom:var(--videos-controls-clearance); }
-  .watch { padding-bottom:var(--videos-controls-clearance); }
-  .dir-list li, .dir-toggle, .clip-hit { scroll-margin-bottom:.35rem; }
-}
-.clips-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap }
+main.watch-page{--watch-ink:#fff2e9;--watch-muted:#cbb8ac;--watch-hot:#ff8058;--watch-line:#493026;--watch-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='156'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.12'/%3E%3C/svg%3E");position:relative;isolation:isolate;max-width:none;color:var(--watch-ink);padding:88px clamp(14px,4vw,64px) calc(55px + var(--dock-h,0px));background:#000;background-image:var(--watch-grain),radial-gradient(ellipse at 80% 20%,#1c0d08 0%,#000 61%);color-scheme:dark}
+.watch-shell{max-width:1460px;margin:auto}.watch-mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 12px;margin:0 0 12px}.watch-brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}.watch-brand h1{font-size:clamp(1.5rem,3vw,2.45rem);line-height:.98;margin:0}.mark,.watch-kicker i{flex:none;width:8px;height:8px;transform:rotate(45deg);background:var(--watch-hot)}
+.micro{font:650 .60rem/1.25 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--watch-hot);overflow-wrap:anywhere}.mast-label{color:var(--watch-muted);font-size:.54rem;margin-inline-start:.4rem}
+.collection{display:flex;flex-wrap:wrap;gap:4px 9px;align-items:center;min-width:0;max-width:100%}.collection select,.select-clip select{min-width:0;max-width:100%;min-height:44px;border:1px solid var(--watch-line);border-radius:999px;background:#130d0a;color:var(--watch-ink);padding:.34em .8em;font:620 .67rem/1.18 var(--sans);text-overflow:ellipsis}.collection select{width:clamp(170px,44vw,240px)}
+.watch-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(15px,2.9vw,43px);min-width:0}
+.screen{--stage-h:clamp(306px,61svh,640px);height:var(--stage-h);position:relative;display:grid;isolation:isolate;place-items:center;overflow:hidden;border:1px solid #523529;border-radius:clamp(15px,2.1vw,28px);background:var(--watch-grain),radial-gradient(ellipse at 40% 28%,#391d12,#0a0706 66%);min-width:0}
+.screen.is-playing{background:#000}.ambient{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}.ambient img{width:100%;height:100%;object-fit:cover;filter:blur(32px) saturate(.48) brightness(.43);transform:scale(1.18)}
+.source-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.36) sepia(.2) brightness(.43);pointer-events:none}.still,.watch-video{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;object-position:center}.still{pointer-events:none}.watch-video{background:#000}
+.screen-center{display:grid;justify-items:center;align-content:center;gap:9px;z-index:2;max-width:100%;padding:12px;text-align:center}.screen-center.status-center{max-width:90%}.screen-msg{margin:0;font-size:.82rem;line-height:1.25}.screen-dossier{letter-spacing:.25em;color:#f9c2ab}.play{display:flex;align-items:center;justify-content:center;min-height:58px;max-width:100%;gap:8px;border:1px solid #f8b59a;border-radius:99px;padding:.4em .98em;background:#110806eb;color:#fff2e9;box-shadow:0 6px 23px #000b;cursor:pointer;text-decoration:none;text-align:center;font:700 .83rem/1.12 var(--sans);overflow-wrap:anywhere}.play svg{width:22px;height:22px;flex:none;color:#ff865f}.play:hover{border-color:#ff8058;background:#ff8058;color:#1a0802}.play:hover svg{color:inherit}.screen-retry{min-height:44px;border-radius:99px;border:1px solid #8a5642;background:#21110c;color:inherit;font:inherit;font-size:.73rem;cursor:pointer;padding:.35em .75em}
+.watch-side{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:clamp(12px,2vw,25px)}.watch-info{min-width:0}.watch-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:.3em .5em;margin:0 0 .5em}.watch-count{margin-inline-start:auto;color:var(--watch-muted);white-space:nowrap;font-variant-numeric:tabular-nums}.watch-title{font-size:clamp(1.85rem,5.2vw,4.75rem);line-height:.94;letter-spacing:-.032em;margin:0;overflow-wrap:anywhere}.watch-byline{font-size:.75rem;line-height:1.48;margin:.63em 0 0;color:var(--watch-muted)}
+.watch-nav{min-width:0;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:7px;border-block:1px solid var(--watch-line);padding:9px 0}.watch-nav div{display:grid;gap:3px;min-width:0}.watch-nav strong{color:var(--watch-ink);font:620 .74rem/1.23 var(--sans);overflow-wrap:anywhere}.watch-nav button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--watch-line);border-radius:50%;background:#1c100b;color:var(--watch-ink);cursor:pointer}.watch-nav button:disabled{opacity:.35;cursor:default}.watch-nav button:hover:not(:disabled){border-color:var(--watch-hot)}.watch-nav svg,.reels-mode svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.watch-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.select-clip{display:grid;gap:.28em;min-width:0}.select-clip select{width:100%;min-height:44px;border-radius:9px}.reels-mode{display:flex;gap:5px;align-items:center;justify-content:center;min-height:44px;border-radius:9px;background:#1e110b;border:1px solid var(--watch-line);color:#ffe6d7;cursor:pointer;padding:.32em .6em;font:650 .65rem/1.12 var(--sans);text-align:center;overflow-wrap:anywhere}
+.watch-links{display:flex;align-items:center;flex-wrap:wrap;gap:3px 15px;min-width:0}.watch-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--watch-muted);font-size:.67rem;text-decoration:underline;text-decoration-color:#8c695b;text-underline-offset:.24em;max-width:100%;overflow-wrap:anywhere}.watch-links a:hover{color:#fff2e9}
+.watch-shell :is(button,a,video,select):focus-visible{outline:2px solid #ffae90;outline-offset:3px}
+.watch-shell :is(button,a,video,select){scroll-margin-block:76px max(106px,var(--dock-h,0px))}
+@media(min-width:820px){main.watch-page{padding-top:100px}.watch-mast{margin-bottom:15px}.watch-layout{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}.screen{--stage-h:clamp(308px,69svh,690px)}}
+@media(max-width:480px){.screen{--stage-h:clamp(244px,42svh,390px)}.mast-label{display:none}.watch-mast .collection .micro{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}.watch-title{font-size:clamp(1.5rem,7.5vw,2.15rem)}.watch-side{gap:10px}.watch-byline{margin-top:.28em}.watch-nav{padding-block:6px}}
+@media(max-height:500px){.screen{--stage-h:clamp(188px,59svh,315px)}}
+@media(max-height:500px) and (min-width:560px) and (max-width:819px){main.watch-page{padding-top:72px}.watch-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}.watch-title{font-size:clamp(1.32rem,4.3vw,2.25rem)}.watch-side{justify-content:start}.screen{--stage-h:clamp(175px,56svh,295px)}.mast-label{display:none}}
 </style>
