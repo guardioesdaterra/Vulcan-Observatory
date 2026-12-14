@@ -321,4 +321,12 @@ html.menu-open, html.menu-open body { overflow:hidden }
 @media (min-width:600px) and (max-height:520px) {
   .vh-big { grid-template-columns:repeat(4,minmax(0,1fr)) }
 }
+@media (max-width:360px) {
+  .vh { padding-inline:12px }
+  .vh .vh-logo { padding-inline:10px }
+  .vh .vh-bar { gap:8px }
+  .vh .vh-tools { min-width:0 }
+  .vh .vh-cta { min-width:0; padding-inline:10px }
+  .vh .vh-ic { flex:none }
+}
 </style>
