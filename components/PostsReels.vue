@@ -8,7 +8,7 @@
     <p v-if="msg" role="status" class="pr-msg">{{ msg }}</p>
     <ul v-else class="pr-list">
       <li v-for="reel in rows" :key="reel.eventId + ':' + reel.id" class="pr-item">
-        <video v-if="reel.eventId !== ALMG_ID" class="pr-video" :src="reel.url" controls playsinline preload="metadata" />
+        <video v-if="reel.eventId !== ALMG_ID" class="pr-video" :ref="trackVideo" :src="reel.url" controls playsinline preload="none" />
         <div class="pr-meta">
           <span class="pr-kicker mono">{{ reel.eventLabel || 'Vulcan' }}</span>
           <strong class="display">{{ reel.title }}</strong>
@@ -27,6 +27,40 @@
 import { ALMG_ID, almgReady, almgCutLabel } from '~/utils/almgPublication.mjs'
 import { MANIFEST_URL, currentReels, canonicalFor, hasPublicationProof, type CurrentReel } from '~/utils/postsReelLinks.mjs'
 import { signReel, publishToRelays } from '~/utils/focous.mjs'
+import type { ComponentPublicInstance } from 'vue'
+
+// Leave distant players idle. Warm the native preview as its card approaches,
+// without remounting a player, resetting playback, or gating manual play.
+let previewObserver: IntersectionObserver | undefined
+const previews = new Set<HTMLVideoElement>()
+const trackVideo = (el: Element | ComponentPublicInstance | null) => {
+  if (!(el instanceof HTMLVideoElement) || previews.has(el)) return
+  previews.add(el)
+  previewObserver?.observe(el)
+}
+onMounted(() => {
+  if (typeof IntersectionObserver === 'undefined') return
+  previewObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      const video = entry.target as HTMLVideoElement
+      video.preload = 'metadata'
+      previewObserver?.unobserve(video)
+    }
+  }, { rootMargin: '320px 0px' })
+  for (const video of previews) previewObserver.observe(video)
+})
+onUpdated(() => {
+  for (const video of previews) {
+    if (video.isConnected) continue
+    previewObserver?.unobserve(video)
+    previews.delete(video)
+  }
+})
+onUnmounted(() => {
+  previewObserver?.disconnect()
+  previews.clear()
+})
 const identity = useFocousIdentity()
 const busy = ref(false)
 const msg = ref('')
