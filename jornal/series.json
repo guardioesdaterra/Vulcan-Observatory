@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-15",
  "series": [
   {
    "as_of": "2026-12-05",
@@ -170,6 +170,44 @@
    "pnab_links": 11,
    "canais": 41,
    "fontes_ok": 26,
+   "fontes_total": 29
+  },
+  {
+   "as_of": "2026-12-14",
+   "processos": 2047,
+   "terras_raras": 236,
+   "area_ha": 576096,
+   "poligonos": 2186,
+   "anm_conferido": true,
+   "agentes": 136,
+   "agentes_cultura": 114,
+   "agentes_floresta": 22,
+   "areas_protegidas": 5,
+   "lugares": 81,
+   "noticias": 189,
+   "posts": 5,
+   "pnab_links": 11,
+   "canais": 41,
+   "fontes_ok": 26,
+   "fontes_total": 29
+  },
+  {
+   "as_of": "2026-12-15",
+   "processos": 2047,
+   "terras_raras": 236,
+   "area_ha": 576096,
+   "poligonos": 2186,
+   "anm_conferido": true,
+   "agentes": 136,
+   "agentes_cultura": 114,
+   "agentes_floresta": 22,
+   "areas_protegidas": 5,
+   "lugares": 81,
+   "noticias": 188,
+   "posts": 5,
+   "pnab_links": 11,
+   "canais": 41,
+   "fontes_ok": 21,
    "fontes_total": 29
   }
  ]
