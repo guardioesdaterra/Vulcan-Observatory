@@ -1,13 +1,13 @@
 <template>
   <main class="ct">
-    <PageHead kicker="FOCOUS FEDIVERSO" :title="L('Sua conta, sua chave, sua rede', 'Your account, your key, your network')" :lede="L('Entre com o Google, crie sua identidade do fediverso aqui dentro e monte seu boletim por cidade. Nome e foto do Google viram seu perfil; a chave nasce neste aparelho e o servidor só guarda o cofre cifrado.', 'Sign in with Google, create your fediverse identity right here and set up your city bulletin. Your Google name and picture become your profile; the key is born on this device and the server only keeps the encrypted vault.')" />
+    <PageHead kicker="SUA CONTA" :title="L('Sua conta e sua rede', 'Your account and your network')" :lede="L('Entre com o Google, monte seu perfil na rede da caldeira e escolha o boletim da sua cidade. Nome e foto do Google viram seu perfil.', 'Sign in with Google, set up your profile on the caldera network and choose your city bulletin. Your Google name and picture become your profile.')" />
     <div class="ct-b">
       <section class="ct-s" aria-labelledby="ct-a">
         <p class="mono ct-n"><b>01</b><i /><span>{{ L('Conta', 'Account') }}</span></p>
         <h2 id="ct-a" class="display">{{ me ? L('Você está dentro', 'You are signed in') : L('Entrar com o Google', 'Sign in with Google') }}</h2>
         <p v-if="me" class="ct-p">{{ me.name || me.email }} <span class="mono mut">{{ me.email }}</span></p>
         <template v-else>
-          <p class="ct-p">{{ L('Entrar cria sua conta do Observatório e prepara sua identidade FOCOUS com nome e foto do Google. Você escolhe a senha do cofre; sem ela, ninguém abre sua chave — nem a gente.', 'Signing in creates your Observatory account and prepares your FOCOUS identity with your Google name and picture. You choose the vault password; without it, nobody opens your key — not even us.') }}</p>
+          <p class="ct-p">{{ L('Entrar cria sua conta do Observatório. Seu nome e foto do Google viram seu perfil na rede da caldeira, e você escolhe uma senha que protege esse perfil.', 'Signing in creates your Observatory account. Your Google name and picture become your profile on the caldera network, and you choose a password that protects that profile.') }}</p>
           <GoogleSignIn @signed="onSigned" />
         </template>
       </section>

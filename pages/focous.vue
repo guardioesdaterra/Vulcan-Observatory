@@ -1,12 +1,17 @@
 <template>
   <main>
-    <PageHead kicker="FOCOUS FEDIVERSO" :title="L('Agora mora na sua conta', 'It lives in your account now')" :lede="L('Identidade, feed, índice de npubs e notificações entraram para dentro do app, junto do login Google e do boletim.', 'Identity, feed, npub index and notifications moved inside the app, next to Google sign-in and the bulletin.')" />
-    <p><NuxtLink to="/conta#fediverso" class="btn lava">{{ L('Abrir minha conta', 'Open my account') }}</NuxtLink></p>
+    <PageHead kicker="FOCOUS" :title="L('A rede da caldeira', 'The caldera network')" :lede="L('A rede social do Observatório: crie seu perfil, publique, comente e siga quem vive o planalto. Seu perfil é seu — não depende de nenhuma empresa.', 'The Observatory social network: create your profile, post, comment and follow the people of the plateau. Your profile is yours — it does not depend on any company.')" />
+    <FocousPanel :me="me" />
   </main>
 </template>
 <script setup lang="ts">
+import { fetchVulcanMe, type VulcanMe } from '~/composables/useVulcanAuth'
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: 'FOCOUS FEDIVERSO · Vulcan Observatory' }))
-onMounted(() => { navigateTo('/conta#fediverso', { replace: true }) })
+useHead(() => ({ title: L('A rede da caldeira · Vulcan Observatory', 'The caldera network · Vulcan Observatory') }))
+const me = ref<VulcanMe | null>(null)
+onMounted(async () => {
+  const r = await fetchVulcanMe(true)
+  me.value = r.kind === 'me' ? r.me : null
+})
 </script>

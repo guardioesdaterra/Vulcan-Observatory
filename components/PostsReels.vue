@@ -16,7 +16,7 @@
           <span class="pr-actions">
             <a class="pr-watch" :href="config.app.baseURL.replace(/\/$/, '') + reel.fallback" @click="switchIfPublished($event, reel)">{{ text('Assistir reel', 'Watch reel') }}</a>
             <button v-if="identity" type="button" class="chip" :disabled="busy" @click="publishReel(reel)">{{ text('Publicar no fediverso', 'Publish to the fediverse') }}</button>
-            <NuxtLink v-else to="/conta#fediverso" class="pr-watch">{{ text('Entrar para publicar no fediverso', 'Sign in to publish to the fediverse') }}</NuxtLink>
+            <NuxtLink v-else to="/focous" class="pr-watch">{{ text('Entrar para publicar no fediverso', 'Sign in to publish to the fediverse') }}</NuxtLink>
           </span>
         </div>
       </li>
@@ -78,8 +78,8 @@ async function publishReel(reel: CurrentReel) {
     const results = await publishToRelays(event)
     const accepted = results.filter((r) => r.ok).length
     msg.value = accepted
-      ? text(`Reel publicado no fediverso: ${accepted} relay(s) aceitaram.`, `Reel published to the fediverse: ${accepted} relay(s) accepted.`)
-      : text('Nenhum relay aceitou agora. Tente de novo em instantes.', 'No relay accepted right now. Try again in a moment.')
+      ? text('Reel publicado na rede da caldeira.', 'Reel posted to the caldera network.')
+      : text('Não consegui publicar agora. Tente de novo em instantes.', 'Could not post right now. Try again in a moment.')
   } catch {
     msg.value = text('Não deu para publicar agora.', 'Could not publish right now.')
   } finally { busy.value = false }

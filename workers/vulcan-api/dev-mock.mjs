@@ -14,6 +14,8 @@ const cred = h + '.' + pl + '.' + b64u(await crypto.subtle.sign('RSASSA-PKCS1-v1
 const projects = new Map();
 const projectCols = ['id','slug','title','summary','owner_type','owner_id','areas','city','blocks','sources','featured_rank','updated_at'];
 const layouts = new Map(), versions = [], audits = [];
+// FOCOUS identities (dev only): one row per email, like migration 059.
+const focousIds = new Map();
 
 // ---- places and suggestions (dev only)
 const PL = [
@@ -79,6 +81,16 @@ globalThis.fetch = async (u, init = {}) => {
     const sc = (u.match(/scope=eq\.([^&]+)/) || [])[1];
     if (sc) return j([layouts.get(decodeURIComponent(sc))].filter(Boolean));
     return j([...layouts.values()].filter((r) => !u.includes('published=not.is.null') || r.published));
+  }
+  if (u.includes('/vulcan_focous_identities')) {
+    const sel = decodeURIComponent((u.match(/select=([^&]+)/) || [])[1] || '*');
+    const emailQ = decodeURIComponent((u.match(/email=eq\.([^&]+)/) || [])[1] || '');
+    const project = (r) => sel === '*' ? r : Object.fromEntries(sel.split(',').map((c) => [c.trim(), r[c.trim()]]));
+    if (method === 'POST') { const row = body[0]; focousIds.set(row.email, row); return j([project(row)], 201); }
+    if (method === 'DELETE') { if (emailQ) focousIds.delete(emailQ); return j([]); }
+    let rows = [...focousIds.values()];
+    if (emailQ) rows = rows.filter((r) => r.email === emailQ);
+    return j(rows.map(project));
   }
   if (u.includes('/vulcan_hero_slides')) return j([]);
   return j([]);

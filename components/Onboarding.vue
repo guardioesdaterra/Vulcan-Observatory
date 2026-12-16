@@ -15,11 +15,11 @@
         </section>
 
         <section v-else-if="step === 1" class="onb-s">
-          <p class="mono onb-k">{{ L('Sua identidade', 'Your identity') }}</p>
-          <h2 class="display onb-h">{{ L('Entre e ganhe sua chave', 'Sign in and get your key') }}</h2>
-          <p class="onb-p">{{ L('Com o login Google, seu nome e foto viram seu perfil no fediverso do planalto. A chave é gerada no seu aparelho e guardada num cofre cifrado — no servidor só mora o cofre fechado, que só a sua senha abre.', 'With Google sign-in, your name and picture become your profile in the plateau fediverse. The key is generated on your device and kept in an encrypted vault — the server only holds the sealed vault, which only your password opens.') }}</p>
+          <p class="mono onb-k">{{ L('Seu perfil', 'Your profile') }}</p>
+          <h2 class="display onb-h">{{ L('Entre e crie seu perfil', 'Sign in and create your profile') }}</h2>
+          <p class="onb-p">{{ L('Com o login Google, seu nome e foto viram seu perfil na rede do planalto: publicar, comentar e seguir pessoas. Você escolhe uma senha que protege o perfil, e ele continua seu mesmo se este site sair do ar.', 'With Google sign-in, your name and picture become your profile on the plateau network: post, comment and follow people. You choose a password that protects the profile, and it stays yours even if this site goes down.') }}</p>
           <GoogleSignIn @signed="onSigned" />
-          <p v-if="signedName" class="onb-p">{{ L('Você entrou como', 'You signed in as') }} <b>{{ signedName }}</b>. {{ L('Na sua conta você cria a senha do cofre e publica o perfil.', 'In your account you create the vault password and publish your profile.') }} <NuxtLink to="/conta#fediverso" class="onb-link" @click="skip">{{ L('Criar minha identidade', 'Create my identity') }}</NuxtLink></p>
+          <p v-if="signedName" class="onb-p">{{ L('Você entrou como', 'You signed in as') }} <b>{{ signedName }}</b>. {{ L('Na rede da caldeira você define uma senha e faz seu primeiro post.', 'On the caldera network you choose a password and make your first post.') }} <NuxtLink to="/focous" class="onb-link" @click="skip">{{ L('Criar meu perfil', 'Create my profile') }}</NuxtLink></p>
         </section>
 
         <section v-else-if="step === 2" class="onb-s">
