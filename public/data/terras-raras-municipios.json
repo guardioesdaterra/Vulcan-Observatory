@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-12",
+ "generated_at": "2026-12-16",
  "sources": {
   "anm": {
    "file": "public/data/eg-claims.geojson",
    "processes": 2047,
    "info": {
-    "fetched_at": "2026-12-12T22:34:22.242Z",
+    "fetched_at": "2026-12-16T02:31:18.003Z",
     "source_url": "https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0",
     "official": {
      "checked": true,
@@ -21,7 +21,7 @@
    "name": "IBGE, Malhas territoriais, API de malhas v3 (municipios)",
    "url_template": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/<codigo_ibge>?formato=application/vnd.geo+json&qualidade=maxima",
    "docs": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
-   "retrieved": "2026-12-12",
+   "retrieved": "2026-12-16",
    "quality": "maxima (API)"
   }
  },
@@ -622,13 +622,14 @@
     "DISPONIBILIDADE": 69,
     "REQUERIMENTO DE LAVRA": 98,
     "APTO PARA DISPONIBILIDADE": 24,
-    "AUTORIZAÇÃO DE PESQUISA": 246,
+    "AUTORIZAÇÃO DE PESQUISA": 245,
     "LICENCIAMENTO": 70,
     "REQUERIMENTO DE LICENCIAMENTO": 25,
     "DIREITO DE REQUERER A LAVRA": 20,
     "REQUERIMENTO DE PESQUISA": 23,
     "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 7,
-    "REGISTRO DE EXTRAÇÃO": 4
+    "REGISTRO DE EXTRAÇÃO": 4,
+    "AUTORIZAÇ��O DE PESQUISA": 1
    },
    "ree_by_phase": {
     "AUTORIZAÇÃO DE PESQUISA": 18,
@@ -644,13 +645,14 @@
     "DISPONIBILIDADE": 69,
     "REQUERIMENTO DE LAVRA": 98,
     "APTO PARA DISPONIBILIDADE": 24,
-    "AUTORIZAÇÃO DE PESQUISA": 246,
+    "AUTORIZAÇÃO DE PESQUISA": 245,
     "LICENCIAMENTO": 70,
     "REQUERIMENTO DE LICENCIAMENTO": 25,
     "DIREITO DE REQUERER A LAVRA": 20,
     "REQUERIMENTO DE PESQUISA": 23,
     "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 7,
-    "REGISTRO DE EXTRAÇÃO": 4
+    "REGISTRO DE EXTRAÇÃO": 4,
+    "AUTORIZAÇ��O DE PESQUISA": 1
    },
    "ree_by_phase": {
     "AUTORIZAÇÃO DE PESQUISA": 18,
