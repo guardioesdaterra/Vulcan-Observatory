@@ -5,7 +5,7 @@
    "file": "public/data/eg-claims.geojson",
    "processes": 2047,
    "info": {
-    "fetched_at": "2026-12-16T02:31:18.003Z",
+    "fetched_at": "2026-12-16T17:28:12.535Z",
     "source_url": "https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0",
     "official": {
      "checked": true,
@@ -622,14 +622,13 @@
     "DISPONIBILIDADE": 69,
     "REQUERIMENTO DE LAVRA": 98,
     "APTO PARA DISPONIBILIDADE": 24,
-    "AUTORIZAÇÃO DE PESQUISA": 245,
+    "AUTORIZAÇÃO DE PESQUISA": 246,
     "LICENCIAMENTO": 70,
     "REQUERIMENTO DE LICENCIAMENTO": 25,
     "DIREITO DE REQUERER A LAVRA": 20,
     "REQUERIMENTO DE PESQUISA": 23,
     "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 7,
-    "REGISTRO DE EXTRAÇÃO": 4,
-    "AUTORIZAÇ��O DE PESQUISA": 1
+    "REGISTRO DE EXTRAÇÃO": 4
    },
    "ree_by_phase": {
     "AUTORIZAÇÃO DE PESQUISA": 18,
@@ -645,14 +644,13 @@
     "DISPONIBILIDADE": 69,
     "REQUERIMENTO DE LAVRA": 98,
     "APTO PARA DISPONIBILIDADE": 24,
-    "AUTORIZAÇÃO DE PESQUISA": 245,
+    "AUTORIZAÇÃO DE PESQUISA": 246,
     "LICENCIAMENTO": 70,
     "REQUERIMENTO DE LICENCIAMENTO": 25,
     "DIREITO DE REQUERER A LAVRA": 20,
     "REQUERIMENTO DE PESQUISA": 23,
     "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 7,
-    "REGISTRO DE EXTRAÇÃO": 4,
-    "AUTORIZAÇ��O DE PESQUISA": 1
+    "REGISTRO DE EXTRAÇÃO": 4
    },
    "ree_by_phase": {
     "AUTORIZAÇÃO DE PESQUISA": 18,
