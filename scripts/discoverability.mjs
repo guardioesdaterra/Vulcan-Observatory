@@ -30,6 +30,8 @@ export async function sitemapUrls(root) {
     const html = await readFile(join(root, route.slice(1), 'index.html'), 'utf8')
     if (!disallowed.test(html)) paths.add(route)
   }
+  const studio = join(root, 'ferramentas/reels/index.html')
+  if (await regularFile(studio) && !disallowed.test(await readFile(studio, 'utf8'))) paths.add('/ferramentas/reels/')
   async function issues(dir, records) {
     if (!Array.isArray(records)) throw new Error('Invalid public Jornal index')
     for (const issue of records) {

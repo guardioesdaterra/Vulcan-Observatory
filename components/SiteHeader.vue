@@ -18,6 +18,7 @@
             <NuxtLink v-for="l in COLLECTION" :key="l.to" :to="l.to" @click="maisOpen = false">{{ label(l) }}</NuxtLink>
             <p class="vh-group-label">{{ t('Ferramentas') }}</p>
             <NuxtLink v-for="l in TOOLS" :key="l.to" :to="l.to" @click="maisOpen = false">{{ label(l) }}</NuxtLink>
+            <a v-if="cortaStudio" :href="cortaStudio" @click="maisOpen = false">{{ L('Corta! · Editor de reels', 'Corta! Reel editor') }}</a>
             <div v-if="tight" class="vh-mais-tools">
               <div class="vh-lang" role="group" aria-label="Idioma / Language">
                 <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
@@ -63,6 +64,7 @@
       <nav class="vh-tidx" :aria-label="t('Ferramentas')">
         <span class="vh-tidx-k" aria-hidden="true">{{ t('Ferramentas') }}</span>
         <NuxtLink v-for="l in TOOLS" :key="l.to" :to="l.to" class="vh-tidx-a">{{ label(l) }}</NuxtLink>
+        <a v-if="cortaStudio" :href="cortaStudio" class="vh-tidx-a">{{ L('Corta! · Editor de reels', 'Corta! Reel editor') }}</a>
       </nav>
       <div class="vh-sheet-row">
         <a :href="legacy" class="vh-more">{{ L('Versão anterior', 'Previous site') }}</a>
@@ -202,6 +204,7 @@ const { t, locale, setLocale } = useLocale()
 const L = (pt: string, en: string) => locale.value === 'en' ? en : pt
 const label = (item: { l: string; en?: string }) => item.en ? L(item.l, item.en) : t(item.l)
 const { requestOpen } = useCommandSearch()
+const cortaStudio = import.meta.dev ? '' : useRuntimeConfig().app.baseURL + 'ferramentas/reels/'
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 onMounted(async () => { const r = await fetchVulcanMe(); if (mounted && r.kind === 'me') { me.value = r.me; scheduleFit() } })
 </script>

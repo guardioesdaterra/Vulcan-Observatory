@@ -45,6 +45,7 @@
           <LazyChamberBulkDownloads v-if="isChamber && ready && chamberClips.length" :clips="chamberClips" :current-id="picked?.id" />
           <p v-else-if="isAlmg || isPrata" class="watch-byline source-note">{{ l('Os cortes em MP4 não estão disponíveis para download em massa. Consulte a fonte oficial e a ficha abaixo.', 'The MP4 clips are not available for bulk download. See the official source and record below.') }}</p>
           <div class="watch-links">
+            <a v-if="cortaStudio" :href="cortaStudio">{{ l('Criar meus reels no Corta!', 'Make my own reels with Corta!') }}</a>
             <NuxtLink v-if="isChamber" to="/videos/10.12/">{{ l('Sessão completa e downloads', 'Full session and downloads') }}</NuxtLink>
             <NuxtLink v-if="isAlmg" to="/videos/almg/">{{ l('Ficha e fontes da ALMG', 'ALMG record and sources') }}</NuxtLink>
             <NuxtLink v-if="isPrata" to="/biblioteca/documentarios/prata-ativa/">{{ l('Ficha do documentário', 'Documentary record') }}</NuxtLink>
@@ -87,6 +88,7 @@ type ReelVM = {
 type EventVM = { id: string; label: string; description: string; date: string; reels: ReelVM[] }
 
 const { t, locale } = useLocale()
+const cortaStudio = import.meta.dev ? '' : useRuntimeConfig().app.baseURL + 'ferramentas/reels/'
 const prataDoc = PRATA_DOCUMENTARY
 const PRATA_ID = 'prata-ativa'
 const CHAMBER_ID = 'camara-2026-12-10'
