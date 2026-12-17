@@ -20,6 +20,7 @@
         <label class="fc-l" for="fc-pass">{{ L('Crie uma senha', 'Choose a password') }}</label>
         <input id="fc-pass" v-model="password" class="fc-in" type="password" autocomplete="new-password" minlength="8" />
         <p class="fc-hint">{{ L('A senha protege seu perfil neste aparelho. Anote em um lugar seguro: se esquecer, não tem como recuperar.', 'The password protects your profile on this device. Write it down somewhere safe: if you forget it, there is no way to recover it.') }}</p>
+        <label class="fc-cons"><input v-model="listed" type="checkbox" /><span>{{ L('Aparecer no diretório Pessoas da caldeira (opcional). É uma escolha sua: sem marcar, seu perfil não entra na lista pública.', 'Show me in the People of the caldera directory (optional). It is your choice: unchecked, your profile stays out of the public list.') }}</span></label>
         <div class="fc-act"><button type="submit" class="btn lava" :disabled="busy">{{ L('Criar perfil', 'Create profile') }}</button></div>
       </form>
       <details class="fc-det">
@@ -59,6 +60,10 @@
           <span v-else class="fc-avatar fc-initial" aria-hidden="true">{{ initial }}</span>
           <textarea id="fc-text" v-model="postText" class="fc-in fc-composer-in" rows="3" maxlength="2000" :placeholder="L('No que você está pensando?', 'What are you thinking about?')" />
           <button type="submit" class="btn lava" :disabled="busy || !postText.trim()">{{ L('Publicar', 'Post') }}</button>
+          <div v-if="showNotice" class="fc-notice" role="note">
+            <p>{{ L('Seu post é público: ele pode sair do site do Vulcão, e cópias podem continuar existindo mesmo se você apagar depois.', 'Your post is public: it can travel beyond the Vulcão site, and copies may still exist even if you delete it later.') }}</p>
+            <button type="button" class="btn lava" @click="ackNotice">{{ L('Entendi, publicar', 'Got it, post') }}</button>
+          </div>
         </form>
       </section>
 
@@ -134,6 +139,7 @@
           <span v-else class="fc-avatar fc-initial" aria-hidden="true">{{ initial }}</span>
           <div><strong>{{ profile.name }}</strong><p class="fc-p">{{ profile.about }}</p></div>
         </div>
+        <label class="fc-cons"><input v-model="listed" type="checkbox" @change="toggleListed" /><span>{{ L('Aparecer no diretório Pessoas da caldeira', 'Show me in the People of the caldera directory') }}</span></label>
         <details class="fc-det">
           <summary>{{ L('Editar perfil', 'Edit profile') }}</summary>
           <form class="fc-f" @submit.prevent="publishProfile">
@@ -232,6 +238,15 @@ const serverNpub = ref('')
 const index = ref<{ npub: string; pubkey: string; name: string; about: string; picture: string; person_slug: string }[]>([])
 const indexQuery = ref('')
 
+// Diretório é opt-in: escolha explícita na criação, reversível em Seu perfil.
+const LISTED_KEY = 'focous:listed'
+const listed = ref(false)
+// Aviso de consequência uma única vez por aparelho antes do primeiro post público.
+const NOTICE_KEY = 'focous:post-notice-ok'
+const noticeOk = ref(false)
+const showNotice = ref(false)
+let pendingAction: (() => void) | null = null
+
 const initial = computed(() => (profile.name || '?').trim().charAt(0).toUpperCase())
 
 async function syncToServer() {
@@ -239,7 +254,7 @@ async function syncToServer() {
   try {
     await vulcanApi('/me/focous-vault', { method: 'PUT', body: {
       npub: identity.value.npub, pubkey: identity.value.publicKey, vault: vault.value,
-      profile: { name: profile.name, about: profile.about, picture: profile.picture },
+      profile: { name: profile.name, about: profile.about, picture: profile.picture, listed: listed.value },
       person_slug: personSlug.value.trim().toLowerCase(),
     } })
     serverNpub.value = identity.value.npub
@@ -249,7 +264,7 @@ async function syncToServer() {
 async function loadServerVault() {
   if (!props.me) return
   try {
-    const r = await vulcanApi<{ npub: string | null; vault?: FocousVault; profile?: { name: string; about: string; picture: string }; person_slug?: string }>('/me/focous-vault')
+    const r = await vulcanApi<{ npub: string | null; vault?: FocousVault; profile?: { name: string; about: string; picture: string; listed?: boolean }; person_slug?: string }>('/me/focous-vault')
     if (r?.npub && r.vault) {
       serverNpub.value = r.npub
       if (!vault.value) {
@@ -257,6 +272,7 @@ async function loadServerVault() {
         vault.value = r.vault
         localStorage.setItem(VAULT_KEY, JSON.stringify(r.vault))
         if (r.profile) { Object.assign(profile, r.profile); localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)) }
+        if (typeof r.profile?.listed === 'boolean') { listed.value = r.profile.listed; localStorage.setItem(LISTED_KEY, listed.value ? '1' : '0') }
         if (r.person_slug) personSlug.value = r.person_slug
       }
     } else if (identity.value) {
@@ -285,6 +301,8 @@ onMounted(async () => {
     if (rawProfile) Object.assign(profile, JSON.parse(rawProfile))
   } catch { /* perfil local ilegível: começa do zero */ }
   personSlug.value = localStorage.getItem('focous:slug') || ''
+  listed.value = localStorage.getItem(LISTED_KEY) === '1'
+  noticeOk.value = localStorage.getItem(NOTICE_KEY) === '1'
   try { follows.value = JSON.parse(localStorage.getItem('focous:follows') || '[]') } catch { follows.value = [] }
   loadFeed()
   loadIndex()
@@ -330,12 +348,38 @@ async function persist(next: FocousIdentity) {
   const blob = await sealSecret(next.secretKey, password.value)
   localStorage.setItem(VAULT_KEY, JSON.stringify(blob))
   localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
+  localStorage.setItem(LISTED_KEY, listed.value ? '1' : '0')
   vault.value = blob
   identity.value = next
   password.value = ''
   loadNotifications()
   await syncToServer()
   loadIndex()
+}
+
+const toggleListed = () => run(async () => {
+  try { localStorage.setItem(LISTED_KEY, listed.value ? '1' : '0') } catch { /* modo privado */ }
+  await syncToServer()
+  msg.value = listed.value
+    ? L('Você está no diretório Pessoas da caldeira.', 'You are in the People of the caldera directory.')
+    : L('Você saiu do diretório. Seu perfil continua seu.', 'You left the directory. Your profile is still yours.')
+  loadIndex()
+})
+
+// Primeira publicação pública (post ou comentário): mostra a consequência em
+// linguagem direta e só publica depois do "entendi". Depois segue direto.
+function gated(action: () => void) {
+  if (noticeOk.value) { action(); return }
+  pendingAction = action
+  showNotice.value = true
+}
+function ackNotice() {
+  noticeOk.value = true
+  showNotice.value = false
+  try { localStorage.setItem(NOTICE_KEY, '1') } catch { /* modo privado */ }
+  const action = pendingAction
+  pendingAction = null
+  action?.()
 }
 
 const create = () => run(async () => {
@@ -429,14 +473,14 @@ const react = (post: FocousEvent) => run(async () => {
   reactions.value = { ...reactions.value, [post.id]: (reactions.value[post.id] || 0) + 1 }
 })
 
-const reply = (post: FocousEvent) => run(async () => {
+const reply = (post: FocousEvent) => gated(() => run(async () => {
   if (!identity.value) return
   const text = replyText.value.trim()
   await publish(signReply(identity.value.secretKey, post, text))
   replyText.value = ''
   replyTo.value = ''
   loadFeed()
-})
+}))
 
 const publishLink = () => run(async () => {
   if (!identity.value) return
@@ -473,13 +517,13 @@ async function loadNotifications() {
   notesLoaded.value = true
 }
 
-const publishPost = () => run(async () => {
+const publishPost = () => gated(() => run(async () => {
   if (!identity.value) return
   const text = postText.value.trim()
   await publish(signPost(identity.value.secretKey, text))
   postText.value = ''
   loadFeed()
-})
+}))
 </script>
 <style scoped>
 .fc { display:grid; gap:3rem; margin:1rem 0 3rem }
@@ -514,6 +558,9 @@ const publishPost = () => run(async () => {
 .fc-initial { display:inline-flex; align-items:center; justify-content:center; background:var(--acc); color:#fff; font-weight:700; font-size:1.2rem }
 .fc-you { display:flex; gap:1rem; align-items:center; margin-bottom:.4rem }
 .fc-you p { margin:0 }
+.fc-cons { display:flex; gap:.7rem; align-items:flex-start; max-width:52ch; line-height:1.45; font-size:.92rem; cursor:pointer; margin-top:.8rem } .fc-cons input { width:1.2rem; height:1.2rem; margin-top:.15rem; flex:none; accent-color:var(--acc) }
+.fc-notice { grid-column:1 / -1; border:1.5px dashed var(--acc); border-radius:14px; padding:1rem 1.2rem; display:grid; gap:.7rem; justify-items:start }
+.fc-notice p { margin:0; line-height:1.5; max-width:56ch }
 @media (max-width:480px) {
   .fc-composer { grid-template-columns:auto 1fr; }
   .fc-composer .btn { grid-column:2; justify-self:end }

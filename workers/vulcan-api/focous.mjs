@@ -17,7 +17,8 @@ function cleanProfile(b) {
       if (u.protocol === 'https:') picture = u.toString().slice(0, 500);
     } catch { /* picture inválida vira vazia */ }
   }
-  return { name, about, picture };
+  // Diretório é opt-in: só entra no índice público quem marcou explicitamente.
+  return { name, about, picture, listed: p.listed === true };
 }
 
 function validVault(v) {
@@ -44,7 +45,9 @@ export async function focousPublic({ path, m, url, json, err, sbJson, sbReady, e
   if (!sbReady(env)) return err(503, 'not_configured');
   const q = String(url.searchParams.get('q') || '').trim().toLowerCase().slice(0, 80);
   const rows = await sbJson(env, 'vulcan_focous_identities?select=npub,pubkey,profile,person_slug,updated_at&order=updated_at.desc&limit=500') || [];
-  const all = rows.map(publicRow);
+  // Só perfis que escolheram aparecer no diretório. O cofre cifrado de quem
+  // não marcou continua sincronizado para a própria conta, fora do índice.
+  const all = rows.filter((r) => r.profile?.listed === true).map(publicRow);
   const filtered = q
     ? all.filter((r) => r.name.toLowerCase().includes(q) || r.npub.includes(q) || r.person_slug.includes(q))
     : all;
