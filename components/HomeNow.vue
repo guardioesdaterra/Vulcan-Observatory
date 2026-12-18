@@ -1,11 +1,20 @@
 <template>
-  <section id="agora" class="sec hn" aria-labelledby="hn-h">
-    <div class="chap mono"><b>02</b><i /><span>{{ t('Agora no planalto') }}</span></div>
-    <div class="hn-head">
-      <h2 id="hn-h" class="display hn-h">{{ t('O que está acontecendo') }}</h2>
-      <div class="hn-actions"><NuxtLink to="/mapa" class="btn hn-map">{{ t('Abrir o mapa vivo') }}</NuxtLink><NuxtLink to="/explorar" class="btn line">{{ t('Explorar os dados') }}</NuxtLink><NuxtLink :to="libraryPath" class="btn line hn-library">{{ t('Biblioteca do Vulcão') }}</NuxtLink></div>
-    </div>
-
+  <section id="home-second" class="sec hn" tabindex="-1" aria-labelledby="hn-h">
+    <header id="agora" class="hn-head">
+      <div><p class="mono hn-k">{{ en ? 'Territory in the record' : 'Território em registro' }}</p><h2 id="hn-h" class="display hn-h">{{ t('Agora no planalto') }}</h2><p class="hn-intro">{{ en ? 'Highlights, recent news and the field archive.' : 'Destaques, notícias recentes e o arquivo de campo.' }}</p></div>
+      <div class="hn-actions"><NuxtLink v-if="!spotlightHas('/mapa')" to="/mapa" class="btn hn-map">{{ t('Abrir o mapa vivo') }}</NuxtLink><NuxtLink :to="libraryPath" class="btn line hn-library">{{ t('Biblioteca do Vulcão') }}</NuxtLink></div>
+    </header>
+    <div ref="spotlight" class="hn-spotlight" :data-section-dock-overlap="dockOverlaps || undefined"><HeroSlider :slides="visibleSlides" /></div>
+    <section id="arquivo" class="hn-archive" aria-labelledby="hn-archive-title">
+      <header><h3 id="hn-archive-title" class="display">{{ en ? 'Field archive' : 'Arquivo de campo' }}</h3><NuxtLink to="/videos/" class="hn-go">{{ en ? 'All videos' : 'Todos os vídeos' }}</NuxtLink></header>
+      <div class="hn-archive-grid">
+        <NuxtLink v-for="item in collections" :key="item.to" :to="item.to" class="hn-archive-card" :class="{ 'hn-archive-photo': item.image }">
+          <img v-if="item.image" :src="img(item.image)" alt="" width="640" height="360" loading="lazy" decoding="async" />
+          <span class="mono hn-k">{{ en ? item.enKind : item.kind }}</span><strong class="display">{{ en ? item.en : item.pt }}</strong><span class="hn-archive-desc">{{ en ? item.enDesc : item.desc }}</span>
+        </NuxtLink>
+      </div>
+    </section>
+    <p class="hn-values mono"><span>{{ t('Água é bem comum') }}</span><span>{{ t('Evidência da comunidade') }}</span><span>{{ t('Planalto Vulcânico') }}</span></p>
 
     <form class="hn-search" role="search" @submit.prevent="submitSearch">
       <label class="mono hn-k" for="hn-q">{{ t('Buscar no Observatório') }}</label>
@@ -53,16 +62,12 @@
           <p class="mono hn-k">{{ t('Barragens') }}</p>
           <p class="hn-dl display">{{ damLevels }}</p>
           <p class="mono mut">{{ t('Boletim da ANM, dados até') }} {{ damUntil }}. {{ t('Nada aqui é acusação.') }}</p>
-          <NuxtLink to="/#barragem" class="mono hn-go">{{ t('Ver fontes') }}</NuxtLink>
+          <NuxtLink v-if="!spotlightHas('/#barragem')" to="/#barragem" class="mono hn-go">{{ t('Ver fontes') }}</NuxtLink>
         </article>
       </div>
     </div>
 
-    <div class="hn-lanes">
-      <NuxtLink to="/mapa" class="hn-lane" data-cursor="ver"><span class="display hn-ll">{{ t('Mapa vivo') }}</span><span class="hn-lt">{{ t('Processos da ANM, áreas protegidas e agentes culturais em camadas.') }}</span><span class="mono hn-go">{{ t('Abrir') }}</span></NuxtLink>
-      <NuxtLink to="/explorar" class="hn-lane" data-cursor="ver"><span class="display hn-ll">{{ t('Dados e camadas') }}</span><span class="hn-lt">{{ t('Cidades, águas, ciência e o arquivo completo com fontes.') }}</span><span class="mono hn-go">{{ t('Abrir') }}</span></NuxtLink>
-      <NuxtLink to="/posts?view=reels" class="hn-lane" data-cursor="ver"><span class="display hn-ll">{{ t('Reels e posts') }}</span><span class="hn-lt">{{ t('Vídeos, matérias e registros publicados pelo Observatório.') }}</span><span class="mono hn-go">{{ t('Abrir') }}</span></NuxtLink>
-    </div>
+    <NuxtLink v-if="!spotlightHas('/posts?view=reels')" to="/posts?view=reels" class="hn-lane" data-cursor="ver"><span class="display hn-ll">{{ t('Reels e posts') }}</span><span class="hn-lt">{{ t('Vídeos, matérias e registros publicados pelo Observatório.') }}</span><span class="mono hn-go">{{ t('Abrir') }}</span></NuxtLink>
   </section>
 </template>
 
@@ -70,19 +75,73 @@
 import { postTitle, postExcerpt, postAlt } from '~/composables/usePosts'
 import { TYPE_LABEL } from '~/composables/useEntities'
 import { useCommandSearch } from '~/composables/useCommandSearch'
+import type { HeroSlide } from '~/components/HeroSlider.vue'
 type NewsEntity = { id?: string; title?: string; url?: string; city?: string; published_at?: string; source?: { name?: string; collected_at?: string } }
 type AnyEntity = Record<string, any>
 const { t, locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const props = defineProps<{
+  slides: HeroSlide[]
   news: NewsEntity[]
   posts: any[]
   entities: AnyEntity[]
   damLevels: string
   damUntil: string
 }>()
-const news = computed(() => props.news.slice(0, 3))
-const p0 = computed(() => props.posts[0])
+const img = useImg()
+const collections = [
+  {to:'/videos/prata-ativa/',kind:'Arquivo documental',enKind:'Documentary archive',pt:'Prata Ativa',en:'Prata Ativa',desc:'Ver a coleção',enDesc:'Browse the collection',image:'sc-04'},
+  {to:'/videos/almg/',kind:'Audiência pública',enKind:'Public hearings',pt:'ALMG',en:'ALMG',desc:'Ver a coleção',enDesc:'Browse the collection',image:'/reels/thumbs/almg-2025-11-18-reel-03.webp'},
+  {to:'/jornal',kind:'Edições locais',enKind:'Local editions',pt:'Jornal do Vulcão',en:'The newspaper',desc:'Ver as edições',enDesc:'Browse editions',image:''},
+  {to:'/explorar',kind:'Fontes públicas',enKind:'Public sources',pt:'Dados e camadas',en:'Data and layers',desc:'Cidades, águas, ciência e arquivo completo com fontes.',enDesc:'Cities, water, science and the full archive with sources.',image:''},
+]
+function destination(raw?: string) {
+  if(!raw) return ''
+  try {
+    const url=new URL(raw,'https://vulcao.org/')
+    if(!['https:','http:'].includes(url.protocol)) return ''
+    for(const key of [...url.searchParams.keys()]) if(/^utm_/i.test(key)) url.searchParams.delete(key)
+    url.searchParams.sort()
+    const path=url.pathname.replace(/\/+$/,'') || '/'
+    return (['vulcao.org','www.vulcao.org'].includes(url.hostname)?'':url.origin)+path+url.search+url.hash
+  }catch{return ''}
+}
+const visibleSlides = computed(()=>{
+  const seen=new Set<string>()
+  return props.slides.filter(slide=>{const key=destination(slide.to);if(!key)return true;if(seen.has(key))return false;seen.add(key);return true})
+})
+const spotlightLinks = computed(()=>new Set(visibleSlides.value.map(slide=>destination(slide.to)).filter(Boolean)))
+const spotlightHas = (path:string) => spotlightLinks.value.has(destination(path))
+const spotlight = ref<HTMLElement | null>(null), dockOverlaps = ref(false)
+let dockFrame = 0, spotlightSize: ResizeObserver | undefined
+function measureDockOverlap() {
+  dockFrame = 0
+  const dockTop = document.querySelector('.app > .sn-wrap.show .sn-dock')?.getBoundingClientRect().top ?? innerHeight
+  const overlayStart = Math.min(dockTop - 4, innerHeight - 144)
+  const content = spotlight.value?.querySelectorAll('.hs-h,.hs-act,.hs-ctl')
+  dockOverlaps.value = !!content && [...content].some(el => {
+    const r = el.getBoundingClientRect()
+    return r.width > 0 && r.height > 0 && r.bottom > overlayStart && r.top < innerHeight
+  })
+}
+const queueDockMeasure = () => { if (!dockFrame) dockFrame = requestAnimationFrame(measureDockOverlap) }
+onMounted(() => {
+  addEventListener('scroll', queueDockMeasure, { passive:true }); addEventListener('resize', queueDockMeasure)
+  if (spotlight.value) { spotlightSize = new ResizeObserver(queueDockMeasure); spotlightSize.observe(spotlight.value) }
+  queueDockMeasure()
+})
+onBeforeUnmount(() => {
+  removeEventListener('scroll', queueDockMeasure); removeEventListener('resize', queueDockMeasure)
+  if (dockFrame) cancelAnimationFrame(dockFrame)
+  spotlightSize?.disconnect()
+})
+watch(visibleSlides, queueDockMeasure, { flush:'post' })
+
+const news = computed(() => {
+  const seen=new Set(spotlightLinks.value)
+  return props.news.filter(row=>{const key=destination(row.url);if(!key || seen.has(key))return false;seen.add(key);return true}).slice(0,3)
+})
+const p0 = computed(() => props.posts.find(p=>p.slug && !spotlightHas('/post?id='+encodeURIComponent(p.slug))))
 const { requestOpen } = useCommandSearch()
 const q = ref('')
 const resultCount = computed(() => `${results.value.length} ${results.value.length === 1 ? t('resultado') : t('resultados')}`)
@@ -133,7 +192,13 @@ const postMedia = (p: any) => cover(p.poster || p.cover)
 </script>
 
 <style scoped>
-.hn { color: var(--ink) }
+.hn { color:var(--ink);padding-top:clamp(1.25rem,3vw,2.6rem) }
+.hn-intro{margin:.7rem 0 0;line-height:1.4;color:var(--mut)}
+.hn-head .hn-k{margin-bottom:.65rem}.hn-spotlight{position:relative;overflow:hidden;isolation:isolate;background:#100d0b;border-radius:var(--r)}
+.hn-archive{margin-block:clamp(1.5rem,4vw,3rem)}.hn-archive header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;margin-bottom:.8rem}.hn-archive header h3{font-size:clamp(1.75rem,4vw,3.25rem);line-height:1;margin:0}.hn-archive header a{min-height:44px;display:inline-flex;align-items:center}
+.hn-archive-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}.hn-archive-card{display:grid;align-content:end;gap:.32rem;position:relative;isolation:isolate;min-height:124px;padding:.9rem;border:1px solid var(--hair);border-radius:.8rem;color:inherit;text-decoration:none;overflow:hidden;overflow-wrap:anywhere}.hn-archive-card:hover{border-color:var(--acc-t)}.hn-archive-card .hn-k{margin:0;font-size:.67rem}.hn-archive-card strong{font-size:clamp(1.25rem,2.3vw,2.05rem);font-weight:400;line-height:1.01}.hn-archive-desc{font-size:.8rem}.hn-archive-photo{color:#f8efe8;background:#1c1310;min-height:165px}.hn-archive-photo img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 39%}.hn-archive-photo::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#110a07 0%,#110a07db 32%,#110a0740 90%)}.hn-archive-photo .hn-k{color:#ffab8b}.hn-values{display:flex;flex-wrap:wrap;gap:.45rem 1rem;margin:0 0 1.15rem;color:var(--mut);font-size:.75rem}.hn-values span+span::before{content:'·';color:var(--acc-t);margin-right:.5rem}
+@media(max-width:760px){.hn-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hn-archive-card{padding:.66rem}.hn-archive-photo{min-height:138px}}
+
 .hn-head { display:flex; flex-wrap:wrap; gap:1.2rem 2rem; align-items:end; justify-content:space-between; margin-bottom:1.6rem }
 .hn-h { font-size:clamp(2.6rem,7vw,6.5rem); line-height:.92; margin:0 }
 .hn-actions { display:flex; flex-wrap:wrap; gap:.7rem }
@@ -142,7 +207,7 @@ const postMedia = (p: any) => cover(p.poster || p.cover)
 .hn-map:hover { background:var(--ink); border-color:var(--ink); color:var(--bg) }
 .hn :is(a,button,input):focus-visible { outline:2px solid var(--acc-t); outline-offset:3px }
 .hn :is(a,button,input) { scroll-margin-block: 5rem 10rem }
-#news, #agora { scroll-margin-top: 5rem }
+#news, #agora, #arquivo, #home-second { scroll-margin-top: 5rem }
 .hn-grid { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(1rem,2.5vw,2rem); align-items:start }
 .hn-main, .hn-post, .hn-dam { border:1px solid var(--hair); border-radius:var(--r); padding:clamp(1rem,2.4vw,1.7rem); min-width:0 }
 .hn-k { color:var(--acc-t); letter-spacing:.14em; text-transform:uppercase; font-size:.78rem; margin:0 0 .9rem }
@@ -177,11 +242,18 @@ const postMedia = (p: any) => cover(p.poster || p.cover)
 .hn-results a:hover { border-color:var(--acc) }
 .hn-results .mono { font-size:.75rem; color:var(--mut) }
 .hn-empty { margin-top:.8rem }
-.hn-lanes { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(.8rem,2vw,1.4rem); margin-top:clamp(1rem,2.5vw,2rem) }
+.hn-lane { margin-top:clamp(1rem,2.5vw,2rem) }
 .hn-lane { display:grid; gap:.6rem; align-content:start; min-height:100%; padding:clamp(1rem,2.4vw,1.6rem); border:1px solid var(--hair); border-radius:var(--r); color:inherit; text-decoration:none; transition:border-color .25s, transform .25s }
 .hn-lane:hover { border-color:var(--acc); transform:translateY(-2px) }
 .hn-ll { font-size:clamp(1.7rem,3.6vw,2.7rem); line-height:1 }
 .hn-lt { line-height:1.45; opacity:.85 }
-@media (max-width:900px) { .hn-grid { grid-template-columns:1fr } .hn-lanes { grid-template-columns:1fr } .hn-news a { grid-template-columns:1fr } .hn-news time { grid-row:auto; padding:0 } .hn-head { align-items:start } }
+@media (max-width:900px) { .hn-grid { grid-template-columns:1fr } .hn-news a { grid-template-columns:1fr } .hn-news time { grid-row:auto; padding:0 } .hn-head { align-items:start } }
 @media (prefers-reduced-motion: reduce) { .hn-lane { transition:none } .hn-lane:hover { transform:none } }
+@media(max-width:355px){.hn-archive-card .hn-k{font-size:.6rem;letter-spacing:.075em;overflow-wrap:normal}}
+</style>
+
+<style>
+/* Leave section navigation in place except where it would cover a slide headline or control. */
+html:not(.cm-lock-sn) .app:has(.hn-spotlight[data-section-dock-overlap]) > .sn-wrap .sn-dock:not(:focus-within),
+html:not(.cm-lock-sn) .app:has(.hn-spotlight[data-section-dock-overlap]) > :is(.dock,.orn,.vdock,.casc-mini,.casc-hint):not(:focus-within) { visibility:hidden;pointer-events:none }
 </style>

@@ -2,15 +2,7 @@
   <main ref="root" class="home home-remake">
     <HomeContour />
 
-    <section id="home-second" tabindex="-1" class="hero home-highlights" :aria-label="t('Destaques da Região')">
-      <HeroSlider :slides="slides" />
-    </section>
-
-    <HomeFront archive-only />
-
-    <Marquee class="home-band mono" :speed="60"><span>{{ t(`Água é bem comum`) }}</span><i aria-hidden="true" /><span>{{ t(`Evidência da comunidade`) }}</span><i aria-hidden="true" /><span>{{ t(`Planalto Vulcânico`) }}</span><i aria-hidden="true" /></Marquee>
-
-    <HomeNow :news="news" :posts="posts" :entities="entities.entities" :dam-levels="damLevels" :dam-until="damUntil" />
+    <HomeNow :slides="slides" :news="news" :posts="posts" :entities="entities.entities" :dam-levels="damLevels" :dam-until="damUntil" />
 
     <!-- 01 MANIFESTO -->
     <section id="manifesto" class="vbg sec manifesto">
@@ -393,7 +385,6 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 </script>
 
 <style scoped>
-#home-second {scroll-margin-top:74px}
 .bl-cta { padding-block:clamp(2.5rem,6vw,4.5rem); display:grid; gap:1rem; justify-items:start }
 .bl-cta h2 { font-size:clamp(2rem,5vw,3.8rem); line-height:1.03; margin:0; max-width:18ch }
 .bl-cta-k { margin:0; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--acc-t) }
@@ -538,9 +529,6 @@ html.dark .man-l.c1 { background:#c4300f; color:#fff1e8 } html.dark .man-l.c1 em
 .home-remake :deep(.chap i){flex:0 1 4rem}
 .home-remake > .sec :is(h2,h3){overflow-wrap:anywhere}
 .home-remake .big{font-size:clamp(2.3rem,8.8vw,7.4rem)}
-.home-highlights{background:#000;color:#f7efe7;padding:0 clamp(16px,5vw,76px) 54px;position:relative;overflow:hidden}
-.home-band{padding:1.1rem 0 1.6rem;color:#f58b64;background:#080504;border-top:1px solid #3e2a20;font-weight:650;letter-spacing:.14em}.home-band i{height:6px;width:6px;transform:rotate(45deg);background:currentColor}.home-band :deep(.mq-i){gap:1.1rem;padding-inline-end:1.1rem}
-@media(prefers-reduced-motion:reduce){.home-band :deep(.mq-t){transform:none!important}}
 .home-remake :deep(.hn){--dv:44px;background:var(--home-grain),radial-gradient(ellipse at 90% 10%,color-mix(in srgb,var(--acc) 14%,var(--bg)),var(--bg) 65%)}
 .home-remake :deep(.hn-search){background:color-mix(in srgb,var(--surface) 70%,transparent)}
 .home-remake :deep(.hn-map){color:#180700;background:#ff784f;border-color:#ff784f}
