@@ -1,6 +1,6 @@
 <template>
   <div class="front">
-    <section class="mast" aria-labelledby="home-title">
+    <section v-if="!archiveOnly" class="mast" aria-labelledby="home-title">
       <div class="mast-copy">
         <p class="micro mast-k"><i aria-hidden="true" /> {{ en ? 'Alkaline Plateau · MG / SP' : 'Planalto Alcalino · MG / SP' }}</p>
         <h1 id="home-title"><span>{{ en ? 'Volcano' : 'Observatório' }}</span> <em>{{ en ? 'Observatory' : 'do Vulcão' }}</em></h1>
@@ -46,6 +46,7 @@
 </template>
 
 <script setup lang="ts">
+defineProps<{ archiveOnly?: boolean }>()
 const { locale } = useLocale()
 const en = computed(() => locale.value === 'en')
 const img = useImg()

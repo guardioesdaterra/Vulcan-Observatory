@@ -1,5 +1,5 @@
 <template>
-  <header class="vh" :class="{ open, solid, hero: onHero, hide: hidden, compact, tight, 'vh-fit-pending': !fitReady, 'ls-glass': lightGlass }" ref="hdr" @keydown.tab="cycleSheetFocus">
+  <header class="vh vh-shared" :class="{ open, solid, hero: onHero, 'vh-home-contour': onHome, hide: hidden, compact, tight, 'vh-fit-pending': !fitReady, 'ls-glass': lightGlass }" ref="hdr" @keydown.tab="cycleSheetFocus">
     <div class="vh-bar">
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
         <span class="vh-v" :style="wolfMark" aria-hidden="true" />
@@ -30,9 +30,10 @@
         </div>
       </nav>
       <div class="vh-tools">
-        <NuxtLink to="/conta" class="vh-cta" data-cursor="html">
+        <NuxtLink to="/conta" class="vh-cta" :class="{ 'vh-cta-public': !me }" :aria-label="me ? undefined : t('Entrar · Boletim')" data-cursor="html">
           <svg v-if="me" class="vh-cta-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 19.5c1.2-3.3 4-5 7.2-5s6 1.7 7.2 5" /></svg>
-          <span class="vh-cta-t">{{ me ? firstName : t('Entrar · Boletim') }}</span>
+          <span v-if="me" class="vh-cta-t">{{ firstName }}</span>
+          <span v-else class="vh-cta-t"><span>{{ ctaParts[0] }}</span><span v-if="ctaParts[1]" class="vh-cta-dot" aria-hidden="true"> · </span><span v-if="ctaParts[1]">{{ ctaParts[1] }}</span></span>
         </NuxtLink>
         <div class="vh-lang" role="group" aria-label="Idioma / Language">
           <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
@@ -83,7 +84,7 @@
 const siteCfg = useSiteConfig()
 const lightGlass = computed(() => siteCfg.value.header?.light_style === 'glass')
 const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/videos', l: 'Vídeos' }, { to: '/radio', l: 'Rádio' }, { to: '/cameras', l: 'Câmeras' }, { to: '/sobre', l: 'Sobre' }]
-const COLLECTION = [{ to: '/conta', l: 'FOCOUS' }, { to: '/boletim', l: 'Boletim', en: 'Bulletin' }, { to: '/pessoas', l: 'Pessoas' }, { to: '/projetos', l: 'Projetos' }]
+const COLLECTION = [{ to: '/conta', l: 'Rede do Vulcão' }, { to: '/boletim', l: 'Boletim', en: 'Bulletin' }, { to: '/pessoas', l: 'Pessoas' }, { to: '/projetos', l: 'Projetos' }]
 const TOOLS = [{ to: '/isso-me-afeta', l: 'Isso me afeta?' }, { to: '/agua-em-numeros', l: 'Água em números' }, { to: '/quem-bebe', l: 'Quem bebe?' }, { to: '/boatos', l: 'Boatos e fatos' }, { to: '/leitor', l: 'Leitor de estudos' }, { to: '/perguntas', l: 'Perguntas sem resposta' }, { to: '/oportunidades', l: 'Oportunidades' }]
 const open = ref(false), solid = ref(false), hidden = ref(false), compact = ref(false), tight = ref(false)
 const visCount = ref(LINKS.length)
@@ -164,7 +165,8 @@ onMounted(() => {
 const route = useRoute()
 const me = ref<{ email: string; name: string } | null>(null)
 const firstName = computed(() => { const n = (me.value?.name || '').trim(); return n ? n.split(/\s+/)[0] : (me.value?.email || '').split('@')[0] })
-const onHero = computed(() => route.path.replace(/\/+$/, '') === '' && !solid.value)
+const onHome = computed(() => route.path.replace(/\/+$/, '') === '')
+const onHero = computed(() => onHome.value && !solid.value)
 onMounted(() => {
   const root = document.documentElement
   let last = scrollY, tick = 0
@@ -204,6 +206,7 @@ const { t, locale, setLocale } = useLocale()
 const L = (pt: string, en: string) => locale.value === 'en' ? en : pt
 const label = (item: { l: string; en?: string }) => item.en ? L(item.l, item.en) : t(item.l)
 const { requestOpen } = useCommandSearch()
+const ctaParts = computed(() => t('Entrar · Boletim').split(' · ', 2))
 const cortaStudio = import.meta.dev ? '' : useRuntimeConfig().app.baseURL + 'ferramentas/reels/'
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 onMounted(async () => { const r = await fetchVulcanMe(); if (mounted && r.kind === 'me') { me.value = r.me; scheduleFit() } })
@@ -331,5 +334,97 @@ html.menu-open, html.menu-open body { overflow:hidden }
   .vh .vh-tools { min-width:0 }
   .vh .vh-cta { min-width:0; padding-inline:10px }
   .vh .vh-ic { flex:none }
+}
+.vh-home-contour .vh-burger { display:inline-grid; min-width:44px; min-height:44px }
+.vh-home-contour .vh-sheet { display:flex; flex-direction:column; gap:1.25rem; position:fixed; inset:68px 0 0; z-index:-1; padding:12px var(--pad) calc(20px + env(safe-area-inset-bottom)); background:var(--bg); color:var(--ink); opacity:0; visibility:hidden; pointer-events:none; overflow-y:auto; overscroll-behavior:contain }
+.vh-home-contour.open .vh-sheet { opacity:1; visibility:visible; pointer-events:auto }
+@media(max-width:560px) {
+  .vh.vh-home-contour{padding-inline:clamp(8px,4vw,18px)}
+  .vh-home-contour .vh-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%;min-width:0}
+  .vh-home-contour .vh-logo{justify-self:start;display:flex;min-width:0;max-width:100%;padding-inline:10px}
+  .vh-home-contour .vh-logo .vh-wm{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .vh.vh-home-contour .vh-nav,.vh.vh-home-contour .vh-tools>:is(.vh-lang,.vh-fs,.vh-search,.vh-more){display:none}
+  .vh-home-contour .vh-tools{grid-column:2;min-width:0;justify-self:end;display:flex;gap:0}
+  .vh-home-contour .vh-cta{flex:0 1 auto;min-width:0;max-width:clamp(74px,32vw,132px);padding-inline:8px}
+  .vh-home-contour .vh-cta-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vh-home-contour .vh-ic{flex:0 0 44px;width:44px;height:44px}
+}
+
+/* The shared root navigation skin. No route markup or menu behavior changes. */
+.vh.vh-shared { --tool-bar:#1d1d1c; padding:0 clamp(22px,6.4vw,96px); --vh-drop-start:30px; --vh-bar-height:58px; }
+.vh.vh-shared::before { content:''; position:absolute; inset:0 0 auto; height:var(--vh-drop-start); background:var(--tool-bar); pointer-events:none; }
+.vh.vh-shared .vh-bar,.vh.vh-shared .vh-mais-panel,.vh.vh-shared .vh-sheet,.vh.vh-shared .vh-logo,.vh.vh-shared .vh-tools { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+.vh.vh-shared .vh-mais-panel,.vh.vh-shared .vh-sheet { background:var(--tool-bar) !important; }
+.vh.vh-shared .vh-sheet { inset-block-start:var(--vh-bar-height); transition:none; }
+.vh.vh-shared.open .vh-sheet { transition:none; }
+.vh.vh-shared .vh-bar { isolation:isolate; position:relative; max-width:1090px; width:100%; height:var(--vh-bar-height); background:var(--tool-bar); border:0; border-radius:0; box-shadow:none; padding:0 17px 0 22px; }
+.vh.vh-shared .vh-bar::before,.vh.vh-shared .vh-bar::after { content:''; width:min(5.4vw,68px); height:calc(var(--vh-bar-height) - var(--vh-drop-start)); position:absolute; top:var(--vh-drop-start); z-index:-1; pointer-events:none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H60V28H54C33 28 23 0 0 0Z' fill='%231d1d1c'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+.vh.vh-shared .vh-bar::before { right:calc(100% - 1px); }
+.vh.vh-shared .vh-bar::after { left:calc(100% - 1px); transform:scaleX(-1); }
+.vh.vh-shared .vh-ic { background:#30302e; color:#f9f2ec; width:40px; height:40px; }
+.vh.vh-shared .vh-ic:hover { background:#49423d; }
+.vh.vh-shared .vh-lang { background:#30302e; }
+.vh.vh-shared .vh-lang button { min-width:32px; border-radius:50%; }
+.vh.vh-shared { --vh-ink:#f5efe8; color:var(--vh-ink); }
+.vh.vh-shared.open .vh-sheet { --ink:#f5efe8; --mut:#ccc4bd; --acc-t:#ff986f; color:#f5efe8; }
+.vh.vh-shared .vh-logo { border-right:1px solid #3a3936; padding-right:16px; }
+.vh.vh-shared .vh-bar { background:var(--tool-bar); border:0; box-shadow:none; }
+.vh.vh-shared .vh-mais-panel,.vh.vh-shared .vh-sheet { color:#f5efe8 !important; }
+@media (max-width:1000px) {
+  .vh.vh-shared { padding-inline:clamp(25px,6.8vw,46px); --vh-drop-start:38px; }
+  .vh.vh-shared .vh-bar { height:var(--vh-bar-height); padding:0 6px 0 10px; border-radius:0; }
+  .vh.vh-shared .vh-bar::before,.vh.vh-shared .vh-bar::after {
+    width:clamp(25px,6.8vw,46px);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0H64V20H61C44 20 39 17 32 12C23 5 15 0 0 0Z' fill='%231d1d1c'/%3E%3C/svg%3E");
+  }
+  .vh.vh-shared .vh-logo,.vh.vh-shared .vh-tools { background:none; border:0; box-shadow:none; }
+  .vh.vh-shared .vh-bar { background:var(--tool-bar); height:var(--vh-bar-height); padding-inline:0; }
+  .vh.vh-shared .vh-logo { padding-inline:.7rem; }
+  .vh.vh-shared .vh-tools { gap:.24rem; }
+  .vh.vh-shared .vh-ic { width:44px; height:44px; }
+  .vh.vh-shared .vh-tools { padding:0; }
+}
+
+
+/* This bar is dark in both site themes. Keep the contrast palette on the
+   navigation subtree; the active theme still controls the rest of the page. */
+html:root .app header.vh.vh-shared {
+  --vh-ink:#f5efe8 !important;
+  --vh-bg:var(--tool-bar) !important;
+  --vh-br:#70665e !important;
+  --vh-sh:0 8px 28px #0006 !important;
+  --ink:#f5efe8;
+  --mut:#ccc4bd;
+  --acc:#ff9b76;
+  --acc-t:#ffb398;
+  --tool-focus:#ffd0a9;
+  --tool-action:#ff7847;
+  --tool-action-ink:#20120c;
+}
+html:root .app header.vh.vh-shared .vh-nav a[aria-current=page] {
+  color:#ffcfbc !important;
+  background:#623525 !important;
+}
+html:root .app header.vh.vh-shared .vh-lang { background:#30302e !important; }
+html:root .app header.vh.vh-shared .vh-more { background:transparent !important; border-color:#91847b !important; }
+html:root .app header.vh.vh-shared .vh-more:hover { background:#49423d !important; color:#f5efe8; }
+html:root .app header.vh.vh-shared .vh-v { background:#ff8b5e; }
+html:root .app header.vh.vh-shared :is(.vh-cta,.vh-lang button.on) {
+  background:var(--tool-action);
+  border-color:var(--tool-action);
+  color:var(--tool-action-ink);
+}
+html:root .app header.vh.vh-shared :is(a,button):focus-visible {
+  outline:2px solid var(--tool-focus);
+  outline-offset:2px;
+}
+@media (max-width:355px) {
+  .vh.vh-shared .vh-cta-public {min-height:44px;max-width:none;justify-content:center;padding-inline:10px}
+  .vh.vh-shared .vh-cta-public .vh-cta-t {display:grid;min-width:max-content;gap:1px;overflow:visible;text-overflow:clip;text-align:center;font:600 11px/1.08 var(--sans,system-ui)}
+  .vh.vh-shared .vh-cta-public .vh-cta-dot {display:none}
+}
+
+@media (forced-colors:active) {
+  html:root .app header.vh.vh-shared :is(a,button):focus-visible { outline-color:Highlight; }
 }
 </style>

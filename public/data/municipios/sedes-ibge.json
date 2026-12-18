@@ -1,0 +1,116 @@
+{
+  "source": {
+    "url": "https://geoftp.ibge.gov.br/organizacao_do_territorio/estrutura_territorial/localidades/Localidades_do_Brasil/2022/Localidades_Municipios_kml.zip",
+    "documentation": "https://www.ibge.gov.br/estatisticas/sociais/populacao/27385-localidades.html",
+    "edition": 2022,
+    "etag": "\"b57ae44-643f5deb953c0\"",
+    "last_modified": "Wed, 19 Nov 2025 17:25:43 GMT",
+    "sha256": "b8974e3e407f6cb3a343fdd7c1b82202c76068a93250700db02fa867c105175b"
+  },
+  "cities": [
+    {
+      "slug": "aguas-da-prata",
+      "name": "Águas da Prata",
+      "uf": "SP",
+      "ibge": 3500402,
+      "lat": -21.93556,
+      "lon": -46.716538
+    },
+    {
+      "slug": "andradas",
+      "name": "Andradas",
+      "uf": "MG",
+      "ibge": 3102605,
+      "lat": -22.0694,
+      "lon": -46.5709
+    },
+    {
+      "slug": "bandeira-do-sul",
+      "name": "Bandeira do Sul",
+      "uf": "MG",
+      "ibge": 3105301,
+      "lat": -21.7283,
+      "lon": -46.3859
+    },
+    {
+      "slug": "botelhos",
+      "name": "Botelhos",
+      "uf": "MG",
+      "ibge": 3108404,
+      "lat": -21.6499,
+      "lon": -46.3956
+    },
+    {
+      "slug": "caldas",
+      "name": "Caldas",
+      "uf": "MG",
+      "ibge": 3110301,
+      "lat": -21.924,
+      "lon": -46.3874
+    },
+    {
+      "slug": "divinolandia",
+      "name": "Divinolândia",
+      "uf": "SP",
+      "ibge": 3513900,
+      "lat": -21.661706,
+      "lon": -46.739765
+    },
+    {
+      "slug": "ibitiura-de-minas",
+      "name": "Ibitiúra de Minas",
+      "uf": "MG",
+      "ibge": 3129905,
+      "lat": -22.0606,
+      "lon": -46.4402
+    },
+    {
+      "slug": "pocos-de-caldas",
+      "name": "Poços de Caldas",
+      "uf": "MG",
+      "ibge": 3151800,
+      "lat": -21.7864,
+      "lon": -46.5681
+    },
+    {
+      "slug": "santa-rita-de-caldas",
+      "name": "Santa Rita de Caldas",
+      "uf": "MG",
+      "ibge": 3159209,
+      "lat": -22.0289,
+      "lon": -46.3375
+    },
+    {
+      "slug": "santo-antonio-do-jardim",
+      "name": "Santo Antônio do Jardim",
+      "uf": "SP",
+      "ibge": 3548104,
+      "lat": -22.114,
+      "lon": -46.6835
+    },
+    {
+      "slug": "sao-joao-da-boa-vista",
+      "name": "São João da Boa Vista",
+      "uf": "SP",
+      "ibge": 3549102,
+      "lat": -21.969399,
+      "lon": -46.799116
+    },
+    {
+      "slug": "sao-sebastiao-da-grama",
+      "name": "São Sebastião da Grama",
+      "uf": "SP",
+      "ibge": 3550803,
+      "lat": -21.7109,
+      "lon": -46.8211
+    },
+    {
+      "slug": "vargem-grande-do-sul",
+      "name": "Vargem Grande do Sul",
+      "uf": "SP",
+      "ibge": 3556404,
+      "lat": -21.829,
+      "lon": -46.8908
+    }
+  ]
+}

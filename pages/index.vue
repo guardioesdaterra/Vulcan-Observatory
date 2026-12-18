@@ -1,10 +1,12 @@
 <template>
   <main ref="root" class="home home-remake">
-    <HomeFront />
+    <HomeContour />
 
-    <section class="hero home-highlights" :aria-label="t('Destaques da Região')">
+    <section id="home-second" tabindex="-1" class="hero home-highlights" :aria-label="t('Destaques da Região')">
       <HeroSlider :slides="slides" />
     </section>
+
+    <HomeFront archive-only />
 
     <Marquee class="home-band mono" :speed="60"><span>{{ t(`Água é bem comum`) }}</span><i aria-hidden="true" /><span>{{ t(`Evidência da comunidade`) }}</span><i aria-hidden="true" /><span>{{ t(`Planalto Vulcânico`) }}</span><i aria-hidden="true" /></Marquee>
 
@@ -391,6 +393,7 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 </script>
 
 <style scoped>
+#home-second {scroll-margin-top:74px}
 .bl-cta { padding-block:clamp(2.5rem,6vw,4.5rem); display:grid; gap:1rem; justify-items:start }
 .bl-cta h2 { font-size:clamp(2rem,5vw,3.8rem); line-height:1.03; margin:0; max-width:18ch }
 .bl-cta-k { margin:0; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--acc-t) }
