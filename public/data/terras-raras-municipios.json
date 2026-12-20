@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-19",
+ "generated_at": "2026-12-20",
  "sources": {
   "anm": {
    "file": "public/data/eg-claims.geojson",
    "processes": 2047,
    "info": {
-    "fetched_at": "2026-12-19T12:38:07.725Z",
+    "fetched_at": "2026-12-20T12:44:09.780Z",
     "source_url": "https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0",
     "official": {
      "checked": true,
@@ -21,7 +21,7 @@
    "name": "IBGE, Malhas territoriais, API de malhas v3 (municipios)",
    "url_template": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/<codigo_ibge>?formato=application/vnd.geo+json&qualidade=maxima",
    "docs": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
-   "retrieved": "2026-12-19",
+   "retrieved": "2026-12-20",
    "quality": "maxima (API)"
   }
  },
@@ -111,13 +111,14 @@
     "by_phase": {
      "CONCESSÃO DE LAVRA": 172,
      "DISPONIBILIDADE": 23,
-     "AUTORIZAÇÃO DE PESQUISA": 85,
+     "AUTORIZAÇÃO DE PESQUISA": 84,
      "LICENCIAMENTO": 5,
      "REQUERIMENTO DE LAVRA": 112,
      "REQUERIMENTO DE PESQUISA": 35,
      "DIREITO DE REQUERER A LAVRA": 9,
      "REQUERIMENTO DE LICENCIAMENTO": 2,
-     "APTO PARA DISPONIBILIDADE": 3
+     "APTO PARA DISPONIBILIDADE": 3,
+     "AUTORIZAÇ��O DE PESQUISA": 1
     },
     "ree_by_phase": {
      "CONCESSÃO DE LAVRA": 2,
@@ -132,13 +133,14 @@
     "by_phase": {
      "CONCESSÃO DE LAVRA": 195,
      "DISPONIBILIDADE": 27,
-     "AUTORIZAÇÃO DE PESQUISA": 102,
+     "AUTORIZAÇÃO DE PESQUISA": 101,
      "LICENCIAMENTO": 6,
      "REQUERIMENTO DE LAVRA": 121,
      "REQUERIMENTO DE PESQUISA": 39,
      "DIREITO DE REQUERER A LAVRA": 11,
      "REQUERIMENTO DE LICENCIAMENTO": 4,
-     "APTO PARA DISPONIBILIDADE": 3
+     "APTO PARA DISPONIBILIDADE": 3,
+     "AUTORIZAÇ��O DE PESQUISA": 1
     },
     "ree_by_phase": {
      "CONCESSÃO DE LAVRA": 2,
