@@ -3,6 +3,31 @@
  "city_name": "Caldas",
  "issues": [
   {
+   "id": "caldas-weekly-2026-12-20",
+   "kind": "weekly",
+   "number": 3,
+   "city": "caldas",
+   "city_name": "Caldas",
+   "label": "14 de dezembro a 20 de dezembro de 2026 (semana)",
+   "start": "2026-12-14",
+   "end": "2026-12-20",
+   "complete": true,
+   "data_as_of": "2026-12-08",
+   "pages": 4,
+   "headline": {
+    "noticias": 34,
+    "noticias_periodo": 0,
+    "camara": 0,
+    "cultura": 4
+   },
+   "file": "jornal-vulcao-caldas-weekly-2026-12-20.pdf",
+   "bytes": 794452,
+   "html": "jornal-vulcao-caldas-weekly-2026-12-20.html",
+   "data_json": "jornal-vulcao-caldas-weekly-2026-12-20.json",
+   "data_csv": "jornal-vulcao-caldas-weekly-2026-12-20.csv",
+   "generated_at": "2026-12-20T16:17:01.416Z"
+  },
+  {
    "id": "caldas-weekly-2026-12-13",
    "kind": "weekly",
    "number": 2,

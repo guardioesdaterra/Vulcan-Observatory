@@ -3,6 +3,31 @@
  "city_name": "Santo Antônio do Jardim",
  "issues": [
   {
+   "id": "santo-antonio-do-jardim-weekly-2026-12-20",
+   "kind": "weekly",
+   "number": 3,
+   "city": "santo-antonio-do-jardim",
+   "city_name": "Santo Antônio do Jardim",
+   "label": "14 de dezembro a 20 de dezembro de 2026 (semana)",
+   "start": "2026-12-14",
+   "end": "2026-12-20",
+   "complete": true,
+   "data_as_of": "2026-12-09",
+   "pages": 4,
+   "headline": {
+    "noticias": 0,
+    "noticias_periodo": 0,
+    "camara": 0,
+    "cultura": 1
+   },
+   "file": "jornal-vulcao-santo-antonio-do-jardim-weekly-2026-12-20.pdf",
+   "bytes": 703045,
+   "html": "jornal-vulcao-santo-antonio-do-jardim-weekly-2026-12-20.html",
+   "data_json": "jornal-vulcao-santo-antonio-do-jardim-weekly-2026-12-20.json",
+   "data_csv": "jornal-vulcao-santo-antonio-do-jardim-weekly-2026-12-20.csv",
+   "generated_at": "2026-12-20T16:17:09.583Z"
+  },
+  {
    "id": "santo-antonio-do-jardim-weekly-2026-12-13",
    "kind": "weekly",
    "number": 2,

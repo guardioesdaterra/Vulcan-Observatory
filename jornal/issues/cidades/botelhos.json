@@ -3,6 +3,31 @@
  "city_name": "Botelhos",
  "issues": [
   {
+   "id": "botelhos-weekly-2026-12-20",
+   "kind": "weekly",
+   "number": 3,
+   "city": "botelhos",
+   "city_name": "Botelhos",
+   "label": "14 de dezembro a 20 de dezembro de 2026 (semana)",
+   "start": "2026-12-14",
+   "end": "2026-12-20",
+   "complete": true,
+   "data_as_of": "2026-12-09",
+   "pages": 4,
+   "headline": {
+    "noticias": 0,
+    "noticias_periodo": 0,
+    "camara": 0,
+    "cultura": 3
+   },
+   "file": "jornal-vulcao-botelhos-weekly-2026-12-20.pdf",
+   "bytes": 701262,
+   "html": "jornal-vulcao-botelhos-weekly-2026-12-20.html",
+   "data_json": "jornal-vulcao-botelhos-weekly-2026-12-20.json",
+   "data_csv": "jornal-vulcao-botelhos-weekly-2026-12-20.csv",
+   "generated_at": "2026-12-20T16:17:10.408Z"
+  },
+  {
    "id": "botelhos-weekly-2026-12-13",
    "kind": "weekly",
    "number": 2,
