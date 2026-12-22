@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "series": [
   {
    "as_of": "2026-12-05",
@@ -322,6 +322,25 @@
    "pnab_links": 11,
    "canais": 41,
    "fontes_ok": 26,
+   "fontes_total": 29
+  },
+  {
+   "as_of": "2026-12-22",
+   "processos": 2047,
+   "terras_raras": 236,
+   "area_ha": 576096,
+   "poligonos": 2186,
+   "anm_conferido": true,
+   "agentes": 136,
+   "agentes_cultura": 114,
+   "agentes_floresta": 22,
+   "areas_protegidas": 5,
+   "lugares": 81,
+   "noticias": 217,
+   "posts": 5,
+   "pnab_links": 11,
+   "canais": 41,
+   "fontes_ok": 25,
    "fontes_total": 29
   }
  ]
