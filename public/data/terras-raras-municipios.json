@@ -1,18 +1,15 @@
 {
- "generated_at": "2026-12-22",
+ "generated_at": "2026-12-24",
  "sources": {
   "anm": {
    "file": "public/data/eg-claims.geojson",
    "processes": 2047,
    "info": {
-    "fetched_at": "2026-12-22T14:28:14.250Z",
+    "fetched_at": "2026-12-24T14:15:08.922Z",
     "source_url": "https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0",
     "official": {
-     "checked": true,
-     "polygons": 2186,
-     "unique_processes": 2047,
-     "missing_in_ours": 0,
-     "extra_in_ours": 0
+     "checked": false,
+     "error": "connect ETIMEDOUT 200.198.193.231:443"
     }
    },
    "note": "poligonos ANM/SIGMINE coletados pelo projeto (scripts/collect-eg.mjs)"
@@ -21,7 +18,7 @@
    "name": "IBGE, Malhas territoriais, API de malhas v3 (municipios)",
    "url_template": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/<codigo_ibge>?formato=application/vnd.geo+json&qualidade=maxima",
    "docs": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
-   "retrieved": "2026-12-22",
+   "retrieved": "2026-12-24",
    "quality": "maxima (API)"
   }
  },
@@ -109,14 +106,13 @@
     "ree": 47,
     "terras_raras": 42,
     "by_phase": {
-     "CONCESSÃO DE LAVRA": 171,
+     "CONCESSÃO DE LAVRA": 172,
      "DISPONIBILIDADE": 23,
      "AUTORIZAÇÃO DE PESQUISA": 85,
      "LICENCIAMENTO": 5,
      "REQUERIMENTO DE LAVRA": 112,
      "REQUERIMENTO DE PESQUISA": 35,
      "DIREITO DE REQUERER A LAVRA": 9,
-     "CONCESS��O DE LAVRA": 1,
      "REQUERIMENTO DE LICENCIAMENTO": 2,
      "APTO PARA DISPONIBILIDADE": 3
     },
@@ -131,7 +127,7 @@
     "ree": 55,
     "terras_raras": 48,
     "by_phase": {
-     "CONCESSÃO DE LAVRA": 194,
+     "CONCESSÃO DE LAVRA": 195,
      "DISPONIBILIDADE": 27,
      "AUTORIZAÇÃO DE PESQUISA": 102,
      "LICENCIAMENTO": 6,
@@ -139,7 +135,6 @@
      "REQUERIMENTO DE PESQUISA": 39,
      "DIREITO DE REQUERER A LAVRA": 11,
      "REQUERIMENTO DE LICENCIAMENTO": 4,
-     "CONCESS��O DE LAVRA": 1,
      "APTO PARA DISPONIBILIDADE": 3
     },
     "ree_by_phase": {
@@ -180,14 +175,13 @@
     "ree": 23,
     "terras_raras": 14,
     "by_phase": {
-     "CONCESSÃO DE LAVRA": 29,
+     "CONCESSÃO DE LAVRA": 30,
      "DISPONIBILIDADE": 1,
      "REQUERIMENTO DE LAVRA": 17,
      "AUTORIZAÇÃO DE PESQUISA": 40,
      "APTO PARA DISPONIBILIDADE": 3,
      "REQUERIMENTO DE PESQUISA": 6,
-     "DIREITO DE REQUERER A LAVRA": 3,
-     "CONCESS��O DE LAVRA": 1
+     "DIREITO DE REQUERER A LAVRA": 3
     },
     "ree_by_phase": {
      "CONCESSÃO DE LAVRA": 5,
@@ -230,14 +224,13 @@
     "ree": 38,
     "terras_raras": 26,
     "by_phase": {
-     "CONCESSÃO DE LAVRA": 37,
+     "CONCESSÃO DE LAVRA": 38,
      "DISPONIBILIDADE": 12,
      "REQUERIMENTO DE LAVRA": 38,
      "DIREITO DE REQUERER A LAVRA": 5,
      "AUTORIZAÇÃO DE PESQUISA": 62,
      "LICENCIAMENTO": 5,
      "REQUERIMENTO DE PESQUISA": 9,
-     "CONCESS��O DE LAVRA": 1,
      "APTO PARA DISPONIBILIDADE": 2,
      "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 1,
      "REGISTRO DE EXTRAÇÃO": 1
