@@ -1,15 +1,18 @@
 {
- "generated_at": "2026-12-24",
+ "generated_at": "2026-12-25",
  "sources": {
   "anm": {
    "file": "public/data/eg-claims.geojson",
    "processes": 2047,
    "info": {
-    "fetched_at": "2026-12-24T14:15:08.922Z",
+    "fetched_at": "2026-12-25T14:10:01.149Z",
     "source_url": "https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0",
     "official": {
-     "checked": false,
-     "error": "connect ETIMEDOUT 200.198.193.231:443"
+     "checked": true,
+     "polygons": 2186,
+     "unique_processes": 2047,
+     "missing_in_ours": 0,
+     "extra_in_ours": 0
     }
    },
    "note": "poligonos ANM/SIGMINE coletados pelo projeto (scripts/collect-eg.mjs)"
@@ -18,7 +21,7 @@
    "name": "IBGE, Malhas territoriais, API de malhas v3 (municipios)",
    "url_template": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/<codigo_ibge>?formato=application/vnd.geo+json&qualidade=maxima",
    "docs": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
-   "retrieved": "2026-12-24",
+   "retrieved": "2026-12-25",
    "quality": "maxima (API)"
   }
  },
