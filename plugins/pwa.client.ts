@@ -1,17 +1,12 @@
 // PWA: service worker registration and live theme-color. Keep the browser toolbar in sync with the user theme.
-import { appInstalled, pendingInstallPrompt, type InstallPromptEvent } from '~/utils/installPrompt'
+import { appInstalled, captureInstallPrompt } from '~/utils/installPrompt'
 
 const COLORS = { light: '#f6f1f4', dark: '#0c0912' }
 export default defineNuxtPlugin((nuxtApp) => {
   appInstalled.value = matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault()
-    pendingInstallPrompt.value = event as InstallPromptEvent
-  })
-  window.addEventListener('appinstalled', () => {
-    appInstalled.value = true
-    pendingInstallPrompt.value = null
-  })
+  // Picks up the beforeinstallprompt the inline head script captured before hydration, and
+  // keeps listening for one that arrives later.
+  captureInstallPrompt()
   const root = document.documentElement
   const apply = () => {
     const c = root.classList.contains('dark') ? COLORS.dark : COLORS.light

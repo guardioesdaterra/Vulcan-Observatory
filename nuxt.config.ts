@@ -12,6 +12,10 @@ const boot = `(function(){try{var t=localStorage.getItem('${THEME_KEY}');var d=t
 
 // Bootstrap before the first paint, then reveal SSR content even if the app bundle fails.
 const loadingBoot = `(function(){var root=document.documentElement;root.classList.add('vo-boot-loading');try{var l=localStorage.getItem('vo-lang');if(l==='en'||(l!=='pt'&&!/^pt/i.test(navigator.language||'pt')))root.dataset.voLoadingLang='en'}catch(e){}var limit=setTimeout(stop,10000);function stop(){if(!root.classList.contains('vo-boot-loading'))return;clearTimeout(limit);root.classList.remove('vo-boot-loading');delete root.dataset.voLoadingLang;window.dispatchEvent(new Event('vo:boot-revealed'))}window.addEventListener('vo:boot-ready',stop,{once:true});window.addEventListener('pagehide',stop,{once:true})})()`
+// Keeps the PWA install prompt from the first moment. The browser fires it once per
+// document and, on a returning visit, before the app hydrates; without this the install
+// buttons had no event to call and only explained how to install.
+const installBoot = `(function(){try{var k='__voInstallPrompt';window.addEventListener('beforeinstallprompt',function(e){try{e.preventDefault()}catch(_){}window[k]=e;try{window.dispatchEvent(new Event('vo:installprompt'))}catch(_){}});window.addEventListener('appinstalled',function(){window[k]=null;try{window.dispatchEvent(new Event('vo:appinstalled'))}catch(_){}})}catch(_){}})()`
 const loadingPaint = 'html.vo-boot-loading,html.vo-boot-loading body{background:#090807!important}html.vo-boot-loading .app>:not(.vo-loading){visibility:hidden}html.vo-boot-loading .vo-loading{display:grid;position:fixed;inset:0;z-index:10000;background:#090807}'
 
 export default defineNuxtConfig({
@@ -46,7 +50,7 @@ export default defineNuxtConfig({
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: base + 'favicon.svg' }, { rel: 'alternate icon', href: base + 'favicon.ico' }, { rel: 'manifest', href: base + 'manifest.json' }, { rel: 'apple-touch-icon', sizes: '180x180', href: base + 'icons/apple-touch-icon.png' }],
       style: [{ innerHTML: loadingPaint, tagPriority: 'critical' }],
-      script: [{ innerHTML: boot, tagPriority: 'critical' }, { innerHTML: loadingBoot, tagPriority: 'critical' }],
+      script: [{ innerHTML: installBoot, tagPriority: 'critical' }, { innerHTML: boot, tagPriority: 'critical' }, { innerHTML: loadingBoot, tagPriority: 'critical' }],
     },
   },
   runtimeConfig: { public: { googleClientId: process.env.NUXT_PUBLIC_GOOGLE_CLIENT_ID || '', sessionZipOrigin: process.env.NUXT_PUBLIC_SESSION_ZIP_ORIGIN || '', reelsIndexUrl: process.env.NUXT_PUBLIC_REELS_INDEX_URL || '', prataPublication: process.env.NUXT_PUBLIC_PRATA_PUBLICATION || PRATA_RELEASE_REVISION, almgPublication: process.env.NUXT_PUBLIC_ALMG_PUBLICATION || ALMG_RELEASE_REVISION } },

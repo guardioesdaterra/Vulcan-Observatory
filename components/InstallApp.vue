@@ -6,7 +6,7 @@
 </template>
 
 <script setup lang="ts">
-import { appInstalled, pendingInstallPrompt } from '~/utils/installPrompt'
+import { appInstalled, takeInstallPrompt } from '~/utils/installPrompt'
 
 defineProps<{ tab?: number }>()
 const { locale } = useLocale()
@@ -24,9 +24,8 @@ const instructions = computed(() => ios.value
   : (en.value ? 'Open your browser menu and choose Install app or Add to Home screen, if available. If you opened this in another app, open the page in your browser first.' : 'Abra o menu do navegador e procure Instalar app ou Adicionar à tela inicial. Se abriu a página dentro de outro app, abra primeiro no navegador.'))
 onMounted(() => { ios.value = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) })
 async function install() {
-  const prompt = pendingInstallPrompt.value
+  const prompt = takeInstallPrompt()
   if (!prompt) { await revealHelp(!showHelp.value); return }
-  pendingInstallPrompt.value = null
   showHelp.value = false
   try { await prompt.prompt() } catch { await revealHelp(true) }
 }
