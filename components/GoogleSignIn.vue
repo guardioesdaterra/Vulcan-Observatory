@@ -33,5 +33,5 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.gsi-b { min-height: 44px } .gsi-m { margin: .5rem 0 0; opacity: .8 }
+.gsi-b { min-height: 44px; color-scheme: light } .gsi-b :deep(div), .gsi-b :deep(iframe) { color-scheme: light } .gsi-m { margin: .5rem 0 0; opacity: .8 }
 </style>
