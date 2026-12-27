@@ -1,12 +1,12 @@
 <template>
   <main>
-    <PageHead kicker="FOCOUS FEDIVERSO" :title="L('Agora mora na sua conta', 'It lives in your account now')" :lede="L('Identidade, feed, índice de npubs e notificações entraram para dentro do app, junto do login Google e do boletim.', 'Identity, feed, npub index and notifications moved inside the app, next to Google sign-in and the bulletin.')" />
-    <p><NuxtLink to="/conta#fediverso" class="btn lava">{{ L('Abrir minha conta', 'Open my account') }}</NuxtLink></p>
+    <PageHead kicker="REDE" :title="L('Esta página mudou de lugar', 'This page moved')" :lede="L('A identidade e o perfil agora vivem na Rede.', 'Identity and profile now live in the Rede.')" />
+    <p><NuxtLink to="/rede">{{ L('Ir para a Rede', 'Go to the Rede') }}</NuxtLink></p>
   </main>
 </template>
 <script setup lang="ts">
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: 'FOCOUS FEDIVERSO · Vulcan Observatory' }))
-onMounted(() => { navigateTo('/conta#fediverso', { replace: true }) })
+useHead(() => ({ title: L('Rede · Vulcan Observatory', 'Rede · Vulcan Observatory') }))
+onMounted(() => { navigateTo('/rede', { replace: true }) })
 </script>
