@@ -9,9 +9,12 @@
       <Defer><LazyInmetAlerts hydrate-on-visible variant="home" /></Defer>
     </section>
 
+    <FilmRail />
+
     <!-- 01 MANIFESTO -->
-    <section id="manifesto" class="vbg sec manifesto">
+    <section id="manifesto" class="vbg sec manifesto" style="margin-top:0">
       <BgVideo clip="scene-01" bg="bg-01" :bubble="false" />
+      <div class="ctv-slot"><ChapterTv clip="scene-01" bg="bg-01" /></div>
       <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
       <div class="chap mono"><b>01</b><i /></div>
       <h2 class="display home-manifesto-h">{{ t(`Manifesto`) }}</h2>
@@ -30,6 +33,7 @@
     <!-- 06 CALDERA -->
     <section id="caldera" class="vbg sec descent">
       <BgVideo clip="scene-10" bg="bg-10" :bubble="false" />
+      <div class="ctv-slot"><ChapterTv clip="scene-10" bg="bg-10" /></div>
       <div class="chap mono"><b>02</b><i /><span>{{ t(`A caldeira`) }}</span></div>
       <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
       <div ref="dWrap" class="d-wrap" :style="{ '--di': dActive }">
@@ -46,6 +50,7 @@
     <!-- 07 CAMADAS -->
     <section id="camadas" class="vbg sec gcol">
       <BgVideo clip="scene-02" bg="bg-02" :bubble="false" />
+      <div class="ctv-slot"><ChapterTv clip="scene-02" bg="bg-02" /></div>
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
       <div class="chap mono"><b>03</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div>
       <h2 class="display big">{{ t(`Um vulcão,`) }}<br /><i class="o">{{ t(`cinco camadas`) }}</i></h2>
@@ -63,6 +68,7 @@
     <!-- 08 TERRAS RARAS -->
     <section id="terras-raras" class="vbg sec dark rush">
       <BgVideo clip="scene-09" bg="bg-09" :bubble="false" />
+      <div class="ctv-slot"><ChapterTv clip="scene-09" bg="bg-09" /></div>
       <div class="chap mono"><b>04</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
       <Defer><LazyRushDeep hydrate-on-visible /></Defer>
       <div class="rush-cases">
@@ -88,6 +94,7 @@
     <!-- 09 BARRAGEM: um bloco só (manchete, trecho do filme, quadro oficial, detalhes) -->
     <section id="barragem" class="vbg sec dark dam">
       <BgVideo clip="scene-11" bg="bg-11" :bubble="false" />
+      <div class="ctv-slot"><ChapterTv clip="scene-11" bg="bg-11" /></div>
       <div class="chap mono"><b>05</b><i /><span>{{ t(`Barragem`) }}</span></div>
       <h2 class="display big">{{ t(`Barragens em Caldas`) }}{{ damLevels ? ': ' + damLevels : '' }}</h2>
       <p class="dam-l">{{ damUntil ? t(`Boletim da ANM, dados até`) + ' ' + damUntil + '.' : t(`Boletim da ANM.`) }} {{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
@@ -98,6 +105,7 @@
     <!-- 03 CIDADES -->
     <section id="cidades" class="vbg sec cities">
       <BgVideo clip="scene-04" bg="bg-04" :bubble="false" />
+      <div class="ctv-slot"><ChapterTv clip="scene-04" bg="bg-04" /></div>
       <div class="fs-row fs-l"><FaunaSil id="graxaim" /></div>
       <div class="chap mono"><b>06</b><i /><span>{{ t(`Treze cidades`) }}</span></div>
       <h2 class="display big">{{ t(`Treze cidades,`) }}<br /><i class="o">{{ t(`uma caldeira`) }}</i></h2>
@@ -151,11 +159,8 @@
     <!-- 02 BIBLIOTECA / CATALOGO -->
     <section id="biblioteca" class="sec dark lib">
       <div class="chap mono"><b>08</b><i /><span>{{ t(`Biblioteca viva`) }}</span></div>
-      <h2 class="display big">{{ t(`Tudo o que a gente`) }}<br /><i class="o">{{ t(`já mapeou`) }}</i></h2>
       <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
-      <ul class="lib-rows">
-        <li v-for="(r, i) in LIB" :key="r.l"><NuxtLink :to="r.to" class="lib-row" data-cursor="ver"><span class="mono">{{ String(i + 1).padStart(2, '0') }}</span><span class="display lib-n">{{ t(r.l) }}</span><span class="mono lib-c">{{ r.c }}</span></NuxtLink></li>
-      </ul>
+      <HomeLibrary :counts="libCounts" />
 
       <div class="lib-bento">
         <div class="lb-cell lb-full">
@@ -169,6 +174,7 @@
     <!-- 11 DIRETORIO -->
     <section id="diretorio" class="vbg sec dir">
       <BgVideo clip="scene-08" bg="bg-08" :bubble="false" />
+      <div class="ctv-slot"><ChapterTv clip="scene-08" bg="bg-08" /></div>
       <div class="chap mono"><b>10</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
       <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><i class="o">{{ t(`e movimentos`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
@@ -194,6 +200,7 @@
     <!-- 12 CIENCIA -->
     <section id="ciencia" class="vbg sec sci">
       <BgVideo clip="scene-06" bg="bg-06" :bubble="false" />
+      <div class="ctv-slot"><ChapterTv clip="scene-06" bg="bg-06" /></div>
       <div class="chap mono"><b>11</b><i /><span>{{ t(`Ciência`) }}</span></div>
       <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
       <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
@@ -226,6 +233,7 @@
     <!-- 14 CANAIS -->
     <section id="canais" class="vbg sec dir canais">
       <BgVideo clip="scene-07" bg="bg-07" :bubble="false" />
+      <div class="ctv-slot"><ChapterTv clip="scene-07" bg="bg-07" /></div>
       <div class="chap mono"><b>13</b><i /><span>{{ t(`Quem pode resolver`) }}</span></div>
       <h2 class="display big">{{ t(`Canais de`) }}<br /><i class="o">{{ t(`denúncia e acesso`) }}</i></h2>
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
@@ -306,7 +314,7 @@ const baseSlides = computed<HeroSlide[]>(() => {
   const n0: any = news.value[0], c = eg.value?.claims
   const out: HeroSlide[] = [
     { id: 'agua', img: 'sc-03', kicker: t('Água'), title: t('Treze cidades, uma caldeira'), text: t('As nascentes do planalto e as cidades que dependem delas.'), to: '#cidades', cta: t('Ver as cidades'), kind: 'ponto_cultural' },
-    { id: 'barragem', img: 'sc-13', kicker: t('Barragem em nível alto'), title: t('Barragens em Caldas: alerta e emergência 1'), text: t('Boletim da ANM, dados até 02/12/2026: BAR em Alerta, D4 e BNF em Emergência 1.'), to: '#barragem', cta: t('Ver fontes'), kind: 'noticia', city: 'Caldas' },
+    { id: 'barragem', img: 'sc-13', kicker: t('Barragem em nível alto'), title: t('Barragens em Caldas: alerta e emergência 1'), text: `${t('Boletim da ANM, dados até')} ${damUntil.value}: ${damLevels.value}.`, to: '#barragem', cta: t('Ver fontes'), kind: 'noticia', city: 'Caldas' },
   ]
   if (c) out.push({ id: 'anm', img: 'sc-05', kicker: t('Terras raras'), title: `${c.toLocaleString(locale.value === 'en' ? 'en-GB' : 'pt-BR')} ${t('processos minerários ativos')}`, text: `${eg.value?.claims_ree ?? ''} ${t('com substâncias de terras raras ou associadas. Fonte: ANM.')}`, to: '/explorar#processos', cta: t('Ver os processos'), kind: 'noticia' })
   out.push({ id: 'bio', img: 'field-sampling', kicker: t('Biodiversidade'), title: t('502 espécies de plantas na Serra da Pedra Branca'), text: t('6 endêmicas e 13 ameaçadas no estado, segundo De Rezende et al., 2013.'), to: '/explorar#xp-bio', cta: t('Ver a biodiversidade'), kind: 'noticia' })
@@ -327,6 +335,14 @@ const LIB = computed(() => [
   { l: 'Posts', to: '/posts', c: String(posts.value.length || '') },
   { l: 'Canais oficiais', to: '#canais', c: String(canais.value?.items?.length ?? '') },
 ])
+const libCounts = computed(() => ({
+  manchetes: ents('noticia').length,
+  posts: posts.value.length,
+  agentes: agents.value.length || eg.value?.agents || 0,
+  canais: canais.value?.items?.length ?? 0,
+  espacos: ents('espaco_cultural').length,
+  nascentes: ents('nascente').length,
+}))
 const hue = (s: string) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360; return h }
 const initials = (s: string) => s.replace(/[^\p{L}\s]/gu, '').split(/\s+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('') || s[0]
 
@@ -547,4 +563,6 @@ html.dark .man-l.c1 { background:#c4300f; color:#fff1e8 } html.dark .man-l.c1 em
 :global(html.dark) .home-remake .manifesto .man-l em{color:#ff996e}
 .home-remake .manifesto .man-l.big{border-inline-start:.08em solid #ff784f}
 .home-remake .mapsec .ms-text,.home-remake .rush-cases,.home-remake .lib-rows,.home-remake .d-wrap{min-width:0}
+.ctv-slot{position:relative;z-index:5;display:flex;justify-content:flex-end;padding:clamp(.8rem,2vw,1.4rem) var(--pad) 0}
+@media (max-width:900px){.ctv-slot{padding:0 var(--pad);justify-content:stretch}}
 </style>

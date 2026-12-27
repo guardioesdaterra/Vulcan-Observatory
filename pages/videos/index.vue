@@ -2,7 +2,7 @@
   <main class="watch-page">
     <div class="watch-shell">
       <header class="watch-mast">
-        <div class="watch-brand"><span class="mark" aria-hidden="true" /><h1 class="display">{{ l('Vídeos', 'Videos') }}</h1><span class="micro mast-label">{{ l('Observatório do Vulcão', 'Volcano Observatory') }}</span></div>
+        <div class="watch-brand"><span class="mark" aria-hidden="true" /><h1 class="display">{{ l('Vídeos', 'Videos') }}</h1><span class="micro mast-label">{{ l('Observatório do Vulcão', 'Vulcan Observatory') }}</span></div>
         <label class="collection"><span class="micro">{{ l('Coleção', 'Collection') }}</span><select :value="selEvent" @change="chooseCollection(($event.target as HTMLSelectElement).value)"><option v-for="item in collections" :key="item.id" :value="item.id">{{ item.label }}</option></select></label>
       </header>
       <div class="watch-layout">
@@ -312,7 +312,7 @@ const picked = computed(() => sequence.value.find(v => v.id === activeId.value) 
 const position = computed(() => picked.value ? sequence.value.indexOf(picked.value) : -1)
 const upcoming = computed(() => sequence.value[position.value + 1])
 const formatN = (n: number) => String(n).padStart(2, '0')
-const collectionKicker = computed(() => isChamber.value ? l('Câmara municipal · 10.12.2026', 'City Council · Dec 10, 2026') : isPrata.value ? l('Documentário · 2024', 'Documentary · 2024') : isAlmg.value ? l('Audiência pública · 18.11.2025', 'Public hearing · Nov 18, 2025') : current.value.label || l('Acervo do Vulcão', 'Volcano Archive'))
+const collectionKicker = computed(() => isChamber.value ? l('Câmara municipal · 10.12.2026', 'City Council · Dec 10, 2026') : isPrata.value ? l('Documentário · 2024', 'Documentary · 2024') : isAlmg.value ? l('Audiência pública · 18.11.2025', 'Public hearing · Nov 18, 2025') : current.value.label || l('Acervo do Vulcão', 'Vulcan Archive'))
 const watchTitle = computed(() => picked.value ? showTitle(picked.value) || showSpeaker(picked.value) : isPrata.value ? 'Prata Ativa' : isAlmg.value ? l('Assembleia Legislativa de Minas Gerais', 'Minas Gerais Legislative Assembly') : l('Sessão da Câmara', 'City Council session'))
 const poster = computed(() => picked.value && !missing.value.has(picked.value.id) ? thumbFor(picked.value) : '')
 const missing = ref(new Set<string>())

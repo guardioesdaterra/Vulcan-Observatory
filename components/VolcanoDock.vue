@@ -18,7 +18,7 @@ type Sub = { to: string; l: string; en: string }
 const SECTIONS: { l: string; en: string; subs: Sub[] }[] = [
   { l: 'Explorar', en: 'Explore', subs: [{ to: '/mapa', l: 'Mapa', en: 'Map' }, { to: '/explorar', l: 'Painéis', en: 'Panels' }, { to: '/agua-em-numeros', l: 'Água em números', en: 'Water in numbers' }] },
   { l: 'Cidades e ação', en: 'Cities and action', subs: [{ to: '/municipio/pocos-de-caldas', l: 'Cidades', en: 'Cities' }, { to: '/projetos', l: 'Projetos', en: 'Projects' }, { to: '/contribuir', l: 'Contribuir', en: 'Contribute' }] },
-  { l: 'Notícias e sobre', en: 'News and about', subs: [{ to: '/boletim', l: 'Boletim', en: 'Bulletin' }, { to: '/jornal', l: 'Jornal do Vulcão', en: 'Volcano Journal' }, { to: '/sobre', l: 'Sobre', en: 'About' }] },
+  { l: 'Notícias e sobre', en: 'News and about', subs: [{ to: '/boletim', l: 'Boletim', en: 'Bulletin' }, { to: '/jornal', l: 'Jornal do Vulcão', en: 'Vulcan Journal' }, { to: '/sobre', l: 'Sobre', en: 'About' }] },
 ]
 const GI = [
   'M12 12m-8.5 0a8.5 8.5 0 1 0 17 0a8.5 8.5 0 1 0-17 0M15.6 8.4l-2 5.2-5.2 2 2-5.2 5.2-2Z', // explorar

@@ -3,7 +3,7 @@
     <section v-if="!archiveOnly" class="mast" aria-labelledby="home-title">
       <div class="mast-copy">
         <p class="micro mast-k"><i aria-hidden="true" /> {{ en ? 'Alkaline Plateau · MG / SP' : 'Planalto Alcalino · MG / SP' }}</p>
-        <h1 id="home-title"><span>{{ en ? 'Volcano' : 'Observatório' }}</span> <em>{{ en ? 'Observatory' : 'do Vulcão' }}</em></h1>
+        <h1 id="home-title"><span>{{ en ? 'Vulcan' : 'Observatório' }}</span> <em>{{ en ? 'Observatory' : 'do Vulcão' }}</em></h1>
         <p class="mast-desc">{{ en ? 'One caldera, thirteen cities, and the water that flows from it. Public evidence to defend the territory.' : 'Uma caldeira, treze cidades e a água que sai dela. Evidência pública para defender o território.' }}</p>
         <nav class="mast-nav" :aria-label="en ? 'Start exploring' : 'Comece por aqui'">
           <NuxtLink class="mast-btn mast-primary" to="/mapa">{{ en ? 'Explore the map' : 'Explorar o mapa' }}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></NuxtLink>

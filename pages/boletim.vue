@@ -72,7 +72,7 @@
         <p class="mono bl-src"><a :href="DEMANDS_SRC" target="_blank" rel="noopener">terravivaaguarara.org/reivindicacoes</a> · 25/06/2026</p>
       </section>
       <section v-if="issue" class="bl-c" aria-labelledby="bl-j">
-        <h2 id="bl-j" class="display">{{ L('Jornal do Vulcão', 'Volcano Journal') }}</h2>
+        <h2 id="bl-j" class="display">{{ L('Jornal do Vulcão', 'Vulcan Journal') }}</h2>
         <p class="bl-p">{{ issue.label }}</p>
         <a class="btn" :href="base + 'jornal/' + issue.file" target="_blank" rel="noopener">{{ L('Ler o PDF', 'Read the PDF') }}</a>
       </section>
@@ -183,7 +183,7 @@ async function mergePdf() {
   try {
     const { PDFDocument } = await import('pdf-lib')
     const out = await PDFDocument.create()
-    out.setTitle(L('Jornal do Vulcão, edições das cidades escolhidas', 'Volcano Journal, editions of the chosen cities'))
+    out.setTitle(L('Jornal do Vulcão, edições das cidades escolhidas', 'Vulcan Journal, editions of the chosen cities'))
     let n = 0
     const skipped: string[] = []
     for (const { c, i } of mergeItems.value) {

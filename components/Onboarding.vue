@@ -10,7 +10,7 @@
 
         <section v-if="step === 0" class="onb-s">
           <p class="mono onb-k">{{ L('Boas-vindas', 'Welcome') }}</p>
-          <h2 class="display onb-h">{{ L('Observatório do Vulcão', 'Volcano Observatory') }}</h2>
+          <h2 class="display onb-h">{{ L('Observatório do Vulcão', 'Vulcan Observatory') }}</h2>
           <p class="onb-p">{{ L('Uma caldeira, treze cidades e a água que sai dela. Evidência pública para defender o território. Em poucos passos a gente mostra o que tem aqui e você escolhe o que quer ver primeiro.', 'One caldera, thirteen cities and the water that comes out of it. Public evidence to defend the territory. In a few steps we show what is here and you choose what to see first.') }}</p>
         </section>
 
