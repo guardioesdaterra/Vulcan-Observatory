@@ -24,7 +24,7 @@ const run = (cwd, ...args) => new Promise((resolve, reject) => {
   child.on('exit', (code) => (code === 0 ? resolve() : reject(Error(`${cwd}: npm ${args.join(' ')} falhou (${code}).`))));
 });
 
-for (const app of APPS) {
+for (const app of (process.env.SKIP_APPS === '1' ? [] : APPS)) {
   const source = join(root, app.dir);
   const out = join(site, app.out);
   try { await access(join(source, 'package.json')); } catch { console.log(`sem ${app.dir}, pulando`); continue; }
@@ -49,3 +49,34 @@ for (const app of APPS) {
   await writeFile(page, html);
   console.log(`${app.nome} incluído em /${app.out}/.`);
 }
+
+
+// Topo do site também nas ferramentas que já vêm prontas de outro build
+// (Excalidraw, miniPaint, Corta): copia o módulo e injeta uma linha no HTML.
+// Desligado por ora: nessas três o app ocupa a tela inteira e a barra flutuante
+// cobre a barra de ferramentas deles (visto no Excalidraw e no miniPaint).
+// O caminho certo é uma página do Nuxt com o SiteHeader de verdade e o app
+// embutido abaixo dela; enquanto isso, fica vazio.
+const PREBUILT = [];
+async function injetarTopo() {
+  const tema = join(root, 'tools-art/tema');
+  const destino = join(site, 'ferramentas/_tema');
+  await mkdir(destino, {recursive: true});
+  await cp(join(tema, 'site-header.js'), join(destino, 'site-header.js'));
+  await cp(join(tema, 'site-header.css'), join(destino, 'site-header.css'));
+  const tag = '<link rel="stylesheet" href="/ferramentas/_tema/site-header.css">'
+    + '<script type="module">import { montarHeader } from "/ferramentas/_tema/site-header.js"; montarHeader({ atual: "/ferramentas" });</script>'
+    + '<style>html.has-site-header body { padding-top: 92px !important; }</style>';
+  for (const pasta of PREBUILT) {
+    const page = join(site, pasta, 'index.html');
+    try {
+      await access(page);
+    } catch { continue; }
+    let html = await readFile(page, 'utf8');
+    if (html.includes('_tema/site-header.js')) continue;
+    html = html.includes('</head>') ? html.replace('</head>', tag + '</head>') : tag + html;
+    await writeFile(page, html);
+    console.log('topo do site em /' + pasta + '/.');
+  }
+}
+await injetarTopo();

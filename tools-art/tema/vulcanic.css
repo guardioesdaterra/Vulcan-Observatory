@@ -106,3 +106,8 @@ body { background: transparent; }
 .has-site-header .lang { display: none; }
 .has-site-header .head:has(.vk-btn) { padding-right: 56px; }
 .has-site-header .head .vk-btn { right: 0; }
+
+/* nas ferramentas em estilo app, com o topo do site */
+.has-site-header .app { padding-top: 76px; }
+.has-site-header .lang-fab { display: none; }
+.has-site-header .vh-tools .vk-btn { position: static; width: 40px; height: 40px; min-height: 40px; border-radius: 50%; background: transparent; border: 0; }

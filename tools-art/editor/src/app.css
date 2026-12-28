@@ -23,3 +23,8 @@ h1 { margin: 0; font-size: clamp(20px, 5vw, 26px); line-height: 1.1; }
 .note { margin: 0 16px 12px; color: var(--mut); font-size: 14px; }
 .stage { flex: 1 1 auto; min-height: 0; border-top: 1px solid var(--line); }
 .stage iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--bg); }
+
+.drop-veu { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; padding: 24px; text-align: center; background: rgba(0, 0, 0, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none; }
+.drop-veu.on { display: grid; }
+.drop-veu p { max-width: 26ch; margin: 0; font: 600 clamp(18px, 4.4vw, 26px)/1.25 var(--sans); color: var(--ink); }
+.drop-veu::before { content: ""; position: absolute; inset: 14px; border: 2px dashed var(--lava); border-radius: 18px; }

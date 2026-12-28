@@ -2,138 +2,96 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Converter e cortar vídeo e áudio · Observatório do Vulcão</title>
+<title>Converter e cortar · Observatório do Vulcão</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Converte e corta vídeo e áudio no navegador, um arquivo ou vários de uma vez, com o ffmpeg.wasm. Os arquivos não saem do seu aparelho.">
-<meta name="theme-color" content="#0d0b09">
+<meta name="theme-color" content="#000">
 <link rel="icon" href="/favicon.ico">
 </head>
 <body>
-<main class="wrap">
-  <header class="head">
-    <p class="mono kick">Ferramentas</p>
-    <h1 class="display">Converter e cortar</h1>
-    <p class="lede" data-i18n="lede">Vídeo e áudio, convertidos e cortados dentro do navegador, um arquivo ou vários de uma vez. Nada sai do seu aparelho.</p>
-    <button type="button" class="lang" id="lang" aria-label="Português ou inglês">EN</button>
-  </header>
-
-  <section class="card" aria-labelledby="src-t">
-    <h2 id="src-t" class="mono sec" data-i18n="src">1 · Arquivos</h2>
-    <label class="drop" id="drop">
-      <input type="file" id="file" multiple accept="video/*,audio/*,.mkv,.mov,.m4a,.opus,.flac" />
-      <span class="drop-b" data-i18n="choose">Escolher vídeos ou áudios</span>
-      <span class="drop-s" data-i18n="dropHint">ou arraste os arquivos aqui. Pode escolher vários de uma vez.</span>
-    </label>
-
-    <div class="rename" id="rename" hidden>
-      <label class="field"><span data-i18n="prefix">Antes do nome</span><input id="prefix" type="text" placeholder="ex.: obra-" /></label>
-      <label class="field"><span data-i18n="suffix">Depois do nome</span><input id="suffix" type="text" placeholder="ex.: -v1" /></label>
-      <button type="button" class="op" id="applyRename" data-i18n="applyRename">Renomear todos</button>
+<main class="app">
+  <section class="stage" id="stage">
+    <div class="stage-empty" id="empty">
+      <label class="big-drop">
+        <input type="file" id="file" multiple accept="video/*,audio/*,.mkv,.mov,.m4a,.opus,.flac" />
+        <span class="bd-ic" aria-hidden="true">＋</span>
+        <span class="bd-t" data-i18n="choose">Escolher vídeos ou áudios</span>
+        <span class="bd-s" data-i18n="dropHint">ou arraste para cá. Vários de uma vez.</span>
+      </label>
     </div>
-
-    <ul class="files" id="files"></ul>
+    <video id="pv" playsinline controls hidden></video>
+    <audio id="pa" controls hidden></audio>
+    <div class="stage-top" id="stageTop" hidden>
+      <div class="stage-info">
+        <p class="si-name" id="fname"></p>
+        <p class="mono si-meta" id="fmeta"></p>
+      </div>
+      <button type="button" class="icon-btn" id="clear" aria-label="Fechar">×</button>
+    </div>
+    <div class="film" id="film" hidden></div>
     <p class="err" id="err" role="alert" hidden></p>
   </section>
 
-  <section class="card" aria-labelledby="op-t">
-    <h2 id="op-t" class="mono sec" data-i18n="what">2 · O que fazer</h2>
-    <div class="tabs" role="tablist" aria-label="Modo">
-      <button type="button" role="tab" id="tab-conv" aria-selected="true" aria-controls="p-conv" data-mode="conv" data-i18n="tabConv">Converter</button>
-      <button type="button" role="tab" id="tab-cut" aria-selected="false" aria-controls="p-cut" data-mode="cut" data-i18n="tabCut">Cortar</button>
+  <section class="tl" id="timeline" hidden aria-label="Trecho">
+    <div class="tl-track" id="tlTrack">
+      <i class="tl-fill" id="tlFill"></i>
+      <button type="button" class="tl-thumb" id="thumbA" aria-label="Começo" style="left:0%"></button>
+      <button type="button" class="tl-thumb" id="thumbB" aria-label="Fim" style="left:100%"></button>
     </div>
-
-    <div id="p-conv" role="tabpanel" aria-labelledby="tab-conv" class="panel">
-      <div class="chips-row">
-        <div class="chips" role="group" aria-label="Formato de saida" id="fmtChips">
-          <button type="button" class="chip" data-fmt="mp4" aria-pressed="true">MP4</button>
-          <button type="button" class="chip" data-fmt="webm" aria-pressed="false">WebM</button>
-          <button type="button" class="chip" data-fmt="gif" aria-pressed="false">GIF</button>
-          <button type="button" class="chip" data-fmt="mp3" aria-pressed="false">MP3</button>
-          <button type="button" class="chip" data-fmt="m4a" aria-pressed="false">M4A</button>
-          <button type="button" class="chip" data-fmt="wav" aria-pressed="false">WAV</button>
-          <button type="button" class="chip" data-fmt="ogg" aria-pressed="false">OGG</button>
-        </div>
-      </div>
-      <div class="chips-row" id="qRow">
-        <span class="chips-l" data-i18n="quality">Qualidade</span>
-        <div class="chips" role="group" aria-label="Qualidade" id="qChips">
-          <button type="button" class="chip" data-q="alta" aria-pressed="false" data-i18n="qHigh">Alta</button>
-          <button type="button" class="chip" data-q="media" aria-pressed="true" data-i18n="qMid">Média</button>
-          <button type="button" class="chip" data-q="baixa" aria-pressed="false" data-i18n="qLow">Baixa</button>
-        </div>
-      </div>
-      <div class="chips-row" id="sRow">
-        <span class="chips-l" data-i18n="res">Tamanho</span>
-        <div class="chips" role="group" aria-label="Tamanho" id="sChips">
-          <button type="button" class="chip" data-sz="0" aria-pressed="true" data-i18n="rKeep">Original</button>
-          <button type="button" class="chip" data-sz="1080" aria-pressed="false">1080p</button>
-          <button type="button" class="chip" data-sz="720" aria-pressed="false">720p</button>
-          <button type="button" class="chip" data-sz="480" aria-pressed="false">480p</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="p-cut" role="tabpanel" aria-labelledby="tab-cut" class="panel" hidden>
-      <div class="range" id="rangeBox">
-        <div class="range-track" aria-hidden="true"><i id="rangeFill"></i></div>
-        <label class="range-end">
-          <span class="mono" id="startLab">0:00</span>
-          <input id="startR" type="range" min="0" max="1000" value="0" step="1" aria-label="Comeco" />
-        </label>
-        <label class="range-end">
-          <span class="mono" id="endLab">0:00</span>
-          <input id="endR" type="range" min="0" max="1000" value="1000" step="1" aria-label="Fim" />
-        </label>
-      </div>
-      <div class="row">
-        <label class="field">
-          <span data-i18n="from">Começo</span>
-          <input id="start" type="text" inputmode="decimal" value="0:00" placeholder="0:00" />
-        </label>
-        <label class="field">
-          <span data-i18n="to">Fim</span>
-          <input id="end" type="text" inputmode="decimal" value="" placeholder="0:00" />
-        </label>
-        <label class="check">
-          <input id="fast" type="checkbox" checked />
-          <span data-i18n="fast">Rápido, sem recodificar</span>
-        </label>
-      </div>
-      <p class="hint" data-i18n="cutHint">O mesmo corte vale para todos os arquivos. Sem recodificar é quase instantâneo, mas o corte cai no quadro-chave mais próximo. Desmarque para cortar no ponto exato (mais lento).</p>
-      <div class="field" id="f-cutformat">
-        <span data-i18n="cutFormat">Formato do trecho</span>
-        <select id="cutFormat">
-          <option value="same" data-i18n-opt="sameAsIn">O mesmo do arquivo</option>
-          <option value="mp4">MP4</option>
-          <option value="mp3">MP3</option>
-          <option value="wav">WAV</option>
-        </select>
-      </div>
-    </div>
-
-    <button type="button" class="go" id="go" data-i18n="goConv">Converter arquivo</button>
-    <button type="button" class="go ghost" id="cancel" hidden data-i18n="cancel">Cancelar</button>
-    <p class="hint engine" data-i18n="engine">Na primeira vez o navegador baixa o motor de conversão (cerca de 31 MB). Ele fica guardado no aparelho e serve para as próximas vezes.</p>
+    <p class="mono tl-lab"><span id="startLab">0:00</span><span id="endLab">0:00</span></p>
   </section>
 
-  <section class="card" id="run" hidden aria-labelledby="run-t">
-    <h2 id="run-t" class="mono sec" data-i18n="working">3 · Andamento</h2>
-    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="fill"></i></div>
-    <p class="mono st" id="st" aria-live="polite"></p>
-    <details class="logbox"><summary data-i18n="log">Detalhes técnicos</summary><pre id="log"></pre></details>
-  </section>
+  <footer class="bar">
+    <div class="bar-modes" role="tablist" aria-label="Modo">
+      <button type="button" role="tab" id="tab-conv" aria-selected="true" data-mode="conv" data-i18n="tabConv">Converter</button>
+      <button type="button" role="tab" id="tab-cut" aria-selected="false" data-mode="cut" data-i18n="tabCut">Cortar</button>
+    </div>
+    <div class="chips-scroll" id="fmtChips" role="group" aria-label="Formato de saída">
+      <button type="button" class="chip" data-fmt="mp4" aria-pressed="true">MP4</button>
+      <button type="button" class="chip" data-fmt="webm" aria-pressed="false">WebM</button>
+      <button type="button" class="chip" data-fmt="gif" aria-pressed="false">GIF</button>
+      <button type="button" class="chip" data-fmt="mp3" aria-pressed="false">MP3</button>
+      <button type="button" class="chip" data-fmt="m4a" aria-pressed="false">M4A</button>
+      <button type="button" class="chip" data-fmt="wav" aria-pressed="false">WAV</button>
+      <button type="button" class="chip" data-fmt="ogg" aria-pressed="false">OGG</button>
+    </div>
+    <div class="chips-scroll" id="optChips" role="group" aria-label="Qualidade e tamanho">
+      <button type="button" class="chip sm" data-q="alta" aria-pressed="false" data-i18n="qHigh">Alta</button>
+      <button type="button" class="chip sm" data-q="media" aria-pressed="true" data-i18n="qMid">Média</button>
+      <button type="button" class="chip sm" data-q="baixa" aria-pressed="false" data-i18n="qLow">Baixa</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" class="chip sm" data-sz="0" aria-pressed="true" data-i18n="rKeep">Original</button>
+      <button type="button" class="chip sm" data-sz="1080" aria-pressed="false">1080p</button>
+      <button type="button" class="chip sm" data-sz="720" aria-pressed="false">720p</button>
+      <button type="button" class="chip sm" data-sz="480" aria-pressed="false">480p</button>
+    </div>
+    <div class="bar-go">
+      <button type="button" class="cta" id="go" data-i18n="goConv">Converter arquivo</button>
+      <label class="add" id="addMore" aria-label="Adicionar arquivos">
+        <input type="file" id="file2" multiple accept="video/*,audio/*,.mkv,.mov,.m4a,.opus,.flac" />
+        <span aria-hidden="true">＋</span>
+      </label>
+      <button type="button" class="stop" id="cancel" hidden data-i18n="cancel">Cancelar</button>
+    </div>
+    <div class="prog" id="prog" hidden>
+      <div class="bar-track"><i id="fill"></i></div>
+      <p class="mono st" id="st" aria-live="polite"></p>
+      <details class="logbox"><summary data-i18n="log">Detalhes técnicos</summary><pre id="log"></pre></details>
+    </div>
+  </footer>
 
-  <section class="card out" id="out" hidden aria-labelledby="out-t">
-    <h2 id="out-t" class="mono sec" data-i18n="done">4 · Pronto</h2>
-    <ul class="results" id="results"></ul>
-    <button type="button" class="go" id="zip" data-i18n="zip">Baixar todos (.zip)</button>
-  </section>
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetT">
+    <div class="sheet-in">
+      <h2 id="sheetT" class="mono sec" data-i18n="done">Pronto</h2>
+      <ul class="results" id="results"></ul>
+      <div class="sheet-actions">
+        <button type="button" class="cta" id="zip" data-i18n="zip">Baixar todos (.zip)</button>
+        <button type="button" class="ghost" id="sheetClose" data-i18n="close">Fechar</button>
+      </div>
+    </div>
+  </div>
 
-  <p class="mono foot">
-    <span data-i18n="built">Feito com</span>
-    <a href="https://github.com/VulcanObservatory/ffmpeg.wasm" target="_blank" rel="noopener noreferrer">ffmpeg.wasm</a>
-    · MIT / GPL · <a href="/ferramentas">todas as ferramentas</a>
-  </p>
+  <button type="button" class="lang-fab" id="lang" aria-label="Português ou inglês">EN</button>
 </main>
 <script type="module" src="./src/main.js"></script>
 </body>

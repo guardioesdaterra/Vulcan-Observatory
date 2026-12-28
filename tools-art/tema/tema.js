@@ -122,9 +122,11 @@ export function montarTema() {
   });
 
   render();
-  // no cabeçalho da ferramenta, ao lado do botão de idioma, em vez de flutuar
+  // no topo do site quando existe; senão no cabeçalho da ferramenta
+  const vhTools = document.querySelector('.vh-tools');
   const head = document.querySelector('.head') || document.querySelector('.top');
-  if (head) head.appendChild(btn);
+  if (vhTools) { btn.classList.add('vh-ic'); btn.style.position = 'static'; btn.style.right = 'auto'; btn.style.top = 'auto'; vhTools.insertBefore(btn, vhTools.firstChild); }
+  else if (head) head.appendChild(btn);
   else document.body.appendChild(btn);
   document.body.appendChild(sheet);
 }
