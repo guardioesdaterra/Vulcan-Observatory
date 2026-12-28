@@ -31,15 +31,15 @@ jobs:
           export const getFirestore: any = (_app?: unknown) => ({})
           export const doc: any = (..._args: any[]) => ({})
           export const getDoc: any = async (..._args: any[]) => ({ exists: () => false, data: () => undefined })
-          export const runTransaction: any = async (_db: any, update: any) =>
+          export const runTransaction = async (_db: unknown, update: (tx: any) => any): Promise<any> =>
             update({
               get: async () => ({ exists: () => false, data: () => undefined }),
               set: () => {},
               update: () => {},
               delete: () => {},
             })
-          export class Bytes {
-            private constructor(private readonly bytes: Uint8Array) {}
+          export const Bytes: any = class {
+            constructor(private readonly bytes: Uint8Array) {}
             static fromUint8Array(bytes: Uint8Array) { return new Bytes(bytes) }
             toUint8Array() { return this.bytes }
           }
