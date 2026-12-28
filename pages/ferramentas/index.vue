@@ -89,6 +89,8 @@ const estatico = (p?: string) => !!p && p.endsWith('/')
 </script>
 
 <style scoped>
+.ft { padding-bottom: calc(var(--dock-h, 0px) + clamp(6rem, 14vw, 11rem)) }
+.ft :deep(.page-head) { padding-top: clamp(5rem, 11vw, 8.5rem) }
 .ft-intro { max-width: 62ch; font-size: 1.0625rem; color: var(--mut); margin: 0 0 clamp(2rem, 5vw, 3.5rem) }
 .ft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(14px, 2vw, 24px) }
 .ft-grid-here { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)) }

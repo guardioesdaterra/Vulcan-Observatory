@@ -132,16 +132,27 @@ function teclas(e: KeyboardEvent) {
 onMounted(async () => {
   window.addEventListener('keydown', teclas)
   const u = new URLSearchParams(location.search).get('u')
-  if (u) {
-    nome.value = u.split('/').pop() || 'documento.pdf'
-    href.value = u
-    await abrir({ url: u })
+  if (!u) return
+  nome.value = u.split('/').pop() || 'documento.pdf'
+  href.value = u
+  try {
+    const res = await fetch(u, { credentials: 'same-origin' })
+    if (!res.ok) throw new Error(String(res.status))
+    await abrir(await res.arrayBuffer())
+  } catch {
+    erro.value = L('Não consegui baixar esse PDF. Tente escolher o arquivo no seu aparelho.', 'I could not download this PDF. Try choosing the file on your device.')
+    carregando.value = false
   }
 })
 onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
 </script>
 
 <style scoped>
+.pf :deep(.page-head) { padding-top: clamp(4.5rem, 9vw, 7rem) }
+.pf :deep(.page-head h1) { font-size: clamp(2.6rem, 7vw, 6rem); margin-bottom: 1rem }
+.pf :deep(.page-head .lede) { max-width: 52ch }
+.pf :deep(.divider-pixel) { margin: 1.4rem 0 }
+.pf { padding-bottom: calc(var(--dock-h, 0px) + clamp(5rem, 12vw, 9rem)) }
 .pf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: 0 0 1.2rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); padding: .8rem 0 }
 .pf-file { position: relative; display: inline-flex }
 .pf-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer }
