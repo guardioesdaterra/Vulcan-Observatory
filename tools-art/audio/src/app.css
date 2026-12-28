@@ -85,3 +85,6 @@ h1 { margin: 0 0 8px; font-size: clamp(26px, 7vw, 40px); line-height: 1.05; font
 
 html.embed .head, html.embed .foot { display: none; }
 html.embed .wrap { padding-top: 12px; }
+
+/* embutido: o topo do site ja traz PT/EN e o tema */
+html.embed .lang, html.embed .lang-fab, html.embed .vk-btn, html.embed #lang { display: none; }

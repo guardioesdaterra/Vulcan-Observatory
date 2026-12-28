@@ -28,3 +28,6 @@ h1 { margin: 0; font-size: clamp(20px, 5vw, 26px); line-height: 1.1; }
 .drop-veu.on { display: grid; }
 .drop-veu p { max-width: 26ch; margin: 0; font: 600 clamp(18px, 4.4vw, 26px)/1.25 var(--sans); color: var(--ink); }
 .drop-veu::before { content: ""; position: absolute; inset: 14px; border: 2px dashed var(--lava); border-radius: 18px; }
+
+/* embutido: o topo do site ja traz PT/EN e o tema */
+html.embed .lang, html.embed .lang-fab, html.embed .vk-btn, html.embed #lang { display: none; }

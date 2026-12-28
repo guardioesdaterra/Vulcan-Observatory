@@ -87,3 +87,6 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink); 
   .stage { min-height: 52dvh; }
   .stage video { max-height: 62dvh; }
 }
+
+/* embutido: o topo do site ja traz PT/EN e o tema */
+html.embed .lang, html.embed .lang-fab, html.embed .vk-btn, html.embed #lang { display: none; }

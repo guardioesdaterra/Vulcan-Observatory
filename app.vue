@@ -8,7 +8,7 @@
     <div class="page-wrap"><NuxtPage :key="locale" :transition="false" /></div>
     <SectionsNav />
     <BottomDock />
-    <VolcanoDock v-if="dockMode === 'vulcao'" />
+    <VolcanoDock v-if="dockMode === 'vulcao' && !toolPage" />
     <Onboarding />
     <LazyCommandSearch v-if="paletteOn" />
     <SoundToggle />
@@ -27,6 +27,9 @@
 // ?contribuir deep link are here, the waterfall button is in EdgeOrnaments, and the
 // caption gate follows the shared bg-audio state.
 const { locale, setLocale, t } = useLocale()
+// As paginas /ferramentas/<nome> hospedam um app que ocupa a tela: sem o dock vulcao
+// flutuando por cima dele.
+const toolPage = computed(() => /^\/ferramentas\/[^/]+\/?$/.test(useRoute().path))
 const { mode: dockMode } = useDockMode()
 const { openReq, toggleReq, requestToggle } = useCommandSearch()
 const paletteOn = computed(() => openReq.value > 0 || toggleReq.value > 0)
