@@ -1,0 +1,5 @@
+ffmpeg.wasm - https://github.com/ffmpegwasm/ffmpeg (MIT)
+
+
+---
+@ffmpeg/core is FFmpeg compiled to WebAssembly (GPL-2.0-or-later, https://github.com/ffmpegwasm/ffmpeg.core). Our fork: https://github.com/VulcanObservatory/ffmpeg.wasm

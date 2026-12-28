@@ -77,5 +77,7 @@ export default defineNuxtConfig({
       for (const { slug } of result.people) if (slug && /^[a-z0-9-]{1,80}$/.test(slug)) ctx.routes.add(`/pessoa/${slug}`)
     },
   },
-  typescript: { strict: true },
+  // tools-art/ são apps Vite próprios (build separado). Ficam fora do type-check do site:
+  // o worker do ffmpeg.wasm traz `no-default-lib`, que derruba a lib DOM do programa inteiro.
+  typescript: { strict: true, tsConfig: { exclude: ['../tools-art/**'] } },
 })
