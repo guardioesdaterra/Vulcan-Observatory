@@ -26,3 +26,26 @@
 .vh-lang button.on { background: var(--lava, #ff4a1c); color: #140803; opacity: 1; }
 @media (max-width: 900px) { .vh-nav { justify-content: flex-start; } }
 @media (max-width: 760px) { .vh .vh-wm { display: none; } .vh .vh-nav { display: none; } .vh-bar { grid-template-columns: auto 1fr auto; padding-left: 12px; } .vh-logo { margin-right: auto; } }
+
+/* menu do telefone, como no site: burger + folha com os links grandes */
+.vh-ic { all: unset; box-sizing: border-box; cursor: pointer; width: 40px; height: 40px; display: inline-grid; place-items: center; border-radius: 50%; color: inherit; }
+.vh-ic:hover { background: rgba(255, 255, 255, .12); }
+.vh-ic:focus-visible { outline: 2px solid var(--lava, #ff4a1c); outline-offset: 1px; }
+.vh-burger { display: none; }
+.vh-burger path { transition: transform .3s; transform-origin: center; }
+.vh.open .vh-burger .l1 { transform: translateY(4px) rotate(45deg); }
+.vh.open .vh-burger .l2 { transform: translateY(-4px) rotate(-45deg); }
+.vh-sheet { display: none; }
+@media (max-width: 900px) {
+  .vh-ic { width: 44px; height: 44px; }
+  .vh-burger { display: inline-grid; }
+  .vh-sheet { display: flex; flex-direction: column; gap: 1rem; position: fixed; inset: 68px 0 0; z-index: -1;
+    padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
+    background: rgba(8, 8, 9, .96); -webkit-backdrop-filter: blur(26px) saturate(1.5); backdrop-filter: blur(26px) saturate(1.5);
+    color: var(--vh-ink); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; pointer-events: none; }
+  .vh.open .vh-sheet { opacity: 1; visibility: visible; }
+  .vh.open { background: #08080a; padding-bottom: 10px; }
+}
+.vh-big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px clamp(.5rem, 3vw, 2rem); }
+.vh-big a { display: flex; align-items: center; min-height: 44px; padding: .2rem 0; font: 400 clamp(1.4rem, 6.4vw, 1.9rem)/1.05 var(--sans, system-ui); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.vh-big a[aria-current="page"] { color: #ffb199; }
