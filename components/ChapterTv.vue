@@ -18,11 +18,11 @@
       </NuxtLink>
 
       <div class="ctv-ctl">
-        <button v-if="playable" type="button" class="ctv-btn" :aria-label="playing ? t('Pausar') : t('Assistir')" @click="toggle">{{ playing ? '❚❚' : '▶' }}</button>
-        <NuxtLink v-else class="ctv-btn" to="/videos/prata-ativa/" :aria-label="t('Abrir o filme')">▶</NuxtLink>
+        <button v-if="playable" type="button" class="ctv-btn" :aria-label="playing ? t('Pausar') : t('Assistir')" @click="toggle"><svg v-if="!playing" class="ctv-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg><svg v-else class="ctv-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg></button>
+        <NuxtLink v-else class="ctv-btn" to="/videos/prata-ativa/" :aria-label="t('Abrir o filme')"><svg class="ctv-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></NuxtLink>
         <span class="ctv-time">{{ clock }} / {{ limitClock }}</span>
         <span class="ctv-bar"><i :style="{ width: pct + '%' }" /></span>
-        <NuxtLink class="ctv-more" to="/videos/prata-ativa/">{{ t('filme') }} ↗</NuxtLink>
+        <NuxtLink class="ctv-more" to="/videos/prata-ativa/">{{ t('filme') }} <svg class="ctv-ico ctv-ico-sm" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></NuxtLink>
       </div>
     </div>
     <p class="ctv-cap">{{ t('assista o trecho deste capítulo') }}</p>
@@ -90,7 +90,8 @@ function toggle() {
 .ctv-time { font:600 .52rem/1 var(--sans); letter-spacing:.07em; color:var(--mut); flex:0 0 auto }
 .ctv-bar { flex:1 1 auto; height:3px; border-radius:99px; background:#2a1d19; overflow:hidden }
 .ctv-bar i { display:block; height:100%; background:var(--acc) }
-.ctv-more { font:700 .5rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:#ffb59c; text-decoration:none; flex:0 0 auto }
+.ctv-ico { display:block }
+.ctv-more { display:inline-flex; align-items:center; gap:4px; font:700 .5rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; color:#ffb59c; text-decoration:none; flex:0 0 auto }
 .ctv-more:hover { text-decoration:underline }
 .ctv-cap { margin:7px 0 0; font:600 .5rem/1.3 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--mut); text-align:right }
 @media (max-width:900px) { .ctv { width:100%; margin:0 0 20px } .ctv-cap { text-align:left } }

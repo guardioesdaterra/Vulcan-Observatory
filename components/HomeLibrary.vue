@@ -5,7 +5,7 @@
     <p class="hl-d">{{ t('A home é a porta da biblioteca: cada acervo com a sua contagem, cada caminho de exploração aberto daqui, e o documentário rodando atrás de tudo.') }}</p>
 
     <label class="hl-search">
-      <span aria-hidden="true">⌕</span>
+      <span class="hlib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
       <input v-model="q" type="search" :placeholder="t('Busque por cidade, acervo, pessoa ou assunto')" :aria-label="t('Buscar na biblioteca')" />
       <kbd>/</kbd>
     </label>
@@ -20,7 +20,7 @@
         <b>{{ p.n }}</b>
         <strong>{{ t(p.title) }}</strong>
         <small>{{ t(p.desc) }}</small>
-        <span aria-hidden="true">→</span>
+        <span class="hlib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </NuxtLink>
     </div>
 

@@ -6,7 +6,7 @@
     <div class="f-ctl">
       <button type="button" class="f-b" :class="{ on: on }" :aria-pressed="on" @click="on = !on">{{ on ? t('som ligado') : t('som desligado') }}</button>
       <button type="button" class="f-b" :class="{ on: cc }" :aria-pressed="cc" @click="cc = !cc">{{ t('legendas PT') }}</button>
-      <NuxtLink class="f-b" to="/videos/prata-ativa/">{{ t('abrir o filme') }} ↗</NuxtLink>
+      <NuxtLink class="f-b" to="/videos/prata-ativa/">{{ t('abrir o filme') }} <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></NuxtLink>
     </div>
   </section>
 </template>
