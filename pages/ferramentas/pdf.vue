@@ -39,6 +39,7 @@
       · Apache-2.0 ·
       <NuxtLink to="/ferramentas"> {{ L('todas as ferramentas', 'all tools') }}</NuxtLink>
       <span v-if="origem" class="pf-orig"> · {{ L('pedido', 'requested') }}: {{ origem }}</span>
+      <span class="pf-orig"> · estado: {{ dbg || '—' }}</span>
     </p>
   </main>
 </template>
@@ -59,6 +60,7 @@ const nome = ref('')
 const href = ref('')
 const erro = ref('')
 const origem = ref('')
+const dbg = ref('')
 const carregando = ref(false)
 let pdfjs: any = null
 let tarefa: any = null
@@ -131,10 +133,13 @@ function teclas(e: KeyboardEvent) {
   if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(page.value - 1)
 }
 
-onMounted(async () => {
-  window.addEventListener('keydown', teclas)
+let iniciado = false
+async function iniciar() {
+  if (iniciado) return
+  iniciado = true
   const h = location.hash.startsWith('#u=') ? decodeURIComponent(location.hash.slice(3)) : ''
   const u = h || new URLSearchParams(location.search).get('u') || ''
+  dbg.value = `${location.search} · ${location.hash}`
   if (!u) return
   origem.value = u
   nome.value = u.split('/').pop() || 'documento.pdf'
@@ -147,7 +152,9 @@ onMounted(async () => {
     erro.value = L('Não consegui baixar esse PDF. Tente escolher o arquivo no seu aparelho.', 'I could not download this PDF. Try choosing the file on your device.')
     carregando.value = false
   }
-})
+}
+onMounted(() => { window.addEventListener('keydown', teclas); void iniciar() })
+onNuxtReady(() => { void iniciar() })
 onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
 </script>
 
