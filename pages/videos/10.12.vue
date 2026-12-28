@@ -15,7 +15,7 @@ const { data, status, refresh } = await useFetch<unknown>(manifestUrl, { server:
 </script>
 
 <style scoped>
-.gallery { max-width:76rem; margin:auto; padding-bottom:calc(6rem + var(--dock-h, 0px)) }
+.gallery { max-width:76rem; margin:auto; padding-bottom:calc(6rem + var(--dock-h, 0px)) !important }
 .crumb { display:flex; justify-content:space-between; align-items:center; gap:.65rem; flex-wrap:wrap; margin:-.4rem 0 1.2rem; font-size:.82rem }
 .crumb a { color:inherit }
 .gallery-footer { margin:1.5rem 0 0 }
