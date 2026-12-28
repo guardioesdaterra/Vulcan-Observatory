@@ -97,3 +97,12 @@ body { background: transparent; }
 }
 .vk-opts button[aria-pressed="true"] { border-color: var(--lava); color: var(--ink); }
 .vk-swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+
+/* com o topo do site, o conteúdo começa abaixo da barra */
+.has-site-header .wrap { padding-top: 84px; }
+.has-site-header .shell { padding-top: 76px; }
+
+/* com o topo do site, o par PT/EN é o dele: a ferramenta não repete */
+.has-site-header .lang { display: none; }
+.has-site-header .head:has(.vk-btn) { padding-right: 56px; }
+.has-site-header .head .vk-btn { right: 0; }

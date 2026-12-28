@@ -17,7 +17,9 @@ const APPS = [
 ];
 
 const run = (cwd, ...args) => new Promise((resolve, reject) => {
-  const child = spawn(process.platform === 'win32' ? 'npm.cmd' : 'npm', args, {cwd, stdio: 'inherit', shell: process.platform === 'win32'});
+  // o SuperDoc traz um pacote de 20 MB; sem heap maior o build morre com OOM
+  const env = {...process.env, NODE_OPTIONS: [process.env.NODE_OPTIONS, '--max-old-space-size=4096'].filter(Boolean).join(' ')};
+  const child = spawn(process.platform === 'win32' ? 'npm.cmd' : 'npm', args, {cwd, stdio: 'inherit', shell: process.platform === 'win32', env});
   child.on('error', reject);
   child.on('exit', (code) => (code === 0 ? resolve() : reject(Error(`${cwd}: npm ${args.join(' ')} falhou (${code}).`))));
 });
@@ -26,7 +28,7 @@ for (const app of APPS) {
   const source = join(root, app.dir);
   const out = join(site, app.out);
   try { await access(join(source, 'package.json')); } catch { console.log(`sem ${app.dir}, pulando`); continue; }
-  await run(source, 'ci', '--ignore-scripts', '--no-audit', '--no-fund');
+  if (process.env.SKIP_INSTALL !== '1') await run(source, 'ci', '--ignore-scripts', '--no-audit', '--no-fund');
   await run(source, 'run', 'build');
   await rm(out, {recursive: true, force: true});
   await mkdir(out, {recursive: true});
