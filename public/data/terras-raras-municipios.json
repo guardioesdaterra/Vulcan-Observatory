@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27",
+ "generated_at": "2026-12-28",
  "sources": {
   "anm": {
    "file": "public/data/eg-claims.geojson",
@@ -21,7 +21,7 @@
    "name": "IBGE, Malhas territoriais, API de malhas v3 (municipios)",
    "url_template": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/<codigo_ibge>?formato=application/vnd.geo+json&qualidade=maxima",
    "docs": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
-   "retrieved": "2026-12-27",
+   "retrieved": "2026-12-28",
    "quality": "maxima (API)"
   }
  },
