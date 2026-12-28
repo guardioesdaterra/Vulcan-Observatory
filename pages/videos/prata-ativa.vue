@@ -5,7 +5,7 @@
       :title="doc.title"
       :lede="l('Água, radioatividade e as disputas pelo território no Planalto Alcalino.', 'Water, radioactivity and disputes over territory on the alkaline plateau.')"
     />
-    <nav class="crumb" aria-label="Acervo"><NuxtLink to="/videos/">← {{ l('Todos os eventos', 'All events') }}</NuxtLink><span class="mono">PRATA ATIVA</span></nav>
+    <nav class="crumb" aria-label="Acervo"><NuxtLink to="/videos/"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> {{ l('Todos os eventos', 'All events') }}</NuxtLink><span class="mono">PRATA ATIVA</span></nav>
 
     <section class="resource-card" aria-labelledby="prata-official-title">
       <p class="mono eyebrow">{{ l('Filme e ficha verificadas', 'Verified film and record') }}</p>

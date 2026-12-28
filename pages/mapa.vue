@@ -2,7 +2,7 @@
   <main class="mapa">
     <EgMapFrame eager bare locate />
     <nav class="mapa-bar mono" :aria-label="t('Mapa')">
-      <NuxtLink class="mapa-open" to="/" :aria-label="t('Observatório do Vulcão')">← {{ t('Observatório do Vulcão') }}</NuxtLink>
+      <NuxtLink class="mapa-open" to="/" :aria-label="t('Observatório do Vulcão')"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-2px"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> {{ t('Observatório do Vulcão') }}</NuxtLink>
       <a class="mapa-open" :href="EG_MAP_URL" target="_blank" rel="noopener">{{ t('Abrir o mapa em outra aba') }}</a>
     </nav>
   </main>
