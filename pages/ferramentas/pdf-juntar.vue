@@ -6,6 +6,9 @@
       <p class="pj-lede">{{ L('Junta vários PDFs num só ou tira páginas de um arquivo, com o pdf-lib, dentro do navegador. Nada é enviado para servidor nenhum.', 'Merges several PDFs into one or takes pages out of a file, with pdf-lib, inside the browser. Nothing is uploaded anywhere.') }}</p>
     </header>
 
+    <p v-if="erro" class="pj-erro" role="alert">{{ erro }}</p>
+    <p v-if="aviso" class="pj-ok" role="status">{{ aviso }}</p>
+
     <div class="pj-tabs" role="tablist" :aria-label="L('Modo', 'Mode')">
       <button type="button" role="tab" :aria-selected="modo === 'juntar'" class="pj-tab" :class="{ on: modo === 'juntar' }" @click="modo = 'juntar'">{{ L('Juntar', 'Merge') }}</button>
       <button type="button" role="tab" :aria-selected="modo === 'dividir'" class="pj-tab" :class="{ on: modo === 'dividir' }" @click="modo = 'dividir'">{{ L('Dividir', 'Split') }}</button>
@@ -53,8 +56,6 @@
       </p>
     </section>
 
-    <p v-if="erro" class="pj-erro" role="alert">{{ erro }}</p>
-    <p v-if="aviso" class="pj-ok" role="status">{{ aviso }}</p>
 
     <p class="mono pj-foot">
       {{ L('Ferramenta feita com', 'Tool built with') }}
@@ -238,6 +239,8 @@ async function dividir() {
 .pj-foot { margin-top: 1.6rem; color: var(--mut) }
 .pj-foot a { text-underline-offset: 3px }
 @media (max-width: 800px) {
+  .pj-item { flex-wrap: wrap; border-radius: 18px; padding: .5rem .6rem }
+  .pj-name { flex: 1 1 100%; order: -1; white-space: normal; word-break: break-all }
   .pj-range input { min-width: 100%; width: 100% }
   .pj-range { flex-direction: column; align-items: flex-start; gap: .2rem }
   .pj-b { min-width: 44px; min-height: 44px }
