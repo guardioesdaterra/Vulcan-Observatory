@@ -72,7 +72,7 @@ import { montarHeader } from '../../tema/site-header.js';
   let lang = localStorage.getItem('vo-tool-lang') === 'en' ? 'en' : 'pt';
   const t = (k) => I18N[lang][k];
 
-  const S = { files: [], mode: 'conv', ffmpeg: null, loading: null, running: false, cancelled: false, statusKey: '', statusArg: '' };
+  const S = { files: [], mode: 'conv', fmt: 'mp4', q: 'media', sz: '0', ffmpeg: null, loading: null, running: false, cancelled: false, statusKey: '', statusArg: '' };
 
   const size = (n) => (n < 1048576 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(1)} MB`);
   const clock = (s) => {
@@ -136,10 +136,10 @@ import { montarHeader } from '../../tema/site-header.js';
       if (chosen !== 'same') return chosen;
       return S.files[0] ? extOf(S.files[0].file.name) || 'mp4' : 'mp4';
     }
-    return $('#format').value;
+    return S.fmt;
   }
   function defaultOut(f) {
-    const ext = S.mode === 'cut' ? (($('#cutFormat').value === 'same') ? (extOf(f.file.name) || 'mp4') : $('#cutFormat').value) : $('#format').value;
+    const ext = S.mode === 'cut' ? (($('#cutFormat').value === 'same') ? (extOf(f.file.name) || 'mp4') : $('#cutFormat').value) : S.fmt;
     const stem = stemOf(f.file.name) || 'arquivo';
     if (S.mode === 'cut') {
       const a = parseTime($('#start').value), b = parseTime($('#end').value);
@@ -227,6 +227,7 @@ import { montarHeader } from '../../tema/site-header.js';
     }
     uniqueNames();
     render();
+    pintarTrilha();
   }
 
   $('#file').addEventListener('change', (e) => { addFiles([...(e.target.files || [])]); e.target.value = ''; });
@@ -263,10 +264,10 @@ import { montarHeader } from '../../tema/site-header.js';
 
   const AUDIO_FORMATS = ['mp3', 'm4a', 'wav', 'ogg'];
   function syncFormatFields() {
-    const f = $('#format').value;
+    const f = S.fmt;
     const video = !AUDIO_FORMATS.includes(f);
-    $('#f-quality').hidden = f === 'wav' || f === 'gif';
-    $('#f-size').hidden = !video;
+    $('#qRow').hidden = f === 'wav' || f === 'gif';
+    $('#sRow').hidden = !video;
     if (S.mode === 'conv') {
       const ext = targetExt();
       for (const x of S.files) x.outName = withExt(x.outName || x.file.name, ext);
@@ -274,7 +275,7 @@ import { montarHeader } from '../../tema/site-header.js';
       render();
     }
   }
-  $('#format').addEventListener('change', syncFormatFields);
+
   $('#cutFormat').addEventListener('change', () => {
     if (S.mode === 'cut') {
       const ext = targetExt();
@@ -283,6 +284,44 @@ import { montarHeader } from '../../tema/site-header.js';
       render();
     }
   });
+
+  // ---------- chips e trilha ----------
+  function marcar(sel, attr, valor) {
+    for (const b of document.querySelectorAll(sel + ' .chip')) b.setAttribute('aria-pressed', String(b.dataset[attr] === valor));
+  }
+  for (const b of document.querySelectorAll('#fmtChips .chip')) b.addEventListener('click', () => {
+    S.fmt = b.dataset.fmt; marcar('#fmtChips', 'fmt', S.fmt); syncFormatFields();
+    for (const x of S.files) x.outName = withExt(x.outName || x.file.name, targetExt());
+    uniqueNames(); render();
+  });
+  for (const b of document.querySelectorAll('#qChips .chip')) b.addEventListener('click', () => { S.q = b.dataset.q; marcar('#qChips', 'q', S.q); });
+  for (const b of document.querySelectorAll('#sChips .chip')) b.addEventListener('click', () => { S.sz = b.dataset.sz; marcar('#sChips', 'sz', S.sz); });
+
+  const dur = () => Math.max(0.1, ...S.files.map((f) => f.duration || 0));
+  function pintarTrilha() {
+    const d = dur();
+    const a = Math.min(parseTime($('#start').value) || 0, d);
+    const b = Math.min(parseTime($('#end').value) || d, d);
+    $('#startLab').textContent = clock(a);
+    $('#endLab').textContent = clock(b);
+    $('#rangeFill').style.left = ((a / d) * 100) + '%';
+    $('#rangeFill').style.width = (Math.max(0, ((b - a) / d) * 100)) + '%';
+  }
+  $('#startR').addEventListener('input', (e) => {
+    const d = dur();
+    const a = (Number(e.target.value) / 1000) * d;
+    const b = parseTime($('#end').value) || d;
+    $('#start').value = clock(Math.max(0, Math.min(a, b - 0.2)));
+    pintarTrilha();
+  });
+  $('#endR').addEventListener('input', (e) => {
+    const d = dur();
+    const b = (Number(e.target.value) / 1000) * d;
+    const a = parseTime($('#start').value) || 0;
+    $('#end').value = clock(Math.max(b, a + 0.2));
+    pintarTrilha();
+  });
+  for (const id of ['#start', '#end']) $(id).addEventListener('input', pintarTrilha);
 
   // ---------- motor ----------
   async function loadEngine() {
@@ -328,9 +367,9 @@ import { montarHeader } from '../../tema/site-header.js';
   // ---------- argumentos ----------
   const CRF = { alta: '20', media: '24', baixa: '30' };
   function convArgs(input, out) {
-    const f = $('#format').value;
-    const q = $('#quality').value;
-    const sz = $('#size').value;
+    const f = S.fmt;
+    const q = S.q;
+    const sz = S.sz;
     const a = ['-i', input];
     const scale = sz !== '0' ? ['-vf', `scale=-2:${sz}:flags=lanczos`] : [];
     if (f === 'mp4') return [...a, ...scale, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', CRF[q], '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', q === 'alta' ? '192k' : q === 'baixa' ? '96k' : '128k', '-movflags', '+faststart', out];

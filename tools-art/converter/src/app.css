@@ -95,3 +95,18 @@ html.embed .wrap { padding-top: 12px; }
 .res-m { margin: 0; font-size: 11px; color: var(--mut); }
 .res .dl { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
 .go.ghost { background: transparent; border: 1px solid var(--line); color: var(--mut); margin-top: 8px; }
+
+/* chips e trilha: menos formulário, mais toque */
+.chips-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.chips-l { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--mut); min-width: 78px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #0d0b09; color: var(--mut); font: 600 13px var(--sans); cursor: pointer; }
+.chip:hover { border-color: var(--lava); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--lava); border-color: var(--lava); color: #140803; }
+.range { position: relative; margin: 14px 0 6px; padding: 18px 0 4px; }
+.range-track { position: absolute; left: 0; right: 0; top: 8px; height: 6px; border-radius: 99px; background: #1b1612; overflow: hidden; }
+.range-track i { position: absolute; top: 0; bottom: 0; background: var(--lava); }
+.range-end { display: block; position: relative; }
+.range-end input[type="range"] { width: 100%; margin: 0; accent-color: var(--lava); background: transparent; }
+.range-end span { display: block; font-size: 11px; color: var(--mut); margin: 2px 0 6px; }
+.range-end:last-of-type span { text-align: right; }
