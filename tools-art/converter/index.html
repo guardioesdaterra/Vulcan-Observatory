@@ -4,32 +4,34 @@
 <meta charset="utf-8">
 <title>Converter e cortar vídeo e áudio · Observatório do Vulcão</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Converte e corta vídeo e áudio no navegador com o ffmpeg.wasm. O arquivo não sai do seu aparelho.">
+<meta name="description" content="Converte e corta vídeo e áudio no navegador, um arquivo ou vários de uma vez, com o ffmpeg.wasm. Os arquivos não saem do seu aparelho.">
 <meta name="theme-color" content="#0d0b09">
 <link rel="icon" href="/favicon.ico">
-
 </head>
 <body>
 <main class="wrap">
   <header class="head">
     <p class="mono kick">Ferramentas</p>
     <h1 class="display">Converter e cortar</h1>
-    <p class="lede" data-i18n="lede">Vídeo e áudio, convertidos e cortados dentro do navegador. O arquivo não sai do seu aparelho.</p>
+    <p class="lede" data-i18n="lede">Vídeo e áudio, convertidos e cortados dentro do navegador, um arquivo ou vários de uma vez. Nada sai do seu aparelho.</p>
     <button type="button" class="lang" id="lang" aria-label="Português ou inglês">EN</button>
   </header>
 
   <section class="card" aria-labelledby="src-t">
-    <h2 id="src-t" class="mono sec" data-i18n="src">1 · Arquivo</h2>
+    <h2 id="src-t" class="mono sec" data-i18n="src">1 · Arquivos</h2>
     <label class="drop" id="drop">
-      <input type="file" id="file" accept="video/*,audio/*,.mkv,.mov,.m4a,.opus,.flac" />
-      <span class="drop-b" data-i18n="choose">Escolher vídeo ou áudio</span>
-      <span class="drop-s" data-i18n="dropHint">ou arraste o arquivo aqui. Nada é enviado a servidor nenhum.</span>
+      <input type="file" id="file" multiple accept="video/*,audio/*,.mkv,.mov,.m4a,.opus,.flac" />
+      <span class="drop-b" data-i18n="choose">Escolher vídeos ou áudios</span>
+      <span class="drop-s" data-i18n="dropHint">ou arraste os arquivos aqui. Pode escolher vários de uma vez.</span>
     </label>
-    <div class="src" id="src" hidden>
-      <p class="src-n" id="srcName"></p>
-      <p class="mono src-m" id="srcMeta"></p>
-      <button type="button" class="link" id="srcClear" data-i18n="swap">trocar arquivo</button>
+
+    <div class="rename" id="rename" hidden>
+      <label class="field"><span data-i18n="prefix">Antes do nome</span><input id="prefix" type="text" placeholder="ex.: obra-" /></label>
+      <label class="field"><span data-i18n="suffix">Depois do nome</span><input id="suffix" type="text" placeholder="ex.: -v1" /></label>
+      <button type="button" class="op" id="applyRename" data-i18n="applyRename">Renomear todos</button>
     </div>
+
+    <ul class="files" id="files"></ul>
     <p class="err" id="err" role="alert" hidden></p>
   </section>
 
@@ -89,7 +91,7 @@
           <span data-i18n="fast">Rápido, sem recodificar</span>
         </label>
       </div>
-      <p class="hint" id="cutHint" data-i18n="cutHint">Sem recodificar é quase instantâneo, mas o corte cai no quadro-chave mais próximo. Desmarque para cortar no ponto exato (mais lento).</p>
+      <p class="hint" data-i18n="cutHint">O mesmo corte vale para todos os arquivos. Sem recodificar é quase instantâneo, mas o corte cai no quadro-chave mais próximo. Desmarque para cortar no ponto exato (mais lento).</p>
       <div class="field" id="f-cutformat">
         <span data-i18n="cutFormat">Formato do trecho</span>
         <select id="cutFormat">
@@ -101,8 +103,9 @@
       </div>
     </div>
 
-    <button type="button" class="go" id="go" data-i18n="go">Converter</button>
-    <p class="hint engine" id="engineHint" data-i18n="engine">Na primeira vez o navegador baixa o motor de conversão (cerca de 31 MB). Ele fica guardado no aparelho e serve para as próximas vezes.</p>
+    <button type="button" class="go" id="go" data-i18n="goConv">Converter arquivo</button>
+    <button type="button" class="go ghost" id="cancel" hidden data-i18n="cancel">Cancelar</button>
+    <p class="hint engine" data-i18n="engine">Na primeira vez o navegador baixa o motor de conversão (cerca de 31 MB). Ele fica guardado no aparelho e serve para as próximas vezes.</p>
   </section>
 
   <section class="card" id="run" hidden aria-labelledby="run-t">
@@ -114,9 +117,8 @@
 
   <section class="card out" id="out" hidden aria-labelledby="out-t">
     <h2 id="out-t" class="mono sec" data-i18n="done">4 · Pronto</h2>
-    <p class="out-n" id="outName"></p>
-    <p class="mono out-m" id="outMeta"></p>
-    <a class="dl" id="dl" download data-i18n="download">Baixar</a>
+    <ul class="results" id="results"></ul>
+    <button type="button" class="go" id="zip" data-i18n="zip">Baixar todos (.zip)</button>
   </section>
 
   <p class="mono foot">
