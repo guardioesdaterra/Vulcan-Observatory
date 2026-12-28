@@ -3,7 +3,7 @@
     <header class="pj-head">
       <p class="mono pj-kick">{{ L('Documento aberto', 'Open document') }}</p>
       <h1 class="display pj-h1">{{ L('Juntar e dividir PDF', 'Merge and split PDF') }}</h1>
-      <p class="pj-lede">{{ L('Junta vários PDFs num só ou tira páginas de um arquivo, com o pdf-lib, dentro do navegador. Nada é enviado para servidor nenhum.', 'Merges several PDFs into one or takes pages out of a file, with pdf-lib, inside the browser. Nothing is uploaded anywhere.') }}</p>
+      <p class="pj-lede">{{ L('Junta vários PDFs num só ou tira páginas de um arquivo. Tudo no navegador, sem enviar nada.', 'Merges several PDFs into one or takes pages out of a file. All in the browser, nothing uploaded.') }}</p>
     </header>
 
     <p v-if="erro" class="pj-erro" role="alert">{{ erro }}</p>
