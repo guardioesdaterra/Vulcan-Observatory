@@ -25,9 +25,9 @@ import './app.css';
       engineBoot: 'Preparando o motor…', ready: 'Motor pronto.', running: 'Convertendo…', runningCut: 'Cortando…',
       finished: (s) => `Pronto em ${s}.`, cancelled: 'Cancelado.', failed: (m) => `Não deu certo: ${m}`,
       noFile: 'Escolha um arquivo primeiro.', badTime: 'Confira os tempos: o começo precisa ser antes do fim.',
-      tooBig: (mb) => `Este arquivo tem ${mb} MB. Acima de 700 MB o navegador pode ficar sem memória.`,
-      meta: (mb, d) => `${mb} MB${d ? ' · ' + d : ''}`,
-      outMeta: (mb) => `${mb} MB`,
+      tooBig: (mb) => `Este arquivo tem ${mb}. Acima de 700 MB o navegador pode ficar sem memória.`,
+      meta: (mb, d) => `${mb}${d ? ' · ' + d : ''}`,
+      outMeta: (mb) => `${mb}`,
       needEnd: 'Preencha o fim do trecho.',
     },
     en: {
@@ -46,9 +46,9 @@ import './app.css';
       engineBoot: 'Starting the engine…', ready: 'Engine ready.', running: 'Converting…', runningCut: 'Cutting…',
       finished: (s) => `Done in ${s}.`, cancelled: 'Cancelled.', failed: (m) => `It did not work: ${m}`,
       noFile: 'Choose a file first.', badTime: 'Check the times: the start must come before the end.',
-      tooBig: (mb) => `This file is ${mb} MB. Above 700 MB the browser can run out of memory.`,
-      meta: (mb, d) => `${mb} MB${d ? ' · ' + d : ''}`,
-      outMeta: (mb) => `${mb} MB`,
+      tooBig: (mb) => `This file is ${mb}. Above 700 MB the browser can run out of memory.`,
+      meta: (mb, d) => `${mb}${d ? ' · ' + d : ''}`,
+      outMeta: (mb) => `${mb}`,
       needEnd: 'Fill in the end of the clip.',
     },
   };
@@ -76,7 +76,7 @@ import './app.css';
 
   const state = { file: null, duration: 0, mode: 'conv', ffmpeg: null, loading: null, running: false, statusKey: '', statusArg: '', cancelBtn: null };
 
-  const mb = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1);
+  const mb = (n) => (n < 1048576 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1048576).toFixed(1)} MB`);
   const clock = (s) => {
     if (!isFinite(s) || s <= 0) return '';
     const m = Math.floor(s / 60), sec = Math.round(s % 60);
@@ -265,6 +265,8 @@ import './app.css';
     if (!state.file) { fail(t('noFile')); return; }
     const f = state.file;
     const cut = state.mode === 'cut';
+    // nome interno, para não colidir com a saída quando o formato é o mesmo
+    const inName = `entrada.${extOf(f.name) || 'bin'}`;
     let start = 0, end = 0, outExt, outName, args;
     if (cut) {
       start = parseTime($('#start').value);
@@ -278,15 +280,15 @@ import './app.css';
       const fast = $('#fast').checked && (chosen === 'same' || chosen === srcExt);
       const stem = stemOf(f.name);
       outName = `${stem}-${Math.round(start)}s-${Math.round(end)}s.${outExt}`;
-      const seek = ['-ss', ffTime(start), '-to', ffTime(end), '-i', f.name];
+      const seek = ['-ss', ffTime(start), '-to', ffTime(end), '-i', inName];
       if (fast) args = [...seek, '-c', 'copy', '-avoid_negative_ts', 'make_zero', outName];
       else if (outExt === 'mp3') args = [...seek, '-vn', '-c:a', 'libmp3lame', '-q:a', '3', outName];
       else if (outExt === 'wav') args = [...seek, '-vn', '-c:a', 'pcm_s16le', outName];
       else args = [...seek, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', outName];
     } else {
       outExt = $('#format').value;
-      outName = `${stemOf(f.name)}-${outExt}.${outExt}`;
-      args = convArgs(f.name, outName);
+      outName = `${stemOf(f.name)}.${outExt}`;
+      args = convArgs(inName, outName);
     }
 
     state.running = true;
@@ -301,12 +303,12 @@ import './app.css';
     try {
       const ff = await loadEngine();
       status('ready');
-      await ff.writeFile(f.name, new Uint8Array(await f.arrayBuffer()));
+      await ff.writeFile(inName, new Uint8Array(await f.arrayBuffer()));
       status(cut ? 'runningCut' : 'running');
       const code = await ff.exec(args);
       if (code !== 0) throw new Error(`ffmpeg ${code}`);
       const data = await ff.readFile(outName);
-      try { await ff.deleteFile(f.name); await ff.deleteFile(outName); } catch (_) {}
+      try { await ff.deleteFile(inName); await ff.deleteFile(outName); } catch (_) {}
       const blob = new Blob([data.buffer ? data : data], { type: mimeFor(outExt) });
       const url = URL.createObjectURL(blob);
       $('#out').hidden = false;

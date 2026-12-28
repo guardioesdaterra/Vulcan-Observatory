@@ -1,0 +1,10 @@
+{
+  "name": "vulcao-audio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Editor de áudio com forma de onda, no navegador. Fork: github.com/VulcanObservatory/wavesurfer.js",
+  "scripts": { "build": "vite build" },
+  "dependencies": { "wavesurfer.js": "7.12.12" },
+  "devDependencies": { "vite": "^6.4.6" }
+}
