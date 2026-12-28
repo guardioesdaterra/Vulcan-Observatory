@@ -6,7 +6,9 @@ import workerURL from './ffworker/worker.js?worker&url';
 import { zipSync } from 'fflate';
 import './app.css';
 import '../../tema/vulcanic.css';
+import '../../tema/site-header.css';
 import { montarTema } from '../../tema/tema.js';
+import { montarHeader } from '../../tema/site-header.js';
 
 (() => {
   'use strict';
@@ -508,5 +510,5 @@ import { montarTema } from '../../tema/tema.js';
   syncFormatFields();
   render();
   setLang(lang);
-  if (!document.documentElement.classList.contains('embed')) montarTema();
+  if (!document.documentElement.classList.contains('embed')) { montarTema(); montarHeader({ atual: '/ferramentas' }); }
 })();
