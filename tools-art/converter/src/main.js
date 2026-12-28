@@ -8,6 +8,8 @@ import './app.css';
   'use strict';
 
   const $ = (s) => document.querySelector(s);
+  // modo embutido: dentro do Vulcão Editor a página não repete cabeçalho nem rodapé
+  if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
   const I18N = {
     pt: {
       lede: 'Vídeo e áudio, convertidos e cortados dentro do navegador. O arquivo não sai do seu aparelho.',
@@ -20,7 +22,7 @@ import './app.css';
       engine: 'Na primeira vez o navegador baixa o motor de conversão (cerca de 31 MB). Ele fica guardado no aparelho e serve para as próximas vezes.',
       working: '3 · Andamento', log: 'Detalhes técnicos', done: '4 · Pronto', download: 'Baixar',
       built: 'Feito com',
-      goCut: 'Cortar', goConv: 'Converter', cancel: 'Cancelar',
+      goCut: 'Cortar trecho', goConv: 'Converter arquivo', cancel: 'Cancelar',
       engineDl: (p) => `Baixando o motor de conversão: ${p}%`,
       engineBoot: 'Preparando o motor…', ready: 'Motor pronto.', running: 'Convertendo…', runningCut: 'Cortando…',
       finished: (s) => `Pronto em ${s}.`, cancelled: 'Cancelado.', failed: (m) => `Não deu certo: ${m}`,
@@ -41,7 +43,7 @@ import './app.css';
       engine: 'The first time, the browser downloads the conversion engine (about 31 MB). It stays on the device for next time.',
       working: '3 · Progress', log: 'Technical details', done: '4 · Ready', download: 'Download',
       built: 'Built with',
-      goCut: 'Cut', goConv: 'Convert', cancel: 'Cancel',
+      goCut: 'Cut clip', goConv: 'Convert file', cancel: 'Cancel',
       engineDl: (p) => `Downloading the conversion engine: ${p}%`,
       engineBoot: 'Starting the engine…', ready: 'Engine ready.', running: 'Converting…', runningCut: 'Cutting…',
       finished: (s) => `Done in ${s}.`, cancelled: 'Cancelled.', failed: (m) => `It did not work: ${m}`,

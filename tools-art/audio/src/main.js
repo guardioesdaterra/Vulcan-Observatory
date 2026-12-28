@@ -6,6 +6,8 @@ import './app.css';
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s);
+  // modo embutido: dentro do Vulcão Editor a página não repete cabeçalho nem rodapé
+  if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
   const I18N = {
     pt: {
       lede: 'Corte, apague trechos, aplique fades e normalize a forma de onda. O áudio é lido no navegador e não sai do seu aparelho.',
