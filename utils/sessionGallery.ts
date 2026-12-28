@@ -5,7 +5,7 @@ export const manifestUrl = 'https://vulcan-preview.earthguardians-host.workers.d
 const mediaBase = 'https://vulcan-preview.earthguardians-host.workers.dev/videos/reels/'
 const publicStatus = new Set(['ok', 'ready', 'final', 'done', 'published', 'live'])
 export const categories = ['Empresa', 'Prefeitura', 'Vereadores', 'Coletivos e movimentos', 'Participação do público', 'Outras falas'] as const
-type Category = typeof categories[number]
+export type Category = typeof categories[number]
 export type Clip = { id: string; title: string; category: Category; entity: string; person: string; url: string; canonicalSave: boolean; note?: string }
 type Assignment = [Category, string, string]
 const terra = 'Terra Viva Água Rara', rara = 'Rara é a Vida', camara = 'Câmara Municipal'
