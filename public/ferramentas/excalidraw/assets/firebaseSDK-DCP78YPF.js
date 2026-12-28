@@ -1,0 +1,2 @@
+const e=t=>({}),n=t=>({}),o=(...t)=>({}),c=async(...t)=>({exists:()=>!1,data:()=>{}}),r=async(t,s)=>s({get:async()=>({exists:()=>!1,data:()=>{}}),set:()=>{},update:()=>{},delete:()=>{}}),a=class{constructor(t){this.bytes=t}static fromUint8Array(t){return new a(t)}toUint8Array(){return this.bytes}},i=t=>({}),d=(...t)=>({}),y=async(t,s)=>t;export{a as Bytes,o as doc,c as getDoc,n as getFirestore,i as getStorage,e as initializeApp,d as ref,r as runTransaction,y as uploadBytes};
+//# sourceMappingURL=firebaseSDK-DCP78YPF.js.map
