@@ -56,8 +56,9 @@ jobs:
         run: pnpm install --ignore-scripts --filter '!./examples/with-nextjs'
 
       - name: Build the app
-        working-directory: ex
-        run: pnpm build:app
+        working-directory: ex/excalidraw-app
+        # base: served under /ferramentas/excalidraw/; tracking off, this copy is ours.
+        run: VITE_APP_ENABLE_TRACKING=false pnpm exec vite build --base=/ferramentas/excalidraw/
 
       - uses: actions/upload-artifact@v4
         with:
