@@ -14,6 +14,7 @@ const APPS = [
   {dir: 'tools-art/converter', out: 'ferramentas/converter', nome: 'Converter e cortar', core: '@ffmpeg/core'},
   {dir: 'tools-art/audio', out: 'ferramentas/audio', nome: 'Editor de áudio'},
   {dir: 'tools-art/editor', out: 'ferramentas/editor', nome: 'Vulcão Editor'},
+  {dir: 'tools-art/docs', out: 'ferramentas/docs', nome: 'Vulcão Docs'},
 ];
 
 const run = (cwd, ...args) => new Promise((resolve, reject) => {

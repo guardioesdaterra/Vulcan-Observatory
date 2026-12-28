@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vulcão Docs · Observatório do Vulcão</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Diagramar livro em páginas e gerar PDF, e editar arquivos do Word (.docx), no navegador. Os arquivos não saem do seu aparelho.">
+<meta name="theme-color" content="#000">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p class="mono kick">Biblioteca</p>
+    <h1 class="display">Vulcão Docs</h1>
+    <p class="lede" data-i18n="lede">Diagramar um livro em páginas e gerar PDF, ou abrir e editar um arquivo do Word. Tudo no navegador: o arquivo não sai do seu aparelho.</p>
+    <button type="button" class="lang" id="lang" aria-label="Português ou inglês">EN</button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Ferramentas">
+    <button type="button" role="tab" id="tab-livro" aria-selected="true" aria-controls="p-livro" data-tab="livro" data-i18n="tLivro">Livro</button>
+    <button type="button" role="tab" id="tab-word" aria-selected="false" aria-controls="p-word" data-tab="word" data-i18n="tWord">Word (.docx)</button>
+  </nav>
+
+  <section id="p-livro" role="tabpanel" aria-labelledby="tab-livro">
+    <section class="card">
+      <h2 class="mono sec" data-i18n="s1">1 · Texto</h2>
+      <p class="hint" data-i18n="livroHint">Escreva em Markdown: # título, ## capítulo, > citação, **negrito**, *itálico*, listas com -. O Paged.js quebra o texto em páginas de livro e o PDF sai pela impressão do navegador.</p>
+      <div class="row">
+        <label class="field"><span data-i18n="pageSize">Tamanho da página</span>
+          <select id="pageSize">
+            <option value="a5">A5 (148 × 210 mm)</option>
+            <option value="a4" selected>A4 (210 × 297 mm)</option>
+            <option value="six">Livro 6 × 9 pol</option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="margin">Margem</span>
+          <select id="margin">
+            <option value="normal" selected>Normal (20 mm)</option>
+            <option value="larga">Larga (30 mm)</option>
+            <option value="estreita">Estreita (12 mm)</option>
+          </select>
+        </label>
+        <label class="field"><span data-i18n="bookTitle">Título corrente</span><input id="bookTitle" type="text" placeholder="Nome do livro" /></label>
+      </div>
+      <label class="field area"><span data-i18n="text">Texto</span>
+        <textarea id="md" rows="12" spellcheck="false" placeholder="# Meu livro&#10;&#10;## Primeiro capítulo&#10;&#10;Texto..."></textarea>
+      </label>
+      <button type="button" class="go" id="layout" data-i18n="layout">Diagramar</button>
+    </section>
+
+    <section class="card" id="previewCard" hidden>
+      <h2 class="mono sec" data-i18n="s2">2 · Páginas</h2>
+      <p class="mono st" id="pageCount" aria-live="polite"></p>
+      <button type="button" class="go" id="print" data-i18n="print">Imprimir / salvar PDF</button>
+      <div id="preview" class="preview"></div>
+    </section>
+  </section>
+
+  <section id="p-word" role="tabpanel" aria-labelledby="tab-word" hidden>
+    <section class="card">
+      <h2 class="mono sec" data-i18n="s3">1 · Arquivo do Word</h2>
+      <label class="drop" id="docxDrop">
+        <input type="file" id="docx" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+        <span class="drop-b" data-i18n="chooseDocx">Escolher um .docx</span>
+        <span class="drop-s" data-i18n="docxHint">ou arraste aqui. O arquivo abre no editor do SuperDoc, no navegador.</span>
+      </label>
+      <p class="mono st" id="docxStatus" aria-live="polite"></p>
+      <button type="button" class="go" id="docxSave" data-i18n="docxSave" disabled>Baixar .docx</button>
+    </section>
+    <section class="card" id="docxCard" hidden>
+      <h2 class="mono sec" data-i18n="s4">2 · Editar</h2>
+      <div id="docxEditor" class="docx"></div>
+    </section>
+  </section>
+
+  <p class="mono foot">
+    <span data-i18n="built">Feito com</span>
+    <a href="https://github.com/VulcanObservatory/pagedjs" target="_blank" rel="noopener noreferrer">Paged.js</a> · MIT ·
+    <a href="https://github.com/VulcanObservatory/docx-editor" target="_blank" rel="noopener noreferrer">SuperDoc</a> · AGPL-3.0 ·
+    <a href="/biblioteca">biblioteca</a> · <a href="/ferramentas">ferramentas</a>
+  </p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
