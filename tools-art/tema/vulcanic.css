@@ -1,0 +1,95 @@
+/* Tema Vulcanic — preto AMOLED, lava, vidro fosco e cantos retos.
+   É o padrão de todas as ferramentas do vulcao.org. Personalizável em
+   data-accent, data-glass e data-corners no <html> (ver tema.js). */
+:root {
+  color-scheme: dark;
+  --vk-preto: #000;
+  --vk-carvao: #0a0908;
+  --vk-lava: #ff4a1c;
+  --vk-lava-forte: #ff6a3d;
+  --vk-vermelho: #e02424;
+  --vk-verde: #3ddc84;
+  --vk-verde-escuro: #1f7a4d;
+  --vk-tinta: #f6f1e9;
+  --vk-fosco: #a9a094;
+  --vk-linha: rgba(255, 255, 255, .1);
+
+  /* apelidos usados pelos apps */
+  --bg: var(--vk-preto);
+  --card: rgba(255, 255, 255, .045);
+  --line: var(--vk-linha);
+  --ink: var(--vk-tinta);
+  --mut: var(--vk-fosco);
+  --lava: var(--vk-lava);
+  --ok: var(--vk-verde);
+  --radius: 0px;
+  --glass-blur: 16px;
+  --glass-sat: 130%;
+  --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .018));
+}
+
+/* destaque */
+[data-accent="vermelho"] { --lava: var(--vk-vermelho); --vk-lava: var(--vk-vermelho); }
+[data-accent="verde"] { --lava: var(--vk-verde); --vk-lava: var(--vk-verde); }
+
+/* vidro */
+[data-glass="off"] { --glass-fill: var(--vk-carvao); --glass-blur: 0px; --glass-sat: 100%; }
+[data-glass="forte"] { --glass-blur: 24px; --glass-sat: 150%; --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .03)); }
+
+/* cantos */
+[data-corners="suaves"] { --radius: 12px; }
+
+html { background: var(--bg); }
+body { background: transparent; }
+
+/* painéis de vidro fosco, retos por padrão */
+.card, .sheet, .op, .field select, .field input, .tabs button, .drop, .tb, .go, .dl, .bar {
+  border-radius: var(--radius);
+}
+.card {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border: 1px solid var(--vk-linha);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 18px 40px -32px #000;
+}
+.out { border-color: rgba(61, 220, 132, .45); }
+
+/* botão e estados */
+.go, .tabs button[aria-selected="true"], .op.primary, .dl {
+  background: var(--lava);
+  color: #0a0503;
+}
+.go:hover, .op.primary:hover { background: var(--vk-lava-forte); }
+[data-accent="verde"] .go, [data-accent="verde"] .op.primary { color: #04140b; }
+
+/* a folha de personalização */
+.vk-btn {
+  position: fixed; right: 14px; bottom: 14px; z-index: 50;
+  width: 44px; height: 44px; min-height: 44px;
+  display: grid; place-items: center;
+  border: 1px solid var(--vk-linha); border-radius: var(--radius);
+  background: var(--glass-fill); color: var(--ink);
+  -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur));
+  font: 16px/1 var(--mono); cursor: pointer;
+}
+.vk-btn:hover { border-color: var(--lava); }
+.vk-sheet {
+  position: fixed; right: 14px; bottom: 68px; z-index: 51;
+  width: min(300px, calc(100vw - 28px));
+  padding: 14px; border: 1px solid var(--vk-linha); border-radius: var(--radius);
+  background: rgba(8, 8, 9, .92); color: var(--ink);
+  -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 30px 60px -30px #000;
+}
+.vk-sheet[hidden] { display: none; }
+.vk-sheet h2 { margin: 0 0 10px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+.vk-row { margin: 0 0 12px; }
+.vk-row > span { display: block; margin-bottom: 6px; font-size: 12px; color: var(--mut); }
+.vk-opts { display: flex; gap: 6px; }
+.vk-opts button {
+  flex: 1 1 0; min-height: 44px; border: 1px solid var(--vk-linha); border-radius: var(--radius);
+  background: transparent; color: var(--mut); font: 500 13px var(--sans); cursor: pointer;
+}
+.vk-opts button[aria-pressed="true"] { border-color: var(--lava); color: var(--ink); }
+.vk-swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }

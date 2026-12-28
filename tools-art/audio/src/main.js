@@ -2,6 +2,8 @@
 import WaveSurfer from 'wavesurfer.js';
 import RegionsPlugin from 'wavesurfer.js/dist/plugins/regions.esm.js';
 import './app.css';
+import '../../tema/vulcanic.css';
+import { montarTema } from '../../tema/tema.js';
 
 (() => {
   'use strict';
@@ -321,4 +323,5 @@ import './app.css';
   buildWave();
   paintSel();
   setLang(lang);
+  if (!document.documentElement.classList.contains('embed')) montarTema();
 })();
