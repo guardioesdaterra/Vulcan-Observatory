@@ -47,7 +47,6 @@
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const base = useRuntimeConfig().app.baseURL
-const route = useRoute()
 useHead(() => ({ title: L('Ler PDF · Observatório do Vulcão', 'Read PDF · Vulcao Observatory') }))
 
 const cv = ref<HTMLCanvasElement | null>(null)
@@ -135,7 +134,7 @@ function teclas(e: KeyboardEvent) {
 onMounted(async () => {
   window.addEventListener('keydown', teclas)
   const h = location.hash.startsWith('#u=') ? decodeURIComponent(location.hash.slice(3)) : ''
-  const u = h || route.query.u?.toString() || new URLSearchParams(location.search).get('u') || ''
+  const u = h || new URLSearchParams(location.search).get('u') || ''
   if (!u) return
   origem.value = u
   nome.value = u.split('/').pop() || 'documento.pdf'
