@@ -133,10 +133,18 @@ import { montarHeader } from '../../tema/site-header.js';
   }
 
   // ---------- arquivos ----------
+  function extFor(file) {
+    if (S.mode === 'cut') {
+      const escolhido = $('#cutFormat') ? $('#cutFormat').value : 'same';
+      if (escolhido && escolhido !== 'same') return escolhido;
+      return extOf(file.name) || 'mp4';
+    }
+    return S.fmt;
+  }
   function nomes() {
-    const ext = targetExt();
     const seen = new Set();
     for (const f of S.files) {
+      const ext = extFor(f.file);
       const base = stemOf(f.outName || f.file.name) || 'arquivo';
       let name = `${base}.${ext}`;
       let n = 1;
@@ -310,7 +318,6 @@ import { montarHeader } from '../../tema/site-header.js';
     sincronizaCta();
     const started = Date.now();
     let ok = 0;
-    const ext = targetExt();
     nomes();
     try {
       const ff = await loadEngine();
@@ -322,7 +329,7 @@ import { montarHeader } from '../../tema/site-header.js';
         status(`${t('fileOf')(i + 1, S.files.length)} · ${item.file.name}`);
         try {
           const inName = `entrada-${i}.${extOf(item.file.name) || 'bin'}`;
-          const outName = `saida-${i}.${ext}`;
+          const outName = `saida-${i}.${extFor(item.file)}`;
           await ff.writeFile(inName, new Uint8Array(await item.file.arrayBuffer()));
           const args = cut ? cutArgs(inName, outName, S.start, Math.min(S.end, item.duration || S.end)) : convArgs(inName, outName);
           const code = await ff.exec(args);
