@@ -65,6 +65,16 @@ jobs:
         # base: served under /ferramentas/excalidraw/; tracking off, this copy is ours.
         run: VITE_APP_ENABLE_TRACKING=false pnpm exec vite build --base=/ferramentas/excalidraw/
 
+      - name: Nossa marca (sem anuncio, sem Share)
+        working-directory: ex/excalidraw-app
+        run: |
+          python3 - <<'PY'
+          p = 'build/index.html'
+          s = open(p, encoding='utf-8').read()
+          css = '<style>a.plus-banner,button.collab-button{display:none!important}.exc-region-item:has(a.plus-banner),.exc-region-item:has(button.collab-button){display:none!important}</style>'
+          open(p, 'w', encoding='utf-8').write(s.replace('</head>', css + '</head>', 1))
+          PY
+
       - uses: actions/upload-artifact@v4
         with:
           name: excalidraw-build
