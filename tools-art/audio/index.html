@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Editor de áudio · Observatório do Vulcão</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Corte, apague trechos, aplique fades e normalize o áudio no navegador. O arquivo não sai do seu aparelho.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p class="mono kick">Ferramentas</p>
+    <h1 class="display">Editor de áudio</h1>
+    <p class="lede" data-i18n="lede">Corte, apague trechos, aplique fades e normalize a forma de onda. O áudio é lido no navegador e não sai do seu aparelho.</p>
+    <button type="button" class="lang" id="lang" aria-label="Português ou inglês">EN</button>
+  </header>
+
+  <section class="card" aria-labelledby="src-t">
+    <h2 id="src-t" class="mono sec" data-i18n="src">1 · Áudio</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus" />
+      <span class="drop-b" data-i18n="choose">Escolher áudio</span>
+      <span class="drop-s" data-i18n="dropHint">ou arraste o arquivo aqui. MP3, WAV, M4A, OGG e FLAC.</span>
+    </label>
+    <div class="src" id="src" hidden>
+      <p class="src-n" id="srcName"></p>
+      <p class="mono src-m" id="srcMeta"></p>
+      <button type="button" class="link" id="srcClear" data-i18n="swap">trocar arquivo</button>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </section>
+
+  <section class="card" aria-labelledby="wave-t">
+    <h2 id="wave-t" class="mono sec" data-i18n="what">2 · Editar</h2>
+    <div id="wave" class="wave" role="img" aria-label="Forma de onda"></div>
+    <div class="transport">
+      <button type="button" id="play" class="tb" data-i18n="play">Tocar</button>
+      <span class="mono time" id="time">0:00 / 0:00</span>
+      <label class="zoom"><span data-i18n="zoom">Zoom</span><input type="range" id="zoom" min="1" max="400" value="1" /></label>
+    </div>
+    <p class="mono selinfo" id="selInfo" aria-live="polite"></p>
+    <div class="ops">
+      <button type="button" class="op" data-op="cut" data-i18n="cut">Apagar trecho</button>
+      <button type="button" class="op" data-op="trim" data-i18n="trim">Ficar só com o trecho</button>
+      <button type="button" class="op" data-op="silence" data-i18n="silence">Silenciar trecho</button>
+      <button type="button" class="op" data-op="fadein" data-i18n="fadeIn">Fade in</button>
+      <button type="button" class="op" data-op="fadeout" data-i18n="fadeOut">Fade out</button>
+      <button type="button" class="op" data-op="normalize" data-i18n="normalize">Normalizar</button>
+      <button type="button" class="op" data-op="reverse" data-i18n="reverse">Inverter</button>
+      <button type="button" class="op ghost" id="undo" data-i18n="undo" disabled>Desfazer</button>
+      <button type="button" class="op primary" id="export" data-i18n="exportWav">Baixar WAV</button>
+      <button type="button" class="op" id="exportSel" data-i18n="exportSel">Baixar só a seleção</button>
+    </div>
+    <p class="mono st" id="st" aria-live="polite"></p>
+  </section>
+
+  <section class="card out" id="out" hidden aria-labelledby="out-t">
+    <h2 id="out-t" class="mono sec" data-i18n="done">3 · Pronto</h2>
+    <p class="out-n" id="outName"></p>
+    <p class="mono out-m" id="outMeta"></p>
+    <a class="dl" id="dl" download data-i18n="exportWav">Baixar WAV</a>
+  </section>
+
+  <p class="foot mono">
+    <span data-i18n="built">Feito com</span>
+    <a href="https://github.com/VulcanObservatory/wavesurfer.js" target="_blank" rel="noopener noreferrer">wavesurfer.js</a>
+    · BSD-3-Clause · <a href="/ferramentas">todas as ferramentas</a>
+  </p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
