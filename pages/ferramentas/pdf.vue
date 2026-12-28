@@ -1,10 +1,10 @@
 <template>
   <main class="pf">
-    <PageHead
-      :kicker="L('Leitor aberto', 'Open reader')"
-      :title="L('Ler PDF', 'Read PDF')"
-      :lede="L('Abre um PDF do seu aparelho com o PDF.js, o leitor do Firefox. O arquivo é lido na memória do navegador: nada é enviado para servidor nenhum.', 'Opens a PDF from your device with PDF.js, Firefox\'s reader. The file is read in the browser\'s memory: nothing is uploaded anywhere.')"
-    />
+    <header class="pf-head">
+      <p class="mono pf-kick">{{ L('Leitor aberto', 'Open reader') }}</p>
+      <h1 class="display pf-h1">{{ L('Ler PDF', 'Read PDF') }}</h1>
+      <p class="pf-lede">{{ L('Abre um PDF do seu aparelho com o PDF.js, o leitor do Firefox. O arquivo é lido na memória do navegador: nada é enviado para servidor nenhum.', 'Opens a PDF from your device with PDF.js, Firefox\'s reader. The file is read in the browser\'s memory: nothing is uploaded anywhere.') }}</p>
+    </header>
 
     <div class="pf-bar">
       <label class="pf-file">
@@ -148,10 +148,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
 </script>
 
 <style scoped>
-.pf :deep(.page-head) { padding-top: clamp(4.5rem, 9vw, 7rem) }
-.pf :deep(.page-head h1) { font-size: clamp(2.6rem, 7vw, 6rem); margin-bottom: 1rem }
-.pf :deep(.page-head .lede) { max-width: 52ch }
-.pf :deep(.divider-pixel) { margin: 1.4rem 0 }
+.pf-head { padding-top: clamp(4.2rem, 8vw, 6rem); margin-bottom: 1.2rem }
+.pf-kick { color: var(--acc-t); margin: 0 0 .4rem }
+.pf-h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 .5rem }
+.pf-lede { margin: 0; max-width: 62ch; color: var(--mut) }
 .pf { padding-bottom: calc(var(--dock-h, 0px) + clamp(5rem, 12vw, 9rem)) }
 .pf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: 0 0 1.2rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); padding: .8rem 0 }
 .pf-file { position: relative; display: inline-flex }
