@@ -2,7 +2,6 @@ import './app.css';
 import '../../tema/vulcanic.css';
 import '../../tema/site-header.css';
 import { montarTema } from '../../tema/tema.js';
-import { montarHeader } from '../../tema/site-header.js';
 
 const I18N = {
   pt: { tVideo: 'Vídeo', tConv: 'Converter', tAudio: 'Áudio', soon: 'O editor de vídeo (OpenCut) entra aqui assim que fechar o build. Até lá, use o converter e o editor de áudio, que já funcionam.' },
@@ -11,8 +10,8 @@ const I18N = {
 
 const TOOLS = {
   video: { src: null },
-  converter: { src: '../converter/?embed=1' },
-  audio: { src: '../audio/?embed=1' },
+  converter: { src: '../converter/app/?embed=1' },
+  audio: { src: '../audio/app/?embed=1' },
 };
 
 const $ = (s) => document.querySelector(s);
@@ -83,4 +82,3 @@ applyLang();
 open((location.hash || '').slice(1) || localStorage.getItem('vo-editor-tab') || 'converter');
 
 montarTema();
-montarHeader({ atual: '/ferramentas' });

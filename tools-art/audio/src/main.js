@@ -5,7 +5,6 @@ import './app.css';
 import '../../tema/vulcanic.css';
 import '../../tema/site-header.css';
 import { montarTema } from '../../tema/tema.js';
-import { montarHeader } from '../../tema/site-header.js';
 
 (() => {
   'use strict';
@@ -332,5 +331,5 @@ import { montarHeader } from '../../tema/site-header.js';
   buildWave();
   paintSel();
   setLang(lang);
-  if (!document.documentElement.classList.contains('embed')) { montarHeader({ atual: '/ferramentas' }); montarTema(); }
+  montarTema();
 })();
