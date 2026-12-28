@@ -1,0 +1,66 @@
+name: Tools · Excalidraw build
+
+# Manual only. Builds the Excalidraw app from our public fork with a Firebase
+# stub (no third-party backend, no secrets) and leaves the static build as an
+# artifact, to be published under /ferramentas/excalidraw/ by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout the fork
+        uses: actions/checkout@v4
+        with:
+          repository: VulcanObservatory/excalidraw
+          ref: master
+          path: ex
+
+      - name: Firebase stub
+        working-directory: ex
+        run: |
+          cat > excalidraw-app/data/firebaseSDK.ts <<'STUB'
+          // Self-hosted build: no Firebase project, so live collaboration and
+          // share links are off. Stubs keep the module shape the app imports.
+          export const initializeApp = (_config?: unknown) => ({})
+          export const getFirestore = (_app?: unknown) => ({})
+          export const doc = (_db: unknown, ..._path: string[]) => ({ path: _path.join('/') })
+          export const getDoc = async (_ref: unknown) => ({ exists: () => false, data: () => undefined })
+          export const runTransaction = async (_db: unknown, update: (tx: unknown) => unknown) =>
+            update({ get: async () => ({ exists: () => false, data: () => undefined }), set: () => {}, update: () => {}, delete: () => {} })
+          export class Bytes {
+            private constructor(private readonly bytes: Uint8Array) {}
+            static fromUint8Array(bytes: Uint8Array) { return new Bytes(bytes) }
+            toUint8Array() { return this.bytes }
+          }
+          export const getStorage = (_app?: unknown) => ({})
+          export const ref = (_storage: unknown, ..._path: string[]) => ({ fullPath: _path.join('/') })
+          export const uploadBytes = async (r: unknown, _data: unknown) => r
+          STUB
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: ex/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        working-directory: ex
+        run: pnpm install --ignore-scripts --filter '!./examples/with-nextjs'
+
+      - name: Build the app
+        working-directory: ex
+        run: pnpm build:app
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: excalidraw-build
+          path: ex/excalidraw-app/build
+          retention-days: 3
