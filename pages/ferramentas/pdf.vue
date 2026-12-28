@@ -38,6 +38,7 @@
       <a href="https://github.com/VulcanObservatory/pdf.js" target="_blank" rel="noopener noreferrer">pdf.js</a>
       · Apache-2.0 ·
       <NuxtLink to="/ferramentas"> {{ L('todas as ferramentas', 'all tools') }}</NuxtLink>
+      <span v-if="origem" class="pf-orig"> · {{ L('pedido', 'requested') }}: {{ origem }}</span>
     </p>
   </main>
 </template>
@@ -46,6 +47,7 @@
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const base = useRuntimeConfig().app.baseURL
+const route = useRoute()
 useHead(() => ({ title: L('Ler PDF · Observatório do Vulcão', 'Read PDF · Vulcao Observatory') }))
 
 const cv = ref<HTMLCanvasElement | null>(null)
@@ -57,6 +59,7 @@ const rot = ref(0)
 const nome = ref('')
 const href = ref('')
 const erro = ref('')
+const origem = ref('')
 const carregando = ref(false)
 let pdfjs: any = null
 let tarefa: any = null
@@ -131,8 +134,10 @@ function teclas(e: KeyboardEvent) {
 
 onMounted(async () => {
   window.addEventListener('keydown', teclas)
-  const u = new URLSearchParams(location.search).get('u')
+  const h = location.hash.startsWith('#u=') ? decodeURIComponent(location.hash.slice(3)) : ''
+  const u = h || route.query.u?.toString() || new URLSearchParams(location.search).get('u') || ''
   if (!u) return
+  origem.value = u
   nome.value = u.split('/').pop() || 'documento.pdf'
   href.value = u
   try {
@@ -170,6 +175,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
 .pf-load { color: var(--mut); margin: .8rem 0 0 }
 .pf-foot { margin-top: 1.4rem; color: var(--mut) }
 .pf-foot a { text-underline-offset: 3px }
+.pf-orig { opacity: .8; word-break: break-all }
 @media (max-width: 800px) {
   .pf-nome { max-width: 100%; order: 9; width: 100% }
   .pf-sp { display: none }
