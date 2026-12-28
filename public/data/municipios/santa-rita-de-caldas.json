@@ -5,10 +5,10 @@
  "ibge": 3159209,
  "lat": -22.0289,
  "lon": -46.3311,
- "generated_at": "2026-12-27T15:29:45.075Z",
+ "generated_at": "2026-12-28T14:04:10.273Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "title": "Santa Rita de Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Santa Rita de Caldas é um município brasileiro do estado de Minas Gerais. Sua população recenseada pelo IBGE em 2022 era de 8 460 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "qid": "Q1755160",
    "url": "https://www.wikidata.org/wiki/Q1755160",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "Santa Rita de Caldas - Estrada para Caldas - Serra do São Bento ao Fundo - panoramio.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0289,-46.3311"
   },
   "inat": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "place_id": 22330,
    "place": "Santa Rita de Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=22330&quality_grade=research",
@@ -414,10 +414,11 @@
     }
    ],
    "method": "wp",
-   "what": "notícias do site da Câmara (feed RSS)"
+   "what": "notícias do site da Câmara (feed RSS)",
+   "stale": true
   },
   "culture": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "counts": {
     "agente_cultural": 1,
     "ponto_turistico": 1
@@ -453,7 +454,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -540,7 +541,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "links": [
     {
      "status": "official: escuta pública Lei Aldir Blanc",
@@ -578,10 +579,11 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/315222",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "História",
@@ -615,7 +617,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "population": {
     "value": 8460,
     "year": 2022
@@ -637,7 +639,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "A cidade: história e informações do município",
@@ -650,7 +652,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "see": [
     {
      "name": "Gruta Santa Rita",
@@ -688,14 +690,14 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [],
    "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "name": "Complexo de Esportes, Lazer e Turismo José Milton Martins",
@@ -762,7 +764,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "kind": "mapa",
@@ -797,7 +799,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -806,20 +808,20 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
-     "title": "Previsão do tempo hoje para Santa Rita de Caldas (MG): Dia de sol, com nevoeiro ao amanhecer; as nuvens aumentam à tarde, muitas nuvens à noite",
-     "url": "https://g1.globo.com/mg/sul-de-minas/previsao-do-tempo/noticia/2026/12/27/previsao-do-tempo-hoje-para-santa-rita-de-caldas-mg-dia-de-sol-com-nevoeiro-ao-amanhecer-as-nuvens-aumentam-a-tarde-muitas-nuvens-a-noite.ghtml",
-     "source": "g1 Sul de Minas",
-     "date": "2026-12-27",
+     "title": "Cantata de Natal 2026 em Santa Rita de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNdWNiQ3lGcDlGQWN6UzlTZl9wWWNLS3ZHZFdoMS1hOFd6TWF1dVpGWi1rZi1PVUFhaU45YUl1YkhSVk9FT0F5cmM5bm5UYTNCWGYwT211QkpkcEFjMFE5RkctRk1UQ2RvV3lkMUtqM09fNUhuenRMWEJvOFAweDRkUlRIbUtqcDFaVkZ1WXpBOTI?oc=5",
+     "source": "TV de Andradas",
+     "date": "2026-12-28",
      "collected": false
     },
     {
      "title": "Previsão do tempo hoje para Santa Rita de Caldas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-     "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxPc0h3NmRkcGlZREF5Z0lhSnk2eFBtTEF0MFYtUVY5S0JOREZoT2FjQ3dGcEdMSmVSYzNRX0Vqc0tjZEZwMElIR0Jwb3dZMUxXeHdWWVdXb2p0V0tBOGFEYy1hV1NvRjlMWnZUekZZbkM0cEtGei1oV09iNWhFS3d2YzltMEw3eEhkeXdUaWxFWkV2QTNYbkFoamF4MzBOZk80VzJPYmpjYjU4aXNIVnRiX2s1dUEtc0dvS0gwOVlWajFDZ1ZmSTBQX3VtYnJ3M0tUU0RYeF9yX2hEZzhpbXgxOUNzQng2UnVVVEx3T1pDT1VnTGRDQXhBLXdleE00amZtR2pVX1FhWl80eWxoRGRXeTBxY3dkR2VORmdwU2ZKVElBalJPUVFZ0gG2AkFVX3lxTFBJbHN1VlpsXzhMOEd5LThZNFFDNllWLWNpOE1ST3luQ21YVDVEcVRmOG56OVQ2cjZDOUVPNEdudktqTFNJdno3bUFLVkJfd3FyR1hzaXF3M0NXbDBBMkJzYV9hTWcxT0NNRjNzUEt0WlF0azI5VEJBc3VMaVRuc0t5X3M5SFdvOWFzUVBzdXhKWjk1SUJERzdOT21HbFhkd1ZDS1I0R3Q5emlHTkl2TE00SWcyS3dxc2tVaVdsamE5VWlNaWpLS2hLbkZGdEV4c0M5RVQyNElGTGVscXhzcEpEUjQ1N2Y1d05pTjV6UndHNzR4ZkpjRGlDdzJ4QTB6TEIyYlg5Q1ZQc28zZXFvbElhUW81dE5KOVZuR0ZtVXJla0ZJNXVjR0ttdzFVa21NT2FQLVYtYkE?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxQR2FnZ0dqOUctR2JqeUtMRVBOWm5hZzVLSzFKWTFnS05kNC1uczlwajQ1d1ZUZHhHQ3FNeW13aWRET294VjJleEcxb2tlTFdrVmpHZ3Nkam54eDNqTW10ek9LRFYxMmxHS1F3OEd1Y1BzWWxjTDRuN1NMMjB3cTBpTUIzZ2plZkwxSEdNbmJyMDlqbnpua19oeno3NFlkdVhNLVFTRjJLQUEzNWZBaWd1bTVkX28wRWdtZTlKV2RVYnlqeWhKSzVQb2QwVTdYRnlyQl9xT3JhX2IwT0ZKQ2ZxZnF3ZmJMMm9KeEhHR3Uzd0tzLUxsMk5KWEpTLWN6OGlQeFR6RmNTOTdISUlxWE1ndktqM0ZoRkVxaDFTRFgxcTJvcmdkZklTWE9OWU9vOUZ00gG_AkFVX3lxTE5BN0JON0tWbHN6T3MtOU5jUkduSjg5VjVvbzlUSDVVY19BZWppZXYzSG5waTFabjRyTEZqd2pyNnd5ZUVZWXBta0xCNGc3MXAyTHdhbGVVZDFocmZRTm81WmZaRC00WklzRjQ5QXlOWE5qQnlJWkVlLWlEcGF1bFQzX3ZmWTFFVG9wTG5YaVdEUEFCaXI2TFB3dEdCX0k4RXYtWXR4akNfdmdaZ0JEclZmMlVheFVXU29EVUpzWmluUVQ1NkxDd3lBZ09RVnBaaWM0UnFEaGdIQlVCRVJFNERUOHVRQjdXQlprMDBoZEF6eFMyZndWd3oxNy1fOUNxem5MbEZUUTRFTzNkSjZwSGZCbTctTHFoRUNUcXZuQ1k0ZV9pU0QzNTlxTWVBc0MwZGM4eUY5aDdnSmhJOWQyZk0?oc=5",
      "source": "G1",
-     "date": "2026-12-22",
+     "date": "2026-12-23",
      "collected": false
     },
     {
@@ -858,7 +860,9 @@
   },
   {
    "id": "camara",
-   "ok": true
+   "ok": false,
+   "error": "camara: nothing parsed",
+   "kept_previous": true
   },
   {
    "id": "culture",
@@ -874,7 +878,9 @@
   },
   {
    "id": "osm",
-   "ok": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",

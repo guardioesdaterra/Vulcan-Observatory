@@ -5,10 +5,10 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-27T15:29:45.075Z",
+ "generated_at": "2026-12-28T14:04:10.273Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "title": "Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Caldas é um município brasileiro do interior do estado de Minas Gerais, localizado na Região Geográfica Imediata de Poços de Caldas, no Sul de Minas. De acordo com o censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE) em 2022, sua população é de 14 217 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "qid": "-1",
    "url": "https://www.wikidata.org/wiki/-1",
    "population": null,
@@ -36,7 +36,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "Pocinhos do Rio Verde - MG - panoramio.jpg",
@@ -223,7 +223,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833"
   },
   "inat": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "place_id": 21758,
    "place": "Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research",
@@ -355,7 +355,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "name": "Câmara Municipal de Caldas",
    "site": "https://camaracaldas.mg.gov.br/",
    "items": [
@@ -384,7 +384,7 @@
    "what": "notícias do site da Câmara (leitura da página de notícias, sem feed disponível)"
   },
   "culture": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "counts": {
     "agente_cultural": 4
    },
@@ -443,7 +443,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -530,7 +530,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "links": [
     {
      "status": "news: 33 projetos contemplados, termos assinados",
@@ -545,7 +545,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "areas": [],
    "rivers": [
     {
@@ -575,7 +575,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "História",
@@ -627,7 +627,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "population": {
     "value": 14217,
     "year": 2022
@@ -649,7 +649,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "Descubra Caldas: pontos de visita do município",
@@ -662,7 +662,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "intro_pt": "O artigo trata de um geossítio descrito com o nome Pedra Branca, e cita uma tese sobre a Pedra Branca em Caldas (MG).",
    "intro_en": "The paper covers a geosite named Pedra Branca and cites a thesis on Pedra Branca in Caldas (MG).",
    "facts": [
@@ -780,10 +780,11 @@
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
+   "stale": true
   },
   "falls": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "name": "Cachoeira Antônio Monteiro",
@@ -841,7 +842,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "name": "Aldeia Ibiramã Kiriri",
@@ -928,7 +929,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "kind": "guia",
@@ -971,7 +972,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [],
    "extra": [
     {
@@ -999,25 +1000,25 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para Caldas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-     "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPb01fejVlbmRpM1BIY3VHNl9JTm5yVWlVQ25SOFVSZDlZUzN6RXdSMVhFMFUzUDVnQ0ExWmtvQ2E0V2Vyd2NRcnk2SjktYmNCUG5GS3o5bHJRX2NGWDNIRlZ0dmNsT3dfNW53SzBQWm5wOVdjdDlYZWxEcF9CaG1oRW5ES0VZOFp1b002RGZ6ZkJQUGJUVF9ESkRFNm5CS0ZrekZHRlkxeFVaQXdOOUgyN2szT1hKMjZXUC1BbEUxMWl3MXVOX1ptMzZ5elcwVUR4TVFKVGJZakF3clE3dnA4bVd4YmhHa053T01oSFN0eWdXV3BLTmJZUnhMYkxMUzhXbWVuRDBtSXIyWnFXQVJnZzBxVkTSAaMCQVVfeXFMUE13bzA5ajFRdkVZb2Q2NWNpSVdfellIUjJoR2hnNWI4SkxwMmZDc0ZBZndkdWpFN0oxOGFZX3hiSUZYMVVqSjFpcHBpMFlObWtyMzdfRnNKakhLNzktNmVUS1psMVhaODhhZkNQRW5PY1VfUFBUNVFGSE1yalVTcjVLY05SZk1QVm5sZ3BYOHQ3QU9mVWpNaW94b2FtWWlkWHZEVnNIWC1UQTh0Ukhsa2NxYThhSnQxQjRCYWpjX0ZnN3dkZXV1eHV3alU0X0VxamZMRmtxR1dLbk84UmJqV3dfU0FORnU5ME5KTE5od1hpTS1oT25yckRUci1sbnpSS0JSdDNBZ3hjSEVLMUdvZGZWd2RTeVRvRUd5MUNUcW5uOE93?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxNcWptUFBpNW92Qzl1TV9FeUpaZ3k1cTdnT3E0UHJwdTRwNUpVdEppTjFXS3lRemhYanlNZU1lSDZLX0NfaTVLZ0tPUlJSY3pDREFzSTNKM25RYW91bFduTTAyZGtrMnhaV3o2WjdtdHVtOEMxQzhIWWZVenNJajE3TVRXSlNESVV5NGZ2ZWV5ZnlmWGNIZEdKMUo1d0haWlpxQkxzNTdJc3lsdExpMHdlU244NVpuUk0yUFluTFRuamxyZ2Q3Uldmcks0ZFpzZUhYaXVDbURSVmVLczdraFdHblBBNDNweWd4ZmxOZjR1WnljUkdUQUdSS2h2MDloc1NmZzlIQjZKTXF3UmgtTGlnYzROUndHUlpqa2F1Ql930gGsAkFVX3lxTE5uV2QwaGRTbGZLdEEweTFZUDFVcHpHeWpoaWVuU2FkMXg3Szc3U3NVNFR4LVA2NzFzbkNqX0gwNXZfZEFORU83a0U0eDVnSVZBTFBBX29selVzc3A3eF8xYzY1LWp2YWgxWVFnalJUVkR2OFYtNDNxU2dSZU1HeThMYlZ4aVE4UFpOMS01dHRvME9sTVN0X0NMYzNPcWY0a0JLUWVYc21tV19mcmlFRldSSERmQmNMQVo3eU1QU3pIMThqMTVCYkdDdzFBVHFrZk1KQXk1VW84RTVhOHlfRmhGenlNbGpJb1JTamdWSXkxbE9sdjlqNVg4Wl9yQkhlQWdWZURGV2RUa2dQSVp4aGxERWEwSjZKSDNIakFfY2JhdGUzMlBkWXpUUl9faw?oc=5",
      "source": "G1",
-     "date": "2026-12-22",
-     "collected": false
-    },
-    {
-     "title": "Previsão do tempo hoje para Engenheiro Caldas (MG): Sol, com pancadas de chuva de manhã e muitas nuvens à tarde; à noite, tempo firme",
-     "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxNbzNick9wRkxUdmdTQXB6X1dtNkQxZEdpaVJVWmstZDZzSjBZTURSRktqX2NtYXVzbHVRa1VVWERidEdJaGhZVVpMZkk1bVJqdnFHelJXbV9xYTNzNXhlQUtMM1RLczd3a25kY0JnUzM0clV2OFdnQlgwTGJTNXZnZ21td0p5eDF3TTVwX2tZMUNSNnFBX21mMTZkSGZMMDVLSGhybENKTkFZQjJQNnNackI4dE1wLWZRUC1MLWR5NlZRMVJiVlpzc3RjMnRXQW9tdFpSQ0FuY1dXU1dydkZIY3NsS3gzZHdpM0ZJV3VFQTlKTzRXZUIxd2dJU1lSTjk5RkQ2Qm9iYkZBbXljeEF4Vm84RnNmeUdxcFV0R1ZqX3pvNzV5cXZmNkw3WTc1dGow0gG_AkFVX3lxTE1OME1GNERWd3Jzay12QU5FZXpQbkJOdGpoSkx2eEJkQnVBMW42V0dXN0wteFZvTDdXaFdLbFRjbVZvRVZPbndNUE03OUlSVFdsX2p0MXBMd0FRS1BtT3RKZzBQZkNEeERyS1BZaFJFUTJJdHlkbjZOcDJoY2o2b1lfeTBWb1k3T3JFbmZ3YVB3QjFCV0JheDFXaHpJaWJiaUFEUl9rZHE1OEpWamRERk13SWVmRlFpLW9kMGFFbmVPODl5VkgxRUsyaGl6cGFlcVphSnRnMU03NXBFbTVhcUsyYzY4b1BxOG9nTXJ0WFZnak5NUDNqNmpsNTlidVI4Rm5SLVZ0UU5yQW5EQ211TE80LWRGalliYktFUGExSFpUSVB0TjRFaldMeDhxcXlxc2hjTUVBRDhDSXZTQ1RaYUk?oc=5",
-     "source": "G1",
-     "date": "2026-12-19",
+     "date": "2026-12-23",
      "collected": false
     },
     {
      "title": "Previsão do tempo hoje para Caldas (MG): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
      "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNb2UydFJDQ3JmNEtQVDZiZFNrWWMwS3hIOGl0LUxnYnlKZVFVQjNKMlZtVHctWE1CV1RXTFNzc3ZMak1hdjZ3cXV0NG5sMm9UTWdHR2JqWlNzRGZPRzNGeVlZdnNOaUtwTE90eDA3SFdmV3QzeGZLQjUtckZPb0kwdXJDdFAwNldRS2tBVE9ERWRsNU1UOXh4cGJjWG5zYnZwU3BRME9xUHVoUEh5TmJFNy01M0NyREc2UFVIXzJmajQ4Q2d5LWVGdmlKX2Z6bjUyckdRWlF0MGwyVHh0QzVKT0ZFUmpyYmI5UTZERGZEYWNIaVd1dkFjY1hFZ3lya1lubm5TZHJKb3DSAZcCQVVfeXFMT3JfaENmVXQ1VjVtdHFNMUdjVTAxazZqM0RDaHhmUHdueE05QnhZQXFFVHJ5eGxnYzVUR3hLZ1lGMjZESzhMQlpzQ3ZoTV9aTjhmNk5hcW5nMVZKMm1PcmIzQXQtYmpmMmQ5N1c0NkU0RnZvQlR6emdYbk40dmwyYUpPMHl6ZG5iRWxqQ0pwRkVvNWY0NG1CM2JGNGpxdHJYODUyZlRvdWxtOGFYaHRLN0tUTzNWRlpVbzZ1akJCb2pWaXNzb1BzYk5nV0ZKLWk2WkRSNGhXT0lybFRQSlR1aWdfdm9GNm5zeUkzVW1haU9nT2t2dl9tdzB3cXJ4eEp5WlhOMjBleU1va1pucFdtTkJSNUg4a25N?oc=5",
+     "source": "G1",
+     "date": "2026-12-19",
+     "collected": false
+    },
+    {
+     "title": "Previsão do tempo hoje para Engenheiro Caldas (MG): Sol, com pancadas de chuva de manhã e muitas nuvens à tarde; à noite, tempo firme",
+     "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxNbzNick9wRkxUdmdTQXB6X1dtNkQxZEdpaVJVWmstZDZzSjBZTURSRktqX2NtYXVzbHVRa1VVWERidEdJaGhZVVpMZkk1bVJqdnFHelJXbV9xYTNzNXhlQUtMM1RLczd3a25kY0JnUzM0clV2OFdnQlgwTGJTNXZnZ21td0p5eDF3TTVwX2tZMUNSNnFBX21mMTZkSGZMMDVLSGhybENKTkFZQjJQNnNackI4dE1wLWZRUC1MLWR5NlZRMVJiVlpzc3RjMnRXQW9tdFpSQ0FuY1dXU1dydkZIY3NsS3gzZHdpM0ZJV3VFQTlKTzRXZUIxd2dJU1lSTjk5RkQ2Qm9iYkZBbXljeEF4Vm84RnNmeUdxcFV0R1ZqX3pvNzV5cXZmNkw3WTc1dGow0gG_AkFVX3lxTE1OME1GNERWd3Jzay12QU5FZXpQbkJOdGpoSkx2eEJkQnVBMW42V0dXN0wteFZvTDdXaFdLbFRjbVZvRVZPbndNUE03OUlSVFdsX2p0MXBMd0FRS1BtT3RKZzBQZkNEeERyS1BZaFJFUTJJdHlkbjZOcDJoY2o2b1lfeTBWb1k3T3JFbmZ3YVB3QjFCV0JheDFXaHpJaWJiaUFEUl9rZHE1OEpWamRERk13SWVmRlFpLW9kMGFFbmVPODl5VkgxRUsyaGl6cGFlcVphSnRnMU03NXBFbTVhcUsyYzY4b1BxOG9nTXJ0WFZnak5NUDNqNmpsNTlidVI4Rm5SLVZ0UU5yQW5EQ211TE80LWRGalliYktFUGExSFpUSVB0TjRFaldMeDhxcXlxc2hjTUVBRDhDSXZTQ1RaYUk?oc=5",
      "source": "G1",
      "date": "2026-12-19",
      "collected": false
@@ -1052,7 +1053,7 @@
     },
     {
      "title": "INB encerra a 6ª Campanha de Doação de Sangue na Unidade em Descomissionamento de Caldas (MG)",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOejMwS3ZWc3lQOC1rM25iV0RzV2g4cW52cUNpb0lDUDY0OVAxWEk4SnpkRkY3TDJkZ1lTbHkyTUFmQmhLa2FMTHlNWnN1dm1BdW5iOGdJNnNQMGh3bW50cWwzNHlvWThmQlJQUHhNNmwtZl9WaHRkZzdjUHlGUm0yZHZiWllYOWc4OXVCQlJ1R0hNSmx6RnVkZnMxeHNHeDZKTmpscjRfZnBlSnJVOGtXeWloS3Z2QXc1Y0pVZmpyX0stLUpkSE9ZMWstOHI?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQLV9KMkpaQk1RVHVGVEhPNVZkNURRTkVmMm1jUnZCeGc1R2dESWE0T24xN0xCTzN3RmtscEt1MllySUlvTFFhdzNNUjBsb2E0NmhPdUF3Z0Z6WXdra3dCWkI2RlNkZEJqd2VYODdqWEVURl93WFNEdXhQcDJfZUhVOEpLdnRReHlvdVR0bFYzNHFGWGZ4dDVDVmRzYTdOQ2xKaXJFdk5nV0w5bEZwRkV5djVBSGx4NkpxRWF5cEJZR2N4aUotd3MyTFowMHBWTGdSclpJYQ?oc=5",
      "source": "INB",
      "date": "2026-12-02",
      "collected": false
@@ -1337,7 +1338,9 @@
   },
   {
    "id": "osmplaces",
-   "ok": true
+   "ok": false,
+   "error": "osmplaces: overpass unavailable",
+   "kept_previous": true
   },
   {
    "id": "falls",

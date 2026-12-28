@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T15:29:45.075Z",
+ "generated_at": "2026-12-28T14:04:10.273Z",
  "cities": [
   {
    "slug": "caldas",
@@ -15,7 +15,9 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osmplaces"
+   ]
   },
   {
    "slug": "pocos-de-caldas",
@@ -25,15 +27,13 @@
     "news": 40,
     "camara": 15,
     "photos": 18,
-    "species": 603,
+    "species": 605,
     "culture": 107,
     "pnab_links": 2,
     "ucs": 1,
     "osm_areas": 2
    },
-   "failed": [
-    "osmplaces"
-   ]
+   "failed": []
   },
   {
    "slug": "aguas-da-prata",
@@ -43,13 +43,17 @@
     "news": 20,
     "camara": 6,
     "photos": 18,
-    "species": 298,
+    "species": 299,
     "culture": 12,
     "pnab_links": 2,
     "ucs": 1,
     "osm_areas": 1
    },
-   "failed": []
+   "failed": [
+    "osm",
+    "ibge",
+    "osmplaces"
+   ]
   },
   {
    "slug": "andradas",
@@ -58,14 +62,16 @@
    "counts": {
     "news": 40,
     "camara": 15,
-    "photos": 18,
+    "photos": 0,
     "species": 114,
     "culture": 8,
     "pnab_links": 2,
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "santa-rita-de-caldas",
@@ -81,7 +87,10 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "camara",
+    "osm"
+   ]
   },
   {
    "slug": "sao-joao-da-boa-vista",
@@ -90,14 +99,17 @@
    "counts": {
     "news": 13,
     "camara": 15,
-    "photos": 18,
+    "photos": 0,
     "species": 290,
     "culture": 17,
     "pnab_links": 2,
     "ucs": 2,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm",
+    "osmplaces"
+   ]
   },
   {
    "slug": "ibitiura-de-minas",
@@ -113,7 +125,9 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "bandeira-do-sul",
@@ -129,23 +143,28 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm",
+    "osmplaces"
+   ]
   },
   {
    "slug": "divinolandia",
    "name": "Divinolândia",
    "uf": "SP",
    "counts": {
-    "news": 10,
+    "news": 8,
     "camara": 0,
-    "photos": 1,
+    "photos": 0,
     "species": 113,
     "culture": 0,
     "pnab_links": 0,
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "santo-antonio-do-jardim",
@@ -161,14 +180,17 @@
     "ucs": 1,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm",
+    "osmplaces"
+   ]
   },
   {
    "slug": "botelhos",
    "name": "Botelhos",
    "uf": "MG",
    "counts": {
-    "news": 17,
+    "news": 15,
     "camara": 15,
     "photos": 15,
     "species": 22,
@@ -177,23 +199,28 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm"
+   ]
   },
   {
    "slug": "sao-sebastiao-da-grama",
    "name": "São Sebastião da Grama",
    "uf": "SP",
    "counts": {
-    "news": 6,
+    "news": 7,
     "camara": 0,
-    "photos": 1,
+    "photos": 0,
     "species": 315,
     "culture": 1,
     "pnab_links": 0,
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osm",
+    "osmplaces"
+   ]
   },
   {
    "slug": "vargem-grande-do-sul",
@@ -210,7 +237,8 @@
     "osm_areas": 0
    },
    "failed": [
-    "camara"
+    "camara",
+    "osm"
    ]
   }
  ]

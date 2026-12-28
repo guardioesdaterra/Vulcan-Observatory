@@ -5,10 +5,10 @@
  "ibge": 3549102,
  "lat": -21.9697,
  "lon": -46.7939,
- "generated_at": "2026-12-27T15:29:45.075Z",
+ "generated_at": "2026-12-28T14:04:10.273Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "title": "São João da Boa Vista",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "São João da Boa Vista é um município brasileiro do estado de São Paulo. Localiza-se na região Centro-Leste do estado a uma latitude 21º58'09\" sul e a uma longitude 46º47'53\" oeste, estando a uma altitude de 767 metros. Segundo a estimativa do IBGE de 2024 sua população era de 95.762 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "qid": "Q925419",
    "url": "https://www.wikidata.org/wiki/Q925419",
    "population": {
@@ -38,195 +38,8 @@
    "ibge": "3549102",
    "license": "CC0"
   },
-  "photos": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
-   "items": [
-    {
-     "title": "São João da Boa Vista (23525944).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista_%2823525944%29.jpg/960px-S%C3%A3o_Jo%C3%A3o_da_Boa_Vista_%2823525944%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Jo%C3%A3o_da_Boa_Vista_(23525944).jpg",
-     "author": "Leonardo Beraldo from São João da Boa Vista, Brazil",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "date": "2005-07-02 21:52",
-     "description": "Teatro Municipal São João da Boa Vista - SP Brasil"
-    },
-    {
-     "title": "Igreja BOM JESUS - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Igreja_BOM_JESUS_-_panoramio.jpg/960px-Igreja_BOM_JESUS_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Igreja_BOM_JESUS_-_panoramio.jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Igreja BOM JESUS -"
-    },
-    {
-     "title": "IGREJA BOM JESUS - DER - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/IGREJA_BOM_JESUS_-_DER_-_panoramio.jpg/960px-IGREJA_BOM_JESUS_-_DER_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:IGREJA_BOM_JESUS_-_DER_-_panoramio.jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "IGREJA BOM JESUS - DER"
-    },
-    {
-     "title": "VIADUTO DO D.E.R. - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/VIADUTO_DO_D.E.R._-_panoramio.jpg/960px-VIADUTO_DO_D.E.R._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:VIADUTO_DO_D.E.R._-_panoramio.jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 5 June 2010",
-     "description": "VIADUTO DO D.E.R."
-    },
-    {
-     "title": "D.E.R. - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/D.E.R._-_panoramio.jpg/960px-D.E.R._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:D.E.R._-_panoramio.jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "D.E.R."
-    },
-    {
-     "title": "CONNECTION - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/CONNECTION_-_panoramio.jpg/960px-CONNECTION_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:CONNECTION_-_panoramio.jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "CONNECTION"
-    },
-    {
-     "title": "Rua Henrique Cabral de Vasconcelos, 1603 - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rua_Henrique_Cabral_de_Vasconcelos%2C_1603_-_panoramio.jpg/960px-Rua_Henrique_Cabral_de_Vasconcelos%2C_1603_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcelos,_1603_-_panoramio.jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Rua Henrique Cabral de Vasconcelos, 1603"
-    },
-    {
-     "title": "Rua Henrique Cabral de Vasconcellos - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio.jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Rua Henrique Cabral de Vasconcellos"
-    },
-    {
-     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi.jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Rua Henrique Cabral de Vasconcellos"
-    },
-    {
-     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (1).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%281%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(1).jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Rua Henrique Cabral de Vasconcellos"
-    },
-    {
-     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (2).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%282%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(2).jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Rua Henrique Cabral de Vasconcellos"
-    },
-    {
-     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (3).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%283%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(3).jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Rua Henrique Cabral de Vasconcellos"
-    },
-    {
-     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (4).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%284%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(4).jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Rua Henrique Cabral de Vasconcellos"
-    },
-    {
-     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (5).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%285%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(5).jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Rua Henrique Cabral de Vasconcellos"
-    },
-    {
-     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (6).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%286%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(6).jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Rua Henrique Cabral de Vasconcellos"
-    },
-    {
-     "title": "Rua Henrique Cabral de Vasconcellos - panoramio - achoguidorizzi (7).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%287%29.jpg/960px-Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Henrique_Cabral_de_Vasconcellos_-_panoramio_-_achoguidorizzi_(7).jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 1 February 2011",
-     "description": "Rua Henrique Cabral de Vasconcellos"
-    },
-    {
-     "title": "Rua Vicente Lombardi - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Rua_Vicente_Lombardi_-_panoramio.jpg/960px-Rua_Vicente_Lombardi_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Vicente_Lombardi_-_panoramio.jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 14 February 2011",
-     "description": "Rua Vicente Lombardi"
-    },
-    {
-     "title": "Rua Vlademir Herzog - Jardim Canda - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Rua_Vlademir_Herzog_-_Jardim_Canda_-_panoramio.jpg/960px-Rua_Vlademir_Herzog_-_Jardim_Canda_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Rua_Vlademir_Herzog_-_Jardim_Canda_-_panoramio.jpg",
-     "author": "achoguidorizzi",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 7 April 2011",
-     "description": "Rua Vlademir Herzog - Jardim Canda"
-    }
-   ],
-   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
-   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9697,-46.7939"
-  },
   "inat": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "place_id": 25297,
    "place": "São João da Boa Vista, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=25297&quality_grade=research",
@@ -358,7 +171,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "name": "Câmara Municipal de São João da Boa Vista",
    "site": "https://www.saojoaodaboavista.sp.leg.br/",
    "items": [
@@ -377,11 +190,11 @@
      "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29895"
     },
     {
-     "title": "Moção nº 199 de 2026",
-     "text": "Moção de Pesar pà família do Senhor Nelson Venarusso.",
-     "type": "Moção",
+     "title": "Requerimento de Urgência Especial nº 11 de 2026",
+     "text": "Em atenção ao art. 148, inciso IV, alínea “a” do Regimento Interno, solicitamos que seja dada URGÊNCIA ESPECIAL aos seguintes documentos:",
+     "type": "Requerimento de Urgência Especial",
      "date": "2026-12-14",
-     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29881"
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29860"
     },
     {
      "title": "Moção nº 200 de 2026",
@@ -391,11 +204,39 @@
      "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29882"
     },
     {
-     "title": "Requerimento de Urgência Especial nº 11 de 2026",
-     "text": "Em atenção ao art. 148, inciso IV, alínea “a” do Regimento Interno, solicitamos que seja dada URGÊNCIA ESPECIAL aos seguintes documentos:",
-     "type": "Requerimento de Urgência Especial",
+     "title": "Moção nº 199 de 2026",
+     "text": "Moção de Pesar pà família do Senhor Nelson Venarusso.",
+     "type": "Moção",
      "date": "2026-12-14",
-     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29860"
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29881"
+    },
+    {
+     "title": "Projeto de Lei do Executivo nº 104 de 2026",
+     "text": "Prêmio Municipal “Mérito Educacional” no Município de São João da Boa Vista, autoriza a cooperação com instituições sem fins lucrativos para seu custeio e premiação, e dá outras providências.",
+     "type": "Projeto de Lei do Executivo",
+     "date": "2026-12-11",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29894"
+    },
+    {
+     "title": "Requerimento nº 409 de 2026",
+     "text": "Solicita ao Executivo informações referentes à aquisição de uniformes destinados aos times São João e Esporte São João.",
+     "type": "Requerimento",
+     "date": "2026-12-11",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29887"
+    },
+    {
+     "title": "Projeto de Lei Complementar nº 103 de 2026",
+     "text": "Altera a Lei nº 656, de 28 de abril de 1992, para disciplinar exceção à vedação de recebimento de vantagens em razão das atribuições, admitindo prêmios decorrentes de concursos de mérito educacional, científico, cultural, tecnológico, desportivo ou artístico promovidos por entidades privadas, inclusive com consideração",
+     "type": "Projeto de Lei Complementar",
+     "date": "2026-12-11",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29893"
+    },
+    {
+     "title": "Indicação nº 316 de 2026",
+     "text": "Indica ao Executivo a realização de estudos de viabilidade para a implantação do Centro Municipal de Atenção Integral à Saúde da Mulher em São João da Boa Vista.",
+     "type": "Indicação",
+     "date": "2026-12-11",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29892"
     },
     {
      "title": "Moção nº 198 de 2026",
@@ -412,32 +253,11 @@
      "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29886"
     },
     {
-     "title": "Projeto de Lei do Executivo nº 104 de 2026",
-     "text": "Prêmio Municipal “Mérito Educacional” no Município de São João da Boa Vista, autoriza a cooperação com instituições sem fins lucrativos para seu custeio e premiação, e dá outras providências.",
-     "type": "Projeto de Lei do Executivo",
-     "date": "2026-12-11",
-     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29894"
-    },
-    {
-     "title": "Indicação nº 316 de 2026",
-     "text": "Indica ao Executivo a realização de estudos de viabilidade para a implantação do Centro Municipal de Atenção Integral à Saúde da Mulher em São João da Boa Vista.",
-     "type": "Indicação",
-     "date": "2026-12-11",
-     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29892"
-    },
-    {
      "title": "Projeto de Resolução nº 13 de 2026",
      "text": "Concede licença por 15 dias do cargo de vereador ao senhor José Sabino Neto com base no inciso I do art. 22 da Lei Orgânica do Município.",
      "type": "Projeto de Resolução",
      "date": "2026-12-11",
      "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29861"
-    },
-    {
-     "title": "Requerimento nº 409 de 2026",
-     "text": "Solicita ao Executivo informações referentes à aquisição de uniformes destinados aos times São João e Esporte São João.",
-     "type": "Requerimento",
-     "date": "2026-12-11",
-     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29887"
     },
     {
      "title": "Pautas das Sessões nº 40 de 2026",
@@ -447,11 +267,11 @@
      "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29782"
     },
     {
-     "title": "Projeto de Lei Complementar nº 103 de 2026",
-     "text": "Altera a Lei nº 656, de 28 de abril de 1992, para disciplinar exceção à vedação de recebimento de vantagens em razão das atribuições, admitindo prêmios decorrentes de concursos de mérito educacional, científico, cultural, tecnológico, desportivo ou artístico promovidos por entidades privadas, inclusive com consideração",
-     "type": "Projeto de Lei Complementar",
-     "date": "2026-12-11",
-     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29893"
+     "title": "Indicação nº 315 de 2026",
+     "text": "Indica ao Poder Executivo a realização de vistoria técnica e o consequente corte de uma árvore seca situada na Rua José Virgílio Dutra, em frente ao Condomínio São Lourenço, nº 305.",
+     "type": "Indicação",
+     "date": "2026-12-10",
+     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29891"
     },
     {
      "title": "Oficio do Executivo nº 481 de 2026",
@@ -459,20 +279,13 @@
      "type": "Oficio do Executivo",
      "date": "2026-12-10",
      "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29781"
-    },
-    {
-     "title": "Requerimento nº 406 de 2026",
-     "text": "Solicita ao Poder Executivo Municipal estudos para a implementação de ações de incentivo e divulgação do Programa Empresa Rosa e do Selo Rosa, instituídos pela Lei Federal nº 15.575, de 7 de dezembro de 2026, no município de São João da Boa Vista",
-     "type": "Requerimento",
-     "date": "2026-12-10",
-     "url": "https://sapl.saojoaodaboavista.sp.leg.br/materia/29884"
     }
    ],
    "method": "sapl",
    "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
   },
   "culture": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "counts": {
     "espaco_cultural": 6,
     "agente_cultural": 10,
@@ -689,7 +502,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -783,7 +596,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "links": [
     {
      "status": "official: chamada pública 001/26",
@@ -825,10 +638,11 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298438",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "História",
@@ -918,7 +732,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "population": {
     "value": 92547,
     "year": 2022
@@ -940,7 +754,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "História dos bens tombados",
@@ -1003,10 +817,11 @@
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
+   "stale": true
   },
   "falls": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "name": "Cachoeira do Funíl",
@@ -1031,7 +846,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "name": "Centro Cultural Patrícia Rehder Galvão (Pagu)",
@@ -1168,7 +983,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "kind": "guia",
@@ -1211,7 +1026,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "name": "RESERVA PARTICULAR DO PATRIMÔNIO NATURAL FAZENDA ALEGRE",
@@ -1237,7 +1052,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "Chuva intensa acumula 35 mm em uma hora em São João da Boa Vista",
@@ -1262,9 +1077,9 @@
     },
     {
      "title": "Previsão do tempo hoje para São João da Boa Vista (SP): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
-     "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQX0c4cFE1a0EzNmprc2swN21tOG5yckZTaFcyWk1hYmxmczlzdFh4QjN0VlVpSTZQbWNiRjdKOTZPSFk3Tkd2cUR4MkNsRVBueFVkMTVxZk9jX2Nxa0w4S3JGVHZsMC0yUHM1RzF0TFhSaWdjU0FLdVZYdGpJSkFWQXAxaUNNTWlUa2dOLVRZelQ4QU91REFBa3J3UFVDTWMzc3ZKNF9uMXVqNVFCeWl3SXdwNXozRlJnZUxydmxmZEd2eXRDRkdQbXJRN2Vmcl8zMWZoaHYzU0tBS2ZSZXU2Z0pOS2tYSkJsRV9NYl9HVjJFYXJMQ0toQmxnZWNKSUVaeFB4bDl5QUxHVG92dXZ1S1g5TldYTXpGZ1lGNXY1ckpjTU3SAbICQVVfeXFMTzNKQlNaOVlHTHR5ZTZzUl9XaVBneVE3bGdDT0ZDU2VsMHRQM2dsNTdBUEF3eWhkNUUzZW44OGh5NG5CaEYxb2Fnb1pIREsyVzV2anBlYXRPZnhuUWQ2b1lWRFY1OVBlUDBnY3hubDh1aU9nLWptWXV3RXRJSldBekdvSzFteFM2b3ZEZXN5M0VWZ1VZSWc3NVlNS1pHQnFLMG8tZVVscVpfbWRZbHh6LTRVSnB0Z3NKd0dZSkRtclJBd3QxdGJYUHRxT2dGT2NHd3otS2U4emVGeWRtV0ZlNVkxTkxZZkJoMjczMVJTR0VfSlBVLWsxMDJzY3pDalRmNU5WdThZX1lwVnBvUzNqeE5fUDZ0NnRFajByMEw1RGVKOC1aS1lFd2pZRkk3Qm9pbktB?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNeVFBcnhlMFNXYnlNaUItWFJTQTU1TEVjMXFIUFltQ3pGRlBfMWxMX1ZTb3VSb21RcEpYYWpvYlc1eFhZUkViTEZuaTNlb1FoQkxJT0tQTTUwb21rQW1kSmJFSFJfVURnSGk3YkhYeU8wX0RSLWdHdzFyR2NrbnphUkQtaDg0dEhNaTdNc2JYVElodDB5bGVyUDVMTlJDT3A4bWhSTExEWkJUSTFrZFU5V2lrcV9EZkU4dnFXbnhnZDcwb0Nrb21HNlRlaHpxRzJxM0ZWY092U3BtX21qR3ZhM29vNGxLVmlxenAyeVlWLUFUV2RVc3hMczg2SFJGeXctOWxiOHkxTnY3ZUFNTVBneTJVZzYwOUVPTW0zMWdGNVpyRnPSAbICQVVfeXFMTkN5ZUQ0Sk5UU3JZZVphbU5OZmpKVWNQVjVrR2RwNWlTOE5tNDVzanJ2Q3FVek55TDdERlk0Q3E3R0RERnFUdkp0dkhjOTlGT1FQaUIxTUZzUzdGYXp5YlAxMjFaRWVxZ0t2OFdiNFlWTGxPd3pKal8yOGdBTkxWSXB1NlEzLVRqVTYwMVNhUkoyeXBLWXczWmNCb3NEcE5JUFdBUnpnblhjcU55TjdHRXZteFdsODRuMFlIMEFkSzhrMlA1QWZscWsyd1lwSXh2V1NJQnBYRkJRZDFHME5scGNUMGNMejlzRVhPdWVlenNEalBld0ZkZWhhLUtSVWx4YlR3aF9vQ3c2VHdKV3pUZHdFSVk2bFRQaTBmaV9OSlJGaVJCc2VUTEowZ0VjcEsxVXB3?oc=5",
      "source": "G1",
-     "date": "2026-12-21",
+     "date": "2026-12-20",
      "collected": false
     },
     {
@@ -1344,7 +1159,8 @@
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "skipped": true
   },
   {
    "id": "inat",
@@ -1368,7 +1184,9 @@
   },
   {
    "id": "osm",
-   "ok": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",
@@ -1394,7 +1212,9 @@
   },
   {
    "id": "osmplaces",
-   "ok": true
+   "ok": false,
+   "error": "osmplaces: overpass unavailable",
+   "kept_previous": true
   },
   {
    "id": "falls",

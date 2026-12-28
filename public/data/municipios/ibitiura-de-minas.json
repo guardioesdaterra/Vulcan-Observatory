@@ -5,10 +5,10 @@
  "ibge": 3129905,
  "lat": -22.0514,
  "lon": -46.4586,
- "generated_at": "2026-12-27T15:29:45.075Z",
+ "generated_at": "2026-12-28T14:04:10.273Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "title": "Ibitiúra de Minas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Ibitiúra de Minas é um município brasileiro do estado de Minas Gerais. Sua população em 2010, segundo o censo realizado pelo IBGE é de 3.406 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "qid": "Q642595",
    "url": "https://www.wikidata.org/wiki/Q642595",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0514,-46.4586"
   },
   "inat": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "place_id": 21987,
    "place": "Ibitiúra de Minas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21987&quality_grade=research",
@@ -277,7 +277,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "name": "Câmara Municipal de Ibitiúra de Minas",
    "site": "https://camaraibitiurademinas.mg.gov.br/",
    "items": [
@@ -316,7 +316,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -324,7 +324,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -411,7 +411,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -431,10 +431,11 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/314934",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "História",
@@ -468,7 +469,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "population": {
     "value": 3365,
     "year": 2022
@@ -490,7 +491,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "title": "Inventário do Patrimônio Cultural 2025 concluído: Paisagem Cultural Cafeeira (Áreas 01 e 02), Cachoeirinha (complexo de cachoeiras) e Capelinha Branca (Capelinha de Santa Cruz, Sertãozinho)",
@@ -517,7 +518,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "see": [],
    "stay": [
     {
@@ -534,7 +535,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "name": "Cachoeira das andorinhas",
@@ -562,7 +563,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "name": "Cachoeirinha Andorinhas",
@@ -609,7 +610,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
     {
      "kind": "mapa",
@@ -644,7 +645,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -653,8 +654,15 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T14:04:10.273Z",
    "items": [
+    {
+     "title": "Previsão do tempo hoje para Ibitiúra de Minas (MG): Sol e muitas nuvens à tarde; à noite ocorrem pancadas de chuva",
+     "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxNQm5OVG40WDJBVllSbF9NWFJWTkZWOVI3TTZ2OXRJR1BHVE9PaDFkVDc5eHZtNGd4WnpteTdISDZ1X19FMUNua1I3c2UxRC1qSE0zRTdZVXh6ZHdTQ2lMQUNfZ2hXMXFWdkRLVl9kMDZqWkFJNVZDWGRVeTRFM2ZQaFNIUk5odndJU3NwNUpfOFVPMTRkdTU5Q1VxSDl2ZTlpcWY2ZVZ3ZWN3VnVPUnlYVU1uOVA5QVp4YlpvR1A0WnpDd2ltMkJZUmRnX0VCNVM2X3E2OXZwYnZLOC1HUTY4bnZHME5mQXFXV1VxOWd6eE5jZDVkMlQtR3RXa292bW1kUGo0ZEJlNGgxdkdBVEstaVlQbnY4bnJpT3ZQZlRzcWFnYVZ0LVJZb0U1MGhvUzdaY2RvamFMN1R0QdIByAJBVV95cUxQQW5yd1Q4SExHRmJTbExxdVF2ZzRqLU5oQzJ5ZlkyZkNXRDAzMkNqdzJoQWZKaTduOF9tOHY2ajNzQUdtMU9qUjVpamNUSWx1dS1iNFlUT0k3NkRUdi1FWDhCUkJEa2sxZmc4N2NfSFpUYjVvZ1NCSktiakpHXy0wdWREbzdwdHZ0SVR0SlVVeFNRTl83WGFzZHFQZ3FqUmFhMjJrRFZhRmZvSWhNUjExVG1qNWk5dU8zOWVyb0NHVzJNTFEtN21EbURsbEVraXg5eC0yZzZTY0h1MUYxTm5nc052UjBjNWw2bHhjUERYT0l3U0xLQ1N4UzRXQnVuRGEyRmp2cXJXNWxMZV8taUpHZDVIeHBEWHV1QWZBWlZfSUFMU1FhanJnTmRGQmozTjlWVnFjZWlIS1M2bW40eEYxZXRUQllBSUdD?oc=5",
+     "source": "G1",
+     "date": "2026-12-27",
+     "collected": false
+    },
     {
      "title": "Previsão do tempo hoje para Ibitiúra de Minas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
      "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNdkxlenFJbXNIRlA3M3VEbnlMUzlzNktvWGJqdGpBaFV5OFNUX1ZyUzlGY29aX2JkalcwVE4xVFJuQTRYQnBlb05nclNBZ2xNb2JjRURBaHdibFFCbjBBWkVINktWOVFuRHZmRkdVdmdsRkJ2aE1qdVRpX3MwMXViWEJxbG1rZm9LRjl6b2czV056dkp1bWI1OFZURGgzRXlEY1BHR0NfcnNsc21HUTA5VC0zaUo3cUVYakxaTjRLYnlDOGo5dVdHWHpxVzVDeHFfWlFMcEZOTXdKUUNxWlZ1bjlISjZHUjN6U3R5b1gxUU85X1ZIbWZ2WWVwQ3B1Vi1UX3dCeko0aWV3c1YtNjBlbW1VSE84Z0hkWDFrS18xdDZTTUwxS0pZN3lSeTTSAbsCQVVfeXFMTWtPQ1pVTV9nNzh0a0hsTFRSM3Y3bzVxQkNzVDlkNEduX2d0R0JNOGpiWWk1U0ZBcGxYel81dnQ4N1JkSkhMckFPWUt0S185b05jejFMVV9RbFhaWjRlZFZ3Wk9tTVJEdG8zYm10TVJyeGlOaWVSbDZlOHNna2d0WFJRYVMyQ3d1cUxMemxtQTJ1eEs1MVlLbkJGM2Y1dmhzMFZ4Y256VmsxNGxsTjlWV25yZENDRUNrUXBOUEh3ZTFfa2l0WU9penE1eFNma1dBY0l6NkYzTGljcGlWTjM4VlozaG5lX3ZCSTlGSF9LM1A2ejdYeGtHRG1BUmx1SDhWN2E4Y0RKcTJFUi1IaEZyeld6U1hfUWZBTU0zVDdhQUY2WTZCMXF1amd1MmJVTXZVcmlKUUJtWG52Zi1N?oc=5",
@@ -718,13 +726,6 @@
      "date": "2026-12-16",
      "url": "https://ibitiurademinas.mg.gov.br/noticia/3110/projeto-crescer-e-aprender-promove-exposicao-artistica-inspirada-nas-obras-de-romero-britto/",
      "source": "Prefeitura Municipal de Ibitiúra de Minas"
-    },
-    {
-     "title": "Previsão do tempo hoje para Ibitiúra de Minas (MG): Sol e muitas nuvens à tarde; à noite ocorrem pancadas de chuva",
-     "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQSklCOXFDVWpzdEd1OUhIckpXbkMzRmlTNWNSZ2lySnRKR3d4QUpHeDl3NUp6SEhuMi12eThqZk1PUGEyZG5PNW5KRVpONWVscV9Ybnp4U1hhMXVpNThVMFhjeTc3aGNMQTZ3bU5xckpTZFVQaHlDMmJBcDJta05Qb0w2R3haVndhZC0wTEFITFBFaEV0bng3eWM5RWd1TkdPeGdsTGZsVm01RHFEYkdOY1ZxZEJ2c0VnbWtIWDdNMlk5U203OEZjVllmY1FyeUhTT1FLS0F3aXpfaW0wVnI4MFFhZU1rUkF6Z0U0TGtFc3JFcXN1aFljS2xzbEl1SXpYaENlMUpRVmY2XzR5VEFMcUNzTmduNTTSAaYCQVVfeXFMUG93U1dXOUtqem9DSElFemVrdDJfSUI0Tm1qOTNFSTJTWkhiZW9pb2tXUUJNSDE2eVJVYUt1cjBWU1otY0I3Zy1nVzBpMFJKWkctT3ZYYWxKUU4tM3RCbUdEM1lUYTFwb2s2VGtnRGVmcjZnbkowemhfRnFrb1FZb2UzYlVieUhtU2tiekd1WjFrbmxFejFTbnVSYzNueEZ0bzJSOVh3d2Y4Q1VZUlcxbXZhWDVTU0w1TW5pa2NSak9DR3B2QmRhRHA5cjh6amFGdzNmeGNfbnBCX3gwc1VIeWhobmdzS05rcnd6ZmN3em82YTZId1FYajNwTW1GOFBsQXFnUlBVYVEtV2U4NDZBeXFrUFhRbzVMbW9tTldnbEc4V0tpYURB?oc=5",
-     "source": "G1",
-     "date": "2026-12-15",
-     "collected": false
     }
    ]
   }
@@ -764,7 +765,9 @@
   },
   {
    "id": "osm",
-   "ok": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",
