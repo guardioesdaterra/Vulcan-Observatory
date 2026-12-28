@@ -26,21 +26,26 @@ jobs:
         run: |
           cat > excalidraw-app/data/firebaseSDK.ts <<'STUB'
           // Self-hosted build: no Firebase project, so live collaboration and
-          // share links are off. Stubs keep the module shape the app imports.
-          export const initializeApp = (_config?: unknown) => ({})
-          export const getFirestore = (_app?: unknown) => ({})
-          export const doc = (_db: unknown, ..._path: string[]) => ({ path: _path.join('/') })
-          export const getDoc = async (_ref: unknown) => ({ exists: () => false, data: () => undefined })
-          export const runTransaction = async (_db: unknown, update: (tx: unknown) => unknown) =>
-            update({ get: async () => ({ exists: () => false, data: () => undefined }), set: () => {}, update: () => {}, delete: () => {} })
+          // share links are off. Any-typed stubs keep the call sites type-safe.
+          export const initializeApp: any = (_config?: unknown) => ({})
+          export const getFirestore: any = (_app?: unknown) => ({})
+          export const doc: any = (..._args: any[]) => ({})
+          export const getDoc: any = async (..._args: any[]) => ({ exists: () => false, data: () => undefined })
+          export const runTransaction: any = async (_db: any, update: any) =>
+            update({
+              get: async () => ({ exists: () => false, data: () => undefined }),
+              set: () => {},
+              update: () => {},
+              delete: () => {},
+            })
           export class Bytes {
             private constructor(private readonly bytes: Uint8Array) {}
             static fromUint8Array(bytes: Uint8Array) { return new Bytes(bytes) }
             toUint8Array() { return this.bytes }
           }
-          export const getStorage = (_app?: unknown) => ({})
-          export const ref = (_storage: unknown, ..._path: string[]) => ({ fullPath: _path.join('/') })
-          export const uploadBytes = async (r: unknown, _data: unknown) => r
+          export const getStorage: any = (_app?: unknown) => ({})
+          export const ref: any = (..._args: any[]) => ({})
+          export const uploadBytes: any = async (r: any, _data?: unknown) => r
           STUB
 
       - uses: pnpm/action-setup@v4
