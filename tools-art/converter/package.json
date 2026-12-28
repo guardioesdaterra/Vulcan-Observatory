@@ -4,10 +4,15 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Converter e cortar vídeo e áudio no navegador, com o ffmpeg.wasm. Fork: github.com/VulcanObservatory/ffmpeg.wasm",
-  "scripts": { "build": "vite build" },
+  "scripts": {
+    "build": "vite build"
+  },
   "dependencies": {
     "@ffmpeg/core": "0.12.10",
-    "@ffmpeg/ffmpeg": "0.12.15"
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "fflate": "^0.8.2"
   },
-  "devDependencies": { "vite": "^6.4.6" }
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
 }
