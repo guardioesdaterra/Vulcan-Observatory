@@ -39,11 +39,19 @@ function open(tab) {
     if (!frame.src.endsWith(TOOLS[t].src)) frame.src = TOOLS[t].src;
   }
   localStorage.setItem('vo-editor-tab', t);
+  avisarTema();
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
 }
 
 for (const b of document.querySelectorAll('[role="tab"]')) b.addEventListener('click', () => open(b.dataset.tab));
 $('#lang').addEventListener('click', () => { lang = lang === 'pt' ? 'en' : 'pt'; applyLang(); });
+
+// depois de trocar a aparência, avisa a moldura carregada na hora
+function avisarTema() {
+  try { if (frame.contentWindow) frame.contentWindow.postMessage('vo-tema', location.origin); } catch (_) {}
+}
+frame.addEventListener('load', avisarTema);
+window.addEventListener('storage', (e) => { if (!e.key || e.key === 'vo-tema') avisarTema(); });
 
 applyLang();
 open((location.hash || '').slice(1) || localStorage.getItem('vo-editor-tab') || 'converter');

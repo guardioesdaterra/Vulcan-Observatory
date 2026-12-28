@@ -32,6 +32,16 @@ export function salvar(patch) {
   return next;
 }
 
+// Toda página que importa o tema já aplica a escolha salva, inclusive dentro
+// das molduras do Vulcão Editor, e escuta mudanças feitas em outra aba/moldura.
+if (typeof window !== 'undefined') {
+  const sincronizar = () => aplicar(ler());
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sincronizar);
+  else sincronizar();
+  window.addEventListener('storage', (e) => { if (!e.key || e.key === CHAVE) sincronizar(); });
+  window.addEventListener('message', (e) => { if (e.data === 'vo-tema') sincronizar(); });
+}
+
 export function montarTema() {
   const lang = () => (localStorage.getItem('vo-tool-lang') === 'en' ? 'en' : 'pt');
   let prefs = aplicar();
@@ -108,7 +118,7 @@ export function montarTema() {
   });
 
   window.addEventListener('storage', (e) => {
-    if (e.key === CHAVE) { prefs = aplicar(ler()); if (!sheet.hidden) render(); }
+    if (!e.key || e.key === CHAVE) { prefs = ler(); if (!sheet.hidden) render(); }
   });
 
   render();
