@@ -9,7 +9,7 @@
       <p v-if="!zipOrigin" class="none" role="status">Downloads em ZIP ainda não estão habilitados nesta versão.</p>
       <div class="selection" aria-label="Seleção de vídeos">
         <div><strong aria-live="polite">{{ selected.size }} {{ selected.size === 1 ? 'selecionado' : 'selecionados' }}</strong><small class="hover-help">Com mouse: segure <kbd>Shift</kbd> e passe pelos cards para selecionar vários.</small><small class="touch-help">Marque as caixas para selecionar.</small></div>
-        <div class="tools"><button type="button" :disabled="!selected.size || !!job" @click="selected = new Set()">Limpar</button><button type="button" class="primary" :disabled="!zipOrigin || !selected.size || !!job || clips.some(c => selected.has(c.id) && !c.canonicalSave)" @click="download(clips.filter(c => selected.has(c.id)), 'selecao')">↓ Baixar seleção</button></div>
+        <div class="tools"><button type="button" :disabled="!selected.size || !!job" @click="selected = new Set()">Limpar</button><button type="button" class="primary" :disabled="!zipOrigin || !selected.size || !!job || clips.some(c => selected.has(c.id) && !c.canonicalSave)" @click="download(clips.filter(c => selected.has(c.id)), 'selecao')"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v14.5M5.8 13.2 12 19.4l6.2-6.2"/></svg><span>Baixar seleção</span></button></div>
         <div v-if="job || error || lastZip" class="job" role="status">
           <span v-if="job">Preparando ZIP: {{ job.done }} de {{ job.total }} vídeos.</span><span v-else-if="error">{{ error }}</span><a v-else-if="lastZip" :href="lastZip.url" :download="lastZip.name">ZIP pronto · salvar {{ lastZip.name }}</a>
           <button v-if="job" type="button" @click="job.controller.abort()">Cancelar</button>
@@ -19,15 +19,15 @@
       <div class="gallery-split">
       <div class="gallery-list">
       <section v-for="group in entities" :key="group.name" class="folder">
-        <header class="folder-head"><div><p class="mono eyebrow">{{ category }} · {{ group.clips.length }} {{ group.clips.length === 1 ? 'vídeo' : 'vídeos' }}</p><h2 class="display">{{ group.name }}</h2></div><button type="button" :disabled="!zipOrigin || !!job || !group.clips.every(c => c.canonicalSave)" @click="download(group.clips, group.name)">↓ ZIP da entidade</button></header>
+        <header class="folder-head"><div><p class="mono eyebrow">{{ category }} · {{ group.clips.length }} {{ group.clips.length === 1 ? 'vídeo' : 'vídeos' }}</p><h2 class="display">{{ group.name }}</h2></div><button type="button" :disabled="!zipOrigin || !!job || !group.clips.every(c => c.canonicalSave)" @click="download(group.clips, group.name)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v14.5M5.8 13.2 12 19.4l6.2-6.2"/></svg><span>ZIP da entidade</span></button></header>
         <details v-for="(person, i) in group.people" :key="person.name" :open="i === 0">
           <summary><img v-if="person.clips[0] && !missingFrames.has(person.clips[0].id)" class="profile-frame" :src="poster(person.clips[0])" alt="" loading="lazy" decoding="async" @error="missingFrames.add(person.clips[0].id)" /><span>{{ person.name }}</span><small>{{ person.clips.length }} {{ person.clips.length === 1 ? 'vídeo' : 'vídeos' }}</small></summary>
-          <div class="person-tools tools"><button type="button" :aria-pressed="person.clips.every(c => selected.has(c.id))" @click="togglePerson(person.clips)">{{ person.clips.every(c => selected.has(c.id)) ? 'Limpar seleção da pasta' : 'Selecionar pasta' }}</button><button type="button" :disabled="!zipOrigin || !!job || !person.clips.every(c => c.canonicalSave)" @click="download(person.clips, person.name)">↓ ZIP da pasta</button></div>
+          <div class="person-tools tools"><button type="button" :aria-pressed="person.clips.every(c => selected.has(c.id))" @click="togglePerson(person.clips)">{{ person.clips.every(c => selected.has(c.id)) ? 'Limpar seleção da pasta' : 'Selecionar pasta' }}</button><button type="button" :disabled="!zipOrigin || !!job || !person.clips.every(c => c.canonicalSave)" @click="download(person.clips, person.name)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v14.5M5.8 13.2 12 19.4l6.2-6.2"/></svg><span>ZIP da pasta</span></button></div>
           <ul class="clip-grid">
             <li v-for="clip in person.clips" :key="clip.id" class="clip" :class="{ picked: selected.has(clip.id) }" @pointerenter="paint($event, clip.id)">
               <label class="select-tile"><input type="checkbox" :checked="selected.has(clip.id)" :aria-label="`Selecionar: ${clip.title}`" @change="toggle(clip.id)" /><span>{{ selected.has(clip.id) ? 'Selecionado' : 'Selecionar' }}</span></label>
               <button type="button" class="watch" :aria-label="`Assistir: ${clip.title}`" :aria-current="opened?.id === clip.id ? 'true' : undefined" @click="openClip(clip, $event)">
-                <span class="watch-frame" aria-hidden="true"><img v-if="!missingFrames.has(clip.id)" :src="poster(clip)" alt="" loading="lazy" decoding="async" @error="missingFrames.add(clip.id)" /><span class="watch-play">▶</span></span>
+                <span class="watch-frame" aria-hidden="true"><img v-if="!missingFrames.has(clip.id)" :src="poster(clip)" alt="" loading="lazy" decoding="async" @error="missingFrames.add(clip.id)" /><span class="watch-play"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z"/></svg></span></span>
                 <span class="display">{{ clip.title }}</span>
               </button><small v-if="clip.note">{{ clip.note }}</small><small v-if="!clip.canonicalSave">Download indisponível para este corte.</small>
             </li>
@@ -39,13 +39,13 @@
         <template v-if="opened">
           <header>
             <div><p class="mono eyebrow">{{ opened.entity }} · {{ opened.person }}</p><h2 ref="previewHeading" tabindex="-1" class="display">{{ opened.title }}</h2></div>
-            <button type="button" aria-label="Voltar à lista de vídeos" @click="closeClip(true)">↑ Voltar à lista</button>
+            <button type="button" aria-label="Voltar à lista de vídeos" @click="closeClip(true)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5V5M5.8 10.8 12 4.6l6.2 6.2"/></svg><span>Voltar à lista</span></button>
           </header>
           <VideoPlayer :key="opened.id + ':' + opened.url" :src="opened.url" :poster="missingFrames.has(opened.id) ? undefined : poster(opened)" :label="opened.title" />
           <div class="reader-actions">
-            <button v-if="!mp4Href" type="button" :disabled="mp4Busy || !opened.canonicalSave" @click="downloadMp4(opened)">{{ mp4Busy ? 'Preparando MP4…' : '↓ Baixar MP4' }}</button>
-            <a v-else :href="mp4Href" :download="mp4Name">↓ Salvar MP4</a>
-            <button type="button" :disabled="!zipOrigin || !!job || !opened.canonicalSave" @click="download([opened], opened.title)">↓ Baixar em ZIP</button>
+            <button v-if="!mp4Href" type="button" :disabled="mp4Busy || !opened.canonicalSave" @click="downloadMp4(opened)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v14.5M5.8 13.2 12 19.4l6.2-6.2"/></svg><span>{{ mp4Busy ? 'Preparando MP4…' : 'Baixar MP4' }}</span></button>
+            <a v-else :href="mp4Href" :download="mp4Name"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v14.5M5.8 13.2 12 19.4l6.2-6.2"/></svg><span>Salvar MP4</span></a>
+            <button type="button" :disabled="!zipOrigin || !!job || !opened.canonicalSave" @click="download([opened], opened.title)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v14.5M5.8 13.2 12 19.4l6.2-6.2"/></svg><span>Baixar em ZIP</span></button>
           </div>
           <p v-if="mp4Message" class="reader-note" role="status">{{ mp4Message }}</p>
         </template>
@@ -178,6 +178,9 @@ onBeforeUnmount(() => { job.value?.controller.abort(); clearMp4(); dropZip() })
 </script>
 
 <style scoped>
+.i { width:1em; height:1em; vertical-align:-.14em; margin-right:.34em; flex:none }
+.i-play { width:.78em; height:.78em; display:block }
+button:has(> .i), a:has(> .i) { display:inline-flex; align-items:center; gap:0 }
 .session-gallery-panel { color: var(--ink) }
 .folder-head,.selection,.reader header { display:flex; justify-content:space-between; align-items:center; gap:.65rem; flex-wrap:wrap }
 .tabs { display:flex; flex-wrap:wrap; gap:.45rem; margin:1.2rem 0 }

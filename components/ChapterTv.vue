@@ -57,6 +57,23 @@ const { load, at, first } = useFilmCaptions()
 const line = computed(() => (playing.value ? at(props.bg, pos.value) || first(props.bg) : first(props.bg)))
 onMounted(load)
 
+// The television plays on its own once it is on screen: muted, so the browser allows it, and it
+// pauses again when it leaves. Reduced-motion visitors keep the still frame and press play.
+let io: IntersectionObserver | null = null
+onMounted(() => {
+  const v = vid.value
+  if (!v || !playable.value) return
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting && v.paused && !failed.value) v.play().then(() => (playing.value = true)).catch(() => {})
+      else if (!e.isIntersecting && !v.paused) { v.pause(); playing.value = false }
+    }
+  }, { threshold: 0.6 })
+  io.observe(v)
+})
+onBeforeUnmount(() => { io?.disconnect(); io = null })
+
 function onError() { failed.value = true; playing.value = false }
 function onTime() {
   const v = vid.value

@@ -49,7 +49,7 @@ const cuts = computed(() => event.value?.reels?.flatMap((cut, index) => {
 </script>
 
 <style scoped>
-.video-resource { max-width:76rem; margin:auto; padding-bottom:6rem }
+.video-resource { max-width:76rem; margin:auto; padding-bottom:calc(6rem + var(--dock-h, 0px)) }
 .video-resource :deep(.page-head h1) { font-size:clamp(2.75rem,7vw,6.5rem); line-height:.97; overflow-wrap:anywhere }
 .crumb { display:flex; justify-content:space-between; align-items:center; gap:.65rem; flex-wrap:wrap; margin:-.4rem 0 1.2rem; font-size:.82rem }
 .resource-card { border:1px solid var(--hair); border-radius:var(--r); background:var(--surface); padding:clamp(1rem,3vw,2rem); margin:0 0 1rem }
