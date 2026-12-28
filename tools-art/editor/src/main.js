@@ -1,4 +1,6 @@
 import './app.css';
+import '../../tema/vulcanic.css';
+import { montarTema } from '../../tema/tema.js';
 
 const I18N = {
   pt: { tVideo: 'Vídeo', tConv: 'Converter', tAudio: 'Áudio', soon: 'O editor de vídeo (OpenCut) entra aqui assim que fechar o build. Até lá, use o converter e o editor de áudio, que já funcionam.' },
@@ -45,3 +47,5 @@ $('#lang').addEventListener('click', () => { lang = lang === 'pt' ? 'en' : 'pt';
 
 applyLang();
 open((location.hash || '').slice(1) || localStorage.getItem('vo-editor-tab') || 'converter');
+
+montarTema();

@@ -3,6 +3,8 @@
 import { FFmpeg } from '@ffmpeg/ffmpeg';
 import workerURL from './ffworker/worker.js?worker&url';
 import './app.css';
+import '../../tema/vulcanic.css';
+import { montarTema } from '../../tema/tema.js';
 
 (() => {
   'use strict';
@@ -338,4 +340,5 @@ import './app.css';
 
   syncFormatFields();
   setLang(lang);
+  if (!document.documentElement.classList.contains('embed')) montarTema();
 })();
