@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vulcão Editor · Observatório do Vulcão</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Vídeo, conversão e áudio num lugar só, tudo no navegador. Os arquivos não saem do seu aparelho.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="brand">
+      <p class="mono kick">Ferramentas</p>
+      <h1 class="display">Vulcão Editor</h1>
+    </div>
+    <button type="button" class="lang" id="lang" aria-label="Português ou inglês">EN</button>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Ferramentas do editor">
+    <button type="button" role="tab" data-tab="video" aria-selected="false" aria-controls="frame" data-i18n="tVideo">Vídeo</button>
+    <button type="button" role="tab" data-tab="converter" aria-selected="true" aria-controls="frame" data-i18n="tConv">Converter</button>
+    <button type="button" role="tab" data-tab="audio" aria-selected="false" aria-controls="frame" data-i18n="tAudio">Áudio</button>
+  </nav>
+  <p class="note" id="note" hidden></p>
+  <div class="stage">
+    <iframe id="frame" title="Ferramenta" src="about:blank" loading="lazy" allow="clipboard-write"></iframe>
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

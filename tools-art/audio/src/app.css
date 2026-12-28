@@ -10,6 +10,7 @@
   --sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { background: var(--bg); color: var(--ink); }
 body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.5; -webkit-text-size-adjust: 100%; }
 .wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 64px; }
@@ -81,3 +82,6 @@ h1 { margin: 0 0 8px; font-size: clamp(26px, 7vw, 40px); line-height: 1.05; font
 .op.ghost { color: var(--mut); }
 .op:disabled { opacity: .45; cursor: default; }
 .op.primary { background: var(--lava); border-color: var(--lava); color: #150a05; font-weight: 700; }
+
+html.embed .head, html.embed .foot { display: none; }
+html.embed .wrap { padding-top: 12px; }

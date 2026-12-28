@@ -64,6 +64,7 @@
     </section>
 
     <p class="ft-more">
+      <NuxtLink to="/ferramentas/editor" class="btn line">{{ L('Vulcão Editor · vídeo, conversão e áudio', 'Vulcão Editor · video, conversion and audio') }}</NuxtLink>
       <NuxtLink to="/ferramentas/reels" class="btn line">{{ L('Corta! · editor de reels', 'Corta! · reel editor') }}</NuxtLink>
       <a href="https://github.com/VulcanObservatory" target="_blank" rel="noopener noreferrer" class="btn line">{{ L('Todos os repositórios', 'All repositories') }}</a>
     </p>
