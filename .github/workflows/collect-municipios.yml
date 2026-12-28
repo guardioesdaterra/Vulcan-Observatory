@@ -1,6 +1,6 @@
 name: Collect municipality pages
 on:
-  schedule: [{ cron: '23 8 * * *' }]
+  schedule: [{ cron: '23 8 * * *' }, { cron: '23 12 * * *' }]
   workflow_dispatch:
 permissions: { contents: write, id-token: write }
 jobs:

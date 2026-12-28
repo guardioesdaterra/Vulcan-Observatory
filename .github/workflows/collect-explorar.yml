@@ -1,6 +1,6 @@
 name: Collect Explorar data
 on:
-  schedule: [{ cron: '41 6 * * *' }]
+  schedule: [{ cron: '41 6 * * *' }, { cron: '41 12 * * *' }]
   workflow_dispatch:
 permissions: { contents: write }
 jobs:
