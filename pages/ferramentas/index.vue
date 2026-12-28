@@ -6,7 +6,7 @@
       :lede="L('Os programas de código aberto que o Observatório usa e mantém em fork, com o que roda aqui mesmo e o que só aponta para o original.', 'The open-source programs the Observatory uses and keeps as forks, with what runs right here and what only points to the original.')"
     />
 
-    <p class="ft-intro">{{ L('Tudo abaixo é software livre, em fork público no GitHub, ligado ao projeto original para receber atualizações. O que dá para rodar sem servidor está hospedado neste site: abre, usa, fecha, e o arquivo nunca sai do seu aparelho. O resto continua no lugar de origem, pelo motivo escrito em cada cartão.', 'Everything below is free software, forked publicly on GitHub and linked to its original project so it keeps receiving updates. Whatever can run without a server is hosted on this site: open it, use it, close it, and your file never leaves your device. The rest stays where it came from, for the reason written on each card.') }}</p>
+    <p class="ft-intro">{{ L('Tudo é software livre, em fork público ligado ao original. O que roda sem servidor está hospedado aqui: abre, usa, fecha, e o arquivo não sai do seu aparelho. O resto continua na origem, pelo motivo escrito em cada cartão.', 'All of it is free software, forked publicly and linked upstream. Whatever runs without a server is hosted here: open it, use it, close it, and your file never leaves your device. The rest stays upstream, for the reason written on each card.') }}</p>
 
     <section class="ft-here" aria-labelledby="ft-here-t">
       <h2 id="ft-here-t" class="chap"><b>01</b> <i /> {{ L('Roda aqui', 'Runs here') }}</h2>
@@ -90,7 +90,10 @@ const estatico = (p?: string) => !!p && p.endsWith('/')
 
 <style scoped>
 .ft { padding-bottom: calc(var(--dock-h, 0px) + clamp(6rem, 14vw, 11rem)) }
-.ft :deep(.page-head) { padding-top: clamp(5rem, 11vw, 8.5rem) }
+.ft :deep(.page-head) { padding-top: clamp(4.5rem, 9vw, 7rem) }
+.ft :deep(.page-head h1) { font-size: clamp(2.8rem, 8vw, 7rem); margin-bottom: .9rem }
+.ft :deep(.page-head .lede) { max-width: 58ch }
+.ft :deep(.page-head .divider-pixel) { margin-top: 1.2rem; margin-bottom: 1.2rem }
 .ft-intro { max-width: 62ch; font-size: 1.0625rem; color: var(--mut); margin: 0 0 clamp(2rem, 5vw, 3.5rem) }
 .ft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(14px, 2vw, 24px) }
 .ft-grid-here { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)) }
