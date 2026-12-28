@@ -5,10 +5,10 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-28T14:04:10.273Z",
+ "generated_at": "2026-12-28T19:16:49.737Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "title": "Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Caldas é um município brasileiro do interior do estado de Minas Gerais, localizado na Região Geográfica Imediata de Poços de Caldas, no Sul de Minas. De acordo com o censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE) em 2022, sua população é de 14 217 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "qid": "-1",
    "url": "https://www.wikidata.org/wiki/-1",
    "population": null,
@@ -36,7 +36,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "title": "Pocinhos do Rio Verde - MG - panoramio.jpg",
@@ -223,7 +223,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833"
   },
   "inat": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "place_id": 21758,
    "place": "Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research",
@@ -355,7 +355,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "name": "Câmara Municipal de Caldas",
    "site": "https://camaracaldas.mg.gov.br/",
    "items": [
@@ -384,7 +384,7 @@
    "what": "notícias do site da Câmara (leitura da página de notícias, sem feed disponível)"
   },
   "culture": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "counts": {
     "agente_cultural": 4
    },
@@ -443,7 +443,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -530,7 +530,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "links": [
     {
      "status": "news: 33 projetos contemplados, termos assinados",
@@ -545,7 +545,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "areas": [],
    "rivers": [
     {
@@ -575,7 +575,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "title": "História",
@@ -627,7 +627,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "population": {
     "value": 14217,
     "year": 2022
@@ -649,7 +649,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "title": "Descubra Caldas: pontos de visita do município",
@@ -662,7 +662,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "intro_pt": "O artigo trata de um geossítio descrito com o nome Pedra Branca, e cita uma tese sobre a Pedra Branca em Caldas (MG).",
    "intro_en": "The paper covers a geosite named Pedra Branca and cites a thesis on Pedra Branca in Caldas (MG).",
    "facts": [
@@ -716,7 +716,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "see": [
     {
      "name": "Gruta",
@@ -780,11 +780,10 @@
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
-   "stale": true
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "name": "Cachoeira Antônio Monteiro",
@@ -842,7 +841,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "name": "Aldeia Ibiramã Kiriri",
@@ -929,7 +928,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "kind": "guia",
@@ -972,7 +971,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [],
    "extra": [
     {
@@ -1000,7 +999,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para Caldas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
@@ -1262,13 +1261,6 @@
      "collected": false
     },
     {
-     "title": "Balneário de Pocinhos do Rio Verde – SERVIÇOS, PREÇOS E HORÁRIOS",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOaXE4YUZZVXNnQ1UteE9MbXNYUWdiUnc2d1BBRDJfYnR2SjJHTmthMkZBSlp1S2VGQVV6NW9Hdmt1YlBnbnlpT1YteXItTTNpeWdXNjhXQkZiM1Fxa1JoeHl0ZDBFNWNHdTRoeDFlSGZQM2Z6Y2YtdkFqVncxZ1FabGR2MU0?oc=5",
-     "source": "Prefeitura de Caldas",
-     "date": "2026-02-11",
-     "collected": false
-    },
-    {
      "title": "Barragem em antiga mina de urânio em Minas é colocada em emergência",
      "url": "https://www.jb.com.br/brasil/meio-ambiente/2023/06/1044363-barragem-em-antiga-mina-de-uranio-em-minas-e-colocada-em-emergencia.html",
      "source": "Jornal do Brasil",
@@ -1338,9 +1330,7 @@
   },
   {
    "id": "osmplaces",
-   "ok": false,
-   "error": "osmplaces: overpass unavailable",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "falls",

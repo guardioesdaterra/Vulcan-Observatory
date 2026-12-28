@@ -5,10 +5,10 @@
  "ibge": 3550803,
  "lat": -21.7108,
  "lon": -46.8208,
- "generated_at": "2026-12-28T14:04:10.273Z",
+ "generated_at": "2026-12-28T19:16:49.737Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "title": "São Sebastião da Grama",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "São Sebastião da Grama é um município brasileiro do estado de São Paulo. Sua população estimada em 2026 era de 10.484 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "qid": "Q1648307",
    "url": "https://www.wikidata.org/wiki/Q1648307",
    "population": {
@@ -38,8 +38,25 @@
    "ibge": "3550803",
    "license": "CC0"
   },
+  "photos": {
+   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "items": [
+    {
+     "title": "ISS006-E-38286 - View of Brazil.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/ISS006-E-38286_-_View_of_Brazil.jpg/960px-ISS006-E-38286_-_View_of_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ISS006-E-38286_-_View_of_Brazil.jpg",
+     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
+     "license": "Public domain",
+     "license_url": null,
+     "date": "2003-03-14 13:55:08",
+     "description": "View of Brazil taken during ISS Expedition 6."
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7108,-46.8208"
+  },
   "inat": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "place_id": 25316,
    "place": "São Sebastião da Grama, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=25316&quality_grade=research",
@@ -171,7 +188,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "name": "Câmara Municipal de São Sebastião da Grama",
    "site": "https://www.camarassgrama.sp.gov.br/",
    "items": [],
@@ -179,7 +196,7 @@
    "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
   },
   "culture": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "counts": {
     "agente_cultural": 1
    },
@@ -202,7 +219,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -275,7 +292,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -285,7 +302,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "areas": [],
    "rivers": [],
    "springs": [],
@@ -295,11 +312,10 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298006",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
-   "stale": true
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "title": "História",
@@ -335,7 +351,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "population": {
     "value": 10441,
     "year": 2022
@@ -357,7 +373,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
@@ -388,7 +404,7 @@
    "stale": true
   },
   "falls": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "name": "Cachoeira do Fartura",
@@ -406,7 +422,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "name": "Centro Cultural",
@@ -453,7 +469,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "kind": "guia",
@@ -496,7 +512,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -505,7 +521,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para São Sebastião da Grama (SP): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
@@ -555,6 +571,13 @@
      "source": "agenciasp.sp.gov.br",
      "date": "2026-10-26",
      "collected": false
+    },
+    {
+     "title": "São Sebastião da Grama sedia o Festival do Vale da Grama com cafés especiais e gastronomia",
+     "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOZmZ5ZDBJQWhxMll0QXJKNUhBZFMxWk1CTVlzWndSdXZLUTJRNlV5ZjFrcFRFOC1DOVBNTGxxOGI2Sk83X3BiVjF1THZrOUU3VUZ5djJNVElKNEltNzBvS1Zab3M2MXFUMFA5NEZvb2FhWTE0STdqT1pEWnFBdVFtZmJUS2padlo0QmVReUE0TXZsT3NtNU5IamdrZjBQZ2kyTFl3U2NGZUFnRFpTLXpRVlZfNzZyTWtDdExWQ0xaalNDQVZieXhVbVE5R0VOd3NuRm83aE5uSmJvclh2aTdQWnRadU5TYmowR2ZqeTJXc2NkYlk1VzJMRDhQYzlFQl9aY1E?oc=5",
+     "source": "Portal da Cidade - Casa Branca / SP",
+     "date": "2026-10-15",
+     "collected": false
     }
    ]
   }
@@ -570,8 +593,7 @@
   },
   {
    "id": "photos",
-   "ok": true,
-   "skipped": true
+   "ok": true
   },
   {
    "id": "inat",
@@ -595,9 +617,7 @@
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "wikisections",

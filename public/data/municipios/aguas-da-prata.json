@@ -5,10 +5,10 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-28T14:04:10.273Z",
+ "generated_at": "2026-12-28T19:16:49.737Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "title": "Águas da Prata",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Águas da Prata é um município brasileiro do estado de São Paulo, localizado a 238 km da capital, na encosta do planalto do vulcão de Poços de Caldas. Suas atrações naturais atraem turistas de todo país. O município é formado pela sede e pelo distrito de São Roque da Fartura.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "qid": "Q1647805",
    "url": "https://www.wikidata.org/wiki/Q1647805",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "title": "ParqueestadualAguasdaPrataPessoabsurda 12.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9319,-46.7178"
   },
   "inat": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "place_id": 24751,
    "place": "Águas da Prata, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "name": "Câmara Municipal de Águas da Prata",
    "site": "https://www.cmaguasdaprata.sp.gov.br/",
    "items": [
@@ -397,7 +397,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "counts": {
     "espaco_cultural": 3,
     "ponto_turistico": 4,
@@ -555,7 +555,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -642,7 +642,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "links": [
     {
      "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)",
@@ -661,7 +661,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "areas": [
     {
      "name": "Reserva Estadual de Águas da Prata",
@@ -724,11 +724,10 @@
    "springs_total": 3,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298075",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
-   "stale": true
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "title": "Estância hidromineral",
@@ -842,7 +841,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "population": {
     "value": 7369,
     "year": 2022
@@ -861,11 +860,10 @@
    },
    "url": "https://sidra.ibge.gov.br/tabela/4714",
    "estimate_url": "https://sidra.ibge.gov.br/tabela/6579",
-   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)",
-   "stale": true
+   "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "title": "A cidade: história e estância hidromineral",
@@ -892,7 +890,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "spots": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "name": "Cristo Redentor (Complexo do Cristo)",
@@ -1066,7 +1064,7 @@
    "note": "Situação dos pontos turísticos segundo a Prefeitura e fontes citadas. Cada item mostra fonte e data. Ideias de uso aparecem separadas e marcadas como sugestões."
   },
   "geopark": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "intro_pt": "O artigo situa o fim do Vale do Quartel um pouco a nordeste de Águas da Prata.",
    "intro_en": "The paper places the end of the Vale do Quartel a little north-east of Águas da Prata.",
    "facts": [
@@ -1098,7 +1096,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-27T15:29:45.075Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "see": [
     {
      "name": "Cristo Redentor de Águas da Prata",
@@ -1274,11 +1272,10 @@
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
-   "stale": true
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "name": "Cachoeira Cascatinha",
@@ -1383,7 +1380,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "name": "Área de São francisco",
@@ -1486,6 +1483,16 @@
      "place_id": "ChIJ9VcbngLJyZQRjv_-DLcOq5A"
     },
     {
+     "name": "Mirante Pedacinho do Paraíso",
+     "category": "Ponto turístico",
+     "url": "https://www.google.com/maps/search/?api=1&query=Mirante+Pedacinho+do+Para%C3%ADso&query_place_id=ChIJ0zdmZwDJyZQRNVTO-UyN7dU",
+     "source": "Google Maps",
+     "collected_at": "2026-12-28",
+     "lat": -21.9408717,
+     "lon": -46.7133726,
+     "place_id": "ChIJ0zdmZwDJyZQRNVTO-UyN7dU"
+    },
+    {
      "name": "Morro dos Ventos",
      "category": "Ponto turístico",
      "url": "https://www.google.com/maps/search/?api=1&query=Morro+dos+Ventos&query_place_id=ChIJKSgQj0zPyZQRB4YXp8wGpM4",
@@ -1550,7 +1557,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "kind": "guia",
@@ -1593,7 +1600,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
@@ -1611,7 +1618,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-28T14:04:10.273Z",
+   "fetched_at": "2026-12-28T19:16:49.737Z",
    "items": [
     {
      "title": "Defesa Civil alerta para temporal em São João e Águas da Prata",
@@ -1693,7 +1700,7 @@
     {
      "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
      "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/contorno-viario-aguas-da-prata/",
-     "source": "Poços Já",
+     "source": "pocosja",
      "date": "2026-12-01",
      "collected": false
     },
@@ -1709,6 +1716,13 @@
      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNbFBLV25CME1adTZrbk9nQnNhQmNHY1JhMnJEUTFhMjU4VEFYRVg4cDNQOC02eUhtSEhPeWdIWk1qR2VXcWF3bm5pcHp3eERPaEVZMUpRa0lIUnRadG02WGhCQWxMSkVpbzJhM3FKYXhnR2JVSjJVUWlCS0dES21naDdVcWdRRDlVckdMRWpIQ3BqY3ctVEFFQlNtRm03MTRFRVFJOGtuRzV3Z0N5a0JYTjA2U2dPTkVGaEkzTzlpaHY4NFhnaGQ4VDZvS0NacE8yVW9RazRrX2xfRFE?oc=5",
      "source": "Portal da Cidade - Casa Branca / SP",
      "date": "2026-12-01",
+     "collected": false
+    },
+    {
+     "title": "Chuva interdita rodovias, forma cachoeira em Águas da Prata",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOUElwZGRuZU9nN0tOLVRiMlBfSWdURkpKb0ZEZTdfVHFFbkdDVmxFUmVxd3BydS0wQndzUVFFWHJFSjQxSTVMRTJ6WjhGckNIVy0wZVBWTjcweVlZdnBhUGoyVmFrOFlKdzJfX0NMZGExM0E4TFQ1LUM1Y0Q1T3JCS3ZjUGxZQzBNaWN0U0ZNcFdLVktpSkoxbkNCWW1DLWdfOUE5cHBZR0FqbVhjcE12THN6MnBNR3owNFFqaXVjbl9EZy1JQ2JfV0lRUExUNzdUR0MtZjdXQ0tRU3PSAeoBQVVfeXFMTnA2dVpMOEx0c092TnpyUi10ZHhDbkpXaVcyYWpDQWpONmhrUDBoNlZrSDlhTlljVkZKSHRBNXF2YTR5OGh2b001R0JkSjFhNE10c1BKbWQ3OEZyY09jc0VIMVU3Z2U4TXN3QWM1dGZnbDFSUDhfdVQ1VU1lRUFaeGRmSnNLS1BFa3ZlN3pSbC1pSlJuQkZ3NjZpRkZEa3U5dzlmLWg1eVpJWHBVcHJ4ZVk4bTZfUW5mMHhySUFPNmpoeXo5TFd6MkNHZGhQcExCTmJCYVpwQ29yYkFpTDNBM1RZMmsyZUlxTmNR?oc=5",
+     "source": "G1",
+     "date": "2026-11-30",
      "collected": false
     },
     {
@@ -1791,9 +1805,7 @@
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (all attempts failed)",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "wikisections",
@@ -1801,9 +1813,7 @@
   },
   {
    "id": "ibge",
-   "ok": false,
-   "error": "HTTP 520 https://apisidra.ibge.gov.br/values/t/4714/n6/3500402/v/all/p/last",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "heritage",
@@ -1819,9 +1829,7 @@
   },
   {
    "id": "osmplaces",
-   "ok": false,
-   "error": "osmplaces: overpass unavailable",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "falls",
