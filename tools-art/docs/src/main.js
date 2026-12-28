@@ -2,7 +2,6 @@ import './app.css';
 import '../../tema/vulcanic.css';
 import '../../tema/site-header.css';
 import { montarTema } from '../../tema/tema.js';
-import { montarHeader } from '../../tema/site-header.js';
 // carregados só quando a aba abre: o editor de DOCX pesa dezenas de MB
 let livroMod = null, wordMod = null;
 const carregarLivro = async () => (livroMod ||= await import('./livro.js'));
@@ -69,4 +68,3 @@ document.querySelector('#md').value = `# O livro\n\n## Primeiro capítulo\n\nEsc
 setTab((location.hash || '').slice(1) || localStorage.getItem('vo-docs-tab') || 'livro');
 setLang(lang);
 montarTema();
-montarHeader({ atual: '/biblioteca' });

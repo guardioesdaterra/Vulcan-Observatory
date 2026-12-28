@@ -11,10 +11,10 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const site = join(root, '.output/public');
 
 const APPS = [
-  {dir: 'tools-art/converter', out: 'ferramentas/converter', nome: 'Converter e cortar', core: '@ffmpeg/core'},
-  {dir: 'tools-art/audio', out: 'ferramentas/audio', nome: 'Editor de áudio'},
-  {dir: 'tools-art/editor', out: 'ferramentas/editor', nome: 'Vulcão Editor'},
-  {dir: 'tools-art/docs', out: 'ferramentas/docs', nome: 'Vulcão Docs'},
+  {dir: 'tools-art/converter', out: 'ferramentas/converter/app', nome: 'Converter e cortar', core: '@ffmpeg/core'},
+  {dir: 'tools-art/audio', out: 'ferramentas/audio/app', nome: 'Editor de áudio'},
+  {dir: 'tools-art/editor', out: 'ferramentas/editor/app', nome: 'Vulcão Editor'},
+  {dir: 'tools-art/docs', out: 'ferramentas/docs/app', nome: 'Vulcão Docs'},
 ];
 
 const run = (cwd, ...args) => new Promise((resolve, reject) => {
@@ -52,32 +52,7 @@ for (const app of (process.env.SKIP_APPS === '1' ? [] : APPS)) {
 }
 
 
-// Topo do site também nas ferramentas que já vêm prontas de outro build
-// (Excalidraw, miniPaint, Corta): copia o módulo e injeta uma linha no HTML.
-// Desligado por ora: nessas três o app ocupa a tela inteira e a barra flutuante
-// cobre a barra de ferramentas deles (visto no Excalidraw e no miniPaint).
-// O caminho certo é uma página do Nuxt com o SiteHeader de verdade e o app
-// embutido abaixo dela; enquanto isso, fica vazio.
+// Nada é injetado nas três pré-construídas (Excalidraw, miniPaint, Corta):
+// cada uma ganhou uma página do Nuxt com o SiteHeader de verdade e o app
+// embutido em /ferramentas/<nome>/app/. A lista fica vazia de propósito.
 const PREBUILT = [];
-async function injetarTopo() {
-  const tema = join(root, 'tools-art/tema');
-  const destino = join(site, 'ferramentas/_tema');
-  await mkdir(destino, {recursive: true});
-  await cp(join(tema, 'site-header.js'), join(destino, 'site-header.js'));
-  await cp(join(tema, 'site-header.css'), join(destino, 'site-header.css'));
-  const tag = '<link rel="stylesheet" href="/ferramentas/_tema/site-header.css">'
-    + '<script type="module">import { montarHeader } from "/ferramentas/_tema/site-header.js"; montarHeader({ atual: "/ferramentas" });</script>'
-    + '<style>html.has-site-header body { padding-top: 92px !important; }</style>';
-  for (const pasta of PREBUILT) {
-    const page = join(site, pasta, 'index.html');
-    try {
-      await access(page);
-    } catch { continue; }
-    let html = await readFile(page, 'utf8');
-    if (html.includes('_tema/site-header.js')) continue;
-    html = html.includes('</head>') ? html.replace('</head>', tag + '</head>') : tag + html;
-    await writeFile(page, html);
-    console.log('topo do site em /' + pasta + '/.');
-  }
-}
-await injetarTopo();

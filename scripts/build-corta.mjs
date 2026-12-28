@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 const source=fileURLToPath(new URL('../tools-art/corta/',import.meta.url));
 const site=fileURLToPath(new URL('../.output/public/',import.meta.url));
-const out=join(site, 'ferramentas/reels');
+const out=join(site, 'ferramentas/reels/app');
 function run(...args){
  return new Promise((resolve,reject)=>{
   const child=spawn(process.platform==='win32'?'npm.cmd':'npm',args,{cwd:source,stdio:'inherit',shell:process.platform==='win32'});
@@ -32,5 +32,5 @@ html=html.replace('</head>','<link rel="canonical" href="https://vulcao.org/ferr
 await writeFile(page,html);
 let headers='';
 try{headers=await readFile(join(site,'_headers'),'utf8');}catch(e){if(e.code!=='ENOENT')throw e;}
-if(!headers.includes('/ferramentas/reels/*'))await writeFile(join(site,'_headers'),`${headers.trimEnd()}\n/ferramentas/reels/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n  Referrer-Policy: no-referrer\n  Cross-Origin-Opener-Policy: same-origin\n/ferramentas/reels/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/ferramentas/reels/model/*\n  Cache-Control: public, max-age=86400\n`);
+if(!headers.includes('/ferramentas/reels/*'))await writeFile(join(site,'_headers'),`${headers.trimEnd()}\n/ferramentas/reels/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: SAMEORIGIN\n  Referrer-Policy: no-referrer\n  Cross-Origin-Opener-Policy: same-origin\n/ferramentas/reels/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/ferramentas/reels/model/*\n  Cache-Control: public, max-age=86400\n`);
 console.log('Estúdio Corta! incluído em /ferramentas/reels/.');

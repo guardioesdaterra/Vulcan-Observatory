@@ -8,7 +8,6 @@ import './app.css';
 import '../../tema/vulcanic.css';
 import { montarTema } from '../../tema/tema.js';
 import '../../tema/site-header.css';
-import { montarHeader } from '../../tema/site-header.js';
 
 (() => {
   'use strict';
@@ -450,5 +449,5 @@ import { montarHeader } from '../../tema/site-header.js';
   pintaPalco();
   sincronizaCta();
   setLang(lang);
-  if (!embed) { montarHeader({ atual: '/ferramentas' }); montarTema(); }
+  montarTema();
 })();
