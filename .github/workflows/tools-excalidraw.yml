@@ -73,6 +73,14 @@ jobs:
           s = open(p, encoding='utf-8').read()
           css = '<style>a.plus-banner,button.collab-button{display:none!important}.exc-region-item:has(a.plus-banner),.exc-region-item:has(button.collab-button){display:none!important}</style>'
           open(p, 'w', encoding='utf-8').write(s.replace('</head>', css + '</head>', 1))
+          js = ("<script>(function(){var pat=/^(Live collaboration|Sign up|Excalidraw\\+)/i;"
+                "function hide(){var els=document.querySelectorAll('.welcome-screen-menu-item,.dropdown-menu-item,[role=menuitem]');"
+                "for(var i=0;i<els.length;i++){var el=els[i];if(pat.test((el.textContent||'').trim())){el.style.display='none';}}}"
+                "document.addEventListener('DOMContentLoaded',hide);"
+                "new MutationObserver(hide).observe(document.documentElement,{childList:true,subtree:true});"
+                "hide();})();</script>")
+          s2 = open(p, encoding='utf-8').read()
+          open(p, 'w', encoding='utf-8').write(s2.replace('</body>', js + '</body>', 1))
           PY
 
       - uses: actions/upload-artifact@v4
