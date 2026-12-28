@@ -5,10 +5,10 @@
  "ibge": 3151800,
  "lat": -21.7878,
  "lon": -46.5619,
- "generated_at": "2026-12-28T19:16:49.737Z",
+ "generated_at": "2026-12-28T21:14:13.402Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "title": "Poços de Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Poços de Caldas é um município brasileiro do estado de Minas Gerais, na Região Sudeste do país. Está localizado na Região Imediata de Poços de Caldas e na Região Geográfica Intermediária de Pouso Alegre. Segundo a estimativa do IBGE para 2024, possui 171 533 habitantes, sendo o 15º município mais populoso do estado e o mais populoso do Sul de Minas.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "qid": "Q817216",
    "url": "https://www.wikidata.org/wiki/Q817216",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "title": "POÇOS DE CALDAS,M.G. DO ALTO DO BONDINHO - panoramio.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7878,-46.5619"
   },
   "inat": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "place_id": 22254,
    "place": "Poços de Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=22254&quality_grade=research",
@@ -358,10 +358,16 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "name": "Câmara Municipal de Poços de Caldas",
    "site": "https://www.pocosdecaldas.mg.leg.br/",
    "items": [
+    {
+     "title": "Sessão Comemorativa em homenagem aos profissionais do SUAS - 2023",
+     "text": "A Câmara Municipal realizou uma homenagem aos profissionais do SUAS - Sistema Único de Assistência Social, em nosso Município. A solenidade aconteceu no dia 15 de agosto de 2023, às 19:30, no Plenário da Casa.",
+     "date": "2026-12-28",
+     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/fotos/sessao-comemorativa-em-homenagem-aos-profissionais-do-suas-2023"
+    },
     {
      "title": "Requerimento questiona Prefeitura sobre cenário da Covid-19 no município",
      "text": "Saúde",
@@ -444,18 +450,13 @@
      "text": "Leis já aprovadas",
      "date": "2026-12-18",
      "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/mafra-cobra-mapeamento-de-imoveis-abandonados-ou-ociosos-no-municipio"
-    },
-    {
-     "title": "12. Biritiba-Mirim-SP: o projeto que proibia morrer",
-     "date": "2026-12-18",
-     "url": "https://www.pocosdecaldas.mg.leg.br/institucional/biblioteca-do-poder-legislativo-de-pocos-de-caldas/dose-legal/1a-temporada/12-biritiba-mirim-sp-o-projeto-que-proibia-morrer"
     }
    ],
    "method": "rss",
    "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "counts": {
     "agente_cultural": 60,
     "outro": 1,
@@ -1789,7 +1790,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -1876,7 +1877,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "links": [
     {
      "status": "official: resultado preliminar da habilitação (edital de oportunidades)",
@@ -1895,7 +1896,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "areas": [
     {
      "name": "Parque Grande",
@@ -1942,7 +1943,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "title": "História",
@@ -2048,7 +2049,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "population": {
     "value": 163742,
     "year": 2022
@@ -2070,7 +2071,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "title": "Tombamentos: bens tombados no município",
@@ -2090,7 +2091,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "intro_pt": "O município fica sobre o Maciço Alcalino de Poços de Caldas. O artigo não atribui cada geossítio a um município; os abaixo estão no maciço.",
    "intro_en": "The municipality sits on the Poços de Caldas Alkaline Massif. The paper does not assign each geosite to a municipality; those below are in the massif.",
    "facts": [
@@ -2233,7 +2234,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "see": [
     {
      "name": "Balneário Doutor Mário Mourão",
@@ -2809,7 +2810,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "name": "Cachoeira",
@@ -2952,7 +2953,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "name": "Arte Ziriguidum",
@@ -3189,7 +3190,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "kind": "guia",
@@ -3232,7 +3233,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "name": "PARQUE NATURAL MUNICIPAL DA SERRA DE SÃO DOMINGOS",
@@ -3250,7 +3251,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "title": "Mais Caminhos vista Recanto Japonês em Poços de Caldas",

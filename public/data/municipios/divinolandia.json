@@ -5,10 +5,10 @@
  "ibge": 3513900,
  "lat": -21.6614,
  "lon": -46.7392,
- "generated_at": "2026-12-28T19:16:49.737Z",
+ "generated_at": "2026-12-28T21:14:13.402Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "title": "Divinolândia",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Divinolândia é um município brasileiro do estado de São Paulo. Sua população estimada em 2024 era de 11.314 habitantes. O município é formado pela sede, pelo distrito de Campestrinho e pelo povoado de Ribeirão do Santo Antônio.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "qid": "Q588987",
    "url": "https://www.wikidata.org/wiki/Q588987",
    "population": {
@@ -38,8 +38,25 @@
    "ibge": "3513900",
    "license": "CC0"
   },
+  "photos": {
+   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "items": [
+    {
+     "title": "Divinolândia-SP - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Divinol%C3%A2ndia-SP_-_panoramio.jpg/960px-Divinol%C3%A2ndia-SP_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Divinol%C3%A2ndia-SP_-_panoramio.jpg",
+     "author": "Luiz Xavier Estradei…",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 4 February 2014",
+     "description": "Divinolândia-SP"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.6614,-46.7392"
+  },
   "inat": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "place_id": 24902,
    "place": "Divinolândia, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24902&quality_grade=research",
@@ -171,7 +188,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "name": "Câmara Municipal de Divinolândia",
    "site": "https://camaradivinolandia.sp.gov.br/",
    "items": [],
@@ -179,7 +196,7 @@
    "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
   },
   "culture": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -187,7 +204,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -260,7 +277,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -270,7 +287,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "areas": [],
    "rivers": [
     {
@@ -288,7 +305,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "title": "História",
@@ -362,7 +379,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "population": {
     "value": 11158,
     "year": 2022
@@ -384,12 +401,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "see": [],
    "stay": [],
    "source": "OpenStreetMap",
@@ -398,7 +415,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "name": "Cachoeira do Campo Redondo",
@@ -426,7 +443,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "name": "Bosque",
@@ -513,7 +530,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "kind": "guia",
@@ -556,7 +573,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -565,7 +582,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-28T19:16:49.737Z",
+   "fetched_at": "2026-12-28T21:14:13.402Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para Divinolândia (SP): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
@@ -630,8 +647,7 @@
   },
   {
    "id": "photos",
-   "ok": true,
-   "skipped": true
+   "ok": true
   },
   {
    "id": "inat",
