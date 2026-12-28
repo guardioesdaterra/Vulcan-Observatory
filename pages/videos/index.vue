@@ -54,6 +54,35 @@
           </div>
         </aside>
       </div>
+      <section class="browse" aria-labelledby="browse-h">
+        <header class="browse-head">
+          <h2 id="browse-h" class="display">{{ l('Explorar o acervo', 'Browse the archive') }}</h2>
+          <p class="micro">{{ l('Coleções e categorias', 'Collections and categories') }}</p>
+        </header>
+        <ul class="browse-cols">
+          <li v-for="item in collectionCards" :key="item.id">
+            <button type="button" class="browse-col" :class="{ on: item.id === selEvent }" :aria-pressed="item.id === selEvent" @click="chooseCollection(item.id)">
+              <span class="micro">{{ item.dateLabel || l('Acervo', 'Archive') }}</span>
+              <strong>{{ item.label }}</strong>
+              <span class="browse-n">{{ formatN(item.count) }} {{ l('cortes', 'clips') }}</span>
+            </button>
+          </li>
+        </ul>
+        <div v-if="isChamber" class="browse-cats" role="group" :aria-label="l('Categorias da coleção', 'Collection categories')">
+          <button type="button" :class="{ on: browseCat === '' }" :aria-pressed="browseCat === ''" @click="browseCat = ''">{{ l('Todas', 'All') }} <span>{{ formatN(chamberClips.length) }}</span></button>
+          <button v-for="c in chamberCategories" :key="c.name" type="button" :class="{ on: browseCat === c.name }" :aria-pressed="browseCat === c.name" @click="browseCat = c.name">{{ c.name }} <span>{{ formatN(c.count) }}</span></button>
+        </div>
+        <ul v-if="browseClips.length" class="browse-list">
+          <li v-for="clip in browseClips" :key="clip.id">
+            <button type="button" :class="{ on: clip.id === picked?.id }" :aria-current="clip.id === picked?.id ? 'true' : undefined" @click="selectClip(clip.id)">
+              <span class="browse-list-t">{{ clip.title }}</span>
+              <span class="browse-list-p">{{ clip.person }}<template v-if="clip.entity"> · {{ clip.entity }}</template></span>
+              <span v-if="clip.category" class="micro browse-list-c">{{ clip.category }}</span>
+            </button>
+          </li>
+        </ul>
+        <p v-else class="browse-note">{{ l('Nenhum corte nesta categoria.', 'No clips in this category.') }}</p>
+      </section>
     </div>
     <ReelsFeed v-if="reelsOpen && feedReels.length" :key="feedStartId" :reels="feedReels" :start-id="feedStartId" :event-label="current.label" :event-date="fmtDate(current.date) || current.date" :api="isAlmg ? almgReelsApi : reelsApi" @close="closeFeed" />
   </main>
@@ -63,7 +92,7 @@
 import { chamberDownloadUrl, chamberSaveSource } from '~/utils/reelDownload.mjs'
 import { almgGalleryReadyIds } from '~/utils/almgGalleryReady.mjs'
 import { ALMG_ID, almgCutLabel } from '~/utils/almgPublication.mjs'
-import { galleryClips } from '~/utils/sessionGallery'
+import { galleryClips, categories, type Category } from '~/utils/sessionGallery'
 import { PRATA_DOCUMENTARY } from '~/content/prata-documentary'
 // The grid reads the public reels manifest served by the Worker (written as the
 // editors finalize each cut). No local manifest: new videos appear on their own.
@@ -259,7 +288,7 @@ watch([() => route.value.query.reel, events], ([id]) => {
   feedStartId.value = id
   reelsOpen.value = true
 }, { immediate: true })
-watch(selEvent, () => { activeId.value = ''; reelsOpen.value = false }, { flush: 'sync' })
+watch(selEvent, () => { activeId.value = ''; reelsOpen.value = false; browseCat.value = '' }, { flush: 'sync' })
 
 // Real frames extracted from each published reel, served as static assets
 // alongside the site. Reels published after the last frame batch simply fall
@@ -307,7 +336,18 @@ const sourceStill = computed(() => img(isPrata.value ? 'sc-01' : 'agua-nao-de-mi
 const sourceUrl = computed(() => isPrata.value ? prataDoc.source : isAlmg.value ? 'https://www.youtube.com/watch?v=Ae3-z0W7oKM' : '')
 const chamberClips = computed(() => galleryClips(data.value))
 const chamberSafe = computed(() => new Set(chamberClips.value.map(v => v.id)))
-const sequence = computed(() => isPrata.value || isAlmg.value ? [] : current.value.reels.filter(v => v.ok && (!isChamber.value || chamberSafe.value.has(v.id))))
+const chamberCat = computed(() => new Map(chamberClips.value.map(c => [c.id, c.category] as const)))
+const browseCat = ref<Category | ''>('')
+const chamberCategories = computed(() => categories.map(name => ({ name, count: chamberClips.value.filter(c => c.category === name).length })).filter(x => x.count > 0))
+const collectionCards = computed(() => collections.value.map(c => {
+  const ev = events.value.find(e => e.id === c.id)
+  const count = c.id === CHAMBER_ID ? chamberClips.value.length : ev ? ev.reels.filter(r => r.ok).length : 0
+  return { id: c.id, label: c.label, dateLabel: ev?.date ? fmtDate(ev.date) : '', count }
+}))
+const browseClips = computed(() => isChamber.value
+  ? chamberClips.value.filter(c => !browseCat.value || c.category === browseCat.value).map(c => ({ id: c.id, title: c.title, person: c.person, entity: c.entity, category: c.category as string }))
+  : current.value.reels.filter(r => r.ok).map(r => ({ id: r.id, title: r.title || r.speaker, person: r.speaker, entity: '', category: '' })))
+const sequence = computed(() => isPrata.value || isAlmg.value ? [] : current.value.reels.filter(v => v.ok && (!isChamber.value || (chamberSafe.value.has(v.id) && (!browseCat.value || chamberCat.value.get(v.id) === browseCat.value)))))
 const picked = computed(() => sequence.value.find(v => v.id === activeId.value) || sequence.value[0] || null)
 const position = computed(() => picked.value ? sequence.value.indexOf(picked.value) : -1)
 const upcoming = computed(() => sequence.value[position.value + 1])
@@ -356,5 +396,27 @@ main.watch-page{--watch-ink:#fff2e9;--watch-muted:#cbb8ac;--watch-hot:#ff8058;--
 @media(min-width:820px){main.watch-page{padding-top:100px}.watch-mast{margin-bottom:15px}.watch-layout{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}.screen{--stage-h:clamp(308px,69svh,690px)}}
 @media(max-width:480px){.screen{--stage-h:clamp(244px,42svh,390px)}.mast-label{display:none}.watch-mast .collection .micro{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}.watch-title{font-size:clamp(1.5rem,7.5vw,2.15rem)}.watch-side{gap:10px}.watch-byline{margin-top:.28em}.watch-nav{padding-block:6px}}
 @media(max-height:500px){.screen{--stage-h:clamp(188px,59svh,315px)}}
+.browse{margin:clamp(20px,3.4vw,44px) 0 0;padding-top:clamp(14px,2vw,24px);border-top:1px solid var(--watch-line);display:grid;gap:clamp(10px,1.6vw,16px);min-width:0}
+.browse-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-width:0}
+.browse-head h2{margin:0;font-size:clamp(1.15rem,2.4vw,1.7rem);line-height:1}
+.browse-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:0;padding:0;list-style:none}
+.browse-col{display:grid;gap:3px;width:100%;min-height:74px;padding:11px 13px;border:1px solid var(--watch-line);border-radius:12px;background:#130d0a;color:var(--watch-ink);text-align:left;cursor:pointer;font:inherit}
+.browse-col:hover{border-color:#7d4c38}
+.browse-col.on{border-color:var(--watch-hot);background:#1d1109}
+.browse-col strong{font-size:.86rem;line-height:1.18;overflow-wrap:anywhere}
+.browse-n{font:600 .62rem/1 var(--sans);color:var(--watch-muted);letter-spacing:.04em}
+.browse-cats{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.browse-cats button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:.3em .7em;border:1px solid var(--watch-line);border-radius:999px;background:#130d0a;color:var(--watch-ink);font:620 .66rem/1.15 var(--sans);cursor:pointer}
+.browse-cats button span{color:var(--watch-muted);font-variant-numeric:tabular-nums}
+.browse-cats button.on{border-color:var(--watch-hot);background:#1d1109}
+.browse-list{display:grid;gap:5px;margin:0;padding:0;list-style:none;max-height:min(52svh,430px);overflow:auto;overscroll-behavior:contain}
+.browse-list button{display:grid;gap:2px;width:100%;padding:9px 11px;border:1px solid #2a1a14;border-radius:10px;background:#0d0806;color:var(--watch-ink);text-align:left;cursor:pointer;font:inherit}
+.browse-list button:hover{border-color:#7d4c38}
+.browse-list button.on{border-color:var(--watch-hot);background:#1a0f09}
+.browse-list-t{font-size:.78rem;line-height:1.2;font-weight:600;overflow-wrap:anywhere}
+.browse-list-p{font-size:.66rem;line-height:1.3;color:var(--watch-muted);overflow-wrap:anywhere}
+.browse-list-c{font-size:.52rem}
+.browse-note{margin:0;font-size:.72rem;color:var(--watch-muted)}
+@media(max-width:480px){.browse-cols{grid-template-columns:minmax(0,1fr)}.browse-col{min-height:64px}.browse-list{max-height:none}}
 @media(max-height:500px) and (min-width:560px) and (max-width:819px){main.watch-page{padding-top:72px}.watch-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}.watch-title{font-size:clamp(1.32rem,4.3vw,2.25rem)}.watch-side{justify-content:start}.screen{--stage-h:clamp(175px,56svh,295px)}.mast-label{display:none}}
 </style>
