@@ -1,6 +1,8 @@
 name: Collect data (daily)
 on:
-  schedule: [{ cron: '17 7 * * *' }]
+  # 07:17 UTC é a coleta principal; 11:17 UTC é a rede de segurança, para o dia em que
+  # o agendador do GitHub perder a primeira (aconteceu em 28/12: nenhum run no dia).
+  schedule: [{ cron: '17 7 * * *' }, { cron: '17 11 * * *' }]
   workflow_dispatch:
 permissions: { contents: write }
 jobs:
