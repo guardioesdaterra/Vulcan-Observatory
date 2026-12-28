@@ -43,7 +43,7 @@ const cover = usePostCover()
 const video = usePostVideo()
 const hasCover = (p: { cover?: string | null; video?: string | null }) => Boolean(cover(p.cover) || video(p.video))
 const fmtDate = (d?: string | null) => (d ? new Date(d).toLocaleDateString(en.value ? 'en-GB' : 'pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) : '')
-useHead(() => ({ title: `${t('Posts')} · Vulcan Observatory` }))
+useHead(() => ({ title: `${t('Posts')} · Vulcao Observatory` }))
 </script>
 
 <style scoped>

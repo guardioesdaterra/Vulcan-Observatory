@@ -37,7 +37,7 @@ export async function unsubscribePublic({ req, env, path, m, url, err, sbJson, s
   if (!sbReady(env)) return err(503, 'not_configured');
   const rows = await sbJson(env, `vulcan_user_prefs?select=email&unsub_token=eq.${t}&limit=1`);
   if (!rows?.length) return err(404, 'not_found');
-  if (m === 'GET') return page('Cancelar o boletim por e-mail', `<p>Você deixa de receber o boletim semanal e mensal do Vulcan Observatory por e-mail.</p><form method="post"><button type="submit" style="font:inherit;padding:.6rem 1.2rem">Cancelar o envio</button></form>`);
+  if (m === 'GET') return page('Cancelar o boletim por e-mail', `<p>Você deixa de receber o boletim semanal e mensal do Observatório do Vulcão por e-mail.</p><form method="post"><button type="submit" style="font:inherit;padding:.6rem 1.2rem">Cancelar o envio</button></form>`);
   await sbJson(env, `vulcan_user_prefs?unsub_token=eq.${t}`, { method: 'PATCH', headers: { prefer: 'return=minimal' }, body: JSON.stringify({ weekly: false, monthly: false, email_consent: false, updated_at: new Date().toISOString() }) });
   return page('Pronto', '<p>O boletim por e-mail foi cancelado. Você pode ligar de novo na página Conta do site.</p>');
 }

@@ -134,7 +134,7 @@ import { EXPOSICAO } from '~/content/exposicao'
 
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: L('Superfície exposta · Vulcan Observatory', 'Exposed surface · Vulcan Observatory') }))
+useHead(() => ({ title: L('Superfície exposta · Vulcao Observatory', 'Exposed surface · Vulcao Observatory') }))
 
 const reg = EXPOSICAO.regiao
 const br = EXPOSICAO.brasil

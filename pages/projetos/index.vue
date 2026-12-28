@@ -44,7 +44,7 @@ const cities = computed(() => [...new Set(all.value.map((p) => p.city).filter(Bo
 const slides = computed(() => all.value.slice(0, 10).map((p) => ({ id: p.id, title: p.title, area: (p.areas || [])[0], city: p.city || undefined, to: { path: '/projeto', query: { slug: p.slug } } })))
 const shown = computed(() => all.value.filter((p) => (!area.value || (p.areas || []).includes(area.value)) && (!city.value || p.city === city.value) && (!owner.value || p.owner_type === owner.value)))
 onMounted(async () => { try { all.value = (await $fetch<{ projects: P[] }>(`${api}/api/projects`)).projects || []; state.value = 'ok' } catch { state.value = 'error' } })
-useHead(() => ({ title: `${t('Projetos')} · Vulcan Observatory`, meta: [{ name: 'description', content: t('Projetos de pessoas e lugares do planalto, com ficha, cronograma e fontes.') }] }))
+useHead(() => ({ title: `${t('Projetos')} · Vulcao Observatory`, meta: [{ name: 'description', content: t('Projetos de pessoas e lugares do planalto, com ficha, cronograma e fontes.') }] }))
 </script>
 
 <style scoped>

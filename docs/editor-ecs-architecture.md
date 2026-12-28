@@ -1,4 +1,4 @@
-# Arquitetura do editor ECS-style (Vulcan Observatory)
+# Arquitetura do editor ECS-style (Vulcao Observatory)
 
 Pedido do editor em 07/12/2026 00:40. Sistema de personalização tipo Squarespace:
 usuários editam os próprios perfis, donos/editores editam suas entidades, e o admin

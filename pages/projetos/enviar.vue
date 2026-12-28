@@ -185,7 +185,7 @@ async function submit() {
 }
 onMounted(setupVerification)
 onBeforeUnmount(() => { alive = false; request.abort(); removeWidget() })
-useHead(() => ({ title: `${txt('Enviar um projeto', 'Submit a project')} · Vulcan Observatory` }))
+useHead(() => ({ title: `${txt('Enviar um projeto', 'Submit a project')} · Vulcao Observatory` }))
 </script>
 
 <style scoped>

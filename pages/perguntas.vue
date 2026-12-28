@@ -43,7 +43,7 @@ type Rec = { recipient: string; answer_status: 'sem_resposta' | 'parcial' | 'res
 type Q = { slug: string; asked_on: string; channel: string; question_pt: string; question_en: string | null; source_url: string; source_label: string | null; recipients: Rec[] }
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: L('Perguntas sem resposta · Vulcan Observatory', 'Unanswered questions · Vulcan Observatory') }))
+useHead(() => ({ title: L('Perguntas sem resposta · Vulcao Observatory', 'Unanswered questions · Vulcao Observatory') }))
 const FILTERS = [{ k: 'all', pt: 'Todas', en: 'All' }, { k: 'sem_resposta', pt: 'Sem resposta', en: 'Unanswered' }, { k: 'parcial', pt: 'Parcial', en: 'Partial' }, { k: 'respondida', pt: 'Respondidas', en: 'Answered' }]
 const ST: Record<string, [string, string]> = { sem_resposta: ['Sem resposta', 'Unanswered'], parcial: ['Resposta parcial', 'Partial answer'], respondida: ['Respondida', 'Answered'] }
 const CH: Record<string, [string, string]> = { audiencia: ['Audiência', 'Hearing'], requerimento: ['Requerimento', 'Formal request'], lai: ['Acesso à informação', 'Access to information'], oficio: ['Ofício', 'Letter'], outro: ['Pergunta', 'Question'] }

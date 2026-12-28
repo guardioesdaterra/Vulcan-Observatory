@@ -1,6 +1,6 @@
 <template>
   <main>
-    <PageHead :kicker="t('O projeto')" :title="t('Sobre')" :lede="t('O Vulcan Observatory reúne informação pública do Planalto Alcalino: Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiúra de Minas, Bandeira do Sul, Divinolândia, Santo Antônio do Jardim, Botelhos, São Sebastião da Grama e Vargem Grande do Sul.')" />
+    <PageHead :kicker="t('O projeto')" :title="t('Sobre')" :lede="t('O Observatório do Vulcão reúne informação pública do Planalto Alcalino: Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiúra de Minas, Bandeira do Sul, Divinolândia, Santo Antônio do Jardim, Botelhos, São Sebastião da Grama e Vargem Grande do Sul.')" />
     <div class="sb-loop" aria-hidden="true"><VoTextLoop text="Terra viva ✦ Água rara" shape="wave" :speed="60" :font-size="40" :ribbon="false" :uppercase="false" :scroll-boost="0" /></div>
     <div class="fs-row fs-pg fs-r"><FaunaSil id="sagui" /></div>
     <ul class="rules">
@@ -20,7 +20,7 @@
 const { t } = useLocale()
 const base = useRuntimeConfig().app.baseURL
 const img = useImg()
-useHead({ title: 'Sobre · Vulcan Observatory' })
+useHead({ title: 'Sobre · Vulcao Observatory' })
 </script>
 
 <style scoped>

@@ -23,8 +23,8 @@ export function build(user, kind, data, env = {}, now = new Date()) {
   const label = kind === 'weekly' ? 'semanal' : 'mensal';
   const unsub = `${API}/api/me/unsubscribe?t=${user.unsub_token || 'TOKEN'}`;
   const li = (it, src) => `<li><a href="${esc(it.url)}">${esc(it.title)}</a><br><small>${esc(src || it.source)} · ${fmt(it.date)}</small></li>`;
-  let html = `<div style="font-family:system-ui,sans-serif;max-width:36rem;margin:auto;line-height:1.5"><h1 style="font-size:1.3rem">Boletim ${label} · Vulcan Observatory</h1>`;
-  let text = `Boletim ${label} · Vulcan Observatory\n`;
+  let html = `<div style="font-family:system-ui,sans-serif;max-width:36rem;margin:auto;line-height:1.5"><h1 style="font-size:1.3rem">Boletim ${label} · Vulcao Observatory</h1>`;
+  let text = `Boletim ${label} · Vulcao Observatory\n`;
   for (const s of secs) {
     html += `<h2 style="font-size:1.1rem;border-top:1px solid #ccc;padding-top:.8rem">${esc(s.name)}</h2>`; text += `\n== ${s.name} ==\n`;
     if (s.dams.length) { html += `<h3 style="font-size:.95rem">Barragens (ANM, dados até ${fmt(dam.data_until)})</h3><ul>${s.dams.map((d) => `<li>${esc(d.name)}: ${esc(d.level)} · <a href="${esc(dam.source.url)}">${esc(dam.source.name)}</a></li>`).join('')}</ul>`; text += s.dams.map((d) => `Barragem ${d.name}: ${d.level} (${dam.source.name}, dados até ${fmt(dam.data_until)})\n`).join(''); }
@@ -32,7 +32,7 @@ export function build(user, kind, data, env = {}, now = new Date()) {
     if (s.camara.length) { html += `<h3 style="font-size:.95rem">Câmara Municipal</h3><ul>${s.camara.map((n) => li(n, 'Câmara')).join('')}</ul>`; text += s.camara.map((n) => `- ${n.title} (Câmara, ${fmt(n.date)}) ${n.url}\n`).join(''); }
     if (!s.news.length && !s.camara.length && !s.dams.length) { html += `<p>Nada novo nos últimos ${days} dias.</p>`; text += `Nada novo nos últimos ${days} dias.\n`; }
   }
-  html += `<p style="border-top:1px solid #ccc;padding-top:.8rem"><a href="${SITE}boletim/">Ver o boletim completo no site</a><br><small>Você recebe este e-mail porque ligou o boletim por e-mail na sua conta do Vulcan Observatory. <a href="${unsub}">Cancelar o envio</a>.</small></p></div>`;
+  html += `<p style="border-top:1px solid #ccc;padding-top:.8rem"><a href="${SITE}boletim/">Ver o boletim completo no site</a><br><small>Você recebe este e-mail porque ligou o boletim por e-mail na sua conta do Observatório do Vulcão. <a href="${unsub}">Cancelar o envio</a>.</small></p></div>`;
   text += `\nBoletim completo: ${SITE}boletim/\nCancelar o envio: ${unsub}\n`;
   return { subject: `Boletim ${label} · ${secs.map((s) => s.name).slice(0, 3).join(', ')}`, html, text, unsub, total };
 }

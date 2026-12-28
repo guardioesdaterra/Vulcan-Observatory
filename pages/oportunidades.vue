@@ -56,7 +56,7 @@ const shown = computed(() => {
 const visible = computed(() => shown.value.slice(0, limit.value))
 watch([kind, area, city, when], () => { limit.value = 24 })
 onMounted(async () => { try { all.value = ((await $fetch<{ opportunities: O[] }>(`${api}/api/opportunities`)).opportunities || []).filter((o) => o.verified); state.value = 'ok' } catch { state.value = 'error' } })
-useHead(() => ({ title: `${t('Oportunidades')} · Vulcan Observatory`, meta: [{ name: 'description', content: t('Editais, vagas, oficinas e parcerias do planalto, com link oficial e prazo.') }] }))
+useHead(() => ({ title: `${t('Oportunidades')} · Vulcao Observatory`, meta: [{ name: 'description', content: t('Editais, vagas, oficinas e parcerias do planalto, com link oficial e prazo.') }] }))
 </script>
 
 <style scoped>

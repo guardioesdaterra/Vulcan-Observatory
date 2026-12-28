@@ -77,7 +77,7 @@ const ALL = computed(() => {
   QB_POINTS.forEach((p) => add(p.src)); QB_CITIES.forEach((c) => c.facts.forEach((f) => add(f.src))); QB_COMMITTEES.forEach((k) => k.facts.forEach((f) => add(f.src))); QB_CHAIN.forEach((f) => add(f.src))
   return [...seen.values()]
 })
-useHead(() => ({ title: L('Quem bebe daqui · Vulcan Observatory', 'Who drinks from here · Vulcan Observatory') }))
+useHead(() => ({ title: L('Quem bebe daqui · Vulcao Observatory', 'Who drinks from here · Vulcao Observatory') }))
 const NAV = computed(() => [
   { label: L('Água e quem usa', 'Water and who uses it'), children: [{ value: 'mapa', label: L('Mapa', 'Map') }, { value: 'municipios', label: L('Um quadro por município', 'One sheet per municipality') }, { value: 'comites', label: L('Comitês de bacia', 'Basin committees') }, { value: 'rio-abaixo', label: L('Rio abaixo', 'Downstream') }, { value: 'fontes', label: L('Fontes', 'Sources') }] },
 ])

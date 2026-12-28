@@ -2,7 +2,7 @@
   <main class="watch-page">
     <div class="watch-shell">
       <header class="watch-mast">
-        <div class="watch-brand"><span class="mark" aria-hidden="true" /><h1 class="display">{{ l('Vídeos', 'Videos') }}</h1><span class="micro mast-label">{{ l('Observatório do Vulcão', 'Vulcan Observatory') }}</span></div>
+        <div class="watch-brand"><span class="mark" aria-hidden="true" /><h1 class="display">{{ l('Vídeos', 'Videos') }}</h1><span class="micro mast-label">{{ l('Observatório do Vulcão', 'Vulcao Observatory') }}</span></div>
         <label class="collection"><span class="micro">{{ l('Coleção', 'Collection') }}</span><select :value="selEvent" @change="chooseCollection(($event.target as HTMLSelectElement).value)"><option v-for="item in collections" :key="item.id" :value="item.id">{{ item.label }}</option></select></label>
       </header>
       <div class="watch-layout">

@@ -68,7 +68,7 @@ type Issue = { id: string; kind: 'weekly' | 'monthly'; number: number; label: st
 const { t, locale } = useLocale()
 const L = (pt: string, en: string) => locale.value === 'en' ? en : pt
 type LoadState = 'loading' | 'ok' | 'error'
-useHead({ title: 'Jornal do Vulcão · Vulcan Observatory' })
+useHead({ title: 'Jornal do Vulcão · Vulcao Observatory' })
 const base = useRuntimeConfig().app.baseURL
 const FILTERS = [{ k: 'all', l: 'Todas' }, { k: 'weekly', l: 'Semanais' }, { k: 'monthly', l: 'Mensais' }]
 const kind = ref('all')

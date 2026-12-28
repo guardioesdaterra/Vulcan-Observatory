@@ -47,6 +47,6 @@ export const HERO_CIRCLE_MOBILE = 16
 export const HERO_LOOP_IMGS = ['rara-e-a-nossa', 'cheer-circle', 'ceremony-joy', 'field-sampling', 'smoke-ceremony', 'crew-group', 'tree-climb', 'ceremony-lake']
 
 // Second section: big highlights slider and a draggable strip with more. Numbers come from the mirrored EG-Maps and Canais data (checked 2026-12-05).
-// The map the platform integrates: the EG-Maps Vulcan Observatory page (embeddable, no X-Frame-Options header).
+// The map the platform integrates: the EG-Maps Vulcao Observatory page (embeddable, no X-Frame-Options header).
 export const EG_MAP_URL = 'https://guardioesdaterra.github.io/EG-Maps/vulcan-observatory/'
 

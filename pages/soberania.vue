@@ -77,7 +77,7 @@ const NAV = [
   { label: t('Por quê e no que acreditamos'), children: [{ value: 'sob-why', label: t('Hoje a pergunta é séria') }, { value: 'sob-val', label: t('No que a gente acredita') }, { value: 'sob-obj', label: t('O que o projeto se compromete a fazer') }] },
   { label: t('Como funciona'), children: [{ value: 'sob-how', label: t('Regras que o site já cumpre') }, { value: 'sob-gov', label: t('Quem decide o que entra') }, { value: 'sob-use', label: t('Para onde vão os dados') }, { value: 'sob-fix', label: t('Algo errado, ou quer que saia?') }] }
 ]
-useHead({ title: 'Soberania · Vulcan Observatory' })
+useHead({ title: 'Soberania · Vulcao Observatory' })
 const VALUES = [
   { l: 'Água é bem comum', d: 'A água do planalto é de todo mundo que vive dela, e a defesa dela é um trabalho coletivo.' },
   { l: 'Evidência da comunidade', d: 'O conhecimento de quem vive no território conta, junto com os estudos e as bases públicas.' },

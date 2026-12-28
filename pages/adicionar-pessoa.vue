@@ -9,7 +9,7 @@
 const { t } = useLocale()
 const route = useRoute()
 const preset = computed(() => route.query as Record<string, any>)
-useHead(() => ({ title: `${t('Adicionar Pessoa')} · Vulcan Observatory` }))
+useHead(() => ({ title: `${t('Adicionar Pessoa')} · Vulcao Observatory` }))
 </script>
 
 <style scoped>

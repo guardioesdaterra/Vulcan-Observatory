@@ -39,7 +39,7 @@ import { fetchVulcanMe, type VulcanMe } from '~/composables/useVulcanAuth'
 import { loadPrefs, savePrefs, type BoletimPrefs } from '~/composables/useBoletimPrefs'
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: L('Conta · Vulcan Observatory', 'Account · Vulcan Observatory') }))
+useHead(() => ({ title: L('Conta · Vulcao Observatory', 'Account · Vulcao Observatory') }))
 const me = ref<VulcanMe | null>(null)
 const p = reactive<BoletimPrefs>({ home: '', visits: [], weekly: true, monthly: false, email_consent: false })
 const msg = ref('')

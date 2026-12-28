@@ -57,7 +57,7 @@ const videoSrc = computed(() => (post.value ? videoFn(post.value.video) : ''))
 const posterSrc = computed(() => (post.value ? coverFn(post.value.poster) : ''))
 const paras = computed(() => (post.value ? postBody(post.value, en.value).split(/\n{2,}/).map((x) => x.trim()).filter(Boolean) : []))
 const fmtDate = (d?: string | null) => (d ? new Date(d).toLocaleDateString(en.value ? 'en-GB' : 'pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) : '')
-useHead(() => ({ title: post.value ? `${postTitle(post.value, en.value)} · Vulcan Observatory` : `Post · Vulcan Observatory` }))
+useHead(() => ({ title: post.value ? `${postTitle(post.value, en.value)} · Vulcao Observatory` : `Post · Vulcao Observatory` }))
 </script>
 
 <style scoped>

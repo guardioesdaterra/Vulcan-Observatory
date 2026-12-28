@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
   document.documentElement.classList.remove('cv-print')
   delete document.documentElement.dataset.cvTheme
 })
-useHead(() => ({ title: person.value ? `${t('Currículo')} ${person.value.display_name} · Vulcan Observatory` : `${t('Currículo')} · Vulcan Observatory` }))
+useHead(() => ({ title: person.value ? `${t('Currículo')} ${person.value.display_name} · Vulcao Observatory` : `${t('Currículo')} · Vulcao Observatory` }))
 </script>
 
 <style scoped>

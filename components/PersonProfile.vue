@@ -166,14 +166,14 @@ onMounted(async () => {
 })
 useHead(() => {
   const p = person.value
-  if (!p) return { title: 'Perfil · Vulcan Observatory' }
+  if (!p) return { title: 'Perfil · Vulcao Observatory' }
   const desc = (bio.value || [p.roles?.join(', '), p.city].filter(Boolean).join(' · ')).slice(0, 200)
-  const meta = [{ name: 'description', content: desc }, { property: 'og:title', content: `${p.display_name} · Vulcan Observatory` }, { property: 'og:description', content: desc }, { property: 'og:type', content: 'profile' }]
+  const meta = [{ name: 'description', content: desc }, { property: 'og:title', content: `${p.display_name} · Vulcao Observatory` }, { property: 'og:description', content: desc }, { property: 'og:type', content: 'profile' }]
   if (photoSrc.value) {
     const image = new URL(photoSrc.value, 'https://vulcao.org/').href
     meta.push({ property: 'og:image', content: image }, { name: 'twitter:image', content: image })
   }
-  return { title: `${p.display_name} · Vulcan Observatory`, meta }
+  return { title: `${p.display_name} · Vulcao Observatory`, meta }
 })
 </script>
 

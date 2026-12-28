@@ -1,4 +1,4 @@
-# Observatório Vulcão (Vulcan Observatory)
+# Observatório Vulcão (Vulcao Observatory)
 
 Plataforma aberta do Planalto Alcalino: Caldas, Poços de Caldas, Águas da Prata, Andradas, Santa Rita de Caldas, São João da Boa Vista, Ibitiúra de Minas, Bandeira do Sul, Divinolândia, Santo Antônio do Jardim, Botelhos, São Sebastião da Grama e Vargem Grande do Sul.
 

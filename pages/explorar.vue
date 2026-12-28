@@ -58,7 +58,7 @@ const filtered = computed(() => {
 const isPlaceId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)
 const visible = computed(() => filtered.value.slice(0, limit.value))
 watch([city, type, qRaw], () => (limit.value = 6))
-useHead({ title: 'Explorar · Vulcan Observatory' })
+useHead({ title: 'Explorar · Vulcao Observatory' })
 </script>
 
 <style scoped>

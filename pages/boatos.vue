@@ -60,7 +60,7 @@
 import { BOATOS, BOATO_CATS, BOATO_STATUS, BOATOS_READ, type BoatoStatus } from '~/content/boatos'
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: L('Boatos e fatos · Vulcan Observatory', 'Rumors and facts · Vulcan Observatory') }))
+useHead(() => ({ title: L('Boatos e fatos · Vulcao Observatory', 'Rumors and facts · Vulcao Observatory') }))
 const STATUS: BoatoStatus[] = ['confirmada', 'disputa', 'sem-fonte']
 const cat = ref('')
 const st = ref('')

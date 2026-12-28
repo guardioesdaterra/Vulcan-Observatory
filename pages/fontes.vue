@@ -29,5 +29,5 @@ onMounted(async () => { at.value = (await Promise.all(feeds.map(async ([f, name]
 const stale = computed(() => at.value.filter((x) => !x.at || Date.now() - new Date(x.at).getTime() > x.max * 864e5))
 const fmt = (d?: string) => d ? new Date(d).toLocaleDateString('pt-BR') : 'sem data'
 const health = data
-useHead({ title: 'Fontes · Vulcan Observatory' })
+useHead({ title: 'Fontes · Vulcao Observatory' })
 </script>

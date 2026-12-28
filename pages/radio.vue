@@ -30,7 +30,7 @@ const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const base = useRuntimeConfig().app.baseURL
 const checked = computed(() => { const [y, m, d] = STATION_CHECKED_ON.split('-'); return locale.value === 'en' ? `${m}/${d}/${y}` : `${d}/${m}/${y}` })
-useHead(() => ({ title: `${L('Rádios online', 'Online radio')} · Vulcan Observatory` }))
+useHead(() => ({ title: `${L('Rádios online', 'Online radio')} · Vulcao Observatory` }))
 </script>
 
 <style scoped>

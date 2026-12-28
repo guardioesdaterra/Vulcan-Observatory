@@ -68,7 +68,7 @@
 const { locale } = useLocale()
 const base = useRuntimeConfig().app.baseURL
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: L('Passeata de 12 de dezembro · Vulcan Observatory', '12 December march · Vulcan Observatory') }))
+useHead(() => ({ title: L('Passeata de 12 de dezembro · Vulcao Observatory', '12 December march · Vulcao Observatory') }))
 const NAV = computed(() => [
   { label: L('Informações', 'Information'), children: [{ value: 'quando', label: L('Quando e onde', 'When and where') }, { value: 'pedidos', label: L('O que pedem', 'What they ask') }, { value: 'por-que', label: L('Por que a gente marcha', 'Why we march') }] },
   { label: L('Material e participação', 'Material and participation'), children: [{ value: 'cartaz', label: L('Cartaz e lambes', 'Flyer and posters') }, { value: 'cobertura', label: L('Cobertura', 'Coverage') }, { value: 'relacionados', label: L('Relacionados', 'Related') }] },

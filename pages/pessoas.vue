@@ -61,7 +61,7 @@ const shown = computed(() => {
 onMounted(async () => {
   try { const r = await $fetch<{ people: P[] }>(`${api}/api/people`); all.value = (r.people || []).map((p) => ({ ...p, roles: p.roles || [] })); state.value = 'ok' } catch { state.value = 'error' }
 })
-useHead(() => ({ title: `${t('Pessoas')} · Vulcan Observatory`, meta: [{ name: 'description', content: t('Perfis de quem faz cultura, ciência e ativismo no planalto, sempre com fonte.') }] }))
+useHead(() => ({ title: `${t('Pessoas')} · Vulcao Observatory`, meta: [{ name: 'description', content: t('Perfis de quem faz cultura, ciência e ativismo no planalto, sempre com fonte.') }] }))
 </script>
 
 <style scoped>
