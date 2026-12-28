@@ -174,8 +174,8 @@ const clickOutside = (e: MouseEvent) => { const r = cityDialog.value?.getBoundin
 .ct-seg button{padding:15px 0}
 .ct-unused-backdrop{background:rgba(0,0,0,.35)}.ct-panel{left:auto;right:16px;top:84px;bottom:auto;width:380px;max-height:calc(100svh - 108px)}}
 /* On phones the SVG is scaled down to ~35%, so the r:22 target rendered about 24px.
-   r:52 brings the tap area to roughly 36px without making neighbouring cities overlap. */
-@media(max-width:600px){.ct-pt .ct-target{r:52}}
+   r:68 brings the tap area to roughly 36px without making neighbouring cities overlap. */
+@media(max-width:600px){.ct-pt .ct-target{r:68}}
 @media(prefers-reduced-motion:reduce){.tupa-contour *,.tupa-contour *::before,.tupa-contour *::after{animation:none!important;transition:none!important}}
 
 .tupa-contour{--o:#ff5b00;--serif:"Instrument Serif",Georgia,serif;--mono:ui-monospace,Menlo,monospace;--sans:"Inter Tight Variable",system-ui,sans-serif;position:relative;background:#000;background-image:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 160px),repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 160px);color:white;color-scheme:dark;padding-top:82px;touch-action:pan-y;overflow:clip;box-sizing:border-box;min-width:0}
