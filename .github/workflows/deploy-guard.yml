@@ -1,0 +1,38 @@
+name: Deploy guard
+# Rede de seguranca: se o site publicado ficar atras do master (deploy cancelado por
+# concorrencia, por exemplo), publica de novo. Nao faz nada quando o site ja esta no
+# commit do master, entao nao gera rebuild a toa.
+on:
+  schedule: [{ cron: '17 * * * *' }, { cron: '47 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: deploy-guard, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      behind: ${{ steps.cmp.outputs.behind }}
+    steps:
+      - id: cmp
+        run: |
+          live=$(curl -fsS --max-time 20 https://vulcao.org/build.txt 2>/dev/null | tr -d '\r\n' || true)
+          master=$(curl -fsS --max-time 20 \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/commits/master" | jq -r '.sha // empty' || true)
+          echo "live=[$live] master=[$master]"
+          if [ -z "$master" ]; then
+            echo "behind=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$live" = "$master" ]; then
+            echo "behind=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "behind=1" >> "$GITHUB_OUTPUT"
+          fi
+  deploy:
+    needs: check
+    if: needs.check.outputs.behind == '1'
+    uses: ./.github/workflows/deploy.yml
+    with: { ref: 'master' }
+    permissions: { contents: read, pages: write, id-token: write }
