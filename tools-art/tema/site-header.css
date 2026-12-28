@@ -14,7 +14,8 @@
 .vh-logo { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; white-space: nowrap; font: 600 13px/1 var(--sans, system-ui); letter-spacing: .12em; text-transform: uppercase; }
 .vh-logo .vh-wm { font-weight: 600; }
 .vh-logo img { width: 26px; height: 26px; display: block; }
-.vh-nav { display: flex; justify-content: center; gap: .2rem; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.vh-nav { display: flex; justify-content: flex-start; gap: .2rem; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 3px; }
+@media (min-width: 1500px) { .vh-nav { justify-content: center; } }
 .vh-nav::-webkit-scrollbar { display: none; }
 .vh-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 .9rem; border-radius: 99px; white-space: nowrap;
   font: 500 13px/1 var(--sans, system-ui); letter-spacing: .09em; text-transform: uppercase; opacity: .86; }

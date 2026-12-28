@@ -43,40 +43,48 @@
     </div>
 
     <div id="p-conv" role="tabpanel" aria-labelledby="tab-conv" class="panel">
-      <div class="row">
-        <label class="field">
-          <span data-i18n="format">Formato de saída</span>
-          <select id="format">
-            <option value="mp4">MP4 (H.264 + AAC) · vídeo</option>
-            <option value="webm">WebM (VP9 + Opus) · vídeo</option>
-            <option value="gif">GIF · vídeo curto</option>
-            <option value="mp3">MP3 · só áudio</option>
-            <option value="m4a">M4A (AAC) · só áudio</option>
-            <option value="wav">WAV · só áudio, sem perda</option>
-            <option value="ogg">OGG (Vorbis) · só áudio</option>
-          </select>
-        </label>
-        <label class="field" id="f-quality">
-          <span data-i18n="quality">Qualidade</span>
-          <select id="quality">
-            <option value="alta" data-i18n-opt="qHigh">Alta</option>
-            <option value="media" selected data-i18n-opt="qMid">Média</option>
-            <option value="baixa" data-i18n-opt="qLow">Baixa (arquivo menor)</option>
-          </select>
-        </label>
-        <label class="field" id="f-size">
-          <span data-i18n="res">Tamanho</span>
-          <select id="size">
-            <option value="0" data-i18n-opt="rKeep">Manter o original</option>
-            <option value="1080">1080p</option>
-            <option value="720">720p</option>
-            <option value="480">480p</option>
-          </select>
-        </label>
+      <div class="chips-row">
+        <div class="chips" role="group" aria-label="Formato de saida" id="fmtChips">
+          <button type="button" class="chip" data-fmt="mp4" aria-pressed="true">MP4</button>
+          <button type="button" class="chip" data-fmt="webm" aria-pressed="false">WebM</button>
+          <button type="button" class="chip" data-fmt="gif" aria-pressed="false">GIF</button>
+          <button type="button" class="chip" data-fmt="mp3" aria-pressed="false">MP3</button>
+          <button type="button" class="chip" data-fmt="m4a" aria-pressed="false">M4A</button>
+          <button type="button" class="chip" data-fmt="wav" aria-pressed="false">WAV</button>
+          <button type="button" class="chip" data-fmt="ogg" aria-pressed="false">OGG</button>
+        </div>
+      </div>
+      <div class="chips-row" id="qRow">
+        <span class="chips-l" data-i18n="quality">Qualidade</span>
+        <div class="chips" role="group" aria-label="Qualidade" id="qChips">
+          <button type="button" class="chip" data-q="alta" aria-pressed="false" data-i18n="qHigh">Alta</button>
+          <button type="button" class="chip" data-q="media" aria-pressed="true" data-i18n="qMid">Média</button>
+          <button type="button" class="chip" data-q="baixa" aria-pressed="false" data-i18n="qLow">Baixa</button>
+        </div>
+      </div>
+      <div class="chips-row" id="sRow">
+        <span class="chips-l" data-i18n="res">Tamanho</span>
+        <div class="chips" role="group" aria-label="Tamanho" id="sChips">
+          <button type="button" class="chip" data-sz="0" aria-pressed="true" data-i18n="rKeep">Original</button>
+          <button type="button" class="chip" data-sz="1080" aria-pressed="false">1080p</button>
+          <button type="button" class="chip" data-sz="720" aria-pressed="false">720p</button>
+          <button type="button" class="chip" data-sz="480" aria-pressed="false">480p</button>
+        </div>
       </div>
     </div>
 
     <div id="p-cut" role="tabpanel" aria-labelledby="tab-cut" class="panel" hidden>
+      <div class="range" id="rangeBox">
+        <div class="range-track" aria-hidden="true"><i id="rangeFill"></i></div>
+        <label class="range-end">
+          <span class="mono" id="startLab">0:00</span>
+          <input id="startR" type="range" min="0" max="1000" value="0" step="1" aria-label="Comeco" />
+        </label>
+        <label class="range-end">
+          <span class="mono" id="endLab">0:00</span>
+          <input id="endR" type="range" min="0" max="1000" value="1000" step="1" aria-label="Fim" />
+        </label>
+      </div>
       <div class="row">
         <label class="field">
           <span data-i18n="from">Começo</span>
