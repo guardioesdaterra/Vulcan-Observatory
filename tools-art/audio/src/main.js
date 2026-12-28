@@ -69,6 +69,13 @@ import { montarHeader } from '../../tema/site-header.js';
     paintPlay(); paintSel(); if (S.file) paintMeta();
   }
   $('#lang').addEventListener('click', () => setLang(lang === 'pt' ? 'en' : 'pt'));
+  // recebe o arquivo arrastado na moldura do Vulcao Editor
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin) return;
+    const d = e.data;
+    if (d && d.tipo === 'vo-arquivo' && d.file) { takeFile(e.data.file); }
+  });
+
 
   function fail(msg) { const e = $('#err'); e.textContent = msg; e.hidden = false; }
   function clearFail() { $('#err').hidden = true; }
@@ -325,5 +332,5 @@ import { montarHeader } from '../../tema/site-header.js';
   buildWave();
   paintSel();
   setLang(lang);
-  if (!document.documentElement.classList.contains('embed')) { montarTema(); montarHeader({ atual: '/ferramentas' }); }
+  if (!document.documentElement.classList.contains('embed')) { montarHeader({ atual: '/ferramentas' }); montarTema(); }
 })();
