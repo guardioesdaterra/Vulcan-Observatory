@@ -86,7 +86,7 @@ html.embed .wrap { padding-top: 12px; }
 .frow-x { width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--mut); font: 18px var(--sans); cursor: pointer; border-radius: var(--radius); }
 .frow-x:hover { color: var(--ink); border-color: var(--lava); }
 .rename { display: grid; gap: 10px; grid-template-columns: 1fr; margin-top: 12px; padding: 12px; border: 1px dashed var(--line); border-radius: var(--radius); }
-.rename .op { min-height: 44px; padding: 0 16px; font-weight: 600; }
+.rename .op { min-height: 44px; padding: 0 16px; font-weight: 600; background: var(--lava); border: 1px solid var(--lava); color: #0a0503; }
 @media (min-width: 720px) { .rename { grid-template-columns: 1fr 1fr auto; align-items: end; } }
 .results { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
 .res { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); }

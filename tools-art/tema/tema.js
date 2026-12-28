@@ -122,5 +122,9 @@ export function montarTema() {
   });
 
   render();
-  document.body.append(btn, sheet);
+  // no cabeçalho da ferramenta, ao lado do botão de idioma, em vez de flutuar
+  const head = document.querySelector('.head') || document.querySelector('.top');
+  if (head) head.appendChild(btn);
+  else document.body.appendChild(btn);
+  document.body.appendChild(sheet);
 }

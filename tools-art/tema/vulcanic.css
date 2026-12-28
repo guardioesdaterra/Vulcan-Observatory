@@ -74,8 +74,12 @@ body { background: transparent; }
   font: 16px/1 var(--mono); cursor: pointer;
 }
 .vk-btn:hover { border-color: var(--lava); }
+.head:has(.vk-btn) { padding-right: 104px; }
+.head .vk-btn { position: absolute; top: 4px; right: 56px; }
+.top .vk-btn { position: static; margin-left: auto; }
 .vk-sheet {
-  position: fixed; right: 14px; bottom: 68px; z-index: 51;
+  position: fixed; right: 14px; top: 58px; z-index: 51;
+  max-height: calc(100dvh - 80px); overflow: auto;
   width: min(300px, calc(100vw - 28px));
   padding: 14px; border: 1px solid var(--vk-linha); border-radius: var(--radius);
   background: rgba(8, 8, 9, .92); color: var(--ink);

@@ -33,7 +33,7 @@ import { montarTema } from '../../tema/tema.js';
       engineDl: (p) => `Baixando o motor de conversão: ${p}%`,
       engineBoot: 'Preparando o motor…', engineReady: 'Motor pronto.',
       fileOf: (i, n) => `Arquivo ${i} de ${n}`,
-      finished: (s) => `Pronto em ${s}.`, finishedN: (ok, total, s) => `${ok} de ${total} prontos em ${s}.`,
+      finished: (s) => `Pronto em ${s} s.`, finishedN: (ok, total, s) => `${ok} de ${total} prontos em ${s} s.`,
       cancelledMsg: 'Cancelado.', failed: (m) => `Não deu certo: ${m}`,
       noFile: 'Escolha pelo menos um arquivo.', badTime: 'Confira os tempos: o começo precisa ser antes do fim.',
       needEnd: 'Preencha o fim do trecho.',
@@ -58,7 +58,7 @@ import { montarTema } from '../../tema/tema.js';
       engineDl: (p) => `Downloading the conversion engine: ${p}%`,
       engineBoot: 'Starting the engine…', engineReady: 'Engine ready.',
       fileOf: (i, n) => `File ${i} of ${n}`,
-      finished: (s) => `Done in ${s}.`, finishedN: (ok, total, s) => `${ok} of ${total} ready in ${s}.`,
+      finished: (s) => `Done in ${s} s.`, finishedN: (ok, total, s) => `${ok} of ${total} ready in ${s} s.`,
       cancelledMsg: 'Cancelled.', failed: (m) => `It did not work: ${m}`,
       noFile: 'Choose at least one file.', badTime: 'Check the times: the start must come before the end.',
       needEnd: 'Fill in the end of the clip.',
@@ -289,7 +289,7 @@ import { montarTema } from '../../tema/tema.js';
     S.loading = (async () => {
       const ff = new FFmpeg();
       ff.on('log', ({ message }) => log(message));
-      ff.on('progress', ({ progress }) => { if (isFinite(progress) && progress > 0) setProgress(Math.min(progress, 0.99)); });
+      ff.on('progress', ({ progress }) => { if (S.running && isFinite(progress) && progress > 0) setProgress(Math.min(progress, 0.99)); });
 
       const grab = async (url, type) => {
         const res = await fetch(url);
@@ -417,6 +417,7 @@ import { montarTema } from '../../tema/tema.js';
         render();
         showResults();
       }
+      setProgress(1);
       const secs = ((Date.now() - started) / 1000).toFixed(1);
       if (S.cancelled) { S.statusKey = 'cancelledMsg'; S.statusArg = ''; $('#st').textContent = t('cancelledMsg'); }
       else if (S.files.length > 1) { S.statusKey = 'finishedN'; S.statusArg = [ok, S.files.length, secs]; $('#st').textContent = t('finishedN')(ok, S.files.length, secs); }
