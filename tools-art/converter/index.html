@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Converter e cortar vídeo e áudio · Observatório do Vulcão</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Converte e corta vídeo e áudio no navegador com o ffmpeg.wasm. O arquivo não sai do seu aparelho.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" href="/favicon.ico">
+
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <p class="mono kick">Ferramentas</p>
+    <h1 class="display">Converter e cortar</h1>
+    <p class="lede" data-i18n="lede">Vídeo e áudio, convertidos e cortados dentro do navegador. O arquivo não sai do seu aparelho.</p>
+    <button type="button" class="lang" id="lang" aria-label="Português ou inglês">EN</button>
+  </header>
+
+  <section class="card" aria-labelledby="src-t">
+    <h2 id="src-t" class="mono sec" data-i18n="src">1 · Arquivo</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="video/*,audio/*,.mkv,.mov,.m4a,.opus,.flac" />
+      <span class="drop-b" data-i18n="choose">Escolher vídeo ou áudio</span>
+      <span class="drop-s" data-i18n="dropHint">ou arraste o arquivo aqui. Nada é enviado a servidor nenhum.</span>
+    </label>
+    <div class="src" id="src" hidden>
+      <p class="src-n" id="srcName"></p>
+      <p class="mono src-m" id="srcMeta"></p>
+      <button type="button" class="link" id="srcClear" data-i18n="swap">trocar arquivo</button>
+    </div>
+    <p class="err" id="err" role="alert" hidden></p>
+  </section>
+
+  <section class="card" aria-labelledby="op-t">
+    <h2 id="op-t" class="mono sec" data-i18n="what">2 · O que fazer</h2>
+    <div class="tabs" role="tablist" aria-label="Modo">
+      <button type="button" role="tab" id="tab-conv" aria-selected="true" aria-controls="p-conv" data-mode="conv" data-i18n="tabConv">Converter</button>
+      <button type="button" role="tab" id="tab-cut" aria-selected="false" aria-controls="p-cut" data-mode="cut" data-i18n="tabCut">Cortar</button>
+    </div>
+
+    <div id="p-conv" role="tabpanel" aria-labelledby="tab-conv" class="panel">
+      <div class="row">
+        <label class="field">
+          <span data-i18n="format">Formato de saída</span>
+          <select id="format">
+            <option value="mp4">MP4 (H.264 + AAC) · vídeo</option>
+            <option value="webm">WebM (VP9 + Opus) · vídeo</option>
+            <option value="gif">GIF · vídeo curto</option>
+            <option value="mp3">MP3 · só áudio</option>
+            <option value="m4a">M4A (AAC) · só áudio</option>
+            <option value="wav">WAV · só áudio, sem perda</option>
+            <option value="ogg">OGG (Vorbis) · só áudio</option>
+          </select>
+        </label>
+        <label class="field" id="f-quality">
+          <span data-i18n="quality">Qualidade</span>
+          <select id="quality">
+            <option value="alta" data-i18n-opt="qHigh">Alta</option>
+            <option value="media" selected data-i18n-opt="qMid">Média</option>
+            <option value="baixa" data-i18n-opt="qLow">Baixa (arquivo menor)</option>
+          </select>
+        </label>
+        <label class="field" id="f-size">
+          <span data-i18n="res">Tamanho</span>
+          <select id="size">
+            <option value="0" data-i18n-opt="rKeep">Manter o original</option>
+            <option value="1080">1080p</option>
+            <option value="720">720p</option>
+            <option value="480">480p</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div id="p-cut" role="tabpanel" aria-labelledby="tab-cut" class="panel" hidden>
+      <div class="row">
+        <label class="field">
+          <span data-i18n="from">Começo</span>
+          <input id="start" type="text" inputmode="decimal" value="0:00" placeholder="0:00" />
+        </label>
+        <label class="field">
+          <span data-i18n="to">Fim</span>
+          <input id="end" type="text" inputmode="decimal" value="" placeholder="0:00" />
+        </label>
+        <label class="check">
+          <input id="fast" type="checkbox" checked />
+          <span data-i18n="fast">Rápido, sem recodificar</span>
+        </label>
+      </div>
+      <p class="hint" id="cutHint" data-i18n="cutHint">Sem recodificar é quase instantâneo, mas o corte cai no quadro-chave mais próximo. Desmarque para cortar no ponto exato (mais lento).</p>
+      <div class="field" id="f-cutformat">
+        <span data-i18n="cutFormat">Formato do trecho</span>
+        <select id="cutFormat">
+          <option value="same" data-i18n-opt="sameAsIn">O mesmo do arquivo</option>
+          <option value="mp4">MP4</option>
+          <option value="mp3">MP3</option>
+          <option value="wav">WAV</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="go" id="go" data-i18n="go">Converter</button>
+    <p class="hint engine" id="engineHint" data-i18n="engine">Na primeira vez o navegador baixa o motor de conversão (cerca de 31 MB). Ele fica guardado no aparelho e serve para as próximas vezes.</p>
+  </section>
+
+  <section class="card" id="run" hidden aria-labelledby="run-t">
+    <h2 id="run-t" class="mono sec" data-i18n="working">3 · Andamento</h2>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="fill"></i></div>
+    <p class="mono st" id="st" aria-live="polite"></p>
+    <details class="logbox"><summary data-i18n="log">Detalhes técnicos</summary><pre id="log"></pre></details>
+  </section>
+
+  <section class="card out" id="out" hidden aria-labelledby="out-t">
+    <h2 id="out-t" class="mono sec" data-i18n="done">4 · Pronto</h2>
+    <p class="out-n" id="outName"></p>
+    <p class="mono out-m" id="outMeta"></p>
+    <a class="dl" id="dl" download data-i18n="download">Baixar</a>
+  </section>
+
+  <p class="mono foot">
+    <span data-i18n="built">Feito com</span>
+    <a href="https://github.com/VulcanObservatory/ffmpeg.wasm" target="_blank" rel="noopener noreferrer">ffmpeg.wasm</a>
+    · MIT / GPL · <a href="/ferramentas">todas as ferramentas</a>
+  </p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
