@@ -19,6 +19,12 @@
         <input type="file" accept="application/pdf,.pdf" multiple @change="addFiles" />
         <span class="btn lava">{{ L('Escolher PDFs', 'Choose PDFs') }}</span>
       </label>
+      <p class="pj-actions">
+        <button type="button" class="btn lava" :disabled="arquivos.length < 2 || trabalhando" @click="juntar">
+          {{ trabalhando ? L('Juntando…', 'Merging…') : L('Juntar e baixar', 'Merge and download') }}
+        </button>
+        <span class="mono pj-total">{{ totalPaginas }} {{ L('páginas no total', 'pages in total') }}</span>
+      </p>
       <p v-if="!arquivos.length" class="mut pj-hint">{{ L('Escolha dois ou mais PDFs. A ordem da lista é a ordem das páginas no arquivo final.', 'Choose two or more PDFs. The list order is the page order in the final file.') }}</p>
       <ol v-else class="pj-list">
         <li v-for="(a, i) in arquivos" :key="a.id" class="pj-item">
@@ -30,12 +36,6 @@
           <button type="button" class="pj-b" :aria-label="L('Tirar da lista', 'Remove from list')" @click="arquivos.splice(i, 1)">×</button>
         </li>
       </ol>
-      <p class="pj-actions">
-        <button type="button" class="btn lava" :disabled="arquivos.length < 2 || trabalhando" @click="juntar">
-          {{ trabalhando ? L('Juntando…', 'Merging…') : L('Juntar e baixar', 'Merge and download') }}
-        </button>
-        <span class="mono pj-total">{{ totalPaginas }} {{ L('páginas no total', 'pages in total') }}</span>
-      </p>
     </section>
 
     <section v-else class="pj-pane">
