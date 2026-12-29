@@ -5,10 +5,10 @@
  "ibge": 3556404,
  "lat": -21.8319,
  "lon": -46.8939,
- "generated_at": "2026-12-28T21:14:13.402Z",
+ "generated_at": "2026-12-29T16:40:06.621Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "title": "Vargem Grande do Sul",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Vargem Grande do Sul é um município brasileiro do Estado de São Paulo. Sua população estimada em 2024 pelo IBGE era de 41.226 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "qid": "Q767854",
    "url": "https://www.wikidata.org/wiki/Q767854",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "inat": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "place_id": 25381,
    "place": "Vargem Grande do Sul, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=25381&quality_grade=research",
@@ -180,7 +180,7 @@
    "stale": true
   },
   "culture": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -188,7 +188,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -268,7 +268,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -278,7 +278,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "areas": [],
    "rivers": [
     {
@@ -296,7 +296,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "História",
@@ -384,7 +384,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "population": {
     "value": 40133,
     "year": 2022
@@ -406,12 +406,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "see": [
     {
      "name": "Barragem Eduíno Sbardellini",
@@ -450,14 +450,14 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [],
    "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "name": "Bosque Municipal",
@@ -574,7 +574,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "kind": "guia",
@@ -617,7 +617,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -626,11 +626,18 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "Moradores de Vargem Grande do Sul reclamam de água suja nas torneiras",
-     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPS0RRZWtHLVpmRmZFOXM4X0lHLS05VDZxSUNyYVB0MGxSNUJLakx0VG9YY05WN0NZNGkwQUpPRDlwR2puUzhIc2VKcUE0Z3R1T1EtRVZCcFk3N3BPcUlwZDA2TXRLRDlnMm5xNTFpQTM3S1hXZUVPd25NUWlMc1RvZUs5MFJENEd3bnBQbGhCcGtjNFlJYTE0czh3QUFkNVFTOHpXWGtITTlPSlZzeEtTN2JPSC1rZndKNkg3UUFoSjVzSEtpci1tQTdPaEJxRlVMczJIMlB1RUZfRm5vRHVmd3lZbTZSLV9BTVk3T2pvS0szOU42U0HSAYQCQVVfeXFMTkRUZ2Q1dVlhSUNSRy00SVNSLXg1N3BQcF82RGp2V25tZlRaQ1JnSDJUa2x3OEFxMVN0aml6M25pXzY2aHBjaV9ab3RiSWpBUXpRVnYtR3JfbGpRODB6bVZ5S2p3eVRXZ1FzVUQ3OTNQaFRaUjlFXzJGTUlIUDVkZWEyZEJpNUF5ZTZKaHRoMzdLcFVLTnVwOUV3MEdmWGk5U0lOb1ppOElfTzRQbEJ2QTBJTHNtMEZIMmVPX19SM0J6RkVYY2RfTFVtQlFUb3pkSXM1cWYxUWxfYTB4VXlwbWNwMjhoblhLbFdRc0xjVUhoX3M5V3pDc0h5eXczNXQwS3I0SlM?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPaDYxUHZpeG1PbjNHNVFfM2Jqa3VXTG4xRFJPOG5QczQ0dmpzbHZPRHBaamx0OWxlcTQxWlBaZFREY1k5bjl2SU5sRmNGSHZmdVBVRDFjVzVXRlY2c0pMZHd4SnJJWGUxYVRxTkwyYXhaZ1J6cm9KaGRXMzJORVFmT2VoWU5URGtoOGh4Y05FazlfQllaeDFSTVBqMkR0RGN4V1J3OEJpNFowejd4dzNjNEl2ZndoNS03cU80VktORWI1X1lScjd1dGczWTNQN0RfdHM3akZOMWtyWHltQmFnLVBrdEtzc1NWdWlPeGRvalVDXzdHOVHSAYQCQVVfeXFMUEI0LVJBMnpfUU05anhtaHdZVFhzZXVGUWJCSnBBWUFMQVRWYzdYSzRRbFhTOFFDZlJXU3ppOUU0QjQ1dUpQcGd3R0lNT1ZDYk45Q25NZnVzcFNxU2k3LTEzVkFhX3p0NXJhcFF6d1g1b0puclRpd0tkRTRCVFduM0hVeU1NODVjQkNkUkFHNVJ2MWtuUExaMTR1R2J0WUpIaS0tMkR4aGFQc1RRdXZPTUpPQjRobjhyTE5CUUxvOFU2b3VzQm83RlZVXzJsNThXUjRsR0otUzd2S2dTak80ZXgxNGxCV2RHUXVWcFJHa0w1a1dXcEM2Q2Y1SmJDYVJLLVRoM3E?oc=5",
+     "source": "G1",
+     "date": "2026-12-28",
+     "collected": false
+    },
+    {
+     "title": "Vídeo: Água suja sai de torneiras e afeta rotina em Vargem Grande do Sul, SP | São Carlos e Araraquara",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOb2MyV1pBdkw2aVJWWjZpLXZDRnJXSE9uT0hsYU91S20zU0QySGgxNkFnUjA0ZmxlOE9MRmRhWWJsc2s3X0IwamRGRHFvQVFCeVBQS2FJaGtNVDVBbEpjQ0cxaExxZzRmNDljYklnN2NFaXBfV0ktUXdzZUtsUVV6LURFNFJzc29hRTVPZmo0Vk1EelRiWHJnZGV5SnFpenRuSWQ1ejNLRmRXZXpoSWxrRFI1YzZlSm8tTHB3bXZCZ0JmNGtSeklZQTBGOA?oc=5",
      "source": "G1",
      "date": "2026-12-28",
      "collected": false
@@ -689,13 +696,6 @@
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQ3g4LVp1X1p2YXVvbXZlWjVYeEljY2RPaVNqcWw3ZV9aWmowNEJlVFNzdkVkcTJuTVBHZnc2TmN5NnBPd1hiSEl3bzFUdWlHU0UxYVhKc2NJZFMwd04zV0JWc3JuRDJIcUhKOW9NRTJDX1U3SHExVUxhYW1xRHY3U0RNVlNVb1d5aS1EZ3ZrSU5EeTNKWmNyR3BRNmJMS1piemxSY21wVnRMTU0?oc=5",
      "source": "Prefeitura de Vargem Grande do Sul",
      "date": "2026-05-26",
-     "collected": false
-    },
-    {
-     "title": "Água oleosa e amarelada: dejetos irregulares de mineradora em rio causaram problema, diz prefeitura",
-     "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/04/17/agua-oleosa-e-amarelada-dejetos-irregulares-de-mineradora-em-rio-causaram-problema-diz-prefeitura.ghtml",
-     "source": "globo",
-     "date": "2026-04-17",
      "collected": false
     },
     {

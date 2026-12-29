@@ -5,10 +5,10 @@
  "ibge": 3151800,
  "lat": -21.7878,
  "lon": -46.5619,
- "generated_at": "2026-12-28T21:14:13.402Z",
+ "generated_at": "2026-12-29T16:40:06.621Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "title": "Poços de Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Poços de Caldas é um município brasileiro do estado de Minas Gerais, na Região Sudeste do país. Está localizado na Região Imediata de Poços de Caldas e na Região Geográfica Intermediária de Pouso Alegre. Segundo a estimativa do IBGE para 2024, possui 171 533 habitantes, sendo o 15º município mais populoso do estado e o mais populoso do Sul de Minas.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "qid": "Q817216",
    "url": "https://www.wikidata.org/wiki/Q817216",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "POÇOS DE CALDAS,M.G. DO ALTO DO BONDINHO - panoramio.jpg",
@@ -226,20 +226,20 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7878,-46.5619"
   },
   "inat": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "place_id": 22254,
    "place": "Poços de Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=22254&quality_grade=research",
    "species_url": "https://www.inaturalist.org/observations?place_id=22254&quality_grade=research&view=species",
-   "species_total": 606,
-   "observations_total": 1516,
+   "species_total": 611,
+   "observations_total": 1521,
    "by_group": {
     "Aves": 134,
     "Mammalia": 17,
     "Reptilia": 22,
     "Amphibia": 24,
-    "Insecta": 175,
-    "Plantae": 201,
+    "Insecta": 178,
+    "Plantae": 203,
     "Fungi": 13,
     "Arachnida": 23,
     "Actinopterygii": 1
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "name": "Câmara Municipal de Poços de Caldas",
    "site": "https://www.pocosdecaldas.mg.leg.br/",
    "items": [
@@ -456,7 +456,7 @@
    "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "counts": {
     "agente_cultural": 60,
     "outro": 1,
@@ -721,7 +721,7 @@
      "verified": false,
      "lat": -21.78741,
      "lon": -46.569187,
-     "updated": "2026-12-20"
+     "updated": "2026-12-29"
     },
     {
      "name": "Casa de Chás Japonesa",
@@ -733,7 +733,7 @@
      "verified": false,
      "lat": -21.775797,
      "lon": -46.556556,
-     "updated": "2026-12-20"
+     "updated": "2026-12-29"
     },
     {
      "name": "Casa Ninja Poços de Caldas (Minas NINJA)",
@@ -877,7 +877,7 @@
      "verified": false,
      "lat": -21.777379,
      "lon": -46.61131,
-     "updated": "2026-12-20"
+     "updated": "2026-12-29"
     },
     {
      "name": "Complexo Turístico Cristo Redentor",
@@ -1069,7 +1069,7 @@
      "verified": false,
      "lat": -21.775429,
      "lon": -46.556343,
-     "updated": "2026-12-20"
+     "updated": "2026-12-29"
     },
     {
      "name": "Fonte Luminosa",
@@ -1756,7 +1756,7 @@
      "verified": false,
      "lat": -21.785673,
      "lon": -46.565225,
-     "updated": "2026-12-20"
+     "updated": "2026-12-29"
     },
     {
      "name": "Trenzinho do Véu da Noiva",
@@ -1790,7 +1790,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -1877,7 +1877,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "links": [
     {
      "status": "official: resultado preliminar da habilitação (edital de oportunidades)",
@@ -1896,7 +1896,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "areas": [
     {
      "name": "Parque Grande",
@@ -1943,7 +1943,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "História",
@@ -2049,7 +2049,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "population": {
     "value": 163742,
     "year": 2022
@@ -2071,7 +2071,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "Tombamentos: bens tombados no município",
@@ -2091,7 +2091,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "intro_pt": "O município fica sobre o Maciço Alcalino de Poços de Caldas. O artigo não atribui cada geossítio a um município; os abaixo estão no maciço.",
    "intro_en": "The municipality sits on the Poços de Caldas Alkaline Massif. The paper does not assign each geosite to a municipality; those below are in the massif.",
    "facts": [
@@ -2234,7 +2234,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "see": [
     {
      "name": "Balneário Doutor Mário Mourão",
@@ -2810,7 +2810,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "name": "Cachoeira",
@@ -2953,7 +2953,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "name": "Arte Ziriguidum",
@@ -3190,7 +3190,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "kind": "guia",
@@ -3233,7 +3233,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "name": "PARQUE NATURAL MUNICIPAL DA SERRA DE SÃO DOMINGOS",
@@ -3251,13 +3251,27 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
+    {
+     "title": "Calor intenso eleva consumo de água e DMAE realiza manobras no abastecimento em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYXdRUXRuN0w1elIyMGRyNXpyOUVZY1NETjUtWFFJbjhKWkEtTXRXUm1BTHNHTHlNazZDTFlRMmtOVWVMS2l5QzFfRDZmQVFWTlA2ME5iSm9RTzA3UUktRGcxaHo5OXVfaDBVcUZWY0FGZ0Z1c2F6eWZ3OWU3c01aa3lFUENVTVJPeGppcEotYk1nOEFjank1VFhfbFR2U0Z4N2dWTkVJZjlqRGRwSVBlZjUzdWQ4cFdGcU9B?oc=5",
+     "source": "TV Poços",
+     "date": "2026-12-28",
+     "collected": false
+    },
     {
      "title": "Mais Caminhos vista Recanto Japonês em Poços de Caldas",
      "url": "https://redeglobo.globo.com/sp/eptv/maiscaminhos/noticia/mais-caminhos-vista-recanto-japones-em-pocos-de-caldas.ghtml",
      "source": "Rede Globo",
      "date": "2026-12-28",
+     "collected": false
+    },
+    {
+     "title": "Previsão do tempo em Poços de Caldas (MG)",
+     "url": "https://agendadopoder.com.br/previsao-do-tempo/pocos-de-caldas-mg/",
+     "source": "agendadopoder",
+     "date": "2026-12-25",
      "collected": false
     },
     {
@@ -3289,13 +3303,6 @@
      "collected": false
     },
     {
-     "title": "Previsão do tempo hoje para Poços de Caldas (MG): Sol e aumento de nuvens de manhã; pancadas de chuva à tarde e à noite",
-     "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNSURkYmZNc3NPQzdRZWNnUDJfcjlvUDlSZFFfOWRNTFRxbEdQWlhlT196UklNUHY0X2M5WjM3Smp2MTEya3dCY3BYcjZaVTU5SXpZRDhiZDNtNnN3cEpwclQ5WTZ2Y25zaU1lYmRYMVprdW15a0xiM2lSX2s3UWpiSzV5S2h1MjNvSjR0RHpzSElYY2RTYmlSWTlBLTR2d0UwVzlnZlhLZXlfbVBzeGFvMW9kMUxONWVHVjVPaDkydC04dWZVa25NLVIwOE5XNC1SYnhHaWxTNU9mR3ZJWjVySWtCeFV2Q192TWNnRWswTUh1bnVSd3ZyYXNBRS1wVkJUNHMxNEVibHZKUG14dTVaeVBFbUlORVJ3cE5ONHRtQ3XSAa8CQVVfeXFMTzJaV2dGVUZJQjk1WUhFZWxTaXFONEpGTkNKNE83cDJqZ1RhekR3bXpiRkg2NXlzQ2Voa2ZxUVBYZS03eGJlbkVab3FnZkxWbm5lcy1pMnptYnFfUjhGU3E1ZDhYaWJGby1wVHlFVEdRcmRyRmpkZUZvZG1kWlVOUElna0tzR2V2dFVKcklKOTFXZGQ5Z3RETU0wTmVlQ3dCS09teUlEUkk3WWlsdFJXWlAwUHY5eUszcHlMWG9aRGV6aUttVFZDLXFmcTQ4YXVlbERDMTA0aHI3RmNTT1NzSVVhcEVuUVE1WWJpTDFCQ01DOHM3ckxMdzlEaGhtSWU2UVFHS1ozQUU4WkticHVuNTlRdHE2cjFvQThzbzRkMkZyZlNHZkFFcEhVdnZvVm5V?oc=5",
-     "source": "G1",
-     "date": "2026-12-22",
-     "collected": false
-    },
-    {
      "title": "Vereadores do PL destacam trabalho legislativo realizado em 2026",
      "url": "https://www.pocosdecaldas.mg.leg.br/institucional/noticias/vereadores-do-pl-destacam-trabalho-legislativo-realizado-em-2026",
      "source": "Câmara Municipal de Poços de Caldas",
@@ -3317,13 +3324,6 @@
      "collected": false
     },
     {
-     "title": "Verão começa com previsão de calor e pancadas de chuva",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcGN4dnNHbGpGckhfMzcyTURmQ2VjVTctM0lvNzRIYTduWTlfdmlzSnRVUzRVOUtwQ2I1QzA1Y3FNcVRmRDg4VmNoMkhISDdrLW5rMDlkUnZvajVtVjdUNkpNUXdIODlLekNsWHVIelBmQktPRVFTU0k3bHVjSFdUeWl6UUJ6bWhoTDhXUXF4akR6NV9PNnlBS2k5Nzg?oc=5",
-     "source": "Prefeitura de Poços de Caldas",
-     "date": "2026-12-21",
-     "collected": false
-    },
-    {
      "title": "Artista transforma terras raras em pigmentos e cria obras de arte expostas em Poços de Caldas, MG",
      "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQcEtRVFdGSF9yQjc1UjNvR3g4a2UyVDlqZFdwYmtEb1F1SWtQRE9HMEdNdDJCUUFrTzA5SEU5WDgyQndFcEJOUnB5OEljR20xUERDTDZ5WVBXcWdWRy1DWm1ibEpTQ3NwSE4yUy03cnZmcmtpWFNsNTBnaWxaTUxKamdhRHU0b28yZ0t5QVQ5b0JqNmpVM25aTlJCcVJzZC1GNXpMT055Y3UxRml0RnJDYmV1ZGltZVNVVldhcS1IMXRZRVpNdGpaNjZNVDdIeXk4bmtQMDE0QkphMEZoNm1jdXVfNmNZR1FjWmZIdmpHVdIB_gFBVV95cUxPRnExVElzalRRajd2azZkM0ZxQnozelloQkVET1VrLVRWbUxMclZTX2JOR1hzaFRGTkZmTms4OXZrZzljUDRrdjFFbmJRV2NaVF82Z3h2ODRVT0l4ZDFDMTA4TTVuOVYxYXU1djdDNk01UVRVdU5xcnNDR1ZtTWk5ZFU3bFZuWGx6Q0lRNDhyX1NLWXdOMVdIMlY5TXZxVUtQTFBjajFfbTNNNkdqdE45cHBnNlZuSGM2cXFVSzB1UGFSLVAxanN2d3JsRl9wV1NVSUhCLTBOU0QxUl9xQ0NVenZqV042b3N0WFE3WXdyMU5tYURUNm9GN2ZrMVpEdw?oc=5",
      "source": "G1",
@@ -3335,13 +3335,6 @@
      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPdldDS0V0OEpnZFBiOHZfbkJwN013cGV6WFQxTjdKd3RGZk5YbU1JVFROb1Z4Q1NXMmJpeXJVbDRuMGtQSUhHR3NFVks2ZENjLXhSM3Mza09zMGhrS0hqUVByeEx0bF9hclpRXzJOVVQtak9fUGc3VGZqZ1loLW5ZQlE4M0s5SGphTmdNVWdyUlBzZ0tZeDRNQ1hWR1cxUTRqNWNNSzJzcmx5OWtfRUpSdlB3RlB2X0d1QnZzWlFXdEhVYktEY2s2NlBEbkFtb0t4bEtBZl9DeUhNQWtkd0xKNzVyOUhrczdwS0hEbmZ1UjI4MUxrZEJsUHRUNFdmMjU0WnlBMzVSYzFxTzNQOXFRWWU1VEjSAaMCQVVfeXFMTkhGdEdRa1dzV0lTYjQzZUk0bmlsQVprSUR5NlhneDNlY1R1R0p3ZFBPckpaUDNXSU5oYnViSWNWTjRSaUF1LW45MFdaWW9ibEVZamZBRjdiQm82a255Y3E1dzZYY0JWNnhNX1gyeEhvZko0R0hQdXRNaTZobGFHYkkwSXpRMl9fQkNEbENfOFlYT2JiMnlFSWtXUEtpSVc5ZG1yRkRRTlpoOGQ0cnBlMjFYcGwwLUo0RU9XdTdZR3F0WTFhb2Q2QTZTVGMtdkVzblU2eU13a3B6SXJGSVdwckNrTEFqOTFyTmpCZ3gxcFhqd3h1ZWNMbHY2OEJQaDNjWDBIX0EtS213NklscmtfNkotR3lhTWNnbnZSaFVSNm1CTi1v?oc=5",
      "source": "G1",
      "date": "2026-12-20",
-     "collected": false
-    },
-    {
-     "title": "Gasolina em Poços de Caldas (MG) subiu ou caiu nesta semana? Veja preço",
-     "url": "https://economia.uol.com.br/noticias/redacao/2026/12/19/gasolina-em-pocos-de-caldas-mg-subiu-ou-caiu-nesta-semana-veja-preco.ghtm",
-     "source": "UOL Economia",
-     "date": "2026-12-19",
      "collected": false
     },
     {
@@ -3397,13 +3390,6 @@
      "title": "Artista transforma terras raras em pigmentos e cria obras expostas em Poços de Caldas",
      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQcmZXSVNHTmEzd21Ha2d5WmhTRVhEWFRtNVc3bkVYMUZFRVBEV29lejR3dlZabTVBWUNUbEotTTZBc0JXVTlyNWRJWUZ6ZXc5U0lnWWpMYnFLWVRNcjNEOFlXZnNlcmFSUDB6U09iYU03WHVuSzhWZmxVS1NCSkhkU1hhTnJwOHZHTXIwXzJHQzhWOThhRXJWanpmNmU4S1hBUXdrQ2lQQkJtUWhBTy1rV3R5R3d5bzZEbnhSMFN0WWE1LWo3UE5URnNNOFluNUp2c3ZibGpxM25UWk3SAeoBQVVfeXFMT3NXR2xnem5jVDRDSldaWUFPVFJjem5nMlJGN0NKSG05SmFzVVVMLWFzNEMtSFdCQ1M4YlpyRE9tbW1yYnZVakNKbFkxV0cxOHczQ3ctTXFmZjVBSHZuLTc1YWF1dFpzWUMwenZGN2dfMVp6dE1mVXpOLU80dnd1V2RpZ3BhdGRiQnFEYWhZVE9XUnJZd2E4U21hOEhqMjJKUFRhczVybU5oeW94S3luVnFmMTRvWDMxQzV5Q3l0c2RzdldFMG1hV3dDX01QR2FjaTBUUnJWSXJvZHFtZEIxVU54Mkc5aEdtem53?oc=5",
      "source": "G1",
-     "date": "2026-12-16",
-     "collected": false
-    },
-    {
-     "title": "Mais qualidade de vida para quem mora em Foz do Iguaçu (PR), Poços de Caldas (MG), Canarana (MT), Jaraguá do Sul e Joaçaba (SC)",
-     "url": "https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2463",
-     "source": "GOV.BR",
      "date": "2026-12-16",
      "collected": false
     },
@@ -3492,13 +3478,6 @@
      "collected": false
     },
     {
-     "title": "Poços de Caldas não tem recursos para recuperar áreas atingidas por temporal, diz Prefeitura",
-     "url": "https://www.varginhaonline.com.br/regional/pocos-de-caldas-situacao-de-emergencia-temporal/",
-     "source": "Varginha Online",
-     "date": "2026-12-11",
-     "collected": false
-    },
-    {
      "title": "Poços não está entre as áreas com risco moderado de deslizamentos, mas previsão indica chuva e tempestades no fim de semana",
      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPUUdTY2tkZVhYZHVCMlJNbjNGYW5yOXdJV21kYy13bEY1WUtiV0p6Y2Q2ZkMyR3RmREJtVGVBU253Q0JMdmR0TGNlZ2VIRngwOTI4by1CYlZEMUNKS293ZDFMbkI0TFloWThjRkpGaWc3R2ItTzl6VGhvTWY0RXZIUUxjMUNoMjhBVFFFZDQ1bXhWNVFCNUlGZ1p1dFMzTzd6N0xhWk95VVBiRkhzVVZFeEF1QnFfTzZXMFdnZTBrRkIyaDdoZF9KcUZHbVJOSmphcTRDcTFEMmNjZGwtRmFmM0pHejJoSEdDeFB0aUFBaldQUHJKRnBF?oc=5",
      "source": "Prefeitura de Poços de Caldas",
@@ -3531,6 +3510,27 @@
      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOYXJZanpsV0xOa21WX1FXV1JacjNZZEFROElSY252djM3NzJrLVhPQkNuaTB5SmFpdzk4STA2a1o4TWZLQjhjNzRqVWxLLXpacFFsdXZxM01UREl1NWZJdy1jdzNmdkV4Wkx2MWZ1RktLTjIwRi1mZnpMNHNBaVFnSkVJU3pQb0Raem04TjM0cXlwbHFxMkt0bDFyM05ibThpekZLSFV4QlFOTVBWYldwb0l6TXViY1dDczA0bXdaWFUyMFBTeUpaT0Z5UkdwNGpWejZnU25DVEVYTWJJODloREhoT27SAfMBQVVfeXFMT3pjem1ZbUhfMllXWVlZX19kckZZN2lLZlROd3ZLd29qdTJOanA2REdSZTB0UTY2ZDl2eEpNcFhJSUxWVV9QTkx2UEJZVkVnOUpiRFFLRHBwS1I5YmF2eXQwOHFzazV0T215eWdwLU9qUWxvTElsaHdHUFNBbER2Zk1mbDZkRnRwV3lNLTl6UmQtd1FWaTlBNk0wVDVCVnAtZ1o4dXRzWVh2Vzl4dzBPNkI0b1d4a0FXbmpnMlVMN1N6WHZZQ1pvR0RWU3AwNEFxSkpfeVU2OGNxdUZkZ3Q5SmNWRExPcDkxN1FFdXBuQXVkQXJR?oc=5",
      "source": "G1",
      "date": "2026-12-10",
+     "collected": false
+    },
+    {
+     "title": "Governo de Minas reconhece situação de emergência em Poços de Caldas após chuvas intensas",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNcF9hVVlCZjVhSnIxN3Y3MTFWWGRfMW1sYXN5a0t3d19BLU5LUzN4UlMxbExDZGJ3Q3BtYkhzd2Q1SlUwelJhQ044d1VyZUxqenhPM1o1N21PTkFrYnZVT3V1NTZtSHZ5ZjhzTTBwSXhUMXVKUWo5b0t2SWRPRHk2amNlUzFaU0RCSWZRLVJMQThWVXZKdl9tOS1naThCWnVlVXJUendmb0xhWWNWbkYwOG9VUno5dDZHdFZHWFFmTV9lLXNJOGlzellLYw?oc=5",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": "2026-12-10",
+     "collected": false
+    },
+    {
+     "title": "Deslizamento de pedras bloqueia rodovia BR-146 entre Poços de Caldas e Bandeira do Sul",
+     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxORzJCQ0ZKejA0WTAwdFRhUzU4R3cwcTd4Ylc3TGI5ZkQ0Y05NdmItVVR0RDQ3RmVhMDl4b1RuYlNITGdkRmxqSENseDNDbXozS0NuYW1ENzBSOGg3LVhqaksxdk9UN0F2bFRUZW9KWTR1QW9tNl9NQjlDWUdISnlhRXhYdy1SRFV6dlNqYjN2SkFUNXVIYlJhSjE0V1NIdEsySEdHNUNKLThtWERIYS1wbER5S2VHOWtCTGlfaVRqbmxhQzFZeTdDemNxcGNNc2J1eGZrbzJqRFM5eUN0MUN2OXB3?oc=5",
+     "source": "Portal da Cidade - Pouso Alegre / MG",
+     "date": "2026-12-09",
+     "collected": false
+    },
+    {
+     "title": "Deslizamento de pedras interdita parcialmente a BR-146 na Serra do Selado, em Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPenlFM2VUMTM3S3JRTWJ4VGgyVm94dUoya0FSMEEzbG5IUzBNX2F3dWtoTUt6NGNfZDhpOUhIVDZFWXZlVVMyMkNieXFWSS1IT2Y4VEV0OVVRVlJjRXhZWFVmNE9rb3lYWVRXcjlNYVdWTkNEeFJOX0kydThLY3BLX3dYN001RzhpRHlqemg2azdzRUpNV0NNYno0TXZ6VXFZTHppa1lzaFRiT011OEd4M3lOTkdGVmNNS21V?oc=5",
+     "source": "SulMinasTV",
+     "date": "2026-12-09",
      "collected": false
     }
    ]

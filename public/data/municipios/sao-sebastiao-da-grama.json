@@ -5,10 +5,10 @@
  "ibge": 3550803,
  "lat": -21.7108,
  "lon": -46.8208,
- "generated_at": "2026-12-28T21:14:13.402Z",
+ "generated_at": "2026-12-29T16:40:06.621Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "title": "São Sebastião da Grama",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "São Sebastião da Grama é um município brasileiro do estado de São Paulo. Sua população estimada em 2026 era de 10.484 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "qid": "Q1648307",
    "url": "https://www.wikidata.org/wiki/Q1648307",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "ISS006-E-38286 - View of Brazil.jpg",
@@ -56,7 +56,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7108,-46.8208"
   },
   "inat": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "place_id": 25316,
    "place": "São Sebastião da Grama, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=25316&quality_grade=research",
@@ -188,7 +188,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "name": "Câmara Municipal de São Sebastião da Grama",
    "site": "https://www.camarassgrama.sp.gov.br/",
    "items": [],
@@ -196,7 +196,7 @@
    "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
   },
   "culture": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "counts": {
     "agente_cultural": 1
    },
@@ -219,7 +219,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -292,7 +292,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -302,7 +302,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "areas": [],
    "rivers": [],
    "springs": [],
@@ -315,7 +315,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "História",
@@ -351,7 +351,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "population": {
     "value": 10441,
     "year": 2022
@@ -373,12 +373,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "see": [
     {
      "name": "Museu Prefeito Araken Cruz",
@@ -403,7 +403,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "name": "Cachoeira do Fartura",
@@ -421,7 +421,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "name": "Centro Cultural",
@@ -468,7 +468,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "kind": "guia",
@@ -511,7 +511,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -520,13 +520,13 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para São Sebastião da Grama (SP): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
-     "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxONkp1S0tERXdBU25LSGVjbkY0TmtNRTc4YURJaHJTNVczdlIyN2k1UmRCNVBtNDNWMXM1MV95azFhRVF6ckdWeWJjRW9wRzB0S1ZqcG5sQ2hRUFV5U1ppSDh0Z1N1MzJzYlY5bm5kdGpxUkF6N21uazFxcTFPXzlMMDF6RTkzVkRJSGJBU1dRRm5sZVN5RXh3UmNWMm5Hc2VCWHNfZV9qY01IcU85ZXlWRjVyd19weEVWc3NNUS0wRVRBMHg1aUZoME52Z0xEUEVEalNETVZ2TWw3VjRvOWFWTVFzdVZpUUJuSjk3Vm1xeS1JYU8wU0x1dTAzU1hXN1d5Sm10S3pFcmVWMWdpdFZjZm1QTXNYOUo3ZHEyeDNGbVBVNlh20gGzAkFVX3lxTE9xT0dCWl9BLWtpeW9YSXVsLWpvWjd0SFA2enlTTXgyMjJheVpsZXdsUUkxMDZFM293akphbGdqQndjSk1yTWdjQTRIdFV0SlB4ekh0WHd2dW1DdGFBZ0pqb1l6cDhkRkEycmp0aHU1Z01FVXZVOTNFQUxpUk5SWUVwRjZGdHRFWHAwbnN1QTFEbFo2WkM0a1NHeXJaWUNaNjRoV1ZNTnhVUktITnprempLLTU3OG12aDBHSWc3YzQzSUVhUU1EdnRKUVZiVVlqWlVhamlPTmNyM3h4V2NzMHAwSEJueWIza05Bbm9aVGozZkFpSEZwLTI0OU5oMjlDZ0RiMDVMbUhtUGNqd2F2X1p5c0JRUUd5cFl4REpjOFdONWl4X1ptVEZlZDhkc3AxOTNXLWc?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPOUYxc2tVMmYzUnZ3WWlGVFQ2ajNYa3J3Y0FIU2Z0bW4tLUlSNElEYnlwaVBhX0RFTE1iR0RjUm5qTUstN2kzT2JnNmIxbkhCcElxUl8zQW55bHRRY0ZuRkg2MGplVWlkeGZQUlZYQ0R4RmZaSHQwQ3RrTUFVWTk3UjdPQjFhVUtNc25LRE1SZklRQkQ1ZTdHZHZSbkNkMWRaaTdqSWthNXp5T3F4dlpGbGZobTlEMUs1RTBodmNyYVo1UGJZallRUFRINXk0c2hObTAzS2JBUFZSNEdYNVQtZzJzNzBNWU9RVEU4QVV0UHlxaEc5alQzQnd4TF91TXQ0c2MtV3F4bi10c1hfMDNjS0tWWk1USlFVZXA3RHdnYTR1N3h60gGzAkFVX3lxTFAtbnk4Y1Y5bTBlZkFFLVFGeHBHR3M3X2JlVG03M2Vqd19fNThaeDUzQ1VwdlJ0MWZfQjZ3bGlTZ0ZjUGp0bmJxejlhLXQ0c21hV1lfeGdQRkExaUdiczNST0ZURFQtSVVzdEstbHRoZmVFZ1FSbWhzSXo3dUk5RFYyaHpad2tMR1RYVVhZN0VkRzhaOEtTTlF6ZER5TWNjYTIwOHYyVDZWLTlxVnZoZ2NabGNBOXplVmhGU09ObkFHU2c3dXBjSVc5ZWhZYlFZSmVfaGJ3MmQ5cUhuU2gzQmtUcVZiTUZHSTZCaWExaXE3V2o2NFFqZ3gzOXI3V1FSTEZHUW9oTlI5ekUybmliY3RxRHRXZWtucjJKUnhydHNHNTB3d2tkTjFSVG9yRnZOVGJsMUE?oc=5",
      "source": "G1",
-     "date": "2026-12-20",
+     "date": "2026-12-21",
      "collected": false
     },
     {
@@ -562,13 +562,6 @@
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOOTlFeUdqUzlpMUpydGdCLVQwU29mNjB2empiYVY4Q1VQSjVhN3ZXanh3RmlkcFozcmplV0VVX0xzdTBZRFBtbDRrUEhqWE5yQ0hSRXdzZTR3SjMxLWkyNERhRnEtNFN0MHltNmd0WFo2YURKQ0lXT0NEZTZJZTJDdXdoMzRfZGpINHVEWlF0ZnQ3akJ0WWttbUlhMmZqT3RTM0lv?oc=5",
      "source": "onda poços",
      "date": "2026-11-01",
-     "collected": false
-    },
-    {
-     "title": "Poupatempo Móvel atende Cesário Lange e São Sebastião da Grama nesta semana",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUGs4UUE5N3NXZXFqRHFhRnF2ZUtfZ1dPTUlsTmt1SGhyeDNMYjVkRlVtTzhzYUpTaUVZSi1ZTmZyMkxITzVCR0VidFZsMktiVUhhS2lCZXNWOGpQT1J3S0lfYUpRcXFLUXNLWV9MTDlnN05UZWNSNldYN2M3MW5lNDZQMVBLTFNVdDBlcE41OGo1YklKTmJvcTkwR2U1T0o3Vmc?oc=5",
-     "source": "agenciasp.sp.gov.br",
-     "date": "2026-10-26",
      "collected": false
     },
     {

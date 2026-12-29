@@ -5,10 +5,10 @@
  "ibge": 3513900,
  "lat": -21.6614,
  "lon": -46.7392,
- "generated_at": "2026-12-28T21:14:13.402Z",
+ "generated_at": "2026-12-29T16:40:06.621Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "title": "Divinolândia",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Divinolândia é um município brasileiro do estado de São Paulo. Sua população estimada em 2024 era de 11.314 habitantes. O município é formado pela sede, pelo distrito de Campestrinho e pelo povoado de Ribeirão do Santo Antônio.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "qid": "Q588987",
    "url": "https://www.wikidata.org/wiki/Q588987",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "Divinolândia-SP - panoramio.jpg",
@@ -56,7 +56,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.6614,-46.7392"
   },
   "inat": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "place_id": 24902,
    "place": "Divinolândia, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24902&quality_grade=research",
@@ -188,7 +188,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "name": "Câmara Municipal de Divinolândia",
    "site": "https://camaradivinolandia.sp.gov.br/",
    "items": [],
@@ -196,7 +196,7 @@
    "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
   },
   "culture": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -204,7 +204,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -277,7 +277,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -287,7 +287,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "areas": [],
    "rivers": [
     {
@@ -305,7 +305,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "História",
@@ -379,7 +379,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "population": {
     "value": 11158,
     "year": 2022
@@ -401,12 +401,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "see": [],
    "stay": [],
    "source": "OpenStreetMap",
@@ -415,7 +415,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "name": "Cachoeira do Campo Redondo",
@@ -443,7 +443,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "name": "Bosque",
@@ -530,7 +530,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "kind": "guia",
@@ -573,7 +573,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -582,8 +582,15 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
+    {
+     "title": "Prefeiturade Divinolândia",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOeHE5aFVCV1N6ZEYtTzdLTDladlhBazdZTm55RlM2T2hMRzFsX1pNMjFEQWs2V3JBRWtQa0plVEdTQlVUT0U0ZnhGWmlhSnZHbzBQeXdBYmlkTmRTUEp3cVY3X2Q2a21LNGgzeVk1SGlVNXpsMTBPZTBzOURoYW8xNEl2TWs1UkF1MFh4UXVKUWdycElvMGtoUmRpLXdER0hLU1dQRTA5MFBmZFFHYzg3Z1gzWlBfeWZj?oc=5",
+     "source": "Prefeitura de Divinolândia",
+     "date": "2026-12-24",
+     "collected": false
+    },
     {
      "title": "Previsão do tempo hoje para Divinolândia (SP): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
      "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxPamZNTlg1bk4wTmJlaEhXYm4xTTlhbUFfT2JsZjFzWTBOV2M3TW9CUGg5RHpDUGdNNG5FSUtwY0FHYURBYXFra2tEa1JvT1dtSW1WWnhUT3lWbmFhX2NLQVhsckRGa2xpbWdKbEZzb2tiQ0h3dXNqN0Q1TFlFMzhVVS1LYUxaVkQ0Wm4xemx1OFhnQ0prZ282dDdtTURCWlZ2OUhZNGc2aC0wNTZzOTFSOTh0dUY3OGU4Tkdsbk5QUmVseEVYakpxdmp0Nk8zYURHVHl4OEI5WmY3TW5GdjJXUFJPMXluMksza3hJeTFEQjdfbmZ3cTNXTzNNbC1VaUdWdlJWdy1MVXFMaE5lMkNTaHpsVEZETVRHc2MwWV84OTRzYnk1Z1NfLWJWSW3SAbsCQVVfeXFMUEVBaW9pNHNPUTEwam53QjRKZTJlUW5LUkxVXzhwU3VpZ1kzTk9DLU1LUVVLM0w5NW0zTThxQ0toNE1ib01WNXNvelg0em5hMmFFa3VuVmc0d2pNeEZ4V1pEYk1sSU42eEJTTVE0M016N1NKNmxLVjh1UlZKSENJR083UDluTEtHTWNYck9TbWJRNGVjUEZsX0s5VlpFUXpwUHNmZlJmeUJkb1Foa2ZidEo1aklZTUJUd2pyQkZSR0htUXRFczFzQnlfUTV5X0NHRW45cHM4T3ZLenhaZzZDM2U2aWJicFpXRGxQNmlWak10ajZ1OHJTWVFoOUJCcDhEbV9SU3pJa0ZtWEVDdWM4WkdQVGdZdjRQTzhnNDhwcHQ3R2huUTI1TjBXUnBheDZMNFRIOG10RER0YVc4?oc=5",
@@ -599,10 +606,10 @@
      "collected": false
     },
     {
-     "title": "Prefeitura de Divinolândia",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMV9qNGZNbDJBa1M5Q0VoYTdwSnNIR2x2QWx6ZU92WmFBeHFPVkxucUY3SFVpTHh5d0FSSG1JQzBQanlRb3F5LTI3bGhLQXFIOWhiTzFQUF9WWHliWUJGblkxbmgzVlpOdE1CencweGhnOWxmSjNsZzNpR0NlWC12Ylg3S3lWVUR4YnZNQ19VTFE2dkVBMW5MaDRjT0tTX2ZFNUlfckM5MXF0MmwyUGpDSVJQaGhDT2E4?oc=5",
-     "source": "Prefeitura de Divinolândia",
-     "date": "2026-12-16",
+     "title": "Previsão do tempo hoje para Divinolândia (SP): Sol com aumento de nuvens e pancadas de chuva no fim da manhã e à tarde; à noite, temporal",
+     "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPVTBFanp3OHJUcFV5TzVkV3dVVFlXem5hUzR0b094eEtnekhZck1QejZSWW9nUXpYYWNTRTM2aldOM2RyMTJrdC1US3lsektNVG1hTEROSnlnY3BLd2dmdGJTdVU1RU1TaVJPeC13eXZZRjNpSW9BTUJFSklkdEI4dUJwblBYVEp0ZEZlYVlxV3BoRVh6UjV0WHJ3T1FUMm1ORFhYNV91TXNRM2JIUzBBaldoU24xam43RXlKNFdhQldxc0txc0Q4cEVNdTNsdzVQVm5qNlFERWJ5MXhBMHRpa1hOWEVSbDRoM295NnFKOEdaWTBXUTZmTi0tb3k2eTByQWs1Ql93aEM4MGNOMENERHhOTTZFWFnSAaYCQVVfeXFMTlQ2elNpUGhVb0VKekN3ak1rVGlUTnlaMHc5WnlERDNpM2d3Z05kUXdTSlJweEhKMHJlRzFRTktJNUczWFpLRjRkUUlOdnRhOU9YaExLTXo2bnNaZElaUFN1UDdkb0dURXhKeUxxUVQ4U3RoaTZUeExtY3Vac3BWVjRxOWEwN3hZNERBN0ZkS0lKNklBQkd1NzBhSUFkTHdCc1dDV21MczA2ejhaa2pNMXgzWHpKZE8yZWY0X0VBUUhQMmItbUEyemJWelBIZWVtMy0xU2ItSHI4aDBIQTBDd0NiTzVPZ2FWSHNFbUdyT2pLWmJ3bHUzX2xobUZVQjlidEZZMXdTRXJ5M3N5Nl9SZ3l6OC00MENucjB5UjZrbTR4TkN0b2NB?oc=5",
+     "source": "G1",
+     "date": "2026-12-18",
      "collected": false
     },
     {
@@ -620,6 +627,13 @@
      "collected": false
     },
     {
+     "title": "RETIFICAÇÃO DO EDITAL: NOVA DATA DA AUDIÊNCIA PÚBLICA SOBRE A REFORMA PREVIDENCIÁRIA",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQM09jSFBXT0xkbE9adWNETDlpb01HRzlSYlctcy1NeDFkVTBVNVJmdmZNMllwREF0aXoxMTlrWUM0di1HZ1kzd3ptWUxWd2xfNlFnRkN4NG9YWjVkNkYwOVhTLXB1bFFva1pFRnM3emNMQnRMREFhRWVUSnU5V2pqUnBzejJ4U2JvNWhXVEN3OWt1eXRNeWNzMm1qTlpWUnM0eEVMaWVLNWdkZEMzR2hHRXdiNXREQmJucGFrcV94amRNSDdVT2hJWDFvOFA?oc=5",
+     "source": "Prefeitura de Divinolândia",
+     "date": "2026-11-13",
+     "collected": false
+    },
+    {
      "title": "Chuva deixa estradas intransitáveis e prejudica produtores rurais em Divinolândia",
      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQYTBzOGxEaS05Y256cGVJc3Y2MktGZTd1elRkejg4VXZQN3hmMHZZejRPNTAtd25rT25FRzg0N2RsS3BfVUJUOVBuTjktaHFjcnlTbXlpZ3VwQUIzOWNaN0txVVBVMjVBazhBV1l1SFRqeUZseGZiUk82b0VmSkxzOXFQWG5famREeFUwYzFvTzFqNDBZSVFHb0NDZ2t0V2hrYUEyNnNrMmZpaDJSeWlNQWRhSEp4bDB1ZG94VHN3MTA2RmM2bTVpdnozcURJZHhQTGVhMXg0ZjRPdjlGQXJwMmZadEVTc2hTNmRXWEdCblQ5UkNKZ0lkNEh1Q3JuTHZJTExfRlBR0gGUAkFVX3lxTFBUZlUycXRtQ2VzZ0puTHJfU0NhSzJrRHZJM1otNEFzSC1OS1QzVUFMaTUyTlowbkpZazhVcmRKaDRyZk5lWVhyd0JWOTltYW9mRzdFdUxFTUVRQ1BzVXRSb3RjenpGZnJkc0U4b0x3UFc4SGZxSFp3TFZsM1VlcEZhUTRHc0d3cEpfM1d5Z214XzAzTnVGdDJHUF9zNjk4YWUwRUdaVzNBbVpuTTJZOHVFSklQOFZ5UjNBMnZEWmJwdjJ1Rlh6NzU4ZUpaLTRCbEhqczlwQ0NtS2w2MDI3LUpteU5VR0daSndmR2tvUTF0T21PaE95RGQ3MUtpZ3pNcGRQcFB4TkhwREpCdmRfdDVraktOMw?oc=5",
      "source": "G1",
@@ -627,10 +641,10 @@
      "collected": false
     },
     {
-     "title": "Prefeitura Municipal de Divinolândia",
-     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13bTRNU1RiU1JhZXVnOXFLOEdLSWJUOF9naERSWi0ySExEN0o4NVZBWkNnSURCR3AwYVo4dVIyTGkwb3AwVDl0QVJZNWhQTmJnMjdUdVBmRkZSZHVkdUFERDdCc1AxVl9NTmIw?oc=5",
+     "title": "Prefeitura de Divinolândia",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE81bjZxOXV0ZVZwZmdzXy0zMW1TNlI0azRKaDlBY1B4LUFURkpTaUdBR1BtcUVlSmFUbC12dWVxWHpBUjVrVjBpeTZod1pQcjZ3WWtIRW1oM0N6QU02cnZQdmFPQ3VDLVdj?oc=5",
      "source": "Prefeitura de Divinolândia",
-     "date": "2025-11-24",
+     "date": "2026-01-26",
      "collected": false
     }
    ]

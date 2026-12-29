@@ -5,10 +5,10 @@
  "ibge": 3108404,
  "lat": -21.6424,
  "lon": -46.3937,
- "generated_at": "2026-12-28T21:14:13.402Z",
+ "generated_at": "2026-12-29T16:40:06.621Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "title": "Botelhos",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Botelhos é um município brasileiro do sul do estado de Minas Gerais, na Região Sudeste do país. Localiza-se a oeste da capital do estado, distando, desta, cerca de 455 km. Ocupa uma área de 333.666 km² e sua população em 2022 era de 14 828 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "qid": "Q1756413",
    "url": "https://www.wikidata.org/wiki/Q1756413",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "Fórum de Botelhos 01.jpg",
@@ -196,7 +196,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.6424,-46.3937"
   },
   "inat": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "place_id": 21734,
    "place": "Botelhos, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21734&quality_grade=research",
@@ -328,7 +328,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "name": "Câmara Municipal de Botelhos",
    "site": "https://www.botelhos.mg.leg.br/",
    "items": [
@@ -414,7 +414,7 @@
    "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "counts": {
     "agente_cultural": 3
    },
@@ -461,7 +461,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -555,7 +555,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -565,7 +565,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "areas": [],
    "rivers": [
     {
@@ -583,7 +583,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "História",
@@ -629,7 +629,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "population": {
     "value": 14828,
     "year": 2022
@@ -651,12 +651,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "see": [
     {
      "name": "Cascata",
@@ -716,14 +716,14 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [],
    "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "name": "Bambuzeiro amarelo",
@@ -780,7 +780,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "kind": "mapa",
@@ -815,7 +815,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -824,7 +824,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-28T21:14:13.402Z",
+   "fetched_at": "2026-12-29T16:40:06.621Z",
    "items": [
     {
      "title": "Explosão em padaria em Botelhos deixa funcionário gravemente ferido",
@@ -848,6 +848,13 @@
      "collected": false
     },
     {
+     "title": "Resumo das Atividades – Exercício de 2025 – Secretária Municipal de Agricultura e Meio Ambiente A Secretaria Municipal de",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQUWpwZzNyV2VmNVlUQkJ5dW1vVWlncUI0NGs5MVA4YkI5al9HM3dsVVRWN3k4d0luRWdlemMza0dpc1dmNzl6NGFCcUlraHVhU3RseFdydURfXzhmTXdJWllJYkhLcElFMUVfX2hhRTJlZmVtdzR0emJFSnhuV2VCZmFoWFZPSHdwV1lXYTlCTmxBNXpJUHY4RnNwWGo4b0tmM3ZtdmFRclM1aTVYbXBKU1lmbU5EUFJJSV9DMDk5cEYtQXJoN2E1dXFSVjZZUQ?oc=5",
+     "source": "Prefeitura de Botelhos",
+     "date": "2026-12-21",
+     "collected": false
+    },
+    {
      "title": "ESTADO DE MINAS GERAIS PREFEITURA MUNICIPAL DE BOTELHOS",
      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE52TlVvdDd3QlRJU2RaLVBvaDRDbzl5RjVHdV9mbVFIN1RtU1VZRFNrNTdmcGw4R3ZBd1J3ZVNYU0VUOXNtZWF3bEVvSnpuVnVDcU9BVXFjRXlmWkxhVnNYVTBoT1A4OXRQXzNXMQ?oc=5",
      "source": "Prefeitura de Botelhos",
@@ -856,7 +863,7 @@
     },
     {
      "title": "PREFEITURA MUNICIPAL DE BOTELHOS",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQb0d2cU5tRVNXZXhITFlPTUNXek5pX0pLZ2dxRURKdk4xNGdwaEVaakhna3ZMR2ZwU3RLbHhOZmRLY1hMVzdJdlBSWDVtZXB0UV9ydmxtNU5lZUw3UTlOTGVuRmxLZ0RqMWNCQnFGb1pjbl94cDF5cWpySUJWTUFuZ1hVUUFNWWlVTHlaSmxwTkJDTEswMDdESW1scDZSQ3hSVjRjdnJ0UzBiUEotaVQ3T0tqWkZJNGVkVDMwRlo1VQ?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxORDdvcWh4YjdLQ2JtbVJERnRzUDdPY2lmOGx0cGp6V19EREpJb19XM3hrMm16SUoySzNRbnFwcE11eUlRUnBzVGdjaHpnQU1nVGU3RDIzRG1SV1gzMVZpbzVGRTJ1c0dyQTlRQ1lfNTRQWDZ3clVrR0lPZ2tHQzQ5TndaSXI0VzJGanM1R09zLTRDWnJfclRlVmFmbE5SN09IRWJqZTh6MmRwN2ZuSkk2bXBDdFJYS3VaNm5RX0Jn?oc=5",
      "source": "Prefeitura de Botelhos",
      "date": "2026-12-20",
      "collected": false
@@ -887,20 +894,6 @@
      "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxQdUptRDE4R1pBaEdPb2ZJWmZhU044Rm1HMGJXREZyeFlkM0p4M2lUM2pQb1k2OGd4Nk54SnQwM2xndG5zY1FWT0theXhRd0d5TkI4UDgtUTFjSmtSUkRqVUJadC1OdWdPNEs3NjhFS2llTlA5S0J5WkxncXZUOWgzWUtfSGk2MFVMd2ktYWd2cGtEY24wNHhvUTBTdnpNYW1LOVdpT09DcGJueXQtOWlHamgwTWhfQUdRVk4yZU0yTG84aGtrdkVNZkFOdXV2Y05tQ251SEJJcW00WDJjbEVZdzRjanVldF94S1ZtMllFTXcwY3J2QTdZcUhpWlZ5Yl92b091dEVQRTU1QmQ1dGpqSkVnRUxwTHVXeEo4OWR3Y1JjRHloYXhVeFBpS1Fjbjd1WHfSAcACQVVfeXFMTzJvVFI5OG5KM0ZBZVF2Z19aY0NLNFhXQzIycFoxSEZJbVdKVGVnUlc4TFdMbFFSd1c3b05XRThGb2l0bEJEdWpld3BWVXZZS0JRRHFXejBFaXk1Y3otN01SWWRyVGxyaDhxZXItU2UzS3UxazlfNUk4UmVGdFJoWmsxOU9zQS1EX0owdUtkSy1zZHNjTXl2ajJyRUxJXzNySHFvV0NIdEJHTkxfUTJuaS1hVzFlTG1pMGE3aHdrUlMzWGhqemlCVXVvWTRtQ2o5N1oyWmtkbS1WUWVLWW5qcGhjUktueHp2RldjeEZ3cVZEN25iMF83NmdORGxweUN6ZUpoRHp4aGstc2VaUXhuQjZJSHJNeUNNc1FJYnNXZm4wVUVwVkNPR01ORkV6Tnd5UGFiLVZPczNjMm9JeENZLWo?oc=5",
      "source": "G1",
      "date": "2026-12-18",
-     "collected": false
-    },
-    {
-     "title": "Cultura, Esporte e Lazer",
-     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9JNUQ1Tmg1X01scVBNQW1YN193XzFNTHotb1p2azFvbW93d0hia0ppZTlQN0xWRUdkRmhrZl9zaWUxMHRPXzFIazBiYmNqY3ZiX2NBVnhqVV9GZXFqMzZaNllrazBia2J3SzZNdjlNV3M?oc=5",
-     "source": "Prefeitura de Botelhos",
-     "date": "2026-12-16",
-     "collected": false
-    },
-    {
-     "title": "Decretos",
-     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAxcFQybzl1MTB3MmhTV2pCQjctVWxwSkQ2NmxVOWxXeXFVakJMZkUxRUI3MHFzN2JDYV8zcTE1UW4yNUl6cTFXd0pDdGNWTlUycldLcDI2UFZrZDR3WXpn?oc=5",
-     "source": "Prefeitura de Botelhos",
-     "date": "2026-12-16",
      "collected": false
     },
     {

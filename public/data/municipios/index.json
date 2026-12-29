@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-28T21:14:13.402Z",
+ "generated_at": "2026-12-29T16:40:06.621Z",
  "cities": [
   {
    "slug": "caldas",
    "name": "Caldas",
    "uf": "MG",
    "counts": {
-    "news": 38,
+    "news": 40,
     "camara": 4,
     "photos": 18,
     "species": 93,
@@ -15,7 +15,9 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "falls"
+   ]
   },
   {
    "slug": "pocos-de-caldas",
@@ -25,7 +27,7 @@
     "news": 40,
     "camara": 15,
     "photos": 18,
-    "species": 606,
+    "species": 611,
     "culture": 107,
     "pnab_links": 2,
     "ucs": 1,
@@ -38,7 +40,7 @@
    "name": "Águas da Prata",
    "uf": "SP",
    "counts": {
-    "news": 21,
+    "news": 22,
     "camara": 6,
     "photos": 18,
     "species": 299,
@@ -86,7 +88,7 @@
    "name": "São João da Boa Vista",
    "uf": "SP",
    "counts": {
-    "news": 13,
+    "news": 14,
     "camara": 15,
     "photos": 18,
     "species": 290,
@@ -127,14 +129,16 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "osmplaces"
+   ]
   },
   {
    "slug": "divinolandia",
    "name": "Divinolândia",
    "uf": "SP",
    "counts": {
-    "news": 7,
+    "news": 9,
     "camara": 0,
     "photos": 1,
     "species": 113,
@@ -150,7 +154,7 @@
    "name": "Santo Antônio do Jardim",
    "uf": "SP",
    "counts": {
-    "news": 12,
+    "news": 13,
     "camara": 6,
     "photos": 3,
     "species": 455,
@@ -166,7 +170,7 @@
    "name": "Botelhos",
    "uf": "MG",
    "counts": {
-    "news": 15,
+    "news": 14,
     "camara": 15,
     "photos": 15,
     "species": 22,
@@ -182,7 +186,7 @@
    "name": "São Sebastião da Grama",
    "uf": "SP",
    "counts": {
-    "news": 8,
+    "news": 7,
     "camara": 0,
     "photos": 1,
     "species": 315,
