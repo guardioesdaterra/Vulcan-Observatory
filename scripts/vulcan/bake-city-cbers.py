@@ -39,7 +39,7 @@ def search(lat, lon):
     dlat = RADIUS_KM / 110.57
     dlon = RADIUS_KM / (111.32 * math.cos(math.radians(lat)))
     body = {"collections": [COLL], "bbox": [lon - dlon, lat - dlat, lon + dlon, lat + dlat],
-            "datetime": "2025-06-01T00:00:00Z/2026-12-29T00:00:00Z", "limit": 20}
+            "datetime": os.environ.get("CBERS_START", "2025-06-01") + "T00:00:00Z/" + os.environ.get("CBERS_END", "2026-12-29") + "T00:00:00Z", "limit": 20}
     req = urllib.request.Request(STAC, data=json.dumps(body).encode(), headers={'Content-Type': 'application/json'})
     d = json.load(urllib.request.urlopen(req, timeout=90))
     return d.get('features', [])
@@ -70,10 +70,18 @@ def bake(slug, fetch_only=False, tile_only=False, radius_km=None):
     if not feats:
         print(slug, 'sem cena'); return
     feats.sort(key=lambda f: f['properties'].get('datetime', ''), reverse=True)
-    print(slug, [f['id'] for f in feats[:3]], flush=True)
     dlat = RADIUS_KM / 110.57
     dlon = RADIUS_KM / (111.32 * math.cos(math.radians(lat)))
     bbox = (lon - dlon, lat - dlat, lon + dlon, lat + dlat)
+    # A busca devolve cena que apenas toca a janela. Aguas da Prata fica 200 m ao sul do limite
+    # das cenas 203_140, e essas entravam como "mais novas" e voltavam 100% vazias. So entram
+    # cenas cuja pegada contem a janela inteira.
+    inside = [f for f in feats
+              if f['bbox'][0] <= bbox[0] and f['bbox'][1] <= bbox[1]
+              and f['bbox'][2] >= bbox[2] and f['bbox'][3] >= bbox[3]]
+    if inside:
+        feats = inside
+    print(slug, [f['id'] for f in feats[:3]], flush=True)
     if tile_only:
         if not os.path.exists(cached):
             sys.exit('sem cache para ' + slug)
@@ -111,6 +119,10 @@ def bake(slug, fetch_only=False, tile_only=False, radius_km=None):
         scored.sort(key=lambda t: t[0])
     print(' cobertura', [(round(sc, 2), f['id'][-18:]) for sc, f in scored], flush=True)
     feats = [f for sc, f in scored]
+    # SCENES=1: le so a melhor cena. Cada leitura remota custa ~40 s e a segunda so serve para
+    # tapar buraco; quando a primeira ja vem com 0% de vazio, ler as outras e tempo perdido.
+    if os.environ.get('SCENES'):
+        feats = feats[:int(os.environ['SCENES'])]
     for f in feats[:3]:
         href = f['assets']['tci']['href']
         more = None
