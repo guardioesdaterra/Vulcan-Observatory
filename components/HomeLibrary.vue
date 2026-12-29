@@ -7,14 +7,18 @@
     <label class="hl-search">
       <span class="hlib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
       <input v-model="q" type="search" :placeholder="t('Busque por cidade, acervo, pessoa ou assunto')" :aria-label="t('Buscar na biblioteca')" />
-      <kbd>/</kbd>
+      <button v-if="q" type="button" class="hl-clear" :aria-label="t('Limpar a busca')" @click.prevent="q = ''">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <kbd v-else>/</kbd>
     </label>
 
     <div class="hl-tabs" role="group" :aria-label="t('Filtrar por tipo')">
       <button v-for="f in FILTERS" :key="f.k" type="button" class="hl-chip" :class="{ on: tag === f.k }" :aria-pressed="tag === f.k" @click="tag = tag === f.k ? '' : f.k">{{ t(f.label) }}</button>
     </div>
 
-    <div class="hl-sub"><h4>{{ t('Explore por caminho') }}</h4><span>{{ t('cinco entradas') }}</span></div>
+    <template v-if="shownPaths.length">
+    <div class="hl-sub"><h4>{{ t('Explore por caminho') }}</h4><span>{{ shownPaths.length }} {{ t('de') }} {{ PATHS.length }} {{ t('entradas') }}</span></div>
     <div class="hl-paths">
       <NuxtLink v-for="p in shownPaths" :key="p.n" :to="p.to" class="hl-path">
         <b>{{ p.n }}</b>
@@ -23,6 +27,7 @@
         <span class="hlib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </NuxtLink>
     </div>
+    </template>
 
     <div class="hl-sub"><h4>{{ t('Explore por acervo') }}</h4><span>{{ shownAcervos.length }} {{ t('de') }} {{ ACERVOS.length }} {{ t('coleções') }}</span></div>
     <div class="hl-acervos">
@@ -114,6 +119,9 @@ const summary = computed(() => {
 .hl-search span { color:var(--acc-t, var(--acc)); font-size:17px }
 .hl-search input { flex:1 1 auto; min-width:0; border:0; background:transparent; color:var(--ink); font:400 15px/1.3 var(--sans); outline:none }
 .hl-search input::placeholder { color:var(--mut) }
+.hl-search input[type=search]::-webkit-search-cancel-button, .hl-search input[type=search]::-webkit-search-decoration { -webkit-appearance:none; appearance:none; display:none }
+.hl-clear { flex:0 0 auto; display:grid; place-items:center; width:26px; height:26px; padding:0; border-radius:99px; border:1px solid var(--hair); background:rgba(255,255,255,.05); color:var(--ink); cursor:pointer }
+.hl-clear:hover { border-color:rgba(255,75,31,.55); color:var(--acc-t, var(--acc)) }
 .hl-search kbd { font:600 .56rem/1 var(--sans); letter-spacing:.1em; color:var(--mut); border:1px solid var(--hair); padding:5px 8px; border-radius:6px }
 .hl-tabs { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px }
 .hl-chip { padding:9px 14px; border-radius:99px; border:1px solid var(--hair); background:transparent; color:var(--ink); font:600 .6rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; cursor:pointer }
