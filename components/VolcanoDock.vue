@@ -220,7 +220,10 @@ function build(){
  let s=`<ellipse class="hit" cx="${cx}" cy="${cy}" rx="${q*1.25+10}" ry="${q+12}"/><g transform="translate(${cx} ${cy})">`;
  regs.forEach(r=>{
   const X=r.cx*q,Y=-r.cy*q;
-  s+=`<g class="k"><path class="c" d="M${r.u.map(pt).join("L")}Z"/>`;
+  // Cada ícone é um alvo de clique de verdade: sem role/aria-label ele não existe na
+  // árvore de acessibilidade (é SVG), e leitor de tela e teste automatizado não o alcançam.
+  const _lb = r.s < 0 ? String(D[r.g][0]).replace(/"/g, "&quot;") : "";
+  s+=`<g class="k"${r.s < 0 ? ` role="button" tabindex="0" aria-label="${_lb}"` : ""}><path class="c" d="M${r.u.map(pt).join("L")}Z"/>`;
   if(r.s<0){const ks=q*.11/24,b=q*.17;s+=`<rect class="badge" x="${(X-b/2).toFixed(1)}" y="${(Y-b/2).toFixed(1)}" width="${b.toFixed(1)}" height="${b.toFixed(1)}"/><g transform="translate(${(X-12*ks).toFixed(1)} ${(Y-12*ks).toFixed(1)}) scale(${ks.toFixed(3)})"><path class="ic" d="${GI[r.g]}"/></g><text class="lb" x="${X.toFixed(1)}" y="${(Y+b/2+q*.075).toFixed(1)}" font-size="${Math.max(10,q*.062).toFixed(1)}">${D[r.g][0]}</text>`}
   else s+=`<text class="num" x="${X.toFixed(1)}" y="${Y.toFixed(1)}" font-size="${Math.max(15,q*.09).toFixed(1)}">${r.s+1}</text>`;
   s+="</g>";});
