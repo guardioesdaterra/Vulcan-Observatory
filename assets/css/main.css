@@ -268,6 +268,8 @@ html.light body::before {
     repeating-linear-gradient(-45deg, rgba(255,255,255,.35) 0 1px, transparent 1px 5px);
 }
 html.light .sec { background-image: radial-gradient(120% 90% at 50% -10%, rgba(255,255,255,.55), transparent 55%) }
+/* Faixa editorial do home: preta nos dois temas (o mockup aprovado é escuro); sem isso o texto branco some no modo claro. */
+html.light #home-second { background:#0a0a0b; background-image:none }
 /* Icones do cabecalho no claro: o circulo escuro vira tinta leve, senao o icone escuro some dentro dele */
 html.light .vh :is(.vh-ic,.vh-burger,.vh-search,.vh-theme,.vh-lang button) { background:rgba(13,13,13,.06) !important; color:#0d0d0d !important; border-color:rgba(13,13,13,.14) !important }
 html.light .vh :is(.vh-ic,.vh-burger,.vh-search,.vh-theme):hover { background:rgba(13,13,13,.12) !important; color:#0d0d0d !important }
