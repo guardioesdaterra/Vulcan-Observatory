@@ -25,9 +25,11 @@ OUT = '/workspace/s2/mosaic-visual-harmonised.tif'
 W = np.array([0.299, 0.587, 0.114], dtype=np.float32)
 BLOCK = 45          # ~900 px de raio a 20 m -> o que conta como baixa frequencia (~18 km)
 GAIN_LO, GAIN_HI = 0.85, 1.18
-GAMMA = 0.82        # < 1 abre as sombras
-GAIN = 1.12
-SAT = 1.08
+GAMMA = 1.00        # 1 = sem curva de gama; o contraste vem do ganho abaixo
+GAIN = 1.00
+CONTRAST = 1.16     # inclinacao em torno do meio
+BRIGHT = 1.05       # levantada leve do meio
+SAT = 1.02
 
 
 def low_freq(lum: np.ndarray, block: int) -> np.ndarray:
@@ -55,6 +57,8 @@ def main() -> None:
     l01 = np.clip((out @ W) / 255.0, 1e-3, 1.0)
     ratio = np.clip(np.power(l01, GAMMA) / l01, 0.6, 2.6)[..., None]
     out = np.clip(out * ratio * GAIN, 0, 255)
+    # contraste em torno do meio, sem estourar: e o que o Tupa pediu ("mais contraste")
+    out = np.clip((out - 128.0) * CONTRAST + 128.0 * BRIGHT, 0, 255)
 
     l2 = (out @ W)[..., None]
     out = np.clip(l2 + (out - l2) * SAT, 0, 255)

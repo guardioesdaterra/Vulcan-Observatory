@@ -35,6 +35,7 @@
           <button class="mono" @click="cityView(15.4, 62)">{{ L('Drone', 'Drone') }}</button>
         </div>
       </div>
+      <button class="vc-toggle mono" :class="{ on: ringsOn }" :aria-pressed="ringsOn" @click="toggleRings()">{{ L('Anéis', 'Rings') }}</button>
       <div class="vc-views">
         <button v-for="v in VIEWS" :key="v.id" class="mono" :class="{ on: activeView === v.id }" @click="pickView(v)">{{ locale === 'en' ? v.en : v.pt }}</button>
       </div>
@@ -137,12 +138,12 @@ function discFeatures() {
   // Escurece ate a borda do disco: se o fade parasse antes (0.88), sobrava um anel
   // claro entre o fim do fade e a mascara, que no quadro alto aparecia como uma
   // segunda borda elevada acima do disco.
-  const fadeFrom = 0.38
+  const fadeFrom = 0.45
   const fadeTo = 1.0
   for (let i = 0; i < FADE_STEPS; i++) {
     const r1 = DISC_KM * (fadeFrom + (fadeTo - fadeFrom) * ((i + 1) / FADE_STEPS))
     const r0 = DISC_KM * (fadeFrom + (fadeTo - fadeFrom) * (i / FADE_STEPS))
-    const a = Math.pow((i + 1) / FADE_STEPS, 0.65)
+    const a = Math.pow((i + 1) / FADE_STEPS, 0.75)
     feats.push({
       type: 'Feature' as const,
       properties: { k: 'fade', op: a },
@@ -154,11 +155,14 @@ function discFeatures() {
   return { type: 'FeatureCollection' as const, features: feats }
 }
 
+// Anel de cada cidade, igual ao homeContour. O anel 0 e a caldeira: esses rotulos ficam
+// sempre; os de fora so aparecem quando a camera desce, senao o quadro enche de texto.
+const CORE_CITIES = new Set(['pocos-de-caldas', 'aguas-da-prata', 'caldas', 'andradas'])
 const citiesGeo = {
   type: 'FeatureCollection' as const,
   features: RING_CITIES.map((c) => ({
     type: 'Feature' as const,
-    properties: { slug: c.slug, name: c.name, major: c.slug === 'pocos-de-caldas' },
+    properties: { slug: c.slug, name: c.name, major: c.slug === 'pocos-de-caldas', core: CORE_CITIES.has(c.slug) },
     geometry: { type: 'Point' as const, coordinates: [c.lon, c.lat] },
   })),
 }
@@ -199,8 +203,8 @@ function style() {
       { id: 'disc-glow', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ff6a3d', 'line-width': 22, 'line-opacity': 0.10, 'line-blur': 16 } },
       { id: 'disc-rim', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ffb08a', 'line-width': 1.3, 'line-opacity': 0.75 } },
       // Três anéis do atlas da capa, com sombra escura por baixo para não sumirem no relevo claro.
-      { id: 'rings-casing', type: 'line' as const, source: 'rings', paint: { 'line-color': '#241206', 'line-width': 5.2, 'line-opacity': 0.42, 'line-blur': 1.8 } },
-      { id: 'rings', type: 'line' as const, source: 'rings', paint: { 'line-color': '#ff5b00', 'line-width': ['case', ['==', ['get', 'ring'], 1], 2.8, 2.2] as any, 'line-opacity': 0.95 } },
+      { id: 'rings-casing', type: 'line' as const, source: 'rings', paint: { 'line-color': '#2a1408', 'line-width': 3.2, 'line-opacity': 0.30, 'line-blur': 1.6 } },
+      { id: 'rings', type: 'line' as const, source: 'rings', paint: { 'line-color': '#ff5b00', 'line-width': ['case', ['==', ['get', 'ring'], 1], 1.7, 1.4] as any, 'line-opacity': 0.78 } },
       { id: 'roads', type: 'line' as const, source: 'ofm', 'source-layer': 'transportation', minzoom: 11.5, filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary']]], paint: { 'line-color': '#e6ddcd', 'line-width': ['interpolate', ['linear'], ['zoom'], 11.5, 0.4, 15, 1.6] as any, 'line-opacity': 0.55 } },
       { id: 'roads-minor', type: 'line' as const, source: 'ofm', 'source-layer': 'transportation', minzoom: 13.5, filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'residential']]], paint: { 'line-color': '#cfc6b4', 'line-width': ['interpolate', ['linear'], ['zoom'], 13.5, 0.4, 16, 1.2] as any, 'line-opacity': 0.7 } },
       // Predios: camada viva do OpenFreeMap, usada so na caldeira (longe). No modo cidade quem desenha
@@ -227,7 +231,8 @@ function style() {
       { id: 'poi-halo', type: 'circle', source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 6, 'circle-opacity': 0, 'circle-blur': 1 } },
       { id: 'city-halo', type: 'circle' as const, source: 'cities', paint: { 'circle-color': '#ff4b1f', 'circle-radius': ['case', ['get', 'major'], 8, 5] as any, 'circle-opacity': 0.24, 'circle-blur': 1.4 } },
       { id: 'city-pt', type: 'circle' as const, source: 'cities', paint: { 'circle-color': ['case', ['get', 'major'], '#ffd23f', '#ff4b1f'] as any, 'circle-radius': ['case', ['get', 'major'], 4.2, 2.8] as any, 'circle-stroke-width': 1, 'circle-stroke-color': '#0a0a0a' } },
-      { id: 'city-label', type: 'symbol' as const, source: 'cities', minzoom: 8.2, maxzoom: 12.6, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['get', 'major'], 12.5, 11] as any, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#0d1216', 'text-halo-color': '#ffffff', 'text-halo-width': 2.4 } },
+      { id: 'city-label-core', type: 'symbol' as const, source: 'cities', filter: ['==', ['get', 'core'], true], minzoom: 8.2, maxzoom: 12.6, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['get', 'major'], 12.5, 11] as any, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-padding': 10, 'symbol-sort-key': ['case', ['get', 'major'], 0, 1] as any }, paint: { 'text-color': '#0d1216', 'text-halo-color': '#ffffff', 'text-halo-width': 2.4 } },
+      { id: 'city-label', type: 'symbol' as const, source: 'cities', filter: ['!=', ['get', 'core'], true], minzoom: 11, maxzoom: 13.2, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-padding': 10 }, paint: { 'text-color': '#0d1216', 'text-halo-color': '#ffffff', 'text-halo-width': 2.4 } },
     ],
     terrain: { source: 'dem', exaggeration: exaggeration.value },
     // Haze preto, nao branco (pedido do Tupa, 11:59): a nevoa do horizonte escurece o fundo
@@ -247,10 +252,17 @@ const VIEWS = [
   { id: 'treze', pt: 'As treze', en: 'All thirteen', cam: { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 9.6, pitch: 40, bearing: 0 } },
 ]
 const activeView = ref('caldeira')
-const panel = ref(false)   // gaveta da direita: fechada, senao os rotulos do mapa passam por baixo
+const panel = ref(false)
+const ringsOn = ref(true)   // gaveta da direita: fechada, senao os rotulos do mapa passam por baixo
 
 function fly(cam: { center: [number, number]; zoom: number; pitch: number; bearing: number }, ms = 2400) {
   map?.flyTo({ ...cam, duration: reduceMotion() ? 0 : ms, essential: true, curve: 1.5 })
+}
+
+function toggleRings() {
+  ringsOn.value = !ringsOn.value
+  const v = ringsOn.value ? 'visible' : 'none'
+  for (const id of ['rings', 'rings-casing']) map?.setLayoutProperty(id, 'visibility', v)
 }
 
 function goCaldera() {
@@ -471,6 +483,8 @@ function pickView(v: { id: string; cam: { center: [number, number]; zoom: number
 .vc-cities button:hover, .vc-cities button.on { color: var(--acc, #ff5b00); border-right-color: var(--acc, #ff5b00) }
 .vc-city-all { color: var(--acc, #ff5b00) !important; letter-spacing: .1em; text-transform: uppercase; font-size: .58rem !important; margin-bottom: .4rem }
 .vc-panel { display: flex; flex-direction: column; gap: .6rem; align-items: stretch; border-top: 1px solid var(--hair, rgba(255,255,255,.16)); padding-top: .9rem }
+.vc-toggle { align-self: flex-start; background: rgba(10,10,10,.72); border: 1px solid var(--hair, rgba(255,255,255,.16)); border-radius: 99px; color: #efe8e0; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; padding: .42rem .8rem; cursor: pointer }
+.vc-toggle.on { border-color: var(--acc, #ff5b00); color: var(--acc, #ff5b00) }
 .vc-views { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end }
 .vc-views button { background: rgba(10,10,10,.72); border: 1px solid var(--hair, rgba(255,255,255,.16)); border-radius: 99px; color: #efe8e0; font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; padding: .45rem .7rem; cursor: pointer; backdrop-filter: blur(8px) }
 .vc-views button:hover, .vc-views button.on { border-color: var(--acc, #ff5b00); color: var(--acc, #ff5b00) }
