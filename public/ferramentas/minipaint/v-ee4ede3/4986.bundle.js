@@ -1,0 +1,2 @@
+"use strict";(Array.isArray(self.webpackChunkminiPaint)?self.webpackChunkminiPaint:self.webpackChunkminiPaint=[]).push([[4986],{94986(e,a,s){s.r(a),s.d(a,{WorkerUrl:()=>i});var r=s(35450),i=(s(22130),new URL("file:///workspace/mp/fork/node_modules/@excalidraw/excalidraw/dist/prod/subset-worker.chunk.js"));typeof window>"u"&&typeof self<"u"&&(self.onmessage=async e=>{if(e.data.command===r.a.Subset){let a=await(0,r.c)(e.data.arrayBuffer,e.data.codePoints);self.postMessage(a,{transfer:[a]})}})}}]);
+//# sourceMappingURL=4986.bundle.js.map
