@@ -105,7 +105,7 @@ function ring(lat: number, lon: number, km: number) {
 // Borda do disco em gradiente, nao em corte (pedido do Tupa, 12:08): a imagem e o relevo
 // escurecem em aneis concentricos ate o preto. Cada anel e um anel poligonal proprio, entao
 // as opacidades nao se somam; 16 passos dao o degradê sem custo de raster.
-const FADE_STEPS = 22
+const FADE_STEPS = 28
 // Os três anéis do atlas da capa (HomeContour), na mesma geometria: mesmos pontos,
 // mesmas harmônicas, mesma proporção. Escala escolhida para o anel externo passar
 // logo depois da cidade mais distante (~31 km), então os treze pontos caem dentro.
@@ -136,12 +136,12 @@ function discFeatures() {
   ]
   // Escurece de 55% ate 88% do raio: antes da borda do mosaico (45 km), senao a emenda
   // do mosaico aparecia como uma faixa preta cortada no alto do quadro.
-  const fadeFrom = 0.55
+  const fadeFrom = 0.38
   const fadeTo = 0.88
   for (let i = 0; i < FADE_STEPS; i++) {
     const r1 = DISC_KM * (fadeFrom + (fadeTo - fadeFrom) * ((i + 1) / FADE_STEPS))
     const r0 = DISC_KM * (fadeFrom + (fadeTo - fadeFrom) * (i / FADE_STEPS))
-    const a = Math.pow((i + 1) / FADE_STEPS, 1.35)
+    const a = Math.pow((i + 1) / FADE_STEPS, 1.0)
     feats.push({
       type: 'Feature' as const,
       properties: { k: 'fade', op: a },
@@ -169,6 +169,9 @@ function style() {
     glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources: {
       ofm: { type: 'vector' as const, url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)' },
+      // Mosaico largo (240 km, 60 m) por baixo do fino: sem ele, no zoom da caldeira os
+      // tiles finos nao cobrem o quadro inteiro e o rodape ficava com buracos pretos.
+      s2w: { type: 'raster' as const, tiles: [base + 'data/vulcan/s2w/{z}/{x}/{y}.jpg'], tileSize: 256, minzoom: 9, maxzoom: 12 },
       s2: { type: 'raster' as const, tiles: [base + 'data/vulcan/s2/{z}/{x}/{y}.jpg'], tileSize: 256, minzoom: 10, maxzoom: 14 },
       dem: { type: 'raster-dem' as const, tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium' as const, tileSize: 256, maxzoom: 15, attribution: 'SRTM · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a>' },
       rings: { type: 'geojson' as const, data: ringFeatures() },
@@ -181,6 +184,7 @@ function style() {
     layers: [
       { id: 'bg', type: 'background' as const, paint: { 'background-color': '#05070a' } },
       // Mosaico Sentinel-2 L2A montado por nós (scripts/vulcan/build-s2-mosaic.py + tile-s2-mosaic.py).
+      { id: 'sat-wide', type: 'raster' as const, source: 's2w', paint: { 'raster-opacity': 1, 'raster-saturation': -0.08, 'raster-contrast': 0.06, 'raster-brightness-min': 0.05, 'raster-brightness-max': 0.95 } },
       { id: 'sat', type: 'raster' as const, source: 's2', paint: { 'raster-opacity': 1, 'raster-saturation': -0.08, 'raster-contrast': 0.06, 'raster-brightness-min': 0.05, 'raster-brightness-max': 0.95 } },
       // Sem hillshade (2026-12-29): por cima do mosaico ele virava listras brancas por todo
       // o quadro. O relevo aparece na geometria do terreno; a cor vem só da imagem.
@@ -231,7 +235,10 @@ function style() {
   }
 }
 
-const CALDERA_CAM = { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 10.4, pitch: 46, bearing: -24 }
+// Camera inicial: mais alta e sem rotacao (bearing 0), senao a borda do disco entrava no
+// quadro como uma faixa inclinada e a caldeira saia do centro. 33 graus mostra o relevo
+// sem transformar o horizonte numa parede.
+const CALDERA_CAM = { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 10.2, pitch: 31, bearing: 0 }
 const VIEWS = [
   { id: 'caldeira', pt: 'A caldeira', en: 'The caldera', cam: CALDERA_CAM },
   { id: 'borda', pt: 'Borda norte', en: 'North rim', cam: { center: [-46.585, -21.735] as [number, number], zoom: 12.1, pitch: 66, bearing: 186 } },
