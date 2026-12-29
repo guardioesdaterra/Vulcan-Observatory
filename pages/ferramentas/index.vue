@@ -1,30 +1,25 @@
 <template>
   <main class="ft">
-    <PageHead
-      :kicker="L('Acervo aberto', 'Open stack')"
-      :title="L('Ferramentas', 'Tools')"
-      :lede="L('Os programas de código aberto que o Observatório usa e mantém em fork, com o que roda aqui mesmo e o que só aponta para o original.', 'The open-source programs the Observatory uses and keeps as forks, with what runs right here and what only points to the original.')"
-    />
+    <header class="ft-hero">
+      <p class="mono ft-kick">{{ L('Acervo aberto', 'Open stack') }}</p>
+      <img class="ft-hero-mark" src="/marcas/titulos/hub-ferramentas.svg" :alt="L('Ferramentas', 'Tools')" width="218" height="48" />
+      <p class="ft-lede">{{ L('Os programas de código aberto que o Observatório usa e mantém em fork. O que roda aqui abre, usa, fecha: o arquivo não sai do seu aparelho.', 'The open-source programs the Observatory uses and keeps as forks. What runs here opens, works, closes: your file never leaves your device.') }}</p>
+      <div class="divider-pixel" aria-hidden="true" />
+    </header>
 
     <p class="ft-intro">{{ L('Tudo é software livre, em fork público ligado ao original. O que roda sem servidor está hospedado aqui: abre, usa, fecha, e o arquivo não sai do seu aparelho. O resto continua na origem, pelo motivo escrito em cada cartão.', 'All of it is free software, forked publicly and linked upstream. Whatever runs without a server is hosted here: open it, use it, close it, and your file never leaves your device. The rest stays upstream, for the reason written on each card.') }}</p>
 
     <section class="ft-here" aria-labelledby="ft-here-t">
       <h2 id="ft-here-t" class="chap"><b>01</b> <i /> {{ L('Roda aqui', 'Runs here') }}</h2>
+      <div class="ft-filtros" role="group" :aria-label="L('Filtrar por tipo', 'Filter by type')">
+        <button v-for="c in HUB_CATS" :key="c.id" type="button" class="chip" :class="{ on: hubCat === c.id }" :aria-pressed="hubCat === c.id" @click="hubCat = c.id">{{ L(c.pt, c.en) }}<i>{{ c.id === 'tudo' ? HUB.length : HUB.filter((t) => t.cat === c.id).length }}</i></button>
+      </div>
       <div class="ft-grid ft-grid-here">
-        <article v-for="f in aqui" :id="'f-' + f.id" :key="f.id" class="card ft-c ft-c-here">
-          <div class="ft-top">
-            <h3 class="ft-name">{{ f.nome }}</h3>
-            <span class="badge ok">{{ L('aqui', 'here') }}</span>
-          </div>
-          <p class="ft-d">{{ L(f.pt, f.en) }}</p>
-          <p class="mono ft-meta">{{ f.lic }} · {{ f.up }}</p>
-          <div class="ft-links">
-            <a v-if="estatico(f.aberto)" :href="base + f.aberto!.slice(1)" class="btn lava">{{ L('Abrir', 'Open') }}</a>
-            <NuxtLink v-else :to="f.aberto!" class="btn lava">{{ L('Abrir', 'Open') }}</NuxtLink>
-            <a :href="'https://github.com/VulcanObservatory/' + f.repo" target="_blank" rel="noopener noreferrer">{{ L('código', 'code') }}</a>
-            <a :href="'https://github.com/' + f.up" target="_blank" rel="noopener noreferrer">{{ L('original', 'upstream') }}</a>
-          </div>
-        </article>
+        <NuxtLink v-for="t in hubLista" :id="'t-' + t.slug" :key="t.slug" :to="t.to" class="ft-tool" :style="{ '--tc': 'var(--tool-' + t.slug + ', var(--acc))' }">
+          <img class="ft-tool-mark" :src="'/marcas/titulos/' + t.slug + '.svg'" :alt="t.nome" loading="lazy" />
+          <p class="ft-tool-d">{{ L(t.pt, t.en) }}</p>
+          <span class="ft-tool-go">{{ L('Abrir', 'Open') }} →</span>
+        </NuxtLink>
       </div>
     </section>
 
@@ -79,7 +74,6 @@ const base = useRuntimeConfig().app.baseURL
 useHead(() => ({ title: L('Ferramentas abertas · Observatório do Vulcão', 'Open tools · Vulcao Observatory') }))
 const q = ref('')
 const cat = ref<'' | FerramentaCat>('')
-const aqui = FERRAMENTAS.filter((f) => f.tipo === 'aqui')
 const porCat = (id: FerramentaCat) => FERRAMENTAS.filter((f) => f.cat === id).length
 const lista = computed(() => {
   const term = q.value.trim().toLowerCase()
@@ -87,10 +81,44 @@ const lista = computed(() => {
 })
 // Apps estáticos hospedados em public/ têm caminho terminando em barra e são abertos como página normal.
 const estatico = (p?: string) => !!p && p.endsWith('/')
+
+// Grade de marca: as nove ferramentas que rodam aqui, cada uma com a marca do kit.
+const HUB: { slug: string; nome: string; to: string; cat: string; pt: string; en: string }[] = [
+  { slug: 'editor', nome: 'Vulcão Editor', to: '/ferramentas/editor/', cat: 'video', pt: 'Vídeo, conversor e áudio num lugar só', en: 'Video, converter and audio in one place' },
+  { slug: 'converter', nome: 'Conversor', to: '/ferramentas/converter/', cat: 'video', pt: 'Converte e corta vídeo e áudio no navegador', en: 'Converts and cuts video and audio in the browser' },
+  { slug: 'audio', nome: 'Áudio', to: '/ferramentas/audio/', cat: 'audio', pt: 'Corta, junta e normaliza o áudio', en: 'Cuts, joins and normalises audio' },
+  { slug: 'docs', nome: 'Docs', to: '/ferramentas/docs/', cat: 'docs', pt: 'Livros em páginas e arquivos do Word', en: 'Paged books and Word files' },
+  { slug: 'excalidraw', nome: 'Excalidraw', to: '/ferramentas/excalidraw/', cat: 'imagem', pt: 'Quadro branco livre, desenho à mão', en: 'Free whiteboard, freehand drawing' },
+  { slug: 'minipaint', nome: 'miniPaint', to: '/ferramentas/minipaint/', cat: 'imagem', pt: 'Pintura e retoque de imagem com camadas', en: 'Painting and retouching with layers' },
+  { slug: 'reels', nome: 'Corta!', to: '/ferramentas/reels/', cat: 'video', pt: 'Editor de reels, vertical', en: 'Reel editor, vertical' },
+  { slug: 'pdf', nome: 'Leitor PDF', to: '/ferramentas/pdf/', cat: 'docs', pt: 'Lê PDF sem sair do site', en: 'Reads PDF without leaving the site' },
+  { slug: 'juntar', nome: 'Juntar PDF', to: '/ferramentas/pdf-juntar/', cat: 'docs', pt: 'Une PDFs em um arquivo, ou tira páginas', en: 'Joins PDFs into one file, or pulls pages out' },
+]
+const HUB_CATS = [
+  { id: 'tudo', pt: 'Tudo', en: 'All' },
+  { id: 'video', pt: 'Vídeo', en: 'Video' },
+  { id: 'audio', pt: 'Áudio', en: 'Audio' },
+  { id: 'docs', pt: 'Docs', en: 'Docs' },
+  { id: 'imagem', pt: 'Imagem', en: 'Image' },
+]
+const hubCat = ref('tudo')
+const hubLista = computed(() => (hubCat.value === 'tudo' ? HUB : HUB.filter((t) => t.cat === hubCat.value)))
 </script>
 
 <style scoped>
 .ft { padding-bottom: calc(var(--dock-h, 0px) + clamp(6rem, 14vw, 11rem)) }
+.ft-hero { padding-top: clamp(4.5rem, 9vw, 7rem) }
+.ft-kick { margin: 0 0 .9rem; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mut) }
+.ft-hero-mark { display: block; width: min(100%, 520px); height: auto; image-rendering: pixelated }
+.ft-lede { max-width: 58ch; margin: 1.1rem 0 0; color: var(--mut); font-size: 1.0625rem }
+.ft-hero .divider-pixel { margin: 1.4rem 0 0 }
+.ft-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(1.2rem, 3vw, 2rem) }
+.ft-filtros .chip i { margin-left: 6px; opacity: .7 }
+.ft-tool { display: flex; flex-direction: column; gap: .7rem; padding: 18px 20px 16px; background: #1f1b19; border: 1px solid #3a3330; border-left: 3px solid var(--tc, var(--acc)); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s }
+.ft-tool:hover, .ft-tool:focus-visible { border-color: color-mix(in srgb, var(--tc, var(--acc)) 55%, transparent); border-left-color: var(--tc, var(--acc)); transform: translateY(-2px) }
+.ft-tool-mark { display: block; height: clamp(26px, 3.4vw, 34px); width: auto; image-rendering: pixelated }
+.ft-tool-d { margin: 0; color: #a8a09a; font-size: .92rem; line-height: 1.4; flex: 1 }
+.ft-tool-go { font: 600 .74rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--tc, var(--acc)) }
 .ft :deep(.page-head) { padding-top: clamp(4.5rem, 9vw, 7rem) }
 .ft :deep(.page-head h1) { font-size: clamp(2.8rem, 8vw, 7rem); margin-bottom: .9rem }
 .ft :deep(.page-head .lede) { max-width: 58ch }

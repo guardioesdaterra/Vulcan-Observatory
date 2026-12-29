@@ -325,3 +325,17 @@ html:not(.dark) .cs-panel .cs-input::placeholder { color:var(--mut); opacity:1 }
 
 /* The installation instructions must not compete with the page underneath. */
 html:not(.dark) .vh.open .vh-sheet { background:var(--surface) }
+/* Cor de cada ferramenta, dentro da paleta Vulcanic (AMOLED). */
+:root{
+  --tool-editor: #ff4b1f;
+  --tool-converter: #ff8a3d;
+  --tool-audio: #5fd08f;
+  --tool-docs: #ffc247;
+  --tool-excalidraw: #2ec4a0;
+  --tool-minipaint: #a8e05f;
+  --tool-reels: #e5322b;
+  --tool-pdf: #ff6f5e;
+  --tool-juntar: #7fe3a8;
+  --tool-ink: #f5efe8;
+  --tool-bg: #0a0a0a;
+}
