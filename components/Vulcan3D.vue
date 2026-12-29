@@ -201,7 +201,7 @@ function style() {
       { id: 'sat', type: 'raster' as const, source: 's2', paint: { 'raster-opacity': 1, 'raster-saturation': -0.08, 'raster-contrast': 0.06, 'raster-brightness-min': 0.05, 'raster-brightness-max': 0.95 } },
       // Sem hillshade (2026-12-29): por cima do mosaico ele virava listras brancas por todo
       // o quadro. O relevo aparece na geometria do terreno; a cor vem só da imagem.
-      { id: 'water', type: 'fill' as const, source: 'ofm', 'source-layer': 'water', paint: { 'fill-color': '#2b6f86', 'fill-opacity': 0.92 } },
+      { id: 'water', type: 'fill' as const, source: 'ofm', 'source-layer': 'water', paint: { 'fill-color': '#3c5c58', 'fill-opacity': 0.62 } },
       // Destaques do modo cidade: floresta, agua e areas protegidas. Ficam ocultos na caldeira.
       // Verde suave (2026-12-29): a 0.42 os poligonos de floresta do OpenFreeMap viravam
       // manchas opacas por cima da imagem, e em Caldas cobriam o quadro inteiro. Agora sao um
@@ -248,8 +248,8 @@ function style() {
       { id: 'poi-halo', type: 'circle', source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 6, 'circle-opacity': 0, 'circle-blur': 1 } },
       { id: 'city-halo', type: 'circle' as const, source: 'cities', paint: { 'circle-color': '#ff4b1f', 'circle-radius': ['case', ['get', 'major'], 8, 5] as any, 'circle-opacity': 0.24, 'circle-blur': 1.4 } },
       { id: 'city-pt', type: 'circle' as const, source: 'cities', paint: { 'circle-color': ['case', ['get', 'major'], '#ffd23f', '#ff4b1f'] as any, 'circle-radius': ['case', ['get', 'major'], 4.2, 2.8] as any, 'circle-stroke-width': 1, 'circle-stroke-color': '#0a0a0a' } },
-      { id: 'city-label-core', type: 'symbol' as const, source: 'cities', filter: ['==', ['get', 'core'], true], minzoom: 8.2, maxzoom: 12.6, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['get', 'major'], 12.5, 11] as any, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-padding': 10, 'symbol-sort-key': ['case', ['get', 'major'], 0, 1] as any }, paint: { 'text-color': '#0d1216', 'text-halo-color': '#ffffff', 'text-halo-width': 2.4 } },
-      { id: 'city-label', type: 'symbol' as const, source: 'cities', filter: ['!=', ['get', 'core'], true], minzoom: 11, maxzoom: 13.2, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-padding': 10 }, paint: { 'text-color': '#0d1216', 'text-halo-color': '#ffffff', 'text-halo-width': 2.4 } },
+      { id: 'city-label-core', type: 'symbol' as const, source: 'cities', filter: ['==', ['get', 'core'], true], minzoom: 8.2, maxzoom: 12.6, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['get', 'major'], 14.5, 12.5] as any, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12, 'text-offset': [0, 0.75], 'text-anchor': 'top', 'text-variable-anchor': ['top', 'bottom', 'left', 'right'] as any, 'text-justify': 'auto' as any, 'text-allow-overlap': false, 'text-padding': 10, 'symbol-sort-key': ['case', ['get', 'major'], 0, 1] as any }, paint: { 'text-color': '#0d1216', 'text-halo-color': '#ffffff', 'text-halo-width': 2.4 } },
+      { id: 'city-label', type: 'symbol' as const, source: 'cities', filter: ['!=', ['get', 'core'], true], minzoom: 11, maxzoom: 13.2, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 12.5, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12, 'text-offset': [0, 0.75], 'text-anchor': 'top', 'text-variable-anchor': ['top', 'bottom', 'left', 'right'] as any, 'text-justify': 'auto' as any, 'text-allow-overlap': false, 'text-padding': 10 }, paint: { 'text-color': '#0d1216', 'text-halo-color': '#ffffff', 'text-halo-width': 2.4 } },
     ],
     terrain: { source: 'dem', exaggeration: exaggeration.value },
     // Haze preto, nao branco (pedido do Tupa, 11:59): a nevoa do horizonte escurece o fundo
@@ -298,7 +298,7 @@ function goCaldera() {
   for (const id of ['protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
   void loadProtected()
   if (citySatId && map?.getLayer(citySatId)) { map.removeLayer(citySatId); citySatId = '' }
-  map?.setPaintProperty('water', 'fill-opacity', 0.92)
+  map?.setPaintProperty('water', 'fill-opacity', 0.62)
   fly(CALDERA_CAM)
 }
 
@@ -526,7 +526,7 @@ async function goCity(c: City) {
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
   map?.setLayoutProperty('buildings-flat', 'visibility', 'visible')
   for (const id of ['forest-hl', 'protected-hl', 'protected-line', 'protected-label']) map?.setLayoutProperty(id, 'visibility', 'visible')
-  map?.setPaintProperty('water', 'fill-opacity', 0.98)
+  map?.setPaintProperty('water', 'fill-opacity', 0.55)
   await Promise.all([loadPois(c), loadProtected(), loadCitySat(c), loadBuildings(c)])
 }
 
