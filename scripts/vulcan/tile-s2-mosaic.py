@@ -30,6 +30,8 @@ def main():
     ap.add_argument('--src', default=SRC)
     ap.add_argument('--out', default=OUT)
     ap.add_argument('--res', type=float, default=20)
+    ap.add_argument('--min-cover', type=float, default=0.995,
+                    help='descarta tile parcial; o preenchimento preto da borda virava uma faixa escura no mapa')
     a = ap.parse_args()
 
     with rasterio.open(a.src) as src:
@@ -93,6 +95,12 @@ def main():
                 cx0, cx1 = max(0.0, px0), min(float(w), px1)
                 cy0, cy1 = max(0.0, py0), min(float(h), py1)
                 if cx1 - cx0 < 0.5 or cy1 - cy0 < 0.5:
+                    continue
+                # Tile parcial: o canvas de 256 seria preenchido de preto nas bordas e isso
+                # aparece como uma faixa escura em volta do mosaico. Melhor nao emitir; a camada
+                # larga (s2w) cobre por baixo.
+                cover = ((cx1 - cx0) * (cy1 - cy0)) / max(1e-9, (px1 - px0) * (py1 - py0))
+                if cover < a.min_cover:
                     continue
                 crop = img.crop((int(cx0), int(cy0), int(round(cx1)), int(round(cy1))))
                 if crop.width < 1 or crop.height < 1:

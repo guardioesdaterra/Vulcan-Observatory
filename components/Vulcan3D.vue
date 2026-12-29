@@ -6,8 +6,8 @@
       <p class="vc-kicker mono">{{ L('Vulcan · projeção 3D', 'Vulcan · 3D projection') }}</p>
       <h1 class="vc-title">{{ L('A caldeira,', 'The caldera,') }}<br /><i>{{ L('em relevo.', 'in relief.') }}</i></h1>
       <p class="vc-lede">
-        {{ L('Relevo real (SRTM) num disco de 118 km de raio. Arraste para orbitar, role para descer, toque numa cidade para entrar nela.',
-             'Real relief (SRTM) on a disc 118 km in radius. Drag to orbit, scroll to descend, tap a city to enter it.') }}
+        {{ L('Relevo real (SRTM) num disco de 100 km de raio. Arraste para orbitar, role para descer, toque numa cidade para entrar nela.',
+             'Real relief (SRTM) on a disc 100 km in radius. Drag to orbit, scroll to descend, tap a city to enter it.') }}
       </p>
       <p class="vc-note mono">
         {{ L('O anel tracejado de 33 km é a referência de diâmetro publicada (Grohmann et al., 2007), não a borda mapeada.',
@@ -64,7 +64,9 @@ const base = useRuntimeConfig().app.baseURL
 let map: MlMap | undefined
 let ml: typeof import('maplibre-gl') | undefined
 
-const DISC_KM = 118
+// 100 km: o disco acaba dentro do mosaico largo (120 km), senao o relevo sem imagem
+// aparecia como parede esticada de um lado e laje escura do outro.
+const DISC_KM = 100
 const CITY_ZOOM = 15.4
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -104,7 +106,7 @@ function discFeatures() {
   const feats: unknown[] = [
     { type: 'Feature' as const, properties: { k: 'disc' }, geometry: { type: 'Polygon' as const, coordinates: [inner] } },
   ]
-  const fadeFrom = 0.82 // a partir daqui comeca a escurecer (82% do raio)
+  const fadeFrom = 0.8 // a partir daqui comeca a escurecer (82% do raio)
   for (let i = 0; i < FADE_STEPS; i++) {
     const r1 = DISC_KM * (fadeFrom + (1 - fadeFrom) * ((i + 1) / FADE_STEPS))
     const r0 = DISC_KM * (fadeFrom + (1 - fadeFrom) * (i / FADE_STEPS))
@@ -443,6 +445,8 @@ function pickView(v: { id: string; cam: { center: [number, number]; zoom: number
 .vc-keys { color: #6f665e !important }
 .vc-cityview { display: flex; gap: .3rem; margin-top: .5rem }
 .vc-cityview button { flex: 1; background: rgba(255,75,31,.12); border: 1px solid var(--acc); border-radius: 99px; color: var(--acc); font-size: .58rem; letter-spacing: .06em; text-transform: uppercase; padding: .4rem .3rem; cursor: pointer }
+.vc-map :deep(.maplibregl-ctrl-bottom-right) { display: none }
+.vc-map :deep(.maplibregl-ctrl-bottom-left) { bottom: 2.2rem }
 .vc-src { position: absolute; bottom: 0; left: 0; z-index: 3; margin: 0; padding: .5rem clamp(1rem, 2.6vw, 2rem); color: #7d746c; font-size: .52rem; letter-spacing: .04em }
 @media (max-width: 1180px) {
   .vc-cities { max-height: min(50dvh, 17rem) }
