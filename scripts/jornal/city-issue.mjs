@@ -3,7 +3,7 @@
 // Gera PDF A4 + página HTML pública por cidade a partir de public/data/municipios/<slug>.json.
 // Uso: node scripts/jornal/city-issue.mjs --kind weekly|monthly [--end AAAA-MM-DD] [--city slug|all]
 //        [--root jornal] [--data public/data] [--out jornal/out] [--publish public/jornal] [--no-pdf]
-import { writeFileSync, mkdirSync, existsSync, copyFileSync, statSync } from 'node:fs'
+import { writeFileSync, mkdirSync, existsSync, copyFileSync, statSync, readdirSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
@@ -27,6 +27,34 @@ export function period(kind, end) {
   return { start: addDays(end, -6), end, complete: true }
 }
 
+// A primeira mensal do mês cobre do dia 1 até hoje, e a semanal cobre os últimos 7 dias.
+// Quando as duas trazem exatamente os mesmos itens, a mensal é a semanal com outro título:
+// publicar as duas duplica o boletim (foi o que aconteceu em 8-9/dez com Botelhos e mais duas cidades).
+export function repeatsWeekly(per, items, weeklyRaw) {
+  if (!weeklyRaw || !Array.isArray(weeklyRaw.items)) return false
+  const w = period('weekly', per.end)
+  if (per.start > w.start) return true // a janela da mensal cabe inteira na da semanal
+  const key = (i) => [i.section || '', i.title || '', i.url || ''].join('|').trim()
+  const mine = [...new Set((items || []).map(key))].sort()
+  const theirs = [...new Set(weeklyRaw.items.map(key))].sort()
+  return mine.length === theirs.length && mine.every((k, n) => k === theirs[n])
+}
+
+// Última semanal publicada da cidade com fim até `end` (o arquivo bruto que a edição publica).
+function latestWeeklyRaw(root, pub, slug, end) {
+  for (const base of [pub, root].filter(Boolean)) {
+    const dir = join(base, 'cidades', slug)
+    if (!existsSync(dir)) continue
+    const ends = readdirSync(dir)
+      .map((f) => (f.match(/^jornal-vulcao-.*-weekly-(\d{4}-\d{2}-\d{2})\.json$/) || [])[1])
+      .filter((d) => d && d <= end).sort()
+    if (!ends.length) continue
+    const raw = readJson(base, `cidades/${slug}/jornal-vulcao-${slug}-weekly-${ends[ends.length - 1]}.json`, null)
+    if (raw && Array.isArray(raw.items)) return raw
+  }
+  return null
+}
+
 // Fontes do site (fontsource): copiadas uma vez para public/jornal/fonts para a página web pública.
 const FONTS = [
   ['Anton', '@fontsource/anton/files/anton-latin-400-normal.woff2', 'anton.woff2', ''],
@@ -45,7 +73,7 @@ function inWindow(items, per, key = 'date') {
   return (items || []).filter((i) => { const d = String(i[key] || '').slice(0, 10); return d >= per.start && d <= per.end })
 }
 
-export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root = 'jornal' }) {
+export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root = 'jornal', pub = null }) {
   const per = period(kind, end)
   const doc = readJson(dataDir, `municipios/${city.slug}.json`, null)
   if (!doc) throw new Error('sem dados da cidade: ' + city.slug)
@@ -291,6 +319,13 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
   const csv = ['section,date,title,source,url,license', ...items.map((i) => [i.section, i.date, i.title, i.source, i.url, i.license].map(csvEsc).join(','))].join('\n') + '\n'
 
+  // mensal que só repete a semanal não vira edição
+  if (kind === 'monthly') {
+    const weeklyRaw = latestWeeklyRaw(root, pub, city.slug, end)
+    if (weeklyRaw && repeatsWeekly(per, items, weeklyRaw)) {
+      return { skip: { id, kind, city: city.slug, city_name: doc.name, reason: 'mensal-repete-semanal', window: [per.start, per.end], weekly: weeklyRaw.id, weekly_window: [weeklyRaw.start, weeklyRaw.end] } }
+    }
+  }
   return {
     makeHtml: (faces, imgMap) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</title><style>${CSS(faces, grainPng())}${BACKDROP_CSS(grainPng())}${POSTER_CSS}</style></head><body>${decorate(pages, [...`${city.slug}${kind}${end}`].reduce((a, c) => a + c.charCodeAt(0), 0)).join('\n').replace(/@@S\d(RAW)?@@/g, (tk) => { if (tk === '@@S1RAW@@') return fimg || ''; const ph = FOTOS.find((x) => x.token === tk); return ph ? ((imgMap && imgMap[tk]) || 'file://' + ph.path) : '' })}</body></html>`,
     raw: { id, kind, number, city: city.slug, city_name: doc.name, label, start: per.start, end: per.end, complete: per.complete, generated_at: new Date().toISOString(), data_as_of: dataAsOf, featured: fp ? { slug: fp.slug, title: fp.title_pt, date: String(fp.published_at || '').slice(0, 10), photo_credit: fp.credit, sources: fp.sources, relato: fextra ? fextra.relato_pt || null : null, parlamentares: fextra ? fextra.parlamentares || [] : [] } : null, items, sources },
@@ -322,7 +357,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
   const results = []
   for (const city of cities) {
-    const { makeHtml, meta, raw, csv, fotos, feat } = buildCityIssue({ kind, end, city, dataDir, root })
+    const built = buildCityIssue({ kind, end, city, dataDir, root, pub })
+    if (built.skip) { results.push(built.skip); console.log(JSON.stringify({ city: city.slug, skipped: built.skip.reason, id: built.skip.id, weekly: built.skip.weekly })); continue }
+    const { makeHtml, meta, raw, csv, fotos, feat } = built
     const baseName = `jornal-vulcao-${city.slug}-${kind}-${end}`
     const printHtml = makeHtml(fontFaces((p) => 'file://' + p))
     assertClean(printHtml, `jornal-cidade-${city.slug}-${kind}-${end}`)
