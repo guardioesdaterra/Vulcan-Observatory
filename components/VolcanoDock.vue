@@ -445,6 +445,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+ <div class="vdock-root">
   <canvas ref="cvEl" class="vdock-cv" aria-hidden="true" />
   <nav ref="rootEl" class="vdock" role="navigation" :aria-label="L('Navegação principal', 'Main navigation')">
     <svg ref="svgEl" class="vdock-svg" aria-hidden="true" />
@@ -462,9 +463,11 @@ onBeforeUnmount(() => {
       </li>
     </ul>
   </nav>
+ </div>
 </template>
 
 <style>
+.vdock-root{display:contents}
 .vdock-veil{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:89}
 .vdock{position:fixed;left:50%;bottom:env(safe-area-inset-bottom,0px);transition:transform .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease;transform:translateX(-50%) scale(.68);transform-origin:50% 100%;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;z-index:90}
 .vdock-cv{position:fixed;left:0;top:0;z-index:1;pointer-events:none;image-rendering:pixelated}
