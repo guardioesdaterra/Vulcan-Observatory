@@ -409,6 +409,27 @@ async function goCity(c: City) {
   await Promise.all([loadPois(c), loadProtected(), loadCitySat(c)])
 }
 
+// Rotulo de cidade que cai em cima da borda do quadro sai cortado (acontecia com
+// "Aguas da Prata" em 390). Esconde o rotulo quando o ponto encosta na borda; o ponto
+// da cidade continua no lugar. Recalcula no fim de cada movimento, nao a cada frame.
+let edgeKey = ''
+function updateEdgeLabels() {
+  if (!map || !map.getLayer('city-label-core')) return
+  const W = map.getCanvas().clientWidth
+  const H = map.getCanvas().clientHeight
+  const hidden: string[] = []
+  for (const c of RING_CITIES) {
+    const p = map.project([c.lon, c.lat])
+    if (p.x < 46 || p.x > W - 46 || p.y < 18 || p.y > H - 30) hidden.push(c.slug)
+  }
+  const key = hidden.join(',')
+  if (key === edgeKey) return
+  edgeKey = key
+  const keep = hidden.length ? ['!', ['in', ['get', 'slug'], ['literal', hidden]]] : true
+  map.setFilter('city-label-core', ['all', ['==', ['get', 'core'], true], keep] as any)
+  map.setFilter('city-label', ['all', ['!=', ['get', 'core'], true], keep] as any)
+}
+
 onMounted(async () => {
   ml = await import('maplibre-gl')
   map = new ml.Map({
@@ -426,8 +447,11 @@ onMounted(async () => {
   map.on('load', () => {
     // So depois do estilo carregado: setLayoutProperty antes disso lanca e interrompe o onMounted.
     map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
+    updateEdgeLabels()
     ready.value = true
   })
+  map.on('moveend', updateEdgeLabels)
+  map.on('resize', updateEdgeLabels)
   map.on('idle', () => { if (active.value) groundBuildings() })
   map.on('click', 'city-pt', (e: MapMouseEvent & { features?: any[] }) => {
     const slug = e.features?.[0]?.properties?.slug
