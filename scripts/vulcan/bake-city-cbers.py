@@ -284,15 +284,6 @@ def blend_with_s2(arr, tr, crs):
     ratio = np.clip(lum_cb / lum_s2, 0.55, 1.9)
     out = s2 * ratio[None, :, :]
     out[:, ~ok] = cb[:, ~ok]
-    # Tom (Main, 17:45): o recorte saia 11% mais escuro em Vargem e 43% mais claro em Caldas
-    # que o mosaico de base. Iguala a media por canal a do mosaico na mesma janela, ganho
-    # limitado para nao virar chapado.
-    for c in range(3):
-        a = out[c][ok]; b = s2[c][ok]
-        if a.size > 5000 and a.mean() > 1:
-            g = float(np.clip(b.mean() / a.mean(), 0.72, 1.38))
-            out[c] = out[c] * g
-    print(' tom: ganho por canal', [round(float(np.clip(s2[c][ok].mean()/max(out[c][ok].mean(),1e-3),0.72,1.38)),2) for c in range(3)], flush=True)
     fill = hole & (s2.min(axis=0) > 4)
     out[:, fill] = s2[:, fill]
     print(' buraco coberto pelo mosaico', int(fill.sum()), 'px de', int(hole.sum()), flush=True)
@@ -363,14 +354,11 @@ def tile(slug, arr, tr, crs, used=None, when=None):
                     yy, xx = np.mgrid[0:256, 0:256]
                     px = dst_tr.c + (xx + 0.5) * dst_tr.a
                     py = dst_tr.f + (yy + 0.5) * dst_tr.e
-                    # Recorte CIRCULAR (Tupa, 18:08: 'never a square more nitid but always a
-                    # circle, merged morphed'). O alfa vem da distancia ao centro da cidade,
-                    # nao da borda do retangulo: o limite do 2 m e um circulo que se
-                    # dissolve no mosaico, sem aresta reta em nenhum zoom.
-                    cx_m = 0.5 * (x0m + x1m)
-                    cy_m = 0.5 * (y0m + y1m)
-                    rad_m = 0.5 * min(x1m - x0m, y1m - y0m) - 200.0
-                    a = np.clip((rad_m - np.hypot(px - cx_m, py - cy_m)) / 800.0, 0, 1)
+                    # distancia ate a borda da janela, em metros: a ultima faixa de 600 m
+                    # desvanece, entao o recorte nao termina em aresta
+                    dpx = np.minimum(px - x0m, x1m - px)
+                    dpy = np.minimum(py - y0m, y1m - py)
+                    a = np.clip(np.minimum(dpx, dpy) / 600.0, 0, 1)
                     rgba = np.dstack([rgb, (a * 255).astype(np.uint8)])
                     Image.fromarray(rgba, 'RGBA').save(os.path.join(d2, f'{y}.png'), optimize=True)
                     total += 1
