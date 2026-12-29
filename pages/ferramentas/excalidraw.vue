@@ -4,5 +4,6 @@
 
 <script setup lang="ts">
 definePageMeta({ dedicatedContribution: true })
-useHead({ title: 'Excalidraw · Observatório do Vulcão', meta: [{ name: 'description', content: 'Quadro branco livre' }] })
+usePageTitle('Excalidraw', 'Excalidraw')
+useHead({ meta: [{ name: 'description', content: 'Quadro branco livre' }] })
 </script>

@@ -11,7 +11,7 @@
 <script setup lang="ts">
 import { EG_MAP_URL } from '~/content/home'
 const { t } = useLocale()
-useHead({ title: () => t('Mapa') + ' · Vulcao Observatory' })
+usePageTitle(() => t('Mapa'), () => t('Mapa'))
 useHead({ htmlAttrs: { class: 'mapa-pg' } })
 </script>
 

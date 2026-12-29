@@ -66,7 +66,8 @@ async function load() {
 onBeforeUnmount(() => { loadId++ })
 onMounted(() => { window.scrollTo(0, 0); load() })
 watch(() => route.query.slug, load)
-useHead(() => ({ title: `${p.value?.title || t('Projeto')} · Vulcao Observatory`, meta: [{ name: 'description', content: p.value?.summary || t('Projeto no Observatório do Vulcão.') }, ...(state.value === 'missing' ? [{ name: 'robots', content: 'noindex' }] : [])] }))
+usePageTitle(() => p.value?.title || t('Projeto'), () => p.value?.title || 'Project')
+useHead(() => ({ meta: [{ name: 'description', content: p.value?.summary || t('Projeto no Observatório do Vulcão.') }, ...(state.value === 'missing' ? [{ name: 'robots', content: 'noindex' }] : [])] }))
 </script>
 
 <style>

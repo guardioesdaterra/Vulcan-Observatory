@@ -7,6 +7,6 @@
 <script setup lang="ts">
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: L('Rede · Vulcao Observatory', 'Rede · Vulcao Observatory') }))
+usePageTitle('Rede', 'Rede')
 onMounted(() => { navigateTo('/rede', { replace: true }) })
 </script>

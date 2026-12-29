@@ -22,7 +22,7 @@
 // The manifesto that used to live only inside the home. Same beats, same component as the home.
 const { t, locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead({ title: 'Manifesto · Observatório do Vulcão' })
+usePageTitle('Manifesto', 'Manifesto')
 </script>
 
 <style scoped>

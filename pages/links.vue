@@ -41,7 +41,7 @@
 <script setup lang="ts">
 const { locale } = useLocale()
 const label = (pt: string, en: string) => locale.value === 'en' ? en : pt
-useHead({ title: 'Links · Observatório do Vulcão' })
+usePageTitle('Links', 'Links')
 
 const links = [
   { to: '/', pt: 'Início', en: 'Home' },

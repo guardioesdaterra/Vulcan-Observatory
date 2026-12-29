@@ -11,7 +11,7 @@
 const { t } = useLocale()
 const route = useRoute()
 const photo = computed(() => route.query.tipo === 'foto' && !!route.query.especie)
-useHead({ title: 'Contribuir · Observatório do Vulcão' })
+usePageTitle('Contribuir', 'Contribute')
 </script>
 
 <style scoped>

@@ -374,7 +374,7 @@ function selectClip(id: string) { if (id !== picked.value?.id && sequence.value.
 function step(offset: number) { const next = sequence.value[position.value + offset]; if (next) selectClip(next.id) }
 
 definePageMeta({ dedicatedContribution: true })
-useHead({ title: 'Vídeos · Observatório do Vulcão' })
+usePageTitle('Vídeos', 'Videos')
 </script>
 
 <style scoped>

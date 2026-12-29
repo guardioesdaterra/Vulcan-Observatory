@@ -113,7 +113,7 @@ type It = { title: string; url: string; source?: string; date: string }
 type Q = { asked_on: string; slug: string; question_pt: string; question_en?: string; source_label: string; source_url: string }
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: L('Boletim por cidade · Vulcao Observatory', 'City bulletin · Vulcao Observatory') }))
+usePageTitle('Boletim por cidade', 'City bulletin')
 const base = useRuntimeConfig().app.baseURL
 const kind = ref<'weekly' | 'monthly'>('weekly')
 const prefs = reactive<BoletimPrefs>({ home: '', visits: [], weekly: true, monthly: false, email_consent: false })

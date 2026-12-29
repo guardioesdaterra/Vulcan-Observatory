@@ -177,7 +177,8 @@ const previewGroups = computed(() => {
 const status = (s: string) => (s === 'confirmed' ? (en.value ? 'confirmed' : 'confirmado') : (en.value ? 'unverified' : 'não verificado'))
 const axisNote = (r: typeof previewResearch[number]) => en.value ? researchNotesEn[r.id] : [r.aboutPlateau?.note, ("note" in r.producedInPlateau ? r.producedInPlateau.note : undefined), r.localAcademicLink?.note].filter(Boolean).join(' ')
 const note = computed(() => (en.value ? SOURCES_NOTE.en : SOURCES_NOTE.pt))
-useHead(() => ({ meta: [{ name: 'robots', content: 'noindex' }], title: `${t('Biblioteca do Vulcão')} · Vulcao Observatory` }))
+usePageTitle(() => t('Biblioteca do Vulcão'), 'Vulcan Library')
+useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
 const groupTitle = (id: string) => {
   const g = FILM_GROUPS.find((x) => x.id === id)
   return g ? (en.value ? g.titleEn : g.title) : id

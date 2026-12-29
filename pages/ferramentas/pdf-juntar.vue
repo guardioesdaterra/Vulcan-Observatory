@@ -69,7 +69,7 @@
 <script setup lang="ts">
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: L('Juntar e dividir PDF · Observatório do Vulcão', 'Merge and split PDF · Vulcao Observatory') }))
+usePageTitle('Juntar e dividir PDF', 'Merge and split PDF')
 
 type Item = { id: number; nome: string; paginas: number; bytes: ArrayBuffer }
 const modo = ref<'juntar' | 'dividir'>('juntar')

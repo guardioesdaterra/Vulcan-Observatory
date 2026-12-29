@@ -28,7 +28,7 @@ import { TIMELINE } from '~/content/home'
 const { t, locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const img = useImg()
-useHead({ title: 'História das águas · Observatório do Vulcão' })
+usePageTitle('História das águas', 'History of the waters')
 </script>
 
 <style scoped>

@@ -20,7 +20,7 @@
 const { t } = useLocale()
 const base = useRuntimeConfig().app.baseURL
 const img = useImg()
-useHead({ title: 'Sobre · Vulcao Observatory' })
+usePageTitle('Sobre', 'About')
 </script>
 
 <style scoped>

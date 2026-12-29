@@ -450,7 +450,7 @@ const cultureRows = computed(() => {
   return (B.value.culture?.items ?? []).filter((p: any) => !isUnnamed(p.name)).map((p: any, i: number) => ({ key: i + p.name, name: p.name, kind: p.kind, url: p.url, source: p.source, license: p.license }))
 })
 const cultureSummary = computed(() => Object.entries(cultureRows.value.reduce((a: Record<string, number>, p: any) => ({ ...a, [p.kind]: (a[p.kind] ?? 0) + 1 }), {})).map(([k, v]) => `${v} ${t(KIND[k] ?? k).toLowerCase()}`).join(', '))
-useHead(() => ({ title: `${doc.value?.name ?? name.value} · Vulcao Observatory` }))
+usePageTitle(() => doc.value?.name ?? name.value, () => doc.value?.name ?? name.value)
 </script>
 
 <style scoped>

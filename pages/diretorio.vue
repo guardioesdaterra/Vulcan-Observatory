@@ -53,7 +53,7 @@ const kinds = computed(() => { const m: Record<string, number> = {}; agents.valu
 const filtered = computed(() => agents.value.filter((a) => (!kind.value || a[5] === kind.value) && (!q.value || a[2].toLowerCase().includes(q.value.toLowerCase()))))
 const shown = computed(() => filtered.value.slice(0, limit.value))
 watch([q, kind], () => (limit.value = 8))
-useHead({ title: 'Diretório · Observatório do Vulcão' })
+usePageTitle('Diretório', 'Directory')
 </script>
 
 <style scoped>

@@ -4,5 +4,6 @@
 
 <script setup lang="ts">
 definePageMeta({ dedicatedContribution: true })
-useHead({ title: 'Vulcão Edits · Observatório do Vulcão', meta: [{ name: 'description', content: 'Vulcão Edits: cortes, legendas e áudio no navegador' }] })
+usePageTitle('Vulcão Edits', 'Vulcao Edits')
+useHead({ meta: [{ name: 'description', content: 'Vulcão Edits: cortes, legendas e áudio no navegador' }] })
 </script>

@@ -57,7 +57,7 @@
 import { AGUA_ITEMS, AGUA_LOSS, AGUA_CAFE, AGUA_ENV, AGUA_GAPS } from '~/content/agua-numeros'
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead(() => ({ title: L('Água em números · Vulcao Observatory', 'Water in numbers · Vulcao Observatory') }))
+usePageTitle('Água em números', 'Water in numbers')
 const items = AGUA_ITEMS, loss = AGUA_LOSS, cafe = AGUA_CAFE, env = AGUA_ENV, gaps = AGUA_GAPS
 const v = (id: string) => items.find((i) => i.id === id)!.lpd
 const colossus = v('col-op'), caldeira = v('cal-sup'), dmae = v('dmae-prod'), rimaCity = v('rima-cid')

@@ -57,7 +57,7 @@ const chips = computed(() => {
   return [{ k: '', pt: 'todos', en: 'all', n: items.value.length }, ...keys.map((k) => ({ k, pt: TIPO[k]!, en: TIPO_EN[k]!, n: n(k) }))]
 })
 const shown = computed(() => items.value.filter((c) => !tipo.value || c.tipo === tipo.value))
-useHead({ title: 'Canais de denúncia e acesso · Observatório do Vulcão' })
+usePageTitle('Canais de denúncia e acesso', 'Reporting and access channels')
 </script>
 
 <style scoped>
