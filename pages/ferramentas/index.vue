@@ -59,6 +59,7 @@
     </section>
 
     <p class="ft-nota mono">{{ L('Cada ferramenta tem sua cor. O preto é o mesmo em tudo; o resto segue o tema.', 'Each tool has its colour. The black is the same everywhere; the rest follows the theme.') }}</p>
+    <p class="ft-nota mono">{{ L('O Photopea (Pintura) é grátis e proprietário, com anúncios e a marca dele. As outras rodam aqui com código aberto.', 'Photopea (Paint) is free and proprietary, with ads and its own branding. The others run here on open code.') }}</p>
 
     <p class="ft-more">
       <NuxtLink to="/ferramentas/editor" class="btn line">{{ L('Vulcão Editor · vídeo, conversão e áudio', 'Vulcão Editor · video, conversion and audio') }}</NuxtLink>
@@ -73,7 +74,7 @@ import { CATS, FERRAMENTAS, TIPOS, type FerramentaCat } from '~/content/ferramen
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const base = useRuntimeConfig().app.baseURL
-useHead(() => ({ title: L('Ferramentas abertas · Observatório do Vulcão', 'Open tools · Vulcao Observatory') }))
+useHead(() => ({ title: L('Ferramentas · Observatório do Vulcão', 'Tools · Vulcao Observatory') }))
 const q = ref('')
 const cat = ref<'' | FerramentaCat>('')
 const porCat = (id: FerramentaCat) => FERRAMENTAS.filter((f) => f.cat === id).length
@@ -91,6 +92,7 @@ const HUB: { slug: string; nome: string; to: string; cat: string; pt: string; en
   { slug: 'audio', nome: 'Áudio', to: '/ferramentas/audio/', cat: 'audio', pt: 'Corta, junta e normaliza o áudio', en: 'Cuts, joins and normalises audio' },
   { slug: 'docs', nome: 'Docs', to: '/ferramentas/docs/', cat: 'docs', pt: 'Livros em páginas e arquivos do Word', en: 'Paged books and Word files' },
   { slug: 'excalidraw', nome: 'Excalidraw', to: '/ferramentas/excalidraw/', cat: 'imagem', pt: 'Quadro branco livre, desenho à mão', en: 'Free whiteboard, freehand drawing' },
+  { slug: 'pintura', nome: 'Pintura', to: '/ferramentas/pintura/', cat: 'imagem', pt: 'Photopea: camadas, PSD e retoque de foto', en: 'Photopea: layers, PSD and photo retouching' },
   { slug: 'minipaint', nome: 'miniPaint', to: '/ferramentas/minipaint/', cat: 'imagem', pt: 'Pintura e retoque de imagem com camadas', en: 'Painting and retouching with layers' },
   { slug: 'reels', nome: 'Vulcão Edits', to: '/ferramentas/reels/', cat: 'video', pt: 'Cortes, legendas e áudio no navegador', en: 'Cuts, captions and audio in the browser' },
   { slug: 'pdf', nome: 'Leitor PDF', to: '/ferramentas/pdf/', cat: 'docs', pt: 'Lê PDF sem sair do site', en: 'Reads PDF without leaving the site' },
