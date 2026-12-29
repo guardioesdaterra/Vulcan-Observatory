@@ -37,6 +37,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .skip:focus { top: 0; }
 .shell { max-width: 1360px; margin: auto; padding-inline: var(--pad); }
 /* Top bar: the Observatório site header skin — dark strip, curved shoulders, 58px bar, 1090px content. */
+/* embutido no site: sem barra propria (a do Observatorio ja esta na pagina) */
+html.embed .mast { display: none }
+html.embed main { padding-top: clamp(18px, 3vw, 34px) }
 .mast { --bar: #1d1d1c; --drop: 30px; --barh: 58px; position: sticky; top: 0; z-index: 60; padding: 0 clamp(22px, 6.4vw, 96px); color: #f5efe8; }
 .mast::before { content: ''; position: absolute; inset: 0 0 auto; height: var(--drop); background: var(--bar); pointer-events: none; }
 .mast-bar { isolation: isolate; position: relative; max-width: 1090px; width: 100%; margin-inline: auto; min-height: var(--barh); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; background: var(--bar); padding: 0 17px 0 22px; }

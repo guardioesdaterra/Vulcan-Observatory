@@ -11,6 +11,9 @@ import './site.css';
 import {analyze,openLocal,outputSpec,renderToFile,previewCanvas,MAX_REEL} from './media.js';
 import {planNames} from './destination.mjs';
 import {clamp,phrases,suggestTopics,makeTimeline,intervalDuration,remapCaptions,srt,parseSrt} from './planner.mjs';
+// Dentro do site (/ferramentas/reels/?embed=1) o cabecalho e a navegacao sao os do
+// Observatorio, montados na pagina: o app nao repete a barra.
+if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
 const $=id=>document.getElementById(id), show=(id,yes=true)=>{$(id).hidden=!yes;};
 const video=$('video'), frame=$('frame');
 const canSave=()=>window.isSecureContext&&typeof window.showDirectoryPicker==='function'&&typeof OffscreenCanvas==='function';
