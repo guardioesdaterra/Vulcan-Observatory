@@ -236,6 +236,7 @@ function size(){
  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
  build();drawHint();
  const b=dock.getBoundingClientRect();ox=b.left+b.width/2;oy=b.bottom; // fixos em qualquer escala (origem na base)
+ syncCanvas(b);
  document.documentElement.style.setProperty("--dock-h",Math.round(H*REST)+"px");document.documentElement.style.setProperty("--vdock-full-h",H+"px");
  dirty=true;
 }
@@ -336,8 +337,21 @@ let sampleAfter=initializedAt+2500;
 on(document,"visibilitychange",()=>{measure(performance.now(),false);sampleAfter=performance.now()+1000;});
 watch(()=>route.fullPath,()=>{measure(performance.now(),false);sampleAfter=performance.now()+1200;});
 function css(el,p,v){const k=el.id+p;if(seen.get(k)!==v){seen.set(k,v);el.style[p]=v;}}
+// A paisagem saiu de dentro do <nav> para poder ficar atrás do conteúdo (o nav tem
+// z-index 90 e transform, o que cria um contexto de empilhamento próprio). Como ela
+// não é mais filha do dock, a geometria tem que ser copiada do nav a cada mudança de
+// escala ou recolhimento; sem isso a paisagem descola dos ícones.
+let cvBox={w:0,h:0,l:0,t:0};
+function syncCanvas(b?:DOMRect){
+ const r=b||dock.getBoundingClientRect();
+ if(r.width===cvBox.w&&r.height===cvBox.h&&Math.abs(r.left-cvBox.l)<.5&&Math.abs(r.top-cvBox.t)<.5)return;
+ cvBox={w:r.width,h:r.height,l:r.left,t:r.top};
+ cv.style.width=r.width+"px";cv.style.height=r.height+"px";cv.style.left=r.left+"px";cv.style.top=r.top+"px";
+}
+
 function frame(now){
  if(!alive)return;
+ syncCanvas();
  // Do not render behind overlays that hide the dock. Keep sampling frames so
  // the next visible frame resumes without remounting or resetting navigation.
  const covered=document.hidden||document.documentElement.matches('.menu-open,.cm-lock');
@@ -431,8 +445,9 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+ <div class="vdock-root">
+  <canvas ref="cvEl" class="vdock-cv" aria-hidden="true" />
   <nav ref="rootEl" class="vdock" role="navigation" :aria-label="L('Navegação principal', 'Main navigation')">
-    <canvas ref="cvEl" class="vdock-cv" aria-hidden="true" />
     <svg ref="svgEl" class="vdock-svg" aria-hidden="true" />
     <Teleport to="body">
       <div class="vdock-tip" aria-hidden="true" />
@@ -448,12 +463,14 @@ onBeforeUnmount(() => {
       </li>
     </ul>
   </nav>
+ </div>
 </template>
 
 <style>
+.vdock-root{display:contents}
 .vdock-veil{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:89}
 .vdock{position:fixed;left:50%;bottom:env(safe-area-inset-bottom,0px);transition:transform .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease;transform:translateX(-50%) scale(.68);transform-origin:50% 100%;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;z-index:90}
-.vdock-cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.vdock-cv{position:fixed;left:0;top:0;z-index:1;pointer-events:none;image-rendering:pixelated}
 .vdock-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .vdock .hit{fill:transparent;pointer-events:all;cursor:grab}
 .vdock.on .hit{cursor:grabbing}
