@@ -326,6 +326,8 @@ const alcoaStats = computed(() => {
 })
 
 const ownerName = (o: string) => (o && o === o.toUpperCase() ? o.toLowerCase().replace(/(^|\s)\S/g, (s) => s.toUpperCase()) : o || '')
+usePageTitle('Barragens de mineração', 'Mining dams')
+
 const titleCase = (s: string) => (s || '').toLowerCase().replace(/(^|\s)\S/g, (x) => x.toUpperCase())
 
 

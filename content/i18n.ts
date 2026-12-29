@@ -1336,4 +1336,8 @@ export const EN: Record<string, string> = {
  "entradas": "entries",
  "Limpar a busca": "Clear the search",
  "cinco entradas": "five ways in",
+ "Minha conta": "My account",
+ "REDE": "NETWORK",
+ "NAVEGAR": "BROWSE",
+ "Rede": "Network",
 }
