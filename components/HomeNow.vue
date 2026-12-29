@@ -371,6 +371,8 @@ const reels = computed(() => props.posts
 @media (max-width:760px){
   .hn-grid{grid-template-columns:1fr}
   .hn-topline{font-size:.5rem;letter-spacing:.08em;gap:.1rem .6rem;flex-wrap:wrap;line-height:1.35}
+  /* Em 390 a linha do ANM era cortada com reticencias; aqui ela quebra em duas linhas. */
+  .hn-topline>span:last-child{white-space:normal;text-align:left;overflow:visible;text-overflow:clip}
   .hn-h{font-size:clamp(2.3rem,11vw,3.2rem)}
   .hn-find{border-radius:12px}
   .hn-art{grid-template-columns:76px minmax(0,1fr);gap:.55rem;align-items:start}
