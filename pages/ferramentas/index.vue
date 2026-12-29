@@ -120,9 +120,9 @@ const hubLista = computed(() => (hubCat.value === 'tudo' ? HUB : HUB.filter((t) 
 .ft-tool { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px 16px; background: #1f1b19; border: 1px solid #3a3330; border-left: 3px solid var(--tc, var(--acc)); border-radius: 0; color: var(--ink); text-decoration: none; transition: border-color .2s, background .2s }
 .ft-tool-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px }
 .ft-tool-cat { font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--tc, var(--acc)) }
-.ft-tool-name { display: block; height: 21px; width: auto; image-rendering: pixelated }
+.ft-tool-name { display: block; align-self: flex-start; height: 21px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; image-rendering: pixelated }
 .ft-tool:hover, .ft-tool:focus-visible { border-color: color-mix(in srgb, var(--tc, var(--acc)) 55%, transparent); border-left-color: var(--tc, var(--acc)); transform: translateY(-2px) }
-.ft-tool-mark { display: block; height: 34px; width: auto; image-rendering: pixelated }
+.ft-tool-mark { display: block; align-self: flex-start; flex: none; height: 34px; width: auto; image-rendering: pixelated }
 .ft-tool-d { margin: 0; color: #a8a09a; font-size: .92rem; line-height: 1.4; flex: 1 }
 .ft-tool-go { font: 600 .74rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--tc, var(--acc)) }
 .ft :deep(.page-head) { padding-top: clamp(4.5rem, 9vw, 7rem) }
