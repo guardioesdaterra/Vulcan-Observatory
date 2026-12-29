@@ -89,7 +89,11 @@ def bake(slug, fetch_only=False, tile_only=False, radius_km=None):
             a = s.read(window=w, out_shape=(3, 200, 200), resampling=rasterio.enums.Resampling.average)
             return float((a == 0).all(axis=0).mean())
     # Sonda no maximo 3 cenas: cada abertura de COG remoto custa dezenas de segundos.
-    scored = sorted(((probe(f), f) for f in feats[:3]), key=lambda t: t[0])
+    # PROBE=0 pula a sonda e usa a cena mais nova.
+    if os.environ.get('PROBE') == '0':
+        scored = [(0.0, f) for f in feats[:1]]
+    else:
+        scored = sorted(((probe(f), f) for f in feats[:3]), key=lambda t: t[0])
     print(' cobertura', [(round(sc, 2), f['id'][-18:]) for sc, f in scored], flush=True)
     feats = [f for sc, f in scored]
     for f in feats[:3]:

@@ -75,7 +75,6 @@ let ml: typeof import('maplibre-gl') | undefined
 // 100 km: o disco acaba dentro do mosaico largo (120 km), senao o relevo sem imagem
 // aparecia como parede esticada de um lado e laje escura do outro.
 const DISC_KM = 46
-const CITY_ZOOM = 16.2
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type Poi = { name: string; type: string; lat: number; lon: number; url?: string; city?: string }
@@ -222,14 +221,6 @@ function style() {
           'fill-extrusion-opacity': 0.97,
           'fill-extrusion-vertical-gradient': true,
         } },
-      { id: 'buildings-grounded', type: 'fill-extrusion' as const, source: 'buildings',
-        paint: {
-          'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'hh'], 3, '#d7d1c6', 8, '#e8e3da', 16, '#f4efe7', 40, '#ffffff'] as any,
-          'fill-extrusion-height': ['get', 'top'] as any,
-          'fill-extrusion-base': ['get', 'base'] as any,
-          'fill-extrusion-opacity': 0.97,
-          'fill-extrusion-vertical-gradient': true,
-        } },
       // Pegada plana: com o terreno ligado a camada de fill-extrusion acima nao pinta (testado
       // em Caldas: 3.295 predios na consulta e nada na tela, nem com 300 m de altura). A fill
       // chapada desenha sempre, e e ela que mostra a cidade hoje.
@@ -283,7 +274,6 @@ function goCaldera() {
   groundKey = ''
   setBuildings([])
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
-  map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
   map?.setLayoutProperty('buildings-flat', 'visibility', 'none')
   for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'none')
   if (citySatId && map?.getLayer(citySatId)) { map.removeLayer(citySatId); citySatId = '' }
@@ -349,7 +339,7 @@ function groundBuildings(force = false) {
         properties: { base: Math.max(0, ground * ex - 2), top: Math.max(0, ground * ex - 2) + h, hh: h },
         geometry: f.geometry,
       })
-      if (out.length >= 9000) break
+      if (out.length >= 5000) break
     }
     setBuildings(out)
     buildingCount.value = out.length
@@ -455,7 +445,7 @@ async function loadCitySat(c: City) {
   if (!map.getSource(citySatId)) {
     map.addSource(citySatId, { type: 'raster', tiles: [`${base}data/vulcan/s2c/${c.slug}/{z}/{x}/{y}.jpg`], tileSize: 256, minzoom: meta.minzoom ?? 14, maxzoom: meta.maxzoom ?? 16 })
   }
-  map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 1, 'raster-contrast': 0.05 } }, 'buildings-grounded')
+  map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 1, 'raster-contrast': 0.05 } }, 'buildings-flat')
 }
 
 // Morfose planalto -> cidade (pedido do Tupa, 11:47): voo em duas etapas, a imagem de
@@ -485,7 +475,16 @@ async function goCity(c: City) {
   // entao a cidade nasce dentro da caldeira em vez de aparecer de corte.
   const D = 3800
   const t0 = performance.now()
-  fly({ center: [c.lon, c.lat], zoom: CITY_ZOOM, pitch: 66, bearing: -32 }, D)
+  // Enquadra a cidade inteira (Main, 16:18: no preview a camera entrava tao perto que a
+  // cidade nao cabia no quadro). O raio de 1,15 km cobre a mancha urbana das treze cidades e
+  // o padding deixa o painel de texto fora do que precisa aparecer.
+  const kmLat = 0.95 / 110.57
+  const kmLon = 0.95 / (111.32 * Math.cos((c.lat * Math.PI) / 180))
+  const W = map?.getCanvas().clientWidth ?? 1200
+  const H = map?.getCanvas().clientHeight ?? 800
+  const padL = Math.min(360, Math.round(W * 0.34))
+  const pad = { top: Math.round(H * 0.06), bottom: Math.round(H * 0.06), left: padL, right: Math.round(W * 0.05) }
+  map?.fitBounds([[c.lon - kmLon, c.lat - kmLat], [c.lon + kmLon, c.lat + kmLat]], { padding: pad, pitch: 55, bearing: -28, duration: reduceMotion() ? 0 : D, essential: true })
   const ramp = () => {
     if (!map) return
     const k = Math.min(1, (performance.now() - t0) / D)
@@ -497,7 +496,6 @@ async function goCity(c: City) {
   // A camada assentada (base na cota do terreno) ainda nao pinta nada no navegador, entao a
   // pegada que aparece no modo cidade continua sendo a do OpenFreeMap, como no preview de hoje.
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
-  map?.setLayoutProperty('buildings-grounded', 'visibility', 'visible')
   map?.setLayoutProperty('buildings-flat', 'visibility', 'visible')
   for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
   map?.setPaintProperty('water', 'fill-opacity', 0.98)
@@ -568,7 +566,6 @@ onMounted(async () => {
   map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'bottom-right')
   map.on('load', () => {
     // So depois do estilo carregado: setLayoutProperty antes disso lanca e interrompe o onMounted.
-    map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
     updateEdgeLabels()
     ready.value = true
   })
@@ -612,7 +609,6 @@ function pickView(v: { id: string; cam: { center: [number, number]; zoom: number
   setPois([])
   setBuildings([])
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
-  map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
   map?.setLayoutProperty('buildings-flat', 'visibility', 'none')
   fly(v.cam)
 }
