@@ -89,7 +89,7 @@ const HUB: { slug: string; nome: string; to: string; cat: string; pt: string; en
   { slug: 'docs', nome: 'Docs', to: '/ferramentas/docs/', cat: 'docs', pt: 'Livros em páginas e arquivos do Word', en: 'Paged books and Word files' },
   { slug: 'excalidraw', nome: 'Excalidraw', to: '/ferramentas/excalidraw/', cat: 'imagem', pt: 'Quadro branco livre, desenho à mão', en: 'Free whiteboard, freehand drawing' },
   { slug: 'minipaint', nome: 'miniPaint', to: '/ferramentas/minipaint/', cat: 'imagem', pt: 'Pintura e retoque de imagem com camadas', en: 'Painting and retouching with layers' },
-  { slug: 'reels', nome: 'Corta!', to: '/ferramentas/reels/', cat: 'video', pt: 'Editor de reels, vertical', en: 'Reel editor, vertical' },
+  { slug: 'reels', nome: 'Vulcão Edits', to: '/ferramentas/reels/', cat: 'video', pt: 'Cortes, legendas e áudio no navegador', en: 'Cuts, captions and audio in the browser' },
   { slug: 'pdf', nome: 'Leitor PDF', to: '/ferramentas/pdf/', cat: 'docs', pt: 'Lê PDF sem sair do site', en: 'Reads PDF without leaving the site' },
   { slug: 'juntar', nome: 'Juntar PDF', to: '/ferramentas/pdf-juntar/', cat: 'docs', pt: 'Une PDFs em um arquivo, ou tira páginas', en: 'Joins PDFs into one file, or pulls pages out' },
 ]
