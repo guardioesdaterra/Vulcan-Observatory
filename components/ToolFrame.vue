@@ -1,7 +1,7 @@
 <template>
   <div class="tf" :style="{ '--tf-top': top + 'px' }">
     <iframe :src="src" :title="title" allow="clipboard-write; fullscreen" loading="eager" />
-    <button class="tf-dock-h" type="button" :aria-expanded="dockUp" :aria-label="L('Abrir a navegação do Vulcão', 'Open Vulcan navigation')" @click="toggleDock"><span aria-hidden="true">{{ dockUp ? '▾' : '▴' }}</span></button>
+    <button v-if="!headerless" class="tf-dock-h" type="button" :aria-expanded="dockUp" :aria-label="L('Abrir a navegação do Vulcão', 'Open Vulcan navigation')" @click="toggleDock"><span aria-hidden="true">{{ dockUp ? '▾' : '▴' }}</span></button>
   </div>
 </template>
 
