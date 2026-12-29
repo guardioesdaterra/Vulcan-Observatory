@@ -373,7 +373,9 @@ size();raf=requestAnimationFrame(frame);
   if (used) hint.style.display = 'none'
   // A dica "SEGURE E ARRASTE" sai de cena ao rolar e volta no topo; apos o
   // primeiro uso (vdock-used) ela some de vez. A interacao do dock nao muda.
-  const tuckHint = () => { if (hint && hint.style.display !== 'none') hint.style.opacity = scrollY > innerHeight * 0.5 ? '0' : '' }
+  const naHome = () => route.path.replace(/\/+$/, '') === ''
+  // Na home a dica cai em cima do mapa/hero: fica escondida ali.
+  const tuckHint = () => { if (hint && hint.style.display !== 'none') hint.style.opacity = (naHome() || scrollY > innerHeight * 0.5) ? '0' : '' }
   addEventListener('scroll', tuckHint, { passive: true }); tuckHint()
   offs.push(() => removeEventListener('scroll', tuckHint))
   cur = curOf(); mark()

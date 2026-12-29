@@ -1,5 +1,5 @@
 <template>
-  <header class="vh vh-shared" :class="{ open, solid, hero: onHero, 'vh-home-contour': onHome, hide: hidden, compact, tight, 'vh-fit-pending': !fitReady, 'ls-glass': lightGlass }" ref="hdr" @keydown.tab="cycleSheetFocus">
+  <header class="vh vh-shared" :class="{ open, solid, hero: onHero, hide: hidden, compact, tight, 'vh-fit-pending': !fitReady, 'ls-glass': lightGlass }" ref="hdr" @keydown.tab="cycleSheetFocus">
     <div class="vh-bar">
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
         <span class="vh-v" :style="wolfMark" aria-hidden="true" />
