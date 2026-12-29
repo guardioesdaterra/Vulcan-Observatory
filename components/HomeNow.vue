@@ -272,6 +272,8 @@ const reels = computed(() => props.posts
 .hn{--ice:168,214,255;--ink:#f5efe8;--mut:rgba(240,235,228,.68);color:var(--ink);padding-top:0}
 .hn-topline>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .hn-topline>span:last-child{white-space:nowrap;text-align:right}
+/* Faixa preta nos dois temas: id vence a regra html.light .sec do main.css, que pinta o gradiente claro por cima. */
+#home-second{background-color:#0a0a0b;background-image:radial-gradient(120% 70% at 16% 0%, rgba(96,34,16,.28), transparent 62%)}
 .hn-topline{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42)}
 .hn-mast{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,540px);align-items:center;gap:clamp(1.2rem,3vw,2.6rem);padding:clamp(1.4rem,3vw,2.4rem) 0 clamp(.9rem,2vw,1.4rem)}
 .hn-h{margin:0;font-size:clamp(2.6rem,6.4vw,5.9rem);line-height:.92;letter-spacing:-.015em;font-weight:400}
