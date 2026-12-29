@@ -1,7 +1,10 @@
 {
  "slug": "pocos-de-caldas",
- "scene": [],
- "datetime": null,
+ "scene": [
+  "CBERS4A_WPM_PCA_RGB321_20260813_202_141",
+  "CBERS4A_WPM_PCA_RGB321_20260813_202_140"
+ ],
+ "datetime": "2026-08-13T00:00:00.000000Z",
  "crs": "EPSG:32723",
  "radius_km": 1.22,
  "resolution_m": 2,
