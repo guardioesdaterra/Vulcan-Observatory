@@ -48,8 +48,13 @@ function point(k: number, angle: number): Point {
   const d = k / 22 * 480 * f
   return [500 + Math.cos(angle) * d * 1.08, 500 + Math.sin(angle) * d * .94]
 }
+// Os mesmos pontos do anel, exportados: a projeção 3D (/vulcan) desenha os três anéis
+// do atlas da capa com a mesma geometria, em vez de um círculo.
+export function contourRingPoints(k: number, samples = 140): Point[] {
+  return Array.from({ length: samples }, (_, j) => point(k, j / samples * 6.2832))
+}
 function path(k: number) {
-  const p = Array.from({ length: 140 }, (_, j) => point(k, j / 140 * 6.2832)); const f = (v: number) => v.toFixed(1)
+  const p = contourRingPoints(k); const f = (v: number) => v.toFixed(1)
   return 'M' + f(p[0]![0]) + ' ' + f(p[0]![1]) + p.map((b, j) => {
     const a = p[(j + 139) % 140]!, c = p[(j + 1) % 140]!, d = p[(j + 2) % 140]!
     return `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (d[0] - b[0]) / 6)} ${f(c[1] - (d[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`
