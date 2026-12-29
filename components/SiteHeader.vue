@@ -389,7 +389,7 @@ html.light .vh.vh-shared { --tool-bar:#fff }
 .vh.vh-shared .vh-sheet { inset-block-start:var(--vh-bar-height); transition:none; }
 .vh.vh-shared.open .vh-sheet { transition:none; }
 .vh.vh-shared .vh-bar { isolation:isolate; position:relative; max-width:1090px; width:100%; height:var(--vh-bar-height); background:var(--tool-bar); border:0; border-radius:0; box-shadow:none; padding:0 17px 0 22px; }
-.vh.vh-shared .vh-bar::before,.vh.vh-shared .vh-bar::after { content:''; width:min(5.4vw,68px); height:calc(var(--vh-bar-height) - var(--vh-drop-start)); position:absolute; top:var(--vh-drop-start); z-index:-1; pointer-events:none; background-color: var(--tool-bar); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H60V28H54L0 0Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H60V28H54L0 0Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+.vh.vh-shared .vh-bar::before,.vh.vh-shared .vh-bar::after { content:''; width:min(5.4vw,68px); height:calc(var(--vh-bar-height) - var(--vh-drop-start)); position:absolute; top:var(--vh-drop-start); z-index:-1; pointer-events:none; background-color: inherit; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H60V28H54L0 0Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 28' preserveAspectRatio='none'%3E%3Cpath d='M0 0H60V28H54L0 0Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
 .vh.vh-shared .vh-bar::before { right:calc(100% - 1px); }
 .vh.vh-shared .vh-bar::after { left:calc(100% - 1px); transform:scaleX(-1); }
 .vh.vh-shared .vh-ic { background:#30302e; color:#f9f2ec; width:40px; height:40px; }
@@ -406,7 +406,7 @@ html.light .vh.vh-shared { --tool-bar:#fff }
   .vh.vh-shared .vh-bar { height:var(--vh-bar-height); padding:0 6px 0 10px; border-radius:0; }
   .vh.vh-shared .vh-bar::before,.vh.vh-shared .vh-bar::after {
     width:clamp(25px,6.8vw,46px);
-    background-color:var(--vh-bg); background-image:none;
+    background-color:inherit; background-image:none;
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0H64V20H61L0 0Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat;
     mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0H64V20H61L0 0Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat;
   }
