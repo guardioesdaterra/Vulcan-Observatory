@@ -135,11 +135,17 @@ watch(groups, () => { cur.value = flat.value.length ? 0 : -1 })
 
 const move = (d: number) => { const n = flat.value.length; if (n) cur.value = ((cur.value + d) % n + n) % n }
 const router = useRouter()
+// Builds que nao ficam na raiz do site (a Rede, em /rede/) precisam de navegacao
+// absoluta: router.push('/mapa') cairia em /rede/mapa.
+const appBase = useRuntimeConfig().app.baseURL || '/'
 const go = (idx: number) => {
   const it = flat.value[idx]; if (!it) return
   close()
   if (it.act) it.act()
-  else if (it.to) router.push(it.to)
+  else if (it.to) {
+    if (appBase !== '/' && it.to.startsWith('/') && import.meta.client) location.assign(location.origin + it.to)
+    else router.push(it.to)
+  }
 }
 
 const { openReq, toggleReq } = useCommandSearch()

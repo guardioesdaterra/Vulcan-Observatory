@@ -10,7 +10,7 @@
     <BottomDock />
     <VolcanoDock v-if="dockMode === 'vulcao'" />
     <Onboarding />
-    <LazyCommandSearch v-if="paletteOn" />
+    <SearchMount />
     <SoundToggle />
     <LazyBgCaptions v-if="captionsOn" />
     <LazyContributeModal v-if="contribOpen" />
@@ -30,19 +30,12 @@ const { locale, setLocale, t } = useLocale()
 // As paginas /ferramentas/<nome> hospedam um app que ocupa a tela: sem o dock vulcao
 // flutuando por cima dele.
 const { mode: dockMode } = useDockMode()
-const { openReq, toggleReq, requestToggle } = useCommandSearch()
-const paletteOn = computed(() => openReq.value > 0 || toggleReq.value > 0)
 const { open: contribOpen } = useContributeModal()
 const cascOpen = useState<boolean>('vo-casc-guide', () => false)
 const { on: bgOn, cc } = useBgAudio()
 const captionsOn = computed(() => bgOn.value && cc.value)
 onMounted(() => document.documentElement.classList.add('has-dock'))
 onBeforeUnmount(() => document.documentElement.classList.remove('has-dock'))
-onMounted(() => {
-  const onKey = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); requestToggle() } }
-  addEventListener('keydown', onKey)
-  onBeforeUnmount(() => removeEventListener('keydown', onKey))
-})
 // ?contribuir=1&tipo=foto&especie=... on any page opens the overlay with those args
 onNuxtReady(() => {
   const q = useRoute().query
