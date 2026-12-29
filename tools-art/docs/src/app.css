@@ -46,3 +46,12 @@ h1 { margin: 0; font-size: clamp(20px, 5vw, 26px); line-height: 1.1; }
 
 /* embutido: o topo do site ja traz PT/EN e o tema */
 html.embed .lang, html.embed .lang-fab, html.embed .vk-btn, html.embed #lang { display: none; }
+
+/* Embutido no site: layout proprio do Docs. O tema compartilhado estiliza
+   .head para o cabecalho do site, o que tirava o respiro lateral da pagina. */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 28px; }
+.head { padding: 16px 0 10px !important; }
+.head:has(.vk-btn) { padding-right: 0 !important; }
+.head .vk-btn { display: none !important; }
+.tabs { padding: 0 0 12px; }
+@media (min-width: 720px) { .wrap { padding: 0 24px 40px; } }
