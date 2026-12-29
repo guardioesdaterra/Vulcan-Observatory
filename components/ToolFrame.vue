@@ -1,52 +1,79 @@
 <template>
   <div class="tf" :style="{ '--tf-top': top + 'px' }">
     <iframe :src="src" :title="title" allow="clipboard-write; fullscreen" loading="eager" />
+    <button class="tf-dock-h" type="button" :aria-expanded="dockUp" :aria-label="L('Abrir a navegação do Vulcão', 'Open Vulcan navigation')" @click="toggleDock"><span aria-hidden="true">{{ dockUp ? '▾' : '▴' }}</span></button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-// Ferramenta hospedada em /ferramentas/<nome>/app/ dentro da página do site:
-// o SiteHeader e o dock são os de verdade, e a ferramenta fica abaixo deles.
+// Ferramenta hospedada em /ferramentas/<nome>/ dentro da página do site: o SiteHeader
+// e o dock são os de verdade, e a ferramenta fica abaixo deles.
 // A altura vem medida do topo real (muda no telefone e quando ele encolhe).
+//
+// Na página de ferramenta o dock vulcão não fica ocupando faixa: a ferramenta usa a
+// altura toda e o dock aparece por cima quando o ponteiro chega no pé da tela (ou no
+// toque da alça). Sem ponteiro, a alça é o caminho.
 defineProps<{ src: string; title: string }>()
+const { locale } = useLocale()
+const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 
 const top = ref(68)
+const dockUp = ref(false)
 let ro: ResizeObserver | null = null
 let hdr: HTMLElement | null = null
+let hideT = 0
 
 const medir = () => {
   const h = Math.round(hdr?.getBoundingClientRect().height || 0)
   if (h > 24) top.value = h
 }
 
+const setDock = (on: boolean) => {
+  dockUp.value = on
+  document.documentElement.classList.toggle('tool-dock-up', on)
+}
+const showDock = () => { clearTimeout(hideT); setDock(true) }
+const hideDock = () => { clearTimeout(hideT); hideT = window.setTimeout(() => setDock(false), 120) }
+const toggleDock = () => { clearTimeout(hideT); setDock(!dockUp.value) }
+// Ponteiro perto do pé da tela abre o dock; longe, ele sai. Toque não passa por aqui.
+const onMove = (e: PointerEvent) => {
+  if (e.pointerType === 'touch') return
+  if (e.clientY >= window.innerHeight - 84) showDock()
+  else if (e.clientY < window.innerHeight - 140) hideDock()
+}
+
 onMounted(() => {
   hdr = document.querySelector<HTMLElement>('header.vh')
   medir()
-  if (hdr) {
-    ro = new ResizeObserver(medir)
-    ro.observe(hdr)
-  }
+  if (hdr) { ro = new ResizeObserver(medir); ro.observe(hdr) }
   window.addEventListener('resize', medir)
+  window.addEventListener('pointermove', onMove, { passive: true })
 })
 
 onMounted(() => document.documentElement.classList.add('tool-page'))
 
 onBeforeUnmount(() => {
-  document.documentElement.classList.remove('tool-page')
+  clearTimeout(hideT)
+  document.documentElement.classList.remove('tool-page', 'tool-dock-up')
   ro?.disconnect()
   window.removeEventListener('resize', medir)
+  window.removeEventListener('pointermove', onMove)
 })
 </script>
 
 <style scoped>
 .tf {
   position: fixed;
-  inset: var(--tf-top, 68px) 0 var(--dock-h, 0px);
+  inset: var(--tf-top, 68px) 0 0;
   background: #000;
   z-index: 1;
 }
-.tf iframe { display: block; width: 100%; height: 100%; border: 0; }
+.tf iframe { display: block; width: 100%; height: 100%; border: 0 }
+/* alça de toque: só onde não existe ponteiro (celular e tablet) */
+.tf-dock-h { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 3; display: none; place-items: center; width: 64px; height: 26px; padding: 0; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; background: rgba(12,10,9,.72); color: #f5efe8; font: 700 13px/1 var(--mono, monospace); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer }
+.tf-dock-h:focus-visible { outline: 2px solid var(--acc, #ff4b1f); outline-offset: 2px }
+@media (hover: none) { .tf-dock-h { display: grid } }
 </style>
 
 <style>
@@ -54,4 +81,12 @@ onBeforeUnmount(() => {
 html.tool-page .vh-bar { background:#000 !important; border-color:rgba(255,255,255,.10) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; box-shadow:0 1px 0 rgba(255,255,255,.06) !important }
 html.tool-page footer.foot { background:#000 !important; border-color:rgba(255,255,255,.10) !important }
 html.tool-page body, html.tool-page { background:#000 }
+/* A ferramenta usa a altura toda: nada de faixa reservada para o dock. */
+html.tool-page { --dock-h: 0px !important }
+/* O dock e as cachoeiras dos cantos aparecem juntos, só quando ele é chamado. */
+html.tool-page .vdock { transform: translate(-50%, 150%) scale(.68) !important; transition: transform .3s var(--ease, ease) }
+html.tool-page.tool-dock-up .vdock { transform: translate(-50%, 0) scale(.68) !important }
+html.tool-page .vdock-hint, html.tool-page .casc-mini { display: none !important }
+html.tool-page .orn { opacity: 0; transition: opacity .3s var(--ease, ease); pointer-events: none }
+html.tool-page.tool-dock-up .orn { opacity: 1 }
 </style>
