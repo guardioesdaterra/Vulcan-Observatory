@@ -80,6 +80,9 @@ const poiCount = ref(0)
 const buildingCount = ref(0)
 const ready = ref(false)
 const city = computed(() => RING_CITIES.find((c) => c.slug === active.value))
+// O template usa {{ cityName }} no cabecalho da cidade aberta; sem isso o typecheck quebra
+// (TS2339) porque a unica cityName do arquivo e uma variavel local de outra funcao.
+const cityName = computed(() => city.value?.name ?? '')
 
 // Anel geodésico (nao um retangulo em graus): vale como disco e como recorte do "fora do disco".
 function ring(lat: number, lon: number, km: number) {
@@ -291,7 +294,7 @@ onMounted(async () => {
     pitch: CALDERA_CAM.pitch,
     bearing: CALDERA_CAM.bearing,
     maxPitch: 85,
-    antialias: true,
+    canvasContextAttributes: { antialias: true },
     attributionControl: { compact: true },
   })
   map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'bottom-right')
