@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html dir="ltr" lang="en-US">
+<html dir="ltr" lang="pt-BR" class="dark">
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta http-equiv="x-ua-compatible" content="IE=edge" />
@@ -58,7 +58,7 @@
 	<script>
 		//apply saved theme before first paint, to avoid flash of default css theme (Base_gui.change_theme() does it again later)
 		(function(){
-			var theme = 'dark';
+			var theme = 'vulcan';
 			try {
 				var match = document.cookie.match(/(?:^|;\s*)config=([^;]*)/);
 				var saved = match ? JSON.parse(match[1]).theme : null;
@@ -67,6 +67,34 @@
 			document.body.classList.add('theme-' + theme);
 		})();
 	</script>
+	<header class="vo-header" id="vo_header">
+		<a class="vo-brand" href="https://vulcao.org/" title="Observatório do Vulcão">
+			<svg class="vo-mark" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges">
+				<path fill="currentColor" d="M6 3h4v1h1v1h1v1h1v1h1v1h1v6H1V8h1V7h1V6h1V5h1V4h1V3z"/>
+				<path fill="#0b0a09" d="M7 5h2v1h1v2h1v2H5V8h1V6h1z"/>
+				<path fill="#ff9b76" d="M7 9h2v2H7z"/>
+			</svg>
+			<span class="vo-word">Observatório do Vulcão<small>ferramentas</small></span>
+			<span class="vo-word-short">VULCÃO</span>
+		</a>
+		<div class="vo-crumb"><span class="vo-hide-mobile">Ferramentas</span><span class="vo-sep vo-hide-mobile">/</span><b>miniPaint</b></div>
+		<div class="vo-actions">
+			<button type="button" class="vo-ic" id="vo_plugins" title="Plugins do Vulcão" aria-label="Plugins do Vulcão">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v3l2 1 2-1 2 3.5-2 1.5v2l2 1.5-2 3.5-2-1-2 1v3h-4v-3l-2-1-2 1-2-3.5 2-1.5v-2L4 9.5 6 6l2 1 2-1V3z"/></svg>
+			</button>
+			<button type="button" class="vo-ic" id="vo_help" title="Atalhos do teclado" aria-label="Atalhos do teclado">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="2.5"/><path d="M7 10.5h.01M11 10.5h.01M15 10.5h.01M8.5 14h7"/></svg>
+			</button>
+			<button type="button" class="vo-ic" id="vo_theme" title="Tema claro" aria-label="Tema claro">
+				<svg class="vo-i-sun hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+				<svg class="vo-i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+			</button>
+			<a class="vo-ic vo-accent vo-hide-mobile" href="https://vulcao.org/ferramentas/" title="Ferramentas do Observatório" aria-label="Ferramentas do Observatório">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>
+			</a>
+		</div>
+	</header>
+
 	<div class="wrapper">
 
 		<nav aria-label="Main Menu" class="main_menu" id="main_menu"></nav>
