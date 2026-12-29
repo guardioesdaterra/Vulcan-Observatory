@@ -102,14 +102,15 @@ const mounted = ref(false)
 const fxOn = computed(() => fx.value)
 onMounted(() => { mounted.value = true })
 const items = computed(() => props.slides.map(s => ({ src: img(s.img), alt: t(s.title), title: t(s.title), subtitle: t(s.kicker) })))
-const cardH = ref(300), gap = ref(14), fsCardH = ref(420)
+// cardHeight e uma FRACAO da altura do container (nao pixels): o componente multiplica por height.
+const cardH = ref(0.86), gap = ref(14), fsCardH = ref(0.72)
 const fs = ref(false), fsEl = ref<HTMLElement | null>(null)
 let mq: MediaQueryList | undefined
 function measure() {
   const w = window.innerWidth
-  cardH.value = w < 640 ? 200 : w < 1000 ? 260 : 300
+  cardH.value = w < 640 ? 0.78 : w < 1000 ? 0.82 : 0.86
   gap.value = w < 640 ? 8 : 14
-  fsCardH.value = Math.max(240, Math.min(window.innerHeight * 0.6, 560))
+  fsCardH.value = 0.72
 }
 function onKey(e: KeyboardEvent) { if (e.key === 'Escape') closeFs() }
 async function openFs() {
