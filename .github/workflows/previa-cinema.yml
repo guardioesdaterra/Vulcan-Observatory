@@ -1,0 +1,26 @@
+# Build da prévia do cinema da home. Só roda nesta branch e só publica um
+# artefato: nada vai para o site, para o Pages nem para o R2.
+name: previa-cinema
+on:
+  push:
+    branches: [previa/cinema]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.12.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm generate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: previa-cinema
+          path: .output/public
+          retention-days: 3
