@@ -1333,4 +1333,7 @@ export const EN: Record<string, string> = {
  "Orientação": "Guidance",
  "Nenhum aviso do INMET para este município agora.": "No INMET warning for this municipality right now.",
  "Fonte: INMET, avisos ativos filtrados pelos códigos IBGE dos municípios do observatório. O texto do aviso é publicado como o INMET escreve.": "Source: INMET, active warnings filtered by the IBGE codes of the observatory's municipalities. The warning text is published as INMET writes it.",
+ "entradas": "entries",
+ "Limpar a busca": "Clear the search",
+ "cinco entradas": "five ways in",
 }
