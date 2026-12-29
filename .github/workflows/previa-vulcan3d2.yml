@@ -19,6 +19,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --no-frozen-lockfile
+      - run: pnpm typecheck
       - run: pnpm generate
       - uses: actions/upload-artifact@v4
         with:
