@@ -2,6 +2,11 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-c2c06dc1
+
+- Cabeçalho integrado: cabeçalho do site, linha de menu e barra de atributos formam uma superfície única,
+  com uma linha só embaixo do bloco inteiro.
+
 ## v-c862f037
 
 - Modo claro do editor corrigido de verdade: a barra de menu reserva a própria linha (padding no lugar
