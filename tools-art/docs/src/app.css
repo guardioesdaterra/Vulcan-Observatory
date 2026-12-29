@@ -55,3 +55,21 @@ html.embed .lang, html.embed .lang-fab, html.embed .vk-btn, html.embed #lang { d
 .head .vk-btn { display: none !important; }
 .tabs { padding: 0 0 12px; }
 @media (min-width: 720px) { .wrap { padding: 0 24px 40px; } }
+
+/* No celular a linha de campos precisa quebrar em vez de sair da tela. */
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.row > .field { flex: 1 1 140px; min-width: 0; }
+
+/* Campos com a cara do tema (select e input nativos vinham do sistema) */
+.field { display: block; min-width: 0; }
+.field > span { display: block; margin-bottom: 6px; font: 600 11px/1.2 var(--mono, ui-monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--mut, #a8a09a); }
+.field select, .field input[type="text"], .field textarea {
+  box-sizing: border-box; display: block; width: 100%; max-width: 100%;
+  margin: 0; padding: 11px 12px; min-height: 44px;
+  border: 1px solid var(--line, rgba(255,255,255,.18)); border-radius: var(--radius, 10px);
+  background: #0b0908; color: var(--ink, #f5efe8);
+  font: 500 15px/1.4 var(--sans, system-ui); -webkit-appearance: none; appearance: none;
+}
+.field select { padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23a8a09a' d='M1 1l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+.field select:focus, .field input:focus, .field textarea:focus { outline: 2px solid var(--lava, #ff4a1c); outline-offset: 1px; border-color: transparent; }
+.field.area textarea { min-height: 220px; resize: vertical; font: 14px/1.6 var(--mono, ui-monospace); }
