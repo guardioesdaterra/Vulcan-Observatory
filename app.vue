@@ -2,7 +2,7 @@
   <div class="app">
     <SiteLoading />
     <Cursor />
-    <SiteHeader />
+    <SiteHeader v-if="!noSiteHeader" />
     <EdgeOrnaments />
     <BgTopo />
     <div class="page-wrap"><NuxtPage :key="locale" :transition="false" /></div>
@@ -27,6 +27,10 @@
 // ?contribuir deep link are here, the waterfall button is in EdgeOrnaments, and the
 // caption gate follows the shared bg-audio state.
 const { locale, setLocale, t } = useLocale()
+// Paginas cujo app ja traz o proprio cabecalho: o do site nao e montado (nao e so
+// escondido por CSS, some do DOM).
+const routeMeta = useRoute()
+const noSiteHeader = computed(() => !!routeMeta.meta.noSiteHeader)
 // As paginas /ferramentas/<nome> hospedam um app que ocupa a tela: sem o dock vulcao
 // flutuando por cima dele.
 const { mode: dockMode } = useDockMode()
