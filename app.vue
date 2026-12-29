@@ -51,5 +51,5 @@ useHead(() => ({ title: t('Observatório do Vulcão · Planalto Alcalino') }))
 </script>
 
 <style>
-.page-wrap { min-height: 100vh }
+.page-wrap { min-height: 100vh; position: relative; z-index: 2 }
 </style>
