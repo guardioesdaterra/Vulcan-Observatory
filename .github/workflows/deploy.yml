@@ -26,6 +26,17 @@ jobs:
         with:
           path: tools-art/corta/public/model
           key: corta-voz-v1-${{ hashFiles('tools-art/corta/weights.json') }}
+      # O app do Vulcao Docs (tools-art/docs) e publicado junto: sem isso /ferramentas/docs/app/ da 404
+      # e o iframe da pagina cai na home. O build roda aqui porque o bundle do superdoc nao compila
+      # em maquina pequena (estoura memoria).
+      - name: Build do app do Vulcao Docs
+        working-directory: tools-art/docs
+        run: |
+          npm ci --no-audit --no-fund
+          npx vite build
+          rm -rf ../../public/ferramentas/docs/app
+          mkdir -p ../../public/ferramentas/docs/app
+          cp -a dist/. ../../public/ferramentas/docs/app/
       - run: pnpm generate
         env:
           NUXT_APP_BASE_URL: '/'
