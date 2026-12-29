@@ -53,6 +53,17 @@ def main(argv):
             sy = sum(p[1] for p in ring) / len(ring)
             if km(lat, lon, sy, sx) > RADIUS_KM:
                 continue
+            # Fora do nucleo urbano a base da Microsoft tem galpao e galinheiro solto: pegada
+            # menor que 30 m2 vira ruido branco no meio do pasto.
+            area = 0.0
+            kx = 111320.0 * math.cos(math.radians(sy))
+            ky = 110570.0
+            for i in range(len(ring)):
+                x1, y1 = ring[i]
+                x2, y2 = ring[(i + 1) % len(ring)]
+                area += (x1 * kx) * (y2 * ky) - (x2 * kx) * (y1 * ky)
+            if abs(area) / 2.0 < 30:
+                continue
             h = f['properties'].get('h') or 6
             feats.append({'type': 'Feature',
                           'properties': {'h': round(float(h), 1), 'cx': round(sx, 5), 'cy': round(sy, 5)},

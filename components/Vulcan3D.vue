@@ -230,6 +230,10 @@ function style() {
           'fill-extrusion-opacity': 0.97,
           'fill-extrusion-vertical-gradient': true,
         } },
+      // Pegada plana: com o terreno ligado a camada de fill-extrusion acima nao pinta (testado
+      // em Caldas: 3.295 predios na consulta e nada na tela, nem com 300 m de altura). A fill
+      // chapada desenha sempre, e e ela que mostra a cidade hoje.
+      { id: 'buildings-flat', type: 'fill' as const, source: 'buildings', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e9e3d9', 'fill-opacity': 0.88, 'fill-outline-color': '#5f574d' } },
       { id: 'poi', type: 'circle' as const, source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 4, 'circle-stroke-width': 1.4, 'circle-stroke-color': '#0a0a0a' } },
       { id: 'poi-label', type: 'symbol' as const, source: 'poi', minzoom: 13.4, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#fff4e2', 'text-halo-color': '#0a0a0a', 'text-halo-width': 1.5 } },
       { id: 'poi-halo', type: 'circle', source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 6, 'circle-opacity': 0, 'circle-blur': 1 } },
@@ -280,6 +284,7 @@ function goCaldera() {
   setBuildings([])
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
   map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
+  map?.setLayoutProperty('buildings-flat', 'visibility', 'none')
   for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'none')
   if (citySatId && map?.getLayer(citySatId)) { map.removeLayer(citySatId); citySatId = '' }
   map?.setPaintProperty('water', 'fill-opacity', 0.92)
@@ -493,6 +498,7 @@ async function goCity(c: City) {
   // pegada que aparece no modo cidade continua sendo a do OpenFreeMap, como no preview de hoje.
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
   map?.setLayoutProperty('buildings-grounded', 'visibility', 'visible')
+  map?.setLayoutProperty('buildings-flat', 'visibility', 'visible')
   for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
   map?.setPaintProperty('water', 'fill-opacity', 0.98)
   await Promise.all([loadPois(c), loadProtected(), loadCitySat(c), loadBuildings(c)])
@@ -607,6 +613,7 @@ function pickView(v: { id: string; cam: { center: [number, number]; zoom: number
   setBuildings([])
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
   map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
+  map?.setLayoutProperty('buildings-flat', 'visibility', 'none')
   fly(v.cam)
 }
 </script>
