@@ -1,0 +1,27 @@
+# Build da previa privada da pagina /vulcan (3D). Só roda nesta branch e só publica um
+# artefato: nada vai para o site, para o Pages nem para o R2.
+name: previa-vulcan3d2
+on:
+  push:
+    branches: [previa/vulcan3d2]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # O Pages serve a raiz do projeto, então a base da build tem que ser /
+      NUXT_APP_BASE_URL: /
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm generate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: previa-vulcan3d2
+          path: .output/public
+          retention-days: 3
