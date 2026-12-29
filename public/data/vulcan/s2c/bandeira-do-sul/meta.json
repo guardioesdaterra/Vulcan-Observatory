@@ -7,7 +7,7 @@
  "crs": "EPSG:32723",
  "radius_km": 2.65,
  "resolution_m": 2,
- "tiles": 156,
+ "tiles": 124,
  "minzoom": 12,
  "maxzoom": 16,
  "bbox": [
@@ -16,7 +16,7 @@
   -46.3602205057648,
   -21.703863065699746
  ],
- "ext": "jpg",
+ "ext": "webp",
  "source": {
   "name": "CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)",
   "collection": "CB4A-WPM-PCA-FUSED-1",

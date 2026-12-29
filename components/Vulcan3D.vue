@@ -474,7 +474,7 @@ async function loadCitySat(c: City) {
   if (!map.getSource(citySatId)) {
     map.addSource(citySatId, { type: 'raster', tiles: [`${base}data/vulcan/s2c/${c.slug}/{z}/{x}/{y}.${meta.ext ?? 'jpg'}`], tileSize: 256, minzoom: meta.minzoom ?? 14, maxzoom: meta.maxzoom ?? 16 })
   }
-  map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 1, 'raster-contrast': 0.05 } }, 'buildings-flat')
+  map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 1 } }, 'buildings-flat')
   // A imagem de 2 m entra antes das camadas de UC no estilo, entao ela cobria a borda das
   // unidades de conservacao (o parque de Aguas da Prata ficava invisivel). Sobe as tres
   // camadas para logo acima da imagem da cidade, mantendo-as abaixo das edificacoes.

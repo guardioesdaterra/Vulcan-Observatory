@@ -383,30 +383,22 @@ def tile(slug, arr, tr, crs, used=None, when=None):
                     cy_m = 0.5 * (y0m + y1m)
                     rad_m = 0.5 * min(x1m - x0m, y1m - y0m) - 200.0
                     a = np.clip((rad_m - np.hypot(px - cx_m, py - cy_m)) / 800.0, 0, 1)
-                    # O circulo vai COZIDO no RGB, sobre a mesma base do mapa, em vez de sair
-                    # como canal alfa (escritor, 19:59): qualquer passo que reconverta o tile
-                    # para JPEG perde o alfa e o recorte volta a ser um retangulo duro. Aqui o
-                    # tile ja sai opaco e sem aresta, e o JPEG fica 3x menor.
-                    base = np.zeros((3, 256, 256), dtype=np.float32)
-                    try:
-                        if os.path.exists(S2_FINE):
-                            with rasterio.open(S2_FINE) as f:
-                                for i in range(3):
-                                    reproject(source=rasterio.band(f, i + 1), destination=base[i],
-                                              src_transform=f.transform, src_crs=f.crs,
-                                              dst_transform=dst_tr, dst_crs=src.crs,
-                                              resampling=rasterio.enums.Resampling.bilinear)
-                    except Exception:
-                        base[:] = 0
-                    ok = base.min(axis=0) > 4
-                    aw = np.where(ok, a, 1.0)[..., None]
-                    comp = np.clip(base.transpose(1, 2, 0) * (1 - aw) + rgb * aw, 0, 255).astype(np.uint8)
-                    Image.fromarray(comp, 'RGB').save(os.path.join(d2, f'{y}.jpg'), quality=88, optimize=True)
+                    # Tile inteiramente fora do circulo nao e escrito.
+                    if a.max() <= 0.002:
+                        skipped += 1
+                        continue
+                    # WebP com alfa: o circulo continua sendo canal alfa (o mapa mostra a base
+                    # por baixo, sem precisar casar tom) e o arquivo fica do tamanho de um JPEG.
+                    # Cozinhar a base no RGB tentou casar o tom do layer base e falhou: o mapa
+                    # aplica saturacao/contraste/brilho no raster, e a diferenca aparecia como
+                    # bloco reto em Ibitiura, Andradas e Pocos (escritor, 20:33).
+                    rgba = np.dstack([rgb, (a * 255).astype(np.uint8)])
+                    Image.fromarray(rgba, 'RGBA').save(os.path.join(d2, f'{y}.webp'), quality=82, method=4)
                     total += 1
     radius_km = round(((lon1 - lon0) * 111.32 * math.cos(math.radians(lat))) / 2, 2)
     meta = {'slug': slug, 'scene': used, 'datetime': when, 'crs': str(crs),
             'radius_km': radius_km, 'resolution_m': 2, 'tiles': total, 'minzoom': MINZ, 'maxzoom': MAXZ,
-            'bbox': [lon0, lat0, lon1, lat1], 'ext': 'jpg',
+            'bbox': [lon0, lat0, lon1, lat1], 'ext': 'webp',
             'source': {'name': 'CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)', 'collection': COLL,
                        'href': 'https://data.inpe.br/bdc/stac/v1/collections/' + COLL, 'license': 'CC BY 4.0'}}
     json.dump(meta, open(os.path.join(OUT, slug, 'meta.json'), 'w'), indent=1)
