@@ -94,17 +94,30 @@ function ring(lat: number, lon: number, km: number) {
   return coords
 }
 
+// Borda do disco em gradiente, nao em corte (pedido do Tupa, 12:08): a imagem e o relevo
+// escurecem em aneis concentricos ate o preto. Cada anel e um anel poligonal proprio, entao
+// as opacidades nao se somam; 16 passos dao o degradê sem custo de raster.
+const FADE_STEPS = 16
 function discFeatures() {
   const inner = ring(RING_CENTER.lat, RING_CENTER.lon, DISC_KM)
   const outer = ring(RING_CENTER.lat, RING_CENTER.lon, 2000)
-  return {
-    type: 'FeatureCollection' as const,
-    features: [
-      { type: 'Feature' as const, properties: { k: 'disc' }, geometry: { type: 'Polygon' as const, coordinates: [inner] } },
-      // Anel: do disco ate 2000 km. Fora dele o relevo fica apagado, entao a base le como um disco.
-      { type: 'Feature' as const, properties: { k: 'mask' }, geometry: { type: 'Polygon' as const, coordinates: [outer, inner.slice().reverse()] } },
-    ],
+  const feats: unknown[] = [
+    { type: 'Feature' as const, properties: { k: 'disc' }, geometry: { type: 'Polygon' as const, coordinates: [inner] } },
+  ]
+  const fadeFrom = 0.82 // a partir daqui comeca a escurecer (82% do raio)
+  for (let i = 0; i < FADE_STEPS; i++) {
+    const r1 = DISC_KM * (fadeFrom + (1 - fadeFrom) * ((i + 1) / FADE_STEPS))
+    const r0 = DISC_KM * (fadeFrom + (1 - fadeFrom) * (i / FADE_STEPS))
+    const a = Math.pow((i + 1) / FADE_STEPS, 1.7)
+    feats.push({
+      type: 'Feature' as const,
+      properties: { k: 'fade', op: a },
+      geometry: { type: 'Polygon' as const, coordinates: [ring(RING_CENTER.lat, RING_CENTER.lon, r1), ring(RING_CENTER.lat, RING_CENTER.lon, r0).slice().reverse()] },
+    })
   }
+  // Fora do disco: preto cheio.
+  feats.push({ type: 'Feature' as const, properties: { k: 'mask' }, geometry: { type: 'Polygon' as const, coordinates: [outer, inner.slice().reverse()] } })
+  return { type: 'FeatureCollection' as const, features: feats }
 }
 
 const citiesGeo = {
@@ -124,6 +137,9 @@ function style() {
     sources: {
       ofm: { type: 'vector' as const, url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)' },
       s2: { type: 'raster' as const, tiles: [base + 'data/vulcan/s2/{z}/{x}/{y}.jpg'], tileSize: 256, minzoom: 10, maxzoom: 14 },
+      // Mosaico largo (240 km, 60 m): existe para a imagem cobrir o disco inteiro de 118 km de raio.
+      // Sem ele a borda quadrada do mosaico fino aparecia como uma placa sobre o relevo.
+      s2w: { type: 'raster' as const, tiles: [base + 'data/vulcan/s2w/{z}/{x}/{y}.jpg'], tileSize: 256, minzoom: 9, maxzoom: 12 },
       dem: { type: 'raster-dem' as const, tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium' as const, tileSize: 256, maxzoom: 15, attribution: 'SRTM · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a>' },
       caldera: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [{ type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: [ring(RING_CENTER.lat, RING_CENTER.lon, RING_KM)] } }] } },
       disc: { type: 'geojson' as const, data: discFeatures() },
@@ -133,8 +149,9 @@ function style() {
       protected: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
     },
     layers: [
-      { id: 'bg', type: 'background' as const, paint: { 'background-color': '#8fa9bd' } },
+      { id: 'bg', type: 'background' as const, paint: { 'background-color': '#05070a' } },
       // Mosaico Sentinel-2 L2A montado por nós (scripts/vulcan/build-s2-mosaic.py + tile-s2-mosaic.py).
+      { id: 'sat-wide', type: 'raster' as const, source: 's2w', paint: { 'raster-opacity': 1, 'raster-saturation': -0.08, 'raster-contrast': 0.05, 'raster-brightness-min': 0.05, 'raster-brightness-max': 0.95 } },
       { id: 'sat', type: 'raster' as const, source: 's2', paint: { 'raster-opacity': 1, 'raster-saturation': -0.08, 'raster-contrast': 0.06, 'raster-brightness-min': 0.05, 'raster-brightness-max': 0.95 } },
       { id: 'ground', type: 'fill' as const, source: 'ofm', 'source-layer': 'landcover', paint: { 'fill-color': ['match', ['get', 'class'], 'wood', '#3d5a37', 'grass', '#5c6a3c', 'farmland', '#7a6f45', '#4c5c40'] as any, 'fill-opacity': 0.35 } },
       { id: 'landuse', type: 'fill' as const, source: 'ofm', 'source-layer': 'landuse', paint: { 'fill-color': '#6d7a52', 'fill-opacity': 0.35 } },
@@ -144,10 +161,13 @@ function style() {
       { id: 'forest-hl', type: 'fill' as const, source: 'ofm', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'forest', 'scrub']]], layout: { visibility: 'none' as const }, paint: { 'fill-color': '#4f9a44', 'fill-opacity': 0.42 } },
       { id: 'protected-hl', type: 'fill' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#d4ff00', 'fill-opacity': 0.16 } },
       { id: 'protected-line', type: 'line' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'line-color': '#d4ff00', 'line-width': 1.4, 'line-dasharray': [2, 2], 'line-opacity': 0.8 } },
-      { id: 'outside', type: 'fill' as const, source: 'disc', filter: ['==', ['get', 'k'], 'mask'], paint: { 'fill-color': '#0b1014', 'fill-opacity': 0.9 } },
+      { id: 'outside-fade', type: 'fill' as const, source: 'disc', filter: ['==', ['get', 'k'], 'fade'], paint: { 'fill-color': '#05070a', 'fill-opacity': ['get', 'op'] as any } },
+      { id: 'outside', type: 'fill' as const, source: 'disc', filter: ['==', ['get', 'k'], 'mask'], paint: { 'fill-color': '#05070a', 'fill-opacity': 1 } },
       { id: 'disc-glow', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ff6a3d', 'line-width': 22, 'line-opacity': 0.10, 'line-blur': 16 } },
       { id: 'disc-rim', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ffb08a', 'line-width': 1.3, 'line-opacity': 0.75 } },
-      { id: 'caldera', type: 'line' as const, source: 'caldera', paint: { 'line-color': '#ff6a3d', 'line-width': 1.5, 'line-dasharray': [3, 2.4], 'line-opacity': 0.75 } },
+      // Anel: sombra escura por baixo, senao some no relevo claro.
+      { id: 'caldera-casing', type: 'line' as const, source: 'caldera', paint: { 'line-color': '#241206', 'line-width': 4.6, 'line-opacity': 0.5, 'line-blur': 1.6 } },
+      { id: 'caldera', type: 'line' as const, source: 'caldera', paint: { 'line-color': '#ff5a26', 'line-width': 2.6, 'line-dasharray': [3.2, 2.2], 'line-opacity': 0.98 } },
       { id: 'roads', type: 'line' as const, source: 'ofm', 'source-layer': 'transportation', minzoom: 11.5, filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary']]], paint: { 'line-color': '#e6ddcd', 'line-width': ['interpolate', ['linear'], ['zoom'], 11.5, 0.4, 15, 1.6] as any, 'line-opacity': 0.55 } },
       { id: 'roads-minor', type: 'line' as const, source: 'ofm', 'source-layer': 'transportation', minzoom: 13.5, filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'residential']]], paint: { 'line-color': '#cfc6b4', 'line-width': ['interpolate', ['linear'], ['zoom'], 13.5, 0.4, 16, 1.2] as any, 'line-opacity': 0.7 } },
       // Predios: camada viva do OpenFreeMap, usada so na caldeira (longe). No modo cidade quem desenha
@@ -171,12 +191,14 @@ function style() {
         } },
       { id: 'poi', type: 'circle' as const, source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 4, 'circle-stroke-width': 1.4, 'circle-stroke-color': '#0a0a0a' } },
       { id: 'poi-label', type: 'symbol' as const, source: 'poi', minzoom: 13.4, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#fff4e2', 'text-halo-color': '#0a0a0a', 'text-halo-width': 1.5 } },
+      { id: 'poi-halo', type: 'circle', source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 6, 'circle-opacity': 0, 'circle-blur': 1 } },
       { id: 'city-halo', type: 'circle' as const, source: 'cities', paint: { 'circle-color': '#ff4b1f', 'circle-radius': ['case', ['get', 'major'], 8, 5] as any, 'circle-opacity': 0.24, 'circle-blur': 1.4 } },
       { id: 'city-pt', type: 'circle' as const, source: 'cities', paint: { 'circle-color': ['case', ['get', 'major'], '#ffd23f', '#ff4b1f'] as any, 'circle-radius': ['case', ['get', 'major'], 4.2, 2.8] as any, 'circle-stroke-width': 1, 'circle-stroke-color': '#0a0a0a' } },
-      { id: 'city-label', type: 'symbol' as const, source: 'cities', minzoom: 8.2, maxzoom: 12.6, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['get', 'major'], 12.5, 11] as any, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#12181c', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 } },
+      { id: 'city-label', type: 'symbol' as const, source: 'cities', minzoom: 8.2, maxzoom: 12.6, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['get', 'major'], 12.5, 11] as any, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#0d1216', 'text-halo-color': '#ffffff', 'text-halo-width': 2.4 } },
     ],
     terrain: { source: 'dem', exaggeration: exaggeration.value },
-    sky: { 'sky-color': '#3f7fb5', 'horizon-color': '#cfe3f2', 'fog-color': '#c8d8e4', 'sky-horizon-blend': 0.5, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.9, 'atmosphere-blend': 0.85 },
+    // Haze preto, nao branco (pedido do Tupa, 11:59): a nevoa do horizonte escurece o fundo
+    // em vez de lavar o relevo. O terreno continua claro, quem escurece e so o longe.
     light: { anchor: 'viewport' as const, color: '#fff4e0', intensity: 0.45, position: [1.4, 72, 40] as [number, number, number] },
   }
 }
@@ -295,10 +317,42 @@ async function loadCitySat(c: City) {
   map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 1, 'raster-contrast': 0.05 } }, 'buildings-grounded')
 }
 
+// Morfose planalto -> cidade (pedido do Tupa, 11:47): voo em duas etapas, a imagem de
+// 2 m entra em fade no fim do voo e os pontos estrategicos pulsam quando ela chega.
+let poiPulse = 0
+function pulsePois() {
+  if (!map) return
+  cancelAnimationFrame(poiPulse)
+  const t0 = performance.now()
+  const tick = () => {
+    if (!map) return
+    const k = (performance.now() - t0) / 1000
+    const phase = (k * 0.8) % 1
+    map.setPaintProperty('poi-halo', 'circle-radius', 6 + 26 * phase)
+    map.setPaintProperty('poi-halo', 'circle-opacity', 0.55 * (1 - phase))
+    if (k < 3.5) poiPulse = requestAnimationFrame(tick)
+    else map.setPaintProperty('poi-halo', 'circle-opacity', 0)
+  }
+  poiPulse = requestAnimationFrame(tick)
+}
+
 async function goCity(c: City) {
   active.value = c.slug
   activeView.value = ''
-  fly({ center: [c.lon, c.lat], zoom: 13.2, pitch: 68, bearing: -28 }, 2600)
+  // Um voo so, continuo, do planalto inteiro ate a cidade (pedido do Tupa, 11:54:
+  // "from whole vulcan to city merge"). A imagem de 2 m entra em fade durante o voo,
+  // entao a cidade nasce dentro da caldeira em vez de aparecer de corte.
+  const D = 3800
+  const t0 = performance.now()
+  fly({ center: [c.lon, c.lat], zoom: CITY_ZOOM, pitch: 66, bearing: -32 }, D)
+  const ramp = () => {
+    if (!map) return
+    const k = Math.min(1, (performance.now() - t0) / D)
+    if (map.getLayer('sat')) map.setPaintProperty('sat', 'raster-opacity', 0.5 + 0.5 * k)
+    if (k < 1) requestAnimationFrame(ramp)
+  }
+  requestAnimationFrame(ramp)
+  pulsePois()
   map?.setLayoutProperty('buildings-osm', 'visibility', 'none')
   map?.setLayoutProperty('buildings-grounded', 'visibility', 'visible')
   for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
@@ -369,11 +423,11 @@ function pickView(v: { id: string; cam: { center: [number, number]; zoom: number
 .vc-title i { color: var(--acc); font-style: italic }
 .vc-lede { margin: 0 0 .5rem; color: #ded7cd; font-size: .84rem; line-height: 1.5; max-width: 36ch }
 .vc-note { margin: 0; color: #bdb3a8; font-size: .56rem; line-height: 1.5; letter-spacing: .04em; max-width: 40ch }
-.vc-cities { position: absolute; top: 0; right: 0; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: .1rem; padding: clamp(1rem, 2.6vw, 2rem) clamp(1rem, 2.6vw, 2rem) clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem); max-height: 100dvh; overflow: auto; scrollbar-width: none; background: linear-gradient(270deg, rgba(6,9,12,.82) 0%, rgba(6,9,12,.4) 60%, rgba(6,9,12,0) 100%) }
+.vc-cities { position: absolute; top: 0; right: 0; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: .1rem; padding: clamp(.8rem, 2vw, 1.6rem) clamp(1rem, 2.6vw, 2rem) 1rem clamp(2rem, 5vw, 4rem); max-height: min(58dvh, 22rem); overflow: auto; scrollbar-width: none; background: linear-gradient(270deg, rgba(6,9,12,.82) 0%, rgba(6,9,12,.4) 60%, rgba(6,9,12,0) 100%) }
 .vc-cities button { background: none; border: 0; border-right: 2px solid transparent; color: #f2ece4; font-size: .72rem; padding: .32rem .5rem .32rem 0; cursor: pointer; text-align: right; text-shadow: 0 1px 6px #000 }
 .vc-cities button:hover, .vc-cities button.on { color: var(--acc); border-right-color: var(--acc) }
 .vc-city-all { color: var(--acc) !important; letter-spacing: .1em; text-transform: uppercase; font-size: .58rem !important; margin-bottom: .4rem }
-.vc-panel { position: absolute; bottom: 0; right: 0; z-index: 3; background: linear-gradient(0deg, rgba(6,9,12,.78) 0%, rgba(6,9,12,0) 100%); padding: clamp(1rem, 2.4vw, 1.8rem); width: min(300px, 62vw); display: flex; flex-direction: column; gap: .6rem; align-items: stretch }
+.vc-panel { position: absolute; bottom: 0; right: 0; z-index: 4; background: linear-gradient(0deg, rgba(6,9,12,.78) 0%, rgba(6,9,12,0) 100%); padding: clamp(1rem, 2.4vw, 1.8rem); width: min(300px, 62vw); display: flex; flex-direction: column; gap: .6rem; align-items: stretch }
 .vc-views { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end }
 .vc-views button { background: rgba(10,10,10,.72); border: 1px solid var(--hair); border-radius: 99px; color: #efe8e0; font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; padding: .45rem .7rem; cursor: pointer; backdrop-filter: blur(8px) }
 .vc-views button:hover, .vc-views button.on { border-color: var(--acc); color: var(--acc) }
@@ -390,8 +444,12 @@ function pickView(v: { id: string; cam: { center: [number, number]; zoom: number
 .vc-cityview { display: flex; gap: .3rem; margin-top: .5rem }
 .vc-cityview button { flex: 1; background: rgba(255,75,31,.12); border: 1px solid var(--acc); border-radius: 99px; color: var(--acc); font-size: .58rem; letter-spacing: .06em; text-transform: uppercase; padding: .4rem .3rem; cursor: pointer }
 .vc-src { position: absolute; bottom: 0; left: 0; z-index: 3; margin: 0; padding: .5rem clamp(1rem, 2.6vw, 2rem); color: #7d746c; font-size: .52rem; letter-spacing: .04em }
+@media (max-width: 1180px) {
+  .vc-cities { max-height: min(50dvh, 17rem) }
+}
 @media (max-width: 820px) {
   .vc-head { max-width: 72vw }
+  .vc-cities { max-height: none }
   .vc-note { display: none }
   .vc-cities { flex-direction: row; top: auto; bottom: calc(env(safe-area-inset-bottom) + 8.5rem); left: 0; right: 0; max-height: none; overflow-x: auto; align-items: center; padding: .6rem clamp(1rem, 3vw, 1.4rem) }
   .vc-cities button { border-right: 0; border-bottom: 2px solid transparent; white-space: nowrap; padding: .3rem .1rem }
