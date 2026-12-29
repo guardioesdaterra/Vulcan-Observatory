@@ -1,0 +1,30 @@
+# miniPaint do Observatório — mudanças
+
+Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
+
+## v-00554902
+
+- Modo claro: o editor passa a seguir o seletor de tema do site. As cores da interface são invertidas
+  sobre as mesmas variáveis do tema Vulcan e as mídias (imagens, vídeos, canvas, miniaturas de Assets)
+  voltam às cores reais.
+- Assets em painel lateral fixo, com miniatura de espaço reservado pelo nome do arquivo.
+- Detecção automática do modo GIMP (pdb) no console Python.
+- Base do gl-bridge (babl em wasm) em `tools/gl-bridge/`.
+
+## v-691a36c3
+
+- Pyodide carregado sob demanda: nenhuma requisição a `/pyodide/` ao abrir o editor ou o painel Python.
+  A primeira execução baixa os arquivos locais; as seguintes reaproveitam o runtime.
+- Espelho local do Pyodide em `pyodide/` (sem CDN).
+
+## v-92c7cb88
+
+- Assets como painel lateral (quarta coluna da grade, 320px) com alternância pelo cabeçalho.
+
+## v-4cff1236
+
+- Prateleira de plugins e filtros Distort, Min-Max e Vibrance.
+
+## Caminho
+
+Cada build fica em `/ferramentas/minipaint/v-<build>/` e `app/index.html` redireciona para o build atual.
