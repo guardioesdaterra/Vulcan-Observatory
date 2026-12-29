@@ -2,6 +2,11 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-e447b6ff
+
+- Modo claro completo: o cabeçalho do editor usa paleta clara explícita e a área do canvas tem fundo
+  próprio, então um documento vazio não aparece como bloco preto.
+
 ## v-00554902
 
 - Modo claro: o editor passa a seguir o seletor de tema do site. As cores da interface são invertidas
