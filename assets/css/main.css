@@ -262,6 +262,8 @@ html.light :is(.tupa-contour,.hn-spotlight,.hs,.hs-card,.frail,.ctv-case,.hn-arc
 html.light .vh :is(.vh-ic,.vh-burger,.vh-search,.vh-theme,.vh-lang button) { background:rgba(13,13,13,.06) !important; color:#0d0d0d !important; border-color:rgba(13,13,13,.14) !important }
 html.light .vh :is(.vh-ic,.vh-burger,.vh-search,.vh-theme):hover { background:rgba(13,13,13,.12) !important; color:#0d0d0d !important }
 html.light .vh .vh-lang :is(button,.on)[aria-current="page"] { background:#c8390f !important; color:#fff !important }
+html.light .vh .vh-lang :is(button,a,span) { background:transparent !important; color:#0d0d0d !important }
+html.light .vh .vh-lang :is(button,a,span)[aria-current="page"], html.light .vh .vh-lang :is(button,a,span).on { background:#c8390f !important; color:#fff !important }
 .onb-re{all:unset;cursor:pointer;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}.onb-re:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* mid-screen pixel art and odd pattern squares removed; only waterfalls and groves stay on the bottom edge */
 .fs-row, .orn-cloud, .orn-peg.lobo, .orn-peg.serra, .orn-peg.ipe, .pd { display:none !important }
