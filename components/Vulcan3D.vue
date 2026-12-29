@@ -105,7 +105,7 @@ function ring(lat: number, lon: number, km: number) {
 // Borda do disco em gradiente, nao em corte (pedido do Tupa, 12:08): a imagem e o relevo
 // escurecem em aneis concentricos ate o preto. Cada anel e um anel poligonal proprio, entao
 // as opacidades nao se somam; 16 passos dao o degradê sem custo de raster.
-const FADE_STEPS = 28
+const FADE_STEPS = 32
 // Os três anéis do atlas da capa (HomeContour), na mesma geometria: mesmos pontos,
 // mesmas harmônicas, mesma proporção. Escala escolhida para o anel externo passar
 // logo depois da cidade mais distante (~31 km), então os treze pontos caem dentro.
@@ -134,10 +134,11 @@ function discFeatures() {
   const feats: unknown[] = [
     { type: 'Feature' as const, properties: { k: 'disc' }, geometry: { type: 'Polygon' as const, coordinates: [inner] } },
   ]
-  // Escurece de 55% ate 88% do raio: antes da borda do mosaico (45 km), senao a emenda
-  // do mosaico aparecia como uma faixa preta cortada no alto do quadro.
+  // Escurece ate a borda do disco: se o fade parasse antes (0.88), sobrava um anel
+  // claro entre o fim do fade e a mascara, que no quadro alto aparecia como uma
+  // segunda borda elevada acima do disco.
   const fadeFrom = 0.38
-  const fadeTo = 0.88
+  const fadeTo = 1.0
   for (let i = 0; i < FADE_STEPS; i++) {
     const r1 = DISC_KM * (fadeFrom + (fadeTo - fadeFrom) * ((i + 1) / FADE_STEPS))
     const r0 = DISC_KM * (fadeFrom + (fadeTo - fadeFrom) * (i / FADE_STEPS))
