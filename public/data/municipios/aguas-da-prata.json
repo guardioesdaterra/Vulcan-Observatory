@@ -5,10 +5,10 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-29T16:40:06.621Z",
+ "generated_at": "2026-12-29T20:11:33.356Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "title": "Águas da Prata",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Águas da Prata é um município brasileiro do estado de São Paulo, localizado a 238 km da capital, na encosta do planalto do vulcão de Poços de Caldas. Suas atrações naturais atraem turistas de todo país. O município é formado pela sede e pelo distrito de São Roque da Fartura.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "qid": "Q1647805",
    "url": "https://www.wikidata.org/wiki/Q1647805",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "items": [
     {
      "title": "ParqueestadualAguasdaPrataPessoabsurda 12.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9319,-46.7178"
   },
   "inat": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "place_id": 24751,
    "place": "Águas da Prata, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "name": "Câmara Municipal de Águas da Prata",
    "site": "https://www.cmaguasdaprata.sp.gov.br/",
    "items": [
@@ -397,7 +397,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "counts": {
     "espaco_cultural": 3,
     "ponto_turistico": 4,
@@ -555,7 +555,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -642,7 +642,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "links": [
     {
      "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)",
@@ -661,7 +661,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "areas": [
     {
      "name": "Reserva Estadual de Águas da Prata",
@@ -727,7 +727,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "items": [
     {
      "title": "Estância hidromineral",
@@ -841,7 +841,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "population": {
     "value": 7369,
     "year": 2022
@@ -863,7 +863,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "items": [
     {
      "title": "A cidade: história e estância hidromineral",
@@ -890,7 +890,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "spots": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "items": [
     {
      "name": "Cristo Redentor (Complexo do Cristo)",
@@ -1064,7 +1064,7 @@
    "note": "Situação dos pontos turísticos segundo a Prefeitura e fontes citadas. Cada item mostra fonte e data. Ideias de uso aparecem separadas e marcadas como sugestões."
   },
   "geopark": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "intro_pt": "O artigo situa o fim do Vale do Quartel um pouco a nordeste de Águas da Prata.",
    "intro_en": "The paper places the end of the Vale do Quartel a little north-east of Águas da Prata.",
    "facts": [
@@ -1096,7 +1096,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "see": [
     {
      "name": "Cristo Redentor de Águas da Prata",
@@ -1275,7 +1275,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "items": [
     {
      "name": "Cachoeira Cascatinha",
@@ -1380,7 +1380,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "items": [
     {
      "name": "Área de São francisco",
@@ -1557,7 +1557,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "items": [
     {
      "kind": "guia",
@@ -1600,7 +1600,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "items": [
     {
      "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
@@ -1618,15 +1618,8 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-29T16:40:06.621Z",
+   "fetched_at": "2026-12-29T20:11:33.356Z",
    "items": [
-    {
-     "title": "Prefeitura Municipal de Águas da Prata",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcHl0VXN2aGVHSURYU1QyZzB6aUdXWjN1bmdFUFVXckxXa3ZXbXdFS21xWEpjYVBOZ25GOEpUT18yaFdzR1poaEx1ODZaTDNodkxFUlpoODVXT1NPLVMzQzhTSGZSNlh0V0RSa2hCcDFRM3YycDIxYWNOSkJTZlZuWktKY0Myb2Y0OGtPVXc4ZjBRbzlNOFU2cUEwUWhGR3VTWGZ1VklkblZkQ2hXcEd0ZWR6cWczeTlj?oc=5",
-     "source": "Prefeitura de Águas da Prata",
-     "date": "2026-12-28",
-     "collected": false
-    },
     {
      "title": "Defesa Civil alerta para temporal em São João e Águas da Prata",
      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA3Z01kRDFaUktnOG9XSTFtcEZIUGNBMmJqX3lEczVYSzMxNEQtMzF5YnB5MUlQTU9iU3dHNnVSQms4MG5UR1FpWU5KWE9UcnMxbVV2MVNPb1U1OTg?oc=5",
@@ -1642,8 +1635,8 @@
      "collected": false
     },
     {
-     "title": "Notícia - Prefeitura de Águas da Prata emite alerta de saúde pública sobre a prevenção à raiva humana e cui...",
-     "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNZ284QmZBelRTRjkyMzdLR0FzSTMzbWttNmRvdEFCeVljVE5wOFNtX19QalAwVl82a0RFcTRKYlJaczdiLXBNemItQUx3SG81QkJGQnl5b0piV2RaVEU0TDlseDNabVZVNHAzZ1BEMVdza2RsSVFyQTNheGdMMmhUSTMzSmVVLTZQTk9QOEx0aF8ta0duWnZZRV9Jc01YS0c1QkVIZndZRFAwQmFKOXhrS3ZseHl1ZGo0QWh4bE9OZTR5RGd5NmtQVDYtcW9IWkdjbncwWm9nazR0Wl9PMVI2SW0tekp0LW1MWFV2MHV4UmQ1bXpjUF9zYXVUVHZzM08xbi1oVldxamRnblBSN09Bbmdn?oc=5",
+     "title": "Prefeitura de Águas da Prata otimiza horários do transpor...",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOLWx2UmRfckEzN05KMVNGQmhaUzJwSG42SmQwTENaa3pVamFTZ1JYT1RPSThRVUMzLWFIM1V2aUZ2eU9tX2lXNmtJdndma3diWDNWZ3NObno2NXQwSkJaZUJhRURlT2xCaW5wd0hzc3VMaWRrNW95bzhFNGRJX1hmem9Senl2QndycV9qNEdzZUhnU05qcTZFekI1a3ZVR1NrTWZCS1RFX0FDYUxXdjV6RFo4Z0ZEWGR5S3Rra05hNlFWVWI2UEpsYUMyaXl5S01vNWFYOG9Ic09NVmVjWko1T1d4UU5ELUE?oc=5",
      "source": "Prefeitura de Águas da Prata",
      "date": "2026-12-23",
      "collected": false
@@ -1656,10 +1649,17 @@
      "collected": false
     },
     {
-     "title": "Prefeitura de Águas da Prata otimiza horários do transpor...",
-     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOLWx2UmRfckEzN05KMVNGQmhaUzJwSG42SmQwTENaa3pVamFTZ1JYT1RPSThRVUMzLWFIM1V2aUZ2eU9tX2lXNmtJdndma3diWDNWZ3NObno2NXQwSkJaZUJhRURlT2xCaW5wd0hzc3VMaWRrNW95bzhFNGRJX1hmem9Senl2QndycV9qNEdzZUhnU05qcTZFekI1a3ZVR1NrTWZCS1RFX0FDYUxXdjV6RFo4Z0ZEWGR5S3Rra05hNlFWVWI2UEpsYUMyaXl5S01vNWFYOG9Ic09NVmVjWko1T1d4UU5ELUE?oc=5",
+     "title": "Notícia - Prefeitura de Águas da Prata emite alerta de saúde pública sobre a prevenção à raiva humana e cui...",
+     "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNZ284QmZBelRTRjkyMzdLR0FzSTMzbWttNmRvdEFCeVljVE5wOFNtX19QalAwVl82a0RFcTRKYlJaczdiLXBNemItQUx3SG81QkJGQnl5b0piV2RaVEU0TDlseDNabVZVNHAzZ1BEMVdza2RsSVFyQTNheGdMMmhUSTMzSmVVLTZQTk9QOEx0aF8ta0duWnZZRV9Jc01YS0c1QkVIZndZRFAwQmFKOXhrS3ZseHl1ZGo0QWh4bE9OZTR5RGd5NmtQVDYtcW9IWkdjbncwWm9nazR0Wl9PMVI2SW0tekp0LW1MWFV2MHV4UmQ1bXpjUF9zYXVUVHZzM08xbi1oVldxamRnblBSN09Bbmdn?oc=5",
      "source": "Prefeitura de Águas da Prata",
      "date": "2026-12-23",
+     "collected": false
+    },
+    {
+     "title": "SECRETARIA DE TURISMO DE ÁGUAS DA PRATA PROMOVE ENCONTRO ENTRE CIDADES VIZINHAS",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNbzkteEd0cjN3NWNlVU5xRlc0SEN6djhKY3lhVnhlbVpuQmY3WXBpanhMNUIya3lDWFFoRzUwaG1VZ2dzOThMcnJCWHViVFZ2d1UxRVhFWEFVTi1ERVR1a2VyZnBTQ2xtMGlYOXltclJDdVFpMHUtTnBZT3RrcW1ZVUZieU42Ul9yVDN6YmtWVFJTeHVtVGpBNjczOFRtX1ZHa0hBZTJqenI3WkFudHBnNFRUaUFyaXg1QVRWb2wtcTdicXc3dVBmV29hc0FHbnNRWklNcjMxaWE?oc=5",
+     "source": "Prefeitura de Águas da Prata",
+     "date": "2026-12-22",
      "collected": false
     },
     {
@@ -1670,8 +1670,8 @@
      "collected": false
     },
     {
-     "title": "SECRETARIA DE TURISMO DE ÁGUAS DA PRATA PROMOVE ENCONTRO ENTRE CIDADES VIZINHAS",
-     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNbzkteEd0cjN3NWNlVU5xRlc0SEN6djhKY3lhVnhlbVpuQmY3WXBpanhMNUIya3lDWFFoRzUwaG1VZ2dzOThMcnJCWHViVFZ2d1UxRVhFWEFVTi1ERVR1a2VyZnBTQ2xtMGlYOXltclJDdVFpMHUtTnBZT3RrcW1ZVUZieU42Ul9yVDN6YmtWVFJTeHVtVGpBNjczOFRtX1ZHa0hBZTJqenI3WkFudHBnNFRUaUFyaXg1QVRWb2wtcTdicXc3dVBmV29hc0FHbnNRWklNcjMxaWE?oc=5",
+     "title": "Prefeitura Municipal de Águas da Prata",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMWhidUlEWFdVbEoxamg3aGlES1gwbHJ0bTlBWi01UzVyV1MxM1RlSkkyanZxRTh6TGltQm9uTTZGUlNzV211S25hN3NuSlVNSS1JRjd4RmFLaE95MEJSbXRNdnJYLTB6NWhuai1TWUJURVQwR1gtdGk2NEdKM3pFcGlKVjVrbkwtLTdPY3RQcGNhNG5QZVNsLXRweXkyemRNbWlHZnZXb0dWOXoxZndQVVp1TnZKdHpN?oc=5",
      "source": "Prefeitura de Águas da Prata",
      "date": "2026-12-22",
      "collected": false
@@ -1684,13 +1684,6 @@
      "collected": false
     },
     {
-     "title": "Coral Municipal Rainha das Águas leva música e acolhimento ao Lar de Idosos Nossa Senhora de Lourdes",
-     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQZm1qVUZvRkJkZlRfYlZQZU9lcnpQR2lIX0p4QWo1UFBaem1CdzE1aFhuUnRpcUJ1bF9IR2JGYnlBbEtCckY4YUR2d09jYnRENnB6N0dQdjVZR1g0NGhzNWlyNnpXTG5lVnVfMm5BeW51ZXlaQ2YyeTllVmNwYjYtNHhSZE4yell6WHRYMTVXM3J1ckFNM01oSWRDajZabnpfalBiNXRrdlE0bDFBNmhodXJlUmUzVUZGM3ZlVWc1WGZHOGJEUnBQd1gxWGo0VjhxM1FZa2E3U0o1MXV0ZHB4Rm14SQ?oc=5",
-     "source": "Prefeitura de Águas da Prata",
-     "date": "2026-12-17",
-     "collected": false
-    },
-    {
      "title": "Chuva forte provoca enxurrada e deslizamento na SP-342, em Águas da Prata",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOVEVrQXowSGY5WUk1bEdkbFNyWWRCM0hFeUc5QXFCajFEbThORUg4R1NMWmJUbjhlby1PSllxT1Z4UmR1Sk9CSVBmTUZZVkt0MHRSSHpLSlJ1dnFxNDNDQ0pUTmFPSHZzc1pCZGN6VFpwUVU2X21UU08wbnRpRnFiSUNKY2Jic3pDY1Jrd0o1WQ?oc=5",
      "source": "Poços Já",
@@ -1698,16 +1691,16 @@
      "collected": false
     },
     {
-     "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
-     "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/contorno-viario-aguas-da-prata/",
-     "source": "pocosja",
+     "title": "PREFEITURA DIVULGA PROGRAMAÇÃO ATUALIZADA DO “NATAL NO CA...",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQalY4WGxQVGtVSlFIR19ScFZ0cG01SDNGQnJBQ3lPczZPdVRSWkMxUTFKNjZqS2tMN05HclFKalIxOVFVRmdNbXpybE1CZ3ZhMUdTZ2pkamtGSjdzVmhOTVJLNVVIYUtMa1F1emxNTDNYbHdZUHZSX1NMMFg2dFdleG1HUU9RM3RLOFFra2k1a3F2VGt0WWRmZHJzTzdKVkxkbzQ4SzBpNldMTnAxd0huTjF4VFNCSUJ5MUJ3aG84enVKMmlBRWVjZHVadFZYcGh4TVFUVnpB?oc=5",
+     "source": "Prefeitura de Águas da Prata",
      "date": "2026-12-01",
      "collected": false
     },
     {
-     "title": "PREFEITURA DIVULGA PROGRAMAÇÃO ATUALIZADA DO “NATAL NO CA...",
-     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQalY4WGxQVGtVSlFIR19ScFZ0cG01SDNGQnJBQ3lPczZPdVRSWkMxUTFKNjZqS2tMN05HclFKalIxOVFVRmdNbXpybE1CZ3ZhMUdTZ2pkamtGSjdzVmhOTVJLNVVIYUtMa1F1emxNTDNYbHdZUHZSX1NMMFg2dFdleG1HUU9RM3RLOFFra2k1a3F2VGt0WWRmZHJzTzdKVkxkbzQ4SzBpNldMTnAxd0huTjF4VFNCSUJ5MUJ3aG84enVKMmlBRWVjZHVadFZYcGh4TVFUVnpB?oc=5",
-     "source": "Prefeitura de Águas da Prata",
+     "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPVWhCamd1OWp4REUwUldkZEExQXdYZW42X01vQ0x1blRYd2dLTERpbk1SLUkwQkdUNnJPSlFYOE1WM0dKN1BPdl9zalB4dG1fT2tQdWZ0XzM0QWlqNXdPaGhQbmdmcC1lWkpFMC1WbU1IaURrdkFzVlFsUVdIa2UzMzVaektFUXc?oc=5",
+     "source": "Poços Já",
      "date": "2026-12-01",
      "collected": false
     },
@@ -1734,8 +1727,8 @@
     },
     {
      "title": "Governo de SP prevê contorno viário em Águas da Prata para dar mais segurança e melhorar conexões rodoviárias na região",
-     "url": "https://www.agenciasp.sp.gov.br/infraestrutura/sp-contornoviario-aguasprata/",
-     "source": "agenciasp.sp",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRHFaWVhWXzFFc2d0N3dKUlhJMWNxNkFPNTN0c3ctU3FSZ1Q3NW9YQ2JXOWFDVjhTTkNicExIMHlPaWRhWkF3SVQySUpWOHBvU2dPMThBSlJPNExUZW45aG1nU1RwUGVnM3BKQjh2aVJKOW1HRXd0YnNjZ1FITS0zaFNn?oc=5",
+     "source": "agenciasp.sp.gov.br",
      "date": "2026-11-25",
      "collected": false
     },
@@ -1754,6 +1747,13 @@
      "collected": false
     },
     {
+     "title": "Temporal derruba seis árvores e interdita ruas em Águas da Prata",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZm44b2ZHdW1rNV95YUZDZ2pUMFRiZ1ZuSFk5S3ZtU2MzZ1ZLTUVTT3hpekpTQ1BfTENzTmZ1OFNyZGhTd042aWxZdjg0QXFSdVJJUnhrMEtjYXZheGtrZkN6Y0hHeW80TV9KcmhuYk9lLVRUYmZicV96d09DbVZRS0Y2bVRoYUhHc1UyQW1uVG5EbHc5Nmd2S0lrclVZRTBsRFhZLW5EbXpvZ0J5bXlLeVJQdWpnbHNFUTNKMlYxZVYzU1U?oc=5",
+     "source": "Poços Já",
+     "date": "2026-09-11",
+     "collected": false
+    },
+    {
      "title": "Prefeitura de Águas da Prata emite alerta de saúde pública sobre a prevenção à raiva humana e cuidados com animais silvestres no Bosque",
      "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNSjBSMVo3MGRXX2ZCS2V4d0p1MnhQLVRveldycnFTTUhnaXltX012NlhCMFQ2MWppMkFvNzB5TTBTLUpKRFdwVFJ2eDFfUTNDUFM5VkJsRTlTNjZKU1JIUTNIcktCTmx1TVRrc0VJSmtoc1hKaVh6aUNvZDlVclFiNlIxaXBNX0luWWxuTDRCR0RxT09kMXRfcGZDVl94Q2VZNFFFNEV5NEtvLUdPd2hrNkZDbDFuSU9qdGVsN2VTSEZkMHJLS2Q1UGIxNDlueDlldDRaZmhHMkp0V3NpeGdoel94TUFHMlczQXlERFQtYkxFTWhfRGtzWnFKTjNLOXhyX3E0bG0waFRzSnFQS29MczZaX1o1VmRSRDZEQzlscUpjQ3d1?oc=5",
      "source": "Prefeitura de Águas da Prata",
@@ -1765,13 +1765,6 @@
      "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQRmxyWWxIc1FKd1FqN0Y2cC1NTnlIWDdwZWNZLUF6ellyeGt6VlhnSmJfVEpCR1VtZ3dOVEJHTmxCRzFrakxWRW1hWmdoSS1PR1c2UzZjTTB2RjkxUVpzRlNIanVfODVYX0duLVJWNjFidEFKTVN3d0F4ZHJHcWxiTlFiaW54QTEteDRrdUcwYXVyYmpqUkRRWDkwTFYzd0VvdjlwdDdVTHVjbG5jUTFpN3FHdW9pelE0Z2RlYWwtS2otRUR0MzVyMG4xdENFNUdxcTktMXRrUmtRSDB3M1JfREpEZ3V0SFJu?oc=5",
      "source": "Prefeitura de Águas da Prata",
      "date": "2026-08-27",
-     "collected": false
-    },
-    {
-     "title": "Chuva causa alagamento no entorno do Bosque em Águas da Prata",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdUVsTXJScl9hSl9sRXlST1kwcGFObTM4aTdNNURNV1pQY1F1UjRsRFBBV3NtaW82eDNnOUgxU2tzdE5NdGRkbDc3RHZpX21ielBXNnhlSG1iOGR0cDE1ZDFXSFB1b21SSlgwcXBfTXV6eGtzTlhQU3duSVp6WFRDOEowTGwzdEluY2h3?oc=5",
-     "source": "PocosCom",
-     "date": "2026-01-19",
      "collected": false
     }
    ]
