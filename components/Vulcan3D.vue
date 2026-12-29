@@ -127,7 +127,6 @@ function ringFeatures() {
       properties: {
         ring: r.index,
         name: r.name,
-        level_m: r.level_m,
         radius_km: r.mean_radius_km,
         color: (RING_STYLE[i] ?? RING_STYLE[2])!.color,
         width: (RING_STYLE[i] ?? RING_STYLE[2])!.width,
