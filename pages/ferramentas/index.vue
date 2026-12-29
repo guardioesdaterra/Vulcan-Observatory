@@ -7,7 +7,6 @@
       <div class="divider-pixel" aria-hidden="true" />
     </header>
 
-    <p class="ft-intro">{{ L('Tudo é software livre, em fork público ligado ao original. O que roda sem servidor está hospedado aqui: abre, usa, fecha, e o arquivo não sai do seu aparelho. O resto continua na origem, pelo motivo escrito em cada cartão.', 'All of it is free software, forked publicly and linked upstream. Whatever runs without a server is hosted here: open it, use it, close it, and your file never leaves your device. The rest stays upstream, for the reason written on each card.') }}</p>
 
     <section class="ft-here" aria-labelledby="ft-here-t">
       <h2 id="ft-here-t" class="chap"><b>01</b> <i /> {{ L('Roda aqui', 'Runs here') }}</h2>
