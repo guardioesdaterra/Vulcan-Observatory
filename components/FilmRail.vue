@@ -45,8 +45,17 @@ onBeforeUnmount(() => timer && clearInterval(timer))
    bottom edge (the section cut) instead of crossing the rail text. */
 :global(.frail + .manifesto) { margin-top: 0 }
 @media (max-width:800px) {
-  .frail { flex-wrap:wrap; gap:8px 12px; padding:11px 14px }
-  .f-ttl { border:0; padding:0 }
+  .frail { flex-wrap:wrap; gap:8px 10px; padding:11px 14px }
+  .f-ttl { border:0; padding:0; flex:1 1 auto; min-width:0 }
   .f-cap { flex:1 1 100%; order:3; white-space:normal; font-size:15px }
+  .f-ctl { flex:1 1 100%; order:2; flex-wrap:wrap; gap:6px }
+  .f-b { padding:6px 9px; font-size:.5rem; letter-spacing:.1em }
+}
+@media (max-width:420px) {
+  .frail { padding:10px 12px }
+  .f-live { font-size:.5rem; letter-spacing:.12em }
+  .f-ttl { font-size:.5rem; letter-spacing:.1em }
+  .f-b { padding:5px 8px; font-size:.46rem }
+  .f-cap { font-size:14px }
 }
 </style>

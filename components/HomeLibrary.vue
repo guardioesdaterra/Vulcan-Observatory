@@ -2,7 +2,7 @@
   <div class="hlib">
     <span class="hl-k"><i aria-hidden="true" /> {{ t('Biblioteca do Vulcão') }}</span>
     <h3 class="hl-h">{{ t('Tudo o que existe') }}<br /><i>{{ t('sobre o planalto') }}</i>.</h3>
-    <p class="hl-d">{{ t('A home é a porta da biblioteca: cada acervo com a sua contagem, cada caminho de exploração aberto daqui, e o documentário rodando atrás de tudo.') }}</p>
+    <p class="hl-d">{{ t('Tudo o que o observatório já reuniu sobre o planalto, com a contagem de cada acervo e o caminho para abrir: vídeos, textos, ciência, cultura e dados abertos.') }}</p>
 
     <label class="hl-search">
       <span class="hlib-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>

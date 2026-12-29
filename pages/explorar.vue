@@ -3,6 +3,20 @@
     <PageHead :kicker="t('Diretório')" :title="t('Explorar')" :lede="t('Dados públicos do planalto em painéis, cada um com fonte e data. Abaixo, tudo o que a coleta diária junta de fontes públicas sobre o planalto: notícias, pesquisas, órgãos e registros. Cada item mostra a fonte, a licença e a data.')" />
     <div class="xp-body">
     <p class="xp-people"><NuxtLink to="/pessoas" class="btn line sm">{{ t('Ver perfis de pessoas') }}</NuxtLink> <NuxtLink to="/oportunidades" class="btn line sm">{{ t('Ver oportunidades') }}</NuxtLink> <NuxtLink to="/projetos" class="btn line sm">{{ t('Ver projetos') }}</NuxtLink> <NuxtLink to="/perguntas" class="btn line sm">{{ t('Perguntas sem resposta') }}</NuxtLink> <NuxtLink to="/boatos" class="btn line sm">{{ t('Boatos e fatos') }}</NuxtLink> <NuxtLink to="/quem-bebe" class="btn line sm">{{ t('Quem bebe daqui') }}</NuxtLink> <NuxtLink to="/agua-em-numeros" class="btn line sm">{{ t('Água em números') }}</NuxtLink> <NuxtLink to="/leitor" class="btn line sm">{{ t('Leitor de estudos') }}</NuxtLink> <NuxtLink to="/isso-me-afeta" class="btn line sm">{{ t('Isso me afeta?') }}</NuxtLink></p>
+    <nav class="xp-index" :aria-label="t('Índice do Explorar')">
+      <div class="xp-index-row">
+        <p class="mono xp-index-k">{{ t('Painéis de dados') }}</p>
+        <ul class="xp-index-l">
+          <li v-for="p in PANELS" :key="p.id"><a :href="'#xp-' + p.id">{{ t(p.label) }}</a></li>
+        </ul>
+      </div>
+      <div class="xp-index-row">
+        <p class="mono xp-index-k">{{ t('Páginas do observatório') }}</p>
+        <ul class="xp-index-l">
+          <li v-for="p in PAGES" :key="p.to"><NuxtLink :to="p.to">{{ t(p.label) }}</NuxtLink></li>
+        </ul>
+      </div>
+    </nav>
     <CityRing />
     <!-- Keep the scroll targets mounted through locale changes and in-site navigation. -->
     <ExplorarPanels />
@@ -58,6 +72,28 @@ const filtered = computed(() => {
 const isPlaceId = (id: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)
 const visible = computed(() => filtered.value.slice(0, limit.value))
 watch([city, type, qRaw], () => (limit.value = 6))
+// The index at the top: the eight data panels below, and the pages that hold the deep material
+// the home used to carry alone. Ids match the ones ExplorarPanels renders.
+const PANELS = [
+  { id: 'regiao', label: 'A região' },
+  { id: 'municipios', label: 'Municípios' },
+  { id: 'unidades', label: 'Unidades de conservação' },
+  { id: 'bio', label: 'Biodiversidade' },
+  { id: 'agua', label: 'Reservatórios do Rio Grande' },
+  { id: 'prata', label: 'Águas da Prata' },
+  { id: 'clima', label: 'Clima' },
+  { id: 'minerio', label: 'Minério' },
+]
+const PAGES = [
+  { to: '/manifesto', label: 'Manifesto' },
+  { to: '/caldeira', label: 'A caldeira' },
+  { to: '/terras-raras', label: 'Terras raras' },
+  { to: '/figuras', label: 'Figuras' },
+  { to: '/historia', label: 'História das águas' },
+  { to: '/diretorio', label: 'Diretório' },
+  { to: '/canais', label: 'Canais de denúncia' },
+  { to: '/biblioteca', label: 'Biblioteca' },
+]
 useHead({ title: 'Explorar · Vulcao Observatory' })
 </script>
 
@@ -73,6 +109,13 @@ useHead({ title: 'Explorar · Vulcao Observatory' })
 .dir-open { display:inline-flex; align-items:center; min-height:44px }
 .dir-page { color:inherit; text-decoration:none } .dir-page:hover { color:var(--acc-t) }
 .dir-chap { margin-top:clamp(3rem,7vw,6rem) }
+.xp-index { margin: clamp(1.2rem, 2.5vw, 2rem) 0 clamp(1.5rem, 3vw, 2.4rem); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: .9rem 0 }
+.xp-index-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .8rem; align-items: baseline; padding: .35rem 0 }
+.xp-index-k { color: var(--mut); font-size: .54rem; letter-spacing: .16em; text-transform: uppercase; margin: 0 }
+.xp-index-l { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0 }
+.xp-index-l a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 .7rem; border: 1px solid var(--hair); border-radius: 99px; font: 600 .58rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-decoration: none; transition: border-color .2s, color .2s }
+.xp-index-l a:hover, .xp-index-l a:focus-visible { border-color: var(--acc); color: var(--acc) }
+@media (max-width: 760px) { .xp-index-row { grid-template-columns: 1fr; gap: .4rem } }
 </style>
 <style scoped>
 .card-cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; display: block; margin-bottom: .6rem; }

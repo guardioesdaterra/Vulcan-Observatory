@@ -96,12 +96,20 @@ const ree2223 = computed(() => (d.value?.years_ree_since_2020 ?? []).filter((r: 
 
 <style scoped>
 .rd { margin-top:1.5rem; display:grid; grid-template-columns:minmax(0,1fr); gap:1.25rem; max-width:100% } .rd > *, .rd-two > *, .rd-bars li { min-width:0 } .rd-refs, .rd-src, .rd-note, .rd-card p, .rd-steps p { overflow-wrap:anywhere }
-.rd-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr)); gap:.75rem }
-.rd-s { border:1px solid var(--dk-hair); border-radius:14px; padding:.9rem 1rem; display:grid; gap:.3rem; background:rgba(255,255,255,.04) }
-.rd-s b { font-size:clamp(2.2rem,8vw,3.6rem); line-height:.95; font-weight:400 }
-.rd-s span { color:var(--dk-mut); font-size:.72rem; line-height:1.3 }
+.rd-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; margin:clamp(1.4rem,2.6vw,2.2rem) 0 0; border-top:1px solid var(--dk-hair); border-bottom:1px solid var(--dk-hair) }
+.rd-s { border:0; border-right:1px solid var(--dk-hair); border-radius:0; padding:1.15rem 1.15rem 1.2rem; display:flex; flex-direction:column; justify-content:space-between; gap:.75rem; background:none; min-width:0 }
+.rd-s:last-child { border-right:0 }
+.rd-s b { font-size:clamp(2.2rem,4.2vw,3.6rem); line-height:.86; font-weight:400; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+.rd-s span { color:var(--dk-mut); font-size:.6rem; line-height:1.35; letter-spacing:.14em; text-transform:uppercase }
 .rd-s.hot b { color:var(--acc) }
-.rd-src, .rd-note, .rd-leg { color:var(--dk-mut); font-size:.72rem; line-height:1.5; max-width:70ch } .rd-src a, .rd-refs a { color:var(--acc-t) }
+@media (max-width:800px) {
+  .rd-stats { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .rd-s:nth-child(2n) { border-right:0 }
+  .rd-s:nth-child(-n+2) { border-bottom:1px solid var(--dk-hair) }
+  .rd-s { padding:1rem .9rem }
+}
+.rd-src, .rd-note, .rd-leg { color:var(--dk-mut); font-size:.72rem; line-height:1.55; max-width:74ch }
+.rd-src { margin:1rem 0 0 } .rd-src a, .rd-refs a { color:var(--acc-t) }
 .rd-ex, .rd-card { border:1px solid var(--dk-hair); border-radius:16px; padding:clamp(.9rem,3vw,1.5rem); background:rgba(255,255,255,.04) }
 .rd-tabs { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.9rem }
 .rd-tabs button { flex:0 0 auto; min-height:44px; padding:0 1rem; border-radius:999px; border:1px solid var(--dk-hair); background:transparent; color:var(--dk-ink); font-size:.75rem; cursor:pointer }
