@@ -373,7 +373,12 @@ size();raf=requestAnimationFrame(frame);
   if (used) hint.style.display = 'none'
   // A dica "SEGURE E ARRASTE" sai de cena ao rolar e volta no topo; apos o
   // primeiro uso (vdock-used) ela some de vez. A interacao do dock nao muda.
-  const semDica = () => route.path.replace(/\/+$/, '') === '' || /^\/ferramentas\//.test(route.path) || /^\/biblioteca\//.test(route.path)
+  const semDica = () => {
+    // route.path perde a barra final aqui: comparar com /^\/ferramentas\// nunca casava
+    // ('/ferramentas/' virava '/ferramentas'), entao a dica aparecia onde devia sumir.
+    const p = route.path.replace(/\/+$/, '') || '/'
+    return p === '/' || /^\/ferramentas(\/|$)/.test(p) || /^\/biblioteca(\/|$)/.test(p)
+  }
   // Na home a dica cai sobre o mapa/hero, nas ferramentas sobre os botoes do app e na
   // biblioteca sobre os chips de filtro: nesses lugares ela nao aparece.
   const tuckHint = () => { if (hint && hint.style.display !== 'none') hint.style.opacity = (semDica() || scrollY > innerHeight * 0.5) ? '0' : '' }
