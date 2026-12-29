@@ -65,9 +65,11 @@ for (const f of JSON.parse(readFileSync(egPath, 'utf8')).features) {
 }
 
 if (USE_DB) {
-  const base = (process.env.SUPABASE_URL || '').replace(/\/$/, '') + '/rest/v1'
-  const key = process.env.SUPABASE_KEY
-  if (!process.env.SUPABASE_URL || !key) throw new Error('--db needs SUPABASE_URL and SUPABASE_KEY')
+  // vulcan_observatory vive no projeto dedicado do Vulcan. Sem as VULCAN_*, cai nas variaveis
+  // atuais (banco de hoje), sem mudar comportamento.
+  const base = (process.env.VULCAN_SUPABASE_URL || process.env.SUPABASE_URL || '').replace(/\/$/, '') + '/rest/v1'
+  const key = process.env.VULCAN_SUPABASE_KEY || process.env.SUPABASE_KEY
+  if (!(process.env.VULCAN_SUPABASE_URL || process.env.SUPABASE_URL) || !key) throw new Error('--db needs SUPABASE_URL and SUPABASE_KEY')
   const H = { apikey: key, Authorization: `Bearer ${key}` }
   for (let off = 0; ; off += 1000) {
     const r = await fetch(`${base}/vulcan_observatory?select=*&order=id&offset=${off}&limit=1000`, { headers: H })
@@ -194,9 +196,9 @@ console.log(JSON.stringify(report, null, 1))
 
 // ---------- apply to Supabase (insert-only, never overwrites)
 if (APPLY) {
-  const base = (process.env.SUPABASE_URL || '').replace(/\/$/, '') + '/rest/v1'
-  const key = process.env.SUPABASE_KEY
-  if (!process.env.SUPABASE_URL || !key) throw new Error('--apply needs SUPABASE_URL and SUPABASE_KEY (service key)')
+  const base = (process.env.VULCAN_SUPABASE_URL || process.env.SUPABASE_URL || '').replace(/\/$/, '') + '/rest/v1'
+  const key = process.env.VULCAN_SUPABASE_KEY || process.env.SUPABASE_KEY
+  if (!(process.env.VULCAN_SUPABASE_URL || process.env.SUPABASE_URL) || !key) throw new Error('--apply needs SUPABASE_URL and SUPABASE_KEY (service key)')
   const H = { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }
   const post = async (path, body, prefer) => { const r = await fetch(`${base}/${path}`, { method: 'POST', headers: { ...H, Prefer: prefer }, body: JSON.stringify(body) }); if (!r.ok) throw new Error(`POST ${path} ${r.status} ${await r.text()}`); return r }
   const payload = merged.map((r) => ({ import_key: r.import_key, kind: r.kind, name: r.name, city: r.city, scope: r.scope, lat: r.lat, lon: r.lon, url: r.url, description: r.description, tags: r.tags, sources: r.sources, status: 'approved', audit: 'unreviewed', origin: 'import', verified: false }))
