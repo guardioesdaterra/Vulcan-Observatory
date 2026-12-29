@@ -42,6 +42,21 @@ QUERY = """[out:json][timeout:100];
 );
 out center tags;"""
 
+# Remoções pedidas pelo dono do projeto: ids do OSM que nunca podem virar rótulo, nem
+# depois de uma nova coleta. Ver poi-exclude.json ao lado deste script.
+EXCLUDE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'poi-exclude.json')
+
+
+def load_excluded():
+    if not os.path.exists(EXCLUDE_FILE):
+        return set()
+    with open(EXCLUDE_FILE, encoding='utf-8') as fh:
+        doc = json.load(fh)
+    return {row['osm'] for row in doc.get('exclude', []) if row.get('osm')}
+
+
+EXCLUDED = load_excluded()
+
 # Turismo que é serviço, não ponto de referência. Hotel entra, mas com peso baixo: em Caldas
 # não há outra coisa nomeada no OSM.
 SKIP_TOURISM = {'guest_house', 'apartment', 'hostel', 'motel', 'chalet', 'camp_site',
@@ -109,6 +124,8 @@ def main(argv):
             tags = e.get('tags') or {}
             name = (tags.get('name') or '').strip()
             if not name:
+                continue
+            if '%s/%s' % (e['type'], e['id']) in EXCLUDED:
                 continue
             if 'lat' in e:
                 plat, plon = e['lat'], e['lon']

@@ -1,0 +1,11 @@
+{
+  "_comment": "Ids do OpenStreetMap que nunca podem virar rotulo no modo cidade, mesmo depois de uma nova coleta. Lido por bake-city-poi.py (EXCLUDED).",
+  "exclude": [
+    {
+      "osm": "node/4719734960",
+      "name": "Carro do seriado \"O Vigilante Rodoviário\"",
+      "city": "aguas-da-prata",
+      "reason": "Removido a pedido do dono do projeto em 07/12/2026: fora dos atrativos e da coleta."
+    }
+  ]
+}
