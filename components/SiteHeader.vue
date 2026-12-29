@@ -421,7 +421,7 @@ html.light .vh.vh-shared { --tool-bar:#fff }
    navigation subtree; the active theme still controls the rest of the page. */
 html:root .app header.vh.vh-shared {
   --vh-ink:#f5efe8 !important;
-  --vh-bg:var(--tool-bar) !important;
+  --vh-bg:#0e0b09f0 !important;
   --vh-br:#70665e !important;
   --vh-sh:0 8px 28px #0006 !important;
   --ink:#f5efe8;
@@ -439,6 +439,30 @@ html:root .app header.vh.vh-shared .vh-nav a[aria-current=page] {
 html:root .app header.vh.vh-shared .vh-lang { background:#30302e !important; }
 html:root .app header.vh.vh-shared .vh-more { background:transparent !important; border-color:#91847b !important; }
 html:root .app header.vh.vh-shared .vh-more:hover { background:#49423d !important; color:#f5efe8; }
+
+/* Modo claro: a mesma barra em papel, com tinta escura. Sem isso o fundo branco de --tool-bar
+   ficava com tinta quase branca e logo, MAPA/REDE, idiomas e A-/A+ sumiam. */
+html.light:root .app header.vh.vh-shared {
+  --vh-ink:#0d0d0d !important;
+  --vh-bg:rgba(255,250,252,.94) !important;
+  --vh-br:rgba(13,13,13,.14) !important;
+  --vh-sh:0 10px 30px rgba(0,0,0,.12) !important;
+  --tool-bar:#fffaf6;
+  --ink:#0d0d0d;
+  --mut:#5e4443;
+  --acc:#b33000;
+  --acc-t:#b33000;
+  --tool-focus:#b33000;
+  --tool-action:#ff5a1f;
+  --tool-action-ink:#fff;
+}
+html.light:root .app header.vh.vh-shared .vh-nav a[aria-current=page] { color:#b33000 !important; background:rgba(179,48,0,.12) !important }
+html.light:root .app header.vh.vh-shared .vh-lang { background:transparent !important; color:#0d0d0d !important }
+html.light:root .app header.vh.vh-shared .vh-lang :is(button,a,span) { color:#0d0d0d !important }
+html.light:root .app header.vh.vh-shared .vh-lang :is(button,a,span)[aria-current="page"] { background:#c8390f !important; color:#fff !important }
+html.light:root .app header.vh.vh-shared :is(.vh-ic,.vh-burger,.vh-search,.vh-theme) { background:rgba(13,13,13,.06) !important; color:#0d0d0d !important; border-color:rgba(13,13,13,.14) !important }
+html.light:root .app header.vh.vh-shared .vh-more { border-color:rgba(13,13,13,.22) !important; color:#0d0d0d !important }
+html.light:root .app header.vh.vh-shared :is(.vh-logo,.vh-wm) { color:#0d0d0d !important }
 html:root .app header.vh.vh-shared .vh-v { background:#ff8b5e; }
 html:root .app header.vh.vh-shared :is(.vh-cta,.vh-lang button.on) {
   background:var(--tool-action);

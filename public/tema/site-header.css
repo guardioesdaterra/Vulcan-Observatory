@@ -13,7 +13,7 @@ html.light .vh.hero:not(.ls-glass) { --vh-ink:#0d0d0d; --vh-bg:rgba(255,250,252,
 html.light .vh.hero:not(.ls-glass) .vh-nav a[aria-current=page] { color:var(--acc-t); background:color-mix(in srgb, var(--acc) 14%, transparent) }
 html.light .vh.hero:not(.ls-glass) .vh-lang { background:rgba(13,13,13,.07) }
 html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
-.vh-bar { max-width:1440px; margin-inline:auto; height:56px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; padding:0 8px 0 18px; border-radius:99px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s, box-shadow .35s, color .35s }
+.vh-bar { max-width:1440px; margin-inline:auto; height:56px; display:grid; grid-template-columns:auto auto 1fr auto; align-items:center; gap:1rem; padding:0 8px 0 18px; border-radius:99px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s, box-shadow .35s, color .35s }
 .vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
 .vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .vh-logo { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; white-space:nowrap; font:600 13px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase }
@@ -57,8 +57,22 @@ html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
 .vh-lang button { all:unset; box-sizing:border-box; cursor:pointer; min-width:34px; min-height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:99px; font:600 13px/1 var(--sans); letter-spacing:.08em; opacity:.75; transition:background .25s, color .25s, opacity .25s } .vh-lang button:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
 .vh-lang button.on { opacity:1; background:var(--acc); color:#fff }
 .vh-ic { all:unset; box-sizing:border-box; cursor:pointer; width:40px; height:40px; display:inline-grid; place-items:center; border-radius:50%; transition:background .25s } .vh-ic:hover { background:color-mix(in srgb, currentColor 12%, transparent) } .vh-ic:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
-.vh-burger { display:none } .vh-burger path { transition:transform .3s var(--ease); transform-origin:center } .vh.open .vh-burger .l1 { transform:translateY(4px) rotate(45deg) } .vh.open .vh-burger .l2 { transform:translateY(-4px) rotate(-45deg) }
-.vh-sheet { display:none }
+.vh-burger { display:none } .vh-burger-l { display:inline-grid } .vh-burger path { transition:transform .3s var(--ease); transform-origin:center } .vh.open .vh-burger .l1 { transform:translateY(4px) rotate(45deg) } .vh.open .vh-burger .l2 { transform:translateY(-4px) rotate(-45deg) }
+.vh-dr-bd { position:fixed; inset:0; z-index:128; background:rgba(6,5,4,.5); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px) }
+.vh-drawer { position:fixed; top:0; bottom:0; left:0; z-index:129; width:min(392px,90vw); display:flex; flex-direction:column; gap:1.05rem; padding:14px 16px calc(16px + env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; background:color-mix(in srgb, var(--vh-bg) 88%, transparent); -webkit-backdrop-filter:blur(26px) saturate(1.6); backdrop-filter:blur(26px) saturate(1.6); border-right:1px solid var(--vh-br); box-shadow:0 24px 70px rgba(0,0,0,.45); color:var(--ink); transform:translateX(-102%); visibility:hidden; transition:transform .3s var(--ease), visibility .3s }
+.vh.open .vh-drawer { transform:none; visibility:visible }
+.vh-dr-top { display:flex; flex-direction:column; gap:.4rem }
+.vh-dr-search, .vh-dr-acct { display:flex; align-items:center; gap:.5rem; min-height:44px; padding:0 .9rem; border-radius:14px; border:1px solid color-mix(in srgb, currentColor 16%, transparent); background:color-mix(in srgb, currentColor 6%, transparent); color:inherit; font:500 .95rem/1 var(--sans); text-decoration:none; cursor:pointer }
+.vh-dr-search:hover, .vh-dr-acct:hover { background:color-mix(in srgb, currentColor 12%, transparent) }
+.vh-dr-group { display:flex; flex-direction:column; gap:1px }
+.vh-dr-k { display:flex; align-items:center; gap:.4rem; margin:0 0 .25rem; font:600 .7rem/1 var(--sans); letter-spacing:.15em; text-transform:uppercase; color:var(--mut) }
+.vh-dr-a { display:flex; align-items:center; min-height:38px; padding:0 .55rem; border-radius:10px; font:400 1rem/1.15 var(--sans); color:inherit; text-decoration:none }
+.vh-dr-a:hover { background:color-mix(in srgb, currentColor 9%, transparent) }
+.vh-dr-a[aria-current=page] { color:var(--acc-t) }
+.vh-dr-foot { margin-top:auto; display:flex; flex-direction:column; gap:.55rem; padding-top:.7rem; border-top:1px solid color-mix(in srgb, currentColor 14%, transparent) }
+.vh-dr-row { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem }
+.vh-dr-links a { font:500 .78rem/1 var(--sans); letter-spacing:.04em; text-transform:uppercase; opacity:.8; text-decoration:none; padding:.35rem .1rem }
+.vh-dr-links a:hover { opacity:1 }
 @media (max-width:1280px) { .vh-nav a { padding:0 .6rem; letter-spacing:.06em } }
 @media (max-width:1559px) and (min-width:1001px) { .vh-wm { display:none } }
 @media (max-width:1100px) { .vh-nav a { padding:0 .7rem } }
@@ -182,7 +196,7 @@ html.light .vh.vh-shared { --tool-bar:#fff }
    navigation subtree; the active theme still controls the rest of the page. */
 html:root .app header.vh.vh-shared {
   --vh-ink:#f5efe8 !important;
-  --vh-bg:rgba(14,11,9,.94) !important;
+  --vh-bg:#0e0b09f0 !important;
   --vh-br:#70665e !important;
   --vh-sh:0 8px 28px #0006 !important;
   --ink:#f5efe8;
@@ -198,14 +212,17 @@ html:root .app header.vh.vh-shared .vh-nav a[aria-current=page] {
   background:#623525 !important;
 }
 html:root .app header.vh.vh-shared .vh-lang { background:#30302e !important; }
+html:root .app header.vh.vh-shared .vh-more { background:transparent !important; border-color:#91847b !important; }
+html:root .app header.vh.vh-shared .vh-more:hover { background:#49423d !important; color:#f5efe8; }
 
-/* Modo claro: o mesmo cabecalho com superficie de papel e tinta escura, em vez de barra branca
-   com texto quase branco (o que deixava logo, MAPA/REDE, idiomas e A-/A+ ilegiveis). */
+/* Modo claro: a mesma barra em papel, com tinta escura. Sem isso o fundo branco de --tool-bar
+   ficava com tinta quase branca e logo, MAPA/REDE, idiomas e A-/A+ sumiam. */
 html.light:root .app header.vh.vh-shared {
   --vh-ink:#0d0d0d !important;
   --vh-bg:rgba(255,250,252,.94) !important;
   --vh-br:rgba(13,13,13,.14) !important;
   --vh-sh:0 10px 30px rgba(0,0,0,.12) !important;
+  --tool-bar:#fffaf6;
   --ink:#0d0d0d;
   --mut:#5e4443;
   --acc:#b33000;
@@ -219,9 +236,8 @@ html.light:root .app header.vh.vh-shared .vh-lang { background:transparent !impo
 html.light:root .app header.vh.vh-shared .vh-lang :is(button,a,span) { color:#0d0d0d !important }
 html.light:root .app header.vh.vh-shared .vh-lang :is(button,a,span)[aria-current="page"] { background:#c8390f !important; color:#fff !important }
 html.light:root .app header.vh.vh-shared :is(.vh-ic,.vh-burger,.vh-search,.vh-theme) { background:rgba(13,13,13,.06) !important; color:#0d0d0d !important; border-color:rgba(13,13,13,.14) !important }
-html.light:root .app header.vh.vh-shared .vh-logo, html.light:root .app header.vh.vh-shared .vh-wm { color:#0d0d0d !important }
-html:root .app header.vh.vh-shared .vh-more { background:transparent !important; border-color:#91847b !important; }
-html:root .app header.vh.vh-shared .vh-more:hover { background:#49423d !important; color:#f5efe8; }
+html.light:root .app header.vh.vh-shared .vh-more { border-color:rgba(13,13,13,.22) !important; color:#0d0d0d !important }
+html.light:root .app header.vh.vh-shared :is(.vh-logo,.vh-wm) { color:#0d0d0d !important }
 html:root .app header.vh.vh-shared .vh-v { background:#ff8b5e; }
 html:root .app header.vh.vh-shared :is(.vh-cta,.vh-lang button.on) {
   background:var(--tool-action);
