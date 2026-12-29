@@ -198,7 +198,7 @@ function style() {
       { id: 'bg', type: 'background' as const, paint: { 'background-color': '#05070a' } },
       // Mosaico Sentinel-2 L2A montado por nós (scripts/vulcan/build-s2-mosaic.py + tile-s2-mosaic.py).
       { id: 'sat-wide', type: 'raster' as const, source: 's2w', paint: { 'raster-opacity': 1, 'raster-saturation': -0.08, 'raster-contrast': 0.06, 'raster-brightness-min': 0.05, 'raster-brightness-max': 0.95 } },
-      { id: 'sat', type: 'raster' as const, source: 's2', paint: { 'raster-opacity': 1, 'raster-saturation': -0.08, 'raster-contrast': 0.06, 'raster-brightness-min': 0.05, 'raster-brightness-max': 0.95 } },
+      { id: 'sat', type: 'raster' as const, source: 's2', paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 11.9, 0, 12.9, 1] as any, 'raster-saturation': -0.08, 'raster-contrast': 0.06, 'raster-brightness-min': 0.05, 'raster-brightness-max': 0.95 } },
       // Sem hillshade (2026-12-29): por cima do mosaico ele virava listras brancas por todo
       // o quadro. O relevo aparece na geometria do terreno; a cor vem só da imagem.
       { id: 'water', type: 'fill' as const, source: 'ofm', 'source-layer': 'water', paint: { 'fill-color': '#3c5c58', 'fill-opacity': 0.62 } },
@@ -262,6 +262,9 @@ function style() {
 // quadro como uma faixa inclinada e a caldeira saia do centro. 33 graus mostra o relevo
 // sem transformar o horizonte numa parede.
 const CALDERA_CAM = { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 10.15, pitch: 26, bearing: 0 }
+// O mosaico base tem 20 m e os tiles param no z14: descer muito no panorama so estica textura
+// borrada. No panorama a camera para em 12.6; entrar numa cidade sobe o limite.
+const OVERVIEW_MAXZOOM = 12.6
 const VIEWS = [
   { id: 'caldeira', pt: 'A caldeira', en: 'The caldera', cam: CALDERA_CAM },
   { id: 'borda', pt: 'Borda norte', en: 'North rim', cam: { center: [-46.585, -21.735] as [number, number], zoom: 12.1, pitch: 66, bearing: 186 } },
@@ -299,6 +302,7 @@ function goCaldera() {
   void loadProtected()
   if (citySatId && map?.getLayer(citySatId)) { map.removeLayer(citySatId); citySatId = '' }
   map?.setPaintProperty('water', 'fill-opacity', 0.62)
+  map?.setMaxZoom(OVERVIEW_MAXZOOM)
   fly(CALDERA_CAM)
 }
 
@@ -496,6 +500,7 @@ function pulsePois() {
 }
 
 async function goCity(c: City) {
+  map?.setMaxZoom(17)
   active.value = c.slug
   activeView.value = ''
   // Um voo so, continuo, do planalto inteiro ate a cidade (pedido do Tupa, 11:54:
@@ -592,6 +597,7 @@ onMounted(async () => {
   map = new ml.Map({
     container: el.value!,
     style: style() as any,
+    maxZoom: OVERVIEW_MAXZOOM,
     center: CALDERA_CAM.center,
     zoom: CALDERA_CAM.zoom,
     pitch: CALDERA_CAM.pitch,
@@ -644,6 +650,7 @@ watch(sun, (h) => {
 })
 
 function pickView(v: { id: string; cam: { center: [number, number]; zoom: number; pitch: number; bearing: number } }) {
+  map?.setMaxZoom(OVERVIEW_MAXZOOM)
   activeView.value = v.id
   active.value = ''
   setPois([])
