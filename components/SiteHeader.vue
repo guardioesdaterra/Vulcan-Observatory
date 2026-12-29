@@ -351,7 +351,8 @@ html.menu-open, html.menu-open body { overflow:hidden }
 }
 
 /* The shared root navigation skin. No route markup or menu behavior changes. */
-.vh.vh-shared { --tool-bar:#1d1d1c; padding:0 clamp(22px,6.4vw,96px); --vh-drop-start:30px; --vh-bar-height:58px; }
+html.light .vh.vh-shared { --tool-bar:#fff }
+.vh.vh-shared { --tool-bar:#000; padding:0 clamp(22px,6.4vw,96px); --vh-drop-start:30px; --vh-bar-height:58px; }
 .vh.vh-shared::before { content:''; position:absolute; inset:0 0 auto; height:var(--vh-drop-start); background:var(--tool-bar); pointer-events:none; }
 .vh.vh-shared .vh-bar,.vh.vh-shared .vh-mais-panel,.vh.vh-shared .vh-sheet,.vh.vh-shared .vh-logo,.vh.vh-shared .vh-tools { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
 .vh.vh-shared .vh-mais-panel,.vh.vh-shared .vh-sheet { background:var(--tool-bar) !important; }
