@@ -243,7 +243,7 @@ function style() {
       // Dois niveis de rotulo: os pontos que definem a cidade aparecem no zoom de entrada,
       // os secundarios so quando a camera desce. Sem isso, no enquadramento de entrada os
       // rotulos do centro de Pocos se empilham em quatro linhas.
-      { id: 'poi-label', type: 'symbol' as const, source: 'poi', minzoom: 13.4, filter: ['>=', ['get', 'rank'], 60], layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-padding': 9 }, paint: { 'text-color': '#fff4e2', 'text-halo-color': '#0a0a0a', 'text-halo-width': 1.5 } },
+      { id: 'poi-label', type: 'symbol' as const, source: 'poi', minzoom: 13.4, filter: ['>=', ['get', 'rank'], 60], layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-padding': 16 }, paint: { 'text-color': '#fff4e2', 'text-halo-color': '#0a0a0a', 'text-halo-width': 1.5 } },
       { id: 'poi-label-minor', type: 'symbol' as const, source: 'poi', minzoom: 15.2, filter: ['<', ['get', 'rank'], 60], layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 10.5, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-padding': 9 }, paint: { 'text-color': '#f3e9d8', 'text-halo-color': '#0a0a0a', 'text-halo-width': 1.4 } },
       { id: 'poi-halo', type: 'circle', source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 6, 'circle-opacity': 0, 'circle-blur': 1 } },
       { id: 'city-halo', type: 'circle' as const, source: 'cities', paint: { 'circle-color': '#ff4b1f', 'circle-radius': ['case', ['get', 'major'], 8, 5] as any, 'circle-opacity': 0.24, 'circle-blur': 1.4 } },
@@ -273,7 +273,8 @@ const VIEWS = [
 ]
 const activeView = ref('caldeira')
 const panel = ref(false)
-const ringsOn = ref(true)   // gaveta da direita: fechada, senao os rotulos do mapa passam por baixo
+const ringsOn = ref(true)
+const ctxLost = ref(false)  // contexto WebGL perdido (canvas preto)
 
 function fly(cam: { center: [number, number]; zoom: number; pitch: number; bearing: number }, ms = 2400) {
   map?.flyTo({ ...cam, duration: reduceMotion() ? 0 : ms, essential: true, curve: 1.5 })
@@ -395,12 +396,14 @@ function groundBuildings(force = false) {
 }
 
 let protectedLoaded = false
+let ucData: { features?: any[] } | null = null
 async function loadProtected() {
   if (protectedLoaded) return
   protectedLoaded = true
   const data = await fetch(base + 'data/vulcan/uc.geojson').then((r) => r.json()).catch(() => null)
   const src = map?.getSource('protected') as { setData?: (d: unknown) => void } | undefined
-  if (data?.features) src?.setData?.(data)
+  if (data?.features) { ucData = data; src?.setData?.(data) }
+  updateEdgeLabels()
 }
 
 // Pontos por cidade: os editoriais (data/entities.json) primeiro, depois os do OSM
@@ -499,8 +502,11 @@ function pulsePois() {
   poiPulse = requestAnimationFrame(tick)
 }
 
+let cityToken = 0
+let rampToken = 0
 async function goCity(c: City) {
   map?.setMaxZoom(17)
+  const token = ++cityToken
   active.value = c.slug
   activeView.value = ''
   // Um voo so, continuo, do planalto inteiro ate a cidade (pedido do Tupa, 11:54:
@@ -518,8 +524,9 @@ async function goCity(c: City) {
   const padL = Math.min(360, Math.round(W * 0.34))
   const pad = { top: Math.round(H * 0.06), bottom: Math.round(H * 0.06), left: padL, right: Math.round(W * 0.05) }
   map?.fitBounds([[c.lon - kmLon, c.lat - kmLat], [c.lon + kmLon, c.lat + kmLat]], { padding: pad, pitch: 55, bearing: -28, duration: reduceMotion() ? 0 : D, essential: true })
+  const myRamp = ++rampToken
   const ramp = () => {
-    if (!map) return
+    if (!map || myRamp !== rampToken) return
     const k = Math.min(1, (performance.now() - t0) / D)
     if (map.getLayer('sat')) map.setPaintProperty('sat', 'raster-opacity', 0.5 + 0.5 * k)
     if (k < 1) requestAnimationFrame(ramp)
@@ -533,6 +540,8 @@ async function goCity(c: City) {
   for (const id of ['forest-hl', 'protected-hl', 'protected-line', 'protected-label']) map?.setLayoutProperty(id, 'visibility', 'visible')
   map?.setPaintProperty('water', 'fill-opacity', 0.55)
   await Promise.all([loadPois(c), loadProtected(), loadCitySat(c), loadBuildings(c)])
+  // Se outra cidade foi pedida no meio desta, o que chegou atrasado nao entra.
+  if (token !== cityToken) return
 }
 
 // Rotulo de cidade que cai em cima da borda do quadro sai cortado (acontecia com
@@ -542,6 +551,7 @@ async function goCity(c: City) {
 // que ele esta ali (Main, 15:39). Aqui os rotulos e os pontos que caem debaixo dele saem,
 // em vez de o texto cobrir o rotulo.
 let edgeKey = ''
+let ucLabelKey = ''
 function headRect() {
   if (!map || !headEl.value) return null
   const r = headEl.value.getBoundingClientRect()
@@ -560,7 +570,7 @@ function drawPois() {
   let pool = poiList
   if (c && z < 15) {
     const km = (p: Poi) => Math.hypot((p.lat - c.lat) * 110.57, (p.lon - c.lon) * 111.32 * Math.cos((c.lat * Math.PI) / 180))
-    pool = [...poiList].sort((a, b) => ((b.rank ?? 50) - (a.rank ?? 50)) || (km(a) - km(b))).slice(0, 8)
+    pool = [...poiList].sort((a, b) => ((b.rank ?? 50) - (a.rank ?? 50)) || (km(a) - km(b))).slice(0, 6)
   }
   const vis = pool.filter((p) => {
     if (!rect) return true
@@ -584,6 +594,28 @@ function updateEdgeLabels() {
     else if (rect && p.x > rect.x0 && p.x < rect.x1 && p.y > rect.y0 && p.y < rect.y1) hidden.push(c.slug)
   }
   drawPois()
+  // Rotulo de unidade de conservacao tambem sai quando cai sob o painel de texto
+  // (o "RPPN Paraiso" aparecia por cima da copy em Ibitiura) ou na borda do quadro.
+  const ucHidden: string[] = []
+  for (const f of ucData?.features ?? []) {
+    const nome = f?.properties?.nome_uc
+    if (!nome) continue
+    const g = f.geometry
+    const ring = g?.type === 'MultiPolygon' ? g.coordinates?.[0]?.[0] : g?.coordinates?.[0]
+    if (!ring?.length) continue
+    let sx = 0
+    let sy = 0
+    for (const c of ring) { const q = map.project([c[0], c[1]]); sx += q.x; sy += q.y }
+    const px = sx / ring.length
+    const py = sy / ring.length
+    if (px < 60 || px > W - 60 || py < 30 || py > H - 30) ucHidden.push(nome)
+    else if (rect && px > rect.x0 && px < rect.x1 && py > rect.y0 && py < rect.y1) ucHidden.push(nome)
+  }
+  const ucKey = ucHidden.join('|')
+  if (ucKey !== ucLabelKey) {
+    ucLabelKey = ucKey
+    map.setFilter('protected-label', ucHidden.length ? ['!', ['in', ['get', 'nome_uc'], ['literal', ucHidden]]] as any : null as any)
+  }
   const key = hidden.join(',')
   if (key === edgeKey) return
   edgeKey = key
@@ -607,6 +639,17 @@ onMounted(async () => {
     attributionControl: { compact: true },
   })
   map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'bottom-right')
+  // Revisor (19:59): canvas preto e camera "parada" em trocas rapidas de cidade. Sem quadro
+  // novo, o painel muda e o mapa fica no ultimo desenho — sintoma de contexto WebGL perdido.
+  // Aqui o evento e tratado: evita o preto e, quando o contexto volta, forca um repaint.
+  map.getCanvas().addEventListener('webglcontextlost', (e) => {
+    e.preventDefault()
+    ctxLost.value = true
+  })
+  map.getCanvas().addEventListener('webglcontextrestored', () => {
+    ctxLost.value = false
+    try { map?.resize(); map?.triggerRepaint() } catch { /* mapa em reconstrucao */ }
+  })
   map.on('load', () => {
     // So depois do estilo carregado: setLayoutProperty antes disso lanca e interrompe o onMounted.
     updateEdgeLabels()
