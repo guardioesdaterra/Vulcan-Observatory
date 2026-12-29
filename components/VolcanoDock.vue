@@ -82,7 +82,11 @@ const regs=polys.map(r=>{const n=r.u.length;let a=0,cx=0,cy=0;
  return{...r,sg:a>0?1:-1,cx,cy}});
 
 // ---------- WebGL: vulcão com floresta, montanhas e cachoeiras (pixel art) ----------
+// Em tela de telefone a paisagem ocupa metade da largura e cobre os cartoes das
+// paginas: o dock leve (barra de icones) ja e o desenho de reposicao da marca,
+// entao em tela estreita ele entra direto, sem tentar o WebGL.
 let gl;
+if(innerWidth<=600){ useLightDock(); return; }
 try { gl=cv.getContext("webgl",{antialias:false,powerPreference:"low-power",failIfMajorPerformanceCaveat:true}); } catch {}
 if(!gl){ useLightDock(); return; }
 // máscara de cada categoria, gerada a partir das mesmas regiões usadas no toque
