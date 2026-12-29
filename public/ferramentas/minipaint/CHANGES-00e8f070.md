@@ -2,6 +2,13 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-40b8c5ae
+
+- Arrastar e soltar do painel Assets para o canvas: o item entra como nova camada centralizada no ponto
+  da soltura, com 45% do maior lado do documento e proporção mantida. O clique continua como antes.
+- gl-bridge com as primeiras operações reais: box blur e ajuste de brilho, contraste e saturação.
+  Matriz de cobertura em `tools/gl-bridge/README.md`.
+
 ## v-e447b6ff
 
 - Modo claro completo: o cabeçalho do editor usa paleta clara explícita e a área do canvas tem fundo
