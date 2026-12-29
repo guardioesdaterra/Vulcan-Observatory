@@ -105,13 +105,15 @@ def main():
                 crop = img.crop((int(cx0), int(cy0), int(round(cx1)), int(round(cy1))))
                 if crop.width < 1 or crop.height < 1:
                     continue
-                # escala do recorte para o tile inteiro e posiciona no canvas
+                # escala do recorte para o tile inteiro e posiciona no canvas.
+                # +2 px em cada eixo e -1 no offset: sem essa sobreposicao, o
+                # arredondamento deixava uma linha preta de 1 px entre tiles vizinhos.
                 scale = 256.0 / (px1 - px0)
-                crop = crop.resize((max(1, int(round(crop.width * scale))),
-                                    max(1, int(round(crop.height * scale)))), Image.LANCZOS)
+                crop = crop.resize((max(1, int(round(crop.width * scale)) + 2),
+                                    max(1, int(round(crop.height * scale)) + 2)), Image.LANCZOS)
                 canvas = Image.new('RGB', (256, 256), (0, 0, 0))
-                ox = int(round((cx0 - px0) * scale))
-                oy = int(round((cy0 - py0) * scale))
+                ox = int(round((cx0 - px0) * scale)) - 1
+                oy = int(round((cy0 - py0) * scale)) - 1
                 canvas.paste(crop, (ox, oy))
                 d = os.path.join(outdir, str(z), str(x))
                 os.makedirs(d, exist_ok=True)
