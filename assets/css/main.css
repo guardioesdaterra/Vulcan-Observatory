@@ -248,6 +248,16 @@ html .vh, html.light .vh, html.light .vh.hero:not(.ls-glass), html .vh.ls-glass,
 html.light .vh .vh-nav a[aria-current=page], html.light .vh.hero:not(.ls-glass) .vh-nav a[aria-current=page] { color:#ffb199 !important; background:rgba(255,75,31,.28) !important }
 html.light .vh .vh-lang, html.light .vh.hero:not(.ls-glass) .vh-lang { background:rgba(255,255,255,.12) !important }
 html.light .vh .vh-more { border-color:rgba(255,255,255,.35) !important }
+/* Tema claro: o cabecalho vira papel claro com tinta escura, e as superficies que nasceram
+   escuras (hero do mapa, cartazes, faixas) acompanham o seletor de tema por inversao.
+   A midia volta as cores reais: foto, video, canvas e iframe sao reinvertidos dentro do bloco. */
+html.light .vh, html.light .vh.hero, html.light .vh.solid, html.light .vh.hero:not(.ls-glass) { --vh-ink:#0d0d0d !important; --vh-bg:rgba(255,250,252,.86) !important; --vh-br:rgba(13,13,13,.14) !important; --vh-sh:0 10px 30px rgba(0,0,0,.12) !important }
+html.light .vh .vh-nav a, html.light .vh .vh-ic, html.light .vh .vh-lang, html.light .vh .vh-fs, html.light .vh .vh-logo { color:#0d0d0d !important }
+html.light .vh .vh-nav a[aria-current=page], html.light .vh.hero:not(.ls-glass) .vh-nav a[aria-current=page] { color:#b33000 !important; background:rgba(179,48,0,.12) !important }
+html.light .vh .vh-lang { background:rgba(13,13,13,.07) !important }
+html.light .vh .vh-more { border-color:rgba(13,13,13,.28) !important }
+html.light :is(.tupa-contour,.hn-spotlight,.hs,.hs-card,.frail,.ctv-case,.hn-archive-card,.sec.dark,.vbg) { filter:invert(1) hue-rotate(180deg) }
+html.light :is(.tupa-contour,.hn-spotlight,.hs,.hs-card,.frail,.ctv-case,.hn-archive-card,.sec.dark,.vbg) :is(img,video,canvas,picture,iframe) { filter:invert(1) hue-rotate(180deg) }
 html.light .vh .vh-more { border-color:rgba(255,255,255,.35) !important }
 .onb-re{all:unset;cursor:pointer;text-decoration:underline;min-height:44px;display:inline-flex;align-items:center}.onb-re:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* mid-screen pixel art and odd pattern squares removed; only waterfalls and groves stay on the bottom edge */
