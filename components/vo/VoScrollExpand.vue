@@ -215,8 +215,8 @@ watch(
           <img v-else ref="mediaRef" class="se-media" :src="src" :alt="alt" :draggable="false" decoding="async" />
           <div ref="scrimRef" class="se-scrim" />
           <div v-if="$slots.default" ref="overlayRef" class="se-over"><slot /></div>
+          <div v-if="title" ref="titleRef" class="se-title display">{{ title }}</div>
         </div>
-        <div v-if="title" ref="titleRef" class="se-title display">{{ title }}</div>
         <div v-if="scrollHint" ref="hintRef" class="se-hint mono">{{ scrollHint }}</div>
       </div>
     </div>
@@ -233,7 +233,8 @@ watch(
 .se-media { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform-origin:center; user-select:none; will-change:transform }
 .se-scrim { position:absolute; inset:0; opacity:0; pointer-events:none; background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.1) 45%,rgba(0,0,0,.35)) }
 .se-over { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:6%; text-align:center; opacity:0; color:#fff; will-change:opacity,transform }
-.se-title { position:absolute; inset:0; display:flex; justify-content:center; align-items:center; margin:0; padding:0 6%; color:#fff; text-align:center; line-height:1; letter-spacing:-.03em; font-size:var(--se-title-size); text-shadow:0 2px 24px rgba(0,0,0,.45); pointer-events:none; will-change:opacity,transform }
+.se-title { position:absolute; inset:0; display:flex; justify-content:center; align-items:center; margin:0; padding:0 8%; color:#fff; text-align:center; line-height:1.06; letter-spacing:-.02em; font-size:clamp(.9rem,3vw,var(--se-title-size)); white-space:normal; overflow-wrap:anywhere; flex-wrap:wrap; text-shadow:0 2px 24px rgba(0,0,0,.45); pointer-events:none; will-change:opacity,transform }
 .se-hint { position:absolute; left:0; right:0; bottom:1.25rem; font-size:.8rem; color:rgba(255,255,255,.75); text-align:center; pointer-events:none }
 @media (prefers-reduced-motion: reduce) { .se-frame { clip-path:none !important } }
+@media (max-width:640px){.se-title{font-size:.9rem!important;padding:0 6%;line-height:1.15;white-space:normal!important;flex-wrap:wrap}.se-hint{font-size:.7rem}}
 </style>

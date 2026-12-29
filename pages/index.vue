@@ -4,6 +4,9 @@
 
     <HomeNow :slides="slides" :news="news" :posts="posts" :entities="entities.entities" :dam-levels="damLevels" :dam-until="damUntil" />
 
+    <!-- Cinema: os destaques da regiao no carrossel 3D, com tela cheia -->
+    <HomeCinema :slides="slides" />
+
     <!-- Avisos do INMET: o que vale para a regiao agora, logo abaixo do topo -->
     <section class="sec ia-band" aria-label="Avisos do INMET">
       <Defer><LazyInmetAlerts hydrate-on-visible variant="home" /></Defer>
