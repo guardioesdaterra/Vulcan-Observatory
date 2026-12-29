@@ -84,3 +84,17 @@ O app não guarda estado no servidor: plugins ficam no `localStorage` do navegad
    - Uma busca so, com abas por biblioteca: Iconify, OpenMoji, Openverse, Wikimedia Commons, Cleveland Museum of Art, NASA Images, The Met.
    - Cada card mostra a licenca daquele item; filtro "sem credito obrigatorio"; inserir cria camada e mostra a linha de credito.
    - Fontes, termos e o que ficou de fora: `ASSET-SOURCES.md`.
+
+
+10. **Redimensionamento por costura (liblqr em WebAssembly)** (`src/js/modules/image/seam_carve.js`, `src/js/libs/lqr/`, `tools/lqr-wasm/`)
+   - Imagem > Redimensionar por costura remove as colunas de menor energia, entao o assunto da foto nao e espremido.
+   - A liblqr (LGPL-3.0, Copyright (c) 2007-2009 Carlo Baldassi) foi compilada com emscripten 7.0.5 para um modulo ES de 42 KB com o wasm embutido, e carregada como modulo separado. Fontes, ponte em C e o shim de glib ficam em tools/lqr-wasm/; o aviso de copyright esta la e em Ajuda > Sobre.
+   - Medido: 400x300 para 320x300 em 48 ms, com o circulo da imagem de teste ainda redondo.
+
+11. **Python no app** (`src/js/modules/tools/python.js`, `src/js/libs/gimp-compat.js`)
+   - Ferramentas > Python: console com editor, roda scripts com Pillow e numpy via Pyodide, sobre a camada ativa.
+   - Modo GIMP (pdb): camada de compatibilidade com o Python-Fu classico, sobre Pillow. Roda plugins reais simples, como o photofy.py (CC BY 3.0); nao roda plugin com dialogo GTK, com GEGL de verdade, nem Python-Fu do GIMP 3.
+
+12. **Secao Assets e prateleira de plugins** (`src/js/modules/assets/browser.js`, `src/js/modules/tools/plugins.js`)
+   - Assets: uma busca so, com abas por biblioteca e a licenca de cada item no card. Fontes e termos em ASSET-SOURCES.md.
+   - Plugins: cards com Rodar e ativo, instalar de URL, bottom sheet no celular.
