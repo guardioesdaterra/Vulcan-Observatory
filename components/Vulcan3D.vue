@@ -10,8 +10,8 @@
              'Real relief (SRTM) on a disc 46 km in radius. Drag to orbit, scroll to descend, tap a city to enter it.') }}
       </p>
       <p class="vc-note mono">
-        {{ L('Os três anéis seguem a crista real do relevo (SRTM): interno, médio e externo, com as quatro, três e seis cidades de cada um.',
-             'The three rings follow the real crest of the relief (SRTM): inner, middle and outer, with their four, three and six cities.') }}
+        {{ L('Os três anéis são os mesmos do atlas da capa: interno, médio e externo, com as quatro, três e seis cidades de cada um. Não são a borda mapeada.',
+             'The three rings are the same as the cover atlas: inner, middle and outer, with their four, three and six cities. They are not a mapped rim.') }}
       </p>
     </header>
 
@@ -63,7 +63,6 @@ import type { Map as MlMap, MapMouseEvent } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { RING_CITIES, RING_CENTER } from '~/content/city-ring'
 import { contourRingPoints } from '~/utils/homeContour'
-import calderaRings from '~/content/caldera-rings.json'
 
 const { t, locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
@@ -111,29 +110,23 @@ const FADE_STEPS = 32
 // Os três anéis do atlas da capa (HomeContour), na mesma geometria: mesmos pontos,
 // mesmas harmônicas, mesma proporção. Escala escolhida para o anel externo passar
 // logo depois da cidade mais distante (~31 km), então os treze pontos caem dentro.
-// Anéis traçados no MDE (content/caldera-rings.json), não círculos harmónicos: cada um é
-// uma curva de nível fechada do SRTM, então acompanha a crista da serra onde ela existe.
-// A mesma geometria serve a página e os vídeos.
-const RING_STYLE = [
-  { color: '#ff2f24', width: 3.6 },   // interno: vermelho, o mais grosso
-  { color: '#ff8a5c', width: 3.0 },   // médio: mistura vermelho/branco
-  { color: '#f6f4ef', width: 2.6 },   // externo: branco
-]
+const RING_K = [7, 14, 20] as const
+const RING_KM_OUTER = 31
+const RING_LABELS = ['Anel interno', 'Anel médio', 'Anel externo']
+function ringFeature(k: number, index: number) {
+  const kmPerUnit = RING_KM_OUTER / ((20 / 22) * 480)
+  const kx = 1 / (111.32 * Math.cos((RING_CENTER.lat * Math.PI) / 180))
+  const ky = 1 / 110.57
+  const coords = contourRingPoints(k).map(([x, y]) => {
+    const dx = (x - 500) * kmPerUnit
+    const dy = -(y - 500) * kmPerUnit
+    return [RING_CENTER.lon + dx * kx, RING_CENTER.lat + dy * ky]
+  })
+  coords.push(coords[0] as number[])
+  return { type: 'Feature' as const, properties: { ring: index, name: RING_LABELS[index] }, geometry: { type: 'Polygon' as const, coordinates: [coords] } }
+}
 function ringFeatures() {
-  return {
-    type: 'FeatureCollection' as const,
-    features: calderaRings.rings.map((r, i) => ({
-      type: 'Feature' as const,
-      properties: {
-        ring: r.index,
-        name: r.name,
-        radius_km: r.mean_radius_km,
-        color: (RING_STYLE[i] ?? RING_STYLE[2])!.color,
-        width: (RING_STYLE[i] ?? RING_STYLE[2])!.width,
-      },
-      geometry: { type: 'LineString' as const, coordinates: r.points },
-    })),
-  }
+  return { type: 'FeatureCollection' as const, features: RING_K.map((k, i) => ringFeature(k, i)) }
 }
 
 function discFeatures() {
@@ -213,12 +206,8 @@ function style() {
       { id: 'disc-glow', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ff6a3d', 'line-width': 22, 'line-opacity': 0.10, 'line-blur': 16 } },
       { id: 'disc-rim', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ffb08a', 'line-width': 1.3, 'line-opacity': 0.75 } },
       // Três anéis do atlas da capa, com sombra escura por baixo para não sumirem no relevo claro.
-      // Anéis (2026-12-29, Tupa 17:35): traço grosso, cada anel com a sua cor, o interno em
-      // vermelho e o externo em branco, e o médio entre os dois. A sombra escura por baixo é o
-      // que os mantém legíveis sobre a serra clara.
-      { id: 'rings-casing', type: 'line' as const, source: 'rings', paint: { 'line-color': '#100b08', 'line-width': ['+', ['get', 'width'], 3.0] as any, 'line-opacity': 0.42, 'line-blur': 2.0 } },
-      { id: 'rings-glow', type: 'line' as const, source: 'rings', filter: ['==', ['get', 'ring'], 0], paint: { 'line-color': '#ff2f24', 'line-width': 18, 'line-opacity': 0.16, 'line-blur': 14 } },
-      { id: 'rings', type: 'line' as const, source: 'rings', paint: { 'line-color': ['get', 'color'] as any, 'line-width': ['get', 'width'] as any, 'line-opacity': 0.96 } },
+      { id: 'rings-casing', type: 'line' as const, source: 'rings', paint: { 'line-color': '#2a1408', 'line-width': 3.2, 'line-opacity': 0.30, 'line-blur': 1.6 } },
+      { id: 'rings', type: 'line' as const, source: 'rings', paint: { 'line-color': '#ff5b00', 'line-width': ['case', ['==', ['get', 'ring'], 1], 1.7, 1.4] as any, 'line-opacity': 0.78 } },
       { id: 'roads', type: 'line' as const, source: 'ofm', 'source-layer': 'transportation', minzoom: 11.5, filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary']]], paint: { 'line-color': '#e6ddcd', 'line-width': ['interpolate', ['linear'], ['zoom'], 11.5, 0.4, 15, 1.6] as any, 'line-opacity': 0.55 } },
       { id: 'roads-minor', type: 'line' as const, source: 'ofm', 'source-layer': 'transportation', minzoom: 13.5, filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'residential']]], paint: { 'line-color': '#cfc6b4', 'line-width': ['interpolate', ['linear'], ['zoom'], 13.5, 0.4, 16, 1.2] as any, 'line-opacity': 0.7 } },
       // Predios: camada viva do OpenFreeMap, usada so na caldeira (longe). No modo cidade quem desenha
@@ -276,7 +265,7 @@ function fly(cam: { center: [number, number]; zoom: number; pitch: number; beari
 function toggleRings() {
   ringsOn.value = !ringsOn.value
   const v = ringsOn.value ? 'visible' : 'none'
-  for (const id of ['rings', 'rings-casing', 'rings-glow']) map?.setLayoutProperty(id, 'visibility', v)
+  for (const id of ['rings', 'rings-casing']) map?.setLayoutProperty(id, 'visibility', v)
 }
 
 function goCaldera() {
