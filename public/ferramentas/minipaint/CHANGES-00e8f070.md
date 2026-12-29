@@ -2,6 +2,19 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-ef2294fa
+
+- O indicador do arrastar em campo numérico passou para dentro do campo, sem ser cortado pela barra, e as
+  setinhas nativas do campo ficam escondidas.
+
+## v-30952647
+
+- Todos os selects do editor passam a usar o mesmo componente de seleção do site: chip com seta, menu com
+  animação, pílula que desliza, marcação laranja, teclado completo. O menu abre fora da barra para não ser
+  recortado.
+- Campos numéricos com arrastar para mudar o valor: 14 campos, Shift multiplica por 10, Alt reduz a 0,1,
+  Esc cancela.
+
 ## v-939030c1
 
 - Cabeçalho no estilo macOS: marca à esquerda, menus na sequência e breadcrumb com as ações à direita.
