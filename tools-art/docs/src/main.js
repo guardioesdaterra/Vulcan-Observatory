@@ -2,6 +2,7 @@ import './app.css';
 import '../../tema/vulcanic.css';
 import '../../tema/site-header.css';
 import { montarTema } from '../../tema/tema.js';
+if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');
 // carregados só quando a aba abre: o editor de DOCX pesa dezenas de MB
 let livroMod = null, wordMod = null;
 const carregarLivro = async () => (livroMod ||= await import('./livro.js'));
