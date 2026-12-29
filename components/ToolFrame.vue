@@ -30,7 +30,10 @@ onMounted(() => {
   window.addEventListener('resize', medir)
 })
 
+onMounted(() => document.documentElement.classList.add('tool-page'))
+
 onBeforeUnmount(() => {
+  document.documentElement.classList.remove('tool-page')
   ro?.disconnect()
   window.removeEventListener('resize', medir)
 })
@@ -44,4 +47,11 @@ onBeforeUnmount(() => {
   z-index: 1;
 }
 .tf iframe { display: block; width: 100%; height: 100%; border: 0; }
+</style>
+
+<style>
+/* Páginas de ferramenta: cabeçalho e rodapé no mesmo preto do quadro da ferramenta. */
+html.tool-page .vh-bar { background:#000 !important; border-color:rgba(255,255,255,.10) !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; box-shadow:0 1px 0 rgba(255,255,255,.06) !important }
+html.tool-page footer.foot { background:#000 !important; border-color:rgba(255,255,255,.10) !important }
+html.tool-page body, html.tool-page { background:#000 }
 </style>

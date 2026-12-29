@@ -43,3 +43,6 @@ h1 { margin: 0; font-size: clamp(20px, 5vw, 26px); line-height: 1.1; }
   body.imprimindo .pagedjs_pages { display: block; padding: 0; gap: 0; }
   body.imprimindo .pagedjs_page { box-shadow: none; break-after: page; }
 }
+
+/* embutido: o topo do site ja traz PT/EN e o tema */
+html.embed .lang, html.embed .lang-fab, html.embed .vk-btn, html.embed #lang { display: none; }
