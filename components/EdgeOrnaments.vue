@@ -81,8 +81,13 @@ const serraS = u('serra')
 .orn-peg.casc { top:auto; bottom:0; width:var(--casc,110px); height:var(--casc,110px) }
 .orn-peg.grove { top:auto; bottom:2px; width:40px; height:40px }
 .orn-peg.casc.a { left:calc(var(--casc,110px) * var(--casc-bleed,39%) / -100%); right:auto }
+/* O sprite da cachoeira e um quadrado: sem mascara a arte termina em linha reta no
+   meio da agua e no alto do rochedo. A mascara dissolve a borda de dentro e o topo,
+   entao a agua sai do canto de baixo curvando para dentro, sem corte reto. */
+.orn-peg.casc.a { -webkit-mask-image:radial-gradient(ellipse 82% 96% at 39% 100%, #000 34%, rgba(0,0,0,.9) 58%, transparent 94%); mask-image:radial-gradient(ellipse 82% 96% at 39% 100%, #000 34%, rgba(0,0,0,.9) 58%, transparent 94%) }
 .orn-peg.grove.a { right:6px }
 .orn-peg.casc.b { right:calc(var(--casc,110px) * var(--casc-bleed,39%) / -100%); left:auto }
+.orn-peg.casc.b { -webkit-mask-image:radial-gradient(ellipse 82% 96% at 61% 100%, #000 34%, rgba(0,0,0,.9) 58%, transparent 94%); mask-image:radial-gradient(ellipse 82% 96% at 61% 100%, #000 34%, rgba(0,0,0,.9) 58%, transparent 94%) }
 .orn-peg.grove.b { left:6px }
 .orn-peg.casc { animation:cascFlow .8s steps(1) infinite }
 /* as cachoeiras abrem o guia: clicáveis, crescem no hover/foco e mostram o convite */
