@@ -258,6 +258,16 @@ html.light .vh .vh-lang { background:rgba(13,13,13,.07) !important }
 html.light .vh .vh-more { border-color:rgba(13,13,13,.28) !important }
 html.light :is(.tupa-contour,.hn-spotlight,.hs,.hs-card,.frail,.ctv-case,.hn-archive-card,.sec.dark,.vbg) { filter:invert(1) hue-rotate(180deg) }
 html.light :is(.tupa-contour,.hn-spotlight,.hs,.hs-card,.frail,.ctv-case,.hn-archive-card,.sec.dark,.vbg) :is(img,video,canvas,picture,iframe) { filter:invert(1) hue-rotate(180deg) }
+
+/* Modo claro texturizado: o claro nao e branco chapado. Uma trama fina em diagonal, em multiply,
+   sobre toda a pagina, mais um halo quente no topo de cada secao. Nada muda no escuro. */
+html.light body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:2; opacity:.5; mix-blend-mode:multiply;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(150,96,60,.05) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.35) 0 1px, transparent 1px 5px);
+}
+html.light .sec { background-image: radial-gradient(120% 90% at 50% -10%, rgba(255,255,255,.55), transparent 55%) }
 /* Icones do cabecalho no claro: o circulo escuro vira tinta leve, senao o icone escuro some dentro dele */
 html.light .vh :is(.vh-ic,.vh-burger,.vh-search,.vh-theme,.vh-lang button) { background:rgba(13,13,13,.06) !important; color:#0d0d0d !important; border-color:rgba(13,13,13,.14) !important }
 html.light .vh :is(.vh-ic,.vh-burger,.vh-search,.vh-theme):hover { background:rgba(13,13,13,.12) !important; color:#0d0d0d !important }
