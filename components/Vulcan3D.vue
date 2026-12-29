@@ -141,7 +141,7 @@ function discFeatures() {
   for (let i = 0; i < FADE_STEPS; i++) {
     const r1 = DISC_KM * (fadeFrom + (fadeTo - fadeFrom) * ((i + 1) / FADE_STEPS))
     const r0 = DISC_KM * (fadeFrom + (fadeTo - fadeFrom) * (i / FADE_STEPS))
-    const a = Math.pow((i + 1) / FADE_STEPS, 1.0)
+    const a = Math.pow((i + 1) / FADE_STEPS, 0.65)
     feats.push({
       type: 'Feature' as const,
       properties: { k: 'fade', op: a },
@@ -238,7 +238,7 @@ function style() {
 // Camera inicial: mais alta e sem rotacao (bearing 0), senao a borda do disco entrava no
 // quadro como uma faixa inclinada e a caldeira saia do centro. 33 graus mostra o relevo
 // sem transformar o horizonte numa parede.
-const CALDERA_CAM = { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 10.2, pitch: 31, bearing: 0 }
+const CALDERA_CAM = { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 10.15, pitch: 26, bearing: 0 }
 const VIEWS = [
   { id: 'caldeira', pt: 'A caldeira', en: 'The caldera', cam: CALDERA_CAM },
   { id: 'borda', pt: 'Borda norte', en: 'North rim', cam: { center: [-46.585, -21.735] as [number, number], zoom: 12.1, pitch: 66, bearing: 186 } },
@@ -453,7 +453,7 @@ function pickView(v: { id: string; cam: { center: [number, number]; zoom: number
 <style scoped>
 .vc { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #0a0a0a }
 .vc-map { position: absolute; inset: 0 }
-.vc-head { position: absolute; top: 0; left: 0; padding: clamp(1rem, 2.6vw, 2rem) clamp(1.2rem, 3vw, 2.4rem) clamp(3rem, 8vw, 6rem); max-width: min(44ch, 56vw); pointer-events: none; z-index: 3; background: linear-gradient(180deg, rgba(6,9,12,.96) 0%, rgba(6,9,12,.92) 42%, rgba(6,9,12,.55) 78%, rgba(6,9,12,0) 100%) }
+.vc-head { position: absolute; top: 0; left: 0; padding: clamp(1rem, 2.6vw, 2rem) clamp(1.2rem, 3vw, 2.4rem) clamp(3rem, 8vw, 6rem); max-width: min(44ch, 56vw); pointer-events: none; z-index: 3; background: linear-gradient(180deg, rgba(6,9,12,.95) 0%, rgba(6,9,12,.86) 40%, rgba(6,9,12,.34) 74%, rgba(6,9,12,0) 100%) }
 .vc-kicker { font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; color: var(--acc, #ff5b00); margin: 0 0 .7rem }
 .vc-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: .98; margin: 0 0 .6rem; color: #f5efe8 }
 .vc-title i { color: var(--acc, #ff5b00); font-style: italic }
