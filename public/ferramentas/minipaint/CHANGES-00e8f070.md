@@ -2,6 +2,11 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-7e78f12
+
+- Menu "Mais" sem estourar a barra, com o popup visível.
+- Chip com seta, popup em folha de vidro e interruptores sem o X branco herdado.
+
 ## v-7f6b8b0
 
 - Interruptores sem borda herdada, botão de opção com ponto laranja e sem anel, campos numéricos com
