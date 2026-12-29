@@ -45,7 +45,7 @@
 import { DEMANDS12, DEMANDS_SRC } from '~/content/demands'
 const { t, locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
-useHead({ title: 'Terras raras · Observatório do Vulcão' })
+usePageTitle('Terras raras', 'Rare earths')
 </script>
 
 <style scoped>

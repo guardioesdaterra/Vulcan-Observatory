@@ -94,7 +94,7 @@ const PAGES = [
   { to: '/canais', label: 'Canais de denúncia' },
   { to: '/biblioteca', label: 'Biblioteca' },
 ]
-useHead({ title: 'Explorar · Vulcao Observatory' })
+usePageTitle('Explorar', 'Explore')
 </script>
 
 <style scoped>

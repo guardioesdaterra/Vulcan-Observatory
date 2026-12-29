@@ -76,7 +76,8 @@ watch(doc, () => { st.value = 'all' })
 const fmtDate = (d: string) => { const [y, m, dd] = d.split('-'); return dd ? (locale.value === 'en' ? `${y}-${m}-${dd}` : `${dd}/${m}/${y}`) : (locale.value === 'en' ? `${y}-${m}` : `${m}/${y}`) }
 const docUrl = (c: Row) => `${cur.value.url}#page=${c.page}`
 onMounted(async () => { try { remote.value = await $fetch(`${api}/api/leitor`); } catch { /* seed claims stay */ } })
-useHead(() => ({ title: `${L('Leitor de estudos', 'Study reader')} · Vulcao Observatory`, meta: [{ name: 'description', content: L('Trechos literais do EIA do Projeto Colossus e da Informação Técnica do Ibama, com página, quem diz e como conferir.', 'Exact passages from the Colossus Project EIA and the Ibama Technical Information, with page, who says it and how to check it.') }] }))
+usePageTitle(() => L('Leitor de estudos', 'Study reader'), () => L('Leitor de estudos', 'Study reader'))
+useHead(() => ({ meta: [{ name: 'description', content: L('Trechos literais do EIA do Projeto Colossus e da Informação Técnica do Ibama, com página, quem diz e como conferir.', 'Exact passages from the Colossus Project EIA and the Ibama Technical Information, with page, who says it and how to check it.') }] }))
 </script>
 
 <style scoped>

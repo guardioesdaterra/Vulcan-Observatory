@@ -158,7 +158,7 @@ onMounted(async () => {
   map.loaded() ? add() : map.on('load', add)
 })
 onBeforeUnmount(() => map?.remove())
-useHead({ title: 'Isso me afeta? · Vulcao Observatory' })
+usePageTitle('Isso me afeta?', 'Does this affect me?')
 </script>
 
 <style scoped>

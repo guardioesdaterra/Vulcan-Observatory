@@ -4,8 +4,8 @@
     <div class="jn-f" role="group" :aria-label="t('Filtrar edições')">
       <button v-for="f in FILTERS" :key="f.k" type="button" class="jn-b" :class="{ on: kind === f.k }" :aria-pressed="kind === f.k" @click="kind = f.k">{{ t(f.l) }}</button>
     </div>
-    <p v-if="state === 'loading'" class="mono jn-m" role="status">{{ t('Carregando…') }}</p>
-    <div v-else-if="state === 'error'" class="jn-m jn-state">
+    <p v-if="state === 'loading'" class="mono jn-m jn-slot" role="status">{{ t('Carregando…') }}</p>
+    <div v-else-if="state === 'error'" class="jn-m jn-state jn-slot">
       <p role="status">{{ L('Não foi possível carregar as edições regionais.', 'Could not load the regional editions.') }}</p>
       <button type="button" class="btn line" @click="loadRegional">{{ L('Tentar de novo', 'Try again') }}</button>
     </div>
@@ -35,8 +35,8 @@
     </ul>
     <h2 class="display jn-ct">{{ t('Edições por cidade') }}</h2>
     <p class="jn-m">{{ t('Toda semana (domingo) e todo dia 1º, cada cidade ganha uma edição própria, em PDF e em página web, aberta para ler sem login.') }}</p>
-    <p v-if="cstate === 'loading'" class="mono jn-m" role="status">{{ t('Carregando…') }}</p>
-    <div v-else-if="cstate === 'error'" class="jn-m jn-state">
+    <p v-if="cstate === 'loading'" class="mono jn-m jn-slot" role="status">{{ t('Carregando…') }}</p>
+    <div v-else-if="cstate === 'error'" class="jn-m jn-state jn-slot">
       <p role="status">{{ L('Não foi possível carregar as edições por cidade.', 'Could not load the city editions.') }}</p>
       <button type="button" class="btn line" @click="loadCityEditions">{{ L('Tentar de novo', 'Try again') }}</button>
     </div>
@@ -68,7 +68,7 @@ type Issue = { id: string; kind: 'weekly' | 'monthly'; number: number; label: st
 const { t, locale } = useLocale()
 const L = (pt: string, en: string) => locale.value === 'en' ? en : pt
 type LoadState = 'loading' | 'ok' | 'error'
-useHead({ title: 'Jornal do Vulcão · Vulcao Observatory' })
+usePageTitle('Jornal do Vulcão', 'Vulcao Journal')
 const base = useRuntimeConfig().app.baseURL
 const FILTERS = [{ k: 'all', l: 'Todas' }, { k: 'weekly', l: 'Semanais' }, { k: 'monthly', l: 'Mensais' }]
 const kind = ref('all')
@@ -135,6 +135,7 @@ const summary = (i: Issue) => { const d = i.diff!; const p = locale.value === 'e
 .jn-i h2 { font-size:1.9rem; line-height:1; margin:0 0 .4rem; font-weight:400 }
 .jn-d { margin:.2rem 0; color:var(--mut); font-size:.78rem } .jn-s { margin:.6rem 0; line-height:1.5; font-size:.95rem }
 .jn-a { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem } .jn-m { margin:1.6rem 0; color:var(--mut) }
+.jn-slot { min-height:min(70vh, 40rem) }
 .jn-state { display:grid; gap:.55rem; justify-items:start } .jn-state p { margin:0 }
 .jn-ct { font-size:clamp(2rem,6vw,3.2rem); margin:3rem 0 .4rem; font-weight:400 }
 .jn-cg { list-style:none; padding:0; margin:1.2rem 0 0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap:1.2rem }

@@ -47,7 +47,7 @@
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const base = useRuntimeConfig().app.baseURL
-useHead(() => ({ title: L('Ler PDF · Observatório do Vulcão', 'Read PDF · Vulcao Observatory') }))
+usePageTitle('Ler PDF', 'Read PDF')
 
 const cv = ref<HTMLCanvasElement | null>(null)
 const doc = shallowRef<any>(null)

@@ -78,7 +78,7 @@ import { CATS, FERRAMENTAS, TIPOS, type FerramentaCat } from '~/content/ferramen
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const base = useRuntimeConfig().app.baseURL
-useHead(() => ({ title: L('Ferramentas · Observatório do Vulcão', 'Tools · Vulcao Observatory') }))
+usePageTitle('Ferramentas', 'Tools')
 const q = ref('')
 const cat = ref<'' | FerramentaCat>('')
 const porCat = (id: FerramentaCat) => FERRAMENTAS.filter((f) => f.cat === id).length

@@ -181,6 +181,7 @@ const cams: Cam[] = [
 ]
 
 const { t } = useLocale()
+usePageTitle('Câmeras', 'Cameras')
 const openId = ref('')
 const hlsError = reactive<Record<string, boolean>>({})
 const videos: Record<string, HTMLVideoElement | null> = {}

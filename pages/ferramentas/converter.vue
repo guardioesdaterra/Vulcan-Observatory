@@ -4,5 +4,6 @@
 
 <script setup lang="ts">
 definePageMeta({ dedicatedContribution: true })
-useHead({ title: 'Converter e cortar · Observatório do Vulcão', meta: [{ name: 'description', content: 'Converter e cortar vídeo e áudio no navegador' }] })
+usePageTitle('Converter e cortar', 'Convert and trim')
+useHead({ meta: [{ name: 'description', content: 'Converter e cortar vídeo e áudio no navegador' }] })
 </script>

@@ -4,5 +4,6 @@
 
 <script setup lang="ts">
 definePageMeta({ dedicatedContribution: true })
-useHead({ title: 'Editor de áudio · Observatório do Vulcão', meta: [{ name: 'description', content: 'Editar áudio com forma de onda no navegador' }] })
+usePageTitle('Editor de áudio', 'Audio editor')
+useHead({ meta: [{ name: 'description', content: 'Editar áudio com forma de onda no navegador' }] })
 </script>

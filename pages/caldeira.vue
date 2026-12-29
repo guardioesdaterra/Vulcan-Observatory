@@ -35,7 +35,7 @@ import { CALDERA_STEPS } from '~/content/home'
 const { t, locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const img = useImg()
-useHead({ title: 'A caldeira · Observatório do Vulcão' })
+usePageTitle('A caldeira', 'The caldera')
 </script>
 
 <style scoped>

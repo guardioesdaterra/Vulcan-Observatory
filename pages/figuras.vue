@@ -34,7 +34,7 @@ const LABEL: Record<string, string> = {
   'fig-processos-map': 'Processos minerários sobre o maciço',
   'fig-dem-3d': 'Relevo SRTM em 3D',
 }
-useHead({ title: 'Figuras · Observatório do Vulcão' })
+usePageTitle('Figuras', 'Figures')
 </script>
 
 <style scoped>
