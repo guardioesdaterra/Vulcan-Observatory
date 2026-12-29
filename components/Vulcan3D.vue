@@ -10,8 +10,8 @@
              'Real relief (SRTM) on a disc 100 km in radius. Drag to orbit, scroll to descend, tap a city to enter it.') }}
       </p>
       <p class="vc-note mono">
-        {{ L('O anel tracejado de 33 km é a referência de diâmetro publicada (Grohmann et al., 2007), não a borda mapeada.',
-             'The 33 km dashed ring is the published diameter reference (Grohmann et al., 2007), not a mapped rim.') }}
+        {{ L('Os três anéis são os mesmos do atlas da capa: interno, médio e externo, com as quatro, três e seis cidades de cada um. Não são a borda mapeada.',
+             'The three rings are the same as the cover atlas: inner, middle and outer, with their four, three and six cities. They are not a mapped rim.') }}
       </p>
     </header>
 
@@ -55,7 +55,8 @@
 // Nada de malha baixada: a pagina le os tiles ao vivo, entao qualquer cidade abre na hora.
 import type { Map as MlMap, MapMouseEvent } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import { RING_CITIES, RING_CENTER, RING_KM } from '~/content/city-ring'
+import { RING_CITIES, RING_CENTER } from '~/content/city-ring'
+import { contourRingPoints } from '~/utils/homeContour'
 
 const { t, locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
@@ -75,7 +76,7 @@ type City = (typeof RING_CITIES)[number]
 
 const active = ref<string>('')            // slug da cidade aberta (vazio = caldeira)
 const alt = ref<number | null>(null)      // cota sob o cursor
-const exaggeration = ref(1.35)
+const exaggeration = ref(1.1)
 const sun = ref(16.5)
 const pois = ref<Poi[]>([])
 const poiCount = ref(0)
@@ -100,6 +101,28 @@ function ring(lat: number, lon: number, km: number) {
 // escurecem em aneis concentricos ate o preto. Cada anel e um anel poligonal proprio, entao
 // as opacidades nao se somam; 16 passos dao o degradê sem custo de raster.
 const FADE_STEPS = 16
+// Os três anéis do atlas da capa (HomeContour), na mesma geometria: mesmos pontos,
+// mesmas harmônicas, mesma proporção. Escala escolhida para o anel externo passar
+// logo depois da cidade mais distante (~31 km), então os treze pontos caem dentro.
+const RING_K = [7, 14, 20] as const
+const RING_KM_OUTER = 31
+const RING_LABELS = ['Anel interno', 'Anel médio', 'Anel externo']
+function ringFeature(k: number, index: number) {
+  const kmPerUnit = RING_KM_OUTER / ((20 / 22) * 480)
+  const kx = 1 / (111.32 * Math.cos((RING_CENTER.lat * Math.PI) / 180))
+  const ky = 1 / 110.57
+  const coords = contourRingPoints(k).map(([x, y]) => {
+    const dx = (x - 500) * kmPerUnit
+    const dy = -(y - 500) * kmPerUnit
+    return [RING_CENTER.lon + dx * kx, RING_CENTER.lat + dy * ky]
+  })
+  coords.push(coords[0] as number[])
+  return { type: 'Feature' as const, properties: { ring: index, name: RING_LABELS[index] }, geometry: { type: 'Polygon' as const, coordinates: [coords] } }
+}
+function ringFeatures() {
+  return { type: 'FeatureCollection' as const, features: RING_K.map((k, i) => ringFeature(k, i)) }
+}
+
 function discFeatures() {
   const inner = ring(RING_CENTER.lat, RING_CENTER.lon, DISC_KM)
   const outer = ring(RING_CENTER.lat, RING_CENTER.lon, 2000)
@@ -143,7 +166,7 @@ function style() {
       // Sem ele a borda quadrada do mosaico fino aparecia como uma placa sobre o relevo.
       s2w: { type: 'raster' as const, tiles: [base + 'data/vulcan/s2w/{z}/{x}/{y}.jpg'], tileSize: 256, minzoom: 9, maxzoom: 12 },
       dem: { type: 'raster-dem' as const, tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium' as const, tileSize: 256, maxzoom: 15, attribution: 'SRTM · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a>' },
-      caldera: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [{ type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: [ring(RING_CENTER.lat, RING_CENTER.lon, RING_KM)] } }] } },
+      rings: { type: 'geojson' as const, data: ringFeatures() },
       disc: { type: 'geojson' as const, data: discFeatures() },
       cities: { type: 'geojson' as const, data: citiesGeo },
       poi: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
@@ -167,9 +190,9 @@ function style() {
       { id: 'outside', type: 'fill' as const, source: 'disc', filter: ['==', ['get', 'k'], 'mask'], paint: { 'fill-color': '#05070a', 'fill-opacity': 1 } },
       { id: 'disc-glow', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ff6a3d', 'line-width': 22, 'line-opacity': 0.10, 'line-blur': 16 } },
       { id: 'disc-rim', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ffb08a', 'line-width': 1.3, 'line-opacity': 0.75 } },
-      // Anel: sombra escura por baixo, senao some no relevo claro.
-      { id: 'caldera-casing', type: 'line' as const, source: 'caldera', paint: { 'line-color': '#241206', 'line-width': 4.6, 'line-opacity': 0.5, 'line-blur': 1.6 } },
-      { id: 'caldera', type: 'line' as const, source: 'caldera', paint: { 'line-color': '#ff5a26', 'line-width': 2.6, 'line-dasharray': [3.2, 2.2], 'line-opacity': 0.98 } },
+      // Três anéis do atlas da capa, com sombra escura por baixo para não sumirem no relevo claro.
+      { id: 'rings-casing', type: 'line' as const, source: 'rings', paint: { 'line-color': '#241206', 'line-width': 5.2, 'line-opacity': 0.42, 'line-blur': 1.8 } },
+      { id: 'rings', type: 'line' as const, source: 'rings', paint: { 'line-color': '#ff5b00', 'line-width': ['case', ['==', ['get', 'ring'], 1], 2.8, 2.2] as any, 'line-opacity': 0.95 } },
       { id: 'roads', type: 'line' as const, source: 'ofm', 'source-layer': 'transportation', minzoom: 11.5, filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary']]], paint: { 'line-color': '#e6ddcd', 'line-width': ['interpolate', ['linear'], ['zoom'], 11.5, 0.4, 15, 1.6] as any, 'line-opacity': 0.55 } },
       { id: 'roads-minor', type: 'line' as const, source: 'ofm', 'source-layer': 'transportation', minzoom: 13.5, filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'residential']]], paint: { 'line-color': '#cfc6b4', 'line-width': ['interpolate', ['linear'], ['zoom'], 13.5, 0.4, 16, 1.2] as any, 'line-opacity': 0.7 } },
       // Predios: camada viva do OpenFreeMap, usada so na caldeira (longe). No modo cidade quem desenha
@@ -205,12 +228,12 @@ function style() {
   }
 }
 
-const CALDERA_CAM = { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 10.05, pitch: 58, bearing: -24 }
+const CALDERA_CAM = { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 10.4, pitch: 46, bearing: -24 }
 const VIEWS = [
   { id: 'caldeira', pt: 'A caldeira', en: 'The caldera', cam: CALDERA_CAM },
-  { id: 'borda', pt: 'Borda norte', en: 'North rim', cam: { center: [-46.585, -21.735] as [number, number], zoom: 12.1, pitch: 76, bearing: 186 } },
+  { id: 'borda', pt: 'Borda norte', en: 'North rim', cam: { center: [-46.585, -21.735] as [number, number], zoom: 12.1, pitch: 66, bearing: 186 } },
   { id: 'cratera', pt: 'Dentro da cratera', en: 'Inside the crater', cam: { center: [-46.575, -21.858] as [number, number], zoom: 13.2, pitch: 82, bearing: 34 } },
-  { id: 'treze', pt: 'As treze', en: 'All thirteen', cam: { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 9.2, pitch: 44, bearing: 0 } },
+  { id: 'treze', pt: 'As treze', en: 'All thirteen', cam: { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 9.6, pitch: 40, bearing: 0 } },
 ]
 const activeView = ref('caldeira')
 
