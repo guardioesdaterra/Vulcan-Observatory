@@ -4,15 +4,12 @@
     <div class="pp-body">
       <div class="filters" role="search">
         <input v-model="raw" type="search" :placeholder="t('Buscar por nome ou área')" :aria-label="t('Buscar por nome ou área')" />
-        <select v-model="city" :aria-label="t('Todas as cidades')"><option value="">{{ t('Todas as cidades') }}</option><option v-for="c in cities" :key="c" :value="c">{{ cityLabel(c) }}</option></select>
+        <GlideSelect v-model="city" :aria-label="t('Todas as cidades')" :options="cityOptions" :menu-width="220" />
         <button v-if="raw || city || role" type="button" class="btn-clear mono" @click="raw = ''; city = ''; role = ''">{{ t('Limpar filtros') }}</button>
       </div>
       <label v-if="roles.length" class="pp-area-mobile">
         <span>{{ t('Filtrar por área') }}</span>
-        <select v-model="role">
-          <option value="">{{ t('Todas as áreas') }}</option>
-          <option v-for="[key, label] in roles" :key="key" :value="key">{{ t(label) }}</option>
-        </select>
+        <GlideSelect v-model="role" :aria-label="t('Filtrar por área')" :options="roleOptions" :menu-width="220" />
       </label>
       <div v-if="roles.length" class="pp-roles" role="group" :aria-label="t('Filtrar por área')">
         <button type="button" class="chip" :class="{ on: !role }" :aria-pressed="!role" @click="role = ''">{{ t('Todas as áreas') }}</button>
@@ -53,6 +50,8 @@ const initial = (p: P) => (p.display_name || '?').trim().charAt(0).toUpperCase()
 const bio = (p: P) => { const b = (locale.value === 'en' ? p.bio_en || p.bio_pt : p.bio_pt) || ''; return b.length > 150 ? b.slice(0, 147).replace(/\s+\S*$/, '') + '…' : b }
 const cities = computed(() => [...new Set(all.value.map((p) => p.city).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b, 'pt')))
 const roles = computed(() => distinctRoles(all.value))
+const cityOptions = computed(() => [{ value: '', label: t('Todas as cidades') }, ...cities.value.map((c) => ({ value: c, label: cityLabel(c) }))])
+const roleOptions = computed(() => [{ value: '', label: t('Todas as áreas') }, ...roles.value.map(([key, label]) => ({ value: key, label: t(label) }))])
 const shown = computed(() => {
   const q = directoryKey(raw.value)
   return all.value.filter((p) => (!city.value || p.city === city.value) && (!role.value || p.roles.some((r) => roleKey(r) === role.value)) && (!q || directoryKey(`${p.display_name} ${p.roles.join(' ')} ${p.city || ''}`).includes(q)))
