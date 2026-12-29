@@ -379,6 +379,28 @@ size();raf=requestAnimationFrame(frame);
   const tuckHint = () => { if (hint && hint.style.display !== 'none') hint.style.opacity = (semDica() || scrollY > innerHeight * 0.5) ? '0' : '' }
   addEventListener('scroll', tuckHint, { passive: true }); tuckHint()
   offs.push(() => removeEventListener('scroll', tuckHint))
+  // Recolhe a paisagem quando a pagina desce e devolve quando sobe. O dock nunca
+  // some: encostar o ponteiro, tocar ou arrastar traz de volta na hora.
+  let ultimoY = scrollY
+  const tuckDock = () => {
+    const y = scrollY, dy = y - ultimoY
+    if (Math.abs(dy) < 8) return
+    ultimoY = y
+    if (drag) { dock.classList.remove('tucked'); return }
+    dock.classList.toggle('tucked', dy > 0 && y > innerHeight * 0.4)
+  }
+  addEventListener('scroll', tuckDock, { passive: true })
+  offs.push(() => removeEventListener('scroll', tuckDock))
+  const destuck = () => dock.classList.remove('tucked')
+  // Encostar na faixa do rodape tambem traz a paisagem de volta (o dock tem
+  // pointer-events:none, entao o gatilho confiavel e a posicao do ponteiro).
+  const faixa = (ev) => { if (ev.clientY > innerHeight - 150) destuck() }
+  addEventListener('pointermove', faixa, { passive: true })
+  offs.push(() => removeEventListener('pointermove', faixa))
+  dock.addEventListener('pointerenter', destuck)
+  dock.addEventListener('pointerdown', destuck)
+  dock.addEventListener('focusin', destuck)
+  offs.push(() => { dock.removeEventListener('pointerenter', destuck); dock.removeEventListener('pointerdown', destuck); dock.removeEventListener('focusin', destuck) })
   cur = curOf(); mark()
   watch(() => route.path, () => { cur = curOf(); mark(); dirty = true })
   watch(locale, () => { D = mkD(); build(); mark(); drawHint() })
@@ -416,11 +438,15 @@ onBeforeUnmount(() => {
 
 <style>
 .vdock-veil{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:89}
-.vdock{position:fixed;left:50%;bottom:env(safe-area-inset-bottom,0px);transform:translateX(-50%) scale(.68);transform-origin:50% 100%;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;z-index:90}
+.vdock{position:fixed;left:50%;bottom:env(safe-area-inset-bottom,0px);transition:transform .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease;transform:translateX(-50%) scale(.68);transform-origin:50% 100%;pointer-events:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;z-index:90}
 .vdock-cv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .vdock-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .vdock .hit{fill:transparent;pointer-events:all;cursor:grab}
 .vdock.on .hit{cursor:grabbing}
+/* Ao descer a pagina a paisagem recolhe ate sobrar a copa: o dock continua ali e
+   volta ao subir, ao encostar o ponteiro ou ao tocar. Evita cobrir texto no meio da rolagem. */
+.vdock.tucked{transform:translateX(-50%) scale(.68) translateY(56%);opacity:.92}
+@media (prefers-reduced-motion:reduce){.vdock{transition:none}}
 .vdock.nogl .c{fill:#14521f;stroke-opacity:.5}
 .vdock-hint{position:fixed;left:50%;bottom:env(safe-area-inset-bottom,0px);transform:translateX(-50%);z-index:91;pointer-events:none;overflow:visible;transition:visibility .15s, opacity .25s ease}
 .vdock-hint text{font:900 17px ui-monospace,Menlo,monospace;letter-spacing:.22em;fill:#ffd500;stroke:#000;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
