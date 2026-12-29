@@ -1,10 +1,8 @@
 <template>
   <main class="ft">
     <header class="ft-hero">
-      <p class="mono ft-kick">{{ L('Acervo aberto', 'Open stack') }}</p>
       <img class="ft-hero-mark" src="/marcas/titulos/hub-ferramentas.svg" :alt="L('Ferramentas', 'Tools')" width="218" height="48" />
-      <p class="ft-lede">{{ L('Os programas de código aberto que o Observatório usa e mantém em fork. O que roda aqui abre, usa, fecha: o arquivo não sai do seu aparelho.', 'The open-source programs the Observatory uses and keeps as forks. What runs here opens, works, closes: your file never leaves your device.') }}</p>
-      <div class="divider-pixel" aria-hidden="true" />
+      <p class="ft-lede">{{ L('Conversor, editor, áudio, docs, quadro e pintura. Tudo no navegador, sem instalar.', 'Converter, editor, audio, docs, whiteboard and paint. All in the browser, nothing to install.') }}</p>
     </header>
 
 
@@ -15,9 +13,12 @@
       </div>
       <div class="ft-grid ft-grid-here">
         <NuxtLink v-for="t in hubLista" :id="'t-' + t.slug" :key="t.slug" :to="t.to" class="ft-tool" :style="{ '--tc': 'var(--tool-' + t.slug + ', var(--acc))' }">
-          <img class="ft-tool-mark" :src="'/marcas/titulos/' + t.slug + '.svg'" :alt="t.nome" loading="lazy" />
+          <div class="ft-tool-top">
+            <img class="ft-tool-mark" :src="'/marcas/marcas/' + t.slug + '.svg'" alt="" aria-hidden="true" loading="lazy" />
+            <span class="ft-tool-cat">{{ L(t.catPt, t.catEn) }}</span>
+          </div>
+          <img class="ft-tool-name" :src="'/marcas/nomes/' + t.slug + '.svg'" :alt="t.nome" loading="lazy" />
           <p class="ft-tool-d">{{ L(t.pt, t.en) }}</p>
-          <span class="ft-tool-go">{{ L('Abrir', 'Open') }} →</span>
         </NuxtLink>
       </div>
     </section>
@@ -56,6 +57,8 @@
       </div>
       <p v-if="!lista.length" class="ft-none">{{ L('Nenhuma ferramenta com esse filtro.', 'No tools with this filter.') }}</p>
     </section>
+
+    <p class="ft-nota mono">{{ L('Cada ferramenta tem sua cor. O preto é o mesmo em tudo; o resto segue o tema.', 'Each tool has its colour. The black is the same everywhere; the rest follows the theme.') }}</p>
 
     <p class="ft-more">
       <NuxtLink to="/ferramentas/editor" class="btn line">{{ L('Vulcão Editor · vídeo, conversão e áudio', 'Vulcão Editor · video, conversion and audio') }}</NuxtLink>
@@ -100,8 +103,9 @@ const HUB_CATS = [
   { id: 'docs', pt: 'Docs', en: 'Docs' },
   { id: 'imagem', pt: 'Imagem', en: 'Image' },
 ]
+const CAT_PT: Record<string, [string, string]> = { video: ['Vídeo', 'Video'], audio: ['Áudio', 'Audio'], docs: ['Docs', 'Docs'], imagem: ['Imagem', 'Image'] }
 const hubCat = ref('tudo')
-const hubLista = computed(() => (hubCat.value === 'tudo' ? HUB : HUB.filter((t) => t.cat === hubCat.value)))
+const hubLista = computed(() => (hubCat.value === 'tudo' ? HUB : HUB.filter((t) => t.cat === hubCat.value)).map((t) => ({ ...t, catPt: CAT_PT[t.cat]?.[0] ?? t.cat, catEn: CAT_PT[t.cat]?.[1] ?? t.cat })))
 </script>
 
 <style scoped>
@@ -113,9 +117,12 @@ const hubLista = computed(() => (hubCat.value === 'tudo' ? HUB : HUB.filter((t) 
 .ft-hero .divider-pixel { margin: 1.4rem 0 0 }
 .ft-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(1.2rem, 3vw, 2rem) }
 .ft-filtros .chip i { margin-left: 6px; opacity: .7 }
-.ft-tool { display: flex; flex-direction: column; gap: .7rem; padding: 18px 20px 16px; background: #1f1b19; border: 1px solid #3a3330; border-left: 3px solid var(--tc, var(--acc)); color: var(--ink); text-decoration: none; transition: border-color .2s, transform .2s }
+.ft-tool { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px 16px; background: #1f1b19; border: 1px solid #3a3330; border-left: 3px solid var(--tc, var(--acc)); border-radius: 0; color: var(--ink); text-decoration: none; transition: border-color .2s, background .2s }
+.ft-tool-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px }
+.ft-tool-cat { font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--tc, var(--acc)) }
+.ft-tool-name { display: block; height: 21px; width: auto; image-rendering: pixelated }
 .ft-tool:hover, .ft-tool:focus-visible { border-color: color-mix(in srgb, var(--tc, var(--acc)) 55%, transparent); border-left-color: var(--tc, var(--acc)); transform: translateY(-2px) }
-.ft-tool-mark { display: block; height: clamp(26px, 3.4vw, 34px); width: auto; image-rendering: pixelated }
+.ft-tool-mark { display: block; height: 34px; width: auto; image-rendering: pixelated }
 .ft-tool-d { margin: 0; color: #a8a09a; font-size: .92rem; line-height: 1.4; flex: 1 }
 .ft-tool-go { font: 600 .74rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--tc, var(--acc)) }
 .ft :deep(.page-head) { padding-top: clamp(4.5rem, 9vw, 7rem) }
@@ -139,6 +146,7 @@ const hubLista = computed(() => (hubCat.value === 'tudo' ? HUB : HUB.filter((t) 
 .ft-search input { background: transparent; border: 0; border-bottom: 1px solid var(--ink); color: var(--ink); padding: 10px 0; font: 400 1.0625rem var(--sans); outline: 0; min-width: 13rem }
 .ft-count { color: var(--mut); margin: 0 0 1.4rem }
 .ft-none { color: var(--mut); margin-top: 1rem }
+.ft-nota { margin: clamp(2rem,4vw,3rem) 0 1.2rem; color: var(--mut); font-size: .76rem; letter-spacing: .04em }
 .ft-more { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: clamp(2.5rem, 6vw, 4rem) }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
 @media (max-width: 800px) {
