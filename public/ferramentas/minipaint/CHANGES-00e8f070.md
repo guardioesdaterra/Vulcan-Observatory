@@ -2,6 +2,12 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-a88ddbe
+
+- Modo claro do editor texturizado: superfícies em creme com grão, tons diferentes por superfície, filtro
+  claro mantendo o laranja da marca.
+- Diálogos claros com superfície creme e sem a linha branca nos interruptores e botões de opção.
+
 ## v-c178cd58
 
 - Barra de opções conferida ferramenta a ferramenta, interruptores do tema nos diálogos e remoção da
