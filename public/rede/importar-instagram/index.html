@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importar do Instagram · Rede do Vulcão</title>
+<meta name="description" content="Passo a passo para baixar suas informações do Instagram e trazer seus posts para a Rede do Vulcão.">
+<style>
+  :root{
+    --bg:#0e0c0b; --card:#171310; --line:rgba(255,255,255,.10); --ink:#f5efe6;
+    --muted:#b9a99a; --red:#ff1a1a; --lava:#ff5a1f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--lava)}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+  header.top{display:flex;align-items:center;gap:10px;padding:6px 0 22px;
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  header.top .dot{width:10px;height:10px;border-radius:50%;background:var(--lava)}
+  .lang{margin-left:auto;display:flex;gap:6px}
+  .lang button{background:transparent;border:1px solid var(--line);color:var(--muted);
+    border-radius:999px;padding:5px 12px;font:600 12px/1 inherit;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#111;border-color:var(--ink)}
+  h1{font-size:clamp(28px,6vw,40px);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em}
+  .lede{color:var(--muted);margin:0 0 22px;font-size:18px}
+  .note{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px 18px;margin:0 0 26px}
+  .note strong{color:var(--ink)}
+  .note p{margin:.4em 0 0;color:var(--muted);font-size:15.5px}
+  .paths{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:0 0 30px}
+  @media(max-width:600px){.paths{grid-template-columns:1fr}}
+  .path{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
+  .path h3{margin:0 0 4px;font-size:15px;letter-spacing:.02em}
+  .path p{margin:0;color:var(--muted);font-size:14.5px}
+  .path.now{border-color:rgba(255,90,31,.55);box-shadow:0 0 0 1px rgba(255,90,31,.25) inset}
+  ol.steps{list-style:none;margin:0;padding:0}
+  ol.steps>li{padding:0 0 34px 0;margin:0}
+  .head{display:flex;align-items:baseline;gap:12px;margin:0 0 8px}
+  .num{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--red);
+    color:#fff;font:800 16px/34px inherit;text-align:center;box-shadow:0 6px 18px rgba(255,26,26,.28)}
+  .head h2{font-size:20px;margin:0;letter-spacing:-.01em}
+  .step p{margin:0 0 14px;color:#ded3c7}
+  figure{margin:0;display:flex;flex-direction:column;align-items:center}
+  figure img{width:100%;max-width:340px;height:auto;border-radius:18px;
+    border:1px solid var(--line);background:#000;display:block}
+  figure.band img{border-radius:14px}
+  figcaption{color:#8d7f74;font-size:13px;text-align:center;margin-top:8px}
+  .kbd{background:#241d19;border:1px solid var(--line);border-radius:7px;padding:1px 7px;
+    font-size:.92em;color:#fff}
+  .end{border-top:1px solid var(--line);margin-top:10px;padding-top:22px;color:var(--muted);font-size:15px}
+  .end a{color:var(--lava)}
+  .get{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px 20px 16px;margin:0 0 30px}
+  .get h2{font-size:19px;margin:0 0 6px;letter-spacing:-.01em}
+  .get>p{margin:0 0 14px;color:var(--muted);font-size:15px}
+  .dl{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+  .dl a{display:inline-flex;align-items:center;gap:8px;background:var(--lava);color:#160c07;
+    border-radius:12px;padding:11px 16px;font:700 15px/1 inherit;text-decoration:none}
+  .dl a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .get details{border-top:1px solid var(--line);padding:12px 0 0;margin:0 0 6px}
+  .get summary{cursor:pointer;font-weight:600;font-size:15px}
+  .get details p,.get details li{color:var(--muted);font-size:14.5px;margin:.5em 0}
+  .get details ol{margin:.4em 0;padding-left:1.2em}
+  .get .fine{color:#8d7f74;font-size:13px;margin:10px 0 0}
+  [data-lang="pt"] .en{display:none}
+  [data-lang="en"] .pt{display:none}
+  @media print{
+    body{background:#fff;color:#111}
+    .lang,.paths,.get{display:none}
+    .num{background:#e00;color:#fff}
+    figure img{max-width:240px;border-color:#ccc}
+    .note,.path{background:#f7f5f2;border-color:#ddd}
+    .lede,.step p,figcaption,.end{color:#333}
+    ol.steps>li{page-break-inside:avoid}
+    .wrap{max-width:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="dot"></span><span>Observatório do Vulcão</span>
+    <span class="lang">
+      <button id="bpt" aria-pressed="true" onclick="setLang('pt')">PT</button>
+      <button id="ben" aria-pressed="false" onclick="setLang('en')">EN</button>
+    </span>
+  </header>
+
+  <h1 class="pt">Trazer seu Instagram para a Rede</h1>
+  <h1 class="en">Bring your Instagram to the Rede</h1>
+
+  <p class="lede pt">O Instagram entrega uma cópia de tudo que você postou num arquivo .zip. Aqui você baixa esse arquivo e escolhe o que entra no seu perfil da Rede do Vulcão.</p>
+  <p class="lede en">Instagram gives you a copy of everything you posted as a .zip file. Here you download it and choose what goes into your Rede do Vulcão profile.</p>
+
+  <div class="note">
+    <strong class="pt">Quem prepara o arquivo é o próprio Instagram, não o Observatório.</strong>
+    <strong class="en">The file is prepared by Instagram itself, not by the Observatório.</strong>
+    <p class="pt">Sua senha e qualquer código ficam com o Instagram. Nós nunca pedimos senha. A Meta prepara o arquivo, e isso pode levar de minutos a um dia.</p>
+    <p class="en">Your password and any code stay with Instagram. We never ask for a password. Meta prepares the file, which can take minutes to a day.</p>
+  </div>
+
+  <div class="paths">
+    <div class="path">
+      <h3 class="pt">Extensão (mais rápido)</h3><h3 class="en">Extension (fastest)</h3>
+      <p class="pt">No computador, a extensão do Vulcão faz os passos abaixo sozinha e baixa o arquivo quando a Meta libera. Chrome e Firefox. Ela também aceita comandos no console do navegador (<span class="kbd">vulcao.help()</span>).</p>
+      <p class="en">On a computer, the Vulcão extension runs the steps below by itself and downloads the file when Meta releases it. Chrome and Firefox. It also takes commands from the browser console (<span class="kbd">vulcao.help()</span>).</p>
+    </div>
+    <div class="path now">
+      <h3 class="pt">Este guia (na mão)</h3><h3 class="en">This guide (by hand)</h3>
+      <p class="pt">Funciona no celular, onde não dá para instalar extensão. As bordas vermelhas mostram exatamente onde tocar.</p>
+      <p class="en">Works on a phone, where extensions cannot be installed. The red borders show exactly where to tap.</p>
+    </div>
+  </div>
+
+  <div class="get" id="extensao">
+    <h2 class="pt">Baixar a extensão</h2><h2 class="en">Download the extension</h2>
+    <p class="pt">Dois arquivos, um para cada navegador. Ainda não estão nas lojas oficiais: a instalação é manual e leva um minuto, com as instruções logo abaixo.</p>
+    <p class="en">Two files, one per browser. They are not in the official stores yet, so installation is manual and takes a minute; the steps are just below.</p>
+    <div class="dl">
+      <a href="extensoes/vulcao-importar-instagram-chrome.zip" download>Chrome · .zip</a>
+      <a class="alt" href="extensoes/vulcao-importar-instagram-firefox.zip" download>Firefox · .zip</a>
+    </div>
+    <details>
+      <summary class="pt">Instalar no Chrome (ou Edge, Brave)</summary>
+      <summary class="en">Install in Chrome (or Edge, Brave)</summary>
+      <ol class="pt">
+        <li>Descompacte o .zip numa pasta que você vá lembrar.</li>
+        <li>Abra <span class="kbd">chrome://extensions</span>.</li>
+        <li>Ligue <span class="kbd">Modo do desenvolvedor</span>, no canto superior direito.</li>
+        <li>Toque em <span class="kbd">Carregar sem compactação</span> e escolha a pasta descompactada.</li>
+      </ol>
+      <ol class="en">
+        <li>Unzip the file into a folder you will remember.</li>
+        <li>Open <span class="kbd">chrome://extensions</span>.</li>
+        <li>Turn on <span class="kbd">Developer mode</span>, top right.</li>
+        <li>Click <span class="kbd">Load unpacked</span> and pick the unzipped folder.</li>
+      </ol>
+    </details>
+    <details>
+      <summary class="pt">Instalar no Firefox</summary>
+      <summary class="en">Install in Firefox</summary>
+      <p class="pt">Descompacte o .zip, abra <span class="kbd">about:debugging#/runtime/this-firefox</span>, toque em <span class="kbd">Carregar add-on temporário</span> e escolha o arquivo <span class="kbd">manifest.json</span> da pasta. Ao usar, o Firefox pergunta se a extensão pode acessar os sites do Instagram e do Vulcão: aceite, senão o guia não aparece nas páginas.</p>
+      <p class="en">Unzip the file, open <span class="kbd">about:debugging#/runtime/this-firefox</span>, click <span class="kbd">Load Temporary Add-on</span> and pick the <span class="kbd">manifest.json</span> inside the folder. On first use Firefox asks whether the extension may access the Instagram and Vulcão sites: allow it, or the guide never shows up on the pages.</p>
+    </details>
+    <p class="fine pt">A extensão ainda não é assinada: o Chrome mostra um aviso de "fonte desconhecida" e o Firefox a mantém só enquanto estiver aberto. Para instalar de forma permanente e sem avisos, ela precisa ser publicada nas lojas de cada navegador. No Safari, só depois da App Store, o que exige um Mac e uma conta de desenvolvedor da Apple.</p>
+    <p class="fine en">The extension is not signed yet: Chrome shows an "unknown source" warning, and Firefox keeps it only while it is open. Permanent, warning-free installs need it published in each browser's store. On Safari, only after the App Store, which needs a Mac and an Apple developer account.</p>
+  </div>
+
+  <ol class="steps">
+    <li class="step">
+      <div class="head"><div class="num">1</div>
+        <h2 class="pt">Abra seu perfil</h2><h2 class="en">Open your profile</h2></div>
+      <p class="pt">No Instagram, toque na sua foto no canto de baixo. Na tela do perfil, toque no menu <span class="kbd">☰</span> no canto superior direito, marcado em vermelho.</p>
+      <p class="en">In Instagram, tap your photo at the bottom. On your profile, tap the <span class="kbd">☰</span> menu at the top right, marked in red.</p>
+      <figure class="band"><img src="01-perfil.png" alt="Menu do perfil marcado em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">2</div>
+        <h2 class="pt">Configurações, depois Meta Account</h2><h2 class="en">Settings, then Meta Account</h2></div>
+      <p class="pt">No menu, toque em <span class="kbd">Settings and activity</span>. Na tela seguinte, toque em <span class="kbd">Meta Account</span>, marcado em vermelho.</p>
+      <p class="en">In the menu, tap <span class="kbd">Settings and activity</span>. On the next screen, tap <span class="kbd">Meta Account</span>, marked in red.</p>
+      <figure><img src="02-settings.png" alt="Meta Account marcado em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">3</div>
+        <h2 class="pt">Suas informações e permissões</h2><h2 class="en">Your information and permissions</h2></div>
+      <p class="pt">Toque em <span class="kbd">Your information and permissions</span>.</p>
+      <p class="en">Tap <span class="kbd">Your information and permissions</span>.</p>
+      <figure><img src="03-meta-account.png" alt="Your information and permissions marcado em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">4</div>
+        <h2 class="pt">Exportar suas informações</h2><h2 class="en">Export your information</h2></div>
+      <p class="pt">Toque em <span class="kbd">Export your information</span>. É aqui que o Instagram entrega a cópia dos seus posts.</p>
+      <p class="en">Tap <span class="kbd">Export your information</span>. This is where Instagram hands you the copy of your posts.</p>
+      <figure><img src="04-permissions.png" alt="Export your information marcado em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">5</div>
+        <h2 class="pt">Criar o pedido</h2><h2 class="en">Create the request</h2></div>
+      <p class="pt">Toque no botão azul <span class="kbd">Create export</span>. A lista abaixo mostra pedidos antigos: pode ignorar e seguir com um novo.</p>
+      <p class="en">Tap the blue <span class="kbd">Create export</span> button. The list below shows older requests: ignore them and continue with a new one.</p>
+      <figure><img src="05-create-export.png" alt="Botão Create export marcado em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">6</div>
+        <h2 class="pt">Escolha o perfil do Observatório</h2><h2 class="en">Choose the Observatório profile</h2></div>
+      <p class="pt">Se você tem mais de uma conta, escolha <span class="kbd">observatorio.vulcao</span>, a do Observatório. Cada pedido vale para uma conta só.</p>
+      <p class="en">If you have more than one account, choose <span class="kbd">observatorio.vulcao</span>. Each request covers one account only.</p>
+      <figure><img src="06-perfil-a-exportar.png" alt="Perfil observatorio.vulcao marcado em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">7</div>
+        <h2 class="pt">Para o seu aparelho</h2><h2 class="en">To your device</h2></div>
+      <p class="pt">Escolha <span class="kbd">Export to device</span>. Assim o arquivo chega em .zip, que é o formato que a Rede lê. <span class="kbd">Export to external service</span> manda para o Google Drive ou Dropbox, e aí você teria que baixar de lá depois.</p>
+      <p class="en">Choose <span class="kbd">Export to device</span>. The file then arrives as a .zip, the format the Rede reads. <span class="kbd">Export to external service</span> sends it to Google Drive or Dropbox, and you would have to download it from there afterwards.</p>
+      <figure><img src="07-para-o-dispositivo.png" alt="Export to device marcado em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">8</div>
+        <h2 class="pt">Tudo, e todo o período</h2><h2 class="en">Everything, all time</h2></div>
+      <p class="pt">Se aparecer a tela de escolher o que levar, marque <span class="kbd">All available information</span>. Em período, escolha <span class="kbd">All time</span>: um período curto deixa anos de fora sem avisar.</p>
+      <p class="en">If a screen asks what to include, tick <span class="kbd">All available information</span>. For the date range choose <span class="kbd">All time</span>: a short range silently leaves years out.</p>
+      <figure><img src="08-periodo.png" alt="All time marcado em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">9</div>
+        <h2 class="pt">Formato JSON</h2><h2 class="en">Format JSON</h2></div>
+      <p class="pt">Atenção neste: o padrão vem em <span class="kbd">HTML</span>, que só serve para olhar no navegador. Troque para <span class="kbd">JSON</span>, senão a Rede não consegue ler o arquivo.</p>
+      <p class="en">Careful here: the default is <span class="kbd">HTML</span>, which only opens in a browser. Switch it to <span class="kbd">JSON</span>, otherwise the Rede cannot read the file.</p>
+      <figure><img src="09-formato.png" alt="JSON marcado em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">10</div>
+        <h2 class="pt">Qualidade alta</h2><h2 class="en">Higher quality</h2></div>
+      <p class="pt">Em <span class="kbd">Media quality</span>, escolha <span class="kbd">Higher quality</span> para as fotos e os vídeos virem no tamanho original.</p>
+      <p class="en">Under <span class="kbd">Media quality</span>, choose <span class="kbd">Higher quality</span> so photos and videos come at full size.</p>
+      <figure><img src="10-qualidade.png" alt="Higher quality marcado em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">11</div>
+        <h2 class="pt">Confira antes de começar</h2><h2 class="en">Check before starting</h2></div>
+      <p class="pt">A tela <span class="kbd">Confirm your export</span> mostra o que foi escolhido. As três linhas em vermelho precisam dizer <span class="kbd">All time</span>, <span class="kbd">JSON</span> e <span class="kbd">Higher quality</span>. Se alguma estiver diferente, toque nela e troque. Depois toque em <span class="kbd">Start export</span>.</p>
+      <p class="en">The <span class="kbd">Confirm your export</span> screen shows what you picked. The three red rows must say <span class="kbd">All time</span>, <span class="kbd">JSON</span> and <span class="kbd">Higher quality</span>. If one is different, tap it and change it. Then tap <span class="kbd">Start export</span>.</p>
+      <figure><img src="11-confirmar.png" alt="Três linhas para conferir e o botão Start export marcados em vermelho"></figure>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">12</div>
+        <h2 class="pt">Espere o aviso e baixe o .zip</h2><h2 class="en">Wait for the notice and download the .zip</h2></div>
+      <p class="pt">A Meta avisa por e-mail quando o arquivo estiver pronto, e em <span class="kbd">Current activity</span> aparece o botão para baixar. O arquivo vem como <span class="kbd">instagram-seu_usuario-AAAA-MM-DD-xxxx.zip</span>. Se vier em partes, baixe todas. O link vale 4 dias.</p>
+      <p class="en">Meta e-mails you when the file is ready, and a download button appears under <span class="kbd">Current activity</span>. The file arrives as <span class="kbd">instagram-your_user-YYYY-MM-DD-xxxx.zip</span>. If it comes in parts, download every part. The link lasts 4 days.</p>
+    </li>
+
+    <li class="step">
+      <div class="head"><div class="num">13</div>
+        <h2 class="pt">Envie na Rede</h2><h2 class="en">Send it to the Rede</h2></div>
+      <p class="pt">Abra <a href="https://vulcao.org/rede/">vulcao.org/rede</a>, entre na sua conta e toque em <span class="kbd">Minha conta</span>, no topo da página. Role até <span class="kbd">Trazer do Instagram</span>, escolha o .zip que você baixou e confirme. Você vê os posts antes de publicar, e nada entra no feed público até você confirmar.</p>
+      <p class="en">Open <a href="https://vulcao.org/rede/">vulcao.org/rede</a>, sign in and tap <span class="kbd">Minha conta</span> at the top of the page. Scroll to <span class="kbd">Trazer do Instagram</span>, choose the .zip you downloaded and confirm. You see the posts before publishing, and nothing goes to the public feed until you confirm.</p>
+    </li>
+  </ol>
+
+  <div class="end">
+    <p class="pt">Se o Instagram pedir senha ou um código, quem digita é você, direto no app do Instagram. Nenhuma etapa daqui precisa da sua senha.</p>
+    <p class="en">If Instagram asks for a password or a code, you type it yourself, straight into Instagram. No step here needs your password.</p>
+  </div>
+</div>
+<script>
+  function setLang(l){
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en';
+    document.getElementById('bpt').setAttribute('aria-pressed', l === 'pt');
+    document.getElementById('ben').setAttribute('aria-pressed', l === 'en');
+    try { history.replaceState(null, '', '?lang=' + l); } catch (e) {}
+  }
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en') setLang('en');
+</script>
+</body>
+</html>
