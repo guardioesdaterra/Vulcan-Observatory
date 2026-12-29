@@ -119,6 +119,13 @@ def bake(slug, fetch_only=False, tile_only=False, radius_km=None):
         scored.sort(key=lambda t: t[0])
     print(' cobertura', [(round(sc, 2), f['id'][-18:]) for sc, f in scored], flush=True)
     feats = [f for sc, f in scored]
+    # Doador so serve se tiver a mesma janela do raster base. Cena de outra orbita/ponto tem
+    # recorte diferente e era descartada na hora de tapar buraco. Entao as mesmas orbitas/pontos
+    # da base vem logo depois dela.
+    if feats:
+        pr = feats[0]['id'].rsplit('_', 2)[-2:]
+        feats = [feats[0]] + [f for f in feats[1:] if f['id'].rsplit('_', 2)[-2:] == pr] \
+                + [f for f in feats[1:] if f['id'].rsplit('_', 2)[-2:] != pr]
     # SCENES=1: le so a melhor cena. Cada leitura remota custa ~40 s e a segunda so serve para
     # tapar buraco; quando a primeira ja vem com 0% de vazio, ler as outras e tempo perdido.
     if os.environ.get('SCENES'):
@@ -269,11 +276,17 @@ def blend_with_s2(arr, tr, crs):
     cb = arr.astype(np.float32)
     lum_cb = cb.mean(axis=0) + 1e-3
     lum_s2 = s2.mean(axis=0) + 1e-3
-    ok = (s2.min(axis=0) > 4) & (lum_cb > 4)
+    # arr ja veio com clip(1,255): buraco de cena virava quase-preto opaco e chegava assim no
+    # tile. Onde o CBERS nao tem dado, quem manda e o mosaico.
+    hole = (cb.mean(axis=0) <= 4)
+    ok = (s2.min(axis=0) > 4) & (lum_cb > 4) & (~hole)
     # ganho de detalhe limitado, para nao virar chapado nem estourar
     ratio = np.clip(lum_cb / lum_s2, 0.55, 1.9)
     out = s2 * ratio[None, :, :]
     out[:, ~ok] = cb[:, ~ok]
+    fill = hole & (s2.min(axis=0) > 4)
+    out[:, fill] = s2[:, fill]
+    print(' buraco coberto pelo mosaico', int(fill.sum()), 'px de', int(hole.sum()), flush=True)
     print(' blend', int(ok.sum()), 'px', flush=True)
     return np.clip(out, 0, 255).astype(np.uint8)
 

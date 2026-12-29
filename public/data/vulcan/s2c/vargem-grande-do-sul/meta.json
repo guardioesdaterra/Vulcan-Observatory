@@ -1,11 +1,10 @@
 {
  "slug": "vargem-grande-do-sul",
  "scene": [
-  "CBERS4A_WPM_PCA_RGB321_20260507_203_141",
-  "CBERS4A_WPM_PCA_RGB321_20260708_203_140",
-  "CBERS4A_WPM_PCA_RGB321_20260507_203_140"
+  "CBERS4A_WPM_PCA_RGB321_20260502_204_140",
+  "CBERS4A_WPM_PCA_RGB321_20260507_203_141"
  ],
- "datetime": "2026-05-07T00:00:00.000000Z",
+ "datetime": "2026-05-02T00:00:00.000000Z",
  "crs": "EPSG:32723",
  "radius_km": 2.05,
  "resolution_m": 2,
