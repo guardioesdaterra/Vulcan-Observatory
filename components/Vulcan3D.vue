@@ -43,7 +43,7 @@
       <p class="vc-alt mono">{{ L('cota sob o cursor', 'elevation under cursor') }}: <b>{{ alt == null ? '—' : Math.round(alt) + ' m' }}</b></p>
     </div>
 
-    <p class="vc-src mono">{{ L('Fontes', 'Sources') }}: SRTM · AWS Terrain Tiles · Sentinel-2 L2A (Copernicus 2026) · OpenFreeMap / © OpenStreetMap (ODbL)</p>
+    <p class="vc-src mono">{{ L('Fontes', 'Sources') }}: SRTM · AWS Terrain Tiles · Sentinel-2 L2A (Copernicus 2026) · CBERS-4A/WPM © INPE (CC BY 4.0) · OpenFreeMap / © OpenStreetMap (ODbL)</p>
   </main>
 </template>
 
@@ -203,6 +203,7 @@ function goCaldera() {
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
   map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
   for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'none')
+  if (citySatId && map?.getLayer(citySatId)) { map.removeLayer(citySatId); citySatId = '' }
   map?.setPaintProperty('water', 'fill-opacity', 0.92)
   fly(CALDERA_CAM)
 }
@@ -274,6 +275,26 @@ function cityView(zoom: number, pitch = 62) {
   if (c) fly({ center: [c.lon, c.lat], zoom, pitch, bearing: -28 }, 1800)
 }
 
+// Imagem de 2 m por cidade (CBERS-4A/WPM, INPE, CC BY 4.0), gerada por
+// scripts/vulcan/bake-city-cbers.py. Entra so quando existe: o meta.json e a prova
+// de que os tiles daquela cidade foram gerados.
+let citySatId = ''
+async function loadCitySat(c: City) {
+  if (!map) return
+  if (citySatId) {
+    if (map.getLayer(citySatId)) map.removeLayer(citySatId)
+    if (map.getSource(citySatId)) map.removeSource(citySatId)
+    citySatId = ''
+  }
+  const meta = await fetch(`${base}data/vulcan/s2c/${c.slug}/meta.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  if (!meta || !map) return
+  citySatId = 's2c-' + c.slug
+  if (!map.getSource(citySatId)) {
+    map.addSource(citySatId, { type: 'raster', tiles: [`${base}data/vulcan/s2c/${c.slug}/{z}/{x}/{y}.jpg`], tileSize: 256, minzoom: meta.minzoom ?? 14, maxzoom: meta.maxzoom ?? 16 })
+  }
+  map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 1, 'raster-contrast': 0.05 } }, 'buildings-grounded')
+}
+
 async function goCity(c: City) {
   active.value = c.slug
   activeView.value = ''
@@ -282,7 +303,7 @@ async function goCity(c: City) {
   map?.setLayoutProperty('buildings-grounded', 'visibility', 'visible')
   for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
   map?.setPaintProperty('water', 'fill-opacity', 0.98)
-  await Promise.all([loadPois(c), loadProtected()])
+  await Promise.all([loadPois(c), loadProtected(), loadCitySat(c)])
 }
 
 onMounted(async () => {
