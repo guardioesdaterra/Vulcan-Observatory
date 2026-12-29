@@ -20,6 +20,8 @@
           <span v-if="me" class="vh-cta-t">{{ firstName }}</span>
           <span v-else class="vh-cta-t"><span>{{ ctaParts[0] }}</span><span v-if="ctaParts[1]" class="vh-cta-dot" aria-hidden="true"> · </span><span v-if="ctaParts[1]">{{ ctaParts[1] }}</span></span>
         </NuxtLink>
+        <!-- Ações do app (quadro, editor): injetadas aqui em vez de duplicar o header. -->
+        <slot name="tools-extra" />
         <div class="vh-lang" role="group" aria-label="Idioma / Language">
           <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
           <button type="button" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
