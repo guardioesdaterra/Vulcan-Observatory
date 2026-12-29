@@ -8,7 +8,7 @@
     <div class="page-wrap"><NuxtPage :key="locale" :transition="false" /></div>
     <SectionsNav />
     <BottomDock />
-    <VolcanoDock v-if="dockMode === 'vulcao' && !toolPage" />
+    <VolcanoDock v-if="dockMode === 'vulcao'" />
     <Onboarding />
     <LazyCommandSearch v-if="paletteOn" />
     <SoundToggle />
@@ -29,7 +29,6 @@
 const { locale, setLocale, t } = useLocale()
 // As paginas /ferramentas/<nome> hospedam um app que ocupa a tela: sem o dock vulcao
 // flutuando por cima dele.
-const toolPage = computed(() => /^\/ferramentas\/[^/]+\/?$/.test(useRoute().path))
 const { mode: dockMode } = useDockMode()
 const { openReq, toggleReq, requestToggle } = useCommandSearch()
 const paletteOn = computed(() => openReq.value > 0 || toggleReq.value > 0)
