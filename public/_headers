@@ -4,3 +4,8 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /data/*
   Cache-Control: public, max-age=300
+
+# Documento sempre revalida: o HTML nao pode ficar velho no navegador.
+# As regras especificas acima (assets, imagens, dados) continuam valendo.
+/*
+  Cache-Control: public, max-age=0, must-revalidate
