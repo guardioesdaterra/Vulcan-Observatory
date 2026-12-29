@@ -2,6 +2,11 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-ef2294fa
+
+- O indicador do arrastar em campo numérico passou para dentro do campo, sem ser cortado pela barra, e as
+  setinhas nativas do campo ficam escondidas.
+
 ## v-30952647
 
 - Todos os selects do editor passam a usar o mesmo componente de seleção do site: chip com seta, menu com
