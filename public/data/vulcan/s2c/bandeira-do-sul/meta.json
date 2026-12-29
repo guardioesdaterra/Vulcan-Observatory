@@ -1,0 +1,26 @@
+{
+ "slug": "bandeira-do-sul",
+ "scene": [
+  "CBERS4A_WPM_PCA_RGB321_20260813_202_140"
+ ],
+ "datetime": "2026-08-13T00:00:00.000000Z",
+ "crs": "EPSG:32723",
+ "radius_km": 2.04,
+ "resolution_m": 2,
+ "tiles": 40,
+ "minzoom": 14,
+ "maxzoom": 16,
+ "bbox": [
+  -46.405494213411714,
+  -21.746202904927845,
+  -46.36612933942776,
+  -21.709386306432148
+ ],
+ "ext": "png",
+ "source": {
+  "name": "CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)",
+  "collection": "CB4A-WPM-PCA-FUSED-1",
+  "href": "https://data.inpe.br/bdc/stac/v1/collections/CB4A-WPM-PCA-FUSED-1",
+  "license": "CC BY 4.0"
+ }
+}

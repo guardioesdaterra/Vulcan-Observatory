@@ -1,0 +1,26 @@
+{
+ "slug": "divinolandia",
+ "scene": [
+  "CBERS4A_WPM_PCA_RGB321_20260708_203_140"
+ ],
+ "datetime": "2026-07-08T00:00:00.000000Z",
+ "crs": "EPSG:32723",
+ "radius_km": 2.04,
+ "resolution_m": 2,
+ "tiles": 46,
+ "minzoom": 14,
+ "maxzoom": 16,
+ "bbox": [
+  -46.75896546118952,
+  -21.679883076750937,
+  -46.71943968364457,
+  -21.642898994968405
+ ],
+ "ext": "png",
+ "source": {
+  "name": "CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)",
+  "collection": "CB4A-WPM-PCA-FUSED-1",
+  "href": "https://data.inpe.br/bdc/stac/v1/collections/CB4A-WPM-PCA-FUSED-1",
+  "license": "CC BY 4.0"
+ }
+}
