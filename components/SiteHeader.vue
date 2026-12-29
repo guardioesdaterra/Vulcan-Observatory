@@ -100,9 +100,10 @@ const siteCfg = useSiteConfig()
 const lightGlass = computed(() => siteCfg.value.header?.light_style === 'glass')
 // Topo do site: tres destinos. A Rede e um app a parte em /rede/, entao vai como link
 // normal; o resto das secoes vive no menu hamburguer da esquerda.
-const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/rede/', l: 'Rede', ext: true }]
-const NAV_GROUP = [...LINKS, ...SECTIONS]
-const SECTIONS = [{ to: '/barragens', l: 'Barragens' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/videos', l: 'Vídeos' }, { to: '/radio', l: 'Rádio' }, { to: '/cameras', l: 'Câmeras' }, { to: '/sobre', l: 'Sobre' }]
+type NavLink = { to: string; l: string; ext?: boolean }
+const LINKS: NavLink[] = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/rede/', l: 'Rede', ext: true }]
+const SECTIONS: NavLink[] = [{ to: '/barragens', l: 'Barragens' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/videos', l: 'Vídeos' }, { to: '/radio', l: 'Rádio' }, { to: '/cameras', l: 'Câmeras' }, { to: '/sobre', l: 'Sobre' }]
+const NAV_GROUP: NavLink[] = [...LINKS, ...SECTIONS]
 const COLLECTION = [{ to: '/conta', l: 'Rede do Vulcão' }, { to: '/boletim', l: 'Boletim', en: 'Bulletin' }, { to: '/pessoas', l: 'Pessoas' }, { to: '/projetos', l: 'Projetos' }]
 const TOOLS = [{ to: '/ferramentas', l: 'Ferramentas abertas', en: 'Open tools' }, { to: '/isso-me-afeta', l: 'Isso me afeta?' }, { to: '/agua-em-numeros', l: 'Água em números' }, { to: '/quem-bebe', l: 'Quem bebe?' }, { to: '/boatos', l: 'Boatos e fatos' }, { to: '/leitor', l: 'Leitor de estudos' }, { to: '/perguntas', l: 'Perguntas sem resposta' }, { to: '/editais', l: 'Editais', en: 'Open calls' }, { to: '/oportunidades', l: 'Oportunidades' }]
 const open = ref(false), solid = ref(false), hidden = ref(false), compact = ref(false), tight = ref(false)
