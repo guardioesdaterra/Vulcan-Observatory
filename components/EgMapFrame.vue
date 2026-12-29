@@ -12,9 +12,12 @@
 <script setup lang="ts">
 import { EG_MAP_URL } from '~/content/home'
 const props = withDefaults(defineProps<{ eager?: boolean; bare?: boolean; locate?: boolean }>(), { eager: false, bare: false })
-const { t } = useLocale()
+const { t, locale } = useLocale()
 // Lean embed: no header/dock/controls (hideAll), the rest is configured in EG-Maps docs/embed-mode.md.
-const src = computed(() => `${EG_MAP_URL}?embed=true&hideAll=true${props.locate ? '&locate=1' : ''}`)
+// O EG-Maps escolhe o idioma da propria interface (o modal de geolocalizacao, por
+// exemplo) pelo parametro lang: sem ele o embed cai no idioma do navegador e um
+// visitante em pt-BR via a tela em ingles.
+const src = computed(() => `${EG_MAP_URL}?embed=true&hideAll=true&lang=${locale.value}${props.locate ? '&locate=1' : ''}`)
 const on = ref(false)
 // The embed is heavy (~10 MB): keep the placeholder on screen until the frame has actually loaded.
 const ready = ref(false)
