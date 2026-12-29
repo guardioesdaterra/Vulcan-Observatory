@@ -445,7 +445,7 @@ onBeforeUnmount(() => {
 .vdock.on .hit{cursor:grabbing}
 /* Ao descer a pagina a paisagem recolhe ate sobrar a copa: o dock continua ali e
    volta ao subir, ao encostar o ponteiro ou ao tocar. Evita cobrir texto no meio da rolagem. */
-.vdock.tucked{transform:translateX(-50%) scale(.68) translateY(56%);opacity:.92}
+.vdock.tucked{translate:0 56%;opacity:.92}
 @media (prefers-reduced-motion:reduce){.vdock{transition:none}}
 .vdock.nogl .c{fill:#14521f;stroke-opacity:.5}
 .vdock-hint{position:fixed;left:50%;bottom:env(safe-area-inset-bottom,0px);transform:translateX(-50%);z-index:91;pointer-events:none;overflow:visible;transition:visibility .15s, opacity .25s ease}
