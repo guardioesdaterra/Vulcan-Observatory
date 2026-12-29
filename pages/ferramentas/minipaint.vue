@@ -1,5 +1,5 @@
 <template>
-  <ToolFrame src="/ferramentas/minipaint/app/" title="miniPaint" />
+  <ToolFrame src="/ferramentas/minipaint/app/" title="miniPaint" headerless />
 </template>
 
 <script setup lang="ts">
