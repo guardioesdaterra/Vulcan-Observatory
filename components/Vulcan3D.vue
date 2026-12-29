@@ -6,8 +6,8 @@
       <p class="vc-kicker mono">{{ L('Vulcan · projeção 3D', 'Vulcan · 3D projection') }}</p>
       <h1 class="vc-title">{{ L('A caldeira,', 'The caldera,') }}<br /><i>{{ L('em relevo.', 'in relief.') }}</i></h1>
       <p class="vc-lede">
-        {{ L('Relevo real (SRTM) num disco de 100 km de raio. Arraste para orbitar, role para descer, toque numa cidade para entrar nela.',
-             'Real relief (SRTM) on a disc 100 km in radius. Drag to orbit, scroll to descend, tap a city to enter it.') }}
+        {{ L('Relevo real (SRTM) num disco de 46 km de raio. Arraste para orbitar, role para descer, toque numa cidade para entrar nela.',
+             'Real relief (SRTM) on a disc 46 km in radius. Drag to orbit, scroll to descend, tap a city to enter it.') }}
       </p>
       <p class="vc-note mono">
         {{ L('Os três anéis são os mesmos do atlas da capa: interno, médio e externo, com as quatro, três e seis cidades de cada um. Não são a borda mapeada.',
@@ -67,7 +67,7 @@ let ml: typeof import('maplibre-gl') | undefined
 
 // 100 km: o disco acaba dentro do mosaico largo (120 km), senao o relevo sem imagem
 // aparecia como parede esticada de um lado e laje escura do outro.
-const DISC_KM = 100
+const DISC_KM = 46
 const CITY_ZOOM = 15.4
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -129,7 +129,7 @@ function discFeatures() {
   const feats: unknown[] = [
     { type: 'Feature' as const, properties: { k: 'disc' }, geometry: { type: 'Polygon' as const, coordinates: [inner] } },
   ]
-  const fadeFrom = 0.8 // a partir daqui comeca a escurecer (82% do raio)
+  const fadeFrom = 0.78 // a partir daqui comeca a escurecer (82% do raio)
   for (let i = 0; i < FADE_STEPS; i++) {
     const r1 = DISC_KM * (fadeFrom + (1 - fadeFrom) * ((i + 1) / FADE_STEPS))
     const r0 = DISC_KM * (fadeFrom + (1 - fadeFrom) * (i / FADE_STEPS))
@@ -162,9 +162,6 @@ function style() {
     sources: {
       ofm: { type: 'vector' as const, url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)' },
       s2: { type: 'raster' as const, tiles: [base + 'data/vulcan/s2/{z}/{x}/{y}.jpg'], tileSize: 256, minzoom: 10, maxzoom: 14 },
-      // Mosaico largo (240 km, 60 m): existe para a imagem cobrir o disco inteiro de 118 km de raio.
-      // Sem ele a borda quadrada do mosaico fino aparecia como uma placa sobre o relevo.
-      s2w: { type: 'raster' as const, tiles: [base + 'data/vulcan/s2w/{z}/{x}/{y}.jpg'], tileSize: 256, minzoom: 9, maxzoom: 12 },
       dem: { type: 'raster-dem' as const, tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium' as const, tileSize: 256, maxzoom: 15, attribution: 'SRTM · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a>' },
       rings: { type: 'geojson' as const, data: ringFeatures() },
       disc: { type: 'geojson' as const, data: discFeatures() },
@@ -176,11 +173,12 @@ function style() {
     layers: [
       { id: 'bg', type: 'background' as const, paint: { 'background-color': '#05070a' } },
       // Mosaico Sentinel-2 L2A montado por nós (scripts/vulcan/build-s2-mosaic.py + tile-s2-mosaic.py).
-      { id: 'sat-wide', type: 'raster' as const, source: 's2w', paint: { 'raster-opacity': 1, 'raster-saturation': -0.08, 'raster-contrast': 0.05, 'raster-brightness-min': 0.05, 'raster-brightness-max': 0.95 } },
       { id: 'sat', type: 'raster' as const, source: 's2', paint: { 'raster-opacity': 1, 'raster-saturation': -0.08, 'raster-contrast': 0.06, 'raster-brightness-min': 0.05, 'raster-brightness-max': 0.95 } },
       { id: 'ground', type: 'fill' as const, source: 'ofm', 'source-layer': 'landcover', paint: { 'fill-color': ['match', ['get', 'class'], 'wood', '#3d5a37', 'grass', '#5c6a3c', 'farmland', '#7a6f45', '#4c5c40'] as any, 'fill-opacity': 0.35 } },
       { id: 'landuse', type: 'fill' as const, source: 'ofm', 'source-layer': 'landuse', paint: { 'fill-color': '#6d7a52', 'fill-opacity': 0.35 } },
-      { id: 'hill', type: 'hillshade' as const, source: 'dem', paint: { 'hillshade-shadow-color': '#33424e', 'hillshade-highlight-color': '#ffffff', 'hillshade-accent-color': '#6b7c88', 'hillshade-exaggeration': 0.85, 'hillshade-illumination-direction': 315 } },
+      // Hillshade suave e sem entrar no zoom alto: com exagero 0.85 e DEM fino o longe
+      // virava ruído listrado por cima da imagem.
+      { id: 'hill', type: 'hillshade' as const, source: 'dem', maxzoom: 13, paint: { 'hillshade-shadow-color': '#2a3946', 'hillshade-highlight-color': '#f3f6f8', 'hillshade-accent-color': '#5d6d79', 'hillshade-exaggeration': 0.3, 'hillshade-illumination-direction': 315 } },
       { id: 'water', type: 'fill' as const, source: 'ofm', 'source-layer': 'water', paint: { 'fill-color': '#2b6f86', 'fill-opacity': 0.92 } },
       // Destaques do modo cidade: floresta, agua e areas protegidas. Ficam ocultos na caldeira.
       { id: 'forest-hl', type: 'fill' as const, source: 'ofm', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'forest', 'scrub']]], layout: { visibility: 'none' as const }, paint: { 'fill-color': '#4f9a44', 'fill-opacity': 0.42 } },
@@ -470,16 +468,19 @@ function pickView(v: { id: string; cam: { center: [number, number]; zoom: number
 .vc-cityview button { flex: 1; background: rgba(255,75,31,.12); border: 1px solid var(--acc); border-radius: 99px; color: var(--acc); font-size: .58rem; letter-spacing: .06em; text-transform: uppercase; padding: .4rem .3rem; cursor: pointer }
 .vc-map :deep(.maplibregl-ctrl-bottom-right) { display: none }
 .vc-map :deep(.maplibregl-ctrl-bottom-left) { bottom: 2.2rem }
+.vc-map :deep(.maplibregl-ctrl-attrib) { background: rgba(6,9,12,.86) !important; color: #cfc7bd; font-size: 10px; border-radius: 6px; padding: 2px 6px }
+.vc-map :deep(.maplibregl-ctrl-attrib a) { color: #e9e2d8 }
 .vc-src { position: absolute; bottom: 0; left: 0; z-index: 3; margin: 0; padding: .5rem clamp(1rem, 2.6vw, 2rem); color: #7d746c; font-size: .52rem; letter-spacing: .04em }
 @media (max-width: 1180px) {
   .vc-cities { max-height: min(50dvh, 17rem) }
 }
 @media (max-width: 820px) {
-  .vc-head { max-width: 72vw }
-  .vc-cities { max-height: none }
+  /* No celular a faixa de cidades encostava no titulo e no botao CALDEIRA: agora ela
+     fica presa acima dos presets, com fundo proprio e rolagem horizontal. */
+  .vc-head { max-width: 100%; max-height: 44dvh; overflow: hidden }
   .vc-note { display: none }
-  .vc-cities { flex-direction: row; top: auto; bottom: calc(env(safe-area-inset-bottom) + 8.5rem); left: 0; right: 0; max-height: none; overflow-x: auto; align-items: center; padding: .6rem clamp(1rem, 3vw, 1.4rem) }
-  .vc-cities button { border-right: 0; border-bottom: 2px solid transparent; white-space: nowrap; padding: .3rem .1rem }
+  .vc-cities { flex-direction: row; top: auto; bottom: calc(env(safe-area-inset-bottom) + 7.6rem); left: 0; right: 0; max-height: none; overflow-x: auto; align-items: center; gap: .55rem; padding: .4rem clamp(1rem, 3vw, 1.4rem); background: rgba(6,9,12,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,.08) }
+  .vc-cities button { border-right: 0; border-bottom: 2px solid transparent; white-space: nowrap; padding: .3rem .1rem; font-size: .68rem }
   .vc-cities button.on { border-bottom-color: var(--acc) }
   .vc-panel { width: 100%; padding: .8rem clamp(1rem, 3vw, 1.4rem) calc(env(safe-area-inset-bottom) + .8rem) }
   .vc-slider, .vc-alt, .vc-src { display: none }

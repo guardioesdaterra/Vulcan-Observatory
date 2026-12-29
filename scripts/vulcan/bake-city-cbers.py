@@ -14,7 +14,7 @@ import json, math, os, sys, urllib.request
 import numpy as np
 import rasterio
 from rasterio.windows import from_bounds
-from rasterio.warp import transform_bounds
+from rasterio.warp import transform_bounds, reproject
 from PIL import Image
 
 OUT = '/workspace/Vulcan-Observatory/public/data/vulcan/s2c'
@@ -55,8 +55,15 @@ def num2deg(x, y, z):
     return math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n)))), x / n * 360 - 180
 
 
-def bake(slug):
+CACHE = '/workspace/s2c-cache'
+
+
+def bake(slug, fetch_only=False, tile_only=False, radius_km=None):
+    global RADIUS_KM
+    if radius_km:
+        RADIUS_KM = radius_km
     lat, lon = CITIES[slug]
+    cached = os.path.join(CACHE, slug + '.tif')
     feats = search(lat, lon)
     if not feats:
         print(slug, 'sem cena'); return
@@ -65,6 +72,12 @@ def bake(slug):
     dlat = RADIUS_KM / 110.57
     dlon = RADIUS_KM / (111.32 * math.cos(math.radians(lat)))
     bbox = (lon - dlon, lat - dlat, lon + dlon, lat + dlat)
+    if tile_only:
+        if not os.path.exists(cached):
+            sys.exit('sem cache para ' + slug)
+        with rasterio.open(cached) as c:
+            arr = c.read(); tr = c.transform; crs = c.crs
+        return tile(slug, arr, tr, crs)
     arr = None
     tr = crs = None
     used = []
@@ -75,7 +88,8 @@ def bake(slug):
             w = rasterio.windows.Window(round(w.col_off), round(w.row_off), round(w.width), round(w.height))
             a = s.read(window=w, out_shape=(3, 200, 200), resampling=rasterio.enums.Resampling.average)
             return float((a == 0).all(axis=0).mean())
-    scored = sorted(((probe(f), f) for f in feats[:5]), key=lambda t: t[0])
+    # Sonda no maximo 3 cenas: cada abertura de COG remoto custa dezenas de segundos.
+    scored = sorted(((probe(f), f) for f in feats[:3]), key=lambda t: t[0])
     print(' cobertura', [(round(sc, 2), f['id'][-18:]) for sc, f in scored], flush=True)
     feats = [f for sc, f in scored]
     for f in feats[:3]:
@@ -101,46 +115,197 @@ def bake(slug):
         if not (arr == 0).all(axis=0).any():
             break
     print(' janela', arr.shape, flush=True)
-    arr = np.clip(arr, 1, 255)
-    img = Image.fromarray(np.transpose(arr, (1, 2, 0)))
-    h, wd = arr.shape[1], arr.shape[2]
-    left, top = tr.c, tr.f
-    lon0, lat0, lon1, lat1 = transform_bounds(crs, 'EPSG:4326', left, top + h * tr.e, left + wd * tr.a, top)
-    total = 0
-    for z in range(MINZ, MAXZ + 1):
-        x0, y0 = deg2num(lat1, lon0, z)
-        x1, y1 = deg2num(lat0, lon1, z)
-        for x in range(x0, x1 + 1):
-            for y in range(y0, y1 + 1):
-                tlat1, tlon0 = num2deg(x, y, z)
-                tlat0, tlon1 = num2deg(x + 1, y + 1, z)
-                fx0 = (tlon0 - lon0) / (lon1 - lon0); fx1 = (tlon1 - lon0) / (lon1 - lon0)
-                fy0 = (lat1 - tlat1) / (lat1 - lat0); fy1 = (lat1 - tlat0) / (lat1 - lat0)
-                fx0c, fx1c = max(0.0, fx0), min(1.0, fx1)
-                fy0c, fy1c = max(0.0, fy0), min(1.0, fy1)
-                if fx1c <= fx0c or fy1c <= fy0c:
-                    continue
-                box = (int(fx0c * wd), int(fy0c * h), int(fx1c * wd), int(fy1c * h))
-                if box[2] - box[0] < 1 or box[3] - box[1] < 1:
-                    continue
-                crop = img.crop(box).resize((256, 256), Image.LANCZOS)
-                canvas = Image.new('RGB', (256, 256), (0, 0, 0))
-                ox = int((fx0c - fx0) / (fx1 - fx0) * 256) if fx1 > fx0 else 0
-                oy = int((fy0c - fy0) / (fy1 - fy0) * 256) if fy1 > fy0 else 0
-                canvas.paste(crop, (ox, oy))
-                d = os.path.join(OUT, slug, str(z), str(x))
-                os.makedirs(d, exist_ok=True)
-                canvas.save(os.path.join(d, f'{y}.jpg'), quality=84, optimize=True)
-                total += 1
-    meta = {'slug': slug, 'scene': used, 'datetime': feats[0]['properties'].get('datetime'), 'crs': str(crs),
-            'radius_km': RADIUS_KM, 'resolution_m': 2, 'tiles': total, 'minzoom': MINZ, 'maxzoom': MAXZ,
+    os.makedirs(CACHE, exist_ok=True)
+    with rasterio.open(cached, 'w', driver='GTiff', height=arr.shape[1], width=arr.shape[2],
+                       count=3, dtype=arr.dtype, crs=crs, transform=tr) as c:
+        c.write(arr)
+    json.dump({'scene': used, 'datetime': feats[0]['properties'].get('datetime')}, open(os.path.join(CACHE, slug + '.json'), 'w'))
+    print(' cache', cached, flush=True)
+    if fetch_only:
+        return
+    return tile(slug, arr, tr, crs, used, feats[0]['properties'].get('datetime'))
+
+
+S2_FINE = '/workspace/s2/mosaic-visual.tif'
+NO_BLEND = False
+
+
+def stretch(arr, lo=2, hi=98):
+    out = arr.astype(np.float32)
+    for i in range(3):
+        band = out[i]
+        ok = band > 0
+        if ok.sum() < 100:
+            continue
+        a, b = np.percentile(band[ok], lo), np.percentile(band[ok], hi)
+        if b - a < 1:
+            continue
+        out[i] = np.clip((band - a) / (b - a) * 255.0, 0, 255)
+    # saturacao leve em torno da media
+    m = out.mean(axis=0, keepdims=True)
+    out = np.clip(m + (out - m) * 1.18, 0, 255)
+    return out.astype(np.uint8)
+
+
+def box_mean(a, r):
+    """Media em janela (2r+1) por soma integral, sem scipy."""
+    pad = np.pad(a, r, mode='edge').astype(np.float64)
+    ii = pad.cumsum(0).cumsum(1)
+    ii = np.pad(ii, ((1, 0), (1, 0)))
+    h, w = a.shape
+    k = 2 * r + 1
+    return ((ii[k:k + h, k:k + w] - ii[0:h, k:k + w] - ii[k:k + h, 0:w] + ii[0:h, 0:w]) / (k * k)).astype(np.float32)
+
+
+def blend_with_s2(arr, tr, crs):
+    """Detalhe do CBERS 2 m sobre a cor do nosso Sentinel-2 20 m.
+
+    Nao e razao de luminancia (testei: sai borrado). E transferencia de alta
+    frequencia: a cor vem do Sentinel-2 e o detalhe fino do CBERS (o que sobra
+    depois de tirar a media local) e somado por cima. A cidade ganha quarteiroes
+    e ruas de 2 m sem herdar o tom chalky do PCA-fused.
+    """
+    if not os.path.exists(S2_FINE):
+        return arr
+    s2 = np.zeros(arr.shape, dtype=np.float32)
+    try:
+        with rasterio.open(S2_FINE) as f:
+            for i in range(3):
+                reproject(source=rasterio.band(f, i + 1), destination=s2[i], src_transform=f.transform,
+                          src_crs=f.crs, dst_transform=tr, dst_crs=crs,
+                          resampling=rasterio.enums.Resampling.bilinear)
+    except Exception as e:
+        print(' s2 falhou', repr(e)[:80], flush=True)
+        return arr
+    cb = arr.astype(np.float32)
+    lum = cb.mean(axis=0)
+    detail = np.clip(lum - box_mean(lum, 9), -38, 38)
+    ok = (s2.min(axis=0) > 4)
+    out = s2 + detail[None, :, :]
+    out[:, ~ok] = cb[:, ~ok]
+    print(' blend detalhe', int(ok.sum()), 'px', flush=True)
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def stretch(arr, lo=2, hi=98):
+    out = arr.astype(np.float32)
+    for i in range(3):
+        band = out[i]
+        ok = band > 0
+        if ok.sum() < 100:
+            continue
+        a, b = np.percentile(band[ok], lo), np.percentile(band[ok], hi)
+        if b - a < 1:
+            continue
+        out[i] = np.clip((band - a) / (b - a) * 255.0, 0, 255)
+    # saturacao leve em torno da media
+    m = out.mean(axis=0, keepdims=True)
+    out = np.clip(m + (out - m) * 1.18, 0, 255)
+    return out.astype(np.uint8)
+
+
+def blend_with_s2(arr, tr, crs):
+    """Luminancia do CBERS 2 m + cor do nosso Sentinel-2 20 m.
+
+    O PCA-fused do CBERS tem cor chalky (achatada, azulada). O Sentinel-2 tem cor
+    natural, mas so 20 m. Aqui a razao de luminancia do CBERS (2 m) e aplicada
+    sobre a cor do Sentinel-2, entao a cidade ganha a estrutura de 2 m sem herdar
+    o tom do CBERS.
+    """
+    if not os.path.exists(S2_FINE):
+        return arr
+    s2 = np.zeros(arr.shape, dtype=np.float32)
+    try:
+        with rasterio.open(S2_FINE) as f:
+            for i in range(3):
+                reproject(source=rasterio.band(f, i + 1), destination=s2[i], src_transform=f.transform,
+                          src_crs=f.crs, dst_transform=tr, dst_crs=crs, resampling=rasterio.enums.Resampling.bilinear)
+    except Exception as e:
+        print(' s2 falhou', repr(e)[:80], flush=True)
+        return arr
+    cb = arr.astype(np.float32)
+    lum_cb = cb.mean(axis=0) + 1e-3
+    lum_s2 = s2.mean(axis=0) + 1e-3
+    ok = (s2.min(axis=0) > 4) & (lum_cb > 4)
+    # ganho de detalhe limitado, para nao virar chapado nem estourar
+    ratio = np.clip(lum_cb / lum_s2, 0.55, 1.9)
+    out = s2 * ratio[None, :, :]
+    out[:, ~ok] = cb[:, ~ok]
+    print(' blend', int(ok.sum()), 'px', flush=True)
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def tile(slug, arr, tr, crs, used=None, when=None):
+    """Recorta os tiles direto do GeoTIFF em cache, por reproject.
+
+    Crop + paste nao serve aqui: tile de borda cai fora da janela e o PIL devolve
+    faixas horizontais. O reproject por tile amostra a janela inteira e nao deixa
+    preto no canto.
+    """
+    side = os.path.join(CACHE, slug + '.json')
+    if (used is None or not used) and os.path.exists(side):
+        try:
+            info = json.load(open(side))
+            used = info.get('scene') or []
+            when = when or info.get('datetime')
+        except Exception:
+            used = []
+    used = used or []
+    lat, lon = CITIES[slug]
+    arr = np.clip(arr, 1, 255).astype(np.uint8)
+    arr = stretch(arr)
+    if not NO_BLEND:
+        arr = blend_with_s2(arr, tr, crs)
+    tmp = os.path.join(CACHE, slug + '-blend.tif')
+    with rasterio.open(tmp, 'w', driver='GTiff', height=arr.shape[1], width=arr.shape[2], count=3,
+                       dtype='uint8', crs=crs, transform=tr) as d:
+        d.write(arr)
+    total = skipped = 0
+    with rasterio.open(tmp) as src:
+        left, top = src.transform.c, src.transform.f
+        lon0, lat0, lon1, lat1 = transform_bounds(src.crs, 'EPSG:4326', left,
+                                                  top + src.height * src.transform.e,
+                                                  left + src.width * src.transform.a, top)
+        for z in range(MINZ, MAXZ + 1):
+            x0, y0 = deg2num(lat1, lon0, z)
+            x1, y1 = deg2num(lat0, lon1, z)
+            for x in range(x0, x1 + 1):
+                for y in range(y0, y1 + 1):
+                    tlat1, tlon0 = num2deg(x, y, z)
+                    tlat0, tlon1 = num2deg(x + 1, y + 1, z)
+                    if tlon0 < lon0 or tlon1 > lon1 or tlat0 < lat0 or tlat1 > lat1:
+                        skipped += 1
+                        continue
+                    l, b, r, t = transform_bounds('EPSG:4326', src.crs, tlon0, tlat0, tlon1, tlat1)
+                    dst_tr = rasterio.transform.from_bounds(l, b, r, t, 256, 256)
+                    out = np.zeros((3, 256, 256), dtype=np.uint8)
+                    for i in range(3):
+                        reproject(source=rasterio.band(src, i + 1), destination=out[i],
+                                  dst_transform=dst_tr, dst_crs=src.crs,
+                                  resampling=rasterio.enums.Resampling.bilinear)
+                    d2 = os.path.join(OUT, slug, str(z), str(x))
+                    os.makedirs(d2, exist_ok=True)
+                    Image.fromarray(np.transpose(out, (1, 2, 0))).save(os.path.join(d2, f'{y}.jpg'),
+                                                                      quality=84, optimize=True)
+                    total += 1
+    radius_km = round(((lon1 - lon0) * 111.32 * math.cos(math.radians(lat))) / 2, 2)
+    meta = {'slug': slug, 'scene': used, 'datetime': when, 'crs': str(crs),
+            'radius_km': radius_km, 'resolution_m': 2, 'tiles': total, 'minzoom': MINZ, 'maxzoom': MAXZ,
             'bbox': [lon0, lat0, lon1, lat1],
             'source': {'name': 'CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)', 'collection': COLL,
                        'href': 'https://data.inpe.br/bdc/stac/v1/collections/' + COLL, 'license': 'CC BY 4.0'}}
     json.dump(meta, open(os.path.join(OUT, slug, 'meta.json'), 'w'), indent=1)
-    print(' tiles', total, flush=True)
+    print(' tiles', total, 'parciais', skipped, flush=True)
 
 
 if __name__ == '__main__':
-    for slug in (sys.argv[1:] or ['pocos-de-caldas']):
-        bake(slug)
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    globals()['NO_BLEND'] = '--no-blend' in sys.argv
+    fetch_only = '--fetch-only' in sys.argv
+    radius = None
+    for a in sys.argv[1:]:
+        if a.startswith('--radius='):
+            radius = float(a.split('=', 1)[1])
+    tile_only = '--tile-only' in sys.argv
+    for slug in (args or ['pocos-de-caldas']):
+        bake(slug, fetch_only=fetch_only, tile_only=tile_only, radius_km=radius)
