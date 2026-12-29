@@ -2,6 +2,11 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-c178cd58
+
+- Barra de opções conferida ferramenta a ferramenta, interruptores do tema nos diálogos e remoção da
+  marca duplicada no canto esquerdo da barra.
+
 ## v-ef2294fa
 
 - O indicador do arrastar em campo numérico passou para dentro do campo, sem ser cortado pela barra, e as
