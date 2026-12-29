@@ -95,6 +95,8 @@ const HUB: { slug: string; nome: string; to: string; cat: string; pt: string; en
   { slug: 'converter', nome: 'Conversor', to: '/ferramentas/converter/', cat: 'video', pt: 'Converte e corta vídeo e áudio no navegador', en: 'Converts and cuts video and audio in the browser' },
   { slug: 'audio', nome: 'Áudio', to: '/ferramentas/audio/', cat: 'audio', pt: 'Corta, junta e normaliza o áudio', en: 'Cuts, joins and normalises audio' },
   { slug: 'docs', nome: 'Docs', to: '/ferramentas/docs/', cat: 'docs', pt: 'Livros em páginas e arquivos do Word', en: 'Paged books and Word files' },
+  { slug: 'planilhas', nome: 'Planilhas', to: '/ferramentas/planilhas/', cat: 'docs', pt: 'Planilhas no navegador, salvas no aparelho', en: 'Spreadsheets in the browser, saved on the device' },
+  { slug: 'apresentacoes', nome: 'Apresentações', to: '/ferramentas/apresentacoes/', cat: 'docs', pt: 'Slides no navegador, com exportação para PowerPoint', en: 'Slides in the browser, with PowerPoint export' },
   { slug: 'excalidraw', nome: 'Excalidraw', to: '/ferramentas/excalidraw/', cat: 'imagem', pt: 'Quadro branco livre, desenho à mão', en: 'Free whiteboard, freehand drawing' },
   { slug: 'pintura', nome: 'Pintura', to: '/ferramentas/pintura/', cat: 'imagem', pt: 'Photopea: camadas, PSD e retoque de foto', en: 'Photopea: layers, PSD and photo retouching' },
   { slug: 'minipaint', nome: 'miniPaint', to: '/ferramentas/minipaint/', cat: 'imagem', pt: 'Pintura e retoque de imagem com camadas', en: 'Painting and retouching with layers' },
