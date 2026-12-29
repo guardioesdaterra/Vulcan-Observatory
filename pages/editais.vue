@@ -14,9 +14,9 @@
         <div class="panel-title"><h2 id="ed-filtros">Encontre um edital</h2><button v-if="modified" type="button" @click="reset">Limpar filtros</button></div>
         <div class="filters" role="search" aria-label="Pesquisar editais">
           <label><span>Busca</span><input v-model="query" type="search" placeholder="Título, programa, órgão ou município" maxlength="120" /></label>
-          <label><span>Abrangência</span><select v-model="scope"><option value="">Todas</option><option v-for="item in scopes" :key="item" :value="item">{{ scopeLabel[item] }}</option></select></label>
-          <label><span>Programa</span><select v-model="program"><option value="">Todos</option><option v-for="item in programs" :key="item">{{ item }}</option></select></label>
-          <label><span>Situação</span><select v-model="status"><option value="ativos">Atuais e a conferir</option><option value="">Todas, inclusive encerrados</option><option v-for="item in STATES" :key="item" :value="item">{{ statusLabel[item] }}</option></select></label>
+          <label><span>Abrangência</span><GlideSelect v-model="scope" :aria-label="'Abrangência'" :options="scopeOptions" :menu-width="200" /></label>
+          <label><span>Programa</span><GlideSelect v-model="program" :aria-label="'Programa'" :options="programOptions" :menu-width="200" /></label>
+          <label><span>Situação</span><GlideSelect v-model="status" :aria-label="'Situação'" :options="statusOptions" :menu-width="240" /></label>
         </div>
       </div>
       <p class="count mono" role="status">{{ filtered.length }} {{ filtered.length === 1 ? 'edital' : 'editais' }} <span v-if="latest">· Última verificação registrada: {{ formatEditalDate(latest) }}</span></p>
@@ -76,6 +76,13 @@ const count = (state: string) => records.value.filter(r => r.status === state).l
 const latest = computed(() => records.value.map(r => r.verificado_em).sort().at(-1) || '')
 const programs = computed(() => [...new Set(records.value.map(r => r.program))].sort((a, b) => a.localeCompare(b, 'pt-BR')))
 const scopes = computed(() => SCOPES.filter(x => records.value.some(r => r.scope === x)))
+const scopeOptions = computed(() => [{ value: '', label: 'Todas' }, ...scopes.value.map(item => ({ value: item, label: scopeLabel[item] }))])
+const programOptions = computed(() => [{ value: '', label: 'Todos' }, ...programs.value.map(item => ({ value: item, label: item }))])
+const statusOptions = computed(() => [
+  { value: 'ativos', label: 'Atuais e a conferir' },
+  { value: '', label: 'Todas, inclusive encerrados' },
+  ...STATES.map(item => ({ value: item, label: statusLabel[item] }))
+])
 const modified = computed(() => !!(query.value || scope.value || program.value || status.value !== 'ativos'))
 const filtered = computed(() => {
   const words = fold(query.value).split(' ').filter(Boolean)
