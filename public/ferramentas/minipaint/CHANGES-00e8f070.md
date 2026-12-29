@@ -2,6 +2,12 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-ee4ede3
+
+- Botão Photopea no cabeçalho, só no modo raster, abrindo /ferramentas/photopea/ na mesma aba.
+- SOURCES exportado como módulo em src/js/modules/assets/browser.js, para o quadro (Excalidraw) reusar os adapters de Assets.
+- Fontes do Excalidraw incluídas em fonts/ (Assistant, Excalifont, Nunito e as demais), que faltavam no pacote do build.
+
 ## v-7e78f12
 
 - Menu "Mais" sem estourar a barra, com o popup visível.

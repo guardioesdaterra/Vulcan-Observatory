@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkminiPaint)?self.webpackChunkminiPaint:self.webpackChunkminiPaint=[]).push([[523],{10523(a,i,n){n.r(i),n.d(i,{default:()=>e.c,en:()=>e.a,kaa:()=>e.b});var e=n(30574);n(22130)}}]);
