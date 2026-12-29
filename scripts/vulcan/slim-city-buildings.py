@@ -69,6 +69,17 @@ def main(argv):
                           'properties': {'h': round(float(h), 1), 'cx': round(sx, 5), 'cy': round(sy, 5)},
                           'geometry': {'type': 'Polygon',
                                        'coordinates': [[[round(p[0], 5), round(p[1], 5)] for p in ring]]}})
+        # Mancha urbana: celula de ~165 m com menos de 6 pegadas e quintal, galpao ou pasto com
+        # um telhado; o nucleo da cidade tem dezenas por celula. Se o filtro derrubar quase tudo
+        # (vila espalhada), fica sem filtro.
+        CELL = 0.0015
+        cell = {}
+        for f in feats:
+            k = (round(f['properties']['cy'] / CELL), round(f['properties']['cx'] / CELL))
+            cell[k] = cell.get(k, 0) + 1
+        dense = [f for f in feats if cell[(round(f['properties']['cy'] / CELL), round(f['properties']['cx'] / CELL))] >= 6]
+        if len(dense) >= 0.4 * len(feats):
+            feats = dense
         out = {
             'generated_at': datetime.datetime.now(datetime.timezone.utc).isoformat().replace('+00:00', 'Z'),
             'slug': slug,

@@ -126,7 +126,10 @@ def bake(slug, fetch_only=False, tile_only=False, radius_km=None):
     return tile(slug, arr, tr, crs, used, feats[0]['properties'].get('datetime'))
 
 
-S2_FINE = '/workspace/s2/mosaic-visual.tif'
+# A cor vem do mosaico que a pagina usa hoje. O arquivo antigo (mosaic-visual.tif) e da
+# montagem v7, com a imagem deslocada por quilometros: misturar com ele punha o campo em cima
+# da cidade. Se o mosaico atual nao existir, o recorte sai so com o CBERS.
+S2_FINE = '/workspace/s2/mosaic-s27-final.tif'
 NO_BLEND = False
 
 

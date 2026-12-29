@@ -1,0 +1,27 @@
+{
+ "slug": "caldas",
+ "scene": [
+  "CBERS4A_WPM_PCA_RGB321_20260813_202_141",
+  "CBERS4A_WPM_PCA_RGB321_20260813_202_140",
+  "CBERS4A_WPM_PCA_RGB321_20260713_202_140"
+ ],
+ "datetime": "2026-08-13T00:00:00.000000Z",
+ "crs": "EPSG:32723",
+ "radius_km": 2.04,
+ "resolution_m": 2,
+ "tiles": 42,
+ "minzoom": 14,
+ "maxzoom": 16,
+ "bbox": [
+  -46.403024482596834,
+  -21.93511942070626,
+  -46.36358607257665,
+  -21.898283294403956
+ ],
+ "source": {
+  "name": "CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)",
+  "collection": "CB4A-WPM-PCA-FUSED-1",
+  "href": "https://data.inpe.br/bdc/stac/v1/collections/CB4A-WPM-PCA-FUSED-1",
+  "license": "CC BY 4.0"
+ }
+}
