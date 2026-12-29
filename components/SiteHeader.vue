@@ -34,37 +34,64 @@
         </button>
       </div>
     </div>
-    <div id="vh-sheet" ref="sheet" class="vh-sheet" :aria-hidden="!open" :inert="!open" data-lenis-prevent @click.self="closeSheet()" @click="onNav">
-      <button ref="sheetSearch" type="button" class="vh-more vh-sheet-search" @click="open = false; requestOpen()">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
-        {{ t('Buscar no site') }}
-      </button>
-      <nav class="vh-big" :aria-label="t('Principal')">
-        <template v-for="l in LINKS" :key="l.to">
-          <a v-if="l.ext" :href="l.to">{{ t(l.l) }}</a>
-          <NuxtLink v-else :to="l.to">{{ t(l.l) }}</NuxtLink>
-        </template>
-        <NuxtLink v-for="l in SECTIONS" :key="l.to" :to="l.to">{{ t(l.l) }}</NuxtLink>
-      </nav>
-      <nav class="vh-tidx" :aria-label="t('Acervo')">
-        <span class="vh-tidx-k" aria-hidden="true">{{ t('Acervo') }}</span>
-        <NuxtLink v-for="l in COLLECTION" :key="l.to" :to="l.to" class="vh-tidx-a">{{ label(l) }}</NuxtLink>
-      </nav>
-      <nav class="vh-tidx" :aria-label="t('Ferramentas')">
-        <span class="vh-tidx-k" aria-hidden="true">{{ t('Ferramentas') }}</span>
-        <NuxtLink v-for="l in TOOLS" :key="l.to" :to="l.to" class="vh-tidx-a">{{ label(l) }}</NuxtLink>
-        <a v-if="cortaStudio" :href="cortaStudio" class="vh-tidx-a">{{ L('Corta! · Editor de reels', 'Corta! Reel editor') }}</a>
-      </nav>
-      <div class="vh-sheet-row">
-        <a :href="legacy" class="vh-more">{{ L('Versão anterior', 'Previous site') }}</a>
-        <div class="vh-lang" role="group" aria-label="Idioma / Language">
-          <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
-          <button type="button" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
-        </div>
-        <FontScale />
-        <InstallApp />
+    <div v-if="open" class="vh-dr-bd" @click="closeSheet()" />
+    <aside id="vh-sheet" ref="sheet" class="vh-drawer" :aria-hidden="!open" :inert="!open" data-lenis-prevent @click="onNav">
+      <div class="vh-dr-top">
+        <button ref="sheetSearch" type="button" class="vh-dr-search" @click="open = false; requestOpen()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
+          {{ t('Buscar no site') }}
+        </button>
+        <NuxtLink to="/conta" class="vh-dr-acct">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6" /><path d="M4.8 19.5c1.2-3.3 4-5 7.2-5s6 1.7 7.2 5" /></svg>
+          {{ t('Minha conta') }}
+        </NuxtLink>
       </div>
-    </div>
+
+      <nav class="vh-dr-group" :aria-label="t('Navegar')">
+        <p class="vh-dr-k">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5.2-5.2 2 2-5.2 5.2-2Z" /></svg>
+          {{ t('Navegar') }}
+        </p>
+        <template v-for="l in NAV_GROUP" :key="l.to">
+          <a v-if="l.ext" :href="l.to" class="vh-dr-a">{{ t(l.l) }}</a>
+          <NuxtLink v-else :to="l.to" class="vh-dr-a">{{ t(l.l) }}</NuxtLink>
+        </template>
+      </nav>
+
+      <nav class="vh-dr-group" :aria-label="t('Acervo')">
+        <p class="vh-dr-k">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+          {{ t('Acervo') }}
+        </p>
+        <NuxtLink v-for="l in COLLECTION" :key="l.to" :to="l.to" class="vh-dr-a">{{ label(l) }}</NuxtLink>
+      </nav>
+
+      <nav class="vh-dr-group" :aria-label="t('Ferramentas')">
+        <p class="vh-dr-k">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a3.5 3.5 0 0 0 4.6 4.6L21 13l-8 8-1.9-1.9a3.5 3.5 0 0 0-4.6-4.6L4.5 12.6 12 5l2.5 1.5Z" /></svg>
+          {{ t('Ferramentas') }}
+        </p>
+        <NuxtLink v-for="l in TOOLS" :key="l.to" :to="l.to" class="vh-dr-a">{{ label(l) }}</NuxtLink>
+        <a v-if="cortaStudio" :href="cortaStudio" class="vh-dr-a">{{ L('Corta! · Editor de reels', 'Corta! Reel editor') }}</a>
+      </nav>
+
+      <div class="vh-dr-foot">
+        <div class="vh-dr-row">
+          <div class="vh-lang" role="group" aria-label="Idioma / Language">
+            <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
+            <button type="button" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
+          </div>
+          <FontScale />
+          <InstallApp />
+        </div>
+        <div class="vh-dr-row vh-dr-links">
+          <NuxtLink to="/sobre">{{ t('Sobre') }}</NuxtLink>
+          <NuxtLink to="/privacidade">{{ t('Privacidade') }}</NuxtLink>
+          <NuxtLink to="/termos">{{ t('Termos') }}</NuxtLink>
+          <a :href="legacy">{{ L('Versão anterior', 'Previous site') }}</a>
+        </div>
+      </div>
+    </aside>
   </header>
 </template>
 
@@ -73,8 +100,10 @@ const siteCfg = useSiteConfig()
 const lightGlass = computed(() => siteCfg.value.header?.light_style === 'glass')
 // Topo do site: tres destinos. A Rede e um app a parte em /rede/, entao vai como link
 // normal; o resto das secoes vive no menu hamburguer da esquerda.
-const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/rede/', l: 'Rede', ext: true }]
-const SECTIONS = [{ to: '/barragens', l: 'Barragens' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/videos', l: 'Vídeos' }, { to: '/radio', l: 'Rádio' }, { to: '/cameras', l: 'Câmeras' }, { to: '/sobre', l: 'Sobre' }]
+type NavLink = { to: string; l: string; ext?: boolean }
+const LINKS: NavLink[] = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/rede/', l: 'Rede', ext: true }]
+const SECTIONS: NavLink[] = [{ to: '/barragens', l: 'Barragens' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/videos', l: 'Vídeos' }, { to: '/radio', l: 'Rádio' }, { to: '/cameras', l: 'Câmeras' }, { to: '/sobre', l: 'Sobre' }]
+const NAV_GROUP: NavLink[] = [...LINKS, ...SECTIONS]
 const COLLECTION = [{ to: '/conta', l: 'Rede do Vulcão' }, { to: '/boletim', l: 'Boletim', en: 'Bulletin' }, { to: '/pessoas', l: 'Pessoas' }, { to: '/projetos', l: 'Projetos' }]
 const TOOLS = [{ to: '/ferramentas', l: 'Ferramentas abertas', en: 'Open tools' }, { to: '/isso-me-afeta', l: 'Isso me afeta?' }, { to: '/agua-em-numeros', l: 'Água em números' }, { to: '/quem-bebe', l: 'Quem bebe?' }, { to: '/boatos', l: 'Boatos e fatos' }, { to: '/leitor', l: 'Leitor de estudos' }, { to: '/perguntas', l: 'Perguntas sem resposta' }, { to: '/editais', l: 'Editais', en: 'Open calls' }, { to: '/oportunidades', l: 'Oportunidades' }]
 const open = ref(false), solid = ref(false), hidden = ref(false), compact = ref(false), tight = ref(false)
@@ -253,7 +282,21 @@ html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
 .vh-lang button.on { opacity:1; background:var(--acc); color:#fff }
 .vh-ic { all:unset; box-sizing:border-box; cursor:pointer; width:40px; height:40px; display:inline-grid; place-items:center; border-radius:50%; transition:background .25s } .vh-ic:hover { background:color-mix(in srgb, currentColor 12%, transparent) } .vh-ic:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
 .vh-burger { display:none } .vh-burger-l { display:inline-grid } .vh-burger path { transition:transform .3s var(--ease); transform-origin:center } .vh.open .vh-burger .l1 { transform:translateY(4px) rotate(45deg) } .vh.open .vh-burger .l2 { transform:translateY(-4px) rotate(-45deg) }
-.vh-sheet { display:none }
+.vh-dr-bd { position:fixed; inset:0; z-index:128; background:rgba(6,5,4,.5); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px) }
+.vh-drawer { position:fixed; top:0; bottom:0; left:0; z-index:129; width:min(392px,90vw); display:flex; flex-direction:column; gap:1.05rem; padding:14px 16px calc(16px + env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; background:color-mix(in srgb, var(--vh-bg) 88%, transparent); -webkit-backdrop-filter:blur(26px) saturate(1.6); backdrop-filter:blur(26px) saturate(1.6); border-right:1px solid var(--vh-br); box-shadow:0 24px 70px rgba(0,0,0,.45); color:var(--ink); transform:translateX(-102%); visibility:hidden; transition:transform .3s var(--ease), visibility .3s }
+.vh.open .vh-drawer { transform:none; visibility:visible }
+.vh-dr-top { display:flex; flex-direction:column; gap:.4rem }
+.vh-dr-search, .vh-dr-acct { display:flex; align-items:center; gap:.5rem; min-height:44px; padding:0 .9rem; border-radius:14px; border:1px solid color-mix(in srgb, currentColor 16%, transparent); background:color-mix(in srgb, currentColor 6%, transparent); color:inherit; font:500 .95rem/1 var(--sans); text-decoration:none; cursor:pointer }
+.vh-dr-search:hover, .vh-dr-acct:hover { background:color-mix(in srgb, currentColor 12%, transparent) }
+.vh-dr-group { display:flex; flex-direction:column; gap:1px }
+.vh-dr-k { display:flex; align-items:center; gap:.4rem; margin:0 0 .25rem; font:600 .7rem/1 var(--sans); letter-spacing:.15em; text-transform:uppercase; color:var(--mut) }
+.vh-dr-a { display:flex; align-items:center; min-height:38px; padding:0 .55rem; border-radius:10px; font:400 1rem/1.15 var(--sans); color:inherit; text-decoration:none }
+.vh-dr-a:hover { background:color-mix(in srgb, currentColor 9%, transparent) }
+.vh-dr-a[aria-current=page] { color:var(--acc-t) }
+.vh-dr-foot { margin-top:auto; display:flex; flex-direction:column; gap:.55rem; padding-top:.7rem; border-top:1px solid color-mix(in srgb, currentColor 14%, transparent) }
+.vh-dr-row { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem }
+.vh-dr-links a { font:500 .78rem/1 var(--sans); letter-spacing:.04em; text-transform:uppercase; opacity:.8; text-decoration:none; padding:.35rem .1rem }
+.vh-dr-links a:hover { opacity:1 }
 @media (max-width:1280px) { .vh-nav a { padding:0 .6rem; letter-spacing:.06em } }
 @media (max-width:1559px) and (min-width:1001px) { .vh-wm { display:none } }
 @media (max-width:1100px) { .vh-nav a { padding:0 .7rem } }
