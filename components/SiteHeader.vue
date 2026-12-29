@@ -1,33 +1,18 @@
 <template>
   <header class="vh vh-shared" :class="{ open, solid, hero: onHero, hide: hidden, compact, tight, 'vh-fit-pending': !fitReady, 'ls-glass': lightGlass }" ref="hdr" @keydown.tab="cycleSheetFocus">
     <div class="vh-bar">
+      <button type="button" ref="burger" class="vh-ic vh-burger vh-burger-l" :aria-expanded="open" aria-controls="vh-sheet" :aria-label="open ? L('Fechar menu', 'Close menu') : t('Menu')" @click="open = !open">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 8h16" /><path class="l2" d="M4 16h16" /></svg>
+      </button>
       <NuxtLink to="/" class="vh-logo" data-cursor="início" :aria-label="t('Observatório do Vulcão')">
         <span class="vh-v" :style="wolfMark" aria-hidden="true" />
         <span class="vh-wm">{{ t('Observatório do Vulcão') }}</span>
       </NuxtLink>
       <nav id="site-nav" class="vh-nav" :aria-label="t('Principal')">
-        <NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to" :class="{ off: li(l) >= visCount }">{{ t(l.l) }}</NuxtLink>
-        <div class="vh-mais" ref="maisBox">
-          <button type="button" ref="moreButton" class="vh-mais-btn" :aria-expanded="maisOpen" aria-controls="vh-more-links" @click="maisOpen = !maisOpen">
-            {{ t('Mais') }}
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-          </button>
-          <div v-if="maisOpen" id="vh-more-links" class="vh-mais-panel">
-            <NuxtLink v-for="l in LINKS.slice(visCount)" :key="l.to" :to="l.to" @click="maisOpen = false">{{ t(l.l) }}</NuxtLink>
-            <p class="vh-group-label">{{ t('Acervo') }}</p>
-            <NuxtLink v-for="l in COLLECTION" :key="l.to" :to="l.to" @click="maisOpen = false">{{ label(l) }}</NuxtLink>
-            <p class="vh-group-label">{{ t('Ferramentas') }}</p>
-            <NuxtLink v-for="l in TOOLS" :key="l.to" :to="l.to" @click="maisOpen = false">{{ label(l) }}</NuxtLink>
-            <a v-if="cortaStudio" :href="cortaStudio" @click="maisOpen = false">{{ L('Corta! · Editor de reels', 'Corta! Reel editor') }}</a>
-            <div v-if="tight" class="vh-mais-tools">
-              <div class="vh-lang" role="group" aria-label="Idioma / Language">
-                <button type="button" :class="{ on: locale === 'pt' }" :aria-pressed="locale === 'pt'" @click="setLocale('pt')">PT</button>
-                <button type="button" :class="{ on: locale === 'en' }" :aria-pressed="locale === 'en'" @click="setLocale('en')">EN</button>
-              </div>
-              <FontScale />
-            </div>
-          </div>
-        </div>
+        <template v-for="l in LINKS" :key="l.to">
+          <a v-if="l.ext" :href="l.to" :class="{ off: li(l) >= visCount }">{{ t(l.l) }}</a>
+          <NuxtLink v-else :to="l.to" :class="{ off: li(l) >= visCount }">{{ t(l.l) }}</NuxtLink>
+        </template>
       </nav>
       <div class="vh-tools">
         <NuxtLink to="/conta" class="vh-cta" :class="{ 'vh-cta-public': !me }" :aria-label="me ? undefined : t('Entrar · Boletim')" data-cursor="html">
@@ -47,9 +32,6 @@
           <svg v-if="isDark" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" /></svg>
           <svg v-else viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
         </button>
-        <button type="button" ref="burger" class="vh-ic vh-burger" :aria-expanded="open" aria-controls="vh-sheet" :aria-label="open ? L('Fechar menu', 'Close menu') : t('Menu')" @click="open = !open">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 8h16" /><path class="l2" d="M4 16h16" /></svg>
-        </button>
       </div>
     </div>
     <div id="vh-sheet" ref="sheet" class="vh-sheet" :aria-hidden="!open" :inert="!open" data-lenis-prevent @click.self="closeSheet()" @click="onNav">
@@ -57,7 +39,13 @@
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.8-3.8" /></svg>
         {{ t('Buscar no site') }}
       </button>
-      <nav class="vh-big" :aria-label="t('Principal')"><NuxtLink v-for="l in LINKS" :key="l.to" :to="l.to">{{ t(l.l) }}</NuxtLink></nav>
+      <nav class="vh-big" :aria-label="t('Principal')">
+        <template v-for="l in LINKS" :key="l.to">
+          <a v-if="l.ext" :href="l.to">{{ t(l.l) }}</a>
+          <NuxtLink v-else :to="l.to">{{ t(l.l) }}</NuxtLink>
+        </template>
+        <NuxtLink v-for="l in SECTIONS" :key="l.to" :to="l.to">{{ t(l.l) }}</NuxtLink>
+      </nav>
       <nav class="vh-tidx" :aria-label="t('Acervo')">
         <span class="vh-tidx-k" aria-hidden="true">{{ t('Acervo') }}</span>
         <NuxtLink v-for="l in COLLECTION" :key="l.to" :to="l.to" class="vh-tidx-a">{{ label(l) }}</NuxtLink>
@@ -83,22 +71,21 @@
 <script setup lang="ts">
 const siteCfg = useSiteConfig()
 const lightGlass = computed(() => siteCfg.value.header?.light_style === 'glass')
-const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/barragens', l: 'Barragens' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/videos', l: 'Vídeos' }, { to: '/radio', l: 'Rádio' }, { to: '/cameras', l: 'Câmeras' }, { to: '/sobre', l: 'Sobre' }]
+// Topo do site: tres destinos. A Rede e um app a parte em /rede/, entao vai como link
+// normal; o resto das secoes vive no menu hamburguer da esquerda.
+const LINKS = [{ to: '/', l: 'Início' }, { to: '/mapa', l: 'Mapa' }, { to: '/rede/', l: 'Rede', ext: true }]
+const SECTIONS = [{ to: '/barragens', l: 'Barragens' }, { to: '/explorar', l: 'Explorar' }, { to: '/posts', l: 'Posts' }, { to: '/fontes', l: 'Fontes' }, { to: '/soberania', l: 'Soberania' }, { to: '/jornal', l: 'Jornal' }, { to: '/videos', l: 'Vídeos' }, { to: '/radio', l: 'Rádio' }, { to: '/cameras', l: 'Câmeras' }, { to: '/sobre', l: 'Sobre' }]
 const COLLECTION = [{ to: '/conta', l: 'Rede do Vulcão' }, { to: '/boletim', l: 'Boletim', en: 'Bulletin' }, { to: '/pessoas', l: 'Pessoas' }, { to: '/projetos', l: 'Projetos' }]
 const TOOLS = [{ to: '/ferramentas', l: 'Ferramentas abertas', en: 'Open tools' }, { to: '/isso-me-afeta', l: 'Isso me afeta?' }, { to: '/agua-em-numeros', l: 'Água em números' }, { to: '/quem-bebe', l: 'Quem bebe?' }, { to: '/boatos', l: 'Boatos e fatos' }, { to: '/leitor', l: 'Leitor de estudos' }, { to: '/perguntas', l: 'Perguntas sem resposta' }, { to: '/editais', l: 'Editais', en: 'Open calls' }, { to: '/oportunidades', l: 'Oportunidades' }]
 const open = ref(false), solid = ref(false), hidden = ref(false), compact = ref(false), tight = ref(false)
 const visCount = ref(LINKS.length)
 const fitReady = ref(false)
-const maisOpen = ref(false)
-const maisBox = ref<HTMLElement | null>(null)
 const li = (l: { to: string }) => LINKS.findIndex((x) => x.to === l.to)
 const hdr = ref<HTMLElement | null>(null)
 const burger = ref<HTMLButtonElement | null>(null)
-const moreButton = ref<HTMLButtonElement | null>(null)
 const sheet = ref<HTMLElement | null>(null)
 const sheetSearch = ref<HTMLButtonElement | null>(null)
 function closeSheet() { open.value = false; burger.value?.focus({ preventScroll: true }) }
-function closeMore() { maisOpen.value = false; moreButton.value?.focus({ preventScroll: true }) }
 function cycleSheetFocus(event: KeyboardEvent) {
   if (!open.value || !hdr.value) return
   const items = [...hdr.value.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.tabIndex >= 0 && el.getClientRects().length && getComputedStyle(el).visibility === 'visible')
@@ -158,9 +145,7 @@ onMounted(() => {
   }); mo.observe(root, { attributes: true, attributeFilter: ['style', 'class'] })
   document.fonts?.ready.then(scheduleFit)
   const stop = watch(loc0, scheduleFit)
-  const onDoc = (e: PointerEvent) => { if (maisOpen.value && maisBox.value && !maisBox.value.contains(e.target as Node)) maisOpen.value = false }
-  addEventListener('pointerdown', onDoc)
-  onBeforeUnmount(() => { mounted = false; cancelAnimationFrame(fitRaf); ro.disconnect(); mo.disconnect(); stop(); removeEventListener('pointerdown', onDoc) })
+  onBeforeUnmount(() => { mounted = false; cancelAnimationFrame(fitRaf); ro.disconnect(); mo.disconnect(); stop() })
 })
 const route = useRoute()
 const me = ref<{ email: string; name: string } | null>(null)
@@ -182,7 +167,7 @@ onMounted(() => {
   const onScroll = () => { if (!tick) tick = requestAnimationFrame(f) }
   const mv = (e: PointerEvent) => root.classList.toggle('cur-foot', !!(e.target as Element | null)?.closest?.('footer.foot'))
   const onFocus = () => { hidden.value = false }
-  const onKey = (e: KeyboardEvent) => { if (e.key !== 'Escape' || e.defaultPrevented) return; if (open.value) closeSheet(); else if (maisOpen.value) closeMore() }
+  const onKey = (e: KeyboardEvent) => { if (e.key !== 'Escape' || e.defaultPrevented) return; if (open.value) closeSheet() }
   f(); addEventListener('scroll', onScroll, { passive: true }); addEventListener('pointermove', mv, { passive: true }); addEventListener('keydown', onKey)
   const header = hdr.value; header?.addEventListener('focusin', onFocus)
   onBeforeUnmount(() => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', mv); removeEventListener('keydown', onKey); header?.removeEventListener('focusin', onFocus); cancelAnimationFrame(tick); root.classList.remove('cur-foot', 'menu-open', 'hdr-hide') })
@@ -199,7 +184,7 @@ watch(open, async (v) => {
   }
 })
 const onNav = (e: Event) => { if ((e.target as HTMLElement).closest('a')) open.value = false }
-watch(() => route.fullPath, () => { open.value = false; maisOpen.value = false })
+watch(() => route.fullPath, () => { open.value = false })
 const { choice, isDark } = useTheme()
 const wolfMark = { maskImage: `url(${useRuntimeConfig().app.baseURL}icons/wolf.svg)`, WebkitMaskImage: `url(${useRuntimeConfig().app.baseURL}icons/wolf.svg)` }
 const { t, locale, setLocale } = useLocale()
@@ -223,7 +208,7 @@ html.light .vh.hero:not(.ls-glass) { --vh-ink:#0d0d0d; --vh-bg:rgba(255,250,252,
 html.light .vh.hero:not(.ls-glass) .vh-nav a[aria-current=page] { color:var(--acc-t); background:color-mix(in srgb, var(--acc) 14%, transparent) }
 html.light .vh.hero:not(.ls-glass) .vh-lang { background:rgba(13,13,13,.07) }
 html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
-.vh-bar { max-width:1440px; margin-inline:auto; height:56px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:1rem; padding:0 8px 0 18px; border-radius:99px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s, box-shadow .35s, color .35s }
+.vh-bar { max-width:1440px; margin-inline:auto; height:56px; display:grid; grid-template-columns:auto auto 1fr auto; align-items:center; gap:1rem; padding:0 8px 0 18px; border-radius:99px; background:var(--vh-bg); border:1px solid var(--vh-br); -webkit-backdrop-filter:blur(22px) saturate(1.7); backdrop-filter:blur(22px) saturate(1.7); box-shadow:var(--vh-sh), inset 0 1px 0 rgba(255,255,255,.22); transition:background .35s, border-color .35s, box-shadow .35s, color .35s }
 .vh a, .vh button { font-family:var(--sans); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent }
 .vh a:focus-visible, .vh button:focus-visible { outline:2px solid var(--acc); outline-offset:2px }
 .vh-logo { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; white-space:nowrap; font:600 13px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase }
@@ -267,7 +252,7 @@ html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
 .vh-lang button { all:unset; box-sizing:border-box; cursor:pointer; min-width:34px; min-height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:99px; font:600 13px/1 var(--sans); letter-spacing:.08em; opacity:.75; transition:background .25s, color .25s, opacity .25s } .vh-lang button:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
 .vh-lang button.on { opacity:1; background:var(--acc); color:#fff }
 .vh-ic { all:unset; box-sizing:border-box; cursor:pointer; width:40px; height:40px; display:inline-grid; place-items:center; border-radius:50%; transition:background .25s } .vh-ic:hover { background:color-mix(in srgb, currentColor 12%, transparent) } .vh-ic:focus-visible { outline:2px solid var(--acc); outline-offset:1px }
-.vh-burger { display:none } .vh-burger path { transition:transform .3s var(--ease); transform-origin:center } .vh.open .vh-burger .l1 { transform:translateY(4px) rotate(45deg) } .vh.open .vh-burger .l2 { transform:translateY(-4px) rotate(-45deg) }
+.vh-burger { display:none } .vh-burger-l { display:inline-grid } .vh-burger path { transition:transform .3s var(--ease); transform-origin:center } .vh.open .vh-burger .l1 { transform:translateY(4px) rotate(45deg) } .vh.open .vh-burger .l2 { transform:translateY(-4px) rotate(-45deg) }
 .vh-sheet { display:none }
 @media (max-width:1280px) { .vh-nav a { padding:0 .6rem; letter-spacing:.06em } }
 @media (max-width:1559px) and (min-width:1001px) { .vh-wm { display:none } }
