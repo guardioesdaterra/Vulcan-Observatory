@@ -3,6 +3,13 @@
     <PageHead :kicker="t('Acervo do Observatório')" :title="t('Biblioteca do Vulcão')" :lede="t('Documentário, pessoas e instituições, pesquisas e registros sobre o território, com links para as fontes.')" />
     <p class="lib-note mono">{{ note }}</p>
 
+    <!-- A biblioteca passa a carregar tambem o que a home mostrava: a introducao com a contagem de
+         cada acervo e o painel de cultura, para nada ficar so na home. -->
+    <section class="lib-home">
+      <HomeLibrary :counts="libCounts" />
+      <div class="lib-culture"><Defer><LazyCulturePanel hydrate-on-idle /></Defer></div>
+    </section>
+
     <section class="lib-hero gl gl-panel">
       <div>
         <p class="mono lib-k">{{ t('Documentário') }}</p>
@@ -84,6 +91,23 @@
 </template>
 
 <script setup lang="ts">
+// Counts for the library intro, the same numbers the home shows.
+const { data: libCanais } = await useFetch<any>(`${useRuntimeConfig().app.baseURL}data/canais.json`, { server: false, default: () => ({ items: [] }) })
+const { data: libAgents } = await useFetch<any[]>(`${useRuntimeConfig().app.baseURL}data/eg-agents.json`, { server: false, default: () => [] })
+const libEnts = await useEntities()
+const libPosts = await usePosts()
+const libCounts = computed(() => {
+  const ents = (ty: string) => libEnts.value.entities.filter((e) => e.type === ty).length
+  return {
+    manchetes: ents('noticia'),
+    posts: (libPosts.value as any[])?.length ?? 0,
+    agentes: (libAgents.value ?? []).length,
+    canais: libCanais.value?.items?.length ?? 0,
+    espacos: ents('espaco_cultural'),
+    nascentes: ents('nascente'),
+  }
+})
+
 import { FILM, PEOPLE, SOURCES_NOTE } from '~/content/library'
 import researchData from '~/content/library-research-preview.json'
 import territorialData from '~/content/library-culture-preview.json'
@@ -198,4 +222,6 @@ section { margin-bottom:clamp(3rem,7vw,5.5rem) }
 .lib-src { list-style:none; margin:.4rem 0 0; padding:0; display:grid; gap:.3rem; font-size:.8rem }
 .lib-src a { color:var(--acc-t); text-decoration:underline; text-underline-offset:3px }
 .mut { color:var(--mut) }
+.lib-home { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0 }
+.lib-culture { margin-top: clamp(1.5rem, 3vw, 2.5rem) }
 </style>

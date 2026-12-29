@@ -14,10 +14,12 @@
     <!-- 01 MANIFESTO -->
     <section id="manifesto" class="vbg sec manifesto" style="margin-top:0">
       <BgVideo clip="scene-01" bg="bg-01" :bubble="false" />
-      <div class="ctv-slot"><ChapterTv clip="scene-01" bg="bg-01" /></div>
       <div class="fs-row fs-r"><FaunaSil id="puma" /></div>
-      <div class="chap mono"><b>01</b><i /></div>
-      <h2 class="display home-manifesto-h">{{ t(`Manifesto`) }}</h2>
+      <HomeChapter n="01" quote="Uma história pode ser contada de muitas formas, mas qualquer objeto ou evento observado só pode ser conhecido a partir da visão de um observador." :kicker="t('Manifesto')" clip="scene-01" bg="bg-01">
+        <h2 class="display home-manifesto-h">{{ t(`Manifesto`) }}</h2>
+        <p>{{ t(`Nos 1.300 metros de altitude, um vulcão milenar colapsado de 33 km guarda águas medicinais e riquezas do futuro.`) }}</p>
+        <template #cta><NuxtLink class="hch-cta" to="/explorar#xp-prata">{{ t(`Fonte das medidas`) }}</NuxtLink></template>
+      </HomeChapter>
       <div ref="manifesto" class="man-beats">
         <div v-for="(b, i) in MAN" :key="i" class="man-b">
           <span class="mono man-k">{{ locale === 'en' ? b.ken : b.kpt }}</span>
@@ -33,8 +35,9 @@
     <!-- 06 CALDERA -->
     <section id="caldera" class="vbg sec descent">
       <BgVideo clip="scene-10" bg="bg-10" :bubble="false" />
-      <div class="ctv-slot"><ChapterTv clip="scene-10" bg="bg-10" /></div>
-      <div class="chap mono"><b>02</b><i /><span>{{ t(`A caldeira`) }}</span></div>
+      <HomeChapter n="02" :kicker="t(`A caldeira`)" clip="scene-10" bg="bg-10">
+        <h2 class="display big">{{ t(`O vulcão`) }}<br /><i class="o">{{ t(`inteiro`) }}</i></h2>
+      </HomeChapter>
       <div class="fs-row fs-l"><FaunaSil id="scinax" /></div>
       <div ref="dWrap" class="d-wrap" :style="{ '--di': dActive }">
         <figure class="d-fig"><div class="d-frame"><img :src="img('fig-dem-3d')" :alt="t(`Relevo 3D do maciço de Poços de Caldas, visto do sul para o norte`)" loading="lazy" decoding="async" width="1600" height="1100" /></div><figcaption class="mono cap">{{ t(`Relevo SRTM em 3D, exagero vertical de 3,5×. Fonte: Grohmann, Riccomini e Alves, Computers & Geosciences 33 (2007)`) }}</figcaption>
@@ -50,10 +53,11 @@
     <!-- 07 CAMADAS -->
     <section id="camadas" class="vbg sec gcol">
       <BgVideo clip="scene-02" bg="bg-02" :bubble="false" />
-      <div class="ctv-slot"><ChapterTv clip="scene-02" bg="bg-02" /></div>
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
-      <div class="chap mono"><b>03</b><i /><span>{{ t(`Camadas do vulcão`) }}</span></div>
-      <h2 class="display big">{{ t(`Um vulcão,`) }}<br /><i class="o">{{ t(`cinco camadas`) }}</i></h2>
+      <HomeChapter n="03" quote="Podemos nos perguntar que tipo de imagem ou informação essas águas profundas estão transmitindo." :kicker="t('Camadas do vulcão')" clip="scene-02" bg="bg-02">
+        <h2 class="display big">{{ t(`Um vulcão,`) }}<br /><i class="o">{{ t(`cinco camadas`) }}</i></h2>
+        <template #cta><NuxtLink class="hch-cta" to="/explorar">{{ t(`Explorar`) }}</NuxtLink></template>
+      </HomeChapter>
       <div class="fs-row fs-r"><FaunaSil id="vespa" /></div>
       <div class="layers" @mouseleave="lActive = lActive">
         <NuxtLink v-for="(p, i) in LAYERS" :key="p.n" :to="p.to" class="layer" :class="{ on: i === lActive }" data-cursor="ver" @mouseenter="lActive = i" @focus="lActive = i">
@@ -68,15 +72,12 @@
     <!-- 08 TERRAS RARAS -->
     <section id="terras-raras" class="vbg sec dark rush">
       <BgVideo clip="scene-09" bg="bg-09" :bubble="false" />
-      <div class="ctv-slot"><ChapterTv clip="scene-09" bg="bg-09" /></div>
-      <div class="chap mono"><b>04</b><i /><span>{{ t(`A corrida das terras raras`) }}</span></div>
+      <HomeChapter n="04" :kicker="t(`A corrida das terras raras`)" clip="scene-09" bg="bg-09">
+        <h2 class="display big">{{ t(`Água não é`) }}<br /><i class="o">{{ t(`minério`) }}</i></h2>
+        <template #cta><a class="hch-cta" href="#demandas">{{ t(`As 12 demandas`) }}</a></template>
+      </HomeChapter>
       <Defer><LazyRushDeep hydrate-on-visible /></Defer>
-      <div class="rush-cases">
-        <div class="r-blk rv"><div class="mono">{{ t(`Poços de Caldas · Viridis`) }}</div><h3 class="display">Colossus</h3><p>{{ t(`Licença prévia aprovada pela Câmara de Atividades Minerárias do Copam em 19 de dezembro de 2025, por 10 votos a favor e nenhum contra. O MPF aponta que a área é de recarga do Aquífero Alcalino de Poços de Caldas e que o projeto prevê a supressão de 98 nascentes.`) }}</p><p class="mono rush-src"><a href="https://g1.globo.com/mg/sul-de-minas/noticia/2025/12/19/copam-aprova-licenciamento-ambiental-para-exploracao-de-terras-raras-em-mg.ghtml" target="_blank" rel="noopener">g1, 19/12/2025</a> · <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-mg/noticias/mpf-recomenda-a-retirada-de-pauta-de-votacao-de-processos-de-licenciamento-sobre-terras-raras-em-mg" target="_blank" rel="noopener">MPF, 25/11/2025</a></p></div>
-        <div class="r-blk rv"><div class="mono">{{ t(`Caldas · Meteoric`) }}</div><h3 class="display">Caldeira</h3><p>{{ t(`Licença prévia aprovada em 19 de dezembro de 2025. Segundo o MPF, a mineração fica a 1,83 km da barragem de rejeitos da unidade da INB em Caldas, que trata minério de urânio e operou de 1982 a 1995.`) }}</p><p class="mono rush-src"><a href="https://g1.globo.com/mg/sul-de-minas/noticia/2025/12/19/copam-aprova-licenciamento-ambiental-para-exploracao-de-terras-raras-em-mg.ghtml" target="_blank" rel="noopener">g1, 19/12/2025</a> · <a href="https://www.mpf.mp.br/o-mpf/unidades/pr-mg/noticias/mpf-recomenda-a-retirada-de-pauta-de-votacao-de-processos-de-licenciamento-sobre-terras-raras-em-mg" target="_blank" rel="noopener">MPF, 25/11/2025</a> · <a href="https://www.inb.gov.br/Detalhe/Conteudo/-nota-de-esclarecimento/Origem/394" target="_blank" rel="noopener">INB</a></p></div>
-        <div class="r-blk rv"><div class="mono">{{ t(`Na Justiça · setembro de 2026`) }}</div><h3 class="display">{{ t(`Ação civil pública`) }}</h3><p>{{ t(`Entidades civis questionam o licenciamento dos dois projetos. O MPF defende suspender o licenciamento até a ANSN concluir parecer sobre os riscos radiológicos. A juíza determinou que a ANSN reavalie os riscos.`) }}</p><p class="mono rush-src"><a href="https://pocosja.com.br/noticia/cidade/2026/09/10/acao-civil-publica-questiona-licenciamento-de-terras-raras-em-pocos-e-regiao/" target="_blank" rel="noopener">PoçosJá, 10/09/2026</a></p></div>
-        <figure class="r-fig"><img :src="img('fig-rare-earth-map')" :alt="t(`Mapa de processos de terras raras ao redor do planalto, por titular`)" loading="lazy" width="1800" height="1300" /></figure>
-      </div>
+      <RareEarthCases />
       <h3 id="demandas" class="display demands-h big">{{ t(`12 demandas`) }}</h3>
       <p class="mono mut dm-intro">{{ t(`Da Agenda de Reivindicações Terras Raras no Planalto Vulcânico, Terra Viva / Água Rara, Poços de Caldas, 25 de junho de 2026. Resumo do site, a íntegra está na fonte.`) }}</p>
       <ol class="demands">
@@ -94,10 +95,11 @@
     <!-- 09 BARRAGEM: um bloco só (manchete, trecho do filme, quadro oficial, detalhes) -->
     <section id="barragem" class="vbg sec dark dam">
       <BgVideo clip="scene-11" bg="bg-11" :bubble="false" />
-      <div class="ctv-slot"><ChapterTv clip="scene-11" bg="bg-11" /></div>
-      <div class="chap mono"><b>05</b><i /><span>{{ t(`Barragem`) }}</span></div>
-      <h2 class="display big">{{ t(`Barragens em Caldas`) }}{{ damLevels ? ': ' + damLevels : '' }}</h2>
-      <p class="dam-l">{{ damUntil ? t(`Boletim da ANM, dados até`) + ' ' + damUntil + '.' : t(`Boletim da ANM.`) }} {{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
+      <HomeChapter n="05" quote="Já sabemos que a exploração comercial de urânio em Águas da Prata teria o potencial para destruir totalmente aquilo que hoje conhecemos como Águas da Prata." :kicker="t('Barragem')" clip="scene-11" bg="bg-11">
+        <h2 class="display big">{{ t(`Barragens em Caldas`) }}{{ damLevels ? ': ' + damLevels : '' }}</h2>
+        <p>{{ damUntil ? t(`Boletim da ANM, dados até`) + ' ' + damUntil + '.' : t(`Boletim da ANM.`) }} {{ t(`Só o que tem fonte pública, com link e data. Nada aqui é acusação.`) }}</p>
+        <template #cta><NuxtLink class="hch-cta" to="/barragens">{{ t(`Barragens`) }}</NuxtLink></template>
+      </HomeChapter>
       <Defer><LazyDamClip hydrate-on-visible /></Defer>
       <Defer><LazyDamBlock hydrate-on-visible /></Defer>
     </section>
@@ -105,10 +107,11 @@
     <!-- 03 CIDADES -->
     <section id="cidades" class="vbg sec cities">
       <BgVideo clip="scene-04" bg="bg-04" :bubble="false" />
-      <div class="ctv-slot"><ChapterTv clip="scene-04" bg="bg-04" /></div>
       <div class="fs-row fs-l"><FaunaSil id="graxaim" /></div>
-      <div class="chap mono"><b>06</b><i /><span>{{ t(`Treze cidades`) }}</span></div>
-      <h2 class="display big">{{ t(`Treze cidades,`) }}<br /><i class="o">{{ t(`uma caldeira`) }}</i></h2>
+      <HomeChapter n="06" :kicker="t('Treze cidades')" clip="scene-04" bg="bg-04">
+        <h2 class="display big">{{ t(`Treze cidades,`) }}<br /><i class="o">{{ t(`uma caldeira`) }}</i></h2>
+        <template #cta><NuxtLink class="hch-cta" to="/explorar#xp-regiao">{{ t(`Explorar`) }}</NuxtLink></template>
+      </HomeChapter>
       <div class="fs-row fs-r"><FaunaSil id="scinax" /></div>
       <Defer><LazyCatRail hydrate-on-visible :kicker="t('Território')" :title="t('Escolha uma cidade')" to="/explorar#xp-regiao">
         <div v-for="(c, i) in CITY_ORDER" :key="c" class="city-w">
@@ -174,9 +177,10 @@
     <!-- 11 DIRETORIO -->
     <section id="diretorio" class="vbg sec dir">
       <BgVideo clip="scene-08" bg="bg-08" :bubble="false" />
-      <div class="ctv-slot"><ChapterTv clip="scene-08" bg="bg-08" /></div>
-      <div class="chap mono"><b>10</b><i /><span>{{ t(`Diretório vivo`) }}</span></div>
-      <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><i class="o">{{ t(`e movimentos`) }}</i></h2>
+      <HomeChapter n="10" :kicker="t('Diretório vivo')" clip="scene-08" bg="bg-08">
+        <h2 class="display big">{{ t(`Coletivos, espaços`) }}<br /><i class="o">{{ t(`e movimentos`) }}</i></h2>
+        <template #cta><NuxtLink class="hch-cta" to="/pessoas">{{ t(`Ver perfis de pessoas`) }}</NuxtLink></template>
+      </HomeChapter>
       <div class="fs-row fs-l"><FaunaSil id="vespa" /></div>
       <p class="dir-stats"><LiveStat :value="stAgents" :label="t(`agentes culturais no mapa`)" :stale="liveStale" /></p>
       <p class="dir-add"><ContributeBtn kind="agente_cultural" :text="t('Adicionar um coletivo ou espaço')" solid /> <AddPersonBtn solid /></p>
@@ -200,12 +204,13 @@
     <!-- 12 CIENCIA -->
     <section id="ciencia" class="vbg sec sci">
       <BgVideo clip="scene-06" bg="bg-06" :bubble="false" />
-      <div class="ctv-slot"><ChapterTv clip="scene-06" bg="bg-06" /></div>
-      <div class="chap mono"><b>11</b><i /><span>{{ t(`Ciência`) }}</span></div>
-      <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
+      <HomeChapter n="11" :kicker="t('Ciência')" clip="scene-06" bg="bg-06">
+        <h2 class="display big">{{ t(`O chão tem memória`) }}</h2>
+        <p>{{ t(`Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.`) }}</p>
+        <template #cta><NuxtLink class="hch-cta" to="/fontes">{{ t(`Fontes`) }}</NuxtLink></template>
+      </HomeChapter>
       <div class="fs-row fs-l"><FaunaSil id="libelula" /></div>
-      <p class="lede">{{ t(`Falhas antigas ainda se movem sob o planalto. Cada furo, cava e pilha de rejeito está sobre um terreno que lembra, e vaza.`) }}</p>
-      <Defer><LazyCatRail hydrate-on-visible :kicker="t('Figuras')" :title="t('Figuras científicas')" to="/fontes">
+      <Defer><LazyCatRail hydrate-on-visible :kicker="t('Figuras')" :title="t('Figuras científicas')" to="/figuras">
         <figure v-for="f in figs" :key="f" class="fig"><img :src="img(f)" :alt="'Figura científica ' + f" loading="lazy" height="520" width="780" /></figure>
       </LazyCatRail></Defer>
       <div class="fs-row fs-r"><FaunaSil id="graxaim" /></div>
@@ -233,9 +238,10 @@
     <!-- 14 CANAIS -->
     <section id="canais" class="vbg sec dir canais">
       <BgVideo clip="scene-07" bg="bg-07" :bubble="false" />
-      <div class="ctv-slot"><ChapterTv clip="scene-07" bg="bg-07" /></div>
-      <div class="chap mono"><b>13</b><i /><span>{{ t(`Quem pode resolver`) }}</span></div>
-      <h2 class="display big">{{ t(`Canais de`) }}<br /><i class="o">{{ t(`denúncia e acesso`) }}</i></h2>
+      <HomeChapter n="13" :kicker="t('Quem pode resolver')" clip="scene-07" bg="bg-07">
+        <h2 class="display big">{{ t(`Canais de`) }}<br /><i class="o">{{ t(`denúncia e acesso`) }}</i></h2>
+        <template #cta><NuxtLink class="hch-cta" to="/perguntas">{{ t(`Perguntas sem resposta`) }}</NuxtLink></template>
+      </HomeChapter>
       <div class="fs-row fs-l"><FaunaSil id="perereca" /></div>
       <p class="dir-stats"><LiveStat :value="stChannels" :label="t(`canais oficiais`)" :stale="liveStale" /></p>
       <div class="dir-bar"><button v-for="k2 in ['', 'ambiental', 'social', 'criminal', 'comunitario', 'camara', 'prefeitura']" :key="k2" class="chip" :class="{ on: ctipo === k2 }" @click="ctipo = k2">{{ t(CHIP[k2] || 'todos') }}</button></div>
@@ -348,10 +354,6 @@ const initials = (s: string) => s.replace(/[^\p{L}\s]/gu, '').split(/\s+/).filte
 
 // Intro text in short beats. Wording is the original paragraph, split; emphasised parts are in k.
 const MAN: { kpt: string; ken: string; src?: boolean; lines: { pt: string; en: string; k?: string[]; big?: boolean }[] }[] = [
-  { kpt: 'Onde', ken: 'Where', src: true, lines: [
-    { pt: 'Nos 1.300 metros de altitude,', en: 'At 1,300 meters of altitude,', k: ['1.300 metros', '1,300 meters'] },
-    { pt: 'um vulcão milenar colapsado de 33 km', en: 'an ancient volcano, collapsed, 33 km wide,', k: ['33 km', '33 km'] },
-    { pt: 'guarda águas medicinais e riquezas do futuro.', en: 'keeps medicinal waters and the riches of the future.', k: ['águas medicinais', 'medicinal waters'] } ] },
   { kpt: 'A pergunta', ken: 'The question', lines: [
     { pt: 'Hoje a pergunta é séria:', en: 'Today the question is serious:' },
     { pt: 'seremos “Zona de Sacrifício” colonial', en: 'will we be a colonial “Sacrifice Zone”', k: ['“Zona de Sacrifício”', '“Sacrifice Zone”'], big: true },
@@ -565,4 +567,63 @@ html.dark .man-l.c1 { background:#c4300f; color:#fff1e8 } html.dark .man-l.c1 em
 .home-remake .mapsec .ms-text,.home-remake .rush-cases,.home-remake .lib-rows,.home-remake .d-wrap{min-width:0}
 .ctv-slot{position:relative;z-index:5;display:flex;justify-content:flex-end;padding:clamp(.8rem,2vw,1.4rem) var(--pad) 0}
 @media (max-width:900px){.ctv-slot{padding:0 var(--pad);justify-content:stretch}}
+
+/* ===== camada de redesenho da home (linguagem editorial do protótipo aprovado) =====
+   Só tipografia, ritmo e superfícies. Nenhum componente original é substituído:
+   o hero de anéis, a galeria "Um vulcão, cinco camadas", o mapa vivo, o diretório,
+   a ciência, a história e os canais continuam os mesmos. */
+.home-remake .sec { padding-block: clamp(4.5rem, 9vw, 8rem) }
+.home-remake .chap {
+  display: flex; align-items: center; gap: .7rem; flex-wrap: nowrap;
+  font: 700 .56rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--mut);
+}
+.home-remake .chap b {
+  color: var(--acc); font-size: .66rem; letter-spacing: .08em;
+  border: 1px solid var(--acc); border-radius: 99px; padding: .28rem .5rem; line-height: 1;
+}
+.home-remake .chap i { width: 22px; height: 1px; background: var(--hair); display: inline-block; flex: 0 0 auto }
+.home-remake .chap span { white-space: nowrap }
+.home-remake .display.big { font-size: clamp(2.6rem, 6.6vw, 5.8rem); line-height: .92; letter-spacing: -.018em; margin-top: 1.1rem }
+.home-remake .display.big .o { color: var(--acc); font-style: italic }
+.home-remake .sec > .display, .home-remake .sec h3.display { letter-spacing: -.012em }
+.home-remake .rush-cases { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem }
+.home-remake .rush-cases .r-blk {
+  padding: 1.35rem 1.35rem 1.2rem; border: 1px solid var(--hair); border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.28));
+  backdrop-filter: blur(6px);
+}
+.home-remake .rush-cases .r-blk .mono:first-child { color: var(--acc-t, var(--acc)); letter-spacing: .16em; text-transform: uppercase; font-size: .54rem }
+.home-remake .rush-cases .r-blk h3 { font-size: clamp(1.6rem, 2.4vw, 2.3rem); margin: .5rem 0 .6rem; line-height: 1 }
+.home-remake .rush-cases .r-blk p { margin: 0 0 .7rem; font-size: .98rem; line-height: 1.45 }
+.home-remake .rush-src { font-size: .58rem; opacity: .85 }
+.home-remake .demands { padding: 0; list-style: none; border-top: 1px solid var(--hair); margin-top: 1.2rem }
+.home-remake .demands li { border-bottom: 1px solid var(--hair) }
+.home-remake .demands summary {
+  display: grid; grid-template-columns: 2.4rem minmax(0,1fr) 1.2rem; align-items: baseline; gap: .8rem;
+  padding: .95rem 0; cursor: pointer; list-style: none;
+}
+.home-remake .demands summary::-webkit-details-marker { display: none }
+.home-remake .demands summary .mono { color: var(--acc); font-size: .62rem; letter-spacing: .1em }
+.home-remake .demands summary .dm-t { font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.35rem); line-height: 1.2; font-weight: 400 }
+.home-remake .demands details[open] summary .dm-t { color: var(--acc-t, var(--acc)) }
+.home-remake .demands details p { margin: 0 0 1rem 3.2rem; max-width: 62ch; font-size: .96rem; line-height: 1.5; color: var(--mut) }
+.home-remake .demands-h.big { font-size: clamp(2rem, 4.6vw, 3.6rem); margin-top: 3rem }
+/* Capitulos 02 e 04: fio editorial sob o cabecalho e respiro antes dos numeros. */
+.home-remake #caldera :deep(.hch), .home-remake #terras-raras :deep(.hch) {
+  padding-bottom: clamp(1.1rem, 2.4vw, 1.8rem);
+  border-bottom: 1px solid var(--hair);
+  margin-bottom: clamp(1.2rem, 2.6vw, 2rem);
+}
+.home-remake #terras-raras .rush-cases { margin-top: clamp(1.6rem, 3vw, 2.4rem) }
+.home-remake #terras-raras :deep(.rd-stats) { margin-top: clamp(1.6rem, 3vw, 2.4rem) }
+/* O documentario de fundo recua: a cena continua la, mas quem manda na leitura e o texto. */
+.home-remake .sec :deep(.bgv-p), .home-remake .sec :deep(.bgv-v) { filter: brightness(.58) saturate(.85) }
+.home-remake .sec :deep(.bgv-scrim) { background: linear-gradient(180deg, rgba(8,7,5,.8), rgba(8,7,5,.62) 45%, rgba(8,7,5,.88)) }
+html.light .home-remake .sec :deep(.bgv-scrim), .home-remake .sec.dark :deep(.bgv-scrim) { background: linear-gradient(180deg, rgba(8,7,5,.8), rgba(8,7,5,.62) 45%, rgba(8,7,5,.88)) }
+html.light .home-remake .sec:not(.dark) :deep(.bgv-scrim) { background: linear-gradient(rgba(253,250,245,.94), rgba(253,250,245,.9) 50%, rgba(253,250,245,.96)) }
+html.light .home-remake .sec:not(.dark) :deep(.bgv-p), html.light .home-remake .sec:not(.dark) :deep(.bgv-v) { filter: brightness(1.02) saturate(.8) opacity(.85) }
+@media (max-width: 800px) {
+  .home-remake .demands details p { margin-left: 0 }
+  .home-remake .chap { font-size: .52rem }
+}
 </style>
