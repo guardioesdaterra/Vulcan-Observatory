@@ -21,7 +21,9 @@ OUT = '/workspace/Vulcan-Observatory/public/data/vulcan/s2c'
 STAC = 'https://data.inpe.br/bdc/stac/v1/search'
 COLL = 'CB4A-WPM-PCA-FUSED-1'
 RADIUS_KM = 2.0
-MINZ, MAXZ = 14, 16
+# z12 e z13 tambem: no zoom de entrada (14.4) o MapLibre pede o tile do zoom inteiro, e um
+# conjunto que so tem z14+ nao desenha nada se a camera parar abaixo disso.
+MINZ, MAXZ = 12, 16
 CITIES = {
     'pocos-de-caldas': (-21.7878, -46.5619), 'aguas-da-prata': (-21.9319, -46.7178),
     'caldas': (-21.9167, -46.3833), 'andradas': (-22.0711, -46.5703),
@@ -87,13 +89,26 @@ def bake(slug, fetch_only=False, tile_only=False, radius_km=None):
             w = from_bounds(*b, transform=s.transform)
             w = rasterio.windows.Window(round(w.col_off), round(w.row_off), round(w.width), round(w.height))
             a = s.read(window=w, out_shape=(3, 200, 200), resampling=rasterio.enums.Resampling.average)
-            return float((a == 0).all(axis=0).mean())
+            empty = float((a == 0).all(axis=0).mean())
+            # Buraco nao e o unico caso ruim: Aguas da Prata voltou 0% de buraco e brilho 1,
+            # ou seja, preenchimento. Tambem nao serve.
+            dark = float((a.mean(axis=0) < 6).mean())
+            return max(empty, dark)
     # Sonda no maximo 3 cenas: cada abertura de COG remoto custa dezenas de segundos.
     # PROBE=0 pula a sonda e usa a cena mais nova.
     if os.environ.get('PROBE') == '0':
         scored = [(0.0, f) for f in feats[:1]]
     else:
-        scored = sorted(((probe(f), f) for f in feats[:3]), key=lambda t: t[0])
+        # Sonda em ordem e para na primeira cena sem buraco: cada abertura de COG remoto custa
+        # uns 30 s e na maioria das cidades a cena mais nova ja cobre a janela inteira.
+        scored = []
+        for f in feats[:3]:
+            sc = probe(f)
+            scored.append((sc, f))
+            print(' sonda', f['id'][-18:], round(sc, 2), flush=True)
+            if sc <= 0.005:
+                break
+        scored.sort(key=lambda t: t[0])
     print(' cobertura', [(round(sc, 2), f['id'][-18:]) for sc, f in scored], flush=True)
     feats = [f for sc, f in scored]
     for f in feats[:3]:
@@ -112,6 +127,11 @@ def bake(slug, fetch_only=False, tile_only=False, radius_km=None):
                     continue
                 more = s.read(window=w)
         need = (arr == 0).all(axis=0)
+        # Leitura na borda da cena volta menor que a janela (Sao Joao: 877 de 2024 colunas).
+        # Sem forma igual, nao da para casar pixel com pixel.
+        if more is not None and (more.shape[1] != arr.shape[1] or more.shape[2] != arr.shape[2]):
+            print(' cena', f['id'][-18:], 'janela parcial', more.shape[1:], '!=', arr.shape[1:], '- ignorada', flush=True)
+            more = None
         if need.any() and more is not None:
             arr[:, need] = more[:, need]
         used.append(f['id'])
@@ -119,6 +139,10 @@ def bake(slug, fetch_only=False, tile_only=False, radius_km=None):
         if not (arr == 0).all(axis=0).any():
             break
     print(' janela', arr.shape, flush=True)
+    # Se nenhuma cena cobre a cidade, nao escreve nada: tile preto e pior que tile nenhum.
+    if float((arr.mean(axis=0) < 6).mean()) > 0.6:
+        print(' sem cobertura util em', slug, '- nada foi gravado', flush=True)
+        return
     os.makedirs(CACHE, exist_ok=True)
     with rasterio.open(cached, 'w', driver='GTiff', height=arr.shape[1], width=arr.shape[2],
                        count=3, dtype=arr.dtype, crs=crs, transform=tr) as c:
@@ -270,12 +294,12 @@ def tile(slug, arr, tr, crs, used=None, when=None):
     total = skipped = 0
     with rasterio.open(tmp) as src:
         # centro da cidade nas coordenadas do raster (metros na UTM), para a mascara de borda
-        _cx, _cy = transform('EPSG:4326', src.crs, [lon], [lat])
-        cxm, cym = _cx[0], _cy[0]
         left, top = src.transform.c, src.transform.f
         lon0, lat0, lon1, lat1 = transform_bounds(src.crs, 'EPSG:4326', left,
                                                   top + src.height * src.transform.e,
                                                   left + src.width * src.transform.a, top)
+        # janela em metros no CRS do raster, para a mascara de borda
+        x0m, y0m, x1m, y1m = transform_bounds('EPSG:4326', src.crs, lon0, lat0, lon1, lat1)
         for z in range(MINZ, MAXZ + 1):
             x0, y0 = deg2num(lat1, lon0, z)
             x1, y1 = deg2num(lat0, lon1, z)
@@ -283,7 +307,10 @@ def tile(slug, arr, tr, crs, used=None, when=None):
                 for y in range(y0, y1 + 1):
                     tlat1, tlon0 = num2deg(x, y, z)
                     tlat0, tlon1 = num2deg(x + 1, y + 1, z)
-                    if tlon0 < lon0 or tlon1 > lon1 or tlat0 < lat0 or tlat1 > lat1:
+                    # Emite tambem o tile que encosta na janela: exigir o tile inteiro dentro
+                    # dela deixava zoom sem nenhum tile (Caldas nao tinha z14, e o zoom de
+                    # entrada pede justamente z14) e o de Andradas virava um retangulo duro.
+                    if tlon1 < lon0 or tlon0 > lon1 or tlat1 < lat0 or tlat0 > lat1:
                         skipped += 1
                         continue
                     l, b, r, t = transform_bounds('EPSG:4326', src.crs, tlon0, tlat0, tlon1, tlat1)
@@ -302,8 +329,11 @@ def tile(slug, arr, tr, crs, used=None, when=None):
                     yy, xx = np.mgrid[0:256, 0:256]
                     px = dst_tr.c + (xx + 0.5) * dst_tr.a
                     py = dst_tr.f + (yy + 0.5) * dst_tr.e
-                    dkm = np.hypot(px - cxm, py - cym) / 1000.0
-                    a = np.clip((RADIUS_KM - dkm) / max(0.35, RADIUS_KM * 0.22), 0, 1)
+                    # distancia ate a borda da janela, em metros: a ultima faixa de 600 m
+                    # desvanece, entao o recorte nao termina em aresta
+                    dpx = np.minimum(px - x0m, x1m - px)
+                    dpy = np.minimum(py - y0m, y1m - py)
+                    a = np.clip(np.minimum(dpx, dpy) / 600.0, 0, 1)
                     rgba = np.dstack([rgb, (a * 255).astype(np.uint8)])
                     Image.fromarray(rgba, 'RGBA').save(os.path.join(d2, f'{y}.png'), optimize=True)
                     total += 1
