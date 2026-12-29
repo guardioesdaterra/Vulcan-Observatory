@@ -375,17 +375,23 @@ function frame(now){
 size();raf=requestAnimationFrame(frame);
 
   if (used) hint.style.display = 'none'
-  // A dica "SEGURE E ARRASTE" sai de cena ao rolar e volta no topo; apos o
-  // primeiro uso (vdock-used) ela some de vez. A interacao do dock nao muda.
-  const semDica = () => {
-    // A dica so aparece na home: no resto do site ela fica no centro do rodape e cai
-    // em cima do texto de qualquer pagina (decisao do dono, dez 2026).
-    const p = route.path.replace(/\/+$/, '') || '/'
-    return p !== '/'
-  }
-  // Fora da home a dica cai sobre o conteudo da pagina, entao ela so vive na home.
+  // A dica "SEGURE E ARRASTE" ensina uma vez e nao volta: some no primeiro uso do
+  // dock ou sozinha depois de alguns segundos, e a partir dai fica desligada.
+  // Enquanto esta de pe ela apenas sai da frente quando a pagina desce.
+  const semDica = () => used
   const tuckHint = () => { if (hint && hint.style.display !== 'none') hint.style.opacity = (semDica() || scrollY > innerHeight * 0.5) ? '0' : '' }
   addEventListener('scroll', tuckHint, { passive: true }); tuckHint()
+  let dicaTimer = 0
+  if (!used && hint) {
+    dicaTimer = window.setTimeout(() => {
+      used = true
+      try { localStorage.setItem(USED_KEY, '1') } catch {}
+      if (!hint) return
+      hint.style.opacity = '0'
+      window.setTimeout(() => { if (hint) hint.style.display = 'none' }, 500)
+    }, 7000)
+  }
+  offs.push(() => clearTimeout(dicaTimer))
   offs.push(() => removeEventListener('scroll', tuckHint))
   // Recolhe a paisagem quando a pagina desce e devolve quando sobe. O dock nunca
   // some: encostar o ponteiro, tocar ou arrastar traz de volta na hora.
