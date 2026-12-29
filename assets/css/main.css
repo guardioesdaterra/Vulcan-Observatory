@@ -52,7 +52,7 @@ main.home .vbg.sec .bgv { -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmln
 .badge { display:inline-block; font:500 0.8125rem/1 var(--sans); letter-spacing:.1em; text-transform:uppercase; padding:6px 10px; border:1px solid var(--hair); border-radius:99px; color:var(--ink) }
 .badge.ok { background:#d03608; border-color:#d03608; color:#fff } .badge.warn { border-color:var(--acc-t); color:var(--acc-t) }
 main { min-height:100vh }
-.foot { background:var(--acc); color:#0e0e0c; padding:14vh var(--pad) 28px; overflow:hidden }
+.foot { background:var(--acc); color:#0e0e0c; padding:14vh var(--pad) 28px; overflow:hidden; position:relative; z-index:2 }
 .foot .big { font:400 clamp(60px,14vw,240px)/.85 var(--serif); letter-spacing:-.03em }
 .foot a { text-underline-offset:3px }
 .fab { position:fixed; right:20px; bottom:calc(20px + var(--dock-h)); z-index:70; background:#d03608; color:#fff; border-radius:99px; padding:16px 24px; text-decoration:none; font:600 0.8125rem/1 var(--sans); letter-spacing:.08em; text-transform:uppercase; box-shadow:0 8px 30px rgba(0,0,0,.3) }
