@@ -270,8 +270,6 @@ const reels = computed(() => props.posts
 <style scoped>
 /* Território em registro: grade editorial densa, preto AMOLED, laranja de acento. */
 .hn{--ice:168,214,255;--ink:#f5efe8;--mut:rgba(240,235,228,.68);color:var(--ink);padding-top:0}
-/* Modo claro: a faixa editorial continua preta (como o Manifesto), com fundo próprio para o texto branco ter contraste. */
-:global(html.light) .hn{background:#0a0a0b;background-image:none}
 .hn-topline>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .hn-topline>span:last-child{white-space:nowrap;text-align:right}
 .hn-topline{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42)}
