@@ -1,0 +1,24 @@
+{
+ "slug": "pocos-de-caldas",
+ "scene": [],
+ "datetime": null,
+ "crs": "EPSG:32723",
+ "radius_km": 1.22,
+ "resolution_m": 2,
+ "tiles": 10,
+ "minzoom": 14,
+ "maxzoom": 16,
+ "bbox": [
+  -46.57374013905127,
+  -21.798886054312085,
+  -46.55004302670523,
+  -21.776736003181348
+ ],
+ "ext": "png",
+ "source": {
+  "name": "CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)",
+  "collection": "CB4A-WPM-PCA-FUSED-1",
+  "href": "https://data.inpe.br/bdc/stac/v1/collections/CB4A-WPM-PCA-FUSED-1",
+  "license": "CC BY 4.0"
+ }
+}

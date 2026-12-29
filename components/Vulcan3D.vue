@@ -443,7 +443,7 @@ async function loadCitySat(c: City) {
   if (!meta || !map) return
   citySatId = 's2c-' + c.slug
   if (!map.getSource(citySatId)) {
-    map.addSource(citySatId, { type: 'raster', tiles: [`${base}data/vulcan/s2c/${c.slug}/{z}/{x}/{y}.jpg`], tileSize: 256, minzoom: meta.minzoom ?? 14, maxzoom: meta.maxzoom ?? 16 })
+    map.addSource(citySatId, { type: 'raster', tiles: [`${base}data/vulcan/s2c/${c.slug}/{z}/{x}/{y}.${meta.ext ?? 'jpg'}`], tileSize: 256, minzoom: meta.minzoom ?? 14, maxzoom: meta.maxzoom ?? 16 })
   }
   map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 1, 'raster-contrast': 0.05 } }, 'buildings-flat')
 }

@@ -14,7 +14,7 @@ import json, math, os, sys, urllib.request
 import numpy as np
 import rasterio
 from rasterio.windows import from_bounds
-from rasterio.warp import transform_bounds, reproject
+from rasterio.warp import transform, transform_bounds, reproject
 from PIL import Image
 
 OUT = '/workspace/Vulcan-Observatory/public/data/vulcan/s2c'
@@ -269,6 +269,9 @@ def tile(slug, arr, tr, crs, used=None, when=None):
         d.write(arr)
     total = skipped = 0
     with rasterio.open(tmp) as src:
+        # centro da cidade nas coordenadas do raster (metros na UTM), para a mascara de borda
+        _cx, _cy = transform('EPSG:4326', src.crs, [lon], [lat])
+        cxm, cym = _cx[0], _cy[0]
         left, top = src.transform.c, src.transform.f
         lon0, lat0, lon1, lat1 = transform_bounds(src.crs, 'EPSG:4326', left,
                                                   top + src.height * src.transform.e,
@@ -292,13 +295,22 @@ def tile(slug, arr, tr, crs, used=None, when=None):
                                   resampling=rasterio.enums.Resampling.bilinear)
                     d2 = os.path.join(OUT, slug, str(z), str(x))
                     os.makedirs(d2, exist_ok=True)
-                    Image.fromarray(np.transpose(out, (1, 2, 0))).save(os.path.join(d2, f'{y}.jpg'),
-                                                                      quality=84, optimize=True)
+                    # Borda em degradê (Main, 16:18): o recorte de 2 m entrava como um retângulo
+                    # de tom mais quente no meio do Sentinel. Aqui cada pixel recebe alfa pela
+                    # distância ao centro do recorte, então a imagem se funde com o mosaico.
+                    rgb = np.transpose(out, (1, 2, 0))
+                    yy, xx = np.mgrid[0:256, 0:256]
+                    px = dst_tr.c + (xx + 0.5) * dst_tr.a
+                    py = dst_tr.f + (yy + 0.5) * dst_tr.e
+                    dkm = np.hypot(px - cxm, py - cym) / 1000.0
+                    a = np.clip((RADIUS_KM - dkm) / max(0.35, RADIUS_KM * 0.22), 0, 1)
+                    rgba = np.dstack([rgb, (a * 255).astype(np.uint8)])
+                    Image.fromarray(rgba, 'RGBA').save(os.path.join(d2, f'{y}.png'), optimize=True)
                     total += 1
     radius_km = round(((lon1 - lon0) * 111.32 * math.cos(math.radians(lat))) / 2, 2)
     meta = {'slug': slug, 'scene': used, 'datetime': when, 'crs': str(crs),
             'radius_km': radius_km, 'resolution_m': 2, 'tiles': total, 'minzoom': MINZ, 'maxzoom': MAXZ,
-            'bbox': [lon0, lat0, lon1, lat1],
+            'bbox': [lon0, lat0, lon1, lat1], 'ext': 'png',
             'source': {'name': 'CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)', 'collection': COLL,
                        'href': 'https://data.inpe.br/bdc/stac/v1/collections/' + COLL, 'license': 'CC BY 4.0'}}
     json.dump(meta, open(os.path.join(OUT, slug, 'meta.json'), 'w'), indent=1)
