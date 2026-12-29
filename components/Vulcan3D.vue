@@ -77,7 +77,7 @@ let ml: typeof import('maplibre-gl') | undefined
 const DISC_KM = 46
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-type Poi = { name: string; type: string; lat: number; lon: number; url?: string; city?: string }
+type Poi = { name: string; type: string; lat: number; lon: number; url?: string; city?: string; rank?: number }
 type City = (typeof RING_CITIES)[number]
 
 const active = ref<string>('')            // slug da cidade aberta (vazio = caldeira)
@@ -226,7 +226,11 @@ function style() {
       // chapada desenha sempre, e e ela que mostra a cidade hoje.
       { id: 'buildings-flat', type: 'fill' as const, source: 'buildings', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e9e3d9', 'fill-opacity': 0.88, 'fill-outline-color': '#5f574d' } },
       { id: 'poi', type: 'circle' as const, source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 4, 'circle-stroke-width': 1.4, 'circle-stroke-color': '#0a0a0a' } },
-      { id: 'poi-label', type: 'symbol' as const, source: 'poi', minzoom: 13.4, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#fff4e2', 'text-halo-color': '#0a0a0a', 'text-halo-width': 1.5 } },
+      // Dois niveis de rotulo: os pontos que definem a cidade aparecem no zoom de entrada,
+      // os secundarios so quando a camera desce. Sem isso, no enquadramento de entrada os
+      // rotulos do centro de Pocos se empilham em quatro linhas.
+      { id: 'poi-label', type: 'symbol' as const, source: 'poi', minzoom: 13.4, filter: ['>=', ['get', 'rank'], 60], layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-padding': 9 }, paint: { 'text-color': '#fff4e2', 'text-halo-color': '#0a0a0a', 'text-halo-width': 1.5 } },
+      { id: 'poi-label-minor', type: 'symbol' as const, source: 'poi', minzoom: 15.2, filter: ['<', ['get', 'rank'], 60], layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 10.5, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-allow-overlap': false, 'text-padding': 9 }, paint: { 'text-color': '#f3e9d8', 'text-halo-color': '#0a0a0a', 'text-halo-width': 1.4 } },
       { id: 'poi-halo', type: 'circle', source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 6, 'circle-opacity': 0, 'circle-blur': 1 } },
       { id: 'city-halo', type: 'circle' as const, source: 'cities', paint: { 'circle-color': '#ff4b1f', 'circle-radius': ['case', ['get', 'major'], 8, 5] as any, 'circle-opacity': 0.24, 'circle-blur': 1.4 } },
       { id: 'city-pt', type: 'circle' as const, source: 'cities', paint: { 'circle-color': ['case', ['get', 'major'], '#ffd23f', '#ff4b1f'] as any, 'circle-radius': ['case', ['get', 'major'], 4.2, 2.8] as any, 'circle-stroke-width': 1, 'circle-stroke-color': '#0a0a0a' } },
@@ -389,7 +393,7 @@ async function loadPois(c: City) {
     const data = await fetch(base + 'data/entities.json').then((r) => r.json()).catch(() => ({ entities: [] }))
     pois.value = (data.entities ?? [])
       .filter((e: any) => e.lat != null && e.lon != null && ['nascente', 'ponto_turistico', 'espaco_cultural'].includes(e.type))
-      .map((e: any) => ({ name: e.name, type: e.type, lat: e.lat, lon: e.lon, url: e.source?.url, city: e.city }))
+      .map((e: any) => ({ name: e.name, type: e.type, lat: e.lat, lon: e.lon, url: e.source?.url, city: e.city, rank: 70 }))
   }
   if (!poiCache[c.slug]) {
     const d = await fetch(`${base}data/vulcan/poi/${c.slug}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
@@ -399,6 +403,7 @@ async function loadPois(c: City) {
       lat: f.geometry.coordinates[1],
       lon: f.geometry.coordinates[0],
       url: f.properties.osm ? 'https://www.openstreetmap.org/' + String(f.properties.osm) : undefined,
+      rank: Number(f.properties.rank) || 50,
     }))
   }
   const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
@@ -520,7 +525,16 @@ function headRect() {
 function drawPois() {
   if (!map) return
   const rect = headRect()
-  const vis = poiList.filter((p) => {
+  // No enquadramento de entrada cabem poucos rotulos: os oito de maior peso e mais perto do
+  // centro da cidade, e o resto so entra quando a camera desce.
+  const c = city.value
+  const z = map.getZoom()
+  let pool = poiList
+  if (c && z < 15) {
+    const km = (p: Poi) => Math.hypot((p.lat - c.lat) * 110.57, (p.lon - c.lon) * 111.32 * Math.cos((c.lat * Math.PI) / 180))
+    pool = [...poiList].sort((a, b) => ((b.rank ?? 50) - (a.rank ?? 50)) || (km(a) - km(b))).slice(0, 8)
+  }
+  const vis = pool.filter((p) => {
     if (!rect) return true
     const pt = map!.project([p.lon, p.lat])
     return !(pt.x > rect.x0 && pt.x < rect.x1 && pt.y > rect.y0 && pt.y < rect.y1)
@@ -528,7 +542,7 @@ function drawPois() {
   const key = vis.map((p) => p.name).join('|')
   if (key === poiKey) return
   poiKey = key
-  setPois(vis.map((p) => ({ type: 'Feature', properties: { name: p.name, type: p.type, url: p.url }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })))
+  setPois(vis.map((p) => ({ type: 'Feature', properties: { name: p.name, type: p.type, url: p.url, rank: p.rank ?? 50 }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })))
 }
 function updateEdgeLabels() {
   if (!map || !map.getLayer('city-label-core')) return
