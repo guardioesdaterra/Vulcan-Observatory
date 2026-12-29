@@ -1,8 +1,8 @@
 <template>
-  <ToolFrame src="/ferramentas/reels/app/" title="Corta!" />
+  <ToolFrame src="/ferramentas/reels/app/" title="Vulcão Edits" />
 </template>
 
 <script setup lang="ts">
 definePageMeta({ dedicatedContribution: true })
-useHead({ title: 'Corta! · Observatório do Vulcão', meta: [{ name: 'description', content: 'Editor de reels' }] })
+useHead({ title: 'Vulcão Edits · Observatório do Vulcão', meta: [{ name: 'description', content: 'Vulcão Edits: cortes, legendas e áudio no navegador' }] })
 </script>
