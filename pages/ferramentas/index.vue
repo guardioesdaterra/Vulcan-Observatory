@@ -61,6 +61,7 @@
     <p class="ft-nota mono">{{ L('Cada ferramenta tem sua cor. O preto é o mesmo em tudo; o resto segue o tema.', 'Each tool has its colour. The black is the same everywhere; the rest follows the theme.') }}</p>
 
     <p class="ft-more">
+      <NuxtLink to="/contribuir" class="btn">{{ L('Contribuir', 'Contribute') }}</NuxtLink>
       <NuxtLink to="/ferramentas/editor" class="btn line">{{ L('Vulcão Editor · vídeo, conversão e áudio', 'Vulcão Editor · video, conversion and audio') }}</NuxtLink>
       <NuxtLink to="/ferramentas/reels" class="btn line">{{ L('Vulcão Edits · cortes, legendas e áudio', 'Vulcão Edits · cuts, captions and audio') }}</NuxtLink>
       <a href="https://github.com/VulcanObservatory" target="_blank" rel="noopener noreferrer" class="btn line">{{ L('Todos os repositórios', 'All repositories') }}</a>
@@ -69,6 +70,9 @@
 </template>
 
 <script setup lang="ts">
+// O botao flutuante de contribuir cobre os cards do hub: aqui ele sai e o convite
+// fica no fim da pagina, junto dos outros links.
+definePageMeta({ dedicatedContribution: true })
 import { CATS, FERRAMENTAS, TIPOS, type FerramentaCat } from '~/content/ferramentas'
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
