@@ -8,6 +8,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # O Pages serve a raiz do projeto, então a base da build tem que ser /
+      # (sem isso o HTML pede /Vulcan-Observatory/_nuxt/... e nada hidrata).
+      NUXT_APP_BASE_URL: /
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
