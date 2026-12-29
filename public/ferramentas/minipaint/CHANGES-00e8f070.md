@@ -2,6 +2,12 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-7f6b8b0
+
+- Interruptores sem borda herdada, botão de opção com ponto laranja e sem anel, campos numéricos com
+  arrastar e setas integradas.
+- Barra de menus com canto arredondado e a janela Redimensionar já preenchida com o tamanho atual.
+
 ## v-a88ddbe
 
 - Modo claro do editor texturizado: superfícies em creme com grão, tons diferentes por superfície, filtro
