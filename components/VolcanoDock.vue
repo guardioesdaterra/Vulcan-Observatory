@@ -381,7 +381,7 @@ size();raf=requestAnimationFrame(frame);
     // route.path perde a barra final aqui: comparar com /^\/ferramentas\// nunca casava
     // ('/ferramentas/' virava '/ferramentas'), entao a dica aparecia onde devia sumir.
     const p = route.path.replace(/\/+$/, '') || '/'
-    return p === '/' || /^\/ferramentas(\/|$)/.test(p) || /^\/biblioteca(\/|$)/.test(p)
+    return p === '/' || /^\/ferramentas(\/|$)/.test(p) || /^\/biblioteca(\/|$)/.test(p) || /^\/conta(\/|$)/.test(p)
   }
   // Na home a dica cai sobre o mapa/hero, nas ferramentas sobre os botoes do app e na
   // biblioteca sobre os chips de filtro: nesses lugares ela nao aparece.
