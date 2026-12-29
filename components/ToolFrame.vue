@@ -14,17 +14,20 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 // Na página de ferramenta o dock vulcão não fica ocupando faixa: a ferramenta usa a
 // altura toda e o dock aparece por cima quando o ponteiro chega no pé da tela (ou no
 // toque da alça). Sem ponteiro, a alça é o caminho.
-defineProps<{ src: string; title: string }>()
+// headerless: o app traz o proprio cabecalho (miniPaint Vulcanic) e o header do site
+// sai de cena; a ferramenta comeca no topo da tela.
+const props = defineProps<{ src: string; title: string; headerless?: boolean }>()
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 
-const top = ref(68)
+const top = ref(props.headerless ? 0 : 68)
 const dockUp = ref(false)
 let ro: ResizeObserver | null = null
 let hdr: HTMLElement | null = null
 let hideT = 0
 
 const medir = () => {
+  if (props.headerless) { top.value = 0; return }
   const h = Math.round(hdr?.getBoundingClientRect().height || 0)
   if (h > 24) top.value = h
 }
@@ -51,11 +54,11 @@ onMounted(() => {
   window.addEventListener('pointermove', onMove, { passive: true })
 })
 
-onMounted(() => document.documentElement.classList.add('tool-page'))
+onMounted(() => { document.documentElement.classList.add('tool-page'); if (props.headerless) document.documentElement.classList.add('tool-headerless') })
 
 onBeforeUnmount(() => {
   clearTimeout(hideT)
-  document.documentElement.classList.remove('tool-page', 'tool-dock-up')
+  document.documentElement.classList.remove('tool-page', 'tool-dock-up', 'tool-headerless')
   ro?.disconnect()
   window.removeEventListener('resize', medir)
   window.removeEventListener('pointermove', onMove)
@@ -83,6 +86,8 @@ html.tool-page footer.foot { background:#000 !important; border-color:rgba(255,2
 html.tool-page body, html.tool-page { background:#000 }
 /* A ferramenta usa a altura toda: nada de faixa reservada para o dock. */
 html.tool-page { --dock-h: 0px !important }
+/* app com cabecalho proprio: o do site sai e a ferramenta comeca no topo */
+html.tool-headerless header.vh { display: none !important }
 /* O dock e as cachoeiras dos cantos aparecem juntos, só quando ele é chamado. */
 html.tool-page .vdock { transform: translate(-50%, 150%) scale(.68) !important; transition: transform .3s var(--ease, ease) }
 html.tool-page.tool-dock-up .vdock { transform: translate(-50%, 0) scale(.68) !important }
