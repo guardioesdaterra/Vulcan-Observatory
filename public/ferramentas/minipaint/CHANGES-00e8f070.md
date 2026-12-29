@@ -2,6 +2,17 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-c2c06dc1
+
+- Cabeçalho integrado: cabeçalho do site, linha de menu e barra de atributos formam uma superfície única,
+  com uma linha só embaixo do bloco inteiro.
+
+## v-c862f037
+
+- Modo claro do editor corrigido de verdade: a barra de menu reserva a própria linha (padding no lugar
+  da margem negativa), então menu e barra de ferramentas não se sobrepõem.
+- Documento vazio no modo claro aparece branco, e a doca inferior no celular volta para dentro da tela.
+
 ## v-40b8c5ae
 
 - Arrastar e soltar do painel Assets para o canvas: o item entra como nova camada centralizada no ponto
