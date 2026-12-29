@@ -351,7 +351,8 @@ html.menu-open, html.menu-open body { overflow:hidden }
 }
 
 /* The shared root navigation skin. No route markup or menu behavior changes. */
-.vh.vh-shared { --tool-bar:#1d1d1c; padding:0 clamp(22px,6.4vw,96px); --vh-drop-start:30px; --vh-bar-height:58px; }
+html.light .vh.vh-shared { --tool-bar:#fff }
+.vh.vh-shared { --tool-bar:#000; padding:0 clamp(22px,6.4vw,96px); --vh-drop-start:30px; --vh-bar-height:58px; }
 .vh.vh-shared::before { content:''; position:absolute; inset:0 0 auto; height:var(--vh-drop-start); background:var(--tool-bar); pointer-events:none; }
 .vh.vh-shared .vh-bar,.vh.vh-shared .vh-mais-panel,.vh.vh-shared .vh-sheet,.vh.vh-shared .vh-logo,.vh.vh-shared .vh-tools { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
 .vh.vh-shared .vh-mais-panel,.vh.vh-shared .vh-sheet { background:var(--tool-bar) !important; }
@@ -375,7 +376,9 @@ html.menu-open, html.menu-open body { overflow:hidden }
   .vh.vh-shared .vh-bar { height:var(--vh-bar-height); padding:0 6px 0 10px; border-radius:0; }
   .vh.vh-shared .vh-bar::before,.vh.vh-shared .vh-bar::after {
     width:clamp(25px,6.8vw,46px);
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0H64V20H61C44 20 39 17 32 12C23 5 15 0 0 0Z' fill='%231d1d1c'/%3E%3C/svg%3E");
+    background-color:var(--vh-bg); background-image:none;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0H64V20H61C44 20 39 17 32 12C23 5 15 0 0 0Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0H64V20H61C44 20 39 17 32 12C23 5 15 0 0 0Z' fill='%23000'/%3E%3C/svg%3E") center/100% 100% no-repeat;
   }
   .vh.vh-shared .vh-logo,.vh.vh-shared .vh-tools { background:none; border:0; box-shadow:none; }
   .vh.vh-shared .vh-bar { background:var(--tool-bar); height:var(--vh-bar-height); padding-inline:0; }
