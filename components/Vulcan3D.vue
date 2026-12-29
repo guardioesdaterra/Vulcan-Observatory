@@ -29,7 +29,7 @@
         <b>{{ cityName }}</b>
         <p class="mono">{{ L('prédios no quadro', 'buildings in view') }}: <span>{{ buildingCount }}</span> · {{ L('pontos', 'points') }}: <span>{{ poiCount }}</span></p>
         <p class="vc-small">{{ L('Pegada e altura vêm do OpenStreetMap; onde o mapa ainda não tem o prédio, ele não aparece.', 'Footprints and heights come from OpenStreetMap; where the map has no building yet, none is drawn.') }}</p>
-        <p class="vc-small vc-keys">{{ L('verde: floresta · azul: água · verde-limão: área protegida', 'green: forest · blue: water · lime: protected area') }}</p>
+        <p class="vc-small vc-keys">{{ L('verde: floresta · azul: água · verde-limão: unidade de conservação (CNUC/MMA)', 'green: forest · blue: water · lime: conservation unit (CNUC/MMA)') }}</p>
         <div class="vc-cityview">
           <button class="mono" @click="cityView(13.4, 70)">{{ L('Visão geral', 'Overview') }}</button>
           <button class="mono" @click="cityView(16.8, 58)">{{ L('Drone', 'Drone') }}</button>
@@ -207,8 +207,10 @@ function style() {
       // manchas opacas por cima da imagem, e em Caldas cobriam o quadro inteiro. Agora sao um
       // veu que tinge a mata sem esconder o satelite.
       { id: 'forest-hl', type: 'fill' as const, source: 'ofm', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'forest', 'scrub']]], layout: { visibility: 'none' as const }, paint: { 'fill-color': '#3e8f4a', 'fill-opacity': 0.14 } },
-      { id: 'protected-hl', type: 'fill' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#d4ff00', 'fill-opacity': 0.09 } },
-      { id: 'protected-line', type: 'line' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'line-color': '#d4ff00', 'line-width': 1.4, 'line-dasharray': [2, 2], 'line-opacity': 0.8 } },
+      // Unidades de conservacao: poligonos oficiais do CNUC/MMA (WFS do INDE), nao desenho a mao.
+      { id: 'protected-hl', type: 'fill' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#c6f24a', 'fill-opacity': 0.10 } },
+      { id: 'protected-line', type: 'line' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'line-color': '#d4ff00', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.0, 13, 2.0] as any, 'line-opacity': 0.9 } },
+      { id: 'protected-label', type: 'symbol' as const, source: 'protected', minzoom: 10.5, layout: { visibility: 'none' as const, 'text-field': ['get', 'nome_uc'] as any, 'text-size': ['interpolate', ['linear'], ['zoom'], 10.5, 9, 14, 12] as any, 'text-transform': 'uppercase' as any, 'text-letter-spacing': 0.08, 'text-max-width': 9, 'text-allow-overlap': false }, paint: { 'text-color': '#eaffb0', 'text-halo-color': '#0b1206', 'text-halo-width': 1.4 } },
       { id: 'outside-fade', type: 'fill' as const, source: 'disc', filter: ['==', ['get', 'k'], 'fade'], paint: { 'fill-color': '#05070a', 'fill-opacity': ['get', 'op'] as any } },
       { id: 'outside', type: 'fill' as const, source: 'disc', filter: ['==', ['get', 'k'], 'mask'], paint: { 'fill-color': '#05070a', 'fill-opacity': 1 } },
       { id: 'disc-glow', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ff6a3d', 'line-width': 22, 'line-opacity': 0.10, 'line-blur': 16 } },
@@ -291,7 +293,7 @@ function goCaldera() {
   setBuildings([])
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
   map?.setLayoutProperty('buildings-flat', 'visibility', 'none')
-  for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'none')
+  for (const id of ['forest-hl', 'protected-hl', 'protected-line', 'protected-label']) map?.setLayoutProperty(id, 'visibility', 'none')
   if (citySatId && map?.getLayer(citySatId)) { map.removeLayer(citySatId); citySatId = '' }
   map?.setPaintProperty('water', 'fill-opacity', 0.92)
   fly(CALDERA_CAM)
@@ -389,7 +391,7 @@ let protectedLoaded = false
 async function loadProtected() {
   if (protectedLoaded) return
   protectedLoaded = true
-  const data = await fetch(base + 'data/eg-protected.geojson').then((r) => r.json()).catch(() => null)
+  const data = await fetch(base + 'data/vulcan/uc.geojson').then((r) => r.json()).catch(() => null)
   const src = map?.getSource('protected') as { setData?: (d: unknown) => void } | undefined
   if (data?.features) src?.setData?.(data)
 }
@@ -463,6 +465,12 @@ async function loadCitySat(c: City) {
     map.addSource(citySatId, { type: 'raster', tiles: [`${base}data/vulcan/s2c/${c.slug}/{z}/{x}/{y}.${meta.ext ?? 'jpg'}`], tileSize: 256, minzoom: meta.minzoom ?? 14, maxzoom: meta.maxzoom ?? 16 })
   }
   map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 1, 'raster-contrast': 0.05 } }, 'buildings-flat')
+  // A imagem de 2 m entra antes das camadas de UC no estilo, entao ela cobria a borda das
+  // unidades de conservacao (o parque de Aguas da Prata ficava invisivel). Sobe as tres
+  // camadas para logo acima da imagem da cidade, mantendo-as abaixo das edificacoes.
+  for (const id of ['protected-hl', 'protected-line', 'protected-label']) {
+    if (map.getLayer(id) && map.getLayer('buildings-flat')) map.moveLayer(id, 'buildings-flat')
+  }
 }
 
 // Morfose planalto -> cidade (pedido do Tupa, 11:47): voo em duas etapas, a imagem de
@@ -514,7 +522,7 @@ async function goCity(c: City) {
   // pegada que aparece no modo cidade continua sendo a do OpenFreeMap, como no preview de hoje.
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
   map?.setLayoutProperty('buildings-flat', 'visibility', 'visible')
-  for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
+  for (const id of ['forest-hl', 'protected-hl', 'protected-line', 'protected-label']) map?.setLayoutProperty(id, 'visibility', 'visible')
   map?.setPaintProperty('water', 'fill-opacity', 0.98)
   await Promise.all([loadPois(c), loadProtected(), loadCitySat(c), loadBuildings(c)])
 }

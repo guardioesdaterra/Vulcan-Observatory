@@ -293,6 +293,18 @@ def blend_with_s2(arr, tr, crs):
             g = float(np.clip(b.mean() / a.mean(), 0.72, 1.38))
             out[c] = out[c] * g
     print(' tom: ganho por canal', [round(float(np.clip(s2[c][ok].mean()/max(out[c][ok].mean(),1e-3),0.72,1.38)),2) for c in range(3)], flush=True)
+    # Agua (escritor, 18:42): o PCA do CBERS deixa a agua num azul chapado que le como
+    # preenchimento. Puxa para cinza-esverdeado dessaturado, mantendo o brilho.
+    rgb = out
+    r,g,b = rgb[0], rgb[1], rgb[2]
+    water = (b > r * 1.18) & (b > 35) & (b > g * 1.02)
+    if water.any():
+        lum = 0.30 * r + 0.59 * g + 0.11 * b
+        target = np.stack([lum * 0.94, lum * 1.0, lum * 1.02])
+        w = water[None, :, :]
+        rgb = np.where(w, 0.25 * rgb + 0.75 * target, rgb)
+        print(' agua dessaturada', int(water.sum()), 'px', flush=True)
+    out = rgb
     fill = hole & (s2.min(axis=0) > 4)
     out[:, fill] = s2[:, fill]
     print(' buraco coberto pelo mosaico', int(fill.sum()), 'px de', int(hole.sum()), flush=True)
