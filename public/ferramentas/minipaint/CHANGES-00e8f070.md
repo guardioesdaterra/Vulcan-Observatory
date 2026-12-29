@@ -2,6 +2,12 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-939030c1
+
+- Cabeçalho no estilo macOS: marca à esquerda, menus na sequência e breadcrumb com as ações à direita.
+- Assets: botão de expandir agrupado ao de fechar, com os círculos em 32px.
+- Caixas de seleção e botões de opção próprios do tema, com halo laranja quando marcados.
+
 ## v-c2c06dc1
 
 - Cabeçalho integrado: cabeçalho do site, linha de menu e barra de atributos formam uma superfície única,
