@@ -2,7 +2,7 @@
   <main class="vc">
     <div ref="el" class="vc-map" role="application" :aria-label="t('Mapa 3D da caldeira e das treze cidades')" />
 
-    <header class="vc-head">
+    <header ref="headEl" class="vc-head">
       <p class="vc-kicker mono">{{ L('Vulcan · projeção 3D', 'Vulcan · 3D projection') }}</p>
       <h1 class="vc-title">{{ L('A caldeira,', 'The caldera,') }}<br /><i>{{ L('em relevo.', 'in relief.') }}</i></h1>
       <p class="vc-lede">
@@ -31,8 +31,8 @@
         <p class="vc-small">{{ L('Pegada e altura vêm do OpenStreetMap; onde o mapa ainda não tem o prédio, ele não aparece.', 'Footprints and heights come from OpenStreetMap; where the map has no building yet, none is drawn.') }}</p>
         <p class="vc-small vc-keys">{{ L('verde: floresta · azul: água · verde-limão: área protegida', 'green: forest · blue: water · lime: protected area') }}</p>
         <div class="vc-cityview">
-          <button class="mono" @click="cityView(12.6, 70)">{{ L('Visão geral', 'Overview') }}</button>
-          <button class="mono" @click="cityView(15.4, 62)">{{ L('Drone', 'Drone') }}</button>
+          <button class="mono" @click="cityView(13.4, 70)">{{ L('Visão geral', 'Overview') }}</button>
+          <button class="mono" @click="cityView(16.8, 58)">{{ L('Drone', 'Drone') }}</button>
         </div>
       </div>
       <button class="vc-toggle mono" :class="{ on: ringsOn }" :aria-pressed="ringsOn" @click="toggleRings()">{{ L('Anéis', 'Rings') }}</button>
@@ -67,6 +67,7 @@ import { contourRingPoints } from '~/utils/homeContour'
 const { t, locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 const el = ref<HTMLElement>()
+const headEl = ref<HTMLElement>()
 const base = useRuntimeConfig().app.baseURL
 let map: MlMap | undefined
 let ml: typeof import('maplibre-gl') | undefined
@@ -74,10 +75,10 @@ let ml: typeof import('maplibre-gl') | undefined
 // 100 km: o disco acaba dentro do mosaico largo (120 km), senao o relevo sem imagem
 // aparecia como parede esticada de um lado e laje escura do outro.
 const DISC_KM = 46
-const CITY_ZOOM = 15.4
+const CITY_ZOOM = 16.2
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-type Poi = { name: string; type: string; lat: number; lon: number; url?: string }
+type Poi = { name: string; type: string; lat: number; lon: number; url?: string; city?: string }
 type City = (typeof RING_CITIES)[number]
 
 const active = ref<string>('')            // slug da cidade aberta (vazio = caldeira)
@@ -195,8 +196,11 @@ function style() {
       // o quadro. O relevo aparece na geometria do terreno; a cor vem só da imagem.
       { id: 'water', type: 'fill' as const, source: 'ofm', 'source-layer': 'water', paint: { 'fill-color': '#2b6f86', 'fill-opacity': 0.92 } },
       // Destaques do modo cidade: floresta, agua e areas protegidas. Ficam ocultos na caldeira.
-      { id: 'forest-hl', type: 'fill' as const, source: 'ofm', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'forest', 'scrub']]], layout: { visibility: 'none' as const }, paint: { 'fill-color': '#4f9a44', 'fill-opacity': 0.42 } },
-      { id: 'protected-hl', type: 'fill' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#d4ff00', 'fill-opacity': 0.16 } },
+      // Verde suave (2026-12-29): a 0.42 os poligonos de floresta do OpenFreeMap viravam
+      // manchas opacas por cima da imagem, e em Caldas cobriam o quadro inteiro. Agora sao um
+      // veu que tinge a mata sem esconder o satelite.
+      { id: 'forest-hl', type: 'fill' as const, source: 'ofm', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'forest', 'scrub']]], layout: { visibility: 'none' as const }, paint: { 'fill-color': '#3e8f4a', 'fill-opacity': 0.14 } },
+      { id: 'protected-hl', type: 'fill' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#d4ff00', 'fill-opacity': 0.09 } },
       { id: 'protected-line', type: 'line' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'line-color': '#d4ff00', 'line-width': 1.4, 'line-dasharray': [2, 2], 'line-opacity': 0.8 } },
       { id: 'outside-fade', type: 'fill' as const, source: 'disc', filter: ['==', ['get', 'k'], 'fade'], paint: { 'fill-color': '#05070a', 'fill-opacity': ['get', 'op'] as any } },
       { id: 'outside', type: 'fill' as const, source: 'disc', filter: ['==', ['get', 'k'], 'mask'], paint: { 'fill-color': '#05070a', 'fill-opacity': 1 } },
@@ -270,6 +274,9 @@ function goCaldera() {
   activeView.value = 'caldeira'
   pois.value = []
   setPois([])
+  poiList = []
+  poiKey = ''
+  groundKey = ''
   setBuildings([])
   map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
   map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
@@ -288,12 +295,63 @@ function setBuildings(features: unknown[]) {
   src?.setData?.({ type: 'FeatureCollection', features })
 }
 
+// Pegada de cada cidade: a base da Microsoft (GlobalMLBuildingFootprints, CDLA Permissive 2.0),
+// enxugada por scripts/vulcan/slim-city-buildings.py para 2,5 km e ~1 m de precisao. O
+// OpenStreetMap nao serve para isso: tem 2 predios mapeados em Caldas e 484 num raio de 2 km,
+// entao o modo cidade de Caldas abria sem nada. A altura e estimada pela area da pegada e vai
+// marcada como estimada em height_note, nunca como medida.
+const bldCache: Record<string, { features: any[] }> = {}
+async function loadBuildings(c: City) {
+  if (!bldCache[c.slug]) {
+    const d = await fetch(`${base}data/vulcan/bld/${c.slug}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    bldCache[c.slug] = { features: d?.features ?? [] }
+  }
+  groundBuildings(true)
+}
+
 // Assenta cada predio na cota do terreno. Sem isto o fill-extrusion nasce no nivel do mar e
 // afunda nas encostas (a cidade fica com predios cortados ao meio).
-function groundBuildings() {
+let groundKey = ''
+function groundBuildings(force = false) {
   if (!map || !active.value) return
-  const feats = map.querySourceFeatures('ofm', { sourceLayer: 'building' }) as unknown as { geometry: { type: string; coordinates: any }; properties: Record<string, unknown> }[]
+  const b = map.getBounds()
+  const key = active.value + '|' + [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].map((v) => v.toFixed(4)).join(',')
+  if (!force && key === groundKey) return
+  groundKey = key
+  const c = city.value
+  const baked = c ? bldCache[c.slug]?.features ?? [] : []
   const out: unknown[] = []
+  // Cota de reserva: queryTerrainElevation devolve null (ou 0) para ponto fora dos tiles de
+  // DEM ja carregados, e com base 0 o predio nasce no nivel do mar e some dentro do terreno.
+  const fallback = map.queryTerrainElevation(map.getCenter()) ?? 0
+  const ex = exaggeration.value
+  if (baked.length) {
+    const w = b.getWest(), s = b.getSouth(), e = b.getEast(), n = b.getNorth()
+    for (const f of baked) {
+      const p = f.properties
+      if (p.cx < w || p.cx > e || p.cy < s || p.cy > n) continue
+      // A cota de cada predio so vale se estiver perto da cota do centro do quadro: fora dos
+      // tiles de DEM ja carregados o MapLibre devolve valor de outra vizinhanca (em Caldas,
+      // 60 m abaixo do chao) e o predio some dentro do terreno.
+      const gq = map.queryTerrainElevation([p.cx, p.cy])
+      const ground = gq != null && Math.abs(gq - fallback) < 25 ? gq : fallback
+      const h = Number(p.h) || 6
+      out.push({
+        type: 'Feature',
+        // O terreno e desenhado com exagero (exaggeration), mas a cota do DEM vem sem exagero:
+        // sem multiplicar, o predio nasce ~10% da altitude abaixo da superficie (124 m em Caldas)
+        // e some dentro do morro.
+        properties: { base: Math.max(0, ground * ex - 2), top: Math.max(0, ground * ex - 2) + h, hh: h },
+        geometry: f.geometry,
+      })
+      if (out.length >= 9000) break
+    }
+    setBuildings(out)
+    buildingCount.value = out.length
+    return
+  }
+  // Reserva: tiles vetoriais do OpenFreeMap, para cidade sem arquivo assado.
+  const feats = map.querySourceFeatures('ofm', { sourceLayer: 'building' }) as unknown as { geometry: { type: string; coordinates: any }; properties: Record<string, unknown> }[]
   let count = 0
   for (const f of feats) {
     if (!f.geometry) continue
@@ -303,7 +361,7 @@ function groundBuildings() {
     let sx = 0, sy = 0
     for (const p of poly) { sx += p[0]; sy += p[1] }
     const cx = sx / poly.length, cy = sy / poly.length
-    const ground = map.queryTerrainElevation([cx, cy]) ?? 0
+    const ground = (map.queryTerrainElevation([cx, cy]) ?? 0) * exaggeration.value
     const h = Number(f.properties.render_height ?? f.properties.height ?? 0) || 6
     out.push({
       type: 'Feature',
@@ -325,20 +383,49 @@ async function loadProtected() {
   if (data?.features) src?.setData?.(data)
 }
 
+// Pontos por cidade: os editoriais (data/entities.json) primeiro, depois os do OSM
+// (data/vulcan/poi/<slug>.json, ODbL, gerado por scripts/vulcan/bake-city-poi.py). Em Caldas o
+// OSM tem seis elementos nomeados num raio de 4 km, então a lista é curta porque a fonte é curta.
+const poiCache: Record<string, Poi[]> = {}
+let poiList: Poi[] = []
+let poiKey = ''
 async function loadPois(c: City) {
   if (!pois.value.length) {
     const data = await fetch(base + 'data/entities.json').then((r) => r.json()).catch(() => ({ entities: [] }))
     pois.value = (data.entities ?? [])
       .filter((e: any) => e.lat != null && e.lon != null && ['nascente', 'ponto_turistico', 'espaco_cultural'].includes(e.type))
-      .map((e: any) => ({ name: e.name, type: e.type, lat: e.lat, lon: e.lon, url: e.source?.url }))
+      .map((e: any) => ({ name: e.name, type: e.type, lat: e.lat, lon: e.lon, url: e.source?.url, city: e.city }))
+  }
+  if (!poiCache[c.slug]) {
+    const d = await fetch(`${base}data/vulcan/poi/${c.slug}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    poiCache[c.slug] = (d?.features ?? []).map((f: any) => ({
+      name: f.properties.name,
+      type: f.properties.type,
+      lat: f.geometry.coordinates[1],
+      lon: f.geometry.coordinates[0],
+      url: f.properties.osm ? 'https://www.openstreetmap.org/' + String(f.properties.osm) : undefined,
+    }))
   }
   const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
-  const mine = pois.value.filter((p) => norm(p.name).length > 0)
   const cityName = norm(c.name)
-  const local = (pois.value as (Poi & { city?: string })[]).filter((p) => norm((p as any).city ?? '') === cityName)
-  const list = (local.length ? local : mine.filter((p) => Math.abs(p.lat - c.lat) < 0.09 && Math.abs(p.lon - c.lon) < 0.09)).slice(0, 24)
-  poiCount.value = list.length
-  setPois(list.map((p) => ({ type: 'Feature', properties: { name: p.name, type: p.type }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })))
+  const local = pois.value.filter((p) => norm(p.city ?? '') === cityName)
+  const seen = new Set<string>()
+  const list: Poi[] = []
+  for (const p of [...local, ...(poiCache[c.slug] ?? [])]) {
+    const k = norm(p.name)
+    if (!k || seen.has(k)) continue
+    seen.add(k)
+    list.push(p)
+  }
+  if (!list.length) {
+    for (const p of pois.value) {
+      if (Math.abs(p.lat - c.lat) < 0.09 && Math.abs(p.lon - c.lon) < 0.09) list.push(p)
+    }
+  }
+  poiList = list.slice(0, 24)
+  poiKey = ''
+  drawPois()
+  poiCount.value = poiList.length
 }
 
 function cityView(zoom: number, pitch = 62) {
@@ -402,26 +489,55 @@ async function goCity(c: City) {
   }
   requestAnimationFrame(ramp)
   pulsePois()
-  map?.setLayoutProperty('buildings-osm', 'visibility', 'none')
+  // A camada assentada (base na cota do terreno) ainda nao pinta nada no navegador, entao a
+  // pegada que aparece no modo cidade continua sendo a do OpenFreeMap, como no preview de hoje.
+  map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
   map?.setLayoutProperty('buildings-grounded', 'visibility', 'visible')
   for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
   map?.setPaintProperty('water', 'fill-opacity', 0.98)
-  await Promise.all([loadPois(c), loadProtected(), loadCitySat(c)])
+  await Promise.all([loadPois(c), loadProtected(), loadCitySat(c), loadBuildings(c)])
 }
 
 // Rotulo de cidade que cai em cima da borda do quadro sai cortado (acontecia com
 // "Aguas da Prata" em 390). Esconde o rotulo quando o ponto encosta na borda; o ponto
 // da cidade continua no lugar. Recalcula no fim de cada movimento, nao a cada frame.
+// O mesmo vale para o painel de texto: ele e HTML por cima do canvas, entao o mapa nao sabe
+// que ele esta ali (Main, 15:39). Aqui os rotulos e os pontos que caem debaixo dele saem,
+// em vez de o texto cobrir o rotulo.
 let edgeKey = ''
+function headRect() {
+  if (!map || !headEl.value) return null
+  const r = headEl.value.getBoundingClientRect()
+  const m = map.getCanvas().getBoundingClientRect()
+  const x0 = r.left - m.left, y0 = r.top - m.top, x1 = r.right - m.left, y1 = r.bottom - m.top
+  if (x1 < 12 || y1 < 12) return null
+  return { x0: x0 - 6, y0: y0 - 6, x1: x1 + 6, y1: y1 + 6 }
+}
+function drawPois() {
+  if (!map) return
+  const rect = headRect()
+  const vis = poiList.filter((p) => {
+    if (!rect) return true
+    const pt = map!.project([p.lon, p.lat])
+    return !(pt.x > rect.x0 && pt.x < rect.x1 && pt.y > rect.y0 && pt.y < rect.y1)
+  })
+  const key = vis.map((p) => p.name).join('|')
+  if (key === poiKey) return
+  poiKey = key
+  setPois(vis.map((p) => ({ type: 'Feature', properties: { name: p.name, type: p.type, url: p.url }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })))
+}
 function updateEdgeLabels() {
   if (!map || !map.getLayer('city-label-core')) return
   const W = map.getCanvas().clientWidth
   const H = map.getCanvas().clientHeight
+  const rect = headRect()
   const hidden: string[] = []
   for (const c of RING_CITIES) {
     const p = map.project([c.lon, c.lat])
     if (p.x < 46 || p.x > W - 46 || p.y < 18 || p.y > H - 30) hidden.push(c.slug)
+    else if (rect && p.x > rect.x0 && p.x < rect.x1 && p.y > rect.y0 && p.y < rect.y1) hidden.push(c.slug)
   }
+  drawPois()
   const key = hidden.join(',')
   if (key === edgeKey) return
   edgeKey = key
@@ -450,7 +566,12 @@ onMounted(async () => {
     updateEdgeLabels()
     ready.value = true
   })
-  map.on('moveend', updateEdgeLabels)
+  map.on('moveend', () => {
+    updateEdgeLabels()
+    // Depois do voo o terreno ja tem os tiles na cota certa: reassenta os predios, senao eles
+    // ficam com a cota que o DEM devolveu no meio do voo (as vezes 60 m abaixo do chao).
+    if (active.value) groundBuildings(true)
+  })
   map.on('resize', updateEdgeLabels)
   map.on('idle', () => { if (active.value) groundBuildings() })
   map.on('click', 'city-pt', (e: MapMouseEvent & { features?: any[] }) => {
@@ -469,7 +590,10 @@ onMounted(async () => {
 
 onBeforeUnmount(() => { map?.remove(); map = undefined })
 
-watch(exaggeration, (v) => map?.setTerrain({ source: 'dem', exaggeration: v }))
+watch(exaggeration, (v) => {
+  map?.setTerrain({ source: 'dem', exaggeration: v })
+  if (active.value) groundBuildings(true)
+})
 watch(sun, (h) => {
   const a = (h / 24) * Math.PI * 2
   const night = h < 6 || h > 19

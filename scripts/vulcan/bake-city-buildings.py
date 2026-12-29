@@ -20,13 +20,13 @@ LINKS_URL = 'https://minedbuildings.z5.web.core.windows.net/global-buildings/dat
 RADIUS_KM = 4.0
 
 CITIES = [
-    ('pocos-de-caldas', -21.7878, -46.5619), ('aguas-da-prata', -21.9319, -46.7178),
-    ('caldas', -21.9167, -46.3833), ('andradas', -22.0711, -46.5703),
-    ('ibitiura-de-minas', -22.0514, -46.4586), ('santa-rita-de-caldas', -22.0289, -46.3311),
-    ('sao-joao-da-boa-vista', -21.9697, -46.7939), ('bandeira-do-sul', -21.7278, -46.3858),
-    ('divinolandia', -21.6614, -46.7392), ('santo-antonio-do-jardim', -22.1158, -46.68),
-    ('botelhos', -21.6424, -46.3937), ('sao-sebastiao-da-grama', -21.7108, -46.8208),
-    ('vargem-grande-do-sul', -21.8319, -46.8939),
+    ('pocos-de-caldas', -21.7900318, -46.5647928), ('aguas-da-prata', -21.9464285, -46.7192121),
+    ('caldas', -21.923611, -46.386111), ('andradas', -22.0693412, -46.5707584),
+    ('ibitiura-de-minas', -22.060833, -46.439722), ('santa-rita-de-caldas', -22.028889, -46.336944),
+    ('sao-joao-da-boa-vista', -21.969399, -46.799116), ('bandeira-do-sul', -21.728056, -46.385555),
+    ('divinolandia', -21.6604584, -46.7371151), ('santo-antonio-do-jardim', -22.1158536, -46.6839541),
+    ('botelhos', -21.6494125, -46.3955093), ('sao-sebastiao-da-grama', -21.7118854, -46.8284162),
+    ('vargem-grande-do-sul', -21.8310636, -46.893303),
 ]
 
 
