@@ -1,0 +1,384 @@
+<template>
+  <main class="vc">
+    <div ref="el" class="vc-map" role="application" :aria-label="t('Mapa 3D da caldeira e das treze cidades')" />
+
+    <header class="vc-head">
+      <p class="vc-kicker mono">{{ L('Vulcan · projeção 3D', 'Vulcan · 3D projection') }}</p>
+      <h1 class="vc-title">{{ L('A caldeira,', 'The caldera,') }}<br /><i>{{ L('em relevo.', 'in relief.') }}</i></h1>
+      <p class="vc-lede">
+        {{ L('Relevo real (SRTM) num disco de 118 km de raio. Arraste para orbitar, role para descer, toque numa cidade para entrar nela.',
+             'Real relief (SRTM) on a disc 118 km in radius. Drag to orbit, scroll to descend, tap a city to enter it.') }}
+      </p>
+      <p class="vc-note mono">
+        {{ L('O anel tracejado de 33 km é a referência de diâmetro publicada (Grohmann et al., 2007), não a borda mapeada.',
+             'The 33 km dashed ring is the published diameter reference (Grohmann et al., 2007), not a mapped rim.') }}
+      </p>
+    </header>
+
+    <nav class="vc-cities" :aria-label="L('Treze cidades', 'Thirteen cities')">
+      <button class="vc-city-all mono" :class="{ on: !active }" @click="goCaldera()">{{ L('Caldeira', 'Caldera') }}</button>
+      <button v-for="c in RING_CITIES" :key="c.slug" class="mono" :class="{ on: active === c.slug }" @click="goCity(c)">{{ c.name }}</button>
+    </nav>
+
+    <div class="vc-panel">
+      <div v-if="active" class="vc-citybox">
+        <b>{{ cityName }}</b>
+        <p class="mono">{{ L('prédios no quadro', 'buildings in view') }}: <span>{{ buildingCount }}</span> · {{ L('pontos', 'points') }}: <span>{{ poiCount }}</span></p>
+        <p class="vc-small">{{ L('Pegada e altura vêm do OpenStreetMap; onde o mapa ainda não tem o prédio, ele não aparece.', 'Footprints and heights come from OpenStreetMap; where the map has no building yet, none is drawn.') }}</p>
+        <p class="vc-small vc-keys">{{ L('verde: floresta · azul: água · verde-limão: área protegida', 'green: forest · blue: water · lime: protected area') }}</p>
+        <div class="vc-cityview">
+          <button class="mono" @click="cityView(12.6, 70)">{{ L('Visão geral', 'Overview') }}</button>
+          <button class="mono" @click="cityView(15.4, 62)">{{ L('Drone', 'Drone') }}</button>
+        </div>
+      </div>
+      <div class="vc-views">
+        <button v-for="v in VIEWS" :key="v.id" class="mono" :class="{ on: activeView === v.id }" @click="pickView(v)">{{ locale === 'en' ? v.en : v.pt }}</button>
+      </div>
+      <label class="vc-slider mono">{{ L('Exagero do relevo', 'Relief exaggeration') }}
+        <input v-model.number="exaggeration" type="range" min="1" max="3.2" step="0.1" />
+      </label>
+      <label class="vc-slider mono">{{ L('Sol', 'Sun') }}
+        <input v-model.number="sun" type="range" min="0" max="24" step="0.5" />
+      </label>
+      <p class="vc-alt mono">{{ L('cota sob o cursor', 'elevation under cursor') }}: <b>{{ alt == null ? '—' : Math.round(alt) + ' m' }}</b></p>
+    </div>
+
+    <p class="vc-src mono">{{ L('Fontes', 'Sources') }}: SRTM · AWS Terrain Tiles · OpenFreeMap / © OpenStreetMap (ODbL)</p>
+  </main>
+</template>
+
+<script setup lang="ts">
+// /vulcan — a caldeira em 3D, no navegador.
+// Relevo real (SRTM, tiles "terrarium" da AWS, sem chave) dentro de um disco circular grande;
+// os predios sao os do OpenStreetMap (tiles vetoriais OpenFreeMap, ODbL) e a base de cada um e
+// assentada na cota do terreno, porque o fill-extrusion do MapLibre nasce no nivel do mar.
+// Nada de malha baixada: a pagina le os tiles ao vivo, entao qualquer cidade abre na hora.
+import type { Map as MlMap, MapMouseEvent } from 'maplibre-gl'
+import 'maplibre-gl/dist/maplibre-gl.css'
+import { RING_CITIES, RING_CENTER, RING_KM } from '~/content/city-ring'
+
+const { t, locale } = useLocale()
+const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
+const el = ref<HTMLElement>()
+const base = useRuntimeConfig().app.baseURL
+let map: MlMap | undefined
+let ml: typeof import('maplibre-gl') | undefined
+
+const DISC_KM = 118
+const CITY_ZOOM = 15.4
+const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+type Poi = { name: string; type: string; lat: number; lon: number; url?: string }
+type City = (typeof RING_CITIES)[number]
+
+const active = ref<string>('')            // slug da cidade aberta (vazio = caldeira)
+const alt = ref<number | null>(null)      // cota sob o cursor
+const exaggeration = ref(1.35)
+const sun = ref(16.5)
+const pois = ref<Poi[]>([])
+const poiCount = ref(0)
+const buildingCount = ref(0)
+const ready = ref(false)
+const city = computed(() => RING_CITIES.find((c) => c.slug === active.value))
+const cityName = computed(() => city.value?.name ?? '')
+
+// Anel geodésico (nao um retangulo em graus): vale como disco e como recorte do "fora do disco".
+function ring(lat: number, lon: number, km: number) {
+  const coords: [number, number][] = []
+  const kLat = km / 110.57
+  const kLon = km / (111.32 * Math.cos((lat * Math.PI) / 180))
+  for (let i = 0; i <= 180; i++) {
+    const a = (i / 180) * 2 * Math.PI
+    coords.push([lon + kLon * Math.cos(a), lat + kLat * Math.sin(a)])
+  }
+  return coords
+}
+
+function discFeatures() {
+  const inner = ring(RING_CENTER.lat, RING_CENTER.lon, DISC_KM)
+  const outer = ring(RING_CENTER.lat, RING_CENTER.lon, 2000)
+  return {
+    type: 'FeatureCollection' as const,
+    features: [
+      { type: 'Feature' as const, properties: { k: 'disc' }, geometry: { type: 'Polygon' as const, coordinates: [inner] } },
+      // Anel: do disco ate 2000 km. Fora dele o relevo fica apagado, entao a base le como um disco.
+      { type: 'Feature' as const, properties: { k: 'mask' }, geometry: { type: 'Polygon' as const, coordinates: [outer, inner.slice().reverse()] } },
+    ],
+  }
+}
+
+const citiesGeo = {
+  type: 'FeatureCollection' as const,
+  features: RING_CITIES.map((c) => ({
+    type: 'Feature' as const,
+    properties: { slug: c.slug, name: c.name, major: c.slug === 'pocos-de-caldas' },
+    geometry: { type: 'Point' as const, coordinates: [c.lon, c.lat] },
+  })),
+}
+
+function style() {
+  const dark = true
+  return {
+    version: 8 as const,
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources: {
+      ofm: { type: 'vector' as const, url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL)' },
+      dem: { type: 'raster-dem' as const, tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium' as const, tileSize: 256, maxzoom: 15, attribution: 'SRTM · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a>' },
+      caldera: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [{ type: 'Feature' as const, properties: {}, geometry: { type: 'Polygon' as const, coordinates: [ring(RING_CENTER.lat, RING_CENTER.lon, RING_KM)] } }] } },
+      disc: { type: 'geojson' as const, data: discFeatures() },
+      cities: { type: 'geojson' as const, data: citiesGeo },
+      poi: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
+      buildings: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
+      protected: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
+    },
+    layers: [
+      { id: 'bg', type: 'background' as const, paint: { 'background-color': '#8fa9bd' } },
+      { id: 'ground', type: 'fill' as const, source: 'ofm', 'source-layer': 'landcover', paint: { 'fill-color': ['match', ['get', 'class'], 'wood', '#3d5a37', 'grass', '#5c6a3c', 'farmland', '#7a6f45', '#4c5c40'] as any, 'fill-opacity': 0.85 } },
+      { id: 'landuse', type: 'fill' as const, source: 'ofm', 'source-layer': 'landuse', paint: { 'fill-color': '#6d7a52', 'fill-opacity': 0.35 } },
+      { id: 'hill', type: 'hillshade' as const, source: 'dem', paint: { 'hillshade-shadow-color': '#33424e', 'hillshade-highlight-color': '#ffffff', 'hillshade-accent-color': '#6b7c88', 'hillshade-exaggeration': 0.85, 'hillshade-illumination-direction': 315 } },
+      { id: 'water', type: 'fill' as const, source: 'ofm', 'source-layer': 'water', paint: { 'fill-color': '#2b6f86', 'fill-opacity': 0.92 } },
+      // Destaques do modo cidade: floresta, agua e areas protegidas. Ficam ocultos na caldeira.
+      { id: 'forest-hl', type: 'fill' as const, source: 'ofm', 'source-layer': 'landcover', filter: ['in', ['get', 'class'], ['literal', ['wood', 'forest', 'scrub']]], layout: { visibility: 'none' as const }, paint: { 'fill-color': '#4f9a44', 'fill-opacity': 0.42 } },
+      { id: 'protected-hl', type: 'fill' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#d4ff00', 'fill-opacity': 0.16 } },
+      { id: 'protected-line', type: 'line' as const, source: 'protected', layout: { visibility: 'none' as const }, paint: { 'line-color': '#d4ff00', 'line-width': 1.4, 'line-dasharray': [2, 2], 'line-opacity': 0.8 } },
+      { id: 'outside', type: 'fill' as const, source: 'disc', filter: ['==', ['get', 'k'], 'mask'], paint: { 'fill-color': '#0b1014', 'fill-opacity': 0.9 } },
+      { id: 'disc-glow', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ff6a3d', 'line-width': 22, 'line-opacity': 0.10, 'line-blur': 16 } },
+      { id: 'disc-rim', type: 'line' as const, source: 'disc', filter: ['==', ['get', 'k'], 'disc'], paint: { 'line-color': '#ffb08a', 'line-width': 1.3, 'line-opacity': 0.75 } },
+      { id: 'caldera', type: 'line' as const, source: 'caldera', paint: { 'line-color': '#ff6a3d', 'line-width': 1.5, 'line-dasharray': [3, 2.4], 'line-opacity': 0.75 } },
+      { id: 'roads', type: 'line' as const, source: 'ofm', 'source-layer': 'transportation', minzoom: 11.5, filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary']]], paint: { 'line-color': '#e6ddcd', 'line-width': ['interpolate', ['linear'], ['zoom'], 11.5, 0.4, 15, 1.6] as any, 'line-opacity': 0.55 } },
+      { id: 'roads-minor', type: 'line' as const, source: 'ofm', 'source-layer': 'transportation', minzoom: 13.5, filter: ['in', ['get', 'class'], ['literal', ['minor', 'service', 'residential']]], paint: { 'line-color': '#cfc6b4', 'line-width': ['interpolate', ['linear'], ['zoom'], 13.5, 0.4, 16, 1.2] as any, 'line-opacity': 0.7 } },
+      // Predios: camada viva do OpenFreeMap, usada so na caldeira (longe). No modo cidade quem desenha
+      // e a fonte "buildings", com a base assentada no terreno.
+      { id: 'buildings-osm', type: 'fill-extrusion' as const, source: 'ofm', 'source-layer': 'building', minzoom: 13,
+        filter: ['!=', ['get', 'hide_3d'], true],
+        paint: {
+          'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 0], 0, '#d7d1c6', 4, '#e4ded4', 10, '#efeae2', 24, '#f7f3ec', 55, '#ffffff'] as any,
+          'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 0] as any,
+          'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0] as any,
+          'fill-extrusion-opacity': 0.97,
+          'fill-extrusion-vertical-gradient': true,
+        } },
+      { id: 'buildings-grounded', type: 'fill-extrusion' as const, source: 'buildings',
+        paint: {
+          'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'hh'], 3, '#d7d1c6', 8, '#e8e3da', 16, '#f4efe7', 40, '#ffffff'] as any,
+          'fill-extrusion-height': ['get', 'top'] as any,
+          'fill-extrusion-base': ['get', 'base'] as any,
+          'fill-extrusion-opacity': 0.97,
+          'fill-extrusion-vertical-gradient': true,
+        } },
+      { id: 'poi', type: 'circle' as const, source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 4, 'circle-stroke-width': 1.4, 'circle-stroke-color': '#0a0a0a' } },
+      { id: 'poi-label', type: 'symbol' as const, source: 'poi', minzoom: 13.4, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': 11, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#fff4e2', 'text-halo-color': '#0a0a0a', 'text-halo-width': 1.5 } },
+      { id: 'city-halo', type: 'circle' as const, source: 'cities', paint: { 'circle-color': '#ff4b1f', 'circle-radius': ['case', ['get', 'major'], 8, 5] as any, 'circle-opacity': 0.24, 'circle-blur': 1.4 } },
+      { id: 'city-pt', type: 'circle' as const, source: 'cities', paint: { 'circle-color': ['case', ['get', 'major'], '#ffd23f', '#ff4b1f'] as any, 'circle-radius': ['case', ['get', 'major'], 4.2, 2.8] as any, 'circle-stroke-width': 1, 'circle-stroke-color': '#0a0a0a' } },
+      { id: 'city-label', type: 'symbol' as const, source: 'cities', minzoom: 8.2, maxzoom: 12.6, layout: { 'text-field': ['get', 'name'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': ['case', ['get', 'major'], 12.5, 11] as any, 'text-transform': 'uppercase', 'text-letter-spacing': 0.12, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-allow-overlap': false }, paint: { 'text-color': '#12181c', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6 } },
+    ],
+    terrain: { source: 'dem', exaggeration: exaggeration.value },
+    sky: { 'sky-color': '#3f7fb5', 'horizon-color': '#cfe3f2', 'fog-color': '#c8d8e4', 'sky-horizon-blend': 0.5, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.9, 'atmosphere-blend': 0.85 },
+    light: { anchor: 'viewport' as const, color: '#fff4e0', intensity: 0.45, position: [1.4, 72, 40] as [number, number, number] },
+  }
+}
+
+const CALDERA_CAM = { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 10.05, pitch: 58, bearing: -24 }
+const VIEWS = [
+  { id: 'caldeira', pt: 'A caldeira', en: 'The caldera', cam: CALDERA_CAM },
+  { id: 'borda', pt: 'Borda norte', en: 'North rim', cam: { center: [-46.585, -21.735] as [number, number], zoom: 12.1, pitch: 76, bearing: 186 } },
+  { id: 'cratera', pt: 'Dentro da cratera', en: 'Inside the crater', cam: { center: [-46.575, -21.858] as [number, number], zoom: 13.2, pitch: 82, bearing: 34 } },
+  { id: 'treze', pt: 'As treze', en: 'All thirteen', cam: { center: [RING_CENTER.lon, RING_CENTER.lat] as [number, number], zoom: 9.2, pitch: 44, bearing: 0 } },
+]
+const activeView = ref('caldeira')
+
+function fly(cam: { center: [number, number]; zoom: number; pitch: number; bearing: number }, ms = 2400) {
+  map?.flyTo({ ...cam, duration: reduceMotion() ? 0 : ms, essential: true, curve: 1.5 })
+}
+
+function goCaldera() {
+  active.value = ''
+  activeView.value = 'caldeira'
+  pois.value = []
+  setPois([])
+  setBuildings([])
+  map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
+  map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
+  for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'none')
+  map?.setPaintProperty('water', 'fill-opacity', 0.92)
+  fly(CALDERA_CAM)
+}
+
+function setPois(features: unknown[]) {
+  const src = map?.getSource('poi') as { setData?: (d: unknown) => void } | undefined
+  src?.setData?.({ type: 'FeatureCollection', features })
+}
+function setBuildings(features: unknown[]) {
+  const src = map?.getSource('buildings') as { setData?: (d: unknown) => void } | undefined
+  src?.setData?.({ type: 'FeatureCollection', features })
+}
+
+// Assenta cada predio na cota do terreno. Sem isto o fill-extrusion nasce no nivel do mar e
+// afunda nas encostas (a cidade fica com predios cortados ao meio).
+function groundBuildings() {
+  if (!map || !active.value) return
+  const feats = map.querySourceFeatures('ofm', { sourceLayer: 'building' }) as unknown as { geometry: { type: string; coordinates: any }; properties: Record<string, unknown> }[]
+  const out: unknown[] = []
+  let count = 0
+  for (const f of feats) {
+    if (!f.geometry) continue
+    const g = f.geometry
+    const poly = g.type === 'Polygon' ? g.coordinates[0] : g.type === 'MultiPolygon' ? g.coordinates[0]?.[0] : null
+    if (!poly || !poly.length) continue
+    let sx = 0, sy = 0
+    for (const p of poly) { sx += p[0]; sy += p[1] }
+    const cx = sx / poly.length, cy = sy / poly.length
+    const ground = map.queryTerrainElevation([cx, cy]) ?? 0
+    const h = Number(f.properties.render_height ?? f.properties.height ?? 0) || 6
+    out.push({
+      type: 'Feature',
+      properties: { base: Math.max(0, ground - 2), top: Math.max(0, ground - 2) + h, hh: h },
+      geometry: g,
+    })
+    count++
+  }
+  setBuildings(out)
+  buildingCount.value = count
+}
+
+let protectedLoaded = false
+async function loadProtected() {
+  if (protectedLoaded) return
+  protectedLoaded = true
+  const data = await fetch(base + 'data/eg-protected.geojson').then((r) => r.json()).catch(() => null)
+  const src = map?.getSource('protected') as { setData?: (d: unknown) => void } | undefined
+  if (data?.features) src?.setData?.(data)
+}
+
+async function loadPois(c: City) {
+  if (!pois.value.length) {
+    const data = await fetch(base + 'data/entities.json').then((r) => r.json()).catch(() => ({ entities: [] }))
+    pois.value = (data.entities ?? [])
+      .filter((e: any) => e.lat != null && e.lon != null && ['nascente', 'ponto_turistico', 'espaco_cultural'].includes(e.type))
+      .map((e: any) => ({ name: e.name, type: e.type, lat: e.lat, lon: e.lon, url: e.source?.url }))
+  }
+  const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+  const mine = pois.value.filter((p) => norm(p.name).length > 0)
+  const cityName = norm(c.name)
+  const local = (pois.value as (Poi & { city?: string })[]).filter((p) => norm((p as any).city ?? '') === cityName)
+  const list = (local.length ? local : mine.filter((p) => Math.abs(p.lat - c.lat) < 0.09 && Math.abs(p.lon - c.lon) < 0.09)).slice(0, 24)
+  poiCount.value = list.length
+  setPois(list.map((p) => ({ type: 'Feature', properties: { name: p.name, type: p.type }, geometry: { type: 'Point', coordinates: [p.lon, p.lat] } })))
+}
+
+function cityView(zoom: number, pitch = 62) {
+  const c = city.value
+  if (c) fly({ center: [c.lon, c.lat], zoom, pitch, bearing: -28 }, 1800)
+}
+
+async function goCity(c: City) {
+  active.value = c.slug
+  activeView.value = ''
+  fly({ center: [c.lon, c.lat], zoom: 13.2, pitch: 68, bearing: -28 }, 2600)
+  map?.setLayoutProperty('buildings-osm', 'visibility', 'none')
+  map?.setLayoutProperty('buildings-grounded', 'visibility', 'visible')
+  for (const id of ['forest-hl', 'protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
+  map?.setPaintProperty('water', 'fill-opacity', 0.98)
+  await Promise.all([loadPois(c), loadProtected()])
+}
+
+onMounted(async () => {
+  ml = await import('maplibre-gl')
+  map = new ml.Map({
+    container: el.value!,
+    style: style() as any,
+    center: CALDERA_CAM.center,
+    zoom: CALDERA_CAM.zoom,
+    pitch: CALDERA_CAM.pitch,
+    bearing: CALDERA_CAM.bearing,
+    maxPitch: 85,
+    canvasContextAttributes: { antialias: true },
+    attributionControl: { compact: true },
+  })
+  map.addControl(new ml.NavigationControl({ visualizePitch: true }), 'bottom-right')
+  map.on('load', () => {
+    // So depois do estilo carregado: setLayoutProperty antes disso lanca e interrompe o onMounted.
+    map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
+    ready.value = true
+  })
+  map.on('idle', () => { if (active.value) groundBuildings() })
+  map.on('click', 'city-pt', (e: MapMouseEvent & { features?: any[] }) => {
+    const slug = e.features?.[0]?.properties?.slug
+    const c = RING_CITIES.find((x) => x.slug === slug)
+    if (c) goCity(c)
+  })
+  map.on('mouseenter', 'city-pt', () => { if (map) map.getCanvas().style.cursor = 'pointer' })
+  map.on('mouseleave', 'city-pt', () => { if (map) map.getCanvas().style.cursor = '' })
+  map.on('mousemove', (e) => { alt.value = map?.queryTerrainElevation(e.lngLat) ?? null })
+  map.on('click', 'poi', (e: MapMouseEvent & { features?: any[] }) => {
+    const url = e.features?.[0]?.properties?.url
+    if (url) window.open(url, '_blank', 'noopener')
+  })
+})
+
+onBeforeUnmount(() => { map?.remove(); map = undefined })
+
+watch(exaggeration, (v) => map?.setTerrain({ source: 'dem', exaggeration: v }))
+watch(sun, (h) => {
+  const a = (h / 24) * Math.PI * 2
+  const night = h < 6 || h > 19
+  map?.setLight({ anchor: 'viewport', color: night ? '#8fa6ff' : '#ffd6b0', intensity: night ? 0.32 : 0.58, position: [Math.cos(a) * 90, Math.sin(a) * 90, 42] })
+})
+
+function pickView(v: { id: string; cam: { center: [number, number]; zoom: number; pitch: number; bearing: number } }) {
+  activeView.value = v.id
+  active.value = ''
+  setPois([])
+  setBuildings([])
+  map?.setLayoutProperty('buildings-osm', 'visibility', 'visible')
+  map?.setLayoutProperty('buildings-grounded', 'visibility', 'none')
+  fly(v.cam)
+}
+</script>
+
+<style scoped>
+.vc { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #0a0a0a }
+.vc-map { position: absolute; inset: 0 }
+.vc-head { position: absolute; top: 0; left: 0; padding: clamp(1rem, 2.6vw, 2rem) clamp(1.2rem, 3vw, 2.4rem) clamp(3rem, 8vw, 6rem); max-width: min(44ch, 56vw); pointer-events: none; z-index: 3; background: linear-gradient(180deg, rgba(6,9,12,.84) 0%, rgba(6,9,12,.5) 55%, rgba(6,9,12,0) 100%) }
+.vc-kicker { font-size: .56rem; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); margin: 0 0 .7rem }
+.vc-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: .98; margin: 0 0 .6rem; color: #f5efe8 }
+.vc-title i { color: var(--acc); font-style: italic }
+.vc-lede { margin: 0 0 .5rem; color: #ded7cd; font-size: .84rem; line-height: 1.5; max-width: 36ch }
+.vc-note { margin: 0; color: #bdb3a8; font-size: .56rem; line-height: 1.5; letter-spacing: .04em; max-width: 40ch }
+.vc-cities { position: absolute; top: 0; right: 0; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: .1rem; padding: clamp(1rem, 2.6vw, 2rem) clamp(1rem, 2.6vw, 2rem) clamp(3rem, 8vw, 6rem) clamp(2rem, 5vw, 4rem); max-height: 100dvh; overflow: auto; scrollbar-width: none; background: linear-gradient(270deg, rgba(6,9,12,.82) 0%, rgba(6,9,12,.4) 60%, rgba(6,9,12,0) 100%) }
+.vc-cities button { background: none; border: 0; border-right: 2px solid transparent; color: #f2ece4; font-size: .72rem; padding: .32rem .5rem .32rem 0; cursor: pointer; text-align: right; text-shadow: 0 1px 6px #000 }
+.vc-cities button:hover, .vc-cities button.on { color: var(--acc); border-right-color: var(--acc) }
+.vc-city-all { color: var(--acc) !important; letter-spacing: .1em; text-transform: uppercase; font-size: .58rem !important; margin-bottom: .4rem }
+.vc-panel { position: absolute; bottom: 0; right: 0; z-index: 3; background: linear-gradient(0deg, rgba(6,9,12,.78) 0%, rgba(6,9,12,0) 100%); padding: clamp(1rem, 2.4vw, 1.8rem); width: min(300px, 62vw); display: flex; flex-direction: column; gap: .6rem; align-items: stretch }
+.vc-views { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: flex-end }
+.vc-views button { background: rgba(10,10,10,.72); border: 1px solid var(--hair); border-radius: 99px; color: #efe8e0; font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; padding: .45rem .7rem; cursor: pointer; backdrop-filter: blur(8px) }
+.vc-views button:hover, .vc-views button.on { border-color: var(--acc); color: var(--acc) }
+.vc-slider { display: flex; flex-direction: column; gap: .25rem; font-size: .54rem; letter-spacing: .14em; text-transform: uppercase; color: #a8a09a }
+.vc-slider input { width: 100%; accent-color: var(--acc) }
+.vc-alt { margin: 0; font-size: .6rem; color: #a8a09a; text-align: right }
+.vc-alt b { color: #f5efe8; font-weight: 500 }
+.vc-citybox { background: rgba(10,10,10,.72); border: 1px solid var(--hair); border-radius: 14px; padding: .8rem .9rem; backdrop-filter: blur(8px) }
+.vc-citybox b { display: block; color: #f5efe8; font-family: var(--serif); font-size: 1.1rem; font-weight: 400 }
+.vc-citybox p { margin: .35rem 0 0; color: #a8a09a; font-size: .58rem; line-height: 1.5 }
+.vc-citybox p span { color: var(--acc) }
+.vc-small { color: #8c827a !important; font-size: .55rem !important }
+.vc-keys { color: #6f665e !important }
+.vc-cityview { display: flex; gap: .3rem; margin-top: .5rem }
+.vc-cityview button { flex: 1; background: rgba(255,75,31,.12); border: 1px solid var(--acc); border-radius: 99px; color: var(--acc); font-size: .58rem; letter-spacing: .06em; text-transform: uppercase; padding: .4rem .3rem; cursor: pointer }
+.vc-src { position: absolute; bottom: 0; left: 0; z-index: 3; margin: 0; padding: .5rem clamp(1rem, 2.6vw, 2rem); color: #7d746c; font-size: .52rem; letter-spacing: .04em }
+@media (max-width: 820px) {
+  .vc-head { max-width: 72vw }
+  .vc-note { display: none }
+  .vc-cities { flex-direction: row; top: auto; bottom: calc(env(safe-area-inset-bottom) + 8.5rem); left: 0; right: 0; max-height: none; overflow-x: auto; align-items: center; padding: .6rem clamp(1rem, 3vw, 1.4rem) }
+  .vc-cities button { border-right: 0; border-bottom: 2px solid transparent; white-space: nowrap; padding: .3rem .1rem }
+  .vc-cities button.on { border-bottom-color: var(--acc) }
+  .vc-panel { width: 100%; padding: .8rem clamp(1rem, 3vw, 1.4rem) calc(env(safe-area-inset-bottom) + .8rem) }
+  .vc-slider, .vc-alt, .vc-src { display: none }
+  .vc-views { justify-content: flex-start }
+}
+</style>
+
+<style>
+html.vulcan-pg body { overflow: hidden }
+html.vulcan-pg :is(.vh, .orn, .dock, .vdock, .fab, .foot, .sn-wrap) { display: none }
+</style>
