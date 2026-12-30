@@ -104,6 +104,13 @@
     + '#vm-eq-montar .vq{border:0;background:transparent;padding:0}'
     + '#vm-eq-montar .vq-tela{height:clamp(220px,34vh,340px)}'
     + '#vm-f-eq .vm-eq-pe{margin-top:8px}'
+    + '#vm-f-eq .vq-rodape .vq-nome,#vm-f-eq .vq-rodape [data-acao="salvar"]{display:none}'
+    + '.vm-recente{display:flex;align-items:center;gap:12px;width:100%;background:#17100d;border:1px solid rgba(255,255,255,.10);'
+    + 'border-radius:14px;color:#f4efe9;font:inherit;font-size:14px;padding:13px 14px;text-align:left}'
+    + '.vm-recente .ico{color:#ff6a00;font-size:17px}'
+    + '.vm-recente small{display:block;color:#9b9088;font-size:11px}'
+    + '.vm-limite{display:flex;align-items:center;gap:10px;margin:6px 0 12px;color:#9b9088;font-size:12.5px}'
+    + '.vm-limite input{width:18px;height:18px;accent-color:#ff6a00}'
     + '#vm-corpo.modo-editor{overflow:hidden}'
     + '.vm-rapidas{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}'
     + '.vm-rapidas::-webkit-scrollbar{display:none}'
@@ -124,7 +131,7 @@
     + '<section class="vm-tela ativa" id="vm-inicio">'
     + '<div class="vm-cartao"><h2>Começar</h2><div class="vm-grande">'
     + '<button class="vm-botao cheio" id="vm-abrir"><span class="ico">＋</span><span><b>Abrir um áudio</b></span></button>'
-    + '<button class="vm-botao" id="vm-gravar"><span class="ico">●</span><span><b>Gravar pelo microfone</b><small>em breve</small></span></button>'
+    + '<button class="vm-botao" id="vm-gravar"><span class="ico">●</span><span><b>Gravar pelo microfone</b><small>grava e abre no editor</small></span></button>'
     + '</div></div>'
     + '<div class="vm-cartao"><h2>Recentes</h2><div id="vm-recente"><span class="vm-vazio">Nenhum áudio aberto neste aparelho ainda.</span></div></div>'
     + '<div class="vm-cartao"><h2>Ferramentas</h2><div class="vm-grande">'
@@ -196,12 +203,15 @@
 
     + '<div class="vm-folha" id="vm-f-exportar"><h3>Exportar</h3><p id="vm-exp-dica">O arquivo não sai do seu aparelho.</p>'
     + '<button class="vm-botao" id="vm-exp-wav"><span class="ico">↧</span><span><b>Baixar em WAV</b><small id="vm-exp-tam">—</small></span></button>'
+    + '<button class="vm-botao" id="vm-exp-mp3"><span class="ico">↧</span><span><b>Baixar em MP3</b><small id="vm-exp-mp3-tam">—</small></span></button>'
+    + '<button class="vm-botao" id="vm-exp-ogg"><span class="ico">↧</span><span><b>Baixar em OGG</b><small id="vm-exp-ogg-tam">—</small></span></button>'
     + '<button class="vm-botao" id="vm-exp-a"><span class="ico">◐</span><span><b>Enviar para o deck A</b></span></button>'
     + '<button class="vm-botao" id="vm-exp-b"><span class="ico">◑</span><span><b>Enviar para o deck B</b></span></button>'
     + '</div>'
     + '<div class="vm-folha" id="vm-f-eq">'
     + '<div class="vm-eq-topo"><h3>Equalizador</h3><button id="vm-eq-fechar" aria-label="Fechar">×</button></div>'
     + '<div id="vm-eq-montar"></div>'
+    + '<label class="vm-limite"><input type="checkbox" id="vm-eq-limite" checked> Limitar a −1 dBFS depois de aplicar</label>'
     + '<p class="vm-eq-pe" id="vm-eq-dica">Toque na grade para criar um ponto, arraste para mover. Aplique quando gostar da curva.</p>'
     + '<button class="vm-botao cheio" id="vm-eq-aplicar"><span class="ico">✓</span><span><b>Aplicar ao áudio</b></span></button>'
     + '<button class="vm-botao" id="vm-eq-zerar"><span class="ico">⌫</span><span><b>Zerar a curva</b></span></button>'
@@ -228,6 +238,7 @@
     document.head.appendChild(estilo);
     document.body.appendChild(raiz);
     ligar();
+    pintarRecentes();
     // o editor do wasm continua carregando por baixo; no celular ele não aparece
     var esconder = document.createElement('style');
     esconder.textContent = '#app-bar,#main-window,#window-container,#giro-dica,#splash-screen{display:none!important}';
@@ -372,6 +383,10 @@
       b.disabled = !canais || (a !== 'desfazer' && a !== 'normalizar' && !temSel) || (a === 'desfazer' && !pilha.length);
     });
     $('vm-exp-tam').textContent = 'cerca de ' + (d * taxa * canais.length * 2 / 1048576).toFixed(1).replace('.', ',') + ' MB';
+    var seg = Math.round(d);
+    var t1 = $('vm-exp-mp3-tam'), t2 = $('vm-exp-ogg-tam');
+    if (t1) t1.textContent = 'cerca de ' + Math.max(0.1, seg * 128 / 8 / 1024).toFixed(1).replace('.', ',') + ' MB · 128 kbps';
+    if (t2) t2.textContent = 'cerca de ' + Math.max(0.1, seg * 112 / 8 / 1024).toFixed(1).replace('.', ',') + ' MB · qualidade 4';
   }
 
   function folha(id) {
@@ -392,6 +407,8 @@
       nome = nomeArq || 'áudio';
       pilha = []; sel = null; posPlay = 0; tocando = false; zoom = 1;
       salvarRecente(nome);
+      guardarRecente(ab.slice(0), nome);
+      pintarRecentes();
       tela('vm-editor');
       if (window.VULCAO_OFICINA) { try { window.VULCAO_OFICINA.definirBuffer(ab.slice(0), nome); } catch (e) {} }
       requestAnimationFrame(desenhar);
@@ -406,6 +423,74 @@
       l = [n].concat(l.filter(function (x) { return x !== n; })).slice(0, 5);
       localStorage.setItem('vulcao-mobile-recentes', JSON.stringify(l));
     } catch (e) {}
+  }
+
+  // ---- recentes que abrem de verdade (IndexedDB) -----------------------
+  var BANCO = 'vulcao-mobile', LOJA = 'recentes', db = null;
+
+  function abrirBanco() {
+    return new Promise(function (ok, falha) {
+      if (db) { ok(db); return; }
+      if (!window.indexedDB) { falha(new Error('sem IndexedDB')); return; }
+      var pedido = indexedDB.open(BANCO, 1);
+      pedido.onupgradeneeded = function () {
+        var d = pedido.result;
+        if (!d.objectStoreNames.contains(LOJA)) d.createObjectStore(LOJA, { keyPath: 'id' });
+      };
+      pedido.onsuccess = function () { db = pedido.result; ok(db); };
+      pedido.onerror = function () { falha(pedido.error || new Error('IndexedDB')); };
+    });
+  }
+
+  function guardarRecente(ab, n) {
+    if (!ab || ab.byteLength > 60 * 1048576) return Promise.resolve();
+    return abrirBanco().then(function (d) {
+      return new Promise(function (ok) {
+        var tx = d.transaction(LOJA, 'readwrite');
+        var loja = tx.objectStore(LOJA);
+        loja.put({ id: n + '|' + ab.byteLength, nome: n, bytes: ab.byteLength, quando: Date.now(), dados: ab });
+        tx.oncomplete = function () { ok(); };
+        tx.onerror = function () { ok(); };
+      });
+    }).catch(function () {});
+  }
+
+  function listarRecentes() {
+    return abrirBanco().then(function (d) {
+      return new Promise(function (ok) {
+        var tx = d.transaction(LOJA, 'readonly');
+        var pedido = tx.objectStore(LOJA).getAll();
+        pedido.onsuccess = function () {
+          var l = (pedido.result || []).sort(function (a, b) { return b.quando - a.quando; }).slice(0, 5);
+          ok(l);
+        };
+        pedido.onerror = function () { ok([]); };
+      });
+    }).catch(function () { return []; });
+  }
+
+  function pintarRecentes() {
+    var alvo = $('vm-recente');
+    if (!alvo) return;
+    listarRecentes().then(function (l) {
+      if (!l.length) {
+        alvo.innerHTML = '<span class="vm-vazio">Nenhum áudio aberto neste aparelho ainda.</span>';
+        return;
+      }
+      alvo.innerHTML = '';
+      l.forEach(function (item) {
+        var b = document.createElement('button');
+        b.className = 'vm-recente';
+        b.innerHTML = '<span class="ico">♪</span><span>' + String(item.nome).replace(/[<>&]/g, '')
+          + '<small>' + (item.bytes / 1048576).toFixed(1).replace('.', ',') + ' MB · '
+          + new Date(item.quando).toLocaleDateString('pt-BR') + '</small></span>';
+        b.addEventListener('click', function () {
+          if (!item.dados) return;
+          carregarBuffer(item.dados.slice(0), item.nome);
+        });
+        alvo.appendChild(b);
+      });
+    });
   }
 
   // ---- edição ---------------------------------------------------------
@@ -525,6 +610,66 @@
     a.download = (nome || 'audio').replace(/\.[^.]+$/, '') + '-vulcao.wav';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+
+  // ---- MP3 / OGG com codificador embarcado -----------------------------
+  var encCarregado = null;
+
+  function carregarEncoder() {
+    if (encCarregado) return encCarregado;
+    encCarregado = new Promise(function (ok, falha) {
+      if (window.WasmMediaEncoder) { ok(window.WasmMediaEncoder); return; }
+      var sc = document.createElement('script');
+      sc.src = 'enc/WasmMediaEncoder.min.js';
+      sc.onload = function () { window.WasmMediaEncoder ? ok(window.WasmMediaEncoder) : falha(new Error('sem encoder')); };
+      sc.onerror = function () { falha(new Error('o codificador não carregou')); };
+      document.head.appendChild(sc);
+    });
+    return encCarregado;
+  }
+
+  function canaisPara2() {
+    if (canais.length === 2) return canais;
+    if (canais.length === 1) return [canais[0], canais[0]];
+    var l = new Float32Array(canais[0].length), r = new Float32Array(canais[0].length);
+    for (var i = 0; i < l.length; i++) {
+      var s1 = 0, s2 = 0;
+      for (var c = 0; c < canais.length; c++) { if (c % 2) s2 += canais[c][i]; else s1 += canais[c][i]; }
+      l[i] = s1 / Math.ceil(canais.length / 2);
+      r[i] = s2 / Math.floor(canais.length / 2 || 1);
+    }
+    return [l, r];
+  }
+
+  function exportar(formato) {
+    if (!canais) return;
+    var mime = formato === 'mp3' ? 'audio/mpeg' : 'audio/ogg';
+    var botao = $(formato === 'mp3' ? 'vm-exp-mp3' : 'vm-exp-ogg');
+    if (botao) botao.disabled = true;
+    aviso('Codificando em ' + formato.toUpperCase() + '…');
+    carregarEncoder().then(function (W) {
+      return W.createEncoder(mime, 'enc/' + formato + '.wasm', function () {}).then(function (enc) {
+        var par = canaisPara2();
+        enc.configure({ channels: par.length, sampleRate: taxa, vbrQuality: 4 });
+        var bloco = 1152 * 16, pedacos = [];
+        for (var i = 0; i < par[0].length; i += bloco) {
+          var ped = par.map(function (ch) { return ch.subarray(i, Math.min(ch.length, i + bloco)); });
+          var out = enc.encode(ped);
+          if (out && out.length) pedacos.push(out);
+        }
+        var fim = enc.finalize();
+        if (fim && fim.length) pedacos.push(fim);
+        var blob = new Blob(pedacos, { type: mime });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = (nome || 'audio').replace(/\.[^.]+$/, '') + '-vulcao.' + formato;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+        aviso('Pronto: ' + (blob.size / 1048576).toFixed(1).replace('.', ',') + ' MB em ' + formato.toUpperCase() + '.');
+      });
+    }).catch(function (e) {
+      aviso('Não deu para codificar: ' + (e && e.message ? e.message : 'erro'));
+    }).then(function () { if (botao) botao.disabled = false; });
   }
 
   function enviarDeck(deck) {
@@ -685,9 +830,28 @@
       instantaneo();
       canais = [];
       for (var c2 = 0; c2 < out.numberOfChannels; c2++) canais.push(new Float32Array(out.getChannelData(c2)));
+      var limitou = false;
+      var limiteEl = $('vm-eq-limite');
+      if (!limiteEl || limiteEl.checked) {
+        // teto de -1 dBFS: a curva pode reforçar e estourar o sinal
+        var alvo = Math.pow(10, -1 / 20);
+        var pico = 0;
+        for (var cl = 0; cl < canais.length; cl++) {
+          var cc = canais[cl];
+          for (var ii = 0; ii < cc.length; ii++) { var av = cc[ii] < 0 ? -cc[ii] : cc[ii]; if (av > pico) pico = av; }
+        }
+        if (pico > alvo) {
+          var k = alvo / pico;
+          for (var cl2 = 0; cl2 < canais.length; cl2++) {
+            var cd = canais[cl2];
+            for (var jj = 0; jj < cd.length; jj++) cd[jj] *= k;
+          }
+          limitou = true;
+        }
+      }
       sel = null;
       desenhar(); atualizarInfo();
-      aviso('Curva aplicada. Dá para desfazer na faixa de ferramentas.');
+      aviso(limitou ? 'Curva aplicada e limitada a −1 dBFS.' : 'Curva aplicada. Dá para desfazer na faixa de ferramentas.');
       $('vm-f-eq').classList.remove('aberta');
     }).catch(function () { aviso('Não deu para aplicar a curva neste arquivo.'); });
   }
@@ -779,6 +943,8 @@
     });
     $('vm-medir-agora').addEventListener('click', medir);
     $('vm-exp-wav').addEventListener('click', baixarWav);
+    $('vm-exp-mp3').addEventListener('click', function () { exportar('mp3'); });
+    $('vm-exp-ogg').addEventListener('click', function () { exportar('ogg'); });
     $('vm-exp-a').addEventListener('click', function () { enviarDeck(0); });
     $('vm-exp-b').addEventListener('click', function () { enviarDeck(1); });
     ['vm-f-editar', 'vm-f-efeitos', 'vm-f-medir', 'vm-f-exportar', 'vm-f-menu'].forEach(function (f) {
@@ -853,6 +1019,8 @@
     selecionar: function (a, b) { sel = { a: a, b: b }; desenhar(); atualizarInfo(); },
     editar: editar,
     medir: medir,
+    exportar: exportar,
+    recentes: listarRecentes,
     zoom: function (z) { zoom = z; desenhar(); atualizarInfo(); }
   };
 })();
