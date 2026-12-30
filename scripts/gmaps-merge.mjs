@@ -6,6 +6,14 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { km, nearestCity } from './lib.mjs'
 
 const FILE = 'public/data/gmaps-candidates.json'
+// A comunidade indígena não é ponto turístico. O rótulo e o tipo vêm daqui, na coleta, para que
+// nenhuma passagem futura do coletor volte a publicá-la como "Ponto turístico", e para que o Jornal
+// (que importa ALDEIA_RE) nunca a coloque em "Lugares para visitar".
+// Um interruptor só: manter ou não a localização e o link de mapa das aldeias que já têm ponto.
+export const ALDEIA_KEEP_LOCATION = true
+export const ALDEIA_LABEL = 'Aldeia indígena'
+export const ALDEIA_RE = /aldeia|terra ind[ií]gena|\bkiriri\b|\bkariri\b|xucuru/i
+export const isAldeia = (name) => ALDEIA_RE.test(String(name || ''))
 const EDITOR = 'public/data/editor-places.json'
 const editor = () => (existsSync(EDITOR) ? JSON.parse(readFileSync(EDITOR, 'utf8')) : { places: [] })
 export const FALLRE = /cachoeira|cascata|queda|salto |véu da noiva/i
@@ -35,7 +43,20 @@ export function loadMaps(file = FILE) {
 /** For one city: waterfalls and other places from Maps, minus what OSM already lists. */
 export function mapsForCity(city, osmItems = [], maps = loadMaps()) {
   const mine = maps.items.filter((c) => c.city_slug === city.slug)
-  const toItem = (c) => ({ name: c.name, category: c.category_label, url: c.source.url, source: 'Google Maps', collected_at: c.source.collected_at, lat: c.lat, lon: c.lon, place_id: c.place_id })
+  const toItem = (c) => {
+    const aldeia = isAldeia(c.name)
+    return {
+      name: c.name,
+      category: aldeia ? ALDEIA_LABEL : c.category_label,
+      url: aldeia && !ALDEIA_KEEP_LOCATION ? null : c.source.url,
+      source: 'Google Maps',
+      collected_at: c.source.collected_at,
+      lat: aldeia && !ALDEIA_KEEP_LOCATION ? null : c.lat,
+      lon: aldeia && !ALDEIA_KEEP_LOCATION ? null : c.lon,
+      place_id: c.place_id,
+      ...(aldeia ? { kind: 'aldeia' } : {}),
+    }
+  }
   const falls = [], places = []
   const pool = [...osmItems]
   for (const c of mine.sort((a, b) => a.name.localeCompare(b.name, 'pt'))) {

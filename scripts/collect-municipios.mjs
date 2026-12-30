@@ -5,7 +5,7 @@
 import { gunzipSync } from 'node:zlib'
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs'
 import { decodeEntities, parseFeed, isExcluded } from './lib.mjs'
-import { mapsForCity, writeChecked, applyEditor } from './gmaps-merge.mjs'
+import { mapsForCity, writeChecked, applyEditor, ALDEIA_LABEL } from './gmaps-merge.mjs'
 
 const OUT = 'public/data/municipios'
 const UA = 'VulcanObservatoryBot/0.3 (+https://github.com/guardioesdaterra/Vulcan-Observatory; contato via repositorio)'
@@ -432,14 +432,35 @@ async function falls(c, ctx) {
   items.sort((a, b) => a.name.localeCompare(b.name, 'pt'))
   return { items, source: 'OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan', license_url: 'https://opendatacommons.org/licenses/odbl/1-0/', note: 'Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa.' }
 }
+const ALDEIAS = JSON.parse(readFileSync(new URL('./sources/aldeias.json', import.meta.url), 'utf8'))
+const normName = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
+// Comunidades indigenas da cidade: categoria propria, cada uma pelo seu nome. A que ja veio do mapa
+// mantem o ponto e recebe o nome completo da lista curada; a que nao tem ponto entra so com o nome,
+// sem coordenada. Kiriri e Kariri sao povos diferentes: a lista curada nao os junta.
+function aldeias(c, items) {
+  const curated = ALDEIAS.cities?.[c.slug] ?? []
+  const extra = []
+  for (const a of curated) {
+    const key = normName(a.match || a.name)
+    const hit = items.find((i) => normName(i.name).includes(key))
+    if (hit) { hit.name = a.name; hit.people = a.people; hit.place = a.place ?? null; hit.category = ALDEIA_LABEL; hit.kind = 'aldeia' }
+    else extra.push({ name: a.name, people: a.people, place: a.place ?? null, category: ALDEIA_LABEL, kind: 'aldeia', source: ALDEIAS.source?.name ?? null, url: null, collected_at: ALDEIAS.source?.date ?? null, lat: null, lon: null })
+  }
+  return extra
+}
+
 // Google Maps places (tourist spots and cultural spaces) for the city, minus what OSM already lists in osmplaces/falls.
 function gmapsplaces(c) {
   const prev = existsSync(`${OUT}/${c.slug}.json`) ? JSON.parse(readFileSync(`${OUT}/${c.slug}.json`, 'utf8')) : { blocks: {} }
   const osm = [...(prev.blocks?.osmplaces?.see ?? []), ...(prev.blocks?.osmplaces?.stay ?? []), ...(prev.blocks?.falls?.items ?? []).filter((i) => i.source !== 'Google Maps')]
   writeChecked()
   const items = mapsForCity(c, osm).places
+  const extra = aldeias(c, items)
+  if (extra.length) items.push(...extra)
   if (!items.length) return null
-  return { items, source: 'Google Maps', note: 'Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem.' }
+  items.sort((a, b) => a.name.localeCompare(b.name, 'pt'))
+  return { items, source: 'Google Maps', note: 'Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria "Aldeia indígena", cada uma pelo seu nome, e não como ponto turístico.' }
 }
 async function ibge(c) {
   const g = (u) => get(u)

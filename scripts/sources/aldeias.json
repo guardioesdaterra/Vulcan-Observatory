@@ -1,0 +1,15 @@
+{
+ "note": "Comunidades indigenas por cidade. Nunca como ponto turistico: categoria propria e cada uma pelo seu nome. A que ja tem ponto no mapa mantem o ponto; a que so tem localidade entra com o nome da localidade e sem coordenada - nada de ponto inventado. Kiriri e Kariri sao povos diferentes: nao juntar.",
+ "source": {
+  "name": "G1 Sul de Minas",
+  "date": "2024-04-19",
+  "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2024/04/19/dia-dos-povos-indigenas-conheca-as-aldeias-que-escolheram-o-sul-de-minas-para-viver.ghtml"
+ },
+ "cities": {
+  "caldas": [
+   { "name": "Aldeia Ibiramã Kiriri do Acré", "people": "Kiriri", "match": "ibiram", "place": "Caldas - MG" },
+   { "name": "Aldeia Xucuru-Kariri", "people": "Xucuru-Kariri", "match": "xucuru", "place": "Reserva Fazenda Boa Vista, Caldas - MG" },
+   { "name": "Aldeia Kariri Wakonã", "people": "Kariri Wakonã", "match": "wakona", "place": "Bairro Taquari, Caldas - MG" }
+  ]
+ }
+}

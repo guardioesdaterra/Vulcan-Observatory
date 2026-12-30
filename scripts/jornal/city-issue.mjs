@@ -8,6 +8,7 @@ import { join, resolve, dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { readJson, fmt, addDays, ymd, assertClean } from './lib.mjs'
+import { ALDEIA_RE } from '../gmaps-merge.mjs'
 import { scrap, CSS, grainPng } from './collage.mjs'
 import { decorate, BACKDROP_CSS } from './backdrop.mjs'
 import { duo, vside, ptag, pal, POSTER_CSS } from './poster.mjs'
@@ -270,11 +271,10 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const srcLine = (arr, fb) => { const m = new Map(); for (const f of arr) { const k = srcOf(f), d = String(f.collected_at || fb || '').slice(0, 10); m.set(k, [(m.get(k) || [0])[0] + 1, d > ((m.get(k) || [0, ''])[1]) ? d : (m.get(k) || [0, ''])[1]]) } return [...m].map(([k, [n, d]]) => `${esc(k)} (${fmt(n)}, coletado em ${dBR(d)})`).join('; ') }
   const fallsHtml = `<div class="rule thin"></div><div class="lbl" style="margin:6px 0 3px">Cachoeiras (${fmt(fallsAll.length)})</div>${fallsAll.length ? `<div style="font-size:9.5px;line-height:1.45">${fallsAll.slice(0, 8).map((f) => `<a href="${esc(f.url)}">${esc(f.name)}</a>${f.verified_by ? ' (verificado pelo editor)' : ''}`).join(' · ')}${fallsAll.length > 8 ? ` · e mais ${fallsAll.length - 8}` : ''}<br><span class="cap">Fonte: ${srcLine(fallsAll, fallsB.fetched_at)}. Pode estar incompleto.${fallsAll.some((f) => f.verified_by) ? ' Verificado pelo editor em 09/12/2026.' : ''}</span></div>` : `<div class="cap" style="font-size:9px">${fallsB ? 'Nenhuma cachoeira com fonte pública cadastrada para esta cidade ainda. Nada foi inventado.' : 'Dados de cachoeiras ainda não coletados para esta cidade.'}</div>`}`
   // Lugares para visitar: OpenStreetMap (O que ver) + Google Maps, já sem repetição (feito na coleta); cada item com sua fonte
-  // Privacidade: nunca publicar lugares que exponham a localizacao de comunidade indigena/quilombola.
-  // Vale mesmo que o dado coletado volte a trazer o item (ver memoria: exposicao de Caldas, dez/2026).
-  const PRIVACY_EXCLUDE = /ibiram|kiriri/i;
+  // Comunidade indigena nao entra em "Lugares para visitar": ela nao e ponto turistico. A regra vem
+  // de gmaps-merge.mjs (ALDEIA_RE), a mesma que rotula o dado na coleta, para nao existirem duas listas.
   const visitAll = [...(((B.osmplaces && B.osmplaces.see) || []).filter((i) => i && i.name && i.url).map((i) => ({ ...i, source: 'OpenStreetMap', collected_at: (B.osmplaces.fetched_at || '').slice(0, 10) }))), ...(((B.gmapsplaces && B.gmapsplaces.items) || []).filter((i) => i && i.name && i.url).map((i) => ({ ...i, collected_at: i.collected_at || (B.gmapsplaces.fetched_at || '').slice(0, 10) })))]
-  const fallUrls = new Set(fallsAll.map((f) => f.url)); const visitAll2 = visitAll.filter((i) => !fallUrls.has(i.url) && !PRIVACY_EXCLUDE.test(`${i.name} ${i.url}`)); visitAll.length = 0; visitAll.push(...visitAll2)
+  const fallUrls = new Set(fallsAll.map((f) => f.url)); const visitAll2 = visitAll.filter((i) => !fallUrls.has(i.url) && !ALDEIA_RE.test(`${i.name} ${i.url}`)); visitAll.length = 0; visitAll.push(...visitAll2)
   const visitHtml = visitAll.length ? `<div class="rule thin"></div><div class="lbl" style="margin:6px 0 3px">Lugares para visitar (${fmt(visitAll.length)})</div><div style="font-size:9.5px;line-height:1.45">${visitAll.slice(0, 8).map((f) => `<a href="${esc(f.url)}">${esc(f.name)}</a>${f.verified_by ? ' (verificado pelo editor)' : ''}`).join(' · ')}${visitAll.length > 8 ? ` · e mais ${fmt(visitAll.length - 8)}` : ''}<br><span class="cap">Fonte: ${srcLine(visitAll)}. Pode estar incompleto.${visitAll.some((f) => f.verified_by) ? ' Verificado pelo editor em 09/12/2026.' : ''}</span></div>` : ''
 
   // ====== CULTURA, TERRITÓRIO E FONTES ======

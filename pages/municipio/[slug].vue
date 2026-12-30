@@ -218,11 +218,11 @@
           <p class="mono mp-src">{{ t('Fonte') }}: OpenStreetMap (ODbL), Google Maps · {{ t('dados colaborativos, podem estar incompletos') }}</p>
         </template>
         <template v-if="B.gmapsplaces?.items?.length">
-          <h3 class="display mp-h3">{{ t('Mais lugares no Google Maps') }}</h3>
+          <h3 class="display mp-h3">{{ t('Mais lugares e comunidades') }}</h3>
           <VoGlassList :n="6">
-            <li v-for="i in B.gmapsplaces.items" :key="i.place_id"><a :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span class="mono mut">{{ i.category }} · Google Maps · {{ t('coletado em') }} {{ d(i.collected_at || B.gmapsplaces.fetched_at) }}</span></li>
+            <li v-for="i in B.gmapsplaces.items" :key="i.place_id || i.name"><a v-if="i.url" :href="i.url" target="_blank" rel="noopener">{{ i.name }}</a><span v-else>{{ i.name }}</span><span class="mono mut">{{ i.category }}<template v-if="i.place"> · {{ i.place }}</template> · {{ i.source || 'Google Maps' }} · {{ t('coletado em') }} {{ d(i.collected_at || B.gmapsplaces.fetched_at) }}</span></li>
           </VoGlassList>
-          <p class="mono mp-src">{{ t('Fonte') }}: Google Maps · {{ t('só nome, categoria, coordenada e link') }} · {{ t('o que já está no OpenStreetMap não se repete') }}</p>
+          <p class="mono mp-src">{{ t('Fonte') }}: Google Maps, G1 Sul de Minas · {{ t('só nome, categoria, coordenada e link') }} · {{ t('o que já está no OpenStreetMap não se repete') }}</p>
         </template>
         <template v-if="B.visit?.items?.length">
           <h3 class="display mp-h3">{{ t('Visitar e hospedar') }}</h3>
