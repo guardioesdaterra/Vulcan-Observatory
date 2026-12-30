@@ -2234,7 +2234,7 @@
         + '<span class="db" id="m3-db-' + i + '">' + (fa.ganho > 0 ? '+' : '') + fa.ganho.toFixed(1).replace('.', ',') + ' dB</span>'
         + '<div class="pan"><input type="range" min="-1" max="1" step="0.05" value="' + fa.pan + '" data-m3="p" data-i="' + i + '">'
         + '<span id="m3-pan-' + i + '">' + (fa.pan === 0 ? 'C' : (fa.pan < 0 ? 'L' + Math.round(-fa.pan * 100) : 'R' + Math.round(fa.pan * 100))) + '</span></div>'
-        + '<div class="ms"><button data-m3-m="' + i + '" class="' + (fa.mute ? 'mon' : '') + '">M</button>'
+        + '<div class="ms" style="flex:0 0 auto"><button data-m3-m="' + i + '" class="' + (fa.mute ? 'mon' : '') + '">M</button>'
         + '<button data-m3-s="' + i + '" class="' + (fa.solo ? 'sol' : '') + '">S</button></div></div>';
     }).join('');
     alvo.innerHTML = '<h2 class="vm-h1">Mixer<small>Volume, panorama e M/S por pista. A barra ao lado é o nível.</small></h2>'
@@ -3189,7 +3189,7 @@
         + '<span class="db" id="m3-db-' + i + '">' + (fa.ganho > 0 ? '+' : '') + fa.ganho.toFixed(1).replace('.', ',') + ' dB</span>'
         + '<div class="pan"><input type="range" min="-1" max="1" step="0.05" value="' + fa.pan + '" data-m3="p" data-i="' + i + '">'
         + '<span id="m3-pan-' + i + '">' + (fa.pan === 0 ? 'C' : (fa.pan < 0 ? 'L' + Math.round(-fa.pan * 100) : 'R' + Math.round(fa.pan * 100))) + '</span></div>'
-        + '<div class="ms"><button data-m3-m="' + i + '" class="' + (fa.mute ? 'mon' : '') + '">M</button>'
+        + '<div class="ms" style="flex:0 0 auto"><button data-m3-m="' + i + '" class="' + (fa.mute ? 'mon' : '') + '">M</button>'
         + '<button data-m3-s="' + i + '" class="' + (fa.solo ? 'sol' : '') + '">S</button></div></div>';
     }).join('');
     alvo.innerHTML = '<h2 class="vm-h1">Mixer<small>Volume, panorama e M/S por pista. A barra ao lado é o nível.</small></h2>'
@@ -4137,29 +4137,29 @@
     mxCss();
     var strips = faixas.map(function (fa, i) {
       return '<div class="mx-faixa" data-c3="' + i + '" style="--c:' + fa.cor + ';display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden">'
-        + '<span class="barra"></span>'
-        + '<span class="nome">' + mxNomeCurto(fa.nome).replace(/[<>&]/g, '') + '</span>'
-        + '<div class="pan"><div class="pan-pilula"><span>L</span><span>‹</span>'
+        + '<span class="barra" style="flex:0 0 auto"></span>'
+        + '<span class="nome" style="flex:0 0 auto;height:28px;line-height:28px;min-height:28px">' + mxNomeCurto(fa.nome).replace(/[<>&]/g, '') + '</span>'
+        + '<div class="pan" style="flex:0 0 auto"><div class="pan-pilula"><span>L</span><span>‹</span>'
         + '<input type="range" min="-1" max="1" step="0.05" value="' + fa.pan + '" data-m3="p" data-i="' + i + '">'
         + '<span>›</span><span>R</span></div>'
         + '<div class="pan-valor" id="m3-pan-' + i + '">' + (fa.pan === 0 ? 'Pan: C' : 'Pan: ' + (fa.pan < 0 ? 'L' : 'R') + Math.round(Math.abs(fa.pan) * 100)) + '</div></div>'
-        + '<div class="ms"><button data-m3-m="' + i + '" class="' + (fa.mute ? 'mon' : '') + '">M</button>'
+        + '<div class="ms" style="flex:0 0 auto"><button data-m3-m="' + i + '" class="' + (fa.mute ? 'mon' : '') + '">M</button>'
         + '<button data-m3-s="' + i + '" class="' + (fa.solo ? 'sol' : '') + '">S</button></div>'
-        + '<div class="corpo" style="flex:1 1 auto;min-height:0;height:auto"><div class="escala" style="position:relative;display:block;width:20px;flex:0 0 20px">' + mxEscala() + '</div>'
-        + '<div class="trilho">' + mxTicks() + '<input type="range" min="-48" max="6" step="0.5" value="' + fa.ganho + '" data-m3="g" data-i="' + i + '">' + mxPolegar(fa.ganho) + '</div>'
+        + '<div class="corpo" style="flex:1 1 auto;min-height:112px;height:auto"><div class="escala" style="position:relative;display:block;width:20px;flex:0 0 20px;height:100%">' + mxEscala() + '</div>'
+        + '<div class="trilho" style="height:100%;min-height:0">' + mxTicks() + '<input type="range" min="-48" max="6" step="0.5" value="' + fa.ganho + '" data-m3="g" data-i="' + i + '">' + mxPolegar(fa.ganho) + '</div>'
         + '<div class="metros"><i id="m3-med-' + i + '"></i><i id="m3-med-' + i + '-r"></i></div></div>'
         + '<span class="val" id="m3-db-' + i + '" style="flex:0 0 auto;align-self:stretch">' + (fa.ganho > 0 ? '+' : '') + fa.ganho.toFixed(1).replace('.', ',') + ' dB</span>'
         + '</div>';
     }).join('');
 
     var master = '<div class="mx-faixa master" style="--c:#ff6a00;display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden">'
-      + '<span class="barra"></span><span class="nome">MASTER</span>'
-      + '<div class="pan"><div class="pan-pilula"><span>L</span><span>‹</span><span>•</span><span>›</span><span>R</span></div>'
+      + '<span class="barra" style="flex:0 0 auto"></span><span class="nome" style="flex:0 0 auto;height:28px;line-height:28px;min-height:28px">MASTER</span>'
+      + '<div class="pan" style="flex:0 0 auto"><div class="pan-pilula"><span>L</span><span>‹</span><span>•</span><span>›</span><span>R</span></div>'
       + '<div class="pan-valor" style="color:#7d7d7d">saída</div></div>'
-      + '<div class="ms"><button data-m3-m="master" class="' + (mxMaster.mute ? 'mon' : '') + '">M</button>'
+      + '<div class="ms" style="flex:0 0 auto"><button data-m3-m="master" class="' + (mxMaster.mute ? 'mon' : '') + '">M</button>'
       + '<button data-m3-s="master" class="' + (mxMaster.solo ? 'sol' : '') + '">S</button></div>'
-      + '<div class="corpo"><div class="escala" style="position:relative;display:block;width:20px;flex:0 0 20px">' + mxEscala() + '</div>'
-      + '<div class="trilho">' + mxTicks() + '<input type="range" min="-48" max="6" step="0.5" value="' + mxMaster.ganho + '" id="m3-master">' + mxPolegar(mxMaster.ganho) + '</div>'
+      + '<div class="corpo" style="flex:1 1 auto;min-height:112px;height:auto"><div class="escala" style="position:relative;display:block;width:20px;flex:0 0 20px;height:100%">' + mxEscala() + '</div>'
+      + '<div class="trilho" style="height:100%;min-height:0">' + mxTicks() + '<input type="range" min="-48" max="6" step="0.5" value="' + mxMaster.ganho + '" id="m3-master">' + mxPolegar(mxMaster.ganho) + '</div>'
       + '<div class="metros"><i id="m3-med-master"></i><i id="m3-med-master-r"></i></div></div>'
       + '<span class="val" id="m3-db-master" style="flex:0 0 auto;align-self:stretch">' + (mxMaster.ganho > 0 ? '+' : '') + mxMaster.ganho.toFixed(1).replace('.', ',') + ' dB</span>'
       + '</div>';
