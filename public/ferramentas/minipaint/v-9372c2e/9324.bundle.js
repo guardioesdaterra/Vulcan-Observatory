@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkminiPaint)?self.webpackChunkminiPaint:self.webpackChunkminiPaint=[]).push([[9324],{99324(e,i,n){n.d(i,{createEventModelingServices:()=>a.g});var a=n(30807);n(80369)}}]);
