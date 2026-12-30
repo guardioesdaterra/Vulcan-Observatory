@@ -532,6 +532,7 @@ html.dark .man-l.c1 { background:#c4300f; color:#fff1e8 } html.dark .man-l.c1 em
 .fig { margin:0 } .fig img { height:clamp(220px,34vw,420px); width:auto; border-radius:var(--r); display:block; background:var(--paper) }
 .tl { list-style:none; padding:0; margin:2rem 0 0; border-top:1px solid var(--ink) } .tl li { display:grid; grid-template-columns:12rem 1fr; gap:1.5rem; padding:1.3rem 0; border-bottom:1px solid var(--hair) } .tl p { margin:0; font:400 clamp(1.15rem,1.8vw,1.55rem)/1.3 var(--serif); max-width:60ch }
 @media (max-width:800px) { .tl li { grid-template-columns:1fr; gap:.6rem } }
+@media (max-width:800px) { .hist .fs-row { display:none } }
 /* a lista e hidratada depois do gsap montar: os itens ficavam com opacity 0 (invisiveis no celular) */
 .hist .tl .rv, .hist :deep(.tl .rv) { opacity: 1 }
 .vbg { position:relative; overflow:hidden; overflow:clip }
