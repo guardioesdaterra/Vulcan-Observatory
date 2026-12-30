@@ -205,7 +205,8 @@
     var atual = this.fillStyle;
     var rgb = parse(atual);
     var area = Math.abs(w * h);
-    if (!rgb || area < 250) return fillRectOriginal.apply(this, arguments);
+    if (!rgb) return fillRectOriginal.apply(this, arguments);
+    if (area < 250) return fillRectOriginal.apply(this, arguments);
     if (area > 1200 && cinzaBotao(rgb)) {
       var nb = nivelBotao(this, [x, y, w, h]);
       this.fillStyle = 'rgba(' + nb[0] + ',' + nb[1] + ',' + nb[2] + ',1)';

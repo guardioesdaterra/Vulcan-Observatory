@@ -13,87 +13,93 @@
   var ctxOuvir = null, fonte = null;
 
   var plugin = { ativo: false, nome: '', params: [], valores: {}, codigo: '' };
-  var sandbox = null, pronto = null, pendentes = {};
-  var nonce = (function () {
-    var b = new Uint8Array(16);
-    (self.crypto || self.msCrypto).getRandomValues(b);
-    return Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
-  })();
+  var wam = null;          // cliente VULCAO_WAM: o plugin roda em outra origem
+  var wamPlugin = null;    // plugin WAM carregado agora
 
-  function garantirSandbox() {
-    if (sandbox) return Promise.resolve();
-    if (pronto) return pronto;
-    pronto = new Promise(function (res, rej) {
-      var f = document.createElement('iframe');
-      f.id = 'vo-sandbox';
-      f.setAttribute('sandbox', 'allow-scripts');
-      f.style.cssText = 'position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;border:0';
-      f.src = 'plugins/sandbox.html#' + nonce;
-      window.addEventListener('message', function (ev) {
-        var m = ev.data || {};
-        if (m.nonce !== nonce) return;
-        if (m.tipo === 'pronto') {
-          if (!sandbox) { sandbox = f; res(); }
-          return;
-        }
-        if (m.id != null && pendentes[m.id]) {
-          var p = pendentes[m.id]; delete pendentes[m.id];
-          if (m.tipo === 'ok') p.res(m.canais); else p.rej(new Error(m.mensagem || 'erro no plugin'));
-        }
-      });
-      document.body.appendChild(f);
-      setTimeout(function () { if (!sandbox) rej(new Error('sandbox não respondeu')); }, 8000);
-    });
-    return pronto;
+  function estadoWam(txt) {
+    var el = document.getElementById('vo-wam-estado');
+    if (el) el.textContent = txt;
   }
 
-  function carregarNoSandbox(codigo) {
-    return garantirSandbox().then(function () {
-      return new Promise(function (res, rej) {
-        var alvo = sandbox.contentWindow;
-        var h = function (ev) {
-          var m = ev.data || {};
-          if (m.nonce !== nonce) return;
-          if (m.tipo === 'ok' && m.nome) { window.removeEventListener('message', h); res(m); }
-          if (m.tipo === 'erro') { window.removeEventListener('message', h); rej(new Error(m.mensagem)); }
-        };
-        window.addEventListener('message', h);
-        alvo.postMessage({ tipo: 'carregar', codigo: codigo, nonce: nonce }, '*');
-        setTimeout(function () { rej(new Error('plugin não carregou a tempo')); }, 8000);
-      });
+  function cliente() {
+    if (wam) return wam;
+    if (!window.VULCAO_WAM) return null;
+    wam = window.VULCAO_WAM.criar({
+      alvo: document.getElementById('vo-wam-palco'),
+      aoErro: function (e) { estadoWam('erro: ' + (e && e.message || e)); }
     });
+    return wam;
   }
 
-  function processarNoSandbox(canais, taxa) {
+  // plugin "texto" (.js do exemplo): roda no mesmo sandbox, nunca nesta página
+  function textoCarregar(codigo) {
+    var c = cliente();
+    if (!c) return Promise.reject(new Error('cliente de plugins não carregado'));
+    return c.carregarTexto(codigo);
+  }
+
+  function textoProcessar(canais, taxa) {
     if (!plugin.ativo || !plugin.codigo) return Promise.resolve(canais);
-    return garantirSandbox().then(function () {
-      var bloco = 8192, total = canais[0].length;
-      var saida = canais.map(function (c) { return new Float32Array(c.length); });
-      var cadeia = Promise.resolve();
-      for (var inicio = 0; inicio < total; inicio += bloco) {
-        (function (ini) {
-          cadeia = cadeia.then(function () {
-            var fim = Math.min(ini + bloco, total);
-            var partes = canais.map(function (c) { return c.slice(ini, fim); });
-            var id = 'b' + ini + '-' + Math.random().toString(36).slice(2, 7);
-            return new Promise(function (res, rej) {
-              pendentes[id] = { res: res, rej: rej };
-              sandbox.contentWindow.postMessage({
-                tipo: 'processar', id: id, taxa: taxa, inicio: ini, nonce: nonce,
-                params: plugin.valores, canais: partes
-              }, '*', partes.map(function (a) { return a.buffer; }));
-              setTimeout(function () { if (pendentes[id]) { delete pendentes[id]; rej(new Error('plugin demorou')); } }, 15000);
-            }).then(function (res2) {
-              for (var c = 0; c < saida.length; c++) {
-                var src = res2[c] || res2[0];
-                if (src) saida[c].set(new Float32Array(src), ini);
-              }
-            });
+    var c = cliente();
+    if (!c) return Promise.reject(new Error('cliente de plugins não carregado'));
+    var bloco = 8192, total = canais[0].length;
+    var saida = canais.map(function (x) { return new Float32Array(x.length); });
+    var cadeia = Promise.resolve();
+    for (var inicio = 0; inicio < total; inicio += bloco) {
+      (function (ini) {
+        cadeia = cadeia.then(function () {
+          var fim = Math.min(ini + bloco, total);
+          var partes = canais.map(function (x) { return x.slice(ini, fim); });
+          return c.processarTexto(partes, taxa, plugin.valores, ini).then(function (res) {
+            for (var k = 0; k < saida.length; k++) {
+              var src = res[k] || res[0];
+              if (src) saida[k].set(src, ini);
+            }
           });
-        })(inicio);
+        });
+      })(inicio);
+    }
+    return cadeia.then(function () { return saida; });
+  }
+
+  // plugin WAM: um render só para o arquivo inteiro (reverb e delay guardam estado)
+  function wamProcessar(canais, taxa) {
+    if (!wamPlugin) return Promise.resolve(null);
+    var c = cliente();
+    if (!c) return Promise.reject(new Error('cliente de plugins não carregado'));
+    return c.processar(canais, taxa);
+  }
+
+  /* Normaliza depois dos efeitos: alvo LUFS do painel (padrão -14) e pico
+   * abaixo de 0 dBFS. Plugin de terceiro estoura fácil (o QuadraFuzz e o Grey
+   * Hole passavam de 1,0 com entrada em 0,25), então o pico é tratado aqui. */
+  function normalizarFinal(canais, taxa) {
+    if (!window.VULCAO_ANALISAR) return null;
+    var med = window.VULCAO_ANALISAR(canais, taxa);
+    if (!med || !isFinite(med.lufs)) return null;
+    var alvo = valor('norm', 'lufs');
+    if (typeof alvo !== 'number' || !isFinite(alvo)) alvo = -14;
+    var ganhoDb = Math.max(-24, Math.min(24, alvo - med.lufs));
+    var g = Math.pow(10, ganhoDb / 20);
+    var pico = 0;
+    for (var c = 0; c < canais.length; c++) {
+      var ch = canais[c];
+      for (var i = 0; i < ch.length; i++) {
+        ch[i] *= g;
+        var a = Math.abs(ch[i]);
+        if (a > pico) pico = a;
       }
-      return cadeia.then(function () { return saida; });
-    });
+    }
+    var limitado = false;
+    if (pico > 0.999) {
+      var k = 0.999 / pico;
+      for (var c2 = 0; c2 < canais.length; c2++) {
+        var ch2 = canais[c2];
+        for (var j = 0; j < ch2.length; j++) ch2[j] *= k;
+      }
+      limitado = true;
+    }
+    return { lufsAntes: med.lufs, alvo: alvo, ganhoDb: ganhoDb, limitado: limitado };
   }
 
   var EFEITOS = [
@@ -272,8 +278,13 @@
           for (var j = 0; j < ch.length; j++) ch[j] = -ch[j];
         }
       }
-      processarNoSandbox(canais, saida.sampleRate).then(function (final) {
-        cb({ canais: final, taxa: saida.sampleRate });
+      textoProcessar(canais, saida.sampleRate).then(function (depoisTexto) {
+        return wamProcessar(depoisTexto, saida.sampleRate).then(function (depoisWam) {
+          var final = depoisWam || depoisTexto;
+          var norm = null;
+          if (wamPlugin || plugin.ativo) norm = normalizarFinal(final, saida.sampleRate);
+          cb({ canais: final, taxa: saida.sampleRate, normalizado: norm });
+        });
       }).catch(function (e) {
         aviso('Plugin: ' + (e && e.message || 'falhou') + ' — resultado sem o plugin.');
         cb({ canais: canais, taxa: saida.sampleRate });
@@ -331,6 +342,17 @@
       '<button type="button" id="vo-of-deck-a" disabled>Enviar p/ deck A</button>' +
       '<button type="button" id="vo-of-deck-b" disabled>Enviar p/ deck B</button>' +
       '</div>' +
+      (window.VULCAO_WAM_ATIVO ?
+      '<div class="plugins" id="vo-wam">' +
+      '<div class="cab2"><b>Plugins de efeito (WAM)</b><span id="vo-wam-estado">—</span></div>' +
+      '<label class="p"><span>Plugin</span><select id="vo-wam-sel"></select></label>' +
+      '<div class="acoes"><button type="button" id="vo-wam-carregar">Carregar</button>' +
+      '<button type="button" id="vo-wam-limpar" disabled>Descarregar</button></div>' +
+      '<div id="vo-wam-palco"></div>' +
+      '<p class="nota">O plugin roda num host separado do vulcao.org: outra origem, sem cookie, ' +
+      'sem armazenamento e sem rede. Só entram plugins com licença declarada. ' +
+      'Efeitos: Sequencer Party / Burns Audio (MIT) · Web Audio Modules 2 (MIT).</p>' +
+      '</div>' : '') +
       '<div class="plugins">' +
       '<div class="cab2"><b>Plugin (.js)</b><span id="vo-pl-estado">nenhum</span></div>' +
       '<label class="arq2"><input type="file" id="vo-pl-arquivo" accept=".js,text/javascript">Carregar plugin</label>' +
@@ -348,8 +370,15 @@
         c.closest('.fx').classList.toggle('aberto', c.checked);
       });
     });
+    function pintarTrilho(r) {
+      var min = parseFloat(r.min || 0), max = parseFloat(r.max || 100);
+      var pct = max > min ? ((parseFloat(r.value) - min) / (max - min)) * 100 : 0;
+      r.style.setProperty('--vo-fill', Math.max(0, Math.min(100, pct)).toFixed(1) + '%');
+    }
     el.querySelectorAll('input[type=range]').forEach(function (r) {
+      pintarTrilho(r);
       r.addEventListener('input', function () {
+        pintarTrilho(r);
         r.parentNode.querySelector('b').textContent = r.value;
         var cv = el.querySelector('canvas[data-curva]');
         if (cv && r.dataset.p && r.dataset.p.indexOf('eq.') === 0) desenharCurva(cv);
@@ -365,7 +394,7 @@
       var leitor = new FileReader();
       leitor.onload = function () {
         var codigo = String(leitor.result || '');
-        carregarNoSandbox(codigo).then(function (info) {
+        textoCarregar(codigo).then(function (info) {
           plugin.codigo = codigo;
           plugin.nome = info.nome;
           plugin.params = info.params || [];
@@ -391,6 +420,47 @@
       };
       leitor.readAsText(f);
     });
+    if (!window.VULCAO_WAM_ATIVO) {
+      // host de plugins ainda não publicado: o painel nem aparece
+    } else {
+    var selWam = document.getElementById('vo-wam-sel');
+    var btnWam = document.getElementById('vo-wam-carregar');
+    var btnLimpar = document.getElementById('vo-wam-limpar');
+    function preencherCatalogo() {
+      var c = cliente();
+      if (!c) { estadoWam('cliente de plugins não carregado'); return; }
+      c.catalogo().then(function (lista) {
+        selWam.innerHTML = lista.map(function (p) {
+          return '<option value="' + p.url + '">' + p.nome + ' · ' + p.licenca + '</option>';
+        }).join('');
+        estadoWam('host pronto');
+        c.abrir().then(function (caps) {
+          estadoWam('host pronto' + (caps && caps.csp === true ? ' · sem rede' : ''));
+        }).catch(function (e) {
+          estadoWam('host fora do ar: ' + (e && e.message || e));
+        });
+      }).catch(function (e) { estadoWam('catálogo falhou: ' + (e && e.message || e)); });
+    }
+    if (btnWam) btnWam.addEventListener('click', function () {
+      var c = cliente();
+      var url = selWam && selWam.value;
+      if (!c || !url) { estadoWam('sem plugin escolhido'); return; }
+      estadoWam('carregando…');
+      c.carregar(url).then(function (info) {
+        wamPlugin = info;
+        estadoWam((info.descricao && info.descricao.nome || 'plugin') + ' · ' + (info.params.length || 0) + ' parâmetros');
+        btnLimpar.disabled = false;
+      }).catch(function (e) { estadoWam('falhou: ' + (e && e.message || e)); });
+    });
+    if (btnLimpar) btnLimpar.addEventListener('click', function () {
+      wamPlugin = null;
+      var c = cliente();
+      if (c) c.descarregar();
+      estadoWam('nenhum');
+      btnLimpar.disabled = true;
+    });
+    preencherCatalogo();
+    }
     document.getElementById('vo-of-ouvir').addEventListener('click', ouvir);
     document.getElementById('vo-of-baixar').addEventListener('click', baixar);
     document.getElementById('vo-of-editor').addEventListener('click', abrirNoEditor);
@@ -479,7 +549,9 @@
       if (med && isFinite(med.lufs)) lufsFinal = ' · ' + med.lufs.toFixed(1) + ' LUFS';
     }
     mostrarArquivo(' · resultado ' + Math.round(blob.size / 1024) + ' KB · pico ' +
-      (pk > 0 ? (20 * Math.log10(pk)).toFixed(1) : '-inf') + ' dBFS' + lufsFinal);
+      (pk > 0 ? (20 * Math.log10(pk)).toFixed(1) : '-inf') + ' dBFS' + lufsFinal +
+      (r.normalizado ? ' · normalizado ' + (r.normalizado.ganhoDb >= 0 ? '+' : '') +
+        r.normalizado.ganhoDb.toFixed(1) + ' dB' + (r.normalizado.limitado ? ' (pico limitado)' : '') : ''));
     document.getElementById('vo-of-baixar').disabled = false;
     document.getElementById('vo-of-editor').disabled = false;
     var da = document.getElementById('vo-of-deck-a'), db = document.getElementById('vo-of-deck-b');
