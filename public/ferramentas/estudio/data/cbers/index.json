@@ -222,29 +222,29 @@
   },
   {
    "file": "pocos-caldense.jpg",
-   "alpha": "pocos-caldense-a.png?v=14",
+   "alpha": "pocos-caldense-a.png?v=16",
    "bbox": [
     -21.969535,
     -46.611329,
     -21.931805,
     -46.570651
    ],
-   "pixel_m": 2.8,
+   "pixel_m": 1.75,
    "date": "13/08/2026",
-   "v": 14
+   "v": 16
   },
   {
    "file": "pocos-pedra.jpg",
-   "alpha": "pocos-pedra-a.png?v=14",
+   "alpha": "pocos-pedra-a.png?v=19",
    "bbox": [
     -21.779961,
     -46.576298,
     -21.742231,
     -46.535674
    ],
-   "pixel_m": 2.8,
+   "pixel_m": 1.75,
    "date": "08/07/2026",
-   "v": 14
+   "v": 19
   }
  ]
 }
