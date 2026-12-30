@@ -147,7 +147,7 @@ function bridgeReset(rows:Omit<Cue,'id'>[]){
   cues.value=sorted(addIds(rows));metadata.value={};sourceFormat.value='srt';format.value='srt';filename.value=props.source?.file.name.replace(/\.[^.]+$/,'')||''
   past.value=[];future.value=[];select(cues.value[0]?.id??null);markSaved();conflict.value=false;lastBridge=cueSignature(rows)
 }
-watch(()=>[props.source?.url,props.initial] as const,([url,initial],[oldUrl]=[])=>{
+watch(()=>[props.source?.url,props.initial] as const,([url,initial]:readonly [string|undefined,Omit<Cue,'id'>[]|undefined],[oldUrl]:readonly unknown[]=[])=>{
   if(!props.embedded)return
   const signature=cueSignature(initial||[])
   if(url!==oldUrl){bridgeReset(initial||[]);time.value=props.clip?.start||0;return}
@@ -178,7 +178,7 @@ function changePage(delta:number){const next=clamp(page.value+delta,0,Math.ceil(
 function readLine(){const el=textField.value;if(el)lineIndex.value=el.value.slice(0,el.selectionStart).split('\n').length-1}
 function editText(text:string){
   const cue=selectedCue.value;if(!cue||text===cue.text)return
-  if(text.length>20000){if(textField.value)textField.value=cue.text;say(l('Limite de 20 mil caracteres por legenda.','Each cue can contain up to 20,000 characters.'),true);return}
+  if(text.length>20000){if(textField.value)textField.value.value=cue.text;say(l('Limite de 20 mil caracteres por legenda.','Each cue can contain up to 20,000 characters.'),true);return}
   if(grouped!==cue.id){checkpoint();grouped=cue.id}
   cues.value=cues.value.map(c=>c.id===cue.id?{...c,text}:c);readLine()
 }
