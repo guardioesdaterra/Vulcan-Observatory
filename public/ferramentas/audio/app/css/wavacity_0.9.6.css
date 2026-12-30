@@ -635,9 +635,9 @@ body::before {
 .vq-janela-mount > .vq { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;
   border: 0; border-radius: 0; background: transparent; }
 .vq-grande .vq-tela { flex: 1 1 auto; height: auto; min-height: 0; }
-.vq-grande .vq-painel { width: 300px; padding: 10px; }
-.vq-grande .vq-knob { width: 82px; }
-.vq-grande .vq-knob canvas { width: 70px; height: 70px; }
+.vq-grande .vq-painel { width: min(300px, 66vw); padding: 10px; }
+.vq-grande .vq-knob { width: min(82px, 20vw); }
+.vq-grande .vq-knob canvas { width: min(70px, 16vw); height: min(70px, 16vw); }
 .vq-grande .vq-knob span { font-size: 9.5px; }
 .vq-grande .vq-knob b { font-size: 11.5px; }
 .vq-grande .vq-painel-nome { font-size: 11.5px; }
