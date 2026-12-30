@@ -1,0 +1,15 @@
+# O app usa SharedArrayBuffer (threads de WebAssembly): o documento precisa
+# estar isolado, senão o Wavacity nem inicia.
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=600
+
+/*.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=604800, immutable
+
+/*.data
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=604800, immutable
