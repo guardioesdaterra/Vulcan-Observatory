@@ -255,7 +255,7 @@ function style() {
       // Mineracao (ANM/SIGMINE): poligono de cada processo minerario ativo dentro do
       // municipio. Lavra em tom cheio, pesquisa e disponibilidade quase transparentes.
       { id: 'mining-fill', type: 'fill' as const, source: 'mining', minzoom: 10.4, layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e0a23c', 'fill-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.26, 0.1] as any } },
-      { id: 'mining-line', type: 'line' as const, source: 'mining', minzoom: 10.4, layout: { visibility: 'none' as const }, paint: { 'line-color': ['case', ['in', 'LAVRA', ['get', 'fase']], '#f5b954', '#c8a06a'] as any, 'line-width': ['case', ['in', 'LAVRA', ['get', 'fase']], ['interpolate', ['linear'], ['zoom'], 10.4, 1.0, 13, 1.6, 16, 2.4], ['interpolate', ['linear'], ['zoom'], 10.4, 0.7, 13, 1.0, 16, 1.4]] as any, 'line-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.95, 0.6] as any } },
+      { id: 'mining-line', type: 'line' as const, source: 'mining', minzoom: 10.4, layout: { visibility: 'none' as const }, paint: { 'line-color': ['case', ['in', 'LAVRA', ['get', 'fase']], '#f5b954', '#c8a06a'] as any, 'line-width': ['interpolate', ['linear'], ['zoom'], 10.4, 0.85, 13, 1.3, 16, 1.9] as any, 'line-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.95, 0.6] as any } },
       // Cascata (Tupa, 30/12): dois processos ANM distintos, nunca um substituindo o outro.
       // Concessao de lavra de zirconio 164402/1935 (Minegral) e autorizacao de pesquisa de
       // terras raras 820504/2023 (RCO), a 1,8 km uma da outra. Entram como ponto proprio, com
