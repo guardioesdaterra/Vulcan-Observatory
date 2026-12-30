@@ -105,3 +105,44 @@ para deck), que antes só existia escondida na folha Medir. Em Efeitos também e
 
 Medido a 390x844 com três áudios de 9 s: pico 0,4 dBFS, loudness −14,1 LUFS, duração 0:09,0,
 3 pistas; a tela de Efeitos passou a ocupar a altura inteira, sem o vazio do pé.
+
+## 11. As três telas novas: Exportar, Mixer e Efeitos
+
+Feitas a partir dos mockups do dono (audacity no celular), com a nossa paleta AMOLED e o lobo no
+lugar do "V". As quatro abas ficam sempre visíveis e são as mesmas nas quatro telas.
+
+- **Exportar**: cartão do arquivo (formato, nome, duração, tamanho estimado), abas MP3 · WAV ·
+  FLAC · M4A, ajustes em lista (taxa de amostragem, qualidade/bitrate, canais, metadados), chave
+  de normalizar loudness (−16 LUFS), botão Exportar, Compartilhar e Salvar, e o resumo da mistura
+  no pé. Cada ajuste tem ícone de linha próprio em chip colorido.
+- **Mixer**: uma faixa por pista com pílula do nome na cor da pista, pan em pílula "L ‹ • › R",
+  M/S, fader vertical em canaleta larga com polegar na cor da pista, metros L/R segmentados em
+  escala de dB (−60 a 0) e MASTER com brilho laranja; barra de transporte com tempo, taxa e os
+  cinco botões.
+- **Efeitos**: cartão da pista, "Cadeia ativa" com três cartões (redução de ruído, compressor,
+  equalizador) que têm alça para arrastar, chave, sliders e curva do compressor desenhada a partir
+  dos valores; Pré-ouvir e Aplicar na pista; e o resumo da cadeia no pé.
+
+## 12. Codificadores: WAV, FLAC, MP3 e M4A
+
+- **WAV**: escrito à mão (PCM 16 bits), respeita taxa e canais escolhidos. Medido: correlação
+  1,00000 com o original.
+- **FLAC**: codificador próprio em JavaScript (`flac.js`, sem dependência): "fLaC" + STREAMINFO,
+  quadros de 4096 amostras, preditor fixo de ordem 0 a 2 escolhido por custo, código de Rice,
+  CRC-8 de cabeçalho e CRC-16 de quadro. Medido num arquivo de 9 s: 1 017 621 bytes (64% do WAV),
+  ffprobe lê `flac, 44100, 2 canais, 9.000000`, e as 396 900 amostras decodificadas batem com o
+  original com erro zero.
+- **MP3**: lamejs 1.2.1 (porte do LAME, LGPL-3.0; aviso em `enc/NOTICE-lame.md`). O wasm anterior
+  (`wasm-media-encoders`) foi tirado do MP3 porque embaralhava fluxo longo: com 2 s acertava, com
+  9 s o áudio decodificado não tinha correlação com o original. Com o lamejs: 9 s → correlação
+  1,00000, nível idêntico, diferença máxima de amostra 0,0000; 180 s → correlação 1,00000 em
+  quatro pontos (30, 90, 150 e 175 s), 7 939 584 amostras decodificadas de 7 938 000.
+- **M4A**: recusado de propósito. Este navegador diz que grava MP4 e entrega Opus; o código confere
+  os primeiros bytes e, se não for MP4 de verdade, não gera arquivo e explica na tela.
+
+## 13. Lobo no lugar do "V" e barra de abas
+
+O lobo-guará do site (`lobo.svg`, o mesmo desenho do favicon) substituiu o "V" no cabeçalho das
+telas, no favicon da página e no ícone de atalho do iOS. A barra de abas ganhou ícones de linha
+(lápis, brilho, sliders, seta de saída), cada aba num cartão de preto próprio (#141414) separado
+do fundo, e a aba ativa em laranja queimado (#241305) com barrinha acesa no topo.
