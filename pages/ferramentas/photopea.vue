@@ -1,23 +1,24 @@
 <template>
-  <ToolFrame v-if="src" :src="src" title="Photopea" />
+  <div class="vo-redir">
+    <p>O Photopea saiu do hub. A pintura agora é <NuxtLink to="/ferramentas/pintura/">/ferramentas/pintura/</NuxtLink>.</p>
+  </div>
 </template>
 
 <script setup lang="ts">
-// Photopea embutido pela API oficial dele (configuracao no hash do iframe).
-// Roda em photopea.com, nao no nosso dominio: o SiteHeader e o dock sao os nossos e o
-// quadro fica entre eles. O Photopea e gratuito, proprietario e sustentado por anuncios;
-// nada aqui esconde, cobre ou recorta a interface dele.
+// Redirect permanente: /ferramentas/photopea/ -> /ferramentas/pintura/.
+// No site estático o GitHub Pages não aplica 301 de routeRules, então o redirect
+// sai na própria página: meta refresh no HTML prerenderizado, canonical no destino
+// e navigateTo com replace para não deixar a URL antiga no histórico.
 definePageMeta({ dedicatedContribution: true })
-const { locale } = useLocale()
-const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 useHead(() => ({
-  title: L('Photopea · Observatório do Vulcão', 'Photopea · Vulcao Observatory'),
-  meta: [{ name: 'description', content: L('Edição de imagem com camadas no Photopea, embutido no Observatório', 'Layer-based image editing in Photopea, embedded in the Observatory') }],
+  title: 'Pintura · Observatório do Vulcão',
+  meta: [
+    { 'http-equiv': 'refresh', content: '0;url=/ferramentas/pintura/' },
+    { name: 'robots', content: 'noindex' },
+  ],
+  link: [{ rel: 'canonical', href: 'https://vulcao.org/ferramentas/pintura/' }],
 }))
-const src = ref('')
-onMounted(() => {
-  const telefone = window.innerWidth < 720
-  const cfg = { environment: { theme: 5, vmode: telefone ? 1 : 0, lang: locale.value === 'en' ? 'en' : 'pt' } }
-  src.value = 'https://www.photopea.com#' + encodeURIComponent(JSON.stringify(cfg))
-})
+if (import.meta.client) {
+  navigateTo('/ferramentas/pintura/', { replace: true })
+}
 </script>
