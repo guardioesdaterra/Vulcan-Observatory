@@ -55,3 +55,27 @@ calculado contra o alvo escolhido no medidor. É recomendação, não mexe no á
   drawImage, createPattern nem gradiente.
 - Nome de faixa e rótulos de régua: sem chamada fillText com o texto; trocar o mapa de
   cor do tema e reconstruir o wasm não move o pixel.
+
+## Lote F — Oficina de efeitos (casca), 12:12
+
+`site/vulcao-oficina.js` + botão "Oficina" na barra.
+
+- Nove efeitos em nós nativos do navegador: ganho, corta-graves, corta-agudos,
+  compressor, limitador, reverb (convolução com impulso gerado), delay com retorno,
+  mono e inversão de polaridade.
+- Processa fora da tela (`OfflineAudioContext`), deixa ouvir, baixar em WAV 16 bits
+  e devolver ao editor pelo mesmo caminho do DJ (IndexedDB + `?dj-handoff=`).
+- Verificado: WAV de teste de 3 s a 44,1 kHz com compressor e +6 dB → resultado de
+  258 KB, exatamente 3 s × 44100 × 2 bytes. Painel legível, controles com valor.
+- Nada de código de terceiro roda aqui: são nós nativos. Sem risco de origem.
+
+### Plugins de terceiros (WAM / WASM) — plano, ainda não feito
+
+- VST nativo não roda em navegador; o equivalente é Web Audio Modules 2 (WAM) ou
+  efeitos compilados para WASM com AudioWorklet.
+- Segurança: código de plugin do usuário NUNCA no mesmo contexto do vulcao.org.
+  Rodar em iframe com `sandbox="allow-scripts"` sem `allow-same-origin` (origem
+  opaca), ou num subdomínio separado, e falar por `postMessage` só com buffers de
+  áudio. Sem acesso a IndexedDB, cookies, DOM do editor ou chaves.
+- Licenças: aceitar só plugin cujo manifesto declare licença compatível; guardar o
+  manifesto e o sha256 do arquivo; nada de redistribuir binário proprietário.

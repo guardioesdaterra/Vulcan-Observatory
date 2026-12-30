@@ -495,3 +495,43 @@ body::before {
 #vo-relatorio dd.ok { color: #3ddc84; }
 #vo-relatorio dd.fora { color: #ffa040; }
 #vo-relatorio dd.dica { color: #ffa040; }
+
+/* oficina de efeitos */
+#vo-oficina {
+  position: fixed;
+  top: 60px;
+  left: 16px;
+  z-index: 985;
+  width: 300px;
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  background: var(--vo-n2);
+  border: 1px solid var(--vo-hair);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.6);
+  color: var(--vo-mut);
+  font-size: 12.5px;
+}
+#vo-oficina header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 9px 12px; border-bottom: 1px solid var(--vo-hair); color: var(--vo-ink);
+}
+#vo-oficina header button { background: none; border: 0; color: var(--vo-mut); font-size: 16px; cursor: pointer; }
+#vo-oficina .corpo { padding: 10px 12px 12px; }
+#vo-oficina .arq { margin: 0 0 10px; color: #b9ae9f; }
+#vo-oficina .fx { border-top: 1px solid rgba(63,48,41,.6); padding: 8px 0; }
+#vo-oficina .fx .cab { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+#vo-oficina .fx .cab b { color: var(--vo-ink); font-weight: 600; }
+#vo-oficina .fx .params { display: none; padding: 6px 0 0 22px; }
+#vo-oficina .fx.aberto .params { display: block; }
+#vo-oficina .p { display: grid; grid-template-columns: 62px 1fr 34px; gap: 6px; align-items: center; margin: 4px 0; }
+#vo-oficina .p span { color: #b9ae9f; font-size: 11px; }
+#vo-oficina .p b { color: var(--vo-ink); font-weight: 500; text-align: right; }
+#vo-oficina input[type=range] { width: 100%; accent-color: var(--vo-o); }
+#vo-oficina .acoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+#vo-oficina .acoes button {
+  font: inherit; font-size: 11.5px; color: var(--vo-mut); background: var(--vo-n3);
+  border: 1px solid var(--vo-hair); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+}
+#vo-oficina .acoes button:disabled { opacity: .45; cursor: default; }
+#vo-oficina .nota { margin: 10px 0 0; font-size: 10.5px; color: #8d8175; }
