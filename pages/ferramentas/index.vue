@@ -59,12 +59,12 @@
     </section>
 
     <p class="ft-nota mono">{{ L('Cada ferramenta tem sua cor. O preto é o mesmo em tudo; o resto segue o tema.', 'Each tool has its colour. The black is the same everywhere; the rest follows the theme.') }}</p>
-    <p class="ft-nota mono">{{ L('O Photopea (Pintura) é grátis e proprietário, com anúncios e a marca dele. As outras rodam aqui com código aberto.', 'Photopea (Paint) is free and proprietary, with ads and its own branding. The others run here on open code.') }}</p>
 
     <p class="ft-more">
       <NuxtLink to="/contribuir" class="btn">{{ L('Contribuir', 'Contribute') }}</NuxtLink>
-      <NuxtLink to="/ferramentas/editor" class="btn line">{{ L('Vulcão Editor · vídeo, conversão e áudio', 'Vulcão Editor · video, conversion and audio') }}</NuxtLink>
-      <NuxtLink to="/ferramentas/reels" class="btn line">{{ L('Vulcão Edits · cortes, legendas e áudio', 'Vulcão Edits · cuts, captions and audio') }}</NuxtLink>
+      <NuxtLink to="/editor/imagem" class="btn line">{{ L('Vulcão Editor · imagem', 'Vulcão Editor · image') }}</NuxtLink>
+      <NuxtLink to="/editor/audio" class="btn line">{{ L('Vulcão Áudio', 'Vulcão Audio') }}</NuxtLink>
+      <NuxtLink to="/editor/video" class="btn line">{{ L('Vulcão Edits · vídeo e reels', 'Vulcão Edits · video and reels') }}</NuxtLink>
       <NuxtLink to="/ferramentas/legendas" class="btn line">{{ L('Vulcão Legendas · legendas de vídeo', 'Vulcão Legendas · video captions') }}</NuxtLink>
       <a href="https://github.com/VulcanObservatory" target="_blank" rel="noopener noreferrer" class="btn line">{{ L('Todos os repositórios', 'All repositories') }}</a>
     </p>
@@ -92,17 +92,18 @@ const estatico = (p?: string) => !!p && p.endsWith('/')
 
 // Grade de marca: as nove ferramentas que rodam aqui, cada uma com a marca do kit.
 const HUB: { slug: string; nome: string; to: string; cat: string; pt: string; en: string }[] = [
-  { slug: 'editor', nome: 'Vulcão Editor', to: '/ferramentas/editor/', cat: 'video', pt: 'Vídeo, conversor e áudio num lugar só', en: 'Video, converter and audio in one place' },
+  // Uma entrada por destino real. O que virou aba do editor aponta para a aba,
+  // e a lista de forks (FERRAMENTAS, em content/ferramentas.ts) continua inteira abaixo.
+  { slug: 'editor', nome: 'Vulcão Editor', to: '/editor/imagem/', cat: 'imagem', pt: 'Editor de imagem: foto, camadas, filtros e PSD. Áudio e vídeo ficam nas abas ao lado.', en: 'Image editor: photo, layers, filters and PSD. Audio and video are in the tabs beside it.' },
+  { slug: 'audio', nome: 'Vulcão Áudio', to: '/editor/audio/', cat: 'audio', pt: 'Editor de áudio: corta, junta, aplica fade e normaliza', en: 'Audio editor: cut, join, fade and normalise' },
+  { slug: 'reels', nome: 'Vulcão Edits', to: '/editor/video/', cat: 'video', pt: 'Editor de vídeo: cortes, reels e legendas', en: 'Video editor: cuts, reels and captions' },
   { slug: 'converter', nome: 'Conversor', to: '/ferramentas/converter/', cat: 'video', pt: 'Converte e corta vídeo e áudio no navegador', en: 'Converts and cuts video and audio in the browser' },
-  { slug: 'audio', nome: 'Áudio', to: '/ferramentas/audio/', cat: 'audio', pt: 'Editor de áudio (Wavacity) no tema do Vulcão: corta, junta e normaliza', en: 'Audio editor (Wavacity) in the Vulcão theme: cut, join and normalise' },
+  { slug: 'legendas', nome: 'Vulcão Legendas', to: '/ferramentas/legendas/', cat: 'video', pt: 'Editor de legendas: tempos, atalhos, SRT/VTT e vídeo com a legenda queimada', en: 'Subtitle editor: timings, shortcuts, SRT/VTT and video with burned-in captions' },
+  { slug: 'excalidraw', nome: 'Excalidraw', to: '/ferramentas/excalidraw/', cat: 'imagem', pt: 'Quadro branco livre, desenho à mão', en: 'Free whiteboard, freehand drawing' },
+  { slug: 'pintura', nome: 'Pintura', to: '/ferramentas/pintura/', cat: 'imagem', pt: 'Pintura e foto: camadas, filtros, seleção e PSD', en: 'Painting and photo: layers, filters, selection and PSD' },
   { slug: 'docs', nome: 'Docs', to: '/ferramentas/docs/', cat: 'docs', pt: 'Livros em páginas e arquivos do Word', en: 'Paged books and Word files' },
   { slug: 'planilhas', nome: 'Planilhas', to: '/ferramentas/planilhas/', cat: 'docs', pt: 'Planilhas no navegador, salvas no aparelho', en: 'Spreadsheets in the browser, saved on the device' },
   { slug: 'apresentacoes', nome: 'Apresentações', to: '/ferramentas/apresentacoes/', cat: 'docs', pt: 'Slides no navegador, com exportação para PowerPoint', en: 'Slides in the browser, with PowerPoint export' },
-  { slug: 'excalidraw', nome: 'Excalidraw', to: '/ferramentas/excalidraw/', cat: 'imagem', pt: 'Quadro branco livre, desenho à mão', en: 'Free whiteboard, freehand drawing' },
-  { slug: 'pintura', nome: 'Pintura', to: '/ferramentas/pintura/', cat: 'imagem', pt: 'Photopea: camadas, PSD e retoque de foto', en: 'Photopea: layers, PSD and photo retouching' },
-  { slug: 'minipaint', nome: 'miniPaint', to: '/ferramentas/minipaint/', cat: 'imagem', pt: 'Pintura e retoque de imagem com camadas', en: 'Painting and retouching with layers' },
-  { slug: 'reels', nome: 'Vulcão Edits', to: '/ferramentas/reels/', cat: 'video', pt: 'Cortes, legendas e áudio no navegador', en: 'Cuts, captions and audio in the browser' },
-  { slug: 'legendas', nome: 'Vulcão Legendas', to: '/ferramentas/legendas/', cat: 'video', pt: 'Editor de legendas: tempos, atalhos, SRT/VTT e vídeo com a legenda queimada', en: 'Subtitle editor: timings, shortcuts, SRT/VTT and video with burned-in captions' },
   { slug: 'pdf', nome: 'Leitor PDF', to: '/ferramentas/pdf/', cat: 'docs', pt: 'Lê PDF sem sair do site', en: 'Reads PDF without leaving the site' },
   { slug: 'juntar', nome: 'Juntar PDF', to: '/ferramentas/pdf-juntar/', cat: 'docs', pt: 'Une PDFs em um arquivo, ou tira páginas', en: 'Joins PDFs into one file, or pulls pages out' },
 ]

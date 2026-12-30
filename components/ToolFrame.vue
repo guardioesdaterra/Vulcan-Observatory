@@ -86,11 +86,13 @@ html.tool-page footer.foot { background:#000 !important; border-color:rgba(255,2
 html.tool-page body, html.tool-page { background:#000 }
 /* A ferramenta usa a altura toda: nada de faixa reservada para o dock. */
 html.tool-page { --dock-h: 0px !important }
+/* a ferramenta e fixa e cobre a tela: a pagina do site nao precisa rolar atras dela */
+html.tool-page, html.tool-page body { overflow: hidden !important; overscroll-behavior: none }
 /* app com cabecalho proprio: o do site sai e a ferramenta comeca no topo */
 html.tool-headerless header.vh { display: none !important }
 /* O dock e as cachoeiras dos cantos aparecem juntos, só quando ele é chamado. */
-html.tool-page .vdock { transform: translate(-50%, 150%) scale(.68) !important; transition: transform .3s var(--ease, ease) }
-html.tool-page.tool-dock-up .vdock { transform: translate(-50%, 0) scale(.68) !important }
+html.tool-page nav.dock { transform: translate(-50%, 150%) scale(.68) !important; transition: transform .3s var(--ease, ease) }
+html.tool-page.tool-dock-up nav.dock { transform: translate(-50%, 0) scale(.68) !important }
 html.tool-page .vdock-hint, html.tool-page .casc-mini { display: none !important }
 html.tool-page .orn { opacity: 0; transition: opacity .3s var(--ease, ease); pointer-events: none }
 html.tool-page.tool-dock-up .orn { opacity: 1 }
