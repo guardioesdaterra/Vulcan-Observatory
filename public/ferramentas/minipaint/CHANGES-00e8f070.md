@@ -2,6 +2,15 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
+## v-1f98900
+
+- Ferramentas > Python: painel que roda um script na camada ativa com Pyodide (Pillow e numpy) e
+  devolve o resultado como camada nova, com histórico. Modo GIMP opcional com o shim de gimpfu.
+- API do editor exposta ao Python (doc, layers, sel, gegl) e correção do await de topo
+  (PyCF_ALLOW_TOP_LEVEL_AWAIT), então um plugin colado roda sem erro de sintaxe.
+- O log do painel passa a acrescentar em vez de sobrescrever: dá para ver todas as linhas do script.
+- Espelho do runtime do Pyodide em pyodide/ (17 MB), então o primeiro Rodar não depende de CDN.
+
 ## v-ee4ede3
 
 - Botão Photopea no cabeçalho, só no modo raster, abrindo /ferramentas/photopea/ na mesma aba.

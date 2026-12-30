@@ -1,0 +1,2 @@
+"use strict";(Array.isArray(self.webpackChunkminiPaint)?self.webpackChunkminiPaint:self.webpackChunkminiPaint=[]).push([[5338],{5338(a,e,i){var t=i(40961);e.createRoot=t.createRoot,t.hydrateRoot}}]);
+//# sourceMappingURL=5338.bundle.js.map
