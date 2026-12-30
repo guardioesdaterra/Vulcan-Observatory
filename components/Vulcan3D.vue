@@ -191,6 +191,8 @@ function style() {
       disc: { type: 'geojson' as const, data: discFeatures() },
       cities: { type: 'geojson' as const, data: citiesGeo },
       poi: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
+      // Malha municipal oficial (IBGE) das treze cidades, uma feicao por municipio.
+      territory: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
       buildings: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
       protected: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
     },
@@ -239,6 +241,13 @@ function style() {
       // em Caldas: 3.295 predios na consulta e nada na tela, nem com 300 m de altura). A fill
       // chapada desenha sempre, e e ela que mostra a cidade hoje.
       { id: 'buildings-flat', type: 'fill' as const, source: 'buildings', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e9e3d9', 'fill-opacity': 0.88, 'fill-outline-color': '#5f574d' } },
+      // Contorno do territorio inteiro de cada municipio (line art), malha oficial do IBGE
+      // (public/data/vulcan/territories.geojson, API de malhas v3). Sem preenchimento: marca a
+      // area da cidade sem cobrir a imagem. No panorama os treze ficam no mesmo tom fraco.
+      { id: 'territory-line', type: 'line' as const, source: 'territory', paint: { 'line-color': '#ffe4b8', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.7, 13, 1.5] as any, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.32, 11, 0.22, 14, 0.15] as any } },
+      // Dentro de uma cidade, o contorno dela ganha sombra e corpo; os outros apagam.
+      { id: 'territory-casing', type: 'line' as const, source: 'territory', filter: ['==', ['get', 'slug'], ''] as any, paint: { 'line-color': '#0b0906', 'line-width': 5.0, 'line-opacity': 0.32, 'line-blur': 3 } },
+      { id: 'territory-active', type: 'line' as const, source: 'territory', filter: ['==', ['get', 'slug'], ''] as any, paint: { 'line-color': '#ffd9a0', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1.6, 16, 2.6] as any, 'line-opacity': 0.92 } },
       { id: 'poi', type: 'circle' as const, source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 4, 'circle-stroke-width': 1.4, 'circle-stroke-color': '#0a0a0a' } },
       // Dois niveis de rotulo: os pontos que definem a cidade aparecem no zoom de entrada,
       // os secundarios so quando a camera desce. Sem isso, no enquadramento de entrada os
@@ -301,6 +310,8 @@ function goCaldera() {
   map?.setLayoutProperty('protected-label', 'visibility', 'none')
   for (const id of ['protected-hl', 'protected-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
   void loadProtected()
+  void loadTerritories()
+  setTerritoryFocus('')
   if (citySatId && map?.getLayer(citySatId)) { map.removeLayer(citySatId); citySatId = '' }
   map?.setPaintProperty('water', 'fill-opacity', 0.62)
   map?.setMaxZoom(OVERVIEW_MAXZOOM)
@@ -406,9 +417,33 @@ async function loadProtected() {
   updateEdgeLabels()
 }
 
+// Contornos dos municipios (IBGE). Carrega uma vez; o foco troca a cada cidade.
+let territoryLoaded = false
+async function loadTerritories() {
+  if (territoryLoaded) return
+  territoryLoaded = true
+  const d = await fetch(base + 'data/vulcan/territories.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  const src = map?.getSource('territory') as { setData?: (x: unknown) => void } | undefined
+  if (d?.features) src?.setData?.(d)
+}
+function setTerritoryFocus(slug: string) {
+  const on = ['==', ['get', 'slug'], slug] as any
+  for (const id of ['territory-active', 'territory-casing']) if (map?.getLayer(id)) map.setFilter(id, on)
+  if (map?.getLayer('territory-line')) map.setFilter('territory-line', slug ? (['!=', ['get', 'slug'], slug] as any) : null)
+}
+
 // Pontos por cidade: os editoriais (data/entities.json) primeiro, depois os do OSM
 // (data/vulcan/poi/<slug>.json, ODbL, gerado por scripts/vulcan/bake-city-poi.py). Em Caldas o
 // OSM tem seis elementos nomeados num raio de 4 km, então a lista é curta porque a fonte é curta.
+function editDist(a: string, b: string) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j)
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+    prev = cur
+  }
+  return prev[b.length]
+}
 const poiCache: Record<string, Poi[]> = {}
 let poiList: Poi[] = []
 let poiKey = ''
@@ -433,12 +468,19 @@ async function loadPois(c: City) {
   const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
   const cityName = norm(c.name)
   const local = pois.value.filter((p) => norm(p.city ?? '') === cityName)
-  const seen = new Set<string>()
+  // Saloes do Reino saem do mapa (Tupa, 20:43 "pode tirar"): o pedido e sobre os pontos
+  // destacados, o dado segue no JSON do OSM. A lista duravel e scripts/vulcan/poi-exclude.json,
+  // que este patch nao toca de proposito (o escritor mantem o arquivo); aqui fica o filtro da tela.
+  const SKIP = /sal[aã]o do reino|testemunhas de jeov[aá]/
+  const seen: string[] = []
   const list: Poi[] = []
   for (const p of [...local, ...(poiCache[c.slug] ?? [])]) {
     const k = norm(p.name)
-    if (!k || seen.has(k)) continue
-    seen.add(k)
+    if (!k || SKIP.test(k)) continue
+    // Placas repetidas do Caminho da Fe (Aguas da Prata tem duas, com grafias diferentes)
+    // entram como um ponto so: nome quase igual e o mesmo lugar, fica o de maior peso.
+    if (seen.some((s) => s === k || (k.length >= 12 && Math.abs(s.length - k.length) <= 3 && editDist(s, k) <= 2))) continue
+    seen.push(k)
     list.push(p)
   }
   if (!list.length) {
@@ -474,7 +516,18 @@ async function loadCitySat(c: City) {
   if (!map.getSource(citySatId)) {
     map.addSource(citySatId, { type: 'raster', tiles: [`${base}data/vulcan/s2c/${c.slug}/{z}/{x}/{y}.${meta.ext ?? 'jpg'}`], tileSize: 256, minzoom: meta.minzoom ?? 14, maxzoom: meta.maxzoom ?? 16 })
   }
-  map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 1 } }, 'buildings-flat')
+  map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 0 } }, 'buildings-flat')
+  // A imagem de 2 m entra em fade durante o voo (Tupa, 20:43 'improve merge morph'): antes ela
+  // aparecia de corte, com o miolo nitido batendo na base de uma vez.
+  const fadeId = citySatId
+  const tf = performance.now()
+  const fadeIn = () => {
+    if (!map || !map.getLayer(fadeId)) return
+    const k = Math.min(1, (performance.now() - tf) / 1800)
+    map.setPaintProperty(fadeId, 'raster-opacity', k < 1 ? k * k * (3 - 2 * k) : 1)
+    if (k < 1) requestAnimationFrame(fadeIn)
+  }
+  requestAnimationFrame(fadeIn)
   // A imagem de 2 m entra antes das camadas de UC no estilo, entao ela cobria a borda das
   // unidades de conservacao (o parque de Aguas da Prata ficava invisivel). Sobe as tres
   // camadas para logo acima da imagem da cidade, mantendo-as abaixo das edificacoes.
@@ -539,6 +592,8 @@ async function goCity(c: City) {
   map?.setLayoutProperty('buildings-flat', 'visibility', 'visible')
   for (const id of ['forest-hl', 'protected-hl', 'protected-line', 'protected-label']) map?.setLayoutProperty(id, 'visibility', 'visible')
   map?.setPaintProperty('water', 'fill-opacity', 0.55)
+  void loadTerritories()
+  setTerritoryFocus(c.slug)
   await Promise.all([loadPois(c), loadProtected(), loadCitySat(c), loadBuildings(c)])
   // Se outra cidade foi pedida no meio desta, o que chegou atrasado nao entra.
   if (token !== cityToken) return

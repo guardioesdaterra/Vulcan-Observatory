@@ -7,7 +7,7 @@
  "crs": "EPSG:32723",
  "radius_km": 2.65,
  "resolution_m": 2,
- "tiles": 124,
+ "tiles": 120,
  "minzoom": 12,
  "maxzoom": 16,
  "bbox": [

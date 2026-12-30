@@ -6,6 +6,54 @@
       "name": "Carro do seriado \"O Vigilante Rodoviário\"",
       "city": "aguas-da-prata",
       "reason": "Removido a pedido do dono do projeto em 07/12/2026: fora dos atrativos e da coleta."
+    },
+    {
+      "osm": "way/671108037",
+      "name": "Salão do Reino das Testemunhas de Jeová",
+      "city": "aguas-da-prata",
+      "reason": "Destaque removido a pedido do dono do projeto (aprovado em 29/12/2026)."
+    },
+    {
+      "osm": "way/760395829",
+      "name": "Salão do Reino das Testemunhas de Jeová",
+      "city": "botelhos",
+      "reason": "Destaque removido a pedido do dono do projeto (aprovado em 29/12/2026)."
+    },
+    {
+      "osm": "way/732677827",
+      "name": "Salão do Reino das Testemunhas de Jeová",
+      "city": "pocos-de-caldas",
+      "reason": "Destaque removido a pedido do dono do projeto (aprovado em 29/12/2026)."
+    },
+    {
+      "osm": "way/670355436",
+      "name": "Salão do Reino das Testemunhas de Jeová",
+      "city": "sao-joao-da-boa-vista",
+      "reason": "Destaque removido a pedido do dono do projeto (aprovado em 29/12/2026)."
+    },
+    {
+      "osm": "way/671004333",
+      "name": "Salão do Reino das Testemunhas de Jeová",
+      "city": "sao-joao-da-boa-vista",
+      "reason": "Destaque removido a pedido do dono do projeto (aprovado em 29/12/2026)."
+    },
+    {
+      "osm": "way/727337728",
+      "name": "Salão do Reino das Testemunhas de Jeová",
+      "city": "sao-sebastiao-da-grama",
+      "reason": "Destaque removido a pedido do dono do projeto (aprovado em 29/12/2026)."
+    },
+    {
+      "osm": "way/671127838",
+      "name": "Salão do Reino das Testemunhas de Jeová",
+      "city": "vargem-grande-do-sul",
+      "reason": "Destaque removido a pedido do dono do projeto (aprovado em 29/12/2026)."
+    },
+    {
+      "osm": "node/9601419673",
+      "name": "Placa do Camiho da fé (grafia errada)",
+      "city": "aguas-da-prata",
+      "reason": "Duplicata com grafia errada da placa node/9561887691, que fica. Aprovado em 29/12/2026."
     }
   ]
 }

@@ -8,14 +8,14 @@ Crédito: "CBERS-4A/WPM © INPE (CC BY 4.0)".
 As cenas são COG de ~3,6 GB servidos com Range: leio só a janela da cidade.
 
 Uso: python3 scripts/vulcan/bake-city-cbers.py pocos-de-caldas [outra...]
-Saída: public/data/vulcan/s2c/<slug>/<z>/<x>/<y>.jpg
+Saída: public/data/vulcan/s2c/<slug>/<z>/<x>/<y>.webp
 """
 import json, math, os, sys, urllib.request
 import numpy as np
 import rasterio
 from rasterio.windows import from_bounds
 from rasterio.warp import transform, transform_bounds, reproject
-from PIL import Image
+from PIL import Image, ImageFilter
 
 OUT = '/workspace/Vulcan-Observatory/public/data/vulcan/s2c'
 STAC = 'https://data.inpe.br/bdc/stac/v1/search'
@@ -312,6 +312,82 @@ def blend_with_s2(arr, tr, crs):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
+def prepare_blockwise(arr, tr, crs, block=512):
+    """stretch + blend em faixas de linhas, para caber em memoria.
+
+    A janela de Pocos a 5,35 km tem 5400x5400 px; stretch e blend criavam meia duzia de
+    arrays float32 do tamanho inteiro (~350 MB cada) e o processo era morto por falta de
+    memoria (exit 137). Aqui os percentis saem de uma amostra e o resto e processado em
+    faixas de 512 linhas, com pico de ~150 MB.
+    """
+    from rasterio import Affine
+    H = arr.shape[1]
+    # percentis do stretch a partir de uma amostra (passo 6), para nao abrir a imagem inteira
+    sample = arr[:, ::6, ::6].astype(np.float32)
+    lim = []
+    for i in range(3):
+        band = sample[i]
+        ok = band > 0
+        if ok.sum() < 100:
+            lim.append(None)
+            continue
+        a, b = np.percentile(band[ok], 2), np.percentile(band[ok], 98)
+        lim.append((a, b) if b - a >= 1 else None)
+    del sample
+    out = np.zeros(arr.shape, dtype=np.uint8)
+    s2f = S2_FINE if (not NO_BLEND and os.path.exists(S2_FINE)) else None
+    # Borda do DADO (escritor, 21:00: as arestas retas em Divinolandia, Sao Sebastiao e Santa
+    # Rita sao corte de cena/nodata, nao o circulo). Onde o CBERS acaba, o tile caia de
+    # "detalhe 2 m" para "mosaico puro" numa linha reta. Aqui a validade vira uma mascara
+    # suave de ~40 m e a passagem de um para o outro e gradual, seja qual for o formato do
+    # corte (borda de cena, buraco de nuvem, limite de orbita).
+    valid = (arr.max(axis=0) > 4).astype(np.uint8) * 255
+    soft = np.asarray(Image.fromarray(valid).filter(ImageFilter.GaussianBlur(10))).astype(np.float32) / 255.0
+    del valid
+    for r0 in range(0, H, block):
+        r1 = min(H, r0 + block)
+        sub = arr[:, r0:r1, :].astype(np.float32)
+        for i in range(3):
+            if lim[i] is None:
+                continue
+            a, b = lim[i]
+            sub[i] = np.clip((sub[i] - a) / (b - a) * 255.0, 0, 255)
+        m = sub.mean(axis=0, keepdims=True)
+        sub = np.clip(m + (sub - m) * 1.18, 0, 255)
+        if s2f is None:
+            out[:, r0:r1, :] = sub.astype(np.uint8)
+            continue
+        tr_b = Affine(tr.a, tr.b, tr.c + r0 * tr.b, tr.d, tr.e, tr.f + r0 * tr.e)
+        s2 = np.zeros(sub.shape, dtype=np.float32)
+        try:
+            with rasterio.open(s2f) as f:
+                for i in range(3):
+                    reproject(source=rasterio.band(f, i + 1), destination=s2[i], src_transform=f.transform,
+                              src_crs=f.crs, dst_transform=tr_b, dst_crs=crs,
+                              resampling=rasterio.enums.Resampling.bilinear)
+        except Exception as e:
+            print(' s2 falhou', repr(e)[:80], flush=True)
+            out[:, r0:r1, :] = sub.astype(np.uint8)
+            continue
+        lum_cb = sub.mean(axis=0) + 1e-3
+        lum_s2 = s2.mean(axis=0) + 1e-3
+        s2bad = (s2.min(axis=0) <= 4)
+        # Onde o CBERS nao tem dado (buraco de cena) o mosaico entra com a cor pura: sem isso
+        # a razao de luminancia de um buraco (quase zero) escurecia a faixa toda.
+        bad = s2bad | (lum_cb <= 4) | (sub.mean(axis=0) <= 4)
+        ratio = np.where(bad, 1.0, np.clip(lum_cb / lum_s2, 0.55, 1.9))
+        detail = np.clip(s2 * ratio[None, :, :], 0, 255)
+        pure = s2.copy()
+        if s2bad.any():
+            pure[:, s2bad] = sub[:, s2bad]
+        msk = soft[r0:r1][None, :, :]
+        blk = pure * (1.0 - msk) + detail * msk
+        out[:, r0:r1, :] = np.clip(blk, 0, 255).astype(np.uint8)
+        del sub, s2, lum_cb, lum_s2, ratio, blk, bad, s2bad
+    print(' prepare em faixas', arr.shape, flush=True)
+    return out
+
+
 def tile(slug, arr, tr, crs, used=None, when=None):
     """Recorta os tiles direto do GeoTIFF em cache, por reproject.
 
@@ -330,9 +406,12 @@ def tile(slug, arr, tr, crs, used=None, when=None):
     used = used or []
     lat, lon = CITIES[slug]
     arr = np.clip(arr, 1, 255).astype(np.uint8)
-    arr = stretch(arr)
-    if not NO_BLEND:
-        arr = blend_with_s2(arr, tr, crs)
+    if arr.shape[1] * arr.shape[2] > 1_000_000:
+        arr = prepare_blockwise(arr, tr, crs)
+    else:
+        arr = stretch(arr)
+        if not NO_BLEND:
+            arr = blend_with_s2(arr, tr, crs)
     tmp = os.path.join(CACHE, slug + '-blend.tif')
     with rasterio.open(tmp, 'w', driver='GTiff', height=arr.shape[1], width=arr.shape[2], count=3,
                        dtype='uint8', crs=crs, transform=tr) as d:
@@ -382,11 +461,25 @@ def tile(slug, arr, tr, crs, used=None, when=None):
                     cx_m = 0.5 * (x0m + x1m)
                     cy_m = 0.5 * (y0m + y1m)
                     rad_m = 0.5 * min(x1m - x0m, y1m - y0m) - 200.0
-                    a = np.clip((rad_m - np.hypot(px - cx_m, py - cy_m)) / 800.0, 0, 1)
+                    # MORFOSE (Tupa, 20:43 'improve merge morph'): a rampa linear de 800 m
+                    # deixava uma coroa visivel onde a imagem de 2 m comecava a sumir, porque a
+                    # inclinacao muda de repente nas duas pontas. Smoothstep tem derivada zero
+                    # em alpha=0 e em alpha=1, entao o limite deixa de ter contorno. A faixa
+                    # acompanha o raio para Vargem Grande (2,05 km) nao virar um borrao.
+                    feather_m = min(1100.0, 0.45 * rad_m)
+                    t = np.clip((rad_m - np.hypot(px - cx_m, py - cy_m)) / feather_m, 0, 1)
+                    a = t * t * (3.0 - 2.0 * t)
                     # Tile inteiramente fora do circulo nao e escrito.
                     if a.max() <= 0.002:
                         skipped += 1
                         continue
+                    # Na faixa de transicao o detalhe tambem perde nitidez aos poucos: o pixel
+                    # mistura com uma versao desfocada na mesma proporcao em que perde alfa,
+                    # senao a textura corta de 2 m para 10 m numa linha so.
+                    if a.min() < 0.999:
+                        soft = np.asarray(Image.fromarray(rgb, 'RGB').filter(ImageFilter.GaussianBlur(1.6)))
+                        w = ((1.0 - a) * 0.85)[..., None]
+                        rgb = np.clip(rgb.astype(np.float32) * (1.0 - w) + soft.astype(np.float32) * w, 0, 255).astype(np.uint8)
                     # WebP com alfa: o circulo continua sendo canal alfa (o mapa mostra a base
                     # por baixo, sem precisar casar tom) e o arquivo fica do tamanho de um JPEG.
                     # Cozinhar a base no RGB tentou casar o tom do layer base e falhou: o mapa
