@@ -2,13 +2,16 @@
 
 Registro do que muda a cada build publicado em `/ferramentas/minipaint/`.
 
-## v-1f98900
+## v-373cc7c
 
 - Ferramentas > Python: painel que roda um script na camada ativa com Pyodide (Pillow e numpy) e
   devolve o resultado como camada nova, com histórico. Modo GIMP opcional com o shim de gimpfu.
 - API do editor exposta ao Python (doc, layers, sel, gegl) e correção do await de topo
   (PyCF_ALLOW_TOP_LEVEL_AWAIT), então um plugin colado roda sem erro de sintaxe.
-- O log do painel passa a acrescentar em vez de sobrescrever: dá para ver todas as linhas do script.
+- O log do painel acrescenta em vez de sobrescrever: dá para ver todas as linhas do script.
+- A procura do runtime do Pyodide só aceita resposta que seja JSON de verdade, então um host que
+  devolve HTML com 200 (fallback de SPA) não engana mais o painel e ele cai no CDN.
+- Espera as fontes carregarem antes de montar o texto do quadro (Board), sem trocar de fonte na tela.
 - Espelho do runtime do Pyodide em pyodide/ (17 MB), então o primeiro Rodar não depende de CDN.
 
 ## v-ee4ede3
