@@ -1,6 +1,6 @@
 <template>
   <main class="subtitle-page">
-    <SubtitleEditor :locale="locale" :transcribe="transcribe" :embedded="embedded" :initial="initial" :apply="apply" />
+    <SubtitleEditor :locale="locale" :transcribe="transcribe" :embedded="embedded" :initial="initial" :source="source" :apply="apply" />
     <nav v-if="!embedded" class="subtitle-return" :aria-label="l('Outras ferramentas','Other tools')"><NuxtLink to="/ferramentas/reels/">{{ l('Abrir Corta! para criar reels','Open Corta! to create reels') }} ↗</NuxtLink></nav>
   </main>
 </template>
@@ -17,6 +17,8 @@ const base = useRuntimeConfig().app.baseURL.replace(/\/?$/, '/') + 'ferramentas/
 // "Aplicar aos reels" devolvendo o resultado por postMessage para o app do Corta.
 const embedded = computed(() => route.query.embed === '1')
 const initial = ref<Omit<Cue, 'id'>[]>([])
+// O Corta manda o vídeo aberto (File) por postMessage; aqui vira o `source` do editor.
+const source = ref<{ file: File; url: string; duration: number } | null>(null)
 const apply = (cues: Cue[]) => {
   window.parent?.postMessage({ tipo: 'vo-legendas', cues: cues.map(({ id, ...c }) => c) }, location.origin)
   return true
@@ -28,10 +30,16 @@ onMounted(() => {
     if (event.origin !== location.origin) return
     const data = event.data || {}
     if (data.tipo === 'vo-legendas-iniciais' && Array.isArray(data.cues)) initial.value = data.cues
+    if (data.tipo === 'vo-legendas-midia' && data.file instanceof File) {
+      if (source.value) URL.revokeObjectURL(source.value.url)
+      source.value = { file: data.file, url: URL.createObjectURL(data.file), duration: Number(data.duration) || 0 }
+    }
   }
   window.addEventListener('message', onMessage)
+  // handshake: o Corta responde com as falas do reel depois deste aviso
+  window.parent?.postMessage({ tipo: 'vo-legendas-pronto' }, location.origin)
 })
-onBeforeUnmount(() => { if (onMessage) window.removeEventListener('message', onMessage) })
+onBeforeUnmount(() => { if (onMessage) window.removeEventListener('message', onMessage); if (source.value) URL.revokeObjectURL(source.value.url) })
 // A transcrição vem do app do Corta (mesmo Whisper). Se o build do Corta ainda não
 // publicar studio-entry.json, a página continua funcionando sem transcrever.
 const transcribe: TranscribeFile = async (file, opts) => {

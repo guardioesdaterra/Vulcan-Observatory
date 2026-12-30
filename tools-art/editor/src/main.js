@@ -7,7 +7,7 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
 const I18N = {
   pt: {
     tPaint: 'Pintura', tVideo: 'Vídeo', tConv: 'Converter', tAudio: 'Áudio',
-    soon: 'O editor de vídeo (OpenCut) entra aqui assim que fechar o build. Até lá, use o converter e o editor de áudio, que já funcionam.',
+    soon: 'O editor de vídeo entra aqui assim que fechar o build. Até lá, use o converter e o editor de áudio, que já funcionam.',
     extK: 'Áudio', extTitle: 'O editor de áudio abre em uma aba própria',
     extWhy: 'Ele precisa de um processo isolado para liberar o som na memória (SharedArrayBuffer). Dentro desta moldura o navegador não libera, e o editor aparecia vazio.',
     extOpen: 'Abrir o editor de áudio →', extNote: 'Abre em uma aba nova. O áudio não sai do seu computador.',
@@ -15,7 +15,7 @@ const I18N = {
   },
   en: {
     tPaint: 'Paint', tVideo: 'Video', tConv: 'Convert', tAudio: 'Audio',
-    soon: 'The video editor (OpenCut) lands here as soon as its build closes. Until then, the converter and the audio editor already work.',
+    soon: 'The video editor lands here as soon as its build closes. Until then, the converter and the audio editor already work.',
     extK: 'Audio', extTitle: 'The audio editor opens in its own tab',
     extWhy: 'It needs its own isolated process to release sound into memory (SharedArrayBuffer). Inside this frame the browser withholds it, and the editor came up empty.',
     extOpen: 'Open the audio editor →', extNote: 'Opens in a new tab. Your audio never leaves your computer.',
@@ -28,7 +28,9 @@ const I18N = {
 // Pintura é o padrão: o editor de imagem (miniPaint Vulcanic) é a ferramenta principal.
 const TOOLS = {
   pintura: { src: '/ferramentas/minipaint/app/?embed=1' },
-  video: { src: null },
+  // Vídeo: o Vulcão Edits é o editor que funciona hoje (corte, legendas, render).
+  // O Estúdio de legendas abre de dentro dele, no botão "Estúdio de legendas".
+  video: { src: '/ferramentas/reels/app/?embed=1' },
   converter: { src: '/ferramentas/converter/app/?embed=1' },
   // O editor de áudio (Wavacity) exige isolamento de processo para liberar
   // SharedArrayBuffer. Numa moldura o navegador não isola o documento, então a
