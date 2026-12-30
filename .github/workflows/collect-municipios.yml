@@ -16,23 +16,53 @@ jobs:
       # One JSON per city. A failing source keeps that city's previous block (marked stale), so the run does not fail.
       - name: Collect
         run: node scripts/collect-municipios.mjs
+      # Commits exactly what the collector writes and nothing else.
+      # The previous version staged the whole of public/data with `git add -A`, left the generated
+      # sidecar out of the commit, then ran `git rebase --autostash`. On 13/12 that ended with
+      # "cannot rebase: You have unstaged changes" and the run died with the data already committed
+      # but never pushed. Now a stray file stops the job with its name instead of hiding in a stash,
+      # the rebase only runs on a clean tree and only when the branch is actually behind, and the
+      # push is never forced.
       - name: Commit when changed
         id: commit
+        env:
+          DATA_PATH: public/data/municipios
         run: |
+          set -euo pipefail
           echo "changed=0" >> "$GITHUB_OUTPUT"
           git config user.name guardioesdaterra
           git config user.email guardioesdaterra@users.noreply.github.com
-          git add -A public/data
-          if git diff --cached --quiet; then exit 0; fi
+          git add -- "$DATA_PATH"
+          # The places sidecar is listed in .gitignore, so a plain add skips it and the generated
+          # file never reaches the commit. It is public data, so it is included on purpose.
+          if [ -f "$DATA_PATH/_places.json" ]; then git add --force -- "$DATA_PATH/_places.json"; fi
+          if git diff --cached --quiet; then
+            echo "no data change"
+            exit 0
+          fi
+          outside=$(git diff --cached --name-only | grep -v "^$DATA_PATH/" || true)
+          if [ -n "$outside" ]; then
+            echo "refusing to commit paths outside $DATA_PATH:"
+            echo "$outside"
+            exit 1
+          fi
           git commit -m "data: municipios collection"
           pushed=0
           for i in 1 2 3 4 5; do
+            left=$(git status --porcelain --untracked-files=all)
+            if [ -n "$left" ]; then
+              echo "collector left files out of the commit:"
+              echo "$left"
+              exit 1
+            fi
             git fetch -q origin "$GITHUB_REF_NAME"
-            git rebase --autostash -X theirs "origin/$GITHUB_REF_NAME" || { git rebase --abort; exit 1; }
-            if git push; then pushed=1; break; fi
+            if ! git merge-base --is-ancestor "origin/$GITHUB_REF_NAME" HEAD; then
+              git rebase "origin/$GITHUB_REF_NAME" || { git rebase --abort; echo "rebase conflict on collected data; nothing pushed"; exit 1; }
+            fi
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then pushed=1; break; fi
             sleep $((i * 5))
           done
-          [ "$pushed" = 1 ] || exit 1
+          [ "$pushed" = 1 ] || { echo "push did not land after 5 attempts"; exit 1; }
           echo "changed=1" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Push to Vulcan API
