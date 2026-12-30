@@ -43,7 +43,8 @@ var API = {
         nos[k].getFrequencyResponse(new Float32Array([freqs[i]]), mag, ph);
         total *= mag[0];
       }
-      db.push(20 * Math.log10(Math.max(total, 1e-6)));
+      var glob = Math.pow(10, ((this.global && this.global.gain) || 0) / 20);
+      db.push(20 * Math.log10(Math.max(total * glob, 1e-6)));
     }
     return { type: 'response', db: db, freqs: freqs };
   }

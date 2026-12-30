@@ -152,6 +152,7 @@
      * chega por evento. Sem api, é a janela local do editor. */
     var api = o.api || null;
     var modoPlugin = !!api;
+    var grande = !!o.grande;          // janela grande (overlay), gráfico alto
     var curvaMedida = null;      // Float32Array de dB medida pelo plugin
     var binsEspectro = null;     // 160 bins 0..255
     var globalPlug = { gain: 0, mix: 1, invert: false };
@@ -161,7 +162,7 @@
     var espectro = null;
 
     var el = document.createElement('div');
-    el.className = 'vq';
+    el.className = 'vq' + (grande ? ' vq-grande' : '');
     el.innerHTML =
       '<div class="vq-topo">' +
       '  <div class="vq-abas" role="tablist"></div>' +
@@ -216,12 +217,13 @@
 
     function geom() {
       var w = cv.width, h = cv.height;
+      var my = Math.max(22, Math.min(58, h * 0.095));   // folga para o anel do nó não cortar
       return {
         w: w, h: h,
         x: function (f) { return (Math.log(f / MIN) / Math.log(MAX / MIN)) * w; },
         f: function (x) { return MIN * Math.pow(MAX / MIN, Math.max(0, Math.min(1, x / w))); },
-        y: function (db) { return h / 2 - (db / DB) * (h / 2 - 22); },
-        db: function (y) { return ((h / 2 - y) / (h / 2 - 22)) * DB; }
+        y: function (db) { return h / 2 - (db / DB) * (h / 2 - my); },
+        db: function (y) { return ((h / 2 - y) / (h / 2 - my)) * DB; }
       };
     }
 
@@ -289,8 +291,8 @@
         }
         c.lineTo(w, h); c.closePath();
         var gr = c.createLinearGradient(0, 0, 0, h);
-        gr.addColorStop(0, 'rgba(120,120,130,.30)');
-        gr.addColorStop(1, 'rgba(120,120,130,.04)');
+        gr.addColorStop(0, 'rgba(132,132,144,.40)');
+        gr.addColorStop(1, 'rgba(132,132,144,.05)');
         c.fillStyle = gr; c.fill();
       }
 
@@ -459,8 +461,13 @@
       var g = geom(), r = cv.getBoundingClientRect(), pr = painel.getBoundingClientRect();
       var nx = g.x(b.f) * (r.width / cv.width), ny = g.y(b.g) * (r.height / cv.height);
       var left = Math.max(4, Math.min(r.width - pr.width - 4, nx - pr.width / 2));
-      var top = ny - pr.height - 26;
-      if (top < 4) top = Math.min(r.height - pr.height - 4, ny + 18);
+      var top;
+      if (grande) {
+        top = Math.max(4, r.height - pr.height - 16);     // ancorado baixo, não cobre a curva
+      } else {
+        top = ny - pr.height - 26;
+        if (top < 4) top = Math.min(r.height - pr.height - 4, ny + 18);
+      }
       painel.style.left = left + 'px';
       painel.style.top = top + 'px';
     }
@@ -752,6 +759,7 @@
         function mandarGlobal() {
           globalPlug = { gain: parseFloat(gin.value) || 0, mix: Math.max(0, Math.min(1, (parseFloat(mix.value) || 100) / 100)), invert: !!inv.checked };
           try { api.setGlobal({ global: globalPlug }); } catch (e) {}
+          atualizarCurvaPlugin();   // o ganho global muda a curva: re-mede
         }
         gin.addEventListener('input', mandarGlobal);
         mix.addEventListener('input', mandarGlobal);
@@ -786,9 +794,46 @@
       get modo() { return modoPlugin ? 'plugin' : 'editor'; },
       espectro: function (canais, taxa) { espectro = espectroDe(canais, taxa, 1024); desenhar(); },
       redesenhar: atualizar,
+      selecionar: function (i) { selecionada = i; atualizarPainel(); desenhar(); },
       destruir: function () { el.remove(); }
     };
   }
 
-  global.VULCAO_EQ = { criar: criar, cores: CORES };
+  /* Janela grande do EQ: overlay quase em tela cheia, mesmo componente.
+   * Serve ao editor (botão na Coleção) e ao plugin do DJ, que monta o mesmo
+   * componente dentro do frame do WAM. */
+  function abrirJanela(opcoes) {
+    var o = opcoes || {};
+    var cx = document.createElement('div');
+    cx.className = 'vq-janela';
+    cx.innerHTML =
+      '<div class="vq-janela-cx"><header><b>EQ</b>' +
+      '<span class="vq-janela-sub"></span>' +
+      '<button type="button" class="vq-mini" data-fechar title="Fechar (Esc)">×</button></header>' +
+      '<div class="vq-janela-mount"></div></div>';
+    cx.querySelector('.vq-janela-sub').textContent = o.subtitulo || '';
+    document.body.appendChild(cx);
+    var comp = criar({
+      alvo: cx.querySelector('.vq-janela-mount'),
+      api: o.api || null,
+      unidades: o.unidades || null,
+      aoMudar: o.aoMudar || null,
+      grande: true
+    });
+    function fechar() {
+      try { comp.destruir(); } catch (e) {}
+      cx.remove();
+      document.removeEventListener('keydown', aoTeclar);
+      if (o.aoFechar) o.aoFechar();
+    }
+    function aoTeclar(ev) { if (ev.key === 'Escape') fechar(); }
+    cx.querySelector('[data-fechar]').addEventListener('click', fechar);
+    cx.addEventListener('mousedown', function (ev) { if (ev.target === cx) fechar(); });
+    document.addEventListener('keydown', aoTeclar);
+    comp.fechar = fechar;
+    try { comp.selecionar(0); } catch (e) {}
+    return comp;
+  }
+
+  global.VULCAO_EQ = { criar: criar, abrirJanela: abrirJanela, cores: CORES };
 })(window);
