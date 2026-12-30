@@ -37,11 +37,21 @@
       <span class="mark">VULCÃO</span><span class="mark-2">ÁUDIO</span>
     </a>
     <div class="bar-actions">
-      <button id="btn-open" type="button" title="Abrir um arquivo de áudio (Ctrl+O)">Abrir arquivo</button>
-      <a id="btn-dj" href="https://vulcao.org/dj/convidado" target="_blank" rel="noopener" title="Abrir o DJ-VULCÃO">DJ</a>
-      <a id="btn-site" href="https://vulcao.org/ferramentas/" target="_blank" rel="noopener" title="Ferramentas do Vulcão">Ferramentas</a>
-      <button id="btn-full" type="button" title="Tela cheia">⛶</button>
+      <div class="grupo">
+        <button id="btn-open" type="button" title="Abrir um arquivo de áudio (Ctrl+O)">Abrir arquivo</button>
+      </div>
+      <div class="grupo">
+        <a id="btn-dj" href="https://vulcao.org/dj/convidado" target="_blank" rel="noopener" title="Abrir o DJ-VULCÃO">DJ</a>
+        <a id="btn-site" href="https://vulcao.org/ferramentas/" target="_blank" rel="noopener" title="Ferramentas do Vulcão">Ferramentas</a>
+      </div>
+      <div class="grupo">
+        <button id="btn-full" type="button" title="Tela cheia (F11)">⛶</button>
+      </div>
     </div>
+  </div>
+  <div id="giro-dica" role="status">
+    <span>Vire o telefone na horizontal para editar com espaço</span>
+    <button id="giro-fechar" type="button" aria-label="Fechar">×</button>
   </div>
   <div id="main-window"></div>
   <div id="window-container"></div>
@@ -179,7 +189,16 @@
       onAbort: showLoadError,
       onRuntimeInitialized: onRuntimeInitialized
     };
+    function ligarDica() {
+      var dica = document.getElementById('giro-dica');
+      var fechar = document.getElementById('giro-fechar');
+      if (!dica) return;
+      if (fechar) fechar.addEventListener('click', function () { dica.remove(); });
+      if (sessionStorage.getItem('giro-dica-ok')) dica.remove();
+      if (fechar) fechar.addEventListener('click', function () { sessionStorage.setItem('giro-dica-ok', '1'); });
+    }
     function ligarBarra() {
+      ligarDica();
       var abrir = document.getElementById('btn-open');
       if (abrir) abrir.addEventListener('click', function () {
         var canvas = document.getElementById('canvas');
