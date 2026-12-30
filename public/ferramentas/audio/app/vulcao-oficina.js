@@ -617,6 +617,60 @@
     if (lacoVivo) { cancelAnimationFrame(lacoVivo); lacoVivo = 0; }
   }
 
+  /* O play do próprio app (transporte do Wavacity) também alimenta o
+   * analisador: todo AudioBufferSourceNode criado em qualquer AudioContext
+   * é ligado a um AnalyserNode daquele contexto quando dá play. */
+  var taps = [];   // [{ctx, an, bins, laco}]
+
+  function tapDe(ctx) {
+    for (var i = 0; i < taps.length; i++) if (taps[i].ctx === ctx) return taps[i];
+    var an = ctx.createAnalyser();
+    an.fftSize = 2048;
+    an.smoothingTimeConstant = 0.72;
+    var t = { ctx: ctx, an: an, bins: new Uint8Array(an.frequencyBinCount), laco: 0, vazioDesde: 0 };
+    taps.push(t);
+    return t;
+  }
+
+  function tocarTap(t) {
+    if (t.laco) return;
+    var ultimo = 0;
+    function passo(ts) {
+      t.laco = requestAnimationFrame(passo);
+      if (ts - ultimo < 45) return;
+      ultimo = ts;
+      t.an.getByteFrequencyData(t.bins);
+      var pico = 0;
+      for (var i = 0; i < t.bins.length; i++) if (t.bins[i] > pico) pico = t.bins[i];
+      if (pico > 2) {
+        t.vazioDesde = 0;
+        if (eqJanela && eqJanela.espectroAoVivo) eqJanela.espectroAoVivo(t.bins);
+        if (eqComp && eqComp.espectroAoVivo) eqComp.espectroAoVivo(t.bins);
+      } else {
+        if (!t.vazioDesde) t.vazioDesde = ts;
+        if (ts - t.vazioDesde > 1200) { cancelAnimationFrame(t.laco); t.laco = 0; t.vazioDesde = 0; }
+      }
+    }
+    t.laco = requestAnimationFrame(passo);
+  }
+
+  function instalarTapNoTransporte() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || !AC.prototype || AC.prototype.__vulcaoTap) return;
+    var criar = AC.prototype.createBufferSource;
+    AC.prototype.createBufferSource = function () {
+      var no = criar.apply(this, arguments);
+      var ctx = this;
+      var iniciar = no.start;
+      no.start = function () {
+        try { no.connect(tapDe(ctx).an); tocarTap(tapDe(ctx)); } catch (e) {}
+        return iniciar.apply(no, arguments);
+      };
+      return no;
+    };
+    AC.prototype.__vulcaoTap = true;
+  }
+
   function ouvir() {
     processar(function (r) {
       if (!r) return;
@@ -748,6 +802,8 @@
       };
       tx.onerror = function () { aviso('Falhou ao gravar no deck.'); };
   }
+
+  instalarTapNoTransporte();
 
   window.VULCAO_ENVIAR_DECK = enviarParaDeck;
   window.VULCAO_TEM_RESULTADO = function () { return !!resultado; };

@@ -163,6 +163,7 @@
 
     var el = document.createElement('div');
     el.className = 'vq' + (grande ? ' vq-grande' : '');
+    el.addEventListener('selectstart', function (ev) { ev.preventDefault(); });
     el.innerHTML =
       '<div class="vq-topo">' +
       '  <div class="vq-abas" role="tablist"></div>' +
@@ -238,6 +239,7 @@
 
     // ---- desenho -------------------------------------------------------
     var fundoCv = document.createElement('canvas');
+    var escalaCv = document.createElement('canvas');
     var fundoW = 0, fundoH = 0;
     var binsSuave = null, nivelSuave = 0, picoHold = 0, hover = -1;
     var binsVivo = null, quadrosVivo = 0;
@@ -269,6 +271,15 @@
         f.strokeStyle = forte ? 'rgba(150,124,104,.34)' : 'rgba(110,88,74,.16)';
         f.beginPath(); f.moveTo(x, 0); f.lineTo(x, h); f.stroke();
       });
+    }
+
+    /* Escalas em camada separada, desenhada por último: o analisador e as
+     * curvas passam por baixo delas, nunca por cima. */
+    function construirEscalas() {
+      var g = geom(), w = g.w, h = g.h;
+      if (escalaCv.width !== w || escalaCv.height !== h) { escalaCv.width = w; escalaCv.height = h; }
+      var f = escalaCv.getContext('2d');
+      f.clearRect(0, 0, w, h);
       var fs = Math.round(Math.max(10, Math.min(15, h / 40)));
       f.font = fs + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
       f.textBaseline = 'middle';
@@ -489,11 +500,15 @@
         c.fillStyle = u.ativo ? 'rgba(255,122,26,.10)' : 'rgba(107,96,88,.08)';
         c.fill();
         desenharNos(g, u);
+        construirEscalas();
+        c.drawImage(escalaCv, 0, 0);
         desenharMedidor(g);
         return;
       }
       desenharFaixasCurvas(g, u);
       desenharNos(g, u);
+      construirEscalas();
+      c.drawImage(escalaCv, 0, 0);
       desenharMedidor(g);
     }
 
