@@ -1,5 +1,5 @@
 <template>
-  <ToolFrame src="/ferramentas/excalidraw/app/" title="Excalidraw" />
+  <ToolFrame src="/ferramentas/excalidraw/app/?lng=pt-BR" title="Excalidraw" />
 </template>
 
 <script setup lang="ts">
