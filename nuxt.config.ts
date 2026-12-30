@@ -79,5 +79,5 @@ export default defineNuxtConfig({
   },
   // tools-art/ são apps Vite próprios (build separado). Ficam fora do type-check do site:
   // o worker do ffmpeg.wasm traz `no-default-lib`, que derruba a lib DOM do programa inteiro.
-  typescript: { strict: true, tsConfig: { exclude: ['../tools-art/**'] } },
+  typescript: { strict: true, tsConfig: { exclude: ['../tools-art/**', '../public/**'] } },
 })
