@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkminiPaint)?self.webpackChunkminiPaint:self.webpackChunkminiPaint=[]).push([[6759],{46759(e,i,a){a.d(i,{createWardleyServices:()=>n.J});var n=a(70656);a(80369)}}]);
