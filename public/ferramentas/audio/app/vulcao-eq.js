@@ -242,6 +242,49 @@
       desenhar();
     }
 
+    /* Plugin: ocupa a altura que o frame oferece.
+     * O frame do DJ pode entregar o componente dentro de uma caixa de altura
+     * automática (com um rodapé fixo embaixo). Medimos o espaço real livre,
+     * descontando o primeiro elemento fixo/sticky que estiver por baixo, e
+     * esticamos o componente até lá. Se o frame já der altura definida, o CSS
+     * resolve e aqui não muda nada. */
+    function preencher() {
+      if (!modoPlugin) return;
+      try { preencherInterno(); } catch (e) { el.dataset.erroPreencher = (e && e.message) || 'erro'; }
+    }
+    function preencherInterno() {
+      el.style.height = '';
+      var r = el.getBoundingClientRect();
+      if (!r.height) return;
+      var fim = window.innerHeight;
+      var p = el.parentElement;
+      while (p && p !== document.documentElement) {
+        var cs = getComputedStyle(p);
+        if (/(auto|scroll|hidden)/.test(cs.overflowY)) {
+          var rc = p.getBoundingClientRect();
+          fim = Math.min(fim, rc.bottom - (parseFloat(cs.paddingBottom) || 0));
+          break;
+        }
+        if (cs.position === 'fixed' || cs.position === 'sticky') { fim = Math.min(fim, p.getBoundingClientRect().bottom); }
+        p = p.parentElement;
+      }
+      // rodapé fixo por cima da área: recua até o topo dele
+      var cx = Math.round(r.left + r.width / 2);
+      var alvo = document.elementsFromPoint ? document.elementsFromPoint(cx, Math.max(0, fim - 2)) : [];
+      for (var i = 0; i < alvo.length; i++) {
+        var a = alvo[i];
+        if (a === el || el.contains(a) || a.contains(el)) continue;
+        var pos = getComputedStyle(a).position;
+        if ((pos === 'fixed' || pos === 'sticky') && a.getBoundingClientRect().top > r.top + 30) {
+          fim = Math.min(fim, a.getBoundingClientRect().top);
+          break;
+        }
+      }
+      var espaco = Math.floor(fim - r.top - 4);
+      el.dataset.espaco = String(espaco) + '/' + Math.round(r.height) + '/' + Math.round(fim);
+      if (espaco > r.height + 40) { el.style.height = espaco + 'px'; ajustarTamanho(); }
+    }
+
     // ---- desenho -------------------------------------------------------
     var fundoCv = document.createElement('canvas');
     var fundoW = 0, fundoH = 0;
@@ -936,7 +979,10 @@
       atualizar();
     }
     listarSalvas();
-    setTimeout(ajustarTamanho, 0);
+    setTimeout(function () { ajustarTamanho(); preencher(); }, 0);
+    setTimeout(preencher, 260);
+    if (global.ResizeObserver) new ResizeObserver(function () { ajustarTamanho(); }).observe(el.querySelector('.vq-tela'));
+    if (global.addEventListener) global.addEventListener('resize', function () { preencher(); });
 
     return {
       elemento: el,
