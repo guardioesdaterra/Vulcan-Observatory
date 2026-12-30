@@ -10,7 +10,12 @@ on:
         type: string
         required: false
 permissions: { contents: read, pages: write, id-token: write }
-concurrency: { group: pages, cancel-in-progress: true }
+# Nao cancelar um deploy em andamento: dez workflows (os coletores, o jornal,
+# o social, o guard) chamam este arquivo por workflow_call, e com
+# cancel-in-progress: true cada um derrubava o deploy que estava rodando —
+# o site ficava preso num build antigo. Agora o deploy em curso termina e o
+# mais novo espera na fila (o GitHub mantem so um pendente por grupo).
+concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
