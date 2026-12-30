@@ -2297,7 +2297,7 @@
           }
         }
         if (nivel > soma) soma = nivel;
-        el.style.height = Math.min(100, Math.round(nivel * 115)) + '%';
+        el.style.height = alturaMetro(nivel) + '%';
         var er = $('m3-med-' + i + '-r');
         if (er) {
           var nr = 0;
@@ -2309,13 +2309,13 @@
               if (v2 > nr) nr = v2;
             }
           }
-          er.style.height = Math.min(100, Math.round(nr * 115)) + '%';
+          er.style.height = alturaMetro(nr) + '%';
         }
       });
       var m = $('m3-med-master');
-      if (m) m.style.height = Math.min(100, Math.round(soma * ganhoMaster * 115)) + '%';
+      if (m) m.style.height = alturaMetro(soma * ganhoMaster) + '%';
       var mr = $('m3-med-master-r');
-      if (mr) mr.style.height = Math.min(100, Math.round(soma * ganhoMaster * 108)) + '%';
+      if (mr) mr.style.height = alturaMetro(soma * ganhoMaster * 0.94) + '%';
       var tp = $('mx-tempo');
       if (tp) tp.textContent = fmt(posPlay) + ' / ' + fmt(duracaoTotal());
       var fm = $('mx-fmt');
@@ -2931,10 +2931,20 @@
       + '.mx-faixa .corpo{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;gap:3px;padding:0 4px;width:100%}'
       + '.mx-faixa .escala{display:flex;flex-direction:column;justify-content:space-between;font:500 7.5px system-ui,sans-serif;color:#6a6a6a;padding:2px 0;text-align:right;width:14px}'
       + '.mx-faixa .trilho{position:relative;flex:1 1 auto;display:flex;justify-content:center}'
-      + '.mx-faixa .trilho input{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:22px;height:100%;background:none}'
-      + '.mx-faixa .trilho input::-webkit-slider-runnable-track{width:4px;height:100%;background:#1f1f1f;border-radius:2px}'
-      + '.mx-faixa .trilho input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:11px;border-radius:3px;'
-      + 'background:var(--c,#ff6a00);box-shadow:0 0 8px -2px var(--c,#ff6a00)}'
+      + '.mx-faixa .trilho input{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:32px;height:100%;background:none}'
+      + '.mx-faixa .trilho input::-webkit-slider-runnable-track{width:12px;height:100%;background:linear-gradient(90deg,#151515,#232323,#151515);'
+      + 'border-radius:6px;box-shadow:inset 0 0 0 1px #262626}'
+      + '.mx-faixa .trilho input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:16px;border-radius:5px;'
+      + 'background:var(--c,#ff6a00);box-shadow:0 0 10px -2px var(--c,#ff6a00),inset 0 0 0 1px rgba(255,255,255,.35)}'
+      + '.mx-faixa .pan-pilula{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);'
+      + 'border-radius:9px;padding:3px 6px;width:100%;justify-content:center}'
+      + '.mx-faixa .pan-pilula span{font:600 8.5px system-ui,sans-serif;color:#8f8f8f}'
+      + '.mx-faixa .pan-pilula input{width:46px!important;height:14px!important}'
+      + '.mx-faixa .pan-valor{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);'
+      + 'border-radius:9px;padding:4px 6px;font:600 9.5px system-ui,sans-serif;color:#cfcfcf;width:100%}'
+      + '.mx-faixa .metros{width:20px}'
+      + '.mx-faixa .metros i{min-height:2px}'
+      + '.mx-faixa .escala{width:16px;font-size:8px}'
       + '.mx-faixa .metros{display:flex;gap:3px;align-items:flex-end;width:16px;height:100%}'
       + '.mx-faixa .metros i{flex:1 1 0;display:block;height:0;min-height:3px;border-radius:2px;transition:height .08s linear;'
       + 'background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 2px,transparent 2px 5px),'
@@ -2958,6 +2968,13 @@
     document.head.appendChild(s);
   }
 
+  function alturaMetro(nivel) {
+    if (!nivel || nivel <= 0.0005) return 1;
+    var db = 20 * Math.log10(nivel);
+    if (db < -60) db = -60;
+    return Math.max(1, Math.min(100, Math.round((db + 60) / 60 * 100)));
+  }
+
   function mxEscala() {
     return '<span>+6</span><span>0</span><span>−6</span><span>−12</span><span>−18</span><span>−24</span><span>−36</span><span>−48</span><span>−∞</span>';
   }
@@ -2970,9 +2987,10 @@
       return '<div class="mx-faixa" data-c3="' + i + '" style="--c:' + fa.cor + '">'
         + '<span class="barra"></span>'
         + '<span class="nome">' + fa.nome.replace(/[<>&]/g, '') + '</span>'
-        + '<div class="pan"><div class="regua"><span>L</span><span>•</span><span>R</span></div>'
+        + '<div class="pan"><div class="pan-pilula"><span>L</span><span>‹</span>'
         + '<input type="range" min="-1" max="1" step="0.05" value="' + fa.pan + '" data-m3="p" data-i="' + i + '">'
-        + '<small id="m3-pan-' + i + '">' + (fa.pan === 0 ? 'Pan: C' : 'Pan: ' + (fa.pan < 0 ? 'L' : 'R') + Math.round(Math.abs(fa.pan) * 100)) + '</small></div>'
+        + '<span>›</span><span>R</span></div>'
+        + '<div class="pan-valor" id="m3-pan-' + i + '">' + (fa.pan === 0 ? 'Pan: C' : 'Pan: ' + (fa.pan < 0 ? 'L' : 'R') + Math.round(Math.abs(fa.pan) * 100)) + '</div></div>'
         + '<div class="ms"><button data-m3-m="' + i + '" class="' + (fa.mute ? 'mon' : '') + '">M</button>'
         + '<button data-m3-s="' + i + '" class="' + (fa.solo ? 'sol' : '') + '">S</button></div>'
         + '<div class="corpo"><div class="escala">' + mxEscala() + '</div>'
@@ -2984,8 +3002,8 @@
 
     var master = '<div class="mx-faixa master" style="--c:#ff6a00">'
       + '<span class="barra"></span><span class="nome">MASTER</span>'
-      + '<div class="pan"><div class="regua"><span>L</span><span>•</span><span>R</span></div>'
-      + '<small style="color:#7d7d7d">saída</small></div>'
+      + '<div class="pan"><div class="pan-pilula"><span>L</span><span>‹</span><span>•</span><span>›</span><span>R</span></div>'
+      + '<div class="pan-valor" style="color:#7d7d7d">saída</div></div>'
       + '<div class="ms"><button data-m3-m="master" class="' + (mxMaster.mute ? 'mon' : '') + '">M</button>'
       + '<button data-m3-s="master" class="' + (mxMaster.solo ? 'sol' : '') + '">S</button></div>'
       + '<div class="corpo"><div class="escala">' + mxEscala() + '</div>'
