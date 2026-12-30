@@ -196,6 +196,7 @@ function style() {
       territory: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
       // Processos minerarios ativos da ANM (SIGMINE) dentro de cada municipio.
       mining: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
+      mine: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
       buildings: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
       protected: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
     },
@@ -253,8 +254,15 @@ function style() {
       { id: 'territory-active', type: 'line' as const, source: 'territory', filter: ['==', ['get', 'slug'], ''] as any, paint: { 'line-color': '#ffd9a0', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1.6, 16, 2.6] as any, 'line-opacity': 0.92 } },
       // Mineracao (ANM/SIGMINE): poligono de cada processo minerario ativo dentro do
       // municipio. Lavra em tom cheio, pesquisa e disponibilidade quase transparentes.
-      { id: 'mining-fill', type: 'fill' as const, source: 'mining', minzoom: 11.9, layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e0a23c', 'fill-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.16, 0.05] as any } },
-      { id: 'mining-line', type: 'line' as const, source: 'mining', minzoom: 11.9, layout: { visibility: 'none' as const }, paint: { 'line-color': ['case', ['in', 'LAVRA', ['get', 'fase']], '#f5b954', '#c8a06a'] as any, 'line-width': ['case', ['in', 'LAVRA', ['get', 'fase']], 1.4, 0.8] as any, 'line-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.85, 0.4] as any } },
+      { id: 'mining-fill', type: 'fill' as const, source: 'mining', minzoom: 10.4, layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e0a23c', 'fill-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.26, 0.1] as any } },
+      { id: 'mining-line', type: 'line' as const, source: 'mining', minzoom: 10.4, layout: { visibility: 'none' as const }, paint: { 'line-color': ['case', ['in', 'LAVRA', ['get', 'fase']], '#f5b954', '#c8a06a'] as any, 'line-width': ['case', ['in', 'LAVRA', ['get', 'fase']], ['interpolate', ['linear'], ['zoom'], 10.4, 1.0, 13, 1.6, 16, 2.4], ['interpolate', ['linear'], ['zoom'], 10.4, 0.7, 13, 1.0, 16, 1.4]] as any, 'line-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.95, 0.6] as any } },
+      // Cascata (Tupa, 30/12): dois processos ANM distintos, nunca um substituindo o outro.
+      // Concessao de lavra de zirconio 164402/1935 (Minegral) e autorizacao de pesquisa de
+      // terras raras 820504/2023 (RCO), a 1,8 km uma da outra. Entram como ponto proprio, com
+      // rotulo, porque no zoom de entrada o rotulo de POI secundario (15.2) nao aparece.
+      { id: 'mine-halo', type: 'circle' as const, source: 'mine', minzoom: 10.4, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10.4, 7, 14, 12] as any, 'circle-color': '#ff723b', 'circle-opacity': 0.22 } },
+      { id: 'mine-dot', type: 'circle' as const, source: 'mine', minzoom: 10.4, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10.4, 3.5, 14, 6] as any, 'circle-color': '#ff723b', 'circle-stroke-width': 1.6, 'circle-stroke-color': '#0a0a0a' } },
+      { id: 'mine-label', type: 'symbol' as const, source: 'mine', minzoom: 11.6, layout: { 'text-field': ['get', 'label'] as any, 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 11.6, 10.5, 14, 12] as any, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-allow-overlap': true, 'text-ignore-placement': true } as any, paint: { 'text-color': '#ffd9a0', 'text-halo-color': '#0a0a0a', 'text-halo-width': 1.6 } },
       { id: 'poi', type: 'circle' as const, source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 4, 'circle-stroke-width': 1.4, 'circle-stroke-color': '#0a0a0a' } },
       // Dois niveis de rotulo: os pontos que definem a cidade aparecem no zoom de entrada,
       // os secundarios so quando a camera desce. Sem isso, no enquadramento de entrada os
@@ -425,6 +433,16 @@ async function loadProtected() {
   const src = map?.getSource('protected') as { setData?: (d: unknown) => void } | undefined
   if (data?.features) { ucData = data; src?.setData?.(data) }
   updateEdgeLabels()
+}
+
+let mineLoaded = false
+async function loadMineMarkers() {
+  if (mineLoaded) return
+  mineLoaded = true
+  const d = await fetch(base + 'data/vulcan/services.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  const feats = (d?.features ?? []).filter((f: any) => f?.properties?.kind === 'mineracao')
+  const src = map?.getSource('mine') as { setData?: (x: unknown) => void } | undefined
+  src?.setData?.({ type: 'FeatureCollection', features: feats })
 }
 
 let miningLoaded = false
@@ -650,6 +668,7 @@ async function goCity(c: City) {
   void loadTerritories()
   setTerritoryFocus(c.slug)
   void loadMining()
+  void loadMineMarkers()
   for (const id of ['mining-fill', 'mining-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
   // A mascara do disco (o preto fora da caldeira) atravessava o quadro das cidades que ficam
   // perto da borda, em Pocos como uma cunha preta de aresta reta (Tupa, 30/12: nenhuma aresta
