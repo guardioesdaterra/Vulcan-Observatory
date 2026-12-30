@@ -8,7 +8,8 @@
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.ico">
   <script src="coi-serviceworker.js"></script>
-  <script src="vulcao-meter.js"></script>
+  <script src="vulcao-oficina.js"></script>
+    <script src="vulcao-meter.js"></script>
     <script src="vulcao-chrome.js"></script>
   <script src="dj-handoff.js"></script>
   <link rel="stylesheet" type="text/css" href="css/wavacity_0.9.6.css">
@@ -40,6 +41,7 @@
     <div class="bar-actions">
       <div class="grupo">
         <button id="btn-open" type="button" title="Abrir um arquivo de áudio (Ctrl+O)">Abrir arquivo</button>
+        <button id="btn-oficina" type="button" title="Oficina de efeitos (E)">Oficina</button>
       </div>
       <div class="grupo">
         <a id="btn-dj" href="https://vulcao.org/dj/convidado" target="_blank" rel="noopener" title="Abrir o DJ-VULCÃO">DJ</a>
@@ -210,6 +212,10 @@
             ctrlKey: true, bubbles: true, cancelable: true
           }));
         });
+      });
+      var oficina = document.getElementById('btn-oficina');
+      if (oficina) oficina.addEventListener('click', function () {
+        if (window.VULCAO_OFICINA) window.VULCAO_OFICINA.abrir();
       });
       var full = document.getElementById('btn-full');
       if (full) full.addEventListener('click', function () {

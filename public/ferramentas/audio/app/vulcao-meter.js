@@ -180,6 +180,7 @@
       var canais = [];
       for (var c = 0; c < ab.numberOfChannels; c++) canais.push(ab.getChannelData(c));
       cartao(analisarCanais(canais, ab.sampleRate));
+      if (window.VULCAO_OFICINA) window.VULCAO_OFICINA.definirBuffer(ab, f.name);
     }).catch(function () {});
   }, true);
 
