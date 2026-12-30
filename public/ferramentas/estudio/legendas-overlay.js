@@ -5,7 +5,7 @@
   if (window.__legendasOverlay) return;
   window.__legendasOverlay = true;
 
-  var ESTUDO = '/ferramentas/legendas/?embed=1&rotulo=' + encodeURIComponent('Guardar as falas');
+  var ESTUDO = '/ferramentas/legendas/?embed=1&lang=pt&rotulo=' + encodeURIComponent('Guardar as falas');
   var CHAVE = 'vulcao-estudio-legendas';
 
   var estilo = document.createElement('style');

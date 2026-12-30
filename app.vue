@@ -1,5 +1,5 @@
 <template>
-  <div class="app">
+  <div class="app" :class="{ 'app-embed': embedded }">
     <SiteLoading />
     <Cursor />
     <SiteHeader v-if="!noSiteHeader" />
@@ -31,6 +31,10 @@ const { locale, setLocale, t } = useLocale()
 // escondido por CSS, some do DOM).
 const routeMeta = useRoute()
 const noSiteHeader = computed(() => !!routeMeta.meta.noSiteHeader)
+// Moldura embutida (?embed=1): quem hospeda (Estúdio de filmes, aba Vídeo, Corta)
+// já tem cabeçalho e moldura próprios. O site não desenha header, nav, dock nem
+// rodapé por cima do editor, e o corpo não reserva a faixa do dock.
+const embedded = computed(() => routeMeta.query.embed === '1')
 // As paginas /ferramentas/<nome> hospedam um app que ocupa a tela: sem o dock vulcao
 // flutuando por cima dele.
 const { mode: dockMode } = useDockMode()
@@ -38,7 +42,7 @@ const { open: contribOpen } = useContributeModal()
 const cascOpen = useState<boolean>('vo-casc-guide', () => false)
 const { on: bgOn, cc } = useBgAudio()
 const captionsOn = computed(() => bgOn.value && cc.value)
-onMounted(() => document.documentElement.classList.add('has-dock'))
+onMounted(() => { if (embedded.value) document.documentElement.classList.remove('has-dock'); else document.documentElement.classList.add('has-dock') })
 onBeforeUnmount(() => document.documentElement.classList.remove('has-dock'))
 // ?contribuir=1&tipo=foto&especie=... on any page opens the overlay with those args
 onNuxtReady(() => {
@@ -52,4 +56,8 @@ useHead(() => ({ title: t('Observatório do Vulcão · Planalto Alcalino') }))
 
 <style>
 .page-wrap { min-height: 100vh; position: relative; z-index: 2 }
+/* Só a página aparece na moldura embutida. */
+.app-embed > *:not(.page-wrap) { display: none !important }
+.app-embed .page-wrap { min-height: 100dvh }
+.app-embed.app .page-wrap main.subtitle-page { padding: 0 !important; min-height: 100dvh }
 </style>

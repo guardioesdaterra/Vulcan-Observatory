@@ -153,6 +153,8 @@ function abrirLegendas(){
  flash('error','');
  const url=new URL('/ferramentas/legendas/',location.href);
  url.searchParams.set('embed','1');
+ // O Estúdio de legendas entra em português, como o resto do Corta.
+ url.searchParams.set('lang','pt');
  legendasFrame.src=url.href;
  legendasOverlay.hidden=false;
 }
