@@ -674,7 +674,7 @@
       return W.createEncoder(mime, 'enc/' + formato + '.wasm', function () {}).then(function (enc) {
         var par = canaisPara2();
         enc.configure({ channels: par.length, sampleRate: taxa, vbrQuality: 4 });
-        var bloco = 1152 * 16, pedacos = [];
+        var bloco = 1152, pedacos = [];
         for (var i = 0; i < par[0].length; i += bloco) {
           var ped = par.map(function (ch) { return ch.subarray(i, Math.min(ch.length, i + bloco)); });
           var out = enc.encode(ped);
@@ -2721,23 +2721,34 @@
   }
 
   function xpMp3(m) {
-    return carregarEncoder().then(function (W) {
-      return W.createEncoder('audio/mpeg', 'enc/mp3.wasm', function () {}).then(function (enc) {
-        enc.configure({ channels: m.canais.length, sampleRate: m.taxa, vbrQuality: 4 });
-        var bloco = 1152 * 16, pedacos = [];
-        for (var i = 0; i < m.canais[0].length; i += bloco) {
-          var ped = m.canais.map(function (ch) { return ch.subarray(i, Math.min(ch.length, i + bloco)); });
-          var out = enc.encode(ped);
-          if (out && out.length) pedacos.push(out);
-        }
-        var fim = enc.finalize();
-        if (fim && fim.length) pedacos.push(fim);
-        var tag = xpId3(EXP.meta);
-        var partes = tag.length ? [tag].concat(pedacos) : pedacos;
-        return new Blob(partes, { type: 'audio/mpeg' });
-      });
-    });
+    // lamejs (LGPL-3.0, porte do LAME): codificador de verdade, sem os furos do wasm anterior
+    var canais = m.canais.map(function (c) { return new Float32Array(c); });
+    var kbps = EXP.kbps || 320;
+    function para16(f) {
+      var o = new Int16Array(f.length);
+      for (var i = 0; i < f.length; i++) {
+        var v = f[i];
+        o[i] = v > 1 ? 32767 : (v < -1 ? -32768 : Math.round(v * 32767));
+      }
+      return o;
+    }
+    var L = para16(canais[0]);
+    var R = canais.length > 1 ? para16(canais[1]) : null;
+    var enc = new lamejs.Mp3Encoder(canais.length, m.taxa, kbps);
+    var dados = [];
+    for (var i = 0; i < L.length; i += 1152) {
+      var l = L.subarray(i, Math.min(L.length, i + 1152));
+      var pedaco = R ? enc.encodeBuffer(l, R.subarray(i, Math.min(R.length, i + 1152))) : enc.encodeBuffer(l);
+      if (pedaco.length) dados.push(new Int8Array(pedaco));
+    }
+    var fim = enc.flush();
+    if (fim.length) dados.push(new Int8Array(fim));
+    var tag = xpId3(EXP.meta);
+    var partes = tag.length ? [tag].concat(dados) : dados;
+    return Promise.resolve(new Blob(partes, { type: 'audio/mpeg' }));
   }
+
+
 
   // M4A: grava a mistura com o MediaRecorder do navegador (AAC em MP4 quando existe)
   function xpTipoM4a() {
@@ -3407,6 +3418,40 @@
     medir: medir,
     exportar: exportar,
     recentes: listarRecentes,
-    zoom: function (z) { zoom = z; desenhar(); atualizarInfo(); }
+    zoom: function (z) { zoom = z; desenhar(); atualizarInfo(); },
+    debugMp3: function () {
+      return xpMisturaPronta().then(function (m) {
+        var ch = m.canais[0], n = ch.length, mn = 1e9, mx = -1e9, nan = 0, soma = 0;
+        for (var i = 0; i < n; i++) {
+          var v = ch[i];
+          if (v !== v) { nan++; continue; }
+          if (v < mn) mn = v;
+          if (v > mx) mx = v;
+          soma += v * v;
+        }
+        return carregarEncoder().then(function (W) {
+          return W.createEncoder('audio/mpeg', 'enc/mp3.wasm', function () {});
+        }).then(function (enc) {
+          enc.configure({ channels: m.canais.length, sampleRate: m.taxa, vbrQuality: 4 });
+          var pedacos = [];
+          for (var i2 = 0; i2 < n; i2 += 1152) {
+            var fim = Math.min(n, i2 + 1152);
+            var a2 = enc.encode(m.canais.map(function (c) { return c.subarray(i2, fim); }));
+            if (a2 && a2.length) pedacos.push(a2);
+          }
+          var f = enc.finalize();
+          if (f && f.length) pedacos.push(f);
+          var blob = new Blob(pedacos, { type: 'audio/mpeg' });
+          return blob.arrayBuffer().then(function (ab) {
+            var u = new Uint8Array(ab), str = '';
+            for (var k = 0; k < u.length; k++) str += String.fromCharCode(u[k]);
+            var pb = new Uint8Array(ch.buffer.slice(ch.byteOffset, ch.byteOffset + ch.byteLength)), ps = '';
+            for (var z = 0; z < pb.length; z += 8192) ps += String.fromCharCode.apply(null, pb.subarray(z, z + 8192));
+            return { amostras: n, canais: m.canais.length, taxa: m.taxa, min: mn, max: mx, nan: nan,
+              rms: Math.sqrt(soma / n), bytes: blob.size, b64: btoa(str), pcm: btoa(ps) };
+          });
+        });
+      });
+    }
   };
 })();
