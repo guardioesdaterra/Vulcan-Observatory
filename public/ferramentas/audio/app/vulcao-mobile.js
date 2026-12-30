@@ -2723,7 +2723,7 @@
   function xpMp3(m) {
     return carregarEncoder().then(function (W) {
       return W.createEncoder('audio/mpeg', 'enc/mp3.wasm', function () {}).then(function (enc) {
-        enc.configure({ channels: m.canais.length, sampleRate: m.taxa, vbrQuality: 4, bitrate: EXP.kbps * 1000 });
+        enc.configure({ channels: m.canais.length, sampleRate: m.taxa, vbrQuality: 4 });
         var bloco = 1152 * 16, pedacos = [];
         for (var i = 0; i < m.canais[0].length; i += bloco) {
           var ped = m.canais.map(function (ch) { return ch.subarray(i, Math.min(ch.length, i + bloco)); });
