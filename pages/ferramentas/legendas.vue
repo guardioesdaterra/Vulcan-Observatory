@@ -1,6 +1,6 @@
 <template>
   <main class="subtitle-page">
-    <SubtitleEditor :locale="locale" :transcribe="transcribe" :embedded="embedded" :initial="initial" :source="source" :apply="apply" />
+    <SubtitleEditor :locale="locale" :transcribe="transcribe" :embedded="embedded" :initial="initial" :source="source" :apply="apply" :apply-label="applyLabel" />
     <nav v-if="!embedded" class="subtitle-return" :aria-label="l('Outras ferramentas','Other tools')"><NuxtLink to="/ferramentas/reels/">{{ l('Abrir Corta! para criar reels','Open Corta! to create reels') }} ↗</NuxtLink></nav>
   </main>
 </template>
@@ -17,6 +17,8 @@ const base = useRuntimeConfig().app.baseURL.replace(/\/?$/, '/') + 'ferramentas/
 // "Aplicar aos reels" devolvendo o resultado por postMessage para o app do Corta.
 const embedded = computed(() => route.query.embed === '1')
 const initial = ref<Omit<Cue, 'id'>[]>([])
+// Quem embute pode renomear o botão de aplicar (no Estúdio de filmes: guardar as falas).
+const applyLabel = computed(() => (typeof route.query.rotulo === 'string' ? route.query.rotulo : undefined))
 // O Corta manda o vídeo aberto (File) por postMessage; aqui vira o `source` do editor.
 const source = ref<{ file: File; url: string; duration: number } | null>(null)
 const apply = (cues: Cue[]) => {

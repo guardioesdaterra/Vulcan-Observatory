@@ -19,7 +19,7 @@
         <button v-for="tool in tools" :key="tool.id" type="button" :aria-label="tool.label" :title="tool.label + (tool.key?' ('+tool.key+')':'')" :disabled="!can(tool.id)" @click="command(tool.id)"><SubtitleIcon :name="tool.icon || tool.id" /></button>
       </div>
       <label class="sub-format">{{ l('Formato','Format') }} <select v-model="format" :aria-label="l('Formato de saída','Output format')" @change="formatChanged"><option v-for="(label,key) in formats" :key="key" :value="key">{{ label }}</option></select></label>
-      <button v-if="embedded" class="sub-primary sub-apply" type="button" :disabled="busy||!dirty" @click="applyToClip"><SubtitleIcon name="checkmark"/> {{ l('Aplicar aos reels','Apply to reels') }}</button>
+      <button v-if="embedded" class="sub-primary sub-apply" type="button" :disabled="busy||!dirty" @click="applyToClip"><SubtitleIcon name="checkmark"/> {{ applyLabel || l('Aplicar aos reels','Apply to reels') }}</button>
     </div>
     <input ref="subtitleInput" type="file" accept=".srt,.vtt,.ass,.ssa,.sbv,.sub,.ttml,.dfxp,.xml,.json" hidden @change="readChosen">
     <input ref="mediaInput" type="file" accept="video/*,audio/*,.mkv,.mp4,.wav,.flac,.m4v,.mov,.ogg,.webm" hidden @change="readMediaChosen">
@@ -96,7 +96,7 @@ import SubtitleIcon from './SubtitleIcon.vue'
 import SubtitleTimeline from './SubtitleTimeline.vue'
 import './subtitle-studio.css'
 
-const props=withDefaults(defineProps<{ locale?:string; embedded?:boolean; busy?:boolean; source?:EditorMedia|null; initial?:Omit<Cue,'id'>[]; clip?:{start:number;end:number;title:string}|null; apply?: (cues:Cue[])=>boolean; transcribe?:TranscribeFile }>(),{ locale:'pt',embedded:false,busy:false,source:null })
+const props=withDefaults(defineProps<{ locale?:string; embedded?:boolean; busy?:boolean; source?:EditorMedia|null; initial?:Omit<Cue,'id'>[]; clip?:{start:number;end:number;title:string}|null; apply?: (cues:Cue[])=>boolean; applyLabel?:string; transcribe?:TranscribeFile }>(),{ locale:'pt',embedded:false,busy:false,source:null })
 const emit=defineEmits<{close:[]}>()
 const l=(pt:string,en:string)=>props.locale==='en'?en:pt
 const stamp=(n:number)=>timestamp(n,props.locale==='en'?'.':',')
@@ -158,7 +158,7 @@ watch(()=>[props.source?.url,props.initial] as const,([url,initial],[oldUrl]=[])
 function applyToClip(){
   if(!props.apply||props.busy||conflict.value){say(l('Abra a versão mais recente do Corta antes de aplicar.','Reload the latest Corta version before applying.'),true);return}
   const toApply=cues.value.map(c=>({...c,text:sourceFormat.value==='ass'||sourceFormat.value==='ssa'?plainSubtitle(c.text):c.text}))
-  if(toApply.some(c=>!timing(c.start,c.end,props.source?.duration??0))){say(l('Há legendas fora da duração do vídeo. Ajuste os tempos antes de aplicar.','Some cues extend past the video. Fix their times before applying.'),true);return}
+  if(toApply.some(c=>!timing(c.start,c.end,props.source?.duration||duration.value))){say(l('Há legendas fora da duração do vídeo. Ajuste os tempos antes de aplicar.','Some cues extend past the video. Fix their times before applying.'),true);return}
   const current=lastBridge;lastBridge=cueSignature(toApply)
   if(props.apply(toApply)){markSaved();say(l('Legendas aplicadas aos reels. Os tempos permanecem no vídeo de origem.','Subtitles applied to reels. Times stay relative to the source video.'))}
   else {lastBridge=current;say(l('O Corta está ocupado. Tente novamente.','Corta is busy. Try again.'),true)}

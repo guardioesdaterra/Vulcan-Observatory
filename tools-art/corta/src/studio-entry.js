@@ -17,8 +17,8 @@ export async function transcribeFile(file, { signal, language, onProgress, onBac
       signal,
       onProgress,
       onBackend,
-      // o modelo e o runtime ficam no app do Corta: /ferramentas/reels/model|runtime/
-      modelBase: new URL('/ferramentas/reels/', location.href).href,
+      // o modelo e o runtime ficam dentro do app do Corta: /ferramentas/reels/app/model|runtime/
+      modelBase: new URL('/ferramentas/reels/app/', location.href).href,
     });
     return phrases(out.words).map((c) => ({ start: c.start, end: c.end, text: c.text, words: c.words }));
   } finally {
