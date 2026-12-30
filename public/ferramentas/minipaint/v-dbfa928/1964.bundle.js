@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkminiPaint)?self.webpackChunkminiPaint:self.webpackChunkminiPaint=[]).push([[1964],{41964(e,i,a){a.d(i,{createArchitectureServices:()=>r.S});var r=a(77891);a(80369)}}]);
