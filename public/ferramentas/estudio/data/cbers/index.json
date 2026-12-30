@@ -144,16 +144,16 @@
   },
   {
    "file": "sao-sebastiao.jpg",
-   "alpha": "sao-sebastiao-a.png?v=4",
+   "alpha": "sao-sebastiao-a.png?v=10",
    "bbox": [
-    -21.738835,
-    -46.857423,
-    -21.684936,
-    -46.799409
+    -21.729572,
+    -46.841003,
+    -21.692094,
+    -46.800663
    ],
    "pixel_m": 2.5,
-   "date": "2026-07-08",
-   "v": 9
+   "date": "2026-05-07",
+   "v": 10
   },
   {
    "file": "santo-antonio.jpg",
