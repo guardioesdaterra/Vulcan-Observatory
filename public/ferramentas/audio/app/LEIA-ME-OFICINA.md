@@ -1,16 +1,19 @@
 
-## 5. Celular: equalizador sem wasm, menu de verdade e a folga do editor
+## 6. Celular: limitador, recentes de verdade e MP3/OGG
 
-- **Equalizador no celular, sem o wasm.** O componente `vulcao-eq.js` (o mesmo da Coleção e do
-  plugin do DJ) agora abre numa folha de tela cheia no fluxo de aplicativo: curva, pontos, knobs,
-  faixas e espectro do áudio aberto. O botão "Aplicar ao áudio" roda a curva com
-  `OfflineAudioContext` + `BiquadFilterNode` e troca os canais, com passo de desfazer.
-  Medido a 390x844 com um arquivo de 8,0 s: componente montado com 3 faixas, arraste subiu a faixa
-  do meio para 885 Hz / +11,4 dB, aplicar fechou a folha e criou 1 passo de desfazer; medindo o
-  resultado, pico foi de −0,2 para +4,1 dBFS e 2065 amostras passaram de escala, e desfazer voltou
-  a pico −0,2 / 0 clipes. Ou seja: a curva entra de verdade, e uma curva com reforço pode estourar
-  o sinal — falta um "limitar a −1 dBFS" depois de aplicar.
-- **"⋯" virou menu**: abrir outro áudio, voltar ao início, equalizador, medir, exportar, Ferramentas
-  e DJ-VULCÃO (antes era um `confirm`).
-- **A folga do editor**: o corpo da tela do editor não estoura mais (950 de 950 px); a onda fica com
-  652 px de altura a 390x844.
+- **Limitador depois do EQ, ligado por padrão.** Aplicar uma curva com reforço estourava o sinal
+  (medido antes: pico +4,1 dBFS, 2065 amostras fora de escala). Agora, ao aplicar, o áudio é
+  reduzido para pico em −1 dBFS quando passa disso, com uma caixa "Limitar a −1 dBFS depois de
+  aplicar" na folha do equalizador. Medido depois: pico −1,0 dBFS.
+- **Recentes que abrem de verdade.** Os últimos áudios abertos ficam guardados no aparelho
+  (IndexedDB, até 60 MB por arquivo) e a lista do início abre cada um com um toque. Medido: abrir
+  `musica.wav`, recarregar a página, a lista mostra `musica.wav · 1,3 MB · 30/12/2026`, tocar abre
+  o editor com os 8,0 s.
+- **MP3 e OGG embarcados.** `enc/WasmMediaEncoder.min.js` + `enc/mp3.wasm` + `enc/ogg.wasm`
+  (wasm-media-encoders, MIT, aviso de licença em `enc/NOTICE-encoders.md`; o MP3 usa LAME e o OGG
+  usa libvorbis, cada um sob sua licença). Codificam no aparelho, nada sobe. Medido num arquivo de
+  8,0 s: MP3 com 119 933 bytes começando em `FF 11 61 42` (sincronismo de quadro MPEG) e OGG com
+  106 082 bytes começando em `OggS`.
+- **Rodapé do componente no celular:** o campo de nome e o botão "Salvar" somem só na folha do
+  celular; o seletor de curvas salvas e "Aplicar"/"Apagar" continuam ali, então as curvas salvas
+  seguem alcançáveis.
