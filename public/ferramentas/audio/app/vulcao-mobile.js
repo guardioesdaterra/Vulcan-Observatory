@@ -2494,7 +2494,7 @@
       + '#vm-t-mixer .mx-faixa .ticks i.mj{width:18px;height:3.3px;background:rgba(255,255,255,.45)}'
       + '#vm-t-mixer .mx-faixa .trilho::before,#vm-t-mixer .mx-faixa .trilho::after{display:none!important}'
       + '#vm-t-mixer .mx-faixa{padding:0 0 13.3px!important;overflow:hidden!important}'
-      + '#vm-t-mixer .mx-faixa .corpo{flex:0 0 220px!important;height:220px!important;min-height:0!important}'
+      + '#vm-t-mixer .mx-faixa .corpo{flex:1 1 auto!important;height:auto!important;min-height:0!important}'
       + '#vm-t-mixer .mx-faixa .val{flex:0 0 auto!important;margin-top:9.3px!important}'
       + '#vm-t-mixer .mx-faixa .nome{font-size:13.3px!important;letter-spacing:-.015em!important}'
       + '#vm-t-mixer .mx-faixas{align-content:flex-start!important}'
@@ -2513,7 +2513,7 @@
       + '#vm-t-mixer .mx-faixa .trilho::after{right:6px;background-position:100% 0,100% 0}'
       + '#vm-t-mixer .mx-faixas{align-items:stretch!important}'
       + '#vm-t-mixer .mx-faixa{display:flex!important;flex-direction:column!important;height:auto!important;align-self:stretch!important}'
-      + '#vm-t-mixer .mx-faixa .corpo{height:auto!important;flex:1 1 auto!important;min-height:293.3px!important}'
+      + '#vm-t-mixer .mx-faixa .corpo{height:auto!important;flex:1 1 auto!important;min-height:0!important}'
       + '#vm-t-mixer .mx-faixas{overflow-x:auto!important;align-items:flex-start!important;padding:14px 21.3px 14px!important;gap:9.3px!important}'
       + '#vm-t-mixer .mx-faixas .mx-faixa{flex:0 0 109.3px!important;width:109.3px!important;min-width:109.3px!important;max-width:109.3px!important}'
       + '#vm-t-mixer .mx-faixa .nome{height:28px!important;border-radius:4px!important;font-size:16px!important;background:rgba(255,255,255,.10)!important;color:#f4f6f9!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;overflow:hidden!important;padding:0 4px!important}'
@@ -2524,7 +2524,7 @@
       + '#vm-t-mixer .mx-faixa .ms button{width:37.3px!important;height:34.7px!important;border-radius:6.7px!important;font-size:17.3px!important;font-weight:600!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.16)!important;color:#f2f4f7!important}'
       + '#vm-t-mixer .mx-faixa .ms button.mon{background:#ff6a00!important;border-color:#ff6a00!important;color:#0d0803!important}'
       + '#vm-t-mixer .mx-faixa .ms button.sol{background:#3ddc84!important;border-color:#3ddc84!important;color:#04140a!important}'
-      + '#vm-t-mixer .mx-faixa .corpo{height:293.3px!important;padding:9.3px 5.3px 0!important;gap:3px!important}'
+      + '#vm-t-mixer .mx-faixa .corpo{height:auto!important;padding:9.3px 5.3px 0!important;gap:3px!important}'
       + '#vm-t-mixer .mx-faixa .escala{width:20px!important;font-size:12px!important;color:#9aa1aa!important}'
       + '#vm-t-mixer .mx-faixa .trilho{width:30px!important;position:relative!important}'
       + '#vm-t-mixer .mx-faixa .trilho input{width:30px!important}'
@@ -3449,7 +3449,7 @@
       + '#vm-t-mixer .mx-faixa .ticks i.mj{width:18px;height:3.3px;background:rgba(255,255,255,.45)}'
       + '#vm-t-mixer .mx-faixa .trilho::before,#vm-t-mixer .mx-faixa .trilho::after{display:none!important}'
       + '#vm-t-mixer .mx-faixa{padding:0 0 13.3px!important;overflow:hidden!important}'
-      + '#vm-t-mixer .mx-faixa .corpo{flex:0 0 220px!important;height:220px!important;min-height:0!important}'
+      + '#vm-t-mixer .mx-faixa .corpo{flex:1 1 auto!important;height:auto!important;min-height:0!important}'
       + '#vm-t-mixer .mx-faixa .val{flex:0 0 auto!important;margin-top:9.3px!important}'
       + '#vm-t-mixer .mx-faixa .nome{font-size:13.3px!important;letter-spacing:-.015em!important}'
       + '#vm-t-mixer .mx-faixas{align-content:flex-start!important}'
@@ -3468,7 +3468,7 @@
       + '#vm-t-mixer .mx-faixa .trilho::after{right:6px;background-position:100% 0,100% 0}'
       + '#vm-t-mixer .mx-faixas{align-items:stretch!important}'
       + '#vm-t-mixer .mx-faixa{display:flex!important;flex-direction:column!important;height:auto!important;align-self:stretch!important}'
-      + '#vm-t-mixer .mx-faixa .corpo{height:auto!important;flex:1 1 auto!important;min-height:293.3px!important}'
+      + '#vm-t-mixer .mx-faixa .corpo{height:auto!important;flex:1 1 auto!important;min-height:0!important}'
       + '#vm-t-mixer .mx-faixas{overflow-x:auto!important;align-items:flex-start!important;padding:14px 21.3px 14px!important;gap:9.3px!important}'
       + '#vm-t-mixer .mx-faixas .mx-faixa{flex:0 0 109.3px!important;width:109.3px!important;min-width:109.3px!important;max-width:109.3px!important}'
       + '#vm-t-mixer .mx-faixa .nome{height:28px!important;border-radius:4px!important;font-size:16px!important;background:rgba(255,255,255,.10)!important;color:#f4f6f9!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;overflow:hidden!important;padding:0 4px!important}'
@@ -3479,7 +3479,7 @@
       + '#vm-t-mixer .mx-faixa .ms button{width:37.3px!important;height:34.7px!important;border-radius:6.7px!important;font-size:17.3px!important;font-weight:600!important;background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.16)!important;color:#f2f4f7!important}'
       + '#vm-t-mixer .mx-faixa .ms button.mon{background:#ff6a00!important;border-color:#ff6a00!important;color:#0d0803!important}'
       + '#vm-t-mixer .mx-faixa .ms button.sol{background:#3ddc84!important;border-color:#3ddc84!important;color:#04140a!important}'
-      + '#vm-t-mixer .mx-faixa .corpo{height:293.3px!important;padding:9.3px 5.3px 0!important;gap:3px!important}'
+      + '#vm-t-mixer .mx-faixa .corpo{height:auto!important;padding:9.3px 5.3px 0!important;gap:3px!important}'
       + '#vm-t-mixer .mx-faixa .escala{width:20px!important;font-size:12px!important;color:#9aa1aa!important}'
       + '#vm-t-mixer .mx-faixa .trilho{width:30px!important;position:relative!important}'
       + '#vm-t-mixer .mx-faixa .trilho input{width:30px!important}'
@@ -4136,7 +4136,7 @@
     if (!alvo) return;
     mxCss();
     var strips = faixas.map(function (fa, i) {
-      return '<div class="mx-faixa" data-c3="' + i + '" style="--c:' + fa.cor + '">'
+      return '<div class="mx-faixa" data-c3="' + i + '" style="--c:' + fa.cor + ';display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden">'
         + '<span class="barra"></span>'
         + '<span class="nome">' + mxNomeCurto(fa.nome).replace(/[<>&]/g, '') + '</span>'
         + '<div class="pan"><div class="pan-pilula"><span>L</span><span>‹</span>'
@@ -4148,11 +4148,11 @@
         + '<div class="corpo" style="flex:1 1 auto;min-height:0;height:auto"><div class="escala" style="position:relative;display:block;width:20px;flex:0 0 20px">' + mxEscala() + '</div>'
         + '<div class="trilho">' + mxTicks() + '<input type="range" min="-48" max="6" step="0.5" value="' + fa.ganho + '" data-m3="g" data-i="' + i + '">' + mxPolegar(fa.ganho) + '</div>'
         + '<div class="metros"><i id="m3-med-' + i + '"></i><i id="m3-med-' + i + '-r"></i></div></div>'
-        + '<span class="val" id="m3-db-' + i + '">' + (fa.ganho > 0 ? '+' : '') + fa.ganho.toFixed(1).replace('.', ',') + ' dB</span>'
+        + '<span class="val" id="m3-db-' + i + '" style="flex:0 0 auto;align-self:stretch">' + (fa.ganho > 0 ? '+' : '') + fa.ganho.toFixed(1).replace('.', ',') + ' dB</span>'
         + '</div>';
     }).join('');
 
-    var master = '<div class="mx-faixa master" style="--c:#ff6a00">'
+    var master = '<div class="mx-faixa master" style="--c:#ff6a00;display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden">'
       + '<span class="barra"></span><span class="nome">MASTER</span>'
       + '<div class="pan"><div class="pan-pilula"><span>L</span><span>‹</span><span>•</span><span>›</span><span>R</span></div>'
       + '<div class="pan-valor" style="color:#7d7d7d">saída</div></div>'
@@ -4161,7 +4161,7 @@
       + '<div class="corpo"><div class="escala" style="position:relative;display:block;width:20px;flex:0 0 20px">' + mxEscala() + '</div>'
       + '<div class="trilho">' + mxTicks() + '<input type="range" min="-48" max="6" step="0.5" value="' + mxMaster.ganho + '" id="m3-master">' + mxPolegar(mxMaster.ganho) + '</div>'
       + '<div class="metros"><i id="m3-med-master"></i><i id="m3-med-master-r"></i></div></div>'
-      + '<span class="val" id="m3-db-master">' + (mxMaster.ganho > 0 ? '+' : '') + mxMaster.ganho.toFixed(1).replace('.', ',') + ' dB</span>'
+      + '<span class="val" id="m3-db-master" style="flex:0 0 auto;align-self:stretch">' + (mxMaster.ganho > 0 ? '+' : '') + mxMaster.ganho.toFixed(1).replace('.', ',') + ' dB</span>'
       + '</div>';
 
     alvo.innerHTML = ''
@@ -4173,7 +4173,7 @@
       + '<div class="ed-arquivo"><button class="ed-nomearq">' + (nome || 'Projeto do Vulcão').replace(/\.[^.]+$/, '').replace(/[<>&]/g, '') + ' <span class="ed-setaq">' + IC.baixo + '</span></button>'
       + '<button class="ed-ic" aria-label="Compartilhar">' + IC.share + '</button><button class="ed-ic" aria-label="Ajustes">' + IC.gear + '</button>'
       + '<button class="ed-ic ed-div" aria-label="Desfazer">' + IC.undo + '</button><button class="ed-ic" aria-label="Refazer">' + IC.redo + '</button></div>'
-      + '<div class="mx-faixas">' + strips + master + '</div>'
+      + '<div class="mx-faixas" style="align-items:stretch;min-height:0">' + strips + master + '</div>'
       + '<div class="mx-transp">'
       + '<div class="mx-linha1"><span id="mx-tempo">00:00.00 / 00:00.00</span>'
       + '<span style="color:#6f6f6f" id="mx-fmt">44,1 kHz · 24-bit</span>'
@@ -4896,7 +4896,7 @@
 
       + '.mx-faixas{align-items:flex-start!important;padding-bottom:14px!important}'
       + '.mx-faixa{flex:0 0 109.3px!important;width:109.3px!important;min-width:109.3px!important;max-width:109.3px!important}'
-      + '.mx-faixa .corpo{height:293.3px!important;min-height:0!important}'
+      + '.mx-faixa .corpo{height:auto!important;min-height:0!important;flex:1 1 auto!important}'
       + '.mx-faixa .metros{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.09) 0 4.7px,transparent 4.7px 7.3px)!important;background-color:transparent!important}'
       + '.mx-faixa .metros i{background-color:transparent!important;min-height:0!important}'
 
