@@ -270,6 +270,35 @@ html, body {
 a { color: var(--vo-orange-t); }
 
 /* textura: grão fino sobre o app inteiro + vinheta nos cantos */
+/* textura por componente: cada superfície da casca tem o seu papel */
+#app-bar {
+  background-image:
+    linear-gradient(180deg, rgba(13, 11, 9, .92) 0%, rgba(0, 0, 0, .96) 100%),
+    url("../images/papel-linho.png");
+  background-size: auto, 128px 128px;
+  background-blend-mode: normal, overlay;
+}
+
+#app-bar .bar-actions button,
+#app-bar .bar-actions a {
+  background-image: url("../images/papel-kraft.png");
+  background-size: 128px 128px;
+  background-blend-mode: overlay;
+}
+
+#splash-screen {
+  background-image:
+    radial-gradient(120% 90% at 50% 0%, #1a0c04 0%, #050302 45%, #000 100%),
+    url("../images/papel-pergaminho.png");
+  background-size: auto, 160px 160px;
+  background-blend-mode: normal, overlay;
+}
+
+#screenshot-container {
+  background-image: url("../images/papel-fibra.png");
+  background-size: 128px 128px;
+}
+
 body::after {
   content: "";
   position: fixed;
@@ -278,7 +307,7 @@ body::after {
   pointer-events: none;
   background-image: url("../images/grao.png");
   background-size: 128px 128px;
-  opacity: .05;
+  opacity: .035;
   mix-blend-mode: overlay;
 }
 
