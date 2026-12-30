@@ -155,7 +155,7 @@
   box-shadow:0 8px 22px -12px rgba(255,74,28,.8);
 }
 .sub-primary:hover:not(:disabled),.sub-apply:hover:not(:disabled){filter:brightness(1.07);box-shadow:0 10px 26px -12px rgba(255,74,28,.95)}
-.sub-primary:disabled,.sub-apply:disabled{background:#161009;border-color:var(--m-line);color:#6b5a52;box-shadow:none;filter:none}
+.sub-primary:disabled,.sub-apply:disabled{background:#141414;border-color:rgba(255,255,255,.22);color:#c3b8ad;box-shadow:none;filter:none;opacity:1}
 .sub-secondary{height:34px;border-radius:999px;border:1px solid var(--m-line);background:#0b0b0b;color:var(--m-ink);padding:0 14px;font-size:12.5px}
 .sub-secondary:hover:not(:disabled){border-color:var(--m-line-strong);background:#111}
 

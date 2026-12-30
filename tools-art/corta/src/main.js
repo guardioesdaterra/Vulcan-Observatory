@@ -145,6 +145,43 @@ async function doAnalyze(transcribe){
 $('analyze').addEventListener('click',()=>doAnalyze(true));$('silences').addEventListener('click',()=>doAnalyze(false));$('cancel').addEventListener('click',()=>caps.op?.abort());
 $('add-suggested').addEventListener('click',()=>{if(caps.busy||!caps.generated.length)return;caps.clips.push(...caps.generated);const id=caps.generated[0]?.id;caps.generated=[];show('add-suggested',false);select(id,true);});
 $('new-clip').addEventListener('click',()=>{const m=caps.media;if(!m||caps.busy)return;const start=clamp(video.currentTime||0,0,m.duration-.5),end=Math.min(start+60,m.duration);const c=make({start,end,title:`Reel ${caps.clips.length+1}`,call:'',enabled:true});caps.clips.push(c);select(c.id,true);});
+// Estúdio de legendas (/ferramentas/legendas/) numa moldura: o botão "Aplicar aos
+// reels" devolve as falas por postMessage e elas entram na lista deste vídeo.
+const legendasOverlay=$('legendas-overlay'),legendasFrame=$('legendas-frame');
+function abrirLegendas(){
+ if(!caps.media){flash('error','Abra um vídeo antes de usar o Estúdio de legendas.');return;}
+ flash('error','');
+ const url=new URL('/ferramentas/legendas/',location.href);
+ url.searchParams.set('embed','1');
+ legendasFrame.src=url.href;
+ legendasOverlay.hidden=false;
+}
+function fecharLegendas(){legendasOverlay.hidden=true;legendasFrame.src='about:blank';}
+$('open-legendas').addEventListener('click',abrirLegendas);
+$('close-legendas').addEventListener('click',fecharLegendas);
+function enviarMidia(){
+ if(!caps.media||legendasFrame.src==='about:blank')return;
+ try{legendasFrame.contentWindow?.postMessage({tipo:'vo-legendas-midia',file:caps.media.file,duration:caps.media.duration},location.origin);}catch(_){}
+}
+function enviarLegendasIniciais(){
+ if(legendasFrame.src==='about:blank')return;
+ try{legendasFrame.contentWindow?.postMessage({tipo:'vo-legendas-iniciais',cues:caps.cues.map(({start,end,text})=>({start,end,text}))},location.origin);}catch(_){}
+}
+window.addEventListener('message',(e)=>{
+ if(e.origin!==location.origin)return;
+ const data=e.data||{};
+ if(data.tipo==='vo-legendas-pronto'){enviarMidia();enviarLegendasIniciais();return;}
+ if(data.tipo!=='vo-legendas'||!Array.isArray(data.cues))return;
+ if(!caps.media){flash('error','Abra um vídeo antes de aplicar as legendas do Estúdio.');return;}
+ const cues=data.cues.map(c=>({start:Number(c.start),end:Number(c.end),text:String(c.text||'')})).filter(c=>Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.end>c.start&&c.text.trim());
+ if(!cues.length){flash('error','O Estúdio não devolveu falas com texto e tempo.');return;}
+ caps.cues=cues;caps.caption=null;
+ // Sem corte marcado não existe onde mostrar as legendas: cria um corte com o vídeo inteiro.
+ if(!caps.clips.length){const c=make({start:0,end:caps.media?.duration??cues.at(-1).end,title:'Vídeo com legendas',call:'',enabled:true});caps.clips.push(c);caps.selected=c.id;}
+ select(caps.selected);updateCaptionList();requestPreview();
+ fecharLegendas();
+ show('operation');operation(1,`${cues.length} ${cues.length===1?'legenda veio':'legendas vieram'} do Estúdio. Confira cada trecho antes de salvar.`);
+});
 $('import-sub').addEventListener('click',()=>$('srt').click());
 $('srt').addEventListener('change',async()=>{
  const file=$('srt').files[0];$('srt').value='';if(!file||!caps.media||caps.busy)return;

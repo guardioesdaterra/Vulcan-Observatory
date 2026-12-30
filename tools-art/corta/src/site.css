@@ -208,3 +208,11 @@ details summary { cursor: pointer; min-height: 44px; padding: .48rem 0; color: v
 .backend { display: flex; align-items: baseline; gap: .5rem; margin: 8px 0 5px; color: var(--ink); font-weight: 720; font-size: .88rem; }
 .backend::before { content: ''; width: .45rem; height: .45rem; flex: none; align-self: center; border-radius: 50%; background: var(--orange); }
 .backend[data-phase='ready']::before { background: var(--green); }
+
+/* Estúdio de legendas em moldura sobre o estúdio de reels */
+.legendas-overlay{position:fixed;inset:0;z-index:90;background:rgba(6,5,4,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:clamp(0px,2vw,24px)}
+.legendas-overlay[hidden]{display:none}
+.legendas-box{position:relative;width:min(1680px,100%);height:min(100dvh,100%);background:#0e0c0b;border:1px solid #2a231c;border-radius:14px;overflow:hidden}
+.legendas-box iframe{display:block;width:100%;height:100%;border:0;background:#0e0c0b}
+.legendas-close{position:absolute;top:10px;right:12px;z-index:2;width:38px;height:38px;border-radius:10px;border:1px solid #3a3029;background:#171310;color:#f4ede3;font-size:22px;line-height:1;cursor:pointer}
+.legendas-close:hover{border-color:#ff4a1c;color:#ff4a1c}
