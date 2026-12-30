@@ -2,7 +2,7 @@
 // Public fields only: name, category, coordinates, Maps link, collection date. Each item keeps source "Google Maps".
 // De-duplicated against OpenStreetMap items already in the city (same name, or similar name and close by).
 // City check: the point must be nearest to the city it is filed under; otherwise it is left out and reported.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
 import { km, nearestCity } from './lib.mjs'
 
 const FILE = 'public/data/gmaps-candidates.json'
@@ -17,6 +17,8 @@ export const isAldeia = (name) => ALDEIA_RE.test(String(name || ''))
 const EDITOR = 'public/data/editor-places.json'
 const editor = () => (existsSync(EDITOR) ? JSON.parse(readFileSync(EDITOR, 'utf8')) : { places: [] })
 export const FALLRE = /cachoeira|cascata|queda|salto |véu da noiva/i
+// Nome de cachoeira pode conter "aldeia" ("Cachoeira da Aldeia", em Caldas): queda d'água não é aldeia.
+const aldeiaName = (n) => isAldeia(n) && !FALLRE.test(String(n || ''))
 const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 const STOP = new Set(['de', 'da', 'do', 'dos', 'das', 'e', 'a', 'o', 'municipal', 'cidade', 'parque', 'complexo', 'trilha'])
 const toks = (s) => new Set(norm(s).split(' ').filter((w) => w.length > 2 && !STOP.has(w)))
@@ -72,7 +74,24 @@ export function mapsForCity(city, osmItems = [], maps = loadMaps()) {
 export function writeChecked(maps = loadMaps(), out = 'public/data/gmaps-checked.json') {
   const j = JSON.parse(readFileSync(FILE, 'utf8'))
   const keep = new Set(maps.items.map((c) => c.place_id))
-  writeFileSync(out, JSON.stringify({ ...j, candidates: (j.candidates ?? []).filter((c) => keep.has(c.place_id)), checked: 'cidade confere com a coordenada' }))
+  // Duas regras saem daqui, e não da tela: aldeia nunca vai como ponto turístico, e aldeia que já
+  // entrou no doc da cidade não volta como candidata. Era por essa segunda porta que a Aldeia Ibiramã
+  // Kiriri aparecia duas vezes em /municipio/caldas - uma como "Ponto turístico", outra como "Aldeia indígena".
+  const inCities = new Set()
+  const dir = 'public/data/municipios'
+  if (existsSync(dir)) {
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith('.json')) continue
+      try {
+        const doc = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))
+        for (const b of Object.values(doc.blocks ?? {})) for (const it of b?.items ?? []) if (it?.place_id) inCities.add(it.place_id)
+      } catch { /* doc quebrado não derruba a coleta */ }
+    }
+  }
+  const candidates = (j.candidates ?? [])
+    .filter((c) => keep.has(c.place_id) && !(aldeiaName(c.name) && inCities.has(c.place_id)))
+    .map((c) => (aldeiaName(c.name) ? { ...c, category_label: ALDEIA_LABEL, kind: 'aldeia' } : c))
+  writeFileSync(out, JSON.stringify({ ...j, candidates, checked: 'cidade confere com a coordenada' }))
 }
 
 /** Editor-verified places: rename by OSM url, keep aliases and the verification note. Walks every block of a city doc. */
