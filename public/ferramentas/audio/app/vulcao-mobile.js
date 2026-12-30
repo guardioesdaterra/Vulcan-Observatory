@@ -1023,6 +1023,9 @@
 
   var CSS_ESTUDIO = ''
     + '#vm-editor{padding:0;background:#000;display:flex;flex-direction:column;flex:1 1 auto;min-height:0}'
+    // O id vencia a classe: #vm-editor{display:flex} sobrepunha .vm-tela{display:none}, então a tela
+    // de começar aparecia empilhada em cima do editor vazio. Só a tela ativa aparece.
+    + '#vm-editor:not(.ativa){display:none!important}'
     + '#vm-editor .ed-topo{display:flex;align-items:center;padding:10px 14px 6px;background:#000}'
     + '#vm-editor .ed-topo button{background:none;border:0;color:#eaf1fa;font-size:19px;padding:4px 6px}'
     + '#vm-editor .ed-marca{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;margin-right:26px}'
