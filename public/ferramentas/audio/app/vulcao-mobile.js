@@ -1355,6 +1355,16 @@
       x2.strokeStyle = 'rgba(255,255,255,.06)';
       x2.lineWidth = Math.max(1, dpr / 2);
       x2.beginPath(); x2.moveTo(0, meio); x2.lineTo(w, meio); x2.stroke();
+      // grade vertical alinhada a regua
+      var gdur = j.fim - j.ini || 1;
+      var gp = gdur >= 20 ? [5, 10, 15, 30, 60, 120, 300] : [0.5, 1, 2, 5];
+      var gps = gp[0];
+      for (var gk = 0; gk < gp.length; gk++) { gps = gp[gk]; if (gdur / gps <= 9) break; }
+      x2.fillStyle = 'rgba(255,255,255,.06)';
+      for (var gt = Math.floor(j.ini / gps) * gps; gt <= j.fim + 1e-6; gt += gps) {
+        var gx = ((gt - j.ini) / gdur) * w;
+        if (gx >= 0 && gx <= w) x2.fillRect(Math.round(gx), 0, Math.max(1, Math.round(dpr / 2)), hh);
+      }
       if (!f.canais) {
         x2.fillStyle = '#3a3a3a';
         x2.font = (10 * dpr) + 'px system-ui,sans-serif';
@@ -1372,7 +1382,7 @@
       if (temSel) {
         xa = ((sel.a - j.ini) / (j.fim - j.ini || 1)) * w;
         xb = ((sel.b - j.ini) / (j.fim - j.ini || 1)) * w;
-        x2.fillStyle = 'rgba(255,255,255,.10)';
+        x2.fillStyle = 'rgba(255,255,255,.15)';
         x2.fillRect(xa, 0, Math.max(1, xb - xa), hh);
       }
 
@@ -1412,11 +1422,11 @@
       // alças em pílula nos quatro cantos da seleção
       if (temSel) {
         var corSel = '#ff8a33';
-        var lw = 18 * dpr, lh = 5 * dpr;
+        var lw = 26 * dpr, lh = 7 * dpr;
         pilula(x2, xa, 3 * dpr, lw, lh, corSel);
         pilula(x2, xb, 3 * dpr, lw, lh, corSel);
-        pilula(x2, xa, hh - 8 * dpr, lw, lh, corSel);
-        pilula(x2, xb, hh - 8 * dpr, lw, lh, corSel);
+        pilula(x2, xa, hh - 10 * dpr, lw, lh, corSel);
+        pilula(x2, xb, hh - 10 * dpr, lw, lh, corSel);
         x2.strokeStyle = corSel;
         x2.lineWidth = Math.max(1, dpr);
         x2.beginPath(); x2.moveTo(xa, 0); x2.lineTo(xa, hh); x2.stroke();
@@ -1443,7 +1453,7 @@
     var dur = j.fim - j.ini || 1;
     var passos = dur >= 20 ? [5, 10, 15, 30, 60, 120, 300] : [0.5, 1, 2, 5];
     var passo = passos[0];
-    for (var i = 0; i < passos.length; i++) { passo = passos[i]; if (dur / passo <= 7) break; }
+    for (var i = 0; i < passos.length; i++) { passo = passos[i]; if (dur / passo <= 9) break; }
     x2.fillStyle = '#b9b9b9';
     x2.font = (10 * dpr) + 'px system-ui,sans-serif';
     x2.textAlign = 'center';
@@ -2477,9 +2487,9 @@
       + '.fx-linha b{font-size:14.7px!important}'
       + '.fx-linha span{width:82px!important}'
       + '.fx-linha b{width:64px!important}'
-      + '#vm-t-mixer .mx-faixa .ticks{position:absolute;top:4px;bottom:4px;left:-6.7px;right:-6.7px;pointer-events:none}'
-      + '#vm-t-mixer .mx-faixa .ticks i{position:absolute;left:0;right:0;height:1.3px;background:linear-gradient(to right,rgba(255,255,255,.15) 0 6.7px,transparent 6.7px calc(100% - 6.7px),rgba(255,255,255,.15) calc(100% - 6.7px) 100%)}'
-      + '#vm-t-mixer .mx-faixa .ticks i.mj{height:2.7px;background:linear-gradient(to right,rgba(255,255,255,.42) 0 9.3px,transparent 9.3px calc(100% - 9.3px),rgba(255,255,255,.42) calc(100% - 9.3px) 100%)}'
+      + '#vm-t-mixer .mx-faixa .ticks{position:absolute;top:4px;bottom:4px;left:1px;width:18px;right:auto;pointer-events:none}'
+      + '#vm-t-mixer .mx-faixa .ticks i{position:absolute;left:0;width:11.3px;height:1.3px;background:rgba(255,255,255,.15)}'
+      + '#vm-t-mixer .mx-faixa .ticks i.mj{width:18px;height:3.3px;background:rgba(255,255,255,.45)}'
       + '#vm-t-mixer .mx-faixa .trilho::before,#vm-t-mixer .mx-faixa .trilho::after{display:none!important}'
       + '#vm-t-mixer .mx-faixa{padding:0 0 13.3px!important;overflow:hidden!important}'
       + '#vm-t-mixer .mx-faixa .corpo{flex:0 0 220px!important;height:220px!important;min-height:0!important}'
@@ -3864,7 +3874,7 @@
       + 'background:repeating-linear-gradient(to bottom,rgba(255,255,255,.17) 0 1.3px,transparent 1.3px 21.3px)}'
       + '.mx-faixa .trilho::before{left:2.7px}'
       + '.mx-faixa .trilho::after{right:2.7px}'
-      + '.mx-faixa .metros{width:26.7px!important;gap:2.7px!important}'
+      + '.mx-faixa .metros{width:26.7px!important;gap:4px!important}'
       + '.mx-faixa .metros i{border-radius:1.3px!important;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.65) 0 2.7px,transparent 2.7px 7.3px),linear-gradient(0deg,#3ddc84 0%,#3ddc84 62%,#ffc247 80%,#ff6a00 100%)!important}'
       + '.mx-faixa .val{height:36px!important;border-radius:9.3px!important;font-size:15px!important;font-weight:600!important}'
 
@@ -3938,7 +3948,8 @@
     get canais() { return canais; },
     get duracao() { return duracao(); },
     get selecao() { return sel; },
-    selecionar: function (a, b) { sel = { a: a, b: b }; desenhar(); atualizarInfo(); },
+    selecionar: function (a, b) { if (faixas.length) selecionada = 0; sel = { a: a, b: b }; desenhar(); atualizarInfo(); atualizarEstudio(); },
+    posicao: function (t) { posPlay = t; desenhar(); atualizarInfo(); atualizarEstudio(); },
     editar: editar,
     medir: medir,
     exportar: exportar,
