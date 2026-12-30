@@ -13,7 +13,7 @@
     <i v-if="wolfOn" class="orn-peg lobo" :style="loboS" aria-hidden="true" />
     <i v-if="sp.serra" class="orn-peg serra" :style="serraS" aria-hidden="true" />
   </div>
-  <button v-if="show && !isVideos && !route.meta.quietLibraryOrnaments" type="button" class="casc-mini" :class="{ on: off }" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true">{{ t('Cachoeiras') }}</button>
+  <button v-if="show && !isVideos && !route.meta.quietLibraryOrnaments" type="button" class="casc-mini" :class="{ on: off }" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true"><i class="casc-mini-ico" aria-hidden="true" /><span class="casc-mini-txt">{{ t('Cachoeiras') }}</span></button>
   <span v-if="hint && show && !route.meta.quietLibraryOrnaments" class="casc-hint" :class="hint" aria-hidden="true">{{ t('Ver as cachoeiras da região') }}</span>
 </template>
 
@@ -106,6 +106,13 @@ const serraS = u('serra')
 .casc-mini:focus-visible { outline:2px solid var(--acc, #ff4b1f); outline-offset:2px }
 html.dark .casc-mini { background:rgba(0,0,0,.58); color:#f5efe8; border-color:rgba(255,255,255,.16) }
 @media (min-width:768px) { .casc-mini { display:none } }
+.casc-mini-ico { display:none }
+/* No celular o atalho das cachoeiras vira botao redondo so com icone: deixa de cobrir texto */
+@media (max-width:767px) {
+  .casc-mini { width:46px; height:46px; padding:0; border-radius:50%; justify-content:center; left:12px }
+  .casc-mini-txt { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+  .casc-mini-ico { display:block; width:22px; height:22px; background:currentColor; -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2.2c3.7 4.5 6.7 8.2 6.7 11.6a6.7 6.7 0 0 1-13.4 0C5.3 10.4 8.3 6.7 12 2.2Z'/></svg>") center/contain no-repeat; mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2.2c3.7 4.5 6.7 8.2 6.7 11.6a6.7 6.7 0 0 1-13.4 0C5.3 10.4 8.3 6.7 12 2.2Z'/></svg>") center/contain no-repeat }
+}
 .casc-hint { position:fixed; z-index:80; bottom:14px; white-space:nowrap; pointer-events:none; padding:9px 15px; border-radius:99px; background:rgba(255,255,255,.62); color:#171210; border:1px solid rgba(255,255,255,.7); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 8px 26px rgba(0,0,0,.28); font:500 .68rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; animation:cascHint .3s var(--ease, ease) }
 .casc-hint.a { left:calc(var(--casc,110px) + 30px) }
 .casc-hint.b { right:calc(var(--casc,110px) + 30px) }
