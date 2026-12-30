@@ -222,7 +222,7 @@
   },
   {
    "file": "pocos-caldense.jpg",
-   "alpha": "pocos-caldense-a.png?v=16",
+   "alpha": "pocos-caldense-a.png?v=21",
    "bbox": [
     -21.969535,
     -46.611329,
@@ -230,8 +230,8 @@
     -46.570651
    ],
    "pixel_m": 1.75,
-   "date": "13/08/2026",
-   "v": 16
+   "date": "2025-08-01",
+   "v": 21
   },
   {
    "file": "pocos-pedra.jpg",
