@@ -10,6 +10,8 @@
 
   var buffer = null, nome = 'audio';
   var resultado = null, urlResultado = null;
+  var resultadoParams = null;      // assinatura dos parâmetros do resultado atual
+  var processando = false, filaProcesso = [];
   var ctxOuvir = null, fonte = null;
 
   var plugin = { ativo: false, nome: '', params: [], valores: {}, codigo: '' };
@@ -307,6 +309,61 @@
     }).catch(function () { cb(null); });
   }
 
+  /* Assinatura dos controles: se mudou desde o último resultado, o resultado
+   * está velho e é refeito na hora em que alguém pede (baixar, mandar, abrir). */
+  function assinaturaParams() {
+    var p = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#vo-oficina input[data-fx]'), function (i) {
+      p.push(i.dataset.fx + '=' + (i.checked ? 1 : 0));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#vo-oficina input[data-p]'), function (i) {
+      p.push(i.dataset.p + '=' + i.value);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#vo-oficina input[data-pl]'), function (i) {
+      p.push('pl.' + i.dataset.pl + '=' + i.value);
+    });
+    if (eqComp) { try { p.push('eq:' + JSON.stringify(eqComp.bandasAtivas())); } catch (e) {} }
+    if (wamPlugin) p.push('wam:' + wamPlugin);
+    p.push('arq:' + (buffer ? buffer.length + '@' + buffer.sampleRate : ''));
+    return p.join('|');
+  }
+
+  var BOTOES_SAIDA = ['vo-of-baixar', 'vo-of-editor', 'vo-of-deck-a', 'vo-of-deck-b'];
+
+  function marcarProcessando(on) {
+    BOTOES_SAIDA.forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) return;
+      if (on) { b.dataset.era = b.disabled ? '1' : '0'; b.disabled = true; }
+      else if (buffer) b.disabled = false;
+    });
+    if (on) aviso('processando…');
+  }
+
+  function habilitarSaidas() {
+    if (!buffer) return;
+    BOTOES_SAIDA.forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.disabled = false;
+    });
+  }
+
+  /* Entrega o resultado atual; se os controles mudaram, processa antes.
+   * Uma renderização por vez, com fila para quem pedir no meio. */
+  function garantirResultado(cb) {
+    if (!buffer) { cb(null); return; }
+    if (resultado && resultadoParams === assinaturaParams()) { cb(resultado); return; }
+    filaProcesso.push(cb);
+    if (processando) return;
+    processando = true; marcarProcessando(true);
+    processar(function (r) {
+      processando = false; marcarProcessando(false);
+      if (r) { prepararSaida(r); resultadoParams = assinaturaParams(); }
+      var f = filaProcesso; filaProcesso = [];
+      f.forEach(function (fn) { try { fn(r); } catch (e) {} });
+    });
+  }
+
   // ---- WAV 16 bits ------------------------------------------------------
   function wav(canais, taxa) {
     var n = canais[0].length, nc = canais.length;
@@ -411,6 +468,7 @@
       if (bJan) bJan.addEventListener('click', abrirJanelaEq);
     }
     document.getElementById('vo-of-fechar').addEventListener('click', function () { el.hidden = true; });
+    habilitarSaidas();   // arquivo já aberto antes de o painel montar
     var arq = document.getElementById('vo-pl-arquivo');
     if (arq) arq.addEventListener('change', function () {
       var f = this.files && this.files[0];
@@ -488,10 +546,18 @@
     preencherCatalogo();
     }
     document.getElementById('vo-of-ouvir').addEventListener('click', ouvir);
-    document.getElementById('vo-of-baixar').addEventListener('click', baixar);
-    document.getElementById('vo-of-editor').addEventListener('click', abrirNoEditor);
-    document.getElementById('vo-of-deck-a').addEventListener('click', function () { enviarParaDeck(0); });
-    document.getElementById('vo-of-deck-b').addEventListener('click', function () { enviarParaDeck(1); });
+    document.getElementById('vo-of-baixar').addEventListener('click', function () {
+      garantirResultado(function (r) { if (r) baixar(); });
+    });
+    document.getElementById('vo-of-editor').addEventListener('click', function () {
+      garantirResultado(function (r) { if (r) abrirNoEditor(); });
+    });
+    document.getElementById('vo-of-deck-a').addEventListener('click', function () {
+      garantirResultado(function (r) { if (r) enviarParaDeck(0); });
+    });
+    document.getElementById('vo-of-deck-b').addEventListener('click', function () {
+      garantirResultado(function (r) { if (r) enviarParaDeck(1); });
+    });
   }
 
   // resposta em frequência da EQ, medida pelo próprio navegador
@@ -534,6 +600,7 @@
       fonte.connect(ctxOuvir.destination);
       fonte.start(0);
       prepararSaida(r);
+      resultadoParams = assinaturaParams();
     });
   }
 
@@ -595,6 +662,26 @@
     db.onerror = function () { aviso('Não deu para abrir o armazenamento do deck.'); };
     db.onsuccess = function () {
       var d = db.result;
+      /* O banco pode já existir na versão 1 SEM a store (criado por outra
+       * página antes de a nossa abrir). Nesse caso não há onupgradeneeded:
+       * reabre numa versão acima e cria a store. */
+      if (!d.objectStoreNames.contains('takes')) {
+        var v = d.version + 1;
+        d.close();
+        var db2 = indexedDB.open('dj-vulcao-deck', v);
+        db2.onupgradeneeded = function () {
+          var d2 = db2.result;
+          if (!d2.objectStoreNames.contains('takes')) d2.createObjectStore('takes', { keyPath: 'id' });
+        };
+        db2.onerror = function () { aviso('Não deu para preparar o armazenamento do deck.'); };
+        db2.onsuccess = function () { gravarNoDeck(db2.result, deck, nomeDeck, blob); };
+        return;
+      }
+      gravarNoDeck(d, deck, nomeDeck, blob);
+    };
+  }
+
+  function gravarNoDeck(d, deck, nomeDeck, blob) {
       var tx = d.transaction('takes', 'readwrite');
       var st = tx.objectStore('takes');
       st.clear();
@@ -627,7 +714,6 @@
         }, 1800);
       };
       tx.onerror = function () { aviso('Falhou ao gravar no deck.'); };
-    };
   }
 
   window.VULCAO_ENVIAR_DECK = enviarParaDeck;
@@ -683,8 +769,8 @@
     temResultado: function () { return !!resultado; },
     /* manda o resultado processado (o que já foi ouvido) para o deck */
     enviarResultado: function (deck) {
-      if (!resultado) return false;
-      enviarParaDeck(deck);
+      if (!buffer) return false;
+      garantirResultado(function (r) { if (r) enviarParaDeck(deck); });
       return true;
     },
     /* manda o arquivo aberto, sem efeito, direto para o deck do DJ */
@@ -695,7 +781,8 @@
       return true;
     },
     definirBuffer: function (b, n) {
-    buffer = b; nome = n || 'audio'; mostrarArquivo();
+    buffer = b; nome = n || 'audio'; resultado = null; resultadoParams = null;
+    mostrarArquivo(); habilitarSaidas();
     if (eqComp && b) {
       var cs2 = [];
       for (var c4 = 0; c4 < b.numberOfChannels; c4++) cs2.push(b.getChannelData(c4));
