@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkminiPaint)?self.webpackChunkminiPaint:self.webpackChunkminiPaint=[]).push([[2105],{82105(i,e,a){a.d(e,{createPieServices:()=>n.f});var n=a(88938);a(80369)}}]);
