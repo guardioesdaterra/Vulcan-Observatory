@@ -8,11 +8,11 @@
  "radius_km": 8.0,
  "core_km": 2.5,
  "resolution_m": 2,
- "tiles": 416,
+ "tiles": 390,
  "minzoom": 12,
  "maxzoom": 16,
  "ext": "webp",
- "tone_gain": 0.864,
+ "tone_gain": 0.969,
  "tone_residue": 0.0,
  "bbox": [
   -46.87328538411573,

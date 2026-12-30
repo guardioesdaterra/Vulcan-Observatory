@@ -253,8 +253,8 @@ function style() {
       { id: 'territory-active', type: 'line' as const, source: 'territory', filter: ['==', ['get', 'slug'], ''] as any, paint: { 'line-color': '#ffd9a0', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1.6, 16, 2.6] as any, 'line-opacity': 0.92 } },
       // Mineracao (ANM/SIGMINE): poligono de cada processo minerario ativo dentro do
       // municipio. Lavra em tom cheio, pesquisa e disponibilidade quase transparentes.
-      { id: 'mining-fill', type: 'fill' as const, source: 'mining', minzoom: 12.6, layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e0a23c', 'fill-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.16, 0.05] as any } },
-      { id: 'mining-line', type: 'line' as const, source: 'mining', minzoom: 12.6, layout: { visibility: 'none' as const }, paint: { 'line-color': ['case', ['in', 'LAVRA', ['get', 'fase']], '#f5b954', '#c8a06a'] as any, 'line-width': ['case', ['in', 'LAVRA', ['get', 'fase']], 1.4, 0.8] as any, 'line-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.85, 0.4] as any } },
+      { id: 'mining-fill', type: 'fill' as const, source: 'mining', minzoom: 11.9, layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e0a23c', 'fill-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.16, 0.05] as any } },
+      { id: 'mining-line', type: 'line' as const, source: 'mining', minzoom: 11.9, layout: { visibility: 'none' as const }, paint: { 'line-color': ['case', ['in', 'LAVRA', ['get', 'fase']], '#f5b954', '#c8a06a'] as any, 'line-width': ['case', ['in', 'LAVRA', ['get', 'fase']], 1.4, 0.8] as any, 'line-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.85, 0.4] as any } },
       { id: 'poi', type: 'circle' as const, source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 4, 'circle-stroke-width': 1.4, 'circle-stroke-color': '#0a0a0a' } },
       // Dois niveis de rotulo: os pontos que definem a cidade aparecem no zoom de entrada,
       // os secundarios so quando a camera desce. Sem isso, no enquadramento de entrada os
@@ -322,6 +322,7 @@ function goCaldera() {
   for (const id of ['mining-fill', 'mining-line']) map?.setLayoutProperty(id, 'visibility', 'none')
   for (const id of ['outside', 'outside-fade']) map?.setLayoutProperty(id, 'visibility', 'visible')
   if (citySatId && map?.getLayer(citySatId)) { map.removeLayer(citySatId); citySatId = '' }
+  if (cityHiId && map?.getLayer(cityHiId)) { map.removeLayer(cityHiId); cityHiId = '' }
   map?.setPaintProperty('water', 'fill-opacity', 0.62)
   map?.setMaxZoom(OVERVIEW_MAXZOOM)
   fly(CALDERA_CAM)
@@ -542,28 +543,43 @@ function cityView(zoom: number, pitch = 62) {
 // scripts/vulcan/bake-city-cbers.py. Entra so quando existe: o meta.json e a prova
 // de que os tiles daquela cidade foram gerados.
 let citySatId = ''
+// Camada de 2 m do miolo (z16), separada da de 4 m. Motivo (30/12): os tiles de z16 so
+// existem dentro do nucleo de 2,5 km; com uma camada unica, tudo o que ficava fora dele no
+// zoom 15,6 caia no mosaico base de 10 m — borrao com telhado flutuando e uma aresta
+// diagonal no limite do nucleo. Agora a camada de 4 m cobre o quadro inteiro e o z16 entra
+// por cima, dissolvendo em alfa na borda.
+let cityHiId = ''
 async function loadCitySat(c: City) {
   if (!map) return
-  if (citySatId) {
-    if (map.getLayer(citySatId)) map.removeLayer(citySatId)
-    if (map.getSource(citySatId)) map.removeSource(citySatId)
-    citySatId = ''
+  for (const id of [citySatId, cityHiId]) {
+    if (!id) continue
+    if (map.getLayer(id)) map.removeLayer(id)
+    if (map.getSource(id)) map.removeSource(id)
   }
+  citySatId = ''
+  cityHiId = ''
   const meta = await fetch(`${base}data/vulcan/s2c/${c.slug}/meta.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
   if (!meta || !map) return
   citySatId = 's2c-' + c.slug
   if (!map.getSource(citySatId)) {
-    map.addSource(citySatId, { type: 'raster', tiles: [`${base}data/vulcan/s2c/${c.slug}/{z}/{x}/{y}.${meta.ext ?? 'jpg'}`], tileSize: 256, minzoom: meta.minzoom ?? 14, maxzoom: meta.maxzoom ?? 16 })
+    map.addSource(citySatId, { type: 'raster', tiles: [`${base}data/vulcan/s2c/${c.slug}/{z}/{x}/{y}.${meta.ext ?? 'jpg'}`], tileSize: 256, minzoom: meta.minzoom ?? 14, maxzoom: Math.min(meta.maxzoom ?? 15, 15) })
   }
   map.addLayer({ id: citySatId, type: 'raster', source: citySatId, paint: { 'raster-opacity': 0 } }, 'buildings-flat')
+  // Miolo nitido: mesmos tiles, so o z16, por cima da camada de 4 m e so a partir do zoom em
+  // que ele agrega (15,4). O alfa do fade vem cozido no proprio tile.
+  cityHiId = 's2c-hi-' + c.slug
+  if (!map.getSource(cityHiId)) {
+    map.addSource(cityHiId, { type: 'raster', tiles: [`${base}data/vulcan/s2c/${c.slug}/{z}/{x}/{y}.${meta.ext ?? 'jpg'}`], tileSize: 256, minzoom: 16, maxzoom: 16 })
+  }
+  map.addLayer({ id: cityHiId, type: 'raster', source: cityHiId, minzoom: 15.4, paint: { 'raster-opacity': 0 } }, 'buildings-flat')
   // A imagem de 2 m entra em fade durante o voo (Tupa, 20:43 'improve merge morph'): antes ela
   // aparecia de corte, com o miolo nitido batendo na base de uma vez.
-  const fadeId = citySatId
+  const fadeIds = [citySatId, cityHiId]
   const tf = performance.now()
   const fadeIn = () => {
-    if (!map || !map.getLayer(fadeId)) return
+    if (!map || !map.getLayer(fadeIds[0])) return
     const k = Math.min(1, (performance.now() - tf) / 1800)
-    map.setPaintProperty(fadeId, 'raster-opacity', k < 1 ? k * k * (3 - 2 * k) : 1)
+    for (const id of fadeIds) if (map.getLayer(id)) map.setPaintProperty(id, 'raster-opacity', k < 1 ? k * k * (3 - 2 * k) : 1)
     if (k < 1) requestAnimationFrame(fadeIn)
   }
   requestAnimationFrame(fadeIn)
