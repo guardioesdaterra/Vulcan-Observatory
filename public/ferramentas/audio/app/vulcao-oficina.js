@@ -12,6 +12,90 @@
   var resultado = null, urlResultado = null;
   var ctxOuvir = null, fonte = null;
 
+  var plugin = { ativo: false, nome: '', params: [], valores: {}, codigo: '' };
+  var sandbox = null, pronto = null, pendentes = {};
+  var nonce = (function () {
+    var b = new Uint8Array(16);
+    (self.crypto || self.msCrypto).getRandomValues(b);
+    return Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+  })();
+
+  function garantirSandbox() {
+    if (sandbox) return Promise.resolve();
+    if (pronto) return pronto;
+    pronto = new Promise(function (res, rej) {
+      var f = document.createElement('iframe');
+      f.id = 'vo-sandbox';
+      f.setAttribute('sandbox', 'allow-scripts');
+      f.style.cssText = 'position:fixed;width:1px;height:1px;left:-9999px;top:-9999px;border:0';
+      f.src = 'plugins/sandbox.html#' + nonce;
+      window.addEventListener('message', function (ev) {
+        var m = ev.data || {};
+        if (m.nonce !== nonce) return;
+        if (m.tipo === 'pronto') {
+          if (!sandbox) { sandbox = f; res(); }
+          return;
+        }
+        if (m.id != null && pendentes[m.id]) {
+          var p = pendentes[m.id]; delete pendentes[m.id];
+          if (m.tipo === 'ok') p.res(m.canais); else p.rej(new Error(m.mensagem || 'erro no plugin'));
+        }
+      });
+      document.body.appendChild(f);
+      setTimeout(function () { if (!sandbox) rej(new Error('sandbox não respondeu')); }, 8000);
+    });
+    return pronto;
+  }
+
+  function carregarNoSandbox(codigo) {
+    return garantirSandbox().then(function () {
+      return new Promise(function (res, rej) {
+        var alvo = sandbox.contentWindow;
+        var h = function (ev) {
+          var m = ev.data || {};
+          if (m.nonce !== nonce) return;
+          if (m.tipo === 'ok' && m.nome) { window.removeEventListener('message', h); res(m); }
+          if (m.tipo === 'erro') { window.removeEventListener('message', h); rej(new Error(m.mensagem)); }
+        };
+        window.addEventListener('message', h);
+        alvo.postMessage({ tipo: 'carregar', codigo: codigo, nonce: nonce }, '*');
+        setTimeout(function () { rej(new Error('plugin não carregou a tempo')); }, 8000);
+      });
+    });
+  }
+
+  function processarNoSandbox(canais, taxa) {
+    if (!plugin.ativo || !plugin.codigo) return Promise.resolve(canais);
+    return garantirSandbox().then(function () {
+      var bloco = 8192, total = canais[0].length;
+      var saida = canais.map(function (c) { return new Float32Array(c.length); });
+      var cadeia = Promise.resolve();
+      for (var inicio = 0; inicio < total; inicio += bloco) {
+        (function (ini) {
+          cadeia = cadeia.then(function () {
+            var fim = Math.min(ini + bloco, total);
+            var partes = canais.map(function (c) { return c.slice(ini, fim); });
+            var id = 'b' + ini + '-' + Math.random().toString(36).slice(2, 7);
+            return new Promise(function (res, rej) {
+              pendentes[id] = { res: res, rej: rej };
+              sandbox.contentWindow.postMessage({
+                tipo: 'processar', id: id, taxa: taxa, inicio: ini, nonce: nonce,
+                params: plugin.valores, canais: partes
+              }, '*', partes.map(function (a) { return a.buffer; }));
+              setTimeout(function () { if (pendentes[id]) { delete pendentes[id]; rej(new Error('plugin demorou')); } }, 15000);
+            }).then(function (res2) {
+              for (var c = 0; c < saida.length; c++) {
+                var src = res2[c] || res2[0];
+                if (src) saida[c].set(new Float32Array(src), ini);
+              }
+            });
+          });
+        })(inicio);
+      }
+      return cadeia.then(function () { return saida; });
+    });
+  }
+
   var EFEITOS = [
     { id: 'ganho', nome: 'Ganho', params: [{ k: 'db', rot: 'dB', min: -24, max: 24, step: 0.5, val: 0 }] },
     { id: 'eq', nome: 'EQ 3 bandas', eq: true, params: [
@@ -29,6 +113,13 @@
       { k: 'ms', rot: 'ms', min: 50, max: 800, step: 10, val: 250 },
       { k: 'fb', rot: 'Retorno %', min: 0, max: 80, step: 5, val: 30 },
       { k: 'wet', rot: 'Mistura %', min: 0, max: 100, step: 5, val: 25 }] },
+    { id: 'norm', nome: 'Normalizar para alvo', params: [
+      { k: 'lufs', rot: 'Alvo LUFS', min: -24, max: -9, step: 1, val: -14 }] },
+    { id: 'zumbido', nome: 'Tirar zumbido', params: [
+      { k: 'hz', rot: 'Rede Hz', min: 50, max: 60, step: 10, val: 60 }] },
+    { id: 'fade', nome: 'Fade', params: [
+      { k: 'entra', rot: 'Entrada s', min: 0, max: 10, step: 0.1, val: 0.5 },
+      { k: 'sai', rot: 'Saída s', min: 0, max: 10, step: 0.1, val: 0.5 }] },
     { id: 'mono', nome: 'Mono', params: [] },
     { id: 'inv', nome: 'Inverter polaridade', params: [] }
   ];
@@ -48,6 +139,37 @@
     var atual = entrada;
     function ligar(no) { atual.connect(no); atual = no; }
 
+    if (marcado('norm') && buffer) {
+      var alvoLufs = valor('norm', 'lufs');
+      var canais0 = [];
+      for (var ci = 0; ci < buffer.numberOfChannels; ci++) canais0.push(buffer.getChannelData(ci));
+      var medida = (window.VULCAO_ANALISAR ? window.VULCAO_ANALISAR(canais0, buffer.sampleRate) : null);
+      if (medida && isFinite(medida.lufs)) {
+        var gn = ctx.createGain();
+        gn.gain.value = Math.pow(10, (alvoLufs - medida.lufs) / 20);
+        ligar(gn);
+      }
+    }
+    if (marcado('zumbido')) {
+      var rede = valor('zumbido', 'hz');
+      [1, 2, 3, 4].forEach(function (h) {
+        var f = ctx.createBiquadFilter();
+        f.type = 'notch'; f.frequency.value = rede * h; f.Q.value = 18;
+        ligar(f);
+      });
+    }
+    if (marcado('fade')) {
+      var gf = ctx.createGain();
+      var dur = ctx.duration || (buffer ? buffer.duration : 0);
+      var ent = Math.min(valor('fade', 'entra'), dur / 2);
+      var sai = Math.min(valor('fade', 'sai'), dur / 2);
+      var p = gf.gain;
+      p.setValueAtTime(ent > 0 ? 0.0001 : 1, 0);
+      if (ent > 0) p.exponentialRampToValueAtTime(1, ent);
+      p.setValueAtTime(1, Math.max(ent, dur - sai));
+      if (sai > 0) p.exponentialRampToValueAtTime(0.0001, dur);
+      ligar(gf);
+    }
     if (marcado('eq')) {
       var bandas = [
         { t: 'lowshelf', f: 140, q: 0.7, g: valor('eq', 'low') },
@@ -150,7 +272,12 @@
           for (var j = 0; j < ch.length; j++) ch[j] = -ch[j];
         }
       }
-      cb({ canais: canais, taxa: saida.sampleRate });
+      processarNoSandbox(canais, saida.sampleRate).then(function (final) {
+        cb({ canais: final, taxa: saida.sampleRate });
+      }).catch(function (e) {
+        aviso('Plugin: ' + (e && e.message || 'falhou') + ' — resultado sem o plugin.');
+        cb({ canais: canais, taxa: saida.sampleRate });
+      });
     }).catch(function () { cb(null); });
   }
 
@@ -201,8 +328,17 @@
       '<button type="button" id="vo-of-ouvir">Ouvir resultado</button>' +
       '<button type="button" id="vo-of-baixar" disabled>Baixar WAV</button>' +
       '<button type="button" id="vo-of-editor" disabled>Abrir no editor</button>' +
+      '<button type="button" id="vo-of-deck-a" disabled>Enviar p/ deck A</button>' +
+      '<button type="button" id="vo-of-deck-b" disabled>Enviar p/ deck B</button>' +
       '</div>' +
-      '<p class="nota">Os efeitos são nós nativos do navegador. Nada é enviado para fora do aparelho.</p>' +
+      '<div class="plugins">' +
+      '<div class="cab2"><b>Plugin (.js)</b><span id="vo-pl-estado">nenhum</span></div>' +
+      '<label class="arq2"><input type="file" id="vo-pl-arquivo" accept=".js,text/javascript">Carregar plugin</label>' +
+      '<div id="vo-pl-params"></div>' +
+      '<p class="nota">O plugin roda isolado (iframe sem acesso ao site), só troca amostras. ' +
+      'Só carregue plugin de fonte confiável e com licença declarada.</p>' +
+      '</div>' +
+      '<p class="nota">Os efeitos acima são nós nativos do navegador. Nada é enviado para fora do aparelho.</p>' +
       '</div>';
     document.body.appendChild(el);
     if (buffer) mostrarArquivo();
@@ -222,9 +358,44 @@
     var cv0 = el.querySelector('canvas[data-curva]');
     if (cv0) desenharCurva(cv0);
     document.getElementById('vo-of-fechar').addEventListener('click', function () { el.hidden = true; });
+    var arq = document.getElementById('vo-pl-arquivo');
+    if (arq) arq.addEventListener('change', function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var leitor = new FileReader();
+      leitor.onload = function () {
+        var codigo = String(leitor.result || '');
+        carregarNoSandbox(codigo).then(function (info) {
+          plugin.codigo = codigo;
+          plugin.nome = info.nome;
+          plugin.params = info.params || [];
+          plugin.ativo = true;
+          plugin.valores = {};
+          plugin.params.forEach(function (p) { plugin.valores[p.k] = p.val; });
+          document.getElementById('vo-pl-estado').textContent = info.nome + ' (isolado)';
+          var alvo = document.getElementById('vo-pl-params');
+          alvo.innerHTML = plugin.params.map(function (p) {
+            return '<label class="p"><span>' + p.rot + '</span>' +
+              '<input type="range" data-pl="' + p.k + '" min="' + p.min + '" max="' + p.max +
+              '" step="' + p.step + '" value="' + p.val + '"><b>' + p.val + '</b></label>';
+          }).join('');
+          alvo.querySelectorAll('input[type=range]').forEach(function (r) {
+            r.addEventListener('input', function () {
+              plugin.valores[r.dataset.pl] = parseFloat(r.value);
+              r.parentNode.querySelector('b').textContent = r.value;
+            });
+          });
+        }).catch(function (e) {
+          document.getElementById('vo-pl-estado').textContent = 'recusado: ' + (e && e.message || 'erro');
+        });
+      };
+      leitor.readAsText(f);
+    });
     document.getElementById('vo-of-ouvir').addEventListener('click', ouvir);
     document.getElementById('vo-of-baixar').addEventListener('click', baixar);
     document.getElementById('vo-of-editor').addEventListener('click', abrirNoEditor);
+    document.getElementById('vo-of-deck-a').addEventListener('click', function () { enviarParaDeck(0); });
+    document.getElementById('vo-of-deck-b').addEventListener('click', function () { enviarParaDeck(1); });
   }
 
   // resposta em frequência da EQ, medida pelo próprio navegador
@@ -271,6 +442,11 @@
     c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
   }
 
+  function aviso(txt) {
+    var el = document.getElementById('vo-of-arq');
+    if (el) el.textContent = txt;
+  }
+
   function ouvir() {
     processar(function (r) {
       if (!r) return;
@@ -292,9 +468,23 @@
     var blob = wav(r.canais, r.taxa);
     if (urlResultado) URL.revokeObjectURL(urlResultado);
     urlResultado = URL.createObjectURL(blob);
-    mostrarArquivo(' · resultado ' + Math.round(blob.size / 1024) + ' KB');
+    var pk = 0;
+    for (var c = 0; c < r.canais.length; c++) {
+      var ch = r.canais[c];
+      for (var i = 0; i < ch.length; i++) { var a = Math.abs(ch[i]); if (a > pk) pk = a; }
+    }
+    var lufsFinal = '';
+    if (window.VULCAO_ANALISAR) {
+      var med = window.VULCAO_ANALISAR(r.canais, r.taxa);
+      if (med && isFinite(med.lufs)) lufsFinal = ' · ' + med.lufs.toFixed(1) + ' LUFS';
+    }
+    mostrarArquivo(' · resultado ' + Math.round(blob.size / 1024) + ' KB · pico ' +
+      (pk > 0 ? (20 * Math.log10(pk)).toFixed(1) : '-inf') + ' dBFS' + lufsFinal);
     document.getElementById('vo-of-baixar').disabled = false;
     document.getElementById('vo-of-editor').disabled = false;
+    var da = document.getElementById('vo-of-deck-a'), db = document.getElementById('vo-of-deck-b');
+    if (da) da.disabled = false;
+    if (db) db.disabled = false;
   }
 
   function baixar() {
@@ -304,6 +494,65 @@
     a.download = (nome || 'audio').replace(/\.[^.]+$/, '') + '-vulcao.wav';
     document.body.appendChild(a); a.click(); a.remove();
   }
+
+  /* Enviar para o deck do DJ.
+   * Contrato: IndexedDB "dj-vulcao-deck" v1, store "takes", keyPath id,
+   * um slot só (limpa antes). Registro {id:'pending', name, mime, bytes: Blob,
+   * size, createdAt, source:'vulcao-editor', meta:{deck:0|1}}. Depois do
+   * commit, avisa no BroadcastChannel "dj-vulcao-deck" {type:'take-ready'}.
+   * O DJ responde {type:'take-consumed', id} e apaga o registro. Se não houver
+   * mesa aberta, abre /dj/convidado/?dj-take=pending (ou /dj/mesa/ se logado).
+   */
+  function enviarParaDeck(deck) {
+    if (!resultado) return;
+    var blob = wav(resultado.canais, resultado.taxa);
+    if (blob.size > 128 * 1024 * 1024) { aviso('Arquivo grande demais para o deck (limite 128 MB).'); return; }
+    var nomeDeck = (nome || 'audio').replace(/\.[^.]+$/, '') + '-vulcao.wav';
+    var db = indexedDB.open('dj-vulcao-deck', 1);
+    db.onupgradeneeded = function () {
+      var d = db.result;
+      if (!d.objectStoreNames.contains('takes')) d.createObjectStore('takes', { keyPath: 'id' });
+    };
+    db.onerror = function () { aviso('Não deu para abrir o armazenamento do deck.'); };
+    db.onsuccess = function () {
+      var d = db.result;
+      var tx = d.transaction('takes', 'readwrite');
+      var st = tx.objectStore('takes');
+      st.clear();
+      st.put({
+        id: 'pending', name: nomeDeck, mime: 'audio/wav', bytes: blob, size: blob.size,
+        createdAt: Date.now(), source: 'vulcao-editor', meta: { deck: deck }
+      });
+      tx.oncomplete = function () {
+        d.close();
+        var consumido = false;
+        var canal = null;
+        try { canal = new BroadcastChannel('dj-vulcao-deck'); } catch (e) {}
+        if (canal) {
+          canal.onmessage = function (ev) {
+            var m = ev.data || {};
+            if (m.type === 'take-consumed' && m.id === 'pending') {
+              consumido = true;
+              aviso('Deck ' + (deck ? 'B' : 'A') + ' recebeu: ' + nomeDeck);
+              try { canal.close(); } catch (e) {}
+            }
+          };
+          canal.postMessage({ type: 'take-ready', id: 'pending', name: nomeDeck });
+        }
+        setTimeout(function () {
+          if (consumido) return;
+          aviso('Deck ' + (deck ? 'B' : 'A') + ' guardado como pendente; abrindo o DJ.');
+          var url = 'https://vulcao.org/dj/convidado/?dj-take=pending';
+          try { window.open(url, '_blank', 'noopener'); }
+          catch (e) { aviso('Deck guardado. Abra o DJ para receber: ' + url); }
+        }, 1800);
+      };
+      tx.onerror = function () { aviso('Falhou ao gravar no deck.'); };
+    };
+  }
+
+  window.VULCAO_ENVIAR_DECK = enviarParaDeck;
+  window.VULCAO_TEM_RESULTADO = function () { return !!resultado; };
 
   function abrirNoEditor() {
     if (!resultado) return;

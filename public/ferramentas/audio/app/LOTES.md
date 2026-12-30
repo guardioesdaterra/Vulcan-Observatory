@@ -79,3 +79,46 @@ calculado contra o alvo escolhido no medidor. É recomendação, não mexe no á
   áudio. Sem acesso a IndexedDB, cookies, DOM do editor ou chaves.
 - Licenças: aceitar só plugin cujo manifesto declare licença compatível; guardar o
   manifesto e o sha256 do arquivo; nada de redistribuir binário proprietário.
+
+## Lote G — plugins de terceiro no sandbox, 12:13
+
+- `site/plugins/sandbox.html`: iframe com `sandbox="allow-scripts"` (origem opaca),
+  sem `allow-same-origin`, sem DOM do editor, sem cookies, sem IndexedDB, sem rede.
+  Recebe código, expõe só `registrar({nome, params, processar})` e troca amostras
+  por `postMessage`.
+- Contrato do plugin: `processar(canais, taxa, params, inicio)` devolve os canais.
+  Exemplo em `site/plugins/exemplo-ganho.js` (ganho + teto).
+- A Oficina carrega o arquivo .js, pede o manifesto ao sandbox, monta os controles e
+  aplica em blocos de 8192 amostras depois da cadeia nativa.
+- Verificado com o exemplo: ganho +6 dB sobre 0,4 → pico -2,0 dBFS; com teto em -6 dB
+  → pico exatamente -6,0 dBFS. Ou seja, o código do plugin rodou no sandbox e o
+  resultado entrou no WAV.
+- Limite: isto é um contrato próprio, não é WAM 2 completo. WAM de verdade usa
+  AudioWorklet e um protocolo binário; fica para o próximo passo, e o sandbox já é
+  o lugar certo para rodar.
+
+## Lote H — sandbox endurecido e envio para o deck, 12:16
+
+Sandbox (`plugins/sandbox.html`):
+- CSP no meta: `default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval';
+  connect-src 'none'` e o resto fechado. Sem rede, sem imagem, sem frame, sem worker.
+- Só roda quando está dentro de um iframe E a origem é opaca (teste prático:
+  `localStorage` lança SecurityError). Aberto direto, ou enquadrado sem
+  `sandbox="allow-scripts"`, ele recusa e não executa nada.
+- Handshake por nonce de 128 bits no `#hash`: o sandbox ignora mensagem sem o nonce
+  e devolve o nonce em toda resposta. O editor ignora mensagem com nonce diferente.
+- Provas: (1) plugin carregado e `fetch('https://example.com')` devolve
+  "Failed to fetch"; (2) aberto no topo, o título não muda, ou seja não inicializa;
+  (3) enquadrado sem sandbox, responde `{"tipo":"recusado","motivo":"origem não
+  opaca..."}`.
+
+Envio para o deck (`enviarParaDeck` em `vulcao-oficina.js`, botões na Oficina e
+"→ DJ" na barra):
+- Grava em IndexedDB `dj-vulcao-deck` v1, store `takes`, chave `pending`, com
+  `{name, mime:'audio/wav', bytes: Blob, size, createdAt, source:'vulcao-editor',
+  meta:{deck:0|1}}`, limpando o slot antes.
+- Avisa no BroadcastChannel `dj-vulcao-deck` com `{type:'take-ready', id, name}`;
+  se o DJ responder `{type:'take-consumed'}`, mostra confirmação; se não, abre
+  `/dj/convidado/?dj-take=pending`.
+- Verificado: registro gravado com Blob, tamanho 176.444 B para 2 s a 44,1 kHz
+  (176.400 + 44 do cabeçalho), deck 1, fonte `vulcao-editor`, e o aviso de pendente.

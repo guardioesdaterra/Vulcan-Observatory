@@ -41,7 +41,8 @@
     <div class="bar-actions">
       <div class="grupo">
         <button id="btn-open" type="button" title="Abrir um arquivo de áudio (Ctrl+O)">Abrir arquivo</button>
-        <button id="btn-oficina" type="button" title="Oficina de efeitos (E)">Oficina</button>
+        <button id="btn-oficina" type="button" title="Oficina de efeitos">Oficina</button>
+        <button id="btn-deck" type="button" title="Enviar o resultado para o deck A do DJ">→ deck</button>
       </div>
       <div class="grupo">
         <a id="btn-dj" href="https://vulcao.org/dj/convidado" target="_blank" rel="noopener" title="Abrir o DJ-VULCÃO">DJ</a>
@@ -212,6 +213,14 @@
             ctrlKey: true, bubbles: true, cancelable: true
           }));
         });
+      });
+      var deck = document.getElementById('btn-deck');
+      if (deck) deck.addEventListener('click', function () {
+        if (window.VULCAO_ENVIAR_DECK && window.VULCAO_TEM_RESULTADO && window.VULCAO_TEM_RESULTADO()) {
+          window.VULCAO_ENVIAR_DECK(0);
+        } else if (window.VULCAO_OFICINA) {
+          window.VULCAO_OFICINA.abrir();
+        }
       });
       var oficina = document.getElementById('btn-oficina');
       if (oficina) oficina.addEventListener('click', function () {
