@@ -36,3 +36,11 @@ A seção de plugins da Oficina está **desligada** até o host existir (`window
 Reprodução medida do defeito do sandbox antigo: iframe de mesma origem com
 `sandbox="allow-scripts"` numa página isolada pelo `coi-serviceworker` → **0 mensagens**;
 o frame de outra origem com CORP → `pronto` recebido. Confirma o ERR_BLOCKED_BY_RESPONSE do writer.
+
+## 4. Barras de rolagem do painel
+
+A barra nativa (branca) do painel da Oficina virou laranja sobre o marrom do tema: `scrollbar-width:
+thin` + `scrollbar-color` para Firefox e os pseudo-elementos `::-webkit-scrollbar*` para Chrome.
+O transbordo horizontal era de 11 px, causado pelo `<input type="file">` nativo ("Escolher arquivo")
+que não encolhia; com `width/max-width: 100%` + `box-sizing: border-box` e `overflow-x: hidden`
+o painel ficou com transbordo 0. O botão do input de arquivo também saiu do branco do sistema.
