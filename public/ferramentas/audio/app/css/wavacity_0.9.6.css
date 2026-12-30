@@ -75,7 +75,7 @@ html, body {
   align-items: center;
   justify-content: space-between;
   padding: 0 14px;
-  background: linear-gradient(180deg, #0d0b09 0%, #000 100%);
+  background: linear-gradient(180deg, var(--vo-n1) 0%, var(--vo-n0) 100%);
   border-bottom: 1px solid var(--vo-hair);
   box-shadow: 0 1px 0 rgba(255, 91, 0, .18);
 }
@@ -94,10 +94,41 @@ html, body {
 #app-bar .brand .mark { color: var(--vo-ink); }
 #app-bar .brand .mark-2 { color: var(--vo-orange); }
 
+/* três níveis de preto (Ardour): fundo, painel, botão */
+:root {
+  --vo-n0: #000000;
+  --vo-n1: #0d0b09;
+  --vo-n2: #17100d;
+  --vo-n3: #1f1611;
+}
+
 #app-bar .bar-actions {
   display: flex;
   align-items: center;
+  gap: 10px;
+}
+
+#app-bar .bar-actions .grupo {
+  display: flex;
+  align-items: center;
   gap: 6px;
+}
+
+/* separador entre grupos de botões (TwistedWave) */
+#app-bar .bar-actions .grupo + .grupo {
+  position: relative;
+  padding-left: 11px;
+}
+
+#app-bar .bar-actions .grupo + .grupo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background: var(--vo-hair);
+  opacity: .8;
 }
 
 #app-bar .bar-actions button,
@@ -106,7 +137,7 @@ html, body {
   font-size: 12.5px;
   letter-spacing: .04em;
   color: var(--vo-mut);
-  background: #17100d;
+  background: var(--vo-n2);
   border: 1px solid var(--vo-hair);
   border-radius: 999px;
   padding: 7px 13px;
@@ -282,9 +313,22 @@ a { color: var(--vo-orange-t); }
 #app-bar .bar-actions button,
 #app-bar .bar-actions a {
   background-image: url("../images/papel-kraft.png");
-  background-size: 128px 128px;
+  background-size: 96px 96px;
   background-blend-mode: overlay;
 }
+
+#app-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("../images/papel-linho.png");
+  background-size: 128px 128px;
+  mix-blend-mode: overlay;
+  opacity: .55;
+}
+
+#app-bar { position: fixed; }
 
 #splash-screen {
   background-image:
@@ -320,4 +364,38 @@ body::before {
   background:
     radial-gradient(120% 100% at 50% 0%, rgba(255, 91, 0, .045) 0%, rgba(0, 0, 0, 0) 45%),
     radial-gradient(140% 120% at 50% 120%, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+/* dica de orientação no celular (só retrato e tela estreita) */
+#giro-dica {
+  display: none;
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 960;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--vo-n2);
+  border: 1px solid var(--vo-hair);
+  color: var(--vo-mut);
+  font-size: 12.5px;
+  line-height: 1.35;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+}
+
+#giro-dica button {
+  background: transparent;
+  color: var(--vo-orange-t);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  #giro-dica { display: flex; }
 }

@@ -74,7 +74,7 @@ MAP = {
     "f7b6b6": "#ff8a8a", # RecordingPen
     "f8f8f9": "#ffd9b3", # PlaybackBrush
     "c4c4c4": "#d8c7b8", # RulerRecordingBrush
-    "808080": "#6a615a", # RulerRecordingPen / MidiZebra
+    "808080": "#241a12", # RulerRecordingPen / MidiZebra / face de botão do wx
     "be8181": "#b06a5a", # RulerPlaybackBrush
     "b0001c": "#ff3b2f", # RulerPlaybackPen
     "191f24": BG,        # TimeBack / TimeHours
@@ -129,6 +129,35 @@ def _rgb(v):
 
 MAP_RGB = {_rgb(k): _rgb(v) for k, v in MAP.items()}
 KEEP = {(1, 1, 1), (242, 176, 39)}  # fundo vazio e separadores da grade
+
+
+def escurecer_areas_claras(im: Image.Image, limiar=180, kernel=9) -> Image.Image:
+    """Escurece blocos claros grandes (faces de botão que vêm como imagem),
+    preservando glifos e ícones finos: a máscara passa por erosão/dilatação."""
+    from PIL import ImageFilter
+    rgba = im.convert('RGBA')
+    r, g, b, a = rgba.split()
+    cinza = Image.new('L', rgba.size)
+    px = rgba.load()
+    m = cinza.load()
+    for y in range(rgba.height):
+        for x in range(rgba.width):
+            pr, pg, pb, pa = px[x, y]
+            if pa > 55 and pr > limiar and pg > limiar - 10 and pb > limiar - 15 and abs(pr - pb) < 24:
+                m[x, y] = 255
+            else:
+                m[x, y] = 0
+    # remove traços finos, mantém blocos
+    mask = cinza.filter(ImageFilter.MinFilter(kernel)).filter(ImageFilter.MaxFilter(kernel))
+    mp = mask.load()
+    for y in range(rgba.height):
+        for x in range(rgba.width):
+            if mp[x, y] > 128:
+                pr, pg, pb, pa = px[x, y]
+                # mantém a variação relativa, mas em nível de preto do Vulcão
+                f = min(1.0, pr / 255.0)
+                px[x, y] = (int(20 + 18 * f), int(15 + 14 * f), int(11 + 11 * f), 255)
+    return rgba
 
 
 def recolour(im: Image.Image) -> Image.Image:
@@ -198,6 +227,7 @@ def main():
     dark_off, dark_len = sizes[1]
     dark = Image.open(io.BytesIO(bytes(wasm[dark_off:dark_off + dark_len]))).convert("RGBA")
     themed = recolour(dark)
+    themed = escurecer_areas_claras(themed)
     base = png_bytes(themed)
     print("PNG do tema:", len(base), "bytes")
     for off, length in sizes:
