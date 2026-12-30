@@ -1,0 +1,970 @@
+{
+ "slug": "sao-joao-da-boa-vista",
+ "nome": "São João da Boa Vista",
+ "uf": "SP",
+ "ibge": "3549102",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2023,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "microdados_ed_basica_2023.csv",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 67,
+  "por_rede": {
+   "Estadual": 11,
+   "Privada": 21,
+   "Federal": 1,
+   "Municipal": 34
+  },
+  "matriculas": {
+   "total": 18323,
+   "infantil": 4586,
+   "fundamental": 9627,
+   "medio": 3372,
+   "eja": 124
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "35020588",
+   "nome": "JOAQUIM JOSE CORONEL",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 781,
+    "infantil": 0,
+    "fundamental": 201,
+    "medio": 456,
+    "eja": 124
+   }
+  },
+  {
+   "co_entidade": "35020710",
+   "nome": "TEOFILO DE ANDRADE DOUTOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "ROSARIO",
+   "matriculas": {
+    "total": 772,
+    "infantil": 0,
+    "fundamental": 430,
+    "medio": 342,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35042754",
+   "nome": "FRANCISCO DIAS PASCHOAL PROFESSOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM PROGRESSO",
+   "matriculas": {
+    "total": 676,
+    "infantil": 0,
+    "fundamental": 403,
+    "medio": 273,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35113645",
+   "nome": "SESI 156 CENTRO EDUCACIONAL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM ITALIA",
+   "matriculas": {
+    "total": 661,
+    "infantil": 0,
+    "fundamental": 629,
+    "medio": 32,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35158471",
+   "nome": "VALCAM COLEGIO EDUCACAO BASICA E EDUCACAO PROFISSIONAL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 652,
+    "infantil": 56,
+    "fundamental": 471,
+    "medio": 125,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35337900",
+   "nome": "IFSP - CAMPUS SAO JOAO DA BOA VISTA",
+   "rede": "Federal",
+   "localizacao": "Urbana",
+   "bairro": "FAZENDA NOSSA SENHORA APARECIDA DO JAGUARI",
+   "matriculas": {
+    "total": 633,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 278,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35142785",
+   "nome": "SAO JOAO CENTRO DE EDUCACAO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "VILA SANTA EDWIRGES",
+   "matriculas": {
+    "total": 610,
+    "infantil": 0,
+    "fundamental": 610,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35020540",
+   "nome": "JOSUE SILVEIRA DE MATTOS PADRE",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "VILA BRASIL",
+   "matriculas": {
+    "total": 581,
+    "infantil": 0,
+    "fundamental": 249,
+    "medio": 332,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35113670",
+   "nome": "EXTERNATO COLEGIO EDUCACAO INFANTIL E ENSINO FUNDAMENTAL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM NOVA SAO JOAO",
+   "matriculas": {
+    "total": 550,
+    "infantil": 113,
+    "fundamental": 437,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35900461",
+   "nome": "ISAURA TEIXEIRA VASCONCELLOS PROFESSORA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM LUCAS TEIXEIRA",
+   "matriculas": {
+    "total": 528,
+    "infantil": 0,
+    "fundamental": 340,
+    "medio": 188,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35194840",
+   "nome": "LUIZA DE LIMA TEIXEIRA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM IPE",
+   "matriculas": {
+    "total": 528,
+    "infantil": 172,
+    "fundamental": 356,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35020709",
+   "nome": "DOMINGOS THEODORO DE OLIVEIRA AZEVEDO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "VILA LOYOLA",
+   "matriculas": {
+    "total": 477,
+    "infantil": 0,
+    "fundamental": 351,
+    "medio": 126,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35086373",
+   "nome": "JOSE PERES CASTELHANO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA CLAYTON",
+   "matriculas": {
+    "total": 464,
+    "infantil": 0,
+    "fundamental": 464,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35466980",
+   "nome": "ANTONIO DOS SANTOS CABRAL EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "PARQUE DOS RESEDAS II",
+   "matriculas": {
+    "total": 454,
+    "infantil": 138,
+    "fundamental": 316,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35222902",
+   "nome": "JOSE PROCOPIO DO AMARAL DOUTOR EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM MAGALHAES",
+   "matriculas": {
+    "total": 435,
+    "infantil": 0,
+    "fundamental": 435,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35089114",
+   "nome": "GERMANO CASSIOLATO PROFESSOR EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA VALENTIN",
+   "matriculas": {
+    "total": 425,
+    "infantil": 0,
+    "fundamental": 425,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35020692",
+   "nome": "CRISTIANO OSORIO DE OLIVEIRA CORONEL",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SANTO ANDRE",
+   "matriculas": {
+    "total": 424,
+    "infantil": 0,
+    "fundamental": 285,
+    "medio": 139,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35139973",
+   "nome": "COLEGIO EXTERNATO ENSINO MEDIO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM NOVA SAO JOAO",
+   "matriculas": {
+    "total": 415,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 415,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35428796",
+   "nome": "INTEGRADO COLEGIO DE ENSINO MEDIO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "PARQUE DAS NACOES",
+   "matriculas": {
+    "total": 399,
+    "infantil": 229,
+    "fundamental": 85,
+    "medio": 85,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35466955",
+   "nome": "MARIA LEONOR ALVAREZ E SILVA PROFESSORA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SAO PAULO",
+   "matriculas": {
+    "total": 385,
+    "infantil": 0,
+    "fundamental": 385,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35139981",
+   "nome": "INTEGRADO COLEGIO EXPERIMENTAL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "PARQUE DAS NACOES",
+   "matriculas": {
+    "total": 378,
+    "infantil": 0,
+    "fundamental": 378,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35142797",
+   "nome": "SAO JOAO COLEGIO ANGLO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 344,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 344,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35133875",
+   "nome": "ACALANTO PRE ESCOLA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM RECANTO DO BOSQUE",
+   "matriculas": {
+    "total": 339,
+    "infantil": 339,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35004676",
+   "nome": "EMEB PROFESSOR JOAO BAPTISTA SCANNAPIECO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "NUCLEO DURVAL NICOLAU ETAPA 2",
+   "matriculas": {
+    "total": 336,
+    "infantil": 0,
+    "fundamental": 336,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35270374",
+   "nome": "SARAH SALOMAO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM PRIMAVERA",
+   "matriculas": {
+    "total": 306,
+    "infantil": 87,
+    "fundamental": 219,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35564989",
+   "nome": "ADELIA JORGE ADIB NAGIB EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "MAESTRO MOURAO",
+   "matriculas": {
+    "total": 297,
+    "infantil": 0,
+    "fundamental": 297,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35451400",
+   "nome": "MARIA JOSE LOPES DONA ZEZE EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM LUCAS TEIXEIRA",
+   "matriculas": {
+    "total": 247,
+    "infantil": 247,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35142761",
+   "nome": "TRIANGULO CENTRO EDUCACIONAL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "VILA SANTA ADELIA",
+   "matriculas": {
+    "total": 246,
+    "infantil": 23,
+    "fundamental": 139,
+    "medio": 84,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35170410",
+   "nome": "EL SHADAI COLEGIO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DA GLORIA",
+   "matriculas": {
+    "total": 241,
+    "infantil": 66,
+    "fundamental": 175,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35045913",
+   "nome": "VIRGILIO MARCONDES DE CASTRO PROFESSOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "NUCLEO DURVAL NICOLAU ETAPA 1",
+   "matriculas": {
+    "total": 241,
+    "infantil": 0,
+    "fundamental": 186,
+    "medio": 55,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35113669",
+   "nome": "SANTO EXPEDITO COLEGIO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "LAGOA DOS PATOS",
+   "matriculas": {
+    "total": 225,
+    "infantil": 79,
+    "fundamental": 146,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35020680",
+   "nome": "ANESIA MARTINS MATTOS PROFESSORA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "VILA CONCEICAO",
+   "matriculas": {
+    "total": 211,
+    "infantil": 0,
+    "fundamental": 154,
+    "medio": 57,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35497678",
+   "nome": "EMEB DR ANTONIO JOSE MINGHINI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOS EUCALIPTOS",
+   "matriculas": {
+    "total": 209,
+    "infantil": 209,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35184809",
+   "nome": "COLEGIO DOM BOSCO ENSINO INFANTIL E FUNDAMENTAL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 207,
+    "infantil": 71,
+    "fundamental": 136,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35466001",
+   "nome": "HELIO DE ORNELLAS BORGES EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM ITALIA",
+   "matriculas": {
+    "total": 192,
+    "infantil": 192,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35149123",
+   "nome": "SENAC SAO JOAO DA BOA VISTA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 185,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35566248",
+   "nome": "NEUSA DOTA VIEIRA MORAES EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM GUANABARA",
+   "matriculas": {
+    "total": 184,
+    "infantil": 184,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35131131",
+   "nome": "CASA DA CRIANCA ESCOLA DE EDUCACAO INFANTIL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 173,
+    "infantil": 173,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35004644",
+   "nome": "EMEB TEREZINHA DOMENICHELI ROSSI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DAS AZALEIAS",
+   "matriculas": {
+    "total": 160,
+    "infantil": 160,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35081401",
+   "nome": "JOSE INACIO DINIZ EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "ALEGRE",
+   "matriculas": {
+    "total": 158,
+    "infantil": 30,
+    "fundamental": 128,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35145531",
+   "nome": "ROSINHA OLIVEIRA DONA APAE",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "SANTO ANTONIO",
+   "matriculas": {
+    "total": 144,
+    "infantil": 8,
+    "fundamental": 136,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35470521",
+   "nome": "MARIA DE LOURDES TEIXEIRA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTO ANTONIO",
+   "matriculas": {
+    "total": 143,
+    "infantil": 143,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35268636",
+   "nome": "HERMINIA MOLAS IRMA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SOLARIO DA MANTIQUEIRA",
+   "matriculas": {
+    "total": 139,
+    "infantil": 139,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35803959",
+   "nome": "CHAFICA ANTAKLY CRECHE",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "SAO MARCOS",
+   "matriculas": {
+    "total": 135,
+    "infantil": 135,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35904132",
+   "nome": "ANTONIO DAVID MONSENHOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "SANTO ANTONIO",
+   "matriculas": {
+    "total": 131,
+    "infantil": 0,
+    "fundamental": 90,
+    "medio": 41,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35009467",
+   "nome": "EMEB NEYDE DE LIMA SANTOS CORBELLI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM NOVA UNIAO",
+   "matriculas": {
+    "total": 127,
+    "infantil": 127,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35222948",
+   "nome": "ZIZA ANDRADE EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM NOVA REPUBLICA",
+   "matriculas": {
+    "total": 123,
+    "infantil": 123,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35222938",
+   "nome": "SANDRA MATIELO PROFESSORA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SAO LAZARO",
+   "matriculas": {
+    "total": 122,
+    "infantil": 122,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35082173",
+   "nome": "EUGENIO CIACCO NETO PROFESSOR EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA NOSSA SENHORA DE FATIMA",
+   "matriculas": {
+    "total": 119,
+    "infantil": 119,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35245800",
+   "nome": "GASTAO CARDOSO MICHELAZZO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM RECANTO DO JAGUARI",
+   "matriculas": {
+    "total": 116,
+    "infantil": 116,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35222835",
+   "nome": "NICOLA DOTTA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "PEDREGULHO",
+   "matriculas": {
+    "total": 113,
+    "infantil": 43,
+    "fundamental": 70,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35222926",
+   "nome": "LUCI TEIXEIRA DA CUNHA PROFESSORA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM PRIMEIRO DE MAIO",
+   "matriculas": {
+    "total": 105,
+    "infantil": 105,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35059456",
+   "nome": "MARIA ANGELINA SEVERINO PROFESSORA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM PROGRESSO",
+   "matriculas": {
+    "total": 104,
+    "infantil": 104,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35081413",
+   "nome": "MARIA LUIZA AZEVEDO COSTA E MELLO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTO ANTONIO",
+   "matriculas": {
+    "total": 104,
+    "infantil": 104,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35087087",
+   "nome": "MIGUEL JORGE NICOLAU CSU EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA FLEMING",
+   "matriculas": {
+    "total": 104,
+    "infantil": 104,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35441144",
+   "nome": "IRACEMA CARVALHO ARTEN EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM RECANTO DOS PASSAROS",
+   "matriculas": {
+    "total": 103,
+    "infantil": 103,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35222872",
+   "nome": "GENOEFA PAN BERNARDO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "MACUCO",
+   "matriculas": {
+    "total": 95,
+    "infantil": 41,
+    "fundamental": 54,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35116270",
+   "nome": "NOEMIA JAHNEL REDHER EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM NOVA REPUBLICA",
+   "matriculas": {
+    "total": 84,
+    "infantil": 84,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35222884",
+   "nome": "PEDRO VAZ DE LIMA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "FAZENDA SAO PEDRO",
+   "matriculas": {
+    "total": 77,
+    "infantil": 32,
+    "fundamental": 45,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35429909",
+   "nome": "CENTRO DE TREINAMENTO SENAI SAO JOAO DA BOA VISTA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "PERPETUO SOCORRO",
+   "matriculas": {
+    "total": 74,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35081449",
+   "nome": "CLEONICE NASCIMENTO PINTO PROFESSORA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SAO MARCOS",
+   "matriculas": {
+    "total": 70,
+    "infantil": 70,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35222847",
+   "nome": "DAVID ARRIGUCCI EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM INDUSTRIAL",
+   "matriculas": {
+    "total": 68,
+    "infantil": 68,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35042742",
+   "nome": "JOSE NOGUEIRA DE BARROS PROFESSOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "PEDREGULHO",
+   "matriculas": {
+    "total": 60,
+    "infantil": 0,
+    "fundamental": 60,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35008708",
+   "nome": "CENTRO EDUCACIONAL FONTANA ZANELO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 57,
+    "infantil": 51,
+    "fundamental": 6,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35087099",
+   "nome": "ROSA MARIA TELINI BARRADO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM CREPUSCULO",
+   "matriculas": {
+    "total": 42,
+    "infantil": 42,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35128715",
+   "nome": "TIGRINHO PRE ESCOLA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 23,
+    "infantil": 23,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35452294",
+   "nome": "LJV CENTRO EDUCACIONAL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 12,
+    "infantil": 12,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

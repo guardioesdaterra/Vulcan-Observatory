@@ -1,0 +1,72 @@
+{
+ "slug": "ibitiura-de-minas",
+ "nome": "Ibitiúra de Minas",
+ "uf": "MG",
+ "ibge": "3129905",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2023,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "microdados_ed_basica_2023.csv",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 3,
+  "por_rede": {
+   "Estadual": 1,
+   "Municipal": 2
+  },
+  "matriculas": {
+   "total": 617,
+   "infantil": 132,
+   "fundamental": 352,
+   "medio": 124,
+   "eja": 9
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "31279293",
+   "nome": "EE CALIMERIA SILVEIRA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 311,
+    "infantil": 0,
+    "fundamental": 178,
+    "medio": 124,
+    "eja": 9
+   }
+  },
+  {
+   "co_entidade": "31124451",
+   "nome": "ESCOLA MUNICIPAL PROFESSORA EUNICE ELBIDES DE CARVALHO MONTEIRO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 247,
+    "infantil": 73,
+    "fundamental": 174,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31285251",
+   "nome": "CRECHE MUN SAO JOSE",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 59,
+    "infantil": 59,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

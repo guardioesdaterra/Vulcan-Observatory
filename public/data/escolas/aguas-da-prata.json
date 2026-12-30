@@ -1,0 +1,142 @@
+{
+ "slug": "aguas-da-prata",
+ "nome": "Águas da Prata",
+ "uf": "SP",
+ "ibge": "3500402",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2023,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "microdados_ed_basica_2023.csv",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 8,
+  "por_rede": {
+   "Estadual": 2,
+   "Municipal": 6
+  },
+  "matriculas": {
+   "total": 1068,
+   "infantil": 276,
+   "fundamental": 664,
+   "medio": 128,
+   "eja": 0
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "35020448",
+   "nome": "TIMOTHEO SILVA PROFESSOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 338,
+    "infantil": 0,
+    "fundamental": 210,
+    "medio": 128,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35223633",
+   "nome": "AUREA SOARES PROFESSORA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 264,
+    "infantil": 47,
+    "fundamental": 217,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35004347",
+   "nome": "CRECHE ESCOLA MUNICIPAL",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM MONEDA",
+   "matriculas": {
+    "total": 135,
+    "infantil": 135,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35031562",
+   "nome": "FELIPPE URTADO SERRATO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "BAIRRO SAO ROQUE DA FARTURA",
+   "matriculas": {
+    "total": 107,
+    "infantil": 34,
+    "fundamental": 73,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35030983",
+   "nome": "JOSE MARCELLO DE ALMEIDA PROFESSOR DOUTOR EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "ESTACAO DA CASCATA",
+   "matriculas": {
+    "total": 71,
+    "infantil": 10,
+    "fundamental": 61,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35020459",
+   "nome": "JOAO URIAS DA SILVA CAPITAO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "SAO ROQUE DA FARTURA",
+   "matriculas": {
+    "total": 57,
+    "infantil": 0,
+    "fundamental": 57,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35032955",
+   "nome": "GABRIELA LOYOLLA DE ANDRADE PROFA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "FONTE PLATINA",
+   "matriculas": {
+    "total": 55,
+    "infantil": 9,
+    "fundamental": 46,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35455283",
+   "nome": "JARDIM MONEDA CRECHE MUNICIPAL DO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM MONEDA",
+   "matriculas": {
+    "total": 41,
+    "infantil": 41,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

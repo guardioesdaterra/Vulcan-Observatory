@@ -1,0 +1,1628 @@
+{
+ "slug": "pocos-de-caldas",
+ "nome": "Poços de Caldas",
+ "uf": "MG",
+ "ibge": "3151800",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2023,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "microdados_ed_basica_2023.csv",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 114,
+  "por_rede": {
+   "Municipal": 72,
+   "Privada": 31,
+   "Estadual": 10,
+   "Federal": 1
+  },
+  "matriculas": {
+   "total": 33305,
+   "infantil": 7537,
+   "fundamental": 17868,
+   "medio": 5024,
+   "eja": 1025
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "31127329",
+   "nome": "COLEGIO MUNICIPAL DR JOSE VARGAS DE SOUZA - 1º E 2º GRAUS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DO GINASIO",
+   "matriculas": {
+    "total": 2180,
+    "infantil": 200,
+    "fundamental": 1481,
+    "medio": 499,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31128023",
+   "nome": "ESCOLA PROFISSIONAL DOM BOSCO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOS ESTADOS",
+   "matriculas": {
+    "total": 1302,
+    "infantil": 157,
+    "fundamental": 931,
+    "medio": 143,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31128058",
+   "nome": "INSTITUTO EDUCACIONAL SAO JOAO DA ESCOCIA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 1228,
+    "infantil": 168,
+    "fundamental": 590,
+    "medio": 288,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31249157",
+   "nome": "CAIC EM PROF ARINO FERREIRA PINTO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM ESPERANCA",
+   "matriculas": {
+    "total": 1167,
+    "infantil": 321,
+    "fundamental": 807,
+    "medio": 0,
+    "eja": 39
+   }
+  },
+  {
+   "co_entidade": "31310191",
+   "nome": "CENTRO EDUCACIONAL POCOS",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CASCATINHA",
+   "matriculas": {
+    "total": 1140,
+    "infantil": 175,
+    "fundamental": 788,
+    "medio": 177,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31338869",
+   "nome": "EE DE ENSINO FUNDAMENTAL E MEDIO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "PQ DAS NACOES",
+   "matriculas": {
+    "total": 988,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 793,
+    "eja": 131
+   }
+  },
+  {
+   "co_entidade": "31124753",
+   "nome": "ESCOLA MUNICIPAL DOUTOR PEDRO AFONSO JUNQUEIRA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM KENNEDY",
+   "matriculas": {
+    "total": 925,
+    "infantil": 0,
+    "fundamental": 925,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31232491",
+   "nome": "ESCOLA MUNICIPAL PROFESSORA EDIR FRAYHA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "PARQUE NOVA AURORA",
+   "matriculas": {
+    "total": 856,
+    "infantil": 0,
+    "fundamental": 856,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31347485",
+   "nome": "EM JOSE RAPHAEL SANTOS NETTO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM PHILADELPHIA",
+   "matriculas": {
+    "total": 852,
+    "infantil": 0,
+    "fundamental": 852,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124761",
+   "nome": "EE FRANCISCO ESCOBAR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "JOSE CARLOS",
+   "matriculas": {
+    "total": 841,
+    "infantil": 0,
+    "fundamental": 324,
+    "medio": 437,
+    "eja": 46
+   }
+  },
+  {
+   "co_entidade": "31124737",
+   "nome": "EE DAVID CAMPISTA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 812,
+    "infantil": 0,
+    "fundamental": 148,
+    "medio": 638,
+    "eja": 26
+   }
+  },
+  {
+   "co_entidade": "31124877",
+   "nome": "EE DOUTOR EDMUNDO GOUVEA CARDILLO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CHACARA ALVORADA",
+   "matriculas": {
+    "total": 798,
+    "infantil": 0,
+    "fundamental": 225,
+    "medio": 501,
+    "eja": 72
+   }
+  },
+  {
+   "co_entidade": "31128031",
+   "nome": "COLEGIO SETE DE SETEMBRO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 773,
+    "infantil": 79,
+    "fundamental": 466,
+    "medio": 228,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31003656",
+   "nome": "IFSULDEMINAS - CAMPUS POCOS DE CALDAS",
+   "rede": "Federal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM ESPERANCA",
+   "matriculas": {
+    "total": 703,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 301,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124869",
+   "nome": "EM MARIA OVIDIA JUNQUEIRA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CONJUNTO HABITACIONAL PEDRO AFONSO JUNQUEIRA",
+   "matriculas": {
+    "total": 702,
+    "infantil": 0,
+    "fundamental": 702,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124834",
+   "nome": "ESCOLA MUNICIPAL WILSON HEDY MOLINARI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA CRUZ",
+   "matriculas": {
+    "total": 630,
+    "infantil": 37,
+    "fundamental": 593,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124729",
+   "nome": "EE DOUTOR JOAO EUGENIO DE ALMEIDA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "JD SAO PAULO",
+   "matriculas": {
+    "total": 626,
+    "infantil": 0,
+    "fundamental": 321,
+    "medio": 250,
+    "eja": 55
+   }
+  },
+  {
+   "co_entidade": "31127337",
+   "nome": "EM IRMAO JOSE GREGORIO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "BOA ESPERANCA",
+   "matriculas": {
+    "total": 624,
+    "infantil": 0,
+    "fundamental": 610,
+    "medio": 0,
+    "eja": 14
+   }
+  },
+  {
+   "co_entidade": "31124907",
+   "nome": "EM DONA MARIQUINHAS BROCHADO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "PARQUE PINHEIROS",
+   "matriculas": {
+    "total": 621,
+    "infantil": 0,
+    "fundamental": 621,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31310182",
+   "nome": "EM VITALINA ROSSI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM ESPERANCA",
+   "matriculas": {
+    "total": 602,
+    "infantil": 0,
+    "fundamental": 602,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31313459",
+   "nome": "CEP POCOS DE CALDAS",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 522,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124818",
+   "nome": "EE PROFESSOR ARLINDO PEREIRA CENTRO DE EDUCACAO POLITECNICA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "COUNTRY CLUB",
+   "matriculas": {
+    "total": 516,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 362,
+    "eja": 33
+   }
+  },
+  {
+   "co_entidade": "31124931",
+   "nome": "CESEC PROFESSORA HELOISA LACERDA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "VILA CRUZ",
+   "matriculas": {
+    "total": 507,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 507
+   }
+  },
+  {
+   "co_entidade": "31127451",
+   "nome": "EM SERGIO DE FREITAS PACHECO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA TOGNI",
+   "matriculas": {
+    "total": 496,
+    "infantil": 13,
+    "fundamental": 483,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127965",
+   "nome": "COL JESUS MARIA JOSE",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 492,
+    "infantil": 58,
+    "fundamental": 331,
+    "medio": 103,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124842",
+   "nome": "EM PRES WASHINGTON LUIS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTA ANGELA",
+   "matriculas": {
+    "total": 444,
+    "infantil": 0,
+    "fundamental": 444,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31259454",
+   "nome": "SENAI POCOS DE CALDAS CFP JOAO MOREIRA SALLES",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "MONTE VERDE",
+   "matriculas": {
+    "total": 423,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124915",
+   "nome": "EM PROF JULIO BONAZZI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTA MARIA",
+   "matriculas": {
+    "total": 410,
+    "infantil": 0,
+    "fundamental": 410,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124702",
+   "nome": "EM DR HAROLDO AFFONSO JUNQUEIRA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SANTA ROSALIA",
+   "matriculas": {
+    "total": 375,
+    "infantil": 0,
+    "fundamental": 375,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124923",
+   "nome": "EE PROFESSOR JOSE CASTRO DE ARAUJO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "COHAB",
+   "matriculas": {
+    "total": 346,
+    "infantil": 0,
+    "fundamental": 346,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127949",
+   "nome": "COLEGIO NINI MOURAO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 340,
+    "infantil": 42,
+    "fundamental": 255,
+    "medio": 43,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256820",
+   "nome": "CEI MUN MARIA ROSARIO BASTOS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA NOVA",
+   "matriculas": {
+    "total": 317,
+    "infantil": 317,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124745",
+   "nome": "EE DONA FRANCISCA TAMM BIAS FORTES",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "N SRA APARECIDA",
+   "matriculas": {
+    "total": 302,
+    "infantil": 0,
+    "fundamental": 261,
+    "medio": 22,
+    "eja": 19
+   }
+  },
+  {
+   "co_entidade": "31310841",
+   "nome": "CENTRO EDUCACIONAL INOVACAO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 299,
+    "infantil": 52,
+    "fundamental": 190,
+    "medio": 57,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124711",
+   "nome": "EM ALVINO HOSKEN DE OLIVEIRA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SANTA RITA",
+   "matriculas": {
+    "total": 290,
+    "infantil": 0,
+    "fundamental": 225,
+    "medio": 0,
+    "eja": 65
+   }
+  },
+  {
+   "co_entidade": "31124885",
+   "nome": "EM PROF ANTONIO SERGIO TEIXEIRA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTO ANDRE",
+   "matriculas": {
+    "total": 272,
+    "infantil": 0,
+    "fundamental": 272,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31222976",
+   "nome": "REDE PROSPER POCOS DE CALDAS",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 265,
+    "infantil": 46,
+    "fundamental": 162,
+    "medio": 57,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256757",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MUNICIPAL PINGO DE GENTE CELIA PIRES DE PAULA - TIA CELIA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM ITAMARATY II",
+   "matriculas": {
+    "total": 246,
+    "infantil": 246,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31331139",
+   "nome": "CEI MUNICIPAL PROFESSOR MILLO CARLI MANTOVANI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA CRUZ",
+   "matriculas": {
+    "total": 245,
+    "infantil": 245,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124826",
+   "nome": "EE PROFESSORA CLEUSA LOVATO CALIARI",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "JD CENTENARIO",
+   "matriculas": {
+    "total": 243,
+    "infantil": 0,
+    "fundamental": 196,
+    "medio": 47,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256722",
+   "nome": "CEI MUNICIPAL SAO FRANCISCO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM COUNTRY CLUB",
+   "matriculas": {
+    "total": 232,
+    "infantil": 232,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127396",
+   "nome": "EM PROFA NICOLINA BERNARDO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA BRASIL DE NOSSA SENHORA APARECIDA",
+   "matriculas": {
+    "total": 227,
+    "infantil": 0,
+    "fundamental": 227,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127973",
+   "nome": "COLEGIO PIO XII",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 225,
+    "infantil": 21,
+    "fundamental": 168,
+    "medio": 36,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127353",
+   "nome": "EM JOSE AVELINO DE MELO",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "FAZENDA LAMBARI",
+   "matriculas": {
+    "total": 203,
+    "infantil": 40,
+    "fundamental": 163,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124788",
+   "nome": "EM JOAO PINHEIRO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "COUNTRY CLUB",
+   "matriculas": {
+    "total": 201,
+    "infantil": 0,
+    "fundamental": 201,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124893",
+   "nome": "EM LIONS CLUB CENTRO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM QUISISANA",
+   "matriculas": {
+    "total": 188,
+    "infantil": 58,
+    "fundamental": 130,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31245968",
+   "nome": "ESC CRIATIVA IDADE S EDUCACIONAL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 188,
+    "infantil": 20,
+    "fundamental": 140,
+    "medio": 28,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31366579",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MUNICIPAL CONCEICAO APARECIDA MIGUEL",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA MATILDE",
+   "matriculas": {
+    "total": 186,
+    "infantil": 186,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256668",
+   "nome": "CEI MUNICIPAL SAO PAULO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SAO PAULO",
+   "matriculas": {
+    "total": 183,
+    "infantil": 183,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256706",
+   "nome": "CEI MUN SANTA TEREZINHA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CONJUNTO HABITACIONAL PEDRO AFONSO JUNQUEIRA",
+   "matriculas": {
+    "total": 178,
+    "infantil": 178,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31355127",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MUNICIPAL CATAVENTO PROFA ELIZABETH DE OLIVEIRA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM KENNEDY II",
+   "matriculas": {
+    "total": 177,
+    "infantil": 177,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31339466",
+   "nome": "CEI MUN PROFA ORCY BENTO GONCALVES CARDOSO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM ESPERANCA",
+   "matriculas": {
+    "total": 175,
+    "infantil": 175,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256803",
+   "nome": "CEI MUNICIPAL ACALANTO DR MARTINHO DE FREITAS MOURAO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 168,
+    "infantil": 168,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31351199",
+   "nome": "EM JOSE MAMUD ASSAN",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA RICA",
+   "matriculas": {
+    "total": 167,
+    "infantil": 0,
+    "fundamental": 167,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31305154",
+   "nome": "COLEGIO VISAO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM EUROPA",
+   "matriculas": {
+    "total": 162,
+    "infantil": 32,
+    "fundamental": 130,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31370819",
+   "nome": "BERCARIO FRALDINHAS E CIA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM QUISSISANA",
+   "matriculas": {
+    "total": 154,
+    "infantil": 154,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31257095",
+   "nome": "CEI MUNICIPAL DONA MARIINHA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SAO JOSE",
+   "matriculas": {
+    "total": 148,
+    "infantil": 148,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256684",
+   "nome": "CEI MUNICIPAL LAPIS DE COR",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA CRUZ",
+   "matriculas": {
+    "total": 145,
+    "infantil": 145,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256641",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MUNICIPAL AQUARELA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "ESTANCIA SAO JOSE",
+   "matriculas": {
+    "total": 143,
+    "infantil": 143,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31370835",
+   "nome": "BERCARIO E EDUCACAO INFANTIL CURUMIM",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOS ESTADOS",
+   "matriculas": {
+    "total": 141,
+    "infantil": 141,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31376426",
+   "nome": "CENTRO EDUCACIONAL VILA SABER",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 141,
+    "infantil": 45,
+    "fundamental": 96,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256773",
+   "nome": "CRECHE DO CHARQUE",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "BOA ESPERANCA",
+   "matriculas": {
+    "total": 141,
+    "infantil": 141,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256561",
+   "nome": "CEI MUNICIPAL AURELIANO MIRANDA DE CARVALHO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SAO JORGE",
+   "matriculas": {
+    "total": 138,
+    "infantil": 138,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256536",
+   "nome": "CEI MUNICIPAL PROFESSORA MARIA JOSE BRANDAO RISOLA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM IPE",
+   "matriculas": {
+    "total": 136,
+    "infantil": 136,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124796",
+   "nome": "ESCOLA MUNICIPAL PROFESSORA CARMELIA DE CASTRO",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "ZONA RURAL",
+   "matriculas": {
+    "total": 132,
+    "infantil": 14,
+    "fundamental": 118,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31292133",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MUN PARQUE DAS NACOES",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "PARQUE DAS NACOES",
+   "matriculas": {
+    "total": 130,
+    "infantil": 130,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127477",
+   "nome": "EM DONA VICENTINA MASSA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CHACARAS POCOS DE CALDAS",
+   "matriculas": {
+    "total": 124,
+    "infantil": 0,
+    "fundamental": 124,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256480",
+   "nome": "CEI MUNICIPAL CASCATINHA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 115,
+    "infantil": 115,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31377066",
+   "nome": "CRECHE DONA PALMIRA E MORELLO MENCARINI",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM PHILADELPHIA",
+   "matriculas": {
+    "total": 115,
+    "infantil": 115,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31363693",
+   "nome": "CEI PADRE DANIEL PATRICK MEEHAN",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "DOM BOSCO",
+   "matriculas": {
+    "total": 111,
+    "infantil": 111,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256510",
+   "nome": "CEI MUNICIPAL PROFESSORA JULIETA MARTINS BRIGAGAO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CHACARA ALVORADA",
+   "matriculas": {
+    "total": 109,
+    "infantil": 109,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256633",
+   "nome": "CEI MUNICIPAL SAO JOSE",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SAO JOSE",
+   "matriculas": {
+    "total": 109,
+    "infantil": 109,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31266876",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MUNICIPAL BEIJA-FLOR",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "MARIA IMACULADA",
+   "matriculas": {
+    "total": 108,
+    "infantil": 108,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31295825",
+   "nome": "CEI MUNICIPAL ANGELINA LEANDRO EIRAS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM NOVA APARECIDA",
+   "matriculas": {
+    "total": 107,
+    "infantil": 107,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256579",
+   "nome": "CEI MUNICIPAL PROFESSOR PAULO RODRIGUES ROSA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "PARQUE DAS NACOES",
+   "matriculas": {
+    "total": 103,
+    "infantil": 103,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256544",
+   "nome": "CEI MUNICIPAL PROFESSOR SEBASTIAO MARTINS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "DOM BOSCO",
+   "matriculas": {
+    "total": 102,
+    "infantil": 102,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31382159",
+   "nome": "CMEI PROFESSORA MARIA CLAUDIA PREZIA MACHADO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM ITAMARATY III",
+   "matriculas": {
+    "total": 96,
+    "infantil": 96,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256749",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MUNICIPAL SANTA RITA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SANTA RITA",
+   "matriculas": {
+    "total": 95,
+    "infantil": 95,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31371831",
+   "nome": "COLEGIO SAO JOSE DA IMACULADA CONCEICAO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "SAO DOMINGOS",
+   "matriculas": {
+    "total": 93,
+    "infantil": 16,
+    "fundamental": 70,
+    "medio": 7,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127361",
+   "nome": "EM RAPHAEL SANCHES",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "ZONA RURAL",
+   "matriculas": {
+    "total": 89,
+    "infantil": 14,
+    "fundamental": 75,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31266850",
+   "nome": "CEI MUNICIPAL BEM TE VI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM IPE",
+   "matriculas": {
+    "total": 88,
+    "infantil": 88,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31257087",
+   "nome": "CEI MUNICIPAL PROFESSORA ANESIA CAMARGO DE ANDRADE",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM KENNEDY",
+   "matriculas": {
+    "total": 88,
+    "infantil": 88,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256790",
+   "nome": "CEI MUN PROFESSORA MARIA APARECIDA FIGUEIREDO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SANTA ROSALIA",
+   "matriculas": {
+    "total": 84,
+    "infantil": 84,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31295833",
+   "nome": "CEI MUNICIPAL SONIA MARIA SARAIVA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTA ANGELA",
+   "matriculas": {
+    "total": 84,
+    "infantil": 84,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127469",
+   "nome": "EM DONA LUCIA SACOMANN JUNQUEIRA",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "FAZENDA APARECIDA",
+   "matriculas": {
+    "total": 83,
+    "infantil": 35,
+    "fundamental": 48,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256781",
+   "nome": "CEI MUNICIPAL PROFESSOR JUEMIL LORENZOTTI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTA MARIA",
+   "matriculas": {
+    "total": 79,
+    "infantil": 79,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31249149",
+   "nome": "LAR E ESC DE IRMA CATARINA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOS ESTADOS",
+   "matriculas": {
+    "total": 79,
+    "infantil": 79,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31248444",
+   "nome": "C INT DE EDUC E RECREACAO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOS ESTADOS",
+   "matriculas": {
+    "total": 78,
+    "infantil": 39,
+    "fundamental": 39,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31364169",
+   "nome": "CEI M PROFESSORA MARIA DE LOURDES SANTOS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA BRASIL NOSSA SRA APARECID",
+   "matriculas": {
+    "total": 78,
+    "infantil": 78,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256765",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MUNICIPAL ARCO IRIS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SANTA AUGUSTA",
+   "matriculas": {
+    "total": 78,
+    "infantil": 78,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31266868",
+   "nome": "CEI MUNICIPAL MILTON FERREIRA COSTA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "NOSSA SENHORA APARECIDA",
+   "matriculas": {
+    "total": 74,
+    "infantil": 74,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31322997",
+   "nome": "ESCOLA DE EDUCACAO ESPECIAL JOSE VASQUES FILHO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "VILA CRUZ",
+   "matriculas": {
+    "total": 71,
+    "infantil": 0,
+    "fundamental": 53,
+    "medio": 0,
+    "eja": 18
+   }
+  },
+  {
+   "co_entidade": "31256650",
+   "nome": "CEI MUNICIPAL SANTO ANDRE",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTO ANDRE",
+   "matriculas": {
+    "total": 69,
+    "infantil": 69,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31262951",
+   "nome": "CEI MUNICIPAL VILAS UNIDAS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "PONTE PRETA",
+   "matriculas": {
+    "total": 67,
+    "infantil": 67,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31372676",
+   "nome": "CEMA CENTRO EDUCACIONAL MACHIONI LTDA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM COUNTRY CLUB",
+   "matriculas": {
+    "total": 57,
+    "infantil": 39,
+    "fundamental": 18,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31372307",
+   "nome": "ESCOLA LUMIAR",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOS ESTADOS",
+   "matriculas": {
+    "total": 56,
+    "infantil": 8,
+    "fundamental": 41,
+    "medio": 7,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256714",
+   "nome": "CEI MUNICIPAL CAMINHO DA LUZ",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SAO BENEDITO",
+   "matriculas": {
+    "total": 51,
+    "infantil": 51,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31377937",
+   "nome": "CENTRO EDUCACIONAL HAPPY DAYS - UNIDADE 2",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOS ESTADOS",
+   "matriculas": {
+    "total": 48,
+    "infantil": 25,
+    "fundamental": 23,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31324558",
+   "nome": "EDUCACAO INFANTIL CIRANDINHA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 48,
+    "infantil": 48,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31378330",
+   "nome": "ESCOLA RUTH SEE",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 42,
+    "infantil": 29,
+    "fundamental": 13,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31355194",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MUNICIPAL CARROSSEL",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM CASCATINHA",
+   "matriculas": {
+    "total": 41,
+    "infantil": 41,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256552",
+   "nome": "CEI MUNICIPAL TEREZA MARIA VALQUES",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTO ANDRE",
+   "matriculas": {
+    "total": 40,
+    "infantil": 40,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31358126",
+   "nome": "CENTRO EDUCACIONAL HAPPY DAYS",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOS ESTADOS",
+   "matriculas": {
+    "total": 37,
+    "infantil": 37,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256498",
+   "nome": "CEI MUNICIPAL PROFESSORA CAROLA MONTEIRO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "PARQUE PINHEIROS",
+   "matriculas": {
+    "total": 36,
+    "infantil": 36,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31376485",
+   "nome": "CENTRO EDUCACIONAL CURUMIM",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOS ESTADOS",
+   "matriculas": {
+    "total": 32,
+    "infantil": 0,
+    "fundamental": 32,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31383287",
+   "nome": "CENTRO EDUCACIONAL DOM PIMPOLHO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "SANTA ANGELA",
+   "matriculas": {
+    "total": 31,
+    "infantil": 31,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256625",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MANOEL ALFAYA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "PARQUE PRIMAVERA",
+   "matriculas": {
+    "total": 27,
+    "infantil": 27,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31315591",
+   "nome": "CEI MUNICIPAL ROTARY CLUB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "BORTOLAN",
+   "matriculas": {
+    "total": 22,
+    "infantil": 22,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31340839",
+   "nome": "ESCOLA SANTA ROSA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM COUNTRY CLUB",
+   "matriculas": {
+    "total": 20,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31245054",
+   "nome": "CONSERVATORIO MUSICA ANTONIO FERRUCIO VIVIANI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 12,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31340430",
+   "nome": "C MUN DE LINGUA INGLESA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOS ESTADOS",
+   "matriculas": {
+    "total": 0,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31252697",
+   "nome": "CENTRO MUNICIPAL DE ATENDIMENTO EDUCACIONAL ESPECIALIZADO DR TARSO DE COIMBRA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SAO GERALDO",
+   "matriculas": {
+    "total": 0,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31252701",
+   "nome": "CENTRO MUNICIPAL DE ATENDIMENTO EDUCACIONAL ESPECIALIZADO HELEN KELLER",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 0,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31352438",
+   "nome": "CENTRO PARA O DESENVOLVIMENTO DO POTENCIAL E TALENTO DE POCOS DE CALDAS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM QUISISANA",
+   "matriculas": {
+    "total": 0,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

@@ -1189,32 +1189,32 @@
     var sec = $('vm-editor');
     if (!sec) return;
     sec.innerHTML = ''
-      + '<div class="ed-topo"><button id="ed-menu" aria-label="Menu">☰</button>'
+      + '<div class="ed-topo"><button id="ed-menu" class="ed-menu" aria-label="Menu">' + IC.menu + '</button>'
       + '<div class="ed-marca"><span class="ed-logo"><img src="lobo.svg" alt="Vulcão"></span><span class="ed-nome">vulcão</span></div></div>'
-      + '<div class="ed-arquivo"><button class="ed-nomearq" id="ed-arquivo-nome">Projeto do Vulcão ⌄</button>'
-      + '<button class="ed-ic" id="ed-compartilhar" aria-label="Exportar">⤴</button>'
-      + '<button class="ed-ic" id="ed-config" aria-label="Ajustes">⚙</button>'
-      + '<button class="ed-ic" id="ed-desfazer" aria-label="Desfazer">↶</button>'
-      + '<button class="ed-ic" id="ed-refazer" aria-label="Refazer">↷</button></div>'
+      + '<div class="ed-arquivo"><button class="ed-nomearq" id="ed-arquivo-nome">Projeto do Vulcão <span class="ed-setaq">' + IC.baixo + '</span></button>'
+      + '<button class="ed-ic" id="ed-compartilhar" aria-label="Exportar">' + IC.share + '</button>'
+      + '<button class="ed-ic" id="ed-config" aria-label="Ajustes">' + IC.gear + '</button>'
+      + '<button class="ed-ic ed-div" id="ed-desfazer" aria-label="Desfazer">' + IC.undo + '</button>'
+      + '<button class="ed-ic" id="ed-refazer" aria-label="Refazer">' + IC.redo + '</button></div>'
       + '<div class="ed-regua"><canvas id="ed-regua-cv"></canvas><div class="ed-cabeca" id="ed-cabeca"></div></div>'
       + '<div class="ed-pistas" id="ed-pistas"></div>'
       + '<div class="ed-ferramentas" id="ed-ferramentas">'
-      + '<button data-fer="cortar"><span class="ico">✂</span>Cortar</button>'
-      + '<button data-fer="dividir"><span class="ico">⋮⋮</span>Dividir</button>'
-      + '<button data-fer="aparar"><span class="ico">⌗</span>Aparar</button>'
-      + '<button data-fer="copiar"><span class="ico">⧉</span>Copiar</button>'
-      + '<button data-fer="colar"><span class="ico">📋</span>Colar</button>'
-      + '<button data-fer="fx"><span class="ico">✦</span>FX</button>'
-      + '<button data-fer="snap" class="ativa"><span class="ico">▦</span>Snap</button>'
+      + '<button data-fer="cortar"><span class="ico">' + IC.fer.cortar + '</span>Cortar</button>'
+      + '<button data-fer="dividir"><span class="ico">' + IC.fer.dividir + '</span>Dividir</button>'
+      + '<button data-fer="aparar"><span class="ico">' + IC.fer.aparar + '</span>Aparar</button>'
+      + '<button data-fer="copiar"><span class="ico">' + IC.fer.copiar + '</span>Copiar</button>'
+      + '<button data-fer="colar"><span class="ico">' + IC.fer.colar + '</span>Colar</button>'
+      + '<button data-fer="fx"><span class="ico">' + IC.fer.fx + '</span>FX</button>'
+      + '<button data-fer="snap" class="ativa"><span class="ico">' + IC.fer.snap + '</span>Snap</button>'
       + '</div>'
       + '<div class="ed-status"><b id="ed-tempo">00:00.00 / 00:00.00</b><span class="fmt" id="ed-formato">44,1 kHz · 24-bit</span>'
       + '<canvas id="ed-medidor" width="148" height="32"></canvas></div>'
       + '<div class="ed-transporte">'
-      + '<button id="ed-prev" aria-label="Início">⏮</button>'
-      + '<button id="ed-play" aria-label="Tocar">▶</button>'
-      + '<button id="ed-rec" class="rec" aria-label="Gravar">●</button>'
-      + '<button id="ed-stop" aria-label="Parar">■</button>'
-      + '<button id="ed-loop" aria-label="Repetir">↻</button>'
+      + '<button id="ed-prev" aria-label="Início">' + IC.tr.inicio + '</button>'
+      + '<button id="ed-play" aria-label="Tocar">' + IC.tr.tocar + '</button>'
+      + '<button id="ed-rec" class="rec" aria-label="Gravar">' + IC.tr.rec + '</button>'
+      + '<button id="ed-stop" aria-label="Parar">' + IC.tr.parar + '</button>'
+      + '<button id="ed-loop" aria-label="Repetir">' + IC.tr.loop + '</button>'
       + '</div>'
       + '<div class="ed-agulha" id="ed-agulha"></div>';
     ligarEstudio();
@@ -1233,16 +1233,16 @@
       var seta = h('button', 'ed-seta');
       seta.style.background = f.cor;
       seta.style.color = '#0a0a0a';
-      seta.textContent = '▾';
+      seta.innerHTML = IC.baixo;
       cab.appendChild(seta);
-      cab.appendChild(h('span', 'ed-ondaic', '◍'));
+      var ond = h('span', 'ed-ondaic'); ond.innerHTML = XPI.medidor; cab.appendChild(ond);
       var t = h('span', 'ed-titulo', f.nome);
       cab.appendChild(t);
-      var dup = h('button', 'ed-acao', '⧉');
+      var dup = h('button', 'ed-acao', ''); dup.innerHTML = IC.fer.copiar;
       dup.title = 'Duplicar a pista';
       dup.addEventListener('click', function (ev) { ev.stopPropagation(); duplicarFaixa(i); });
       cab.appendChild(dup);
-      var x = h('button', 'ed-acao', '✕');
+      var x = h('button', 'ed-acao', ''); x.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
       x.title = 'Fechar a pista';
       x.addEventListener('click', function (ev) { ev.stopPropagation(); fecharFaixa(i); });
       cab.appendChild(x);
@@ -2540,8 +2540,8 @@
       + '.xp-linha.c2 .chip{background:rgba(61,220,132,.13);color:#3ddc84;box-shadow:inset 0 0 0 1px rgba(61,220,132,.24)}'
       + '.xp-linha.c3 .chip{background:rgba(255,194,71,.13);color:#ffc247;box-shadow:inset 0 0 0 1px rgba(255,194,71,.24)}'
       + '.xp-linha.c4 .chip{background:rgba(201,166,255,.13);color:#c9a6ff;box-shadow:inset 0 0 0 1px rgba(201,166,255,.24)}'
-      + '.xp-normal.on{border-color:rgba(61,220,132,.45);box-shadow:0 0 0 1px rgba(61,220,132,.25),0 10px 26px -16px rgba(61,220,132,.7)}'
-      + '.xp-normal.on b{color:#eafff2}'
+      + '.xp-normal.on{border-color:rgba(255,255,255,.12)}'
+      + '.xp-normal.on b{color:#f0f2f5}'
       + '.xp-normal{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:13px 14px}'
       + '.xp-normal b{display:block;font-size:14px;color:#f0f0f0}'
       + '.xp-normal small{display:block;font-size:11.5px;color:#8b8b8b;margin-top:2px}'
@@ -2610,7 +2610,7 @@
         + '<span>Duração ' + mm + ':' + ss + '</span>'
         + '<span>Tamanho estimado ' + xpTamanho() + '</span>';
     }
-    var ico = alvo.querySelector('.xp-ico');
+    var ico = alvo.querySelector('.xp-ico b');
     if (ico) ico.textContent = f.nome;
     var arq = alvo.querySelector('#xp-arq');
     if (arq) arq.textContent = xpNomeBase().replace(/[<>&]/g, '') + ' ⌄';
@@ -2870,14 +2870,14 @@
     if (!alvo) return;
     xpCss();
     alvo.innerHTML = ''
-      + '<div class="ed-topo"><button class="ed-ic" aria-label="Menu">☰</button>'
+      + '<div class="ed-topo"><button class="ed-ic ed-menu" aria-label="Menu">' + IC.menu + '</button>'
       + '<div class="ed-marca"><span class="ed-logo"><img src="lobo.svg" alt="Vulcão"></span><span class="ed-nome">vulcão</span></div></div>'
-      + '<div class="ed-arquivo"><button class="ed-nomearq" id="xp-arq">' + xpNomeBase().replace(/[<>&]/g, '') + ' ⌄</button>'
-      + '<button class="ed-ic" aria-label="Compartilhar">⤴</button><button class="ed-ic" aria-label="Ajustes">⚙</button>'
-      + '<button class="ed-ic" aria-label="Desfazer">↶</button><button class="ed-ic" aria-label="Refazer">↷</button></div>'
+      + '<div class="ed-arquivo"><button class="ed-nomearq" id="xp-arq">' + xpNomeBase().replace(/[<>&]/g, '') + ' <span class="ed-setaq">' + IC.baixo + '</span></button>'
+      + '<button class="ed-ic" aria-label="Compartilhar">' + IC.share + '</button><button class="ed-ic" aria-label="Ajustes">' + IC.gear + '</button>'
+      + '<button class="ed-ic ed-div" aria-label="Desfazer">' + IC.undo + '</button><button class="ed-ic" aria-label="Refazer">' + IC.redo + '</button></div>'
       + '<div class="xp-rolagem">'
-      + '<div class="xp-cartao"><div class="xp-ico">MP3</div><div class="xp-info"></div>'
-      + '<button class="xp-lapis" id="xp-editar" aria-label="Renomear">✎</button></div>'
+      + '<div class="xp-cartao"><div class="xp-ico">' + IC.doc + '<b>MP3</b></div><div class="xp-info"></div>'
+      + '<button class="xp-lapis" id="xp-editar" aria-label="Renomear">' + IC.lapis + '</button></div>'
       + '<div class="xp-abas"><button data-f="mp3">MP3</button><button data-f="wav">WAV</button>'
       + '<button data-f="flac">FLAC</button><button data-f="m4a">M4A</button></div>'
       + '<div class="xp-titulo">Ajustes de exportação</div>'
@@ -2885,7 +2885,7 @@
       + '<button class="xp-linha c1" id="xp-taxa"><span class="chip">' + XPI.relogio + '</span><span>Taxa de amostragem</span><b>—</b><i>' + XPI.baixo + '</i></button>'
       + '<button class="xp-linha c2" id="xp-qual"><span class="chip">' + XPI.medidor + '</span><span>Qualidade / Bitrate</span><b>—</b><i>' + XPI.baixo + '</i></button>'
       + '<button class="xp-linha c3" id="xp-canais"><span class="chip">' + XPI.canais + '</span><span>Canais</span><b>—</b><i>' + XPI.baixo + '</i></button>'
-      + '<button class="xp-linha c4" id="xp-meta"><span class="chip">' + XPI.etiqueta + '</span><span>Metadados<small>Título, artista, álbum</small></span><b>Editar</b><i>' + XPI.baixo + '</i></button>'
+      + '<button class="xp-linha c4" id="xp-meta"><span class="chip">' + XPI.etiqueta + '</span><span>Metadados<small>Título, artista, álbum</small></span><i class="lapis">' + IC.lapis + '</i><i>' + XPI.baixo + '</i></button>'
       + '</div>'
       + '<div class="xp-normal"><div style="flex:1 1 auto"><b>Normalizar loudness</b><small>−16 LUFS para podcast</small></div>'
       + '<button class="xp-chave" id="xp-norm" aria-label="Normalizar loudness"></button></div>'
@@ -2930,7 +2930,7 @@
     xpPintar();
   }
 
-  setTimeout(function () { montarExportar(); }, 80);
+  setTimeout(function () { montarExportar(); if (window.__pixel) window.__pixel(); }, 80);
 
   // ======================================================================
   // TELA MIXER (mockup do dono: faixas com escala em dB, metros L/R,
@@ -3085,11 +3085,11 @@
       + '</div>';
 
     alvo.innerHTML = ''
-      + '<div class="ed-topo"><button class="ed-ic" aria-label="Menu">☰</button>'
+      + '<div class="ed-topo"><button class="ed-ic ed-menu" aria-label="Menu">' + IC.menu + '</button>'
       + '<div class="ed-marca"><span class="ed-logo"><img src="lobo.svg" alt="Vulcão"></span><span class="ed-nome">vulcão</span></div></div>'
-      + '<div class="ed-arquivo"><button class="ed-nomearq">' + (nome || 'Projeto do Vulcão').replace(/\.[^.]+$/, '').replace(/[<>&]/g, '') + ' ⌄</button>'
-      + '<button class="ed-ic" aria-label="Compartilhar">⤴</button><button class="ed-ic" aria-label="Ajustes">⚙</button>'
-      + '<button class="ed-ic" aria-label="Desfazer">↶</button><button class="ed-ic" aria-label="Refazer">↷</button></div>'
+      + '<div class="ed-arquivo"><button class="ed-nomearq">' + (nome || 'Projeto do Vulcão').replace(/\.[^.]+$/, '').replace(/[<>&]/g, '') + ' <span class="ed-setaq">' + IC.baixo + '</span></button>'
+      + '<button class="ed-ic" aria-label="Compartilhar">' + IC.share + '</button><button class="ed-ic" aria-label="Ajustes">' + IC.gear + '</button>'
+      + '<button class="ed-ic ed-div" aria-label="Desfazer">' + IC.undo + '</button><button class="ed-ic" aria-label="Refazer">' + IC.redo + '</button></div>'
       + '<div class="mx-faixas">' + strips + master + '</div>'
       + '<div class="mx-transp">'
       + '<div class="mx-linha1"><span id="mx-tempo">00:00.00 / 00:00.00</span>'
@@ -3150,7 +3150,7 @@
   }
 
   var mxMaster = { ganho: 0, mute: false, solo: false };
-  setTimeout(function () { montarMixer3(); }, 120);
+  setTimeout(function () { montarMixer3(); if (window.__pixel) window.__pixel(); }, 120);
 
   // ======================================================================
   // TELA EFEITOS (mockup do dono: cadeia de efeitos por pista, com chaves,
@@ -3465,11 +3465,11 @@
     var iconeEQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 9h14M5 15h14"/><circle cx="9" cy="9" r="2.2"/><circle cx="15" cy="15" r="2.2"/></svg>';
 
     alvo.innerHTML = ''
-      + '<div class="ed-topo"><button class="ed-ic" aria-label="Menu">☰</button>'
+      + '<div class="ed-topo"><button class="ed-ic ed-menu" aria-label="Menu">' + IC.menu + '</button>'
       + '<div class="ed-marca"><span class="ed-logo"><img src="lobo.svg" alt="Vulcão"></span><span class="ed-nome">vulcão</span></div></div>'
-      + '<div class="ed-arquivo"><button class="ed-nomearq">' + (nome || 'Projeto do Vulcão').replace(/\.[^.]+$/, '') + ' ⌄</button>'
-      + '<button class="ed-ic" aria-label="Compartilhar">⤴</button><button class="ed-ic" aria-label="Ajustes">⚙</button>'
-      + '<button class="ed-ic" aria-label="Desfazer">↶</button><button class="ed-ic" aria-label="Refazer">↷</button></div>'
+      + '<div class="ed-arquivo"><button class="ed-nomearq">' + (nome || 'Projeto do Vulcão').replace(/\.[^.]+$/, '') + ' <span class="ed-setaq">' + IC.baixo + '</span></button>'
+      + '<button class="ed-ic" aria-label="Compartilhar">' + IC.share + '</button><button class="ed-ic" aria-label="Ajustes">' + IC.gear + '</button>'
+      + '<button class="ed-ic ed-div" aria-label="Desfazer">' + IC.undo + '</button><button class="ed-ic" aria-label="Refazer">' + IC.redo + '</button></div>'
       + '<div class="fx-rolagem">'
       + '<div class="fx-pista"><span class="fx-onda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12h2l2-5 3 10 3-8 2 4h4"/></svg></span>'
       + '<div class="fx-pinfo"><b id="fx-pista-nome">—</b><span class="fx-selchip" id="fx-pista-sub">—</span></div></div>'
@@ -3559,7 +3559,168 @@
     fxPintar();
   }
 
-  setTimeout(function () { montarEfeitos(); }, 140);
+  setTimeout(function () { montarEfeitos(); if (window.__pixel) window.__pixel(); }, 140);
+
+
+  // ---- ícones de linha (o mockup não usa glifos de fonte) ---------------
+  var IC = {
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4"/><path d="M8.2 7.6L12 3.8l3.8 3.8"/><path d="M5.4 12.4v7.4h13.2v-7.4"/></svg>',
+    gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3.2v2.3M12 18.5v2.3M4.5 12H2.2M21.8 12h-2.3M6.7 6.7 5.1 5.1M18.9 18.9l-1.6-1.6M17.3 6.7l1.6-1.6M5.1 18.9l1.6-1.6"/></svg>',
+    undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.8 5.6 4.6 9.8l4.2 4.2"/><path d="M4.6 9.8h9.1a5.7 5.7 0 0 1 0 11.4h-3.4"/></svg>',
+    redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15.2 5.6l4.2 4.2-4.2 4.2"/><path d="M19.4 9.8h-9.1a5.7 5.7 0 0 0 0 11.4h3.4"/></svg>',
+    baixo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg>',
+    lapis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l.9-4.2L15.6 5a2.1 2.1 0 0 1 3 0l.4.4a2.1 2.1 0 0 1 0 3L8.2 19.1z"/></svg>',
+    doc: '<svg viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5.5 3.5h21l8 8v29h-29z"/><path d="M26.5 3.5v8h8"/><path d="M13.5 25.5v-2.5M17.5 27v-6M21.5 28v-8M25.5 26.5v-5"/></svg>',
+    fer: {
+      cortar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.4" cy="18" r="2.6"/><circle cx="17.6" cy="18" r="2.6"/><path d="M8.2 16.1 18 4.6M15.8 16.1 6 4.6"/></svg>',
+      dividir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 12v-4M7.5 12V6.5M11 12v-6M14.5 12V6.5M18 12v-4"/><path d="M2.5 16h19"/></svg>',
+      aparar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v9a5 5 0 0 0 5 5h9"/><path d="M12 5v9a4 4 0 0 0 4 4h4"/></svg>',
+      copiar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="3.5" width="11" height="14" rx="2"/><path d="M15.5 20.5h-9a2 2 0 0 1-2-2v-11"/></svg>',
+      colar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5" width="13" height="15.5" rx="2"/><path d="M9.5 5V3.5h5V5"/></svg>',
+      fx: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l1.7 4.6 4.6 1.7-4.6 1.7L12 16.2l-1.7-4.6L5.7 9.9l4.6-1.7z"/><path d="M18 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>',
+      snap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 8.5h16M4 12h16M4 15.5h16M8.5 4v16M12 4v16M15.5 4v16"/></svg>'
+    },
+    tr: {
+      inicio: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2.2v14H6zM19.5 5.4v13.2L9.8 12z"/></svg>',
+      tocar: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 4.6 20 12 7.5 19.4z"/></svg>',
+      pausa: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="4.8" width="3.4" height="14.4" rx="1"/><rect x="13.6" y="4.8" width="3.4" height="14.4" rx="1"/></svg>',
+      rec: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6.4"/></svg>',
+      parar: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2.2"/></svg>',
+      loop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3l2.2 2.1"/><path d="M19.5 5.2v3.9h-3.9"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3l-2.2-2.1"/><path d="M4.5 18.8v-3.9h3.9"/></svg>'
+    }
+  };
+
+
+  // ---- passe pixel perfect: medidas tiradas do mockup do dono -----------
+  function pixelCss() {
+    var velho = document.getElementById('vm-pixel');
+    var s = document.createElement('style');
+    s.id = 'vm-pixel';
+    s.textContent = ''
+      + '/* ===== passe pixel perfect (menos a cor), medidas do mockup 390 ===== */'
+      + '.ed-topo{height:60px!important;padding:0 21.3px!important;gap:2px!important}'
+      + '.ed-topo>button{width:37.3px!important;height:37.3px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:0!important;color:#e9eff7!important;background:none!important;border:0!important}'
+      + '.ed-topo>button svg{width:28px!important;height:28px!important}'
+      + '.ed-marca{gap:12px!important;margin-right:29.3px!important}'
+      + '.ed-logo,.ed-logo img{width:36px!important;height:36px!important}'
+      + '.ed-nome{font-size:26.7px!important;font-weight:700!important;letter-spacing:-.025em!important}'
+      + '.ed-arquivo{height:54.7px!important;padding:0 5.3px 0 21.3px!important;gap:0!important;border-bottom:1px solid #17171a!important}'
+      + '.ed-nomearq{font-size:20px!important;font-weight:600!important;padding:0!important;color:#e9edf3!important;display:flex!important;align-items:center!important;gap:8px!important}'
+      + '.ed-setaq{display:inline-flex!important;width:20px;height:20px;color:#8f959e}'
+      + '.ed-setaq svg{width:20px;height:20px}'
+      + '.ed-ic{width:53.3px!important;height:54.7px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:0!important;color:#ccd5e0!important;background:none!important;border:0!important;border-radius:0!important}'
+      + '.ed-ic svg{width:28px!important;height:28px!important}'
+      + '.ed-ic.ed-div{box-shadow:-1px 0 0 #1d1d21}'
+      + '#vm-abas{height:77.3px!important;padding:0 5.3px!important;gap:0!important;background:rgba(9,9,10,.97)!important;border-top:1px solid rgba(255,255,255,.09)!important}'
+      + '#vm-abas button{flex:1 1 0!important;height:100%!important;padding:8px 0 0!important;gap:5.3px!important;background:none!important;border:0!important;border-radius:0!important;color:#8a9099!important;font:500 15.3px/1 system-ui,sans-serif!important}'
+      + '#vm-abas button .ico{height:29.3px!important;font-size:0!important;line-height:0!important}'
+      + '#vm-abas button .ico svg{width:29.3px!important;height:29.3px!important;stroke-width:1.55!important}'
+      + '#vm-abas button.ativa{color:#ff8a33!important;background:none!important;border:0!important}'
+      + '#vm-abas button.ativa::after{display:none!important}'
+      + '#vm-abas button:active{background:rgba(255,255,255,.05)!important}'
+      + '#vm-t-exportar .xp-rolagem{padding:18.7px 21.3px 24px!important;gap:0!important}'
+      + '.xp-cartao{border-radius:16px!important;padding:16px 18.7px!important;min-height:117.3px!important;gap:17.3px!important}'
+      + '.xp-ico{width:58.7px!important;height:64px!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#cfd5dd!important;position:relative;display:flex!important;align-items:flex-end!important;justify-content:center!important;padding-bottom:6.7px!important}'
+      + '.xp-ico svg{position:absolute;inset:0;width:58.7px;height:64px}'
+      + '.xp-ico b{position:relative;font:700 13.3px system-ui,sans-serif;letter-spacing:.02em;color:#cfd5dd}'
+      + '.xp-info b{font-size:20px!important;font-weight:700!important}'
+      + '.xp-info span{font-size:16.7px!important;margin-top:1px!important;color:#8e949c!important}'
+      + '.xp-lapis{color:#a9b0b9!important;padding:5.3px!important}'
+      + '.xp-lapis svg{width:25.3px;height:25.3px}'
+      + '.xp-abas{margin-top:18.7px!important;height:48px!important;padding:4px!important;border-radius:10px!important;gap:0!important}'
+      + '.xp-abas button{font-size:20px!important;font-weight:600!important;border-radius:8px!important;padding:0!important;position:relative!important}'
+      + '.xp-abas button+button::before{content:""!important;position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:25.3px;background:rgba(255,255,255,.13)}'
+      + '.xp-abas button.on::before,.xp-abas button.on+button::before{display:none!important}'
+      + '.xp-titulo{font-size:20px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;color:#f0f2f5!important;margin:40px 0 17.3px!important}'
+      + '.xp-lista{border-radius:16px!important}'
+      + '.xp-linha{height:77.3px!important;padding:0 21.3px!important;gap:0!important;border-top:1px solid rgba(255,255,255,.07)!important}'
+      + '.xp-linha span{font-size:20px!important;font-weight:500!important}'
+      + '.xp-linha span small{font-size:16.7px!important;font-weight:400!important;margin-top:2px!important;color:#8b9098!important}'
+      + '.xp-linha b{font-size:20px!important;font-weight:400!important;color:#a7adb6!important;margin-right:12px!important}'
+      + '.xp-linha i{color:#8b9199!important}'
+      + '.xp-linha i svg{width:24px!important;height:24px!important}'
+      + '.xp-linha i.lapis{margin-right:8px!important}'
+      + '.xp-linha i.lapis svg{width:25.3px!important;height:25.3px!important}'
+      + '.xp-linha .chip{display:none!important}'
+      + '.xp-normal{margin-top:20px!important;height:77.3px!important;border-radius:12px!important;padding:0 21.3px!important}'
+      + '.xp-normal b{font-size:20px!important;font-weight:600!important}'
+      + '.xp-normal small{font-size:16.7px!important;margin-top:2px!important;color:#8b9098!important}'
+      + '.xp-chave{width:64px!important;height:37.3px!important;border-radius:14px!important}'
+      + '.xp-chave::after{width:29.3px!important;height:29.3px!important;border-radius:11px!important;top:4px!important;left:4px!important}'
+      + '.xp-chave.on::after{transform:translateX(26.7px)!important}'
+      + '.xp-primario{margin-top:29.3px!important;height:53.3px!important;padding:0!important;border-radius:10px!important;font-size:20px!important;font-weight:600!important;gap:10.7px!important}'
+      + '.xp-primario svg{width:26.7px!important;height:26.7px!important}'
+      + '.xp-secundarias{margin-top:14.7px!important;gap:14.7px!important}'
+      + '.xp-secundarias button{height:48px!important;border-radius:10px!important;font-size:18.7px!important;font-weight:600!important;padding:0!important;gap:9.3px!important}'
+      + '.xp-secundarias button svg{width:22.7px!important;height:22.7px!important}'
+      + '.xp-nota{margin:16px 0 0!important;font-size:15.3px!important;color:#7c828a!important}'
+      + '.mx-faixas{padding:18.7px 21.3px 13.3px!important;gap:13.3px!important}'
+      + '.mx-faixa{border-radius:16px!important;padding:0 0 13.3px!important;gap:0!important;min-width:0!important}'
+      + '.mx-faixa .barra{height:9.3px!important;border-radius:4px!important;margin:5.3px 5.3px 0!important}'
+      + '.mx-faixa .nome{font-size:16px!important;font-weight:600!important;color:#e9edf3!important;background:rgba(255,255,255,.07)!important;border-radius:8px!important;margin:8px 6.7px 0!important;padding:8px 4px!important}'
+      + '.mx-faixa .pan{padding:8px 6.7px 0!important;gap:6.7px!important}'
+      + '.mx-faixa .pan .regua{border-radius:16px!important;padding:0 6.7px!important;height:32px!important;background:rgba(255,255,255,.06)!important;font-size:13.3px!important}'
+      + '.mx-faixa .pan-pilula{border-radius:16px!important;height:32px!important;padding:0 6.7px!important}'
+      + '.mx-faixa .pan-valor{border-radius:16px!important;height:32px!important;font-size:14px!important}'
+      + '.mx-faixa .ms{margin-top:9.3px!important;gap:6.7px!important}'
+      + '.mx-faixa .ms button{width:37.3px!important;height:36px!important;border-radius:8px!important;font-size:16px!important}'
+      + '.mx-faixa .corpo{padding:10.7px 6.7px 0!important;gap:2px!important}'
+      + '.mx-faixa .escala{width:20px!important;font-size:12px!important;color:#7c838c!important}'
+      + '.mx-faixa .metros{width:21.3px!important;gap:4px!important}'
+      + '.mx-faixa .val{font-size:14.7px!important;height:32px!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(255,255,255,.06)!important;border-radius:8px!important;margin:10.7px 6.7px 0!important}'
+      + '.mx-transp{padding:13.3px 21.3px 10.7px!important;gap:10.7px!important}'
+      + '.mx-linha1{font-size:16.7px!important}'
+      + '.mx-botoes{gap:13.3px!important}'
+      + '.mx-botoes button{height:45.3px!important;border-radius:17px!important;flex:1 1 0!important;max-width:none!important}'
+      + '.mx-botoes button svg{width:25.3px;height:25.3px}'
+      + '.mx-botoes button#mx-rec{flex:0 0 70.7px!important;height:70.7px!important;border-radius:50%!important}'
+      + '.fx-rolagem{padding:18.7px 21.3px 18.7px!important;gap:14.7px!important}'
+      + '.fx-pista{border-radius:16px!important;padding:16px 18.7px!important}'
+      + '.fx-pinfo b{font-size:20px!important}'
+      + '.fx-cab{margin-top:8px!important}'
+      + '.fx-cab b{font-size:22.7px!important;font-weight:700!important}'
+      + '.fx-add{border-radius:13.3px!important;padding:9.3px 16px!important;font-size:17.3px!important}'
+      + '.fx-card{border-radius:16px!important}'
+      + '.fx-topo{padding:16px 16px!important}'
+      + '.fx-tit b{font-size:20px!important}'
+      + '.fx-tit small{font-size:16.7px!important}'
+      + '.fx-chave{width:64px!important;height:37.3px!important;border-radius:14px!important}'
+      + '.fx-chave::after{width:29.3px!important;height:29.3px!important;border-radius:11px!important}'
+      + '.fx-chave.on::after{transform:translateX(26.7px)!important}'
+      + '.fx-pe{padding:13.3px 21.3px calc(13.3px + env(safe-area-inset-bottom))!important;gap:14.7px!important}'
+      + '.fx-pe button{height:46.7px!important;border-radius:10px!important;font-size:18.7px!important}'
+      + '.ed-regua{height:36px!important}'
+      + '.ed-pista{height:173.3px!important}'
+      + '.ed-cab{height:48px!important;flex:0 0 48px!important}'
+      + '.ed-cab .ed-seta{width:45.3px!important;height:48px!important}'
+      + '.ed-cab .ed-seta svg{width:21.3px;height:21.3px}'
+      + '.ed-cab .ed-ondaic{width:45.3px!important;height:48px!important}'
+      + '.ed-cab .ed-ondaic svg{width:25.3px;height:25.3px}'
+      + '.ed-cab .ed-titulo{font-size:18px!important;font-weight:600!important;color:#eef2f7!important}'
+      + '.ed-cab button.ed-acao{width:45.3px!important;height:48px!important}'
+      + '.ed-cab button.ed-acao svg{width:22.7px;height:22.7px}'
+      + '.ed-lado{width:80px!important;padding:8px 8px 6.7px!important;gap:8px!important}'
+      + '.ed-lado .ed-ms button{width:33.3px!important;height:33.3px!important;border-radius:7px!important;font-size:14.7px!important}'
+      + '.ed-lado .ed-db{font-size:14px!important;color:#8b9199!important}'
+      + '.ed-ferramentas{padding:13.3px 20px!important;gap:8px!important}'
+      + '.ed-ferramentas button{height:61.3px!important;border-radius:7px!important;font-size:13.3px!important;gap:5.3px!important;background:#1b1b1e!important;border:0!important;color:#dfe4ea!important}'
+      + '.ed-ferramentas button .ico{height:29.3px!important;font-size:0!important;display:flex!important;align-items:center!important;justify-content:center!important}'
+      + '.ed-ferramentas button .ico svg{width:29.3px!important;height:29.3px!important;stroke-width:1.6!important}'
+      + '.ed-ferramentas button.ativa{background:#2b1a0c!important;color:#ff8a33!important;box-shadow:inset 0 0 0 1.5px rgba(255,106,0,.65)!important}'
+      + '.ed-status{padding:9.3px 21.3px!important;font-size:17.3px!important;gap:16px!important}'
+      + '.ed-status b{font-size:20px!important;font-weight:700!important;color:#f0f2f5!important}'
+      + '.ed-status .fmt{color:#8b9199!important}'
+      + '.ed-transporte{padding:10.7px 21.3px 13.3px!important;gap:13.3px!important}'
+      + '.ed-transporte button{height:45.3px!important;border-radius:17px!important;flex:1 1 0!important;font-size:0!important;display:flex!important;align-items:center!important;justify-content:center!important}'
+      + '.ed-transporte button svg{width:25.3px!important;height:25.3px!important}'
+      + '.ed-transporte button.rec{flex:0 0 70.7px!important;height:70.7px!important;border:2.5px solid #ff3b30!important;border-radius:50%!important;background:#140708!important}'
+      + '.ed-transporte button.rec svg{width:24px!important;height:24px!important;color:#ff3b30!important}';
+    document.head.appendChild(s);
+    if (velho) velho.remove();
+    window.__pixel = pixelCss;
+  }
+  pixelCss();
 
   // ---- API para testes e para o resto da casa --------------------------
   window.VULCAO_MOBILE = {

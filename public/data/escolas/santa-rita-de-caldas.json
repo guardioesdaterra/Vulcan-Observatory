@@ -1,0 +1,143 @@
+{
+ "slug": "santa-rita-de-caldas",
+ "nome": "Santa Rita de Caldas",
+ "uf": "MG",
+ "ibge": "3159209",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2023,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "microdados_ed_basica_2023.csv",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 8,
+  "por_rede": {
+   "Estadual": 2,
+   "Municipal": 5,
+   "Privada": 1
+  },
+  "matriculas": {
+   "total": 1234,
+   "infantil": 277,
+   "fundamental": 709,
+   "medio": 216,
+   "eja": 32
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "31124940",
+   "nome": "EE DONA RITA AMELIA DE CARVALHO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "RIO CLARO",
+   "matriculas": {
+    "total": 540,
+    "infantil": 0,
+    "fundamental": 292,
+    "medio": 216,
+    "eja": 32
+   }
+  },
+  {
+   "co_entidade": "31124966",
+   "nome": "EM Dª RITA ESMERALDA DE CARVALHO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA NOVA",
+   "matriculas": {
+    "total": 169,
+    "infantil": 27,
+    "fundamental": 142,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124958",
+   "nome": "EM PROFESSORA MARIA CONCEICAO MARTINS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 161,
+    "infantil": 26,
+    "fundamental": 135,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31349038",
+   "nome": "CENTRO MUNICIPAL DE EDUCACAO INFANTIL PROFESSORA ANA LUIZA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA NOVA",
+   "matriculas": {
+    "total": 121,
+    "infantil": 121,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124974",
+   "nome": "EE CARLOS MAGNO DE CARVALHO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 112,
+    "infantil": 0,
+    "fundamental": 112,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31285242",
+   "nome": "CENTRO DE EDUCACAO INFANTIL MONSENHOR ALDERIGI",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "NOSSA SENHORA APARECIDA",
+   "matriculas": {
+    "total": 68,
+    "infantil": 68,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127701",
+   "nome": "EM PREF NESTOR MARTINS",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "PIAO",
+   "matriculas": {
+    "total": 41,
+    "infantil": 13,
+    "fundamental": 28,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256609",
+   "nome": "PEM PINGO DE GENTE",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 22,
+    "infantil": 22,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}
