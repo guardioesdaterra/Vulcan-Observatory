@@ -3155,7 +3155,14 @@
       + '.fx-linha input[type=range]{flex:1 1 auto;height:18px;-webkit-appearance:none;background:none}'
       + '.fx-linha input[type=range]::-webkit-slider-runnable-track{height:3px;background:#2a2a2a;border-radius:2px}'
       + '.fx-linha input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:7px;background:#ff6a00;margin-top:-6px}'
-      + '.fx-curva{margin-top:2px;background:#080808;border:1px solid #1c1c1c;border-radius:12px;height:78px}'
+      + '.fx-curva{margin-top:2px;background:#080808;border:1px solid #1c1c1c;border-radius:12px;height:104px}'
+      + '.fx-resumo{margin-top:auto;background:#0e0e0e;border:1px solid #1d1d1d;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}'
+      + '.fx-resumo h4{margin:0;font:600 12px system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6f6f6f}'
+      + '.fx-resumo .lin{display:flex;align-items:center;gap:8px;font:500 12.5px system-ui,sans-serif;color:#b8b8b8}'
+      + '.fx-resumo .lin b{margin-left:auto;color:#e8e8e8;font-weight:600}'
+      + '.fx-resumo .pontos{display:flex;gap:4px}'
+      + '.fx-resumo .pontos i{width:7px;height:7px;border-radius:4px;background:#2a2a2a}'
+      + '.fx-resumo .pontos i.on{background:#ff6a00;box-shadow:0 0 6px rgba(255,106,0,.8)}'
       + '.fx-curva canvas{display:block;width:100%;height:100%}'
       + '.fx-preset{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;background:#1a1a1a;border:1px solid #262626;'
       + 'border-radius:9px;padding:5px 9px;font:600 11px system-ui,sans-serif;color:#c9c9c9}'
@@ -3209,6 +3216,20 @@
     var pn = alvo.querySelector('#fx-pista-nome'); if (pn) pn.textContent = nomeP;
     var arqFx = alvo.querySelector('.ed-nomearq');
     if (arqFx) arqFx.textContent = (nome || 'Projeto do Vulcão').replace(/\.[^.]+$/, '').replace(/[<>&]/g, '') + ' ⌄';
+    var lig = 0;
+    ['nr', 'comp', 'eq'].forEach(function (q) { if (FX[q].on) lig++; });
+    var nl = alvo.querySelector('#fx-nlig'); if (nl) nl.textContent = lig + ' de 3';
+    var pts = alvo.querySelectorAll('#fx-pontos i');
+    if (pts.length === 3) {
+      var ordem = ['nr', 'comp', 'eq'];
+      for (var pi = 0; pi < 3; pi++) pts[pi].classList.toggle('on', !!FX[ordem[pi]].on);
+    }
+    if (typeof resumoMistura === 'function') {
+      var rr = resumoMistura();
+      var p1 = alvo.querySelector('#fx-pico'); if (p1) p1.textContent = rr.pico;
+      var p2 = alvo.querySelector('#fx-lufs'); if (p2) p2.textContent = rr.lufs;
+      var p3 = alvo.querySelector('#fx-dur'); if (p3) p3.textContent = rr.dur;
+    }
     var ps = alvo.querySelector('#fx-pista-sub');
     if (ps) ps.textContent = 'Pista ' + (selecionada + 1) + ' · ' + fmt(duracaoTotal());
     fxCurva();
@@ -3317,6 +3338,12 @@
         + '<span class="fx-preset">Predefinição: ' + FX.comp.preset + '</span>')
       + card('eq', iconeEQ, 'Equalizador gráfico', 'Abre a curva de 8 faixas', '')
       + '<button class="fx-card" id="fx-mais" style="display:flex;align-items:center;justify-content:center;padding:14px;color:#9a9a9a;font:600 13px system-ui,sans-serif;background:#0b0b0b">+ Adicionar efeito</button>'
+      + '<div class="fx-resumo"><h4>Resumo da cadeia</h4>'
+      + '<div class="lin"><span>Efeitos ligados</span><span class="pontos" id="fx-pontos"><i></i><i></i><i></i></span><b id="fx-nlig">0 de 3</b></div>'
+      + '<div class="lin"><span>Pico da mistura</span><b id="fx-pico">—</b></div>'
+      + '<div class="lin"><span>Loudness</span><b id="fx-lufs">—</b></div>'
+      + '<div class="lin"><span>Duração</span><b id="fx-dur">—</b></div>'
+      + '</div>'
       + '</div>'
       + '<div class="fx-pe"><button id="fx-prev"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg> Pré-ouvir</button>'
       + '<button id="fx-aplicar">Aplicar na pista</button></div>';
