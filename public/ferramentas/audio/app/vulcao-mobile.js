@@ -2484,6 +2484,35 @@
       + '#vm-abas button.ativa::after{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);'
       + 'width:26px;height:2.5px;border-radius:2px;background:#ff6a00;box-shadow:0 0 10px rgba(255,106,0,.85)}'
       + '#vm-abas button:active{background:#1d1d1d!important}'
+      // densidade e tipos na segunda passada (Exportar)
+      + '.xp-cartao{padding:14px 16px;border-radius:18px}'
+      + '.xp-ico{width:52px;height:52px;border-radius:13px;font-size:11.5px}'
+      + '.xp-info b{font-size:15px}'
+      + '.xp-info span{font-size:12px}'
+      + '.xp-abas button{padding:11px 0;font-size:13.5px;border-radius:12px}'
+      + '.xp-titulo{font-size:12.5px;margin:6px 2px -1px}'
+      + '.xp-linha{padding:15px 14px}'
+      + '.xp-linha span{font-size:15px}'
+      + '.xp-linha span small{font-size:12px}'
+      + '.xp-linha b{font-size:13.5px}'
+      + '.xp-normal{padding:15px 14px}'
+      + '.xp-normal b{font-size:15px}'
+      + '.xp-normal small{font-size:12px}'
+      + '.xp-chave{width:54px;height:32px;border-radius:16px}'
+      + '.xp-chave::after{width:26px;height:26px;border-radius:13px}'
+      + '.xp-chave.on::after{transform:translateX(22px)}'
+      + '.xp-primario{padding:18px;font-size:16px;border-radius:16px}'
+      + '.xp-secundarias button{padding:16px 6px;font-size:13.5px}'
+      // Efeitos: mais respiro nos cartões
+      + '.fx-topo{padding:14px 12px}'
+      + '.fx-tit b{font-size:14px}'
+      + '.fx-tit small{font-size:11.5px}'
+      + '.fx-chave{width:44px;height:26px;border-radius:13px}'
+      + '.fx-chave::after{width:20px;height:20px}'
+      + '.fx-chave.on::after{transform:translateX(18px)}'
+      + '.fx-pe button{height:48px;font-size:14px}'
+      + '.fx-cab b{font-size:16px}'
+      + '.fx-add{padding:8px 12px;font-size:12.5px}'
       + '.xp-cartao{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:12px 14px}'
       + '.xp-ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;'
       + 'background:rgba(255,106,0,.14);color:#ff8a33;font:700 11px system-ui,sans-serif;letter-spacing:.06em;box-shadow:inset 0 0 0 1px rgba(255,106,0,.28)}'
@@ -3010,10 +3039,12 @@
   }
 
   function alturaMetro(nivel) {
-    if (!nivel || nivel <= 0.0005) return 1;
+    // escala de -48 a 0 dBFS, para o medidor usar o curso inteiro como no mockup
+    if (!nivel || nivel <= 0.0004) return 1;
     var db = 20 * Math.log10(nivel);
-    if (db < -60) db = -60;
-    return Math.max(1, Math.min(100, Math.round((db + 60) / 60 * 100)));
+    if (db < -48) db = -48;
+    if (db > 0) db = 0;
+    return Math.max(1, Math.min(100, Math.round((db + 48) / 48 * 100)));
   }
 
   function mxEscala() {
