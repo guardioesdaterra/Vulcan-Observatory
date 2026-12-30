@@ -102,12 +102,66 @@
     return null;
   }
 
+  // ---- texturas de papel: um padrão por região do app
+  var TEXTURAS = { linho: null, fibra: null, kraft: null, arroz: null };
+  var padroes = {};
+  var carregando = {};
+  function textura(nome) {
+    if (TEXTURAS[nome] !== null) return TEXTURAS[nome];
+    if (!carregando[nome]) {
+      carregando[nome] = true;
+      var img = new Image();
+      img.onload = function () { TEXTURAS[nome] = img; };
+      img.src = 'images/papel-' + nome + '.png';
+    }
+    return null;
+  }
+  Object.keys(TEXTURAS).forEach(textura);
+
+  function padrao(ctx, cor, nome) {
+    var img = textura(nome);
+    if (!img) return null;
+    var k = cor + '|' + nome;
+    if (padroes[k]) return padroes[k];
+    var t = document.createElement('canvas');
+    t.width = t.height = 128;
+    var c = t.getContext('2d');
+    c.fillStyle = cor;
+    c.fillRect(0, 0, 128, 128);
+    c.globalAlpha = 0.5;
+    c.globalCompositeOperation = 'overlay';
+    c.drawImage(img, 0, 0, 128, 128);
+    var p = ctx.createPattern(t, 'repeat');
+    padroes[k] = p;
+    return p;
+  }
+
+  function texturaDaRegiao(x, y, w, h) {
+    var altura = (this.canvas && this.canvas.height) || 800;
+    if (w > 500 && h < 130) return 'linho';       // faixas horizontais (barras)
+    if (x < 240 && w < 260) return 'fibra';       // coluna de faixas
+    if (y > altura - 170) return 'arroz';         // rodapé
+    if (w > 400 && h > 200) return 'kraft';       // área grande de faixas
+    return null;
+  }
+
   var fillRectOriginal = P.fillRect;
   P.fillRect = function (x, y, w, h) {
     var atual = this.fillStyle;
     var rgb = parse(atual);
     var area = Math.abs(w * h);
     if (!rgb || area < 250) return fillRectOriginal.apply(this, arguments);
+    if (area > 20000 && lum(rgb) < 0.22) {
+      var nome = texturaDaRegiao.call(this, x, y, w, h);
+      if (nome) {
+        var pat = padrao(this, 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')', nome);
+        if (pat) {
+          this.fillStyle = pat;
+          try { return fillRectOriginal.apply(this, arguments); }
+          finally { this.fillStyle = atual; }
+        }
+      }
+    }
     var novo = fundoClaro(rgb) || (MAP[key(rgb)] ? parse('rgba(' + MAP[key(rgb)] + ',1)') : null);
     if (!novo) return fillRectOriginal.apply(this, arguments);
     this.fillStyle = 'rgba(' + novo[0] + ',' + novo[1] + ',' + novo[2] + ',1)';
@@ -120,6 +174,8 @@
     var atual = this.fillStyle;
     var rgb = parse(atual);
     var novo = rgb && (fundoClaro(rgb) || (MAP[key(rgb)] ? parse('rgba(' + MAP[key(rgb)] + ',1)') : null));
+    // face clara de botão (mesma cor do texto do tema) também escurece
+    if (!novo && rgb && lum(rgb) > 0.75 && sat(rgb) < 0.22) novo = [42, 31, 24, 1];
     if (!novo) return fillOriginal.apply(this, arguments);
     this.fillStyle = 'rgba(' + novo[0] + ',' + novo[1] + ',' + novo[2] + ',1)';
     try { return fillOriginal.apply(this, arguments); }
