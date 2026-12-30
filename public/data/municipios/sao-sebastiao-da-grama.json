@@ -5,10 +5,10 @@
  "ibge": 3550803,
  "lat": -21.7108,
  "lon": -46.8208,
- "generated_at": "2026-12-29T20:11:33.356Z",
+ "generated_at": "2026-12-30T16:20:36.552Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "title": "São Sebastião da Grama",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "São Sebastião da Grama é um município brasileiro do estado de São Paulo. Sua população estimada em 2026 era de 10.484 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "qid": "Q1648307",
    "url": "https://www.wikidata.org/wiki/Q1648307",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "title": "ISS006-E-38286 - View of Brazil.jpg",
@@ -56,7 +56,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7108,-46.8208"
   },
   "inat": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "place_id": 25316,
    "place": "São Sebastião da Grama, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=25316&quality_grade=research",
@@ -188,7 +188,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "name": "Câmara Municipal de São Sebastião da Grama",
    "site": "https://www.camarassgrama.sp.gov.br/",
    "items": [],
@@ -196,7 +196,7 @@
    "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
   },
   "culture": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "counts": {
     "agente_cultural": 1
    },
@@ -219,7 +219,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -292,7 +292,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -302,7 +302,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "areas": [],
    "rivers": [],
    "springs": [],
@@ -315,7 +315,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "title": "História",
@@ -351,7 +351,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "population": {
     "value": 10441,
     "year": 2022
@@ -373,12 +373,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "see": [
     {
      "name": "Museu Prefeito Araken Cruz",
@@ -403,7 +403,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "name": "Cachoeira do Fartura",
@@ -421,7 +421,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "name": "Centro Cultural",
@@ -468,7 +468,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "kind": "guia",
@@ -511,7 +511,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -520,8 +520,15 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
+    {
+     "title": "Previsão do tempo hoje para São Sebastião da Grama (SP): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+     "url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxPeUVrNWRuR0Y3ZkkwMElXVEVac0xYcDJOWC1yWk8yQUhEaWxXQUtac0YtTzdScDZTRkhkOVYxRlNaZEtTSXgxMlB3cDlFYkdOOGtoTm1YVVh4Ul9EMW5zRFhNYmY4emV0WVZzRGg0V3lGUVNIVGh3UkZJSDFKR1lEVktwU0FFMkFadnkzaURIM09ZTkg1Q2dUeUh0VERYRkd0YzhMZGxYV0U4b2dyQlZLeEJZaG81RTFxRlVmM1VIeHE1S1NHY092c055QTAyRjBVVnpPQmFTNVlidGpLQUkweFlxV3hfVTMtUHQ5bnZDcUR1VGIzY21PQmxTMklKcWM3UWFIUnRPVDRVakY0a3YwMFBBbjRxM25kSVNFMUU5eWJYMEhsSkg2ZmtBSHFkSmRvc1Rnd25fblhKRUFLTGV6Z09Ka3NIc1HSAdYCQVVfeXFMUDZWVlFiRGwwbUY1LTdNRlVaY0xDLWw0Y2k4MEhydU1DQ2tYdFZfVnlKYXNoN3gySHhHUkVNNXQ0bzZUblU5MnlSaTJKcHhDQklaRnRNOWJzNU5DQlk2VWVDNjdEeXUxdS1DVmNwZEhlT0VwN29GY2VrU1ZfeU1tZ1FOdWdLUDE3WFNzMFZCTndUNjRxSGs1dnRCc2NOQzBISTVocl84Ml9kb2tZMDV4bHdQLWxoNW5YTU1QR0tRZlU5ZzlqdEx5eEw0MGJkaDBKYXd0NmtFZlhNU0FKZWNpRThidkN2TU9TUGE1TkMwX2NmM281TzhJRXdiaDZFSW9rT1BOLXB3bEw2U1ZKcXFhdXpTOEx1dXQtLW9OTWstZ3JRaENmNHBOeG9QNkdXbmFaT01UREJkbTVzRFM0MGpXTUs5V09PcVdhal8yczA2a0UwX3ZDc21R?oc=5",
+     "source": "G1",
+     "date": "2026-12-24",
+     "collected": false
+    },
     {
      "title": "Previsão do tempo hoje para São Sebastião da Grama (SP): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
      "url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxPOUYxc2tVMmYzUnZ3WWlGVFQ2ajNYa3J3Y0FIU2Z0bW4tLUlSNElEYnlwaVBhX0RFTE1iR0RjUm5qTUstN2kzT2JnNmIxbkhCcElxUl8zQW55bHRRY0ZuRkg2MGplVWlkeGZQUlZYQ0R4RmZaSHQwQ3RrTUFVWTk3UjdPQjFhVUtNc25LRE1SZklRQkQ1ZTdHZHZSbkNkMWRaaTdqSWthNXp5T3F4dlpGbGZobTlEMUs1RTBodmNyYVo1UGJZallRUFRINXk0c2hObTAzS2JBUFZSNEdYNVQtZzJzNzBNWU9RVEU4QVV0UHlxaEc5alQzQnd4TF91TXQ0c2MtV3F4bi10c1hfMDNjS0tWWk1USlFVZXA3RHdnYTR1N3h60gGzAkFVX3lxTFAtbnk4Y1Y5bTBlZkFFLVFGeHBHR3M3X2JlVG03M2Vqd19fNThaeDUzQ1VwdlJ0MWZfQjZ3bGlTZ0ZjUGp0bmJxejlhLXQ0c21hV1lfeGdQRkExaUdiczNST0ZURFQtSVVzdEstbHRoZmVFZ1FSbWhzSXo3dUk5RFYyaHpad2tMR1RYVVhZN0VkRzhaOEtTTlF6ZER5TWNjYTIwOHYyVDZWLTlxVnZoZ2NabGNBOXplVmhGU09ObkFHU2c3dXBjSVc5ZWhZYlFZSmVfaGJ3MmQ5cUhuU2gzQmtUcVZiTUZHSTZCaWExaXE3V2o2NFFqZ3gzOXI3V1FSTEZHUW9oTlI5ekUybmliY3RxRHRXZWtucjJKUnhydHNHNTB3d2tkTjFSVG9yRnZOVGJsMUE?oc=5",
@@ -544,15 +551,15 @@
      "collected": false
     },
     {
-     "title": "Cultura",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA4Q3lGN2JwY1JhSU0waEtaZzhFMUhtODN4STFPMzJjLVA4ZWQ2Tkc2R1dFd0RtMDNnZzk2QlNlOUZ6TkJqODB2Zjk1NzhiX19oNm9VWXZJRDU1YVdRNXIyZHpVdTVtQzlSVFJCRVRCNXZ0SjJsTm1iajdRTEJmcDA?oc=5",
+     "title": "Administração do Cemitério",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWHN2MmNHaXpCcGxXZUJMeHVheGRLRnlrTEJ2VDNDem1YLWp2WEI5LXlwVFo2cldlOWpGOGI2LXVrUUdTcU9pTE8ybzR0ZGJ0eF90RWl2MUpDRzdwOXpCLVM2SWVNZTRhN2JOdVNBMW10R1Yzam1Wc3NkYUVHTFJxN0tUQS1FTDVwN0V0QjVKVFk4OGdRSmVOUw?oc=5",
      "source": "Prefeitura de São Sebastião da Grama",
      "date": "2026-11-24",
      "collected": false
     },
     {
-     "title": "Administração do Cemitério",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWHN2MmNHaXpCcGxXZUJMeHVheGRLRnlrTEJ2VDNDem1YLWp2WEI5LXlwVFo2cldlOWpGOGI2LXVrUUdTcU9pTE8ybzR0ZGJ0eF90RWl2MUpDRzdwOXpCLVM2SWVNZTRhN2JOdVNBMW10R1Yzam1Wc3NkYUVHTFJxN0tUQS1FTDVwN0V0QjVKVFk4OGdRSmVOUw?oc=5",
+     "title": "Cultura",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA4Q3lGN2JwY1JhSU0waEtaZzhFMUhtODN4STFPMzJjLVA4ZWQ2Tkc2R1dFd0RtMDNnZzk2QlNlOUZ6TkJqODB2Zjk1NzhiX19oNm9VWXZJRDU1YVdRNXIyZHpVdTVtQzlSVFJCRVRCNXZ0SjJsTm1iajdRTEJmcDA?oc=5",
      "source": "Prefeitura de São Sebastião da Grama",
      "date": "2026-11-24",
      "collected": false

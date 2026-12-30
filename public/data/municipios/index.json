@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T20:11:33.356Z",
+ "generated_at": "2026-12-30T16:20:36.552Z",
  "cities": [
   {
    "slug": "caldas",
@@ -25,7 +25,7 @@
     "news": 40,
     "camara": 15,
     "photos": 18,
-    "species": 612,
+    "species": 614,
     "culture": 107,
     "pnab_links": 2,
     "ucs": 1,
@@ -38,7 +38,7 @@
    "name": "Águas da Prata",
    "uf": "SP",
    "counts": {
-    "news": 21,
+    "news": 20,
     "camara": 6,
     "photos": 18,
     "species": 299,
@@ -57,7 +57,7 @@
     "news": 40,
     "camara": 15,
     "photos": 18,
-    "species": 114,
+    "species": 115,
     "culture": 8,
     "pnab_links": 2,
     "ucs": 0,
@@ -86,7 +86,7 @@
    "name": "São João da Boa Vista",
    "uf": "SP",
    "counts": {
-    "news": 14,
+    "news": 13,
     "camara": 15,
     "photos": 18,
     "species": 290,
@@ -134,7 +134,7 @@
    "name": "Divinolândia",
    "uf": "SP",
    "counts": {
-    "news": 8,
+    "news": 10,
     "camara": 0,
     "photos": 1,
     "species": 113,
@@ -150,10 +150,10 @@
    "name": "Santo Antônio do Jardim",
    "uf": "SP",
    "counts": {
-    "news": 13,
+    "news": 14,
     "camara": 6,
     "photos": 3,
-    "species": 455,
+    "species": 456,
     "culture": 1,
     "pnab_links": 0,
     "ucs": 1,
@@ -166,7 +166,7 @@
    "name": "Botelhos",
    "uf": "MG",
    "counts": {
-    "news": 8,
+    "news": 9,
     "camara": 15,
     "photos": 15,
     "species": 22,
@@ -182,7 +182,7 @@
    "name": "São Sebastião da Grama",
    "uf": "SP",
    "counts": {
-    "news": 7,
+    "news": 8,
     "camara": 0,
     "photos": 1,
     "species": 315,

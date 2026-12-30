@@ -5,10 +5,10 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-29T20:11:33.356Z",
+ "generated_at": "2026-12-30T16:20:36.552Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "title": "Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Caldas é um município brasileiro do interior do estado de Minas Gerais, localizado na Região Geográfica Imediata de Poços de Caldas, no Sul de Minas. De acordo com o censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE) em 2022, sua população é de 14 217 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "qid": "-1",
    "url": "https://www.wikidata.org/wiki/-1",
    "population": null,
@@ -36,7 +36,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "title": "Pocinhos do Rio Verde - MG - panoramio.jpg",
@@ -223,7 +223,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833"
   },
   "inat": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "place_id": 21758,
    "place": "Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research",
@@ -284,9 +284,9 @@
      "common": "Carcará",
      "count": 2,
      "url": "https://www.inaturalist.org/taxa/4715",
-     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/229340308/square.jpg",
-     "photo_credit": "(c) jachatata, some rights reserved (CC BY-NC), uploaded by jachatata",
-     "photo_license": "cc-by-nc"
+     "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/344678876/square.jpeg",
+     "photo_credit": "(c) Juan Cruzado Cortés, some rights reserved (CC BY), uploaded by Juan Cruzado Cortés",
+     "photo_license": "cc-by"
     },
     {
      "name": "Fluvicola nengeta",
@@ -355,7 +355,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "name": "Câmara Municipal de Caldas",
    "site": "https://camaracaldas.mg.gov.br/",
    "items": [
@@ -384,7 +384,7 @@
    "what": "notícias do site da Câmara (leitura da página de notícias, sem feed disponível)"
   },
   "culture": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "counts": {
     "agente_cultural": 4
    },
@@ -443,7 +443,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -530,7 +530,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "links": [
     {
      "status": "news: 33 projetos contemplados, termos assinados",
@@ -545,7 +545,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "areas": [],
    "rivers": [
     {
@@ -575,7 +575,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "title": "História",
@@ -627,7 +627,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "population": {
     "value": 14217,
     "year": 2022
@@ -649,7 +649,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "title": "Descubra Caldas: pontos de visita do município",
@@ -662,7 +662,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "intro_pt": "O artigo trata de um geossítio descrito com o nome Pedra Branca, e cita uma tese sobre a Pedra Branca em Caldas (MG).",
    "intro_en": "The paper covers a geosite named Pedra Branca and cites a thesis on Pedra Branca in Caldas (MG).",
    "facts": [
@@ -716,7 +716,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "see": [
     {
      "name": "Gruta",
@@ -783,7 +783,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "name": "Cachoeira Antônio Monteiro",
@@ -841,7 +841,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "name": "Aldeia Ibiramã Kiriri",
@@ -928,7 +928,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "kind": "guia",
@@ -971,7 +971,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [],
    "extra": [
     {
@@ -999,7 +999,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-29T20:11:33.356Z",
+   "fetched_at": "2026-12-30T16:20:36.552Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para Caldas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
@@ -1033,7 +1033,7 @@
      "title": "INB retira mais de 5 mil m³ de sedimentos da Barragem D4, em Caldas (MG)",
      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMkZRbXZmZ2dYR2FySXJiRGR6UU04Y0lPNUk5MENzOG9oSDR0RmFsQkdYZ2xPZENIUnA1aC1vYk1iTmVZaEstUnBNR3NKVVg5RzdWWmdnekR3Vk5WUE5DOEw1bmRvc2ljdGVjWktfRERSSnIwdUFxVXVMMjl1RlNPdndHd0ZycXBUY2drdVBDWmN3VUdKdWl0U1kyNTZtMWVsdk0xU0d3SS1TTjd2cEZoc0k3RG53bkV2TWRPc09tUk9GVWVP?oc=5",
      "source": "INB",
-     "date": "2026-12-15",
+     "date": "2026-12-14",
      "collected": false
     },
     {
@@ -1048,6 +1048,13 @@
      "url": "https://www.gov.br/ansn/pt-br/assuntos/noticias/2026/diretor-da-ansn-realiza-visita-tecnica-a-unidade-em-descomissionamento-de-caldas",
      "source": "GOV.BR",
      "date": "2026-12-06",
+     "collected": false
+    },
+    {
+     "title": "Unidade da INB em Caldas (MG) recebe Ibama e ANSN em nova vistoria",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNazd6UDZ1Q3gtTjIzOUo5T2xiWUNYZVltVzczV3ZGX0hFX2pGd3loRzdVWG5CSkZqTEZaOC03c2RPTEwyMVNUVUxGdkJSWVJkdE5MOS10QVFWZF9wbkpWaWNCblBuZGNfOFltTUNnMDUwc2RTeWNhbk9udkhDa2dfdVE0a0Nsc3RCM2RIM2hRS2tGZHFmdjJiSlFZdmtqRi1TSWdtOGlmT3VKWjl5STVsbTV1ZkdwZTlZV1dfajYyaw?oc=5",
+     "source": "INB",
+     "date": "2026-12-04",
      "collected": false
     },
     {
@@ -1102,7 +1109,7 @@
     {
      "title": "Parceria entre Governo de Minas, prefeitura de Caldas e Meteoric prevê investimento de R$ 60 milhões em infraestrutura",
      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWXRWLXFsS2Z6VENXbVVwRTZhcU5Lb0tUT20yTlhSWDNtUVFSSmRWZkllaFgxajVScFJGMzU1Nl8tSDBaNngwTHJkc0N3eElsUDJSamZXajc1TjB6dFluVkxoREwzVmRUdzRHZ3FzZnE1cENTOE1JRm1xb3B1ZU9VT1JJYUNiX3dnUFlvVDk4eFZQejFQcDhzTkMwS2hKM01KRTVVSFhR?oc=5",
-     "source": "Secretaria de Estado de Desenvolvimento Econômico",
+     "source": "Secretaria de Estado de Desenvolvimento Econômico - SEDE",
      "date": "2026-10-06",
      "collected": false
     },
@@ -1146,13 +1153,6 @@
      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbGNITGxzTjJPcmFyMDB0QXF0WmxsSzFLdHIwOHROa3RETGZ4VWphR1JJMlRqaHJrRGlHenRXSlZrenBZYWQzM3loZmJzUHRrX2dFTVNGc2l0VUtzVFRLY1c5aGpuNnZ1UUZVX0lISVNoQk05a1J3dFpGMFRSeGdVRjY0Mmpwamo3SWozajd2TTgxeEdxUHlidUFmajZDU3BocUtJ?oc=5",
      "source": "Prefeitura de Caldas",
      "date": "2026-08-18",
-     "collected": false
-    },
-    {
-     "title": "Ibama aponta riscos ambientais cumulativos envolvendo mineração de terras raras e descomissionamento da antiga mina de urânio em Caldas",
-     "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxORDV4dHp0SUROaHp6dmJtVmFycHVlOWwwMXJlSFBPZTBGdmVYd1BQZ0hybVlCNGR0WHpPR2h0U3ItMkFZTUlCMHo2UnZVT1pYdHA3bjdhcjJyZ3d6Q2ZkUmdUYkNWNjhtSHNuM3NsZ2U1ZVd6RW5KUlEyOWR5SDRTdWpJcERGeUVwaDFXd3VCQ0dDZjQwMmt6cUJmSEJ4NTJ2bTlpSHdfQnV2SGIwX2wzSGg5OWR5YnR6R0RJOW5yaVhLaXRFRkU0LTZFZ0RoUm9mdWpDUDlVR2xYN3czdEY3TjhhdG5ZMGRqbzlYTjd5Ry1rcW83?oc=5",
-     "source": "SulMinasTV",
-     "date": "2026-08-11",
      "collected": false
     },
     {
