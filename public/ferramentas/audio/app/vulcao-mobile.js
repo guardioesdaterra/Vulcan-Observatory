@@ -2458,6 +2458,15 @@
     var s = document.createElement('style');
     s.id = 'xp-css';
     s.textContent = ''
+      + '#vm-t-mixer .mx-faixa .ticks{position:absolute;top:4px;bottom:4px;left:-6.7px;right:-6.7px;pointer-events:none}'
+      + '#vm-t-mixer .mx-faixa .ticks i{position:absolute;left:0;right:0;height:1.3px;background:linear-gradient(to right,rgba(255,255,255,.15) 0 6.7px,transparent 6.7px calc(100% - 6.7px),rgba(255,255,255,.15) calc(100% - 6.7px) 100%)}'
+      + '#vm-t-mixer .mx-faixa .ticks i.mj{height:2.7px;background:linear-gradient(to right,rgba(255,255,255,.42) 0 9.3px,transparent 9.3px calc(100% - 9.3px),rgba(255,255,255,.42) calc(100% - 9.3px) 100%)}'
+      + '#vm-t-mixer .mx-faixa .trilho::before,#vm-t-mixer .mx-faixa .trilho::after{display:none!important}'
+      + '#vm-t-mixer .mx-faixa{padding:0 0 13.3px!important;overflow:hidden!important}'
+      + '#vm-t-mixer .mx-faixa .corpo{flex:0 0 220px!important;height:220px!important;min-height:0!important}'
+      + '#vm-t-mixer .mx-faixa .val{flex:0 0 auto!important;margin-top:9.3px!important}'
+      + '#vm-t-mixer .mx-faixa .nome{font-size:13.3px!important;letter-spacing:-.015em!important}'
+      + '#vm-t-mixer .mx-faixas{align-content:flex-start!important}'
       + '#vm-t-mixer .mx-faixa .trilho{width:26.7px!important}'
       + '#vm-t-mixer .mx-faixa .trilho input{width:26.7px!important;margin:0!important;padding:0!important}'
       + '#vm-t-mixer .mx-faixa .trilho::before{left:-2.7px}'
@@ -2500,7 +2509,7 @@
       + '#vm-t-mixer .mx-botoes button#mx-rec{flex:0 0 70.7px!important;height:70.7px!important;border-radius:50%!important;border:2.7px solid #ff3b30!important;background:#140708!important;color:#ff3b30!important}'
       + '.mx-faixa .nome,.mx-faixa .pan-valor,.mx-faixa .val{white-space:nowrap!important}'
       + 'html,body,#vm,#vm-corpo{background:#000!important}'
-      + 'body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99999;opacity:.055;background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/></filter><rect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/></svg>")}'
+      + 'body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99999;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/></filter><rect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/></svg>")}'
       + '.mx-faixa,.xp-cartao,.xp-lista,.xp-normal,.xp-abas,.fx-card,.fx-pista{background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.10)!important}'
       + '.xp-linha span,.xp-normal b,.xp-titulo,.xp-info b,.fx-tit b{color:#f4f6f9!important}'
       + '.xp-linha b{color:#b6bdc6!important}'
@@ -3094,6 +3103,16 @@
     return Math.max(1, Math.min(100, Math.round((db + 48) / 48 * 100)));
   }
 
+  function mxTicks() {
+    // 9 marcas maiores (uma por rotulo) e 3 menores entre cada par
+    var out = '';
+    for (var i = 0; i < 32; i++) {
+      var maior = (i % 4 === 0);
+      out += '<i class="' + (maior ? 'mj' : 'mn') + '" style="top:' + (i * 100 / 32).toFixed(4) + '%"></i>';
+    }
+    return '<span class="ticks">' + out + '</span>';
+  }
+
   function mxEscala() {
     return '<span>+6</span><span>0</span><span>−6</span><span>−12</span><span>−18</span><span>−24</span><span>−36</span><span>−48</span><span>−∞</span>';
   }
@@ -3113,7 +3132,7 @@
         + '<div class="ms"><button data-m3-m="' + i + '" class="' + (fa.mute ? 'mon' : '') + '">M</button>'
         + '<button data-m3-s="' + i + '" class="' + (fa.solo ? 'sol' : '') + '">S</button></div>'
         + '<div class="corpo"><div class="escala">' + mxEscala() + '</div>'
-        + '<div class="trilho"><input type="range" min="-48" max="6" step="0.5" value="' + fa.ganho + '" data-m3="g" data-i="' + i + '"></div>'
+        + '<div class="trilho">' + mxTicks() + '<input type="range" min="-48" max="6" step="0.5" value="' + fa.ganho + '" data-m3="g" data-i="' + i + '"></div>'
         + '<div class="metros"><i id="m3-med-' + i + '"></i><i id="m3-med-' + i + '-r"></i></div></div>'
         + '<span class="val" id="m3-db-' + i + '">' + (fa.ganho > 0 ? '+' : '') + fa.ganho.toFixed(1).replace('.', ',') + ' dB</span>'
         + '</div>';
@@ -3126,7 +3145,7 @@
       + '<div class="ms"><button data-m3-m="master" class="' + (mxMaster.mute ? 'mon' : '') + '">M</button>'
       + '<button data-m3-s="master" class="' + (mxMaster.solo ? 'sol' : '') + '">S</button></div>'
       + '<div class="corpo"><div class="escala">' + mxEscala() + '</div>'
-      + '<div class="trilho"><input type="range" min="-48" max="6" step="0.5" value="' + mxMaster.ganho + '" id="m3-master"></div>'
+      + '<div class="trilho">' + mxTicks() + '<input type="range" min="-48" max="6" step="0.5" value="' + mxMaster.ganho + '" id="m3-master"></div>'
       + '<div class="metros"><i id="m3-med-master"></i><i id="m3-med-master-r"></i></div></div>'
       + '<span class="val" id="m3-db-master">' + (mxMaster.ganho > 0 ? '+' : '') + mxMaster.ganho.toFixed(1).replace('.', ',') + ' dB</span>'
       + '</div>';
