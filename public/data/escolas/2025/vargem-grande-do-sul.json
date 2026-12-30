@@ -1,0 +1,409 @@
+{
+ "slug": "vargem-grande-do-sul",
+ "nome": "Vargem Grande do Sul",
+ "uf": "SP",
+ "ibge": "3556404",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2025,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "Tabela_Escola + Tabela_Matricula 2025",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 27,
+  "por_rede": {
+   "Estadual": 6,
+   "Privada": 5,
+   "Municipal": 16
+  },
+  "matriculas": {
+   "total": 7837,
+   "infantil": 1922,
+   "fundamental": 4506,
+   "medio": 1196,
+   "eja": 76
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "35905665",
+   "nome": "JOSE GILBERTO DE OLIVEIRA SOUZA PROFESSOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 722,
+    "infantil": 0,
+    "fundamental": 379,
+    "medio": 283,
+    "eja": 60
+   }
+  },
+  {
+   "co_entidade": "35113049",
+   "nome": "D PEDRO II ESCOLA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 704,
+    "infantil": 125,
+    "fundamental": 384,
+    "medio": 155,
+    "eja": 16
+   }
+  },
+  {
+   "co_entidade": "35446385",
+   "nome": "NAIR BOLONHA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 578,
+    "infantil": 144,
+    "fundamental": 434,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35391049",
+   "nome": "ETEC DE VARGEM GRANDE DO SUL",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 492,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 379,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35245513",
+   "nome": "EMEB MARIO BENI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 463,
+    "infantil": 127,
+    "fundamental": 336,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35243139",
+   "nome": "CRECHE E EMEB PADRE DONIZETTI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 452,
+    "infantil": 180,
+    "fundamental": 272,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35900576",
+   "nome": "ACHILES RODRIGUES PROFESSOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 448,
+    "infantil": 0,
+    "fundamental": 282,
+    "medio": 166,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35149184",
+   "nome": "ANTONIO COURY EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 427,
+    "infantil": 111,
+    "fundamental": 316,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35019021",
+   "nome": "BENJAMIN BASTOS",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 425,
+    "infantil": 0,
+    "fundamental": 425,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35436434",
+   "nome": "FRANCISCO RIBEIRO CARRIL PROF EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 376,
+    "infantil": 110,
+    "fundamental": 266,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35019057",
+   "nome": "ALEXANDRE FLEMING",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 357,
+    "infantil": 0,
+    "fundamental": 243,
+    "medio": 114,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35468927",
+   "nome": "EXTERNATO VARGEM COLEGIO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 354,
+    "infantil": 84,
+    "fundamental": 270,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35019033",
+   "nome": "GILBERTO GIRALDI",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 341,
+    "infantil": 0,
+    "fundamental": 242,
+    "medio": 99,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35009564",
+   "nome": "EMEB PROF FLAVIO IARED",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 275,
+    "infantil": 0,
+    "fundamental": 275,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35243127",
+   "nome": "EMEB PROF HENRIQUE DE BRITO NOVAES",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 251,
+    "infantil": 61,
+    "fundamental": 190,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35480587",
+   "nome": "CRECHE E EMEI GERALDO CARA RINALDI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 157,
+    "infantil": 157,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35409753",
+   "nome": "COLEGIO VITORIA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 130,
+    "infantil": 33,
+    "fundamental": 97,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35243115",
+   "nome": "EMEB PROF DARCI TRONCOSO PERES DE CARVALHO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 127,
+    "infantil": 127,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35005531",
+   "nome": "CRECHE MUNICIPAL MARIA PEREIRA DA FONSECA D ZINHA CORDEIRO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 125,
+    "infantil": 125,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35149172",
+   "nome": "ALICE HELENA GIOVANELLI JOAO CRECHE E EMEI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 121,
+    "infantil": 121,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35009333",
+   "nome": "CRECHE MUNICIPAL EVANGELINE CIACCO DE OLIVEIRA D EVANGE",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 104,
+    "infantil": 104,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35067441",
+   "nome": "CRECHE DONA CEZARINA DE ALMEIDA RODRIGUES E EMEI AMOR PERFEITO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 85,
+    "infantil": 85,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35094912",
+   "nome": "CRECHE IRMA GERTRUDES E EMEI PEIXINHO DOURADO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 84,
+    "infantil": 84,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35190974",
+   "nome": "ESCOLA DE EDUCACAO ESPECIAL FRANCISCO THOMAZ CINTRA DE ANDRADE",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 83,
+    "infantil": 7,
+    "fundamental": 76,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35275037",
+   "nome": "CRECHE E EMEI VIRGINIA LOPES RUIZ",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 63,
+    "infantil": 63,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35010456",
+   "nome": "CRECHE MUNICIPAL PROF ROSA AGUILAR CORTEZ",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 55,
+    "infantil": 55,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35007815",
+   "nome": "COLEGIO MONTESSORI",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 38,
+    "infantil": 19,
+    "fundamental": 19,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,465 @@
+{
+ "slug": "andradas",
+ "nome": "Andradas",
+ "uf": "MG",
+ "ibge": "3102605",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2025,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "Tabela_Escola + Tabela_Matricula 2025",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 31,
+  "por_rede": {
+   "Estadual": 5,
+   "Municipal": 15,
+   "Privada": 11
+  },
+  "matriculas": {
+   "total": 7111,
+   "infantil": 1769,
+   "fundamental": 4106,
+   "medio": 1128,
+   "eja": 108
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "31123714",
+   "nome": "EE DOUTOR ALCIDES MOSCONI",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 853,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 805,
+    "eja": 48
+   }
+  },
+  {
+   "co_entidade": "31123731",
+   "nome": "EE PROFESSOR EDMUNDO VIEIRA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 670,
+    "infantil": 0,
+    "fundamental": 598,
+    "medio": 59,
+    "eja": 13
+   }
+  },
+  {
+   "co_entidade": "31123706",
+   "nome": "EE CORONEL JOAO MOSCONI",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 525,
+    "infantil": 0,
+    "fundamental": 525,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31251836",
+   "nome": "PEM CARACOLZINHO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 500,
+    "infantil": 500,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31312851",
+   "nome": "EM FLORIZA MANIASSI TREVISAN",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 454,
+    "infantil": 0,
+    "fundamental": 454,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31123749",
+   "nome": "EM JOSE BONIFACIO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 411,
+    "infantil": 0,
+    "fundamental": 398,
+    "medio": 0,
+    "eja": 13
+   }
+  },
+  {
+   "co_entidade": "31312860",
+   "nome": "ESCOLA ADVENTISTA DE ANDRADAS",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 313,
+    "infantil": 84,
+    "fundamental": 229,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31123757",
+   "nome": "EE DANIEL RIBEIRO MOGGI",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 311,
+    "infantil": 0,
+    "fundamental": 277,
+    "medio": 0,
+    "eja": 34
+   }
+  },
+  {
+   "co_entidade": "31288373",
+   "nome": "CRECHE MUN PINGO DE LUZ I",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 295,
+    "infantil": 295,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31251852",
+   "nome": "EM PAULO AUGUSTO DRUMOND DE SOUZA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 288,
+    "infantil": 0,
+    "fundamental": 288,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127833",
+   "nome": "ESC ULTRA ENSINO FUNDAMENTAL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 266,
+    "infantil": 75,
+    "fundamental": 191,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31257079",
+   "nome": "EM DR JOSE LUIZ SASSERON",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 249,
+    "infantil": 0,
+    "fundamental": 249,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31288403",
+   "nome": "CRECHE MUN PINGO DE LUZ II",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 246,
+    "infantil": 246,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31125199",
+   "nome": "EM DOS GONCALVES",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 238,
+    "infantil": 68,
+    "fundamental": 170,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31344753",
+   "nome": "CRECHE MUNICIPAL PROFESSORA ERMELINDA CASCELLI CURY",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 197,
+    "infantil": 197,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31127841",
+   "nome": "INST DE EDUCACAO ALFA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 176,
+    "infantil": 0,
+    "fundamental": 176,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31125318",
+   "nome": "EM ANNA DE OLIVEIRA CAMARGO",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 147,
+    "infantil": 39,
+    "fundamental": 108,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31123773",
+   "nome": "EE ADOLFO FIRMINO DE SOUZA MARQUES",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 123,
+    "infantil": 0,
+    "fundamental": 76,
+    "medio": 47,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31125245",
+   "nome": "EM DAURA DAGMAR LOBO",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 119,
+    "infantil": 36,
+    "fundamental": 83,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31343447",
+   "nome": "COLEGIO JUNQUEIRA - UNIDADE II",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 107,
+    "infantil": 0,
+    "fundamental": 46,
+    "medio": 61,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31123790",
+   "nome": "EM FRANCISCA VILELA PECANHA",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 94,
+    "infantil": 29,
+    "fundamental": 65,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31272957",
+   "nome": "COLEGIO JUNQUEIRA - UNIDADE I",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 91,
+    "infantil": 0,
+    "fundamental": 91,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31362956",
+   "nome": "COLEGIO JUNQUEIRA - UNIDADE III",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 90,
+    "infantil": 63,
+    "fundamental": 27,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31310808",
+   "nome": "ESC ULTRA DE ENS MEDIO E PROFIS",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 90,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 90,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31351946",
+   "nome": "ALFINHA EDUCACAO INFANTIL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 71,
+    "infantil": 71,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31355356",
+   "nome": "INSTITUTO DE EDUCACAO ALFA I",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 66,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 66,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31123722",
+   "nome": "EM JOCELEM JOSE DE ANDRADE",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 56,
+    "infantil": 11,
+    "fundamental": 45,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31288411",
+   "nome": "CRECHE MUN PINGO DE LUZ III",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 31,
+    "infantil": 31,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31333026",
+   "nome": "EM LUIZ AUGUSTO MELO",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 24,
+    "infantil": 24,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31252654",
+   "nome": "ESCOLA PROFESSORA MARA ALICE MANZOLI STAUT",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 10,
+    "infantil": 0,
+    "fundamental": 10,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31288250",
+   "nome": "LAR DA CRIANCA ANDRADENSE",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": null,
+    "infantil": null,
+    "fundamental": null,
+    "medio": null,
+    "eja": null
+   }
+  }
+ ]
+}

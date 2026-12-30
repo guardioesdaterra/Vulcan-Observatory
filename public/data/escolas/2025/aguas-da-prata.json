@@ -1,0 +1,128 @@
+{
+ "slug": "aguas-da-prata",
+ "nome": "Águas da Prata",
+ "uf": "SP",
+ "ibge": "3500402",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2025,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "Tabela_Escola + Tabela_Matricula 2025",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 7,
+  "por_rede": {
+   "Estadual": 2,
+   "Municipal": 5
+  },
+  "matriculas": {
+   "total": 836,
+   "infantil": 129,
+   "fundamental": 577,
+   "medio": 130,
+   "eja": 0
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "35020448",
+   "nome": "TIMOTHEO SILVA PROFESSOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 316,
+    "infantil": 0,
+    "fundamental": 186,
+    "medio": 130,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35223633",
+   "nome": "AUREA SOARES PROFESSORA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 269,
+    "infantil": 48,
+    "fundamental": 221,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35031562",
+   "nome": "FELIPPE URTADO SERRATO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 109,
+    "infantil": 34,
+    "fundamental": 75,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35020459",
+   "nome": "JOAO URIAS DA SILVA CAPITAO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 44,
+    "infantil": 0,
+    "fundamental": 44,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35030983",
+   "nome": "JOSE MARCELLO DE ALMEIDA PROFESSOR DOUTOR EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 41,
+    "infantil": 16,
+    "fundamental": 25,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35032955",
+   "nome": "GABRIELA LOYOLLA DE ANDRADE PROFA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 33,
+    "infantil": 7,
+    "fundamental": 26,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35004347",
+   "nome": "CRECHE ESCOLA MUNICIPAL",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 24,
+    "infantil": 24,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

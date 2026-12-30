@@ -1,0 +1,255 @@
+{
+ "slug": "botelhos",
+ "nome": "Botelhos",
+ "uf": "MG",
+ "ibge": "3108404",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2025,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "Tabela_Escola + Tabela_Matricula 2025",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 16,
+  "por_rede": {
+   "Municipal": 11,
+   "Estadual": 3,
+   "Privada": 2
+  },
+  "matriculas": {
+   "total": 2697,
+   "infantil": 608,
+   "fundamental": 1611,
+   "medio": 422,
+   "eja": 22
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "31123994",
+   "nome": "EM ISAURA VILELA BRASILEIRO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 714,
+    "infantil": 0,
+    "fundamental": 714,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31123951",
+   "nome": "EE JOAO DE SOUZA GONCALVES",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 618,
+    "infantil": 0,
+    "fundamental": 230,
+    "medio": 332,
+    "eja": 22
+   }
+  },
+  {
+   "co_entidade": "31124010",
+   "nome": "EE AFONSO ROMAO DE SIQUEIRA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 352,
+    "infantil": 0,
+    "fundamental": 262,
+    "medio": 90,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31374792",
+   "nome": "CEMEI ERNESTO SANTIAGO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 260,
+    "infantil": 260,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31123978",
+   "nome": "EE SAO JOSE",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 236,
+    "infantil": 0,
+    "fundamental": 236,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31305146",
+   "nome": "CENTRO EDUCACIONAL ANTONIO DE SOUZA GONCALVES",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 85,
+    "infantil": 21,
+    "fundamental": 64,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31256404",
+   "nome": "PRE ESCOLAR HELENA ANTIPOFF",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 80,
+    "infantil": 80,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31295809",
+   "nome": "CRECHE MUNICIPAL CANTINHO FELIZ",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 75,
+    "infantil": 75,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31381233",
+   "nome": "CENTRO MUNICIPAL DE EDUCACAO INFANTIL CMEI - PROFA ELIANE RODRIGUES",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 73,
+    "infantil": 73,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31123960",
+   "nome": "ESCOLA MUNICIPAL DE SAO GONCALO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 64,
+    "infantil": 17,
+    "fundamental": 47,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31295817",
+   "nome": "CRECHE MUNICIPAL FRANCISCA SILVA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 40,
+    "infantil": 40,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31125555",
+   "nome": "ESCOLA MUNICIPAL ANDRE MARTINS DE ANDRADE",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 30,
+    "infantil": 13,
+    "fundamental": 17,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31305511",
+   "nome": "ESCOLA MUNICIPAL CONCEICAO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 30,
+    "infantil": 7,
+    "fundamental": 23,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31305685",
+   "nome": "PEM MARIINHA FRANCO BERNARDES",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 18,
+    "infantil": 18,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31314153",
+   "nome": "APAE ESC FUTURO FELIZ",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 12,
+    "infantil": 0,
+    "fundamental": 12,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31338940",
+   "nome": "ESCOLA MUNICIPAL DO PINHALZINHO",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 10,
+    "infantil": 4,
+    "fundamental": 6,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

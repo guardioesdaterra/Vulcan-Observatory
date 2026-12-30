@@ -1,0 +1,171 @@
+{
+ "slug": "sao-sebastiao-da-grama",
+ "nome": "São Sebastião da Grama",
+ "uf": "SP",
+ "ibge": "3550803",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2025,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "Tabela_Escola + Tabela_Matricula 2025",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 10,
+  "por_rede": {
+   "Estadual": 2,
+   "Municipal": 6,
+   "Privada": 2
+  },
+  "matriculas": {
+   "total": 1933,
+   "infantil": 516,
+   "fundamental": 1082,
+   "medio": 309,
+   "eja": 26
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "35019082",
+   "nome": "GENY GOMES DONA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 475,
+    "infantil": 0,
+    "fundamental": 219,
+    "medio": 230,
+    "eja": 26
+   }
+  },
+  {
+   "co_entidade": "35067436",
+   "nome": "EMEB PROFESSOR JOSE MARTHA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 320,
+    "infantil": 133,
+    "fundamental": 187,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35437852",
+   "nome": "EMEB MARIA DALVA TOME DE ARAUJO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 307,
+    "infantil": 307,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35226944",
+   "nome": "EMEB PROF SYLVIO DA COSTA NEVES",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 286,
+    "infantil": 0,
+    "fundamental": 286,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35299376",
+   "nome": "GRAMENSE COLEGIO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 180,
+    "infantil": 54,
+    "fundamental": 91,
+    "medio": 35,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35070579",
+   "nome": "EMEB PROFESSORA ILDA ANADAO ROSSI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 149,
+    "infantil": 0,
+    "fundamental": 149,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35297392",
+   "nome": "FAZENDA CACHOEIRA",
+   "rede": "Estadual",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 109,
+    "infantil": 0,
+    "fundamental": 65,
+    "medio": 44,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35299315",
+   "nome": "EMEB POLO VALE DA GRAMA DONA MATHILDE DE CARVALHO DIAS",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 77,
+    "infantil": 18,
+    "fundamental": 59,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35149937",
+   "nome": "APAE DE SAO SEBASTIAO DA GRAMA ESCOLA DE EDUCACAO ESPECIAL",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 30,
+    "infantil": 4,
+    "fundamental": 26,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35437864",
+   "nome": "EMEB COMPLEXO EDUCACIONAL CIDADE DO FUTURO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": null,
+    "infantil": null,
+    "fundamental": null,
+    "medio": null,
+    "eja": null
+   }
+  }
+ ]
+}

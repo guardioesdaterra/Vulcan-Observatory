@@ -1,0 +1,129 @@
+{
+ "slug": "santo-antonio-do-jardim",
+ "nome": "Santo Antônio do Jardim",
+ "uf": "SP",
+ "ibge": "3548104",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2025,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "Tabela_Escola + Tabela_Matricula 2025",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 7,
+  "por_rede": {
+   "Estadual": 2,
+   "Municipal": 4,
+   "Privada": 1
+  },
+  "matriculas": {
+   "total": 1206,
+   "infantil": 260,
+   "fundamental": 744,
+   "medio": 202,
+   "eja": 0
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "35020679",
+   "nome": "JOSE JUSTINO DE OLIVEIRA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 402,
+    "infantil": 0,
+    "fundamental": 250,
+    "medio": 152,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35283061",
+   "nome": "ROMUALDO DE SOUZA BRITO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 334,
+    "infantil": 0,
+    "fundamental": 334,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35919366",
+   "nome": "BAIRRO JAGUARI",
+   "rede": "Estadual",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 209,
+    "infantil": 0,
+    "fundamental": 159,
+    "medio": 50,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35434346",
+   "nome": "MARIO COVAS GOVERNADOR EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 129,
+    "infantil": 129,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35085169",
+   "nome": "LEOCADIA SOBOLEWSKA NAMEM PROFESSORA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 98,
+    "infantil": 98,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35299388",
+   "nome": "MAGDALENA DUARTE TEIXEIRA ORMASTRONI EMEI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 25,
+    "infantil": 25,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35010272",
+   "nome": "COLEGIO CATOLICO NOSSA SENHORA DE FATIMA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 9,
+    "infantil": 8,
+    "fundamental": 1,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

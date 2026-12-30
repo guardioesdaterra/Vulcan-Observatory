@@ -1,0 +1,157 @@
+{
+ "slug": "divinolandia",
+ "nome": "Divinolândia",
+ "uf": "SP",
+ "ibge": "3513900",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2025,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "Tabela_Escola + Tabela_Matricula 2025",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 9,
+  "por_rede": {
+   "Municipal": 7,
+   "Estadual": 1,
+   "Privada": 1
+  },
+  "matriculas": {
+   "total": 1926,
+   "infantil": 529,
+   "fundamental": 1142,
+   "medio": 255,
+   "eja": 0
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "35278099",
+   "nome": "EUCLIDES DA CUNHA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 457,
+    "infantil": 0,
+    "fundamental": 457,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35067416",
+   "nome": "MOACYR LOPES DE CARVALHO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 422,
+    "infantil": 247,
+    "fundamental": 175,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35019239",
+   "nome": "EDUARDO VICENTE NASSER DEPUTADO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 356,
+    "infantil": 0,
+    "fundamental": 101,
+    "medio": 255,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35221818",
+   "nome": "GERMINAL FERRARI PROFESSOR EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 186,
+    "infantil": 43,
+    "fundamental": 143,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35582566",
+   "nome": "COLEGIO EDUQUE",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 148,
+    "infantil": 45,
+    "fundamental": 103,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35577492",
+   "nome": "CRECHE ESCOLA SUELI RAIMUNDO GONCALVES",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 132,
+    "infantil": 132,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35221806",
+   "nome": "JOSE ALVARES CANHA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 112,
+    "infantil": 24,
+    "fundamental": 88,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35221797",
+   "nome": "JOSE PEREIRA DA SILVA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": null,
+   "matriculas": {
+    "total": 111,
+    "infantil": 37,
+    "fundamental": 74,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35429417",
+   "nome": "CENTRO MUNICIPAL DE APRENDIZAGEM E INCLUSAO SOCIAL CMAIS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": null,
+   "matriculas": {
+    "total": 2,
+    "infantil": 1,
+    "fundamental": 1,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}
