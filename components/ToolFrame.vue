@@ -77,6 +77,9 @@ onBeforeUnmount(() => {
 .tf-dock-h { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 3; display: none; place-items: center; width: 64px; height: 26px; padding: 0; border: 1px solid rgba(255,255,255,.28); border-radius: 99px; background: rgba(12,10,9,.72); color: #f5efe8; font: 700 13px/1 var(--mono, monospace); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer }
 .tf-dock-h:focus-visible { outline: 2px solid var(--acc, #ff4b1f); outline-offset: 2px }
 @media (hover: none) { .tf-dock-h { display: grid } }
+/* No celular a alça ocupa uma faixa no pé: o iframe termina acima dela para não
+   cobrir botão nenhum da ferramenta (ex.: "Converter arquivo" no Conversor). */
+@media (hover: none) { .tf { inset: var(--tf-top, 68px) 0 34px } }
 </style>
 
 <style>
