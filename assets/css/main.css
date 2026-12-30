@@ -368,8 +368,8 @@ html:not(.dark) .vh.open .vh-sheet { background:var(--surface) }
 /* ---- Páginas de ferramenta (classe `tool-page` no <html>, posta por plugins/tool-page.client.ts)
    O dock do site sai da frente e volta pela borda de baixo, junto com as cachoeiras dos cantos.
    Fica no CSS global de propósito: Legendas, Leitor PDF, Juntar PDF e Rádio não usam ToolFrame. */
-html.tool-page nav.dock { transform: translate(-50%, 150%) scale(.68) !important; transition: transform .3s var(--ease, ease) }
-html.tool-page.tool-dock-up nav.dock { transform: translate(-50%, 0) scale(.68) !important }
+html.tool-page nav.dock { transform: translateY(150%) scale(.68) !important; transition: transform .3s var(--ease, ease) }
+html.tool-page.tool-dock-up nav.dock { transform: scale(.68) !important }
 html.tool-page .vdock-hint, html.tool-page .casc-mini { display: none !important }
 html.tool-page .orn { opacity: 0; transition: opacity .3s var(--ease, ease); pointer-events: none }
 html.tool-page.tool-dock-up .orn { opacity: 1 }
