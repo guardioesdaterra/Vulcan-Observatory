@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkminiPaint)?self.webpackChunkminiPaint:self.webpackChunkminiPaint=[]).push([[6731],{96731(i,e,n){n.d(e,{createCynefinServices:()=>a.t});var a=n(41700);n(80369)}}]);
