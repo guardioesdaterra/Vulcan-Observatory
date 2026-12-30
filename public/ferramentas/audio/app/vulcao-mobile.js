@@ -2959,7 +2959,8 @@
     alvo.innerHTML = ''
       + '<style>#vm-t-mixer .mx-faixa .trilho input::-webkit-slider-thumb{opacity:0!important}'
       + '#vm-t-mixer .mx-faixa .polegar::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2px;height:16px;background:rgba(255,255,255,.92);border-radius:1px}'
-      + '#vm-t-mixer .mx-faixa .trilho input{-webkit-appearance:none;appearance:none}</style>'
+      + '#vm-t-mixer .mx-faixa .trilho input{-webkit-appearance:none;appearance:none}'
+      + '#vm-t-mixer .mx-faixa .nome{display:block!important;line-height:28px!important;text-align:left!important;text-overflow:ellipsis!important;padding:0 6px!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important}</style>'
       + '<div class="ed-topo"><button class="ed-ic ed-menu" aria-label="Menu">' + IC.menu + '</button>'
       + '<div class="ed-marca"><span class="ed-logo"><img src="lobo.svg" alt="Vulcão"></span><span class="ed-nome">vulcão</span></div></div>'
       + '<div class="ed-arquivo"><button class="ed-nomearq" id="xp-arq">' + xpNomeBase().replace(/[<>&]/g, '') + ' <span class="ed-setaq">' + IC.baixo + '</span></button>'
@@ -3914,7 +3915,8 @@
     alvo.innerHTML = ''
       + '<style>#vm-t-mixer .mx-faixa .trilho input::-webkit-slider-thumb{opacity:0!important}'
       + '#vm-t-mixer .mx-faixa .polegar::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2px;height:16px;background:rgba(255,255,255,.92);border-radius:1px}'
-      + '#vm-t-mixer .mx-faixa .trilho input{-webkit-appearance:none;appearance:none}</style>'
+      + '#vm-t-mixer .mx-faixa .trilho input{-webkit-appearance:none;appearance:none}'
+      + '#vm-t-mixer .mx-faixa .nome{display:block!important;line-height:28px!important;text-align:left!important;text-overflow:ellipsis!important;padding:0 6px!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important}</style>'
       + '<div class="ed-topo"><button class="ed-ic ed-menu" aria-label="Menu">' + IC.menu + '</button>'
       + '<div class="ed-marca"><span class="ed-logo"><img src="lobo.svg" alt="Vulcão"></span><span class="ed-nome">vulcão</span></div></div>'
       + '<div class="ed-arquivo"><button class="ed-nomearq" id="xp-arq">' + xpNomeBase().replace(/[<>&]/g, '') + ' <span class="ed-setaq">' + IC.baixo + '</span></button>'
@@ -4138,7 +4140,7 @@
     var strips = faixas.map(function (fa, i) {
       return '<div class="mx-faixa" data-c3="' + i + '" style="--c:' + fa.cor + ';display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden">'
         + '<span class="barra" style="flex:0 0 auto"></span>'
-        + '<span class="nome" style="flex:0 0 auto;height:28px;line-height:28px;min-height:28px">' + mxNomeCurto(fa.nome).replace(/[<>&]/g, '') + '</span>'
+        + '<span class="nome" style="flex:0 0 auto;height:28px;line-height:28px;min-height:28px;text-align:left;padding:0 6px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;box-sizing:border-box">' + mxNomeCurto(fa.nome).replace(/[<>&]/g, '') + '</span>'
         + '<div class="pan" style="flex:0 0 auto"><div class="pan-pilula"><span>L</span><span>‹</span>'
         + '<input type="range" min="-1" max="1" step="0.05" value="' + fa.pan + '" data-m3="p" data-i="' + i + '">'
         + '<span>›</span><span>R</span></div>'
@@ -4153,7 +4155,7 @@
     }).join('');
 
     var master = '<div class="mx-faixa master" style="--c:#ff6a00;display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden">'
-      + '<span class="barra" style="flex:0 0 auto"></span><span class="nome" style="flex:0 0 auto;height:28px;line-height:28px;min-height:28px">MASTER</span>'
+      + '<span class="barra" style="flex:0 0 auto"></span><span class="nome" style="flex:0 0 auto;height:28px;line-height:28px;min-height:28px;text-align:left;padding:0 6px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;box-sizing:border-box">MASTER</span>'
       + '<div class="pan" style="flex:0 0 auto"><div class="pan-pilula"><span>L</span><span>‹</span><span>•</span><span>›</span><span>R</span></div>'
       + '<div class="pan-valor" style="color:#7d7d7d">saída</div></div>'
       + '<div class="ms" style="flex:0 0 auto"><button data-m3-m="master" class="' + (mxMaster.mute ? 'mon' : '') + '">M</button>'
@@ -4167,7 +4169,8 @@
     alvo.innerHTML = ''
       + '<style>#vm-t-mixer .mx-faixa .trilho input::-webkit-slider-thumb{opacity:0!important}'
       + '#vm-t-mixer .mx-faixa .polegar::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2px;height:16px;background:rgba(255,255,255,.92);border-radius:1px}'
-      + '#vm-t-mixer .mx-faixa .trilho input{-webkit-appearance:none;appearance:none}</style>'
+      + '#vm-t-mixer .mx-faixa .trilho input{-webkit-appearance:none;appearance:none}'
+      + '#vm-t-mixer .mx-faixa .nome{display:block!important;line-height:28px!important;text-align:left!important;text-overflow:ellipsis!important;padding:0 6px!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important}</style>'
       + '<div class="ed-topo"><button class="ed-ic ed-menu" aria-label="Menu">' + IC.menu + '</button>'
       + '<div class="ed-marca"><span class="ed-logo"><img src="lobo.svg" alt="Vulcão"></span><span class="ed-nome">vulcão</span></div></div>'
       + '<div class="ed-arquivo"><button class="ed-nomearq">' + (nome || 'Projeto do Vulcão').replace(/\.[^.]+$/, '').replace(/[<>&]/g, '') + ' <span class="ed-setaq">' + IC.baixo + '</span></button>'
@@ -4229,11 +4232,28 @@
         desenharPistas();
       });
     });
+    mxAlturas();
+    if (!window.__mxAlturasOn) {
+      window.__mxAlturasOn = 1;
+      window.addEventListener('resize', function () { setTimeout(mxAlturas, 60); });
+    }
     if ($('mx-play')) $('mx-play').addEventListener('click', function () { if (tocando) pausar(); else tocar(); });
     if ($('mx-stop')) $('mx-stop').addEventListener('click', function () { parar(); posPlay = 0; desenhar(); });
     if ($('mx-inicio')) $('mx-inicio').addEventListener('click', function () { parar(); posPlay = 0; desenhar(); });
     if ($('mx-loop')) $('mx-loop').addEventListener('click', function () { repetir = !repetir; this.style.color = repetir ? '#ff9b3d' : ''; });
     if ($('mx-rec')) $('mx-rec').addEventListener('click', function () { gravar(); });
+  }
+
+  function mxAlturas() {
+    Array.prototype.forEach.call(document.querySelectorAll('#vm-t-mixer .mx-faixa'), function (f) {
+      var co = f.querySelector('.corpo');
+      if (!co) return;
+      var h = Math.round(co.getBoundingClientRect().height);
+      if (!h) return;
+      Array.prototype.forEach.call(co.querySelectorAll('.escala,.trilho'), function (e) {
+        e.style.height = h + 'px';
+      });
+    });
   }
 
   var mxMaster = { ganho: 0, mute: false, solo: false };
@@ -4554,7 +4574,8 @@
     alvo.innerHTML = ''
       + '<style>#vm-t-mixer .mx-faixa .trilho input::-webkit-slider-thumb{opacity:0!important}'
       + '#vm-t-mixer .mx-faixa .polegar::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2px;height:16px;background:rgba(255,255,255,.92);border-radius:1px}'
-      + '#vm-t-mixer .mx-faixa .trilho input{-webkit-appearance:none;appearance:none}</style>'
+      + '#vm-t-mixer .mx-faixa .trilho input{-webkit-appearance:none;appearance:none}'
+      + '#vm-t-mixer .mx-faixa .nome{display:block!important;line-height:28px!important;text-align:left!important;text-overflow:ellipsis!important;padding:0 6px!important;box-sizing:border-box!important;white-space:nowrap!important;overflow:hidden!important}</style>'
       + '<div class="ed-topo"><button class="ed-ic ed-menu" aria-label="Menu">' + IC.menu + '</button>'
       + '<div class="ed-marca"><span class="ed-logo"><img src="lobo.svg" alt="Vulcão"></span><span class="ed-nome">vulcão</span></div></div>'
       + '<div class="ed-arquivo"><button class="ed-nomearq">' + (nome || 'Projeto do Vulcão').replace(/\.[^.]+$/, '') + ' <span class="ed-setaq">' + IC.baixo + '</span></button>'
