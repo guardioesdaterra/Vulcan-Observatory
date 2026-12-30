@@ -44,3 +44,16 @@ thin` + `scrollbar-color` para Firefox e os pseudo-elementos `::-webkit-scrollba
 O transbordo horizontal era de 11 px, causado pelo `<input type="file">` nativo ("Escolher arquivo")
 que não encolhia; com `width/max-width: 100%` + `box-sizing: border-box` e `overflow-x: hidden`
 o painel ficou com transbordo 0. O botão do input de arquivo também saiu do branco do sistema.
+
+## 5. Plugins de efeito ligados (30/12, host no ar)
+
+`index.html` agora define `VULCAO_WAM_ATIVO = true` e `VULCAO_WAM_HOST = 'https://wam-vulcao.pages.dev'`.
+A Oficina mostra a seção "Plugins de efeito (WAM)" com o catálogo do host (7 plugins: 4 MIT + 3 GPL-3.0
+nossos). O plugin roda dentro do iframe isolado; a GUI aparece dentro do painel.
+
+Provado com o caminho real: abrir arquivo → carregar o Vulcão EQ → "Ouvir resultado" →
+`resultado 517 KB · pico -10.2 dBFS · -14.0 LUFS · normalizado +0.6 dB`.
+
+Atenção para publicar o host: o Pages serve `/frame.html` com 308 para `/frame`, e a CSP só está
+aplicada em `/frame.html`. O documento final (`/frame`, 200) fica SEM CSP, e o frame se recusa a
+carregar plugin sem ela. É preciso uma regra `/frame` no `_headers` (ou `html_handling: none`).

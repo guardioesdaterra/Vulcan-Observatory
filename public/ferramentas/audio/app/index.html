@@ -8,6 +8,12 @@
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.ico">
   <script src="coi-serviceworker.js"></script>
+  <script>
+    /* Plugins de efeito (WAM): host isolado, outra origem. Ligado em 30/12.
+       Se o host sair do ar, a Oficina mostra o aviso e o resto segue normal. */
+    window.VULCAO_WAM_ATIVO = true;
+    window.VULCAO_WAM_HOST = 'https://wam-vulcao.pages.dev';
+  </script>
   <script src="vulcao-wam.js"></script>
   <script src="vulcao-oficina.js"></script>
     <script src="vulcao-meter.js"></script>
