@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vulcão — sandbox de plugin</title>
+<!-- Sem rede, sem imagens, sem frames: só o script daqui e o eval do plugin.
+     GitHub Pages não manda cabeçalho, então a CSP vai no meta e a checagem de
+     origem abaixo é a defesa que não depende de servidor. -->
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; img-src 'none'; style-src 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+</head>
+<body>
+<script>
+/* Roda código de plugin de terceiro.
+ *
+ * Só funciona quando: (a) está dentro de um iframe e (b) a origem é opaca,
+ * ou seja, o iframe foi criado com sandbox sem allow-same-origin. Se alguém
+ * abrir este arquivo direto ou enquadrá-lo sem sandbox, a origem deixa de ser
+ * opaca e o script não faz nada — o código do plugin nunca roda em vulcao.org.
+ */
+(function () {
+  'use strict';
+
+  var naoRoda = function (motivo) {
+    try { self.parent.postMessage({ tipo: 'recusado', motivo: motivo }, '*'); } catch (e) {}
+  };
+
+  if (window.top === window) { return; }                 // aberto direto
+  // origem opaca = iframe com sandbox sem allow-same-origin. Teste prático:
+  // em origem opaca, o acesso a localStorage lança SecurityError.
+  var opaca = false;
+  try { window.localStorage.getItem('vulcao-probe'); } catch (e) { opaca = true; }
+  if (!opaca) {
+    naoRoda('origem não opaca: enquadre com sandbox="allow-scripts"');
+    return;
+  }
+  var nonce = (location.hash || '').replace(/^#/, '');
+  if (!nonce || nonce.length < 16) { naoRoda('sem nonce'); return; }
+  document.documentElement.setAttribute('data-vulcao-sandbox', 'ativo');
+  document.title = 'sandbox ativo';
+  try { document.body.setAttribute('data-estado', 'ativo ' + nonce.slice(0, 6)); } catch (e) {}
+
+  var api = null;
+
+  function carregar(codigo) {
+    api = null;
+    var modulo = { exports: {} };
+    var sandbox = {
+      registrar: function (def) {
+        if (!def || typeof def.processar !== 'function') throw new Error('plugin sem processar()');
+        api = {
+          nome: String(def.nome || 'plugin'),
+          params: Array.isArray(def.params) ? def.params : [],
+          processar: def.processar
+        };
+      },
+      console: { log: function () {} }
+    };
+    // eslint-disable-next-line no-new-func
+    var f = new Function('registrar', 'console', '"use strict";' + codigo);
+    f(sandbox.registrar, sandbox.console);
+    if (!api) throw new Error('o plugin não chamou registrar()');
+    return { nome: api.nome, params: api.params };
+  }
+
+  self.addEventListener('error', function (e) {
+    try { self.parent.postMessage({ tipo: 'erro', mensagem: 'interno: ' + (e && e.message), nonce: nonce }, '*'); } catch (x) {}
+  });
+  self.addEventListener('unhandledrejection', function (e) {
+    try { self.parent.postMessage({ tipo: 'erro', mensagem: 'promessa: ' + (e && e.reason), nonce: nonce }, '*'); } catch (x) {}
+  });
+
+  self.addEventListener('message', function (ev) {
+    var m = ev.data || {};
+    if (!m || m.nonce !== nonce) return;                   // só a página que criou o iframe
+    // (a comparação de ev.source não é confiável em origem opaca; o nonce é)
+    function responder(msg, transferir) {
+      msg.nonce = nonce;
+      self.parent.postMessage(msg, '*', transferir || []);
+    }
+    if (m.tipo === 'carregar') {
+      try {
+        var info = carregar(String(m.codigo || ''));
+        responder({ tipo: 'ok', nome: info.nome, params: info.params });
+      } catch (e) {
+        responder({ tipo: 'erro', mensagem: String(e && e.message || e) });
+      }
+      return;
+    }
+    if (m.tipo === 'processar') {
+      if (!api) { responder({ tipo: 'erro', mensagem: 'plugin não carregado' }); return; }
+      try {
+        var canais = m.canais.map(function (c) { return c; });
+        var saida = api.processar(canais, m.taxa, m.params || {}, m.inicio || 0);
+        var lista = Array.isArray(saida) ? saida : canais;
+        responder({ tipo: 'ok', canais: lista, id: m.id }, lista.map(function (a) { return a.buffer; }));
+      } catch (e) {
+        responder({ tipo: 'erro', mensagem: String(e && e.message || e), id: m.id });
+      }
+      return;
+    }
+  });
+
+  self.parent.postMessage({ tipo: 'pronto', nonce: nonce }, '*');
+})();
+</script>
+</body>
+</html>
