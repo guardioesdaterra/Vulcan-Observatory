@@ -502,7 +502,8 @@ body::before {
   top: 60px;
   left: 16px;
   z-index: 985;
-  width: 300px;
+  width: 340px;
+  max-width: calc(100vw - 24px);
   max-height: calc(100dvh - 90px);
   overflow-y: auto;
   overflow-x: hidden;                 /* nada de barra horizontal */
@@ -561,11 +562,11 @@ body::before {
 #vo-oficina .cab2 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 #vo-oficina .cab2 span { font-size: 11px; color: #8d8175; }
 #vo-oficina select { box-sizing: border-box; max-width: 100%; width: 100%; background: #0b0a09; color: var(--vo-ink); border: 1px solid rgba(63,48,41,.8); border-radius: 6px; padding: 5px 6px; font: inherit; }
-#vo-oficina #vo-wam-palco { margin-top: 8px; max-height: 42vh; overflow-y: auto; overflow-x: hidden; border-radius: 8px; scrollbar-width: thin; scrollbar-color: var(--vo-orange) #17100d; }
-#vo-oficina #vo-wam-palco::-webkit-scrollbar { width: 10px; height: 0; }
+#vo-oficina #vo-wam-palco { margin-top: 8px; max-height: 56vh; overflow: auto; border-radius: 8px; scrollbar-width: thin; scrollbar-color: var(--vo-orange) #17100d; }
+#vo-oficina #vo-wam-palco::-webkit-scrollbar { width: 10px; height: 10px; }
 #vo-oficina #vo-wam-palco::-webkit-scrollbar-track { background: #17100d; }
 #vo-oficina #vo-wam-palco::-webkit-scrollbar-thumb { background: var(--vo-orange); border: 2px solid #17100d; border-radius: 6px; }
-#vo-oficina #vo-wam-palco iframe { background: #0b0b0d; border-radius: 8px; }
+#vo-oficina #vo-wam-palco iframe { background: #0b0b0d; border-radius: 8px; min-width: 100%; }
 
 /* o input nativo de arquivo era o que estourava 11 px para a direita */
 #vo-oficina .arq2 { display: block; max-width: 100%; }
@@ -575,3 +576,28 @@ body::before {
   border: 1px solid var(--vo-hair); border-radius: 7px; padding: 4px 8px; margin-right: 8px; cursor: pointer;
 }
 #vo-oficina input[type=file]::file-selector-button:hover { border-color: var(--vo-orange); color: var(--vo-orange); }
+
+/* menu de contexto do Vulcão (o do app continua sendo o do canvas) */
+#vo-menu {
+  position: fixed; z-index: 990; min-width: 250px; padding: 6px;
+  background: var(--vo-n2); border: 1px solid var(--vo-hair); border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.7); font: 12.5px/1.35 system-ui, sans-serif;
+  color: var(--vo-mut); scrollbar-width: thin; scrollbar-color: var(--vo-orange) #17100d;
+}
+#vo-menu .vo-mi {
+  display: block; width: 100%; text-align: left; padding: 7px 10px; margin: 1px 0;
+  background: none; border: 0; border-radius: 7px; color: var(--vo-ink);
+  font: inherit; cursor: pointer;
+}
+#vo-menu .vo-mi:hover:not(:disabled) { background: rgba(255,91,0,.16); color: var(--vo-orange); }
+#vo-menu .vo-mi:disabled { color: #6b6058; cursor: default; }
+#vo-menu .vo-msep { height: 1px; margin: 5px 8px; background: rgba(63,48,41,.8); }
+#vo-menu .vo-mgrupo { padding: 8px 10px 2px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #8d8175; }
+#vo-menu .vo-mnota { padding: 2px 10px 6px; font-size: 10.5px; color: #8d8175; }
+.vo-aviso {
+  position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%);
+  z-index: 995; padding: 8px 14px; border-radius: 10px; font: 12.5px/1.3 system-ui, sans-serif;
+  background: var(--vo-n2); color: var(--vo-ink); border: 1px solid var(--vo-hair);
+  box-shadow: 0 10px 26px rgba(0,0,0,.6); transition: opacity .5s;
+}
+.vo-aviso.sai { opacity: 0; }
