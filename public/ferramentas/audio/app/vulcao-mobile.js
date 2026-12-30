@@ -1744,7 +1744,7 @@
     faixas.forEach(function (fa, i) {
       html += '<div class="vm-canal' + (fa.mute ? ' mudo' : '') + '" data-canal="' + i + '">'
         + '<div class="topo"><span class="ponto" style="background:' + fa.cor + '"></span>'
-        + '<span class="nome">' + fa.nome.replace(/[<>&]/g, '') + '</span>'
+        + '<span class="nome">' + mxNomeCurto(fa.nome).replace(/[<>&]/g, '') + '</span>'
         + '<span class="db" id="mx-db-' + i + '">' + (fa.ganho > 0 ? '+' : '') + fa.ganho.toFixed(1).replace('.', ',') + ' dB</span></div>'
         + '<div class="fader"><div class="nivel"><i id="mx-nv-' + i + '"></i></div>'
         + '<input type="range" min="-30" max="12" step="0.5" value="' + fa.ganho + '" data-mx="g" data-i="' + i + '"></div>'
@@ -2458,6 +2458,25 @@
     var s = document.createElement('style');
     s.id = 'xp-css';
     s.textContent = ''
+      + '#vm-t-mixer .mx-faixa .escala{font-size:13.3px!important;color:#8b9199!important;font-weight:500!important}'
+      + '#vm-t-mixer .mx-faixa .nome{font-size:14.7px!important;letter-spacing:0!important}'
+      + '#vm-editor .ed-regua{height:36px!important}'
+      + '#vm-editor .ed-pista{height:180px!important}'
+      + '#vm-editor .ed-cab{height:48px!important;flex:0 0 48px!important}'
+      + '#vm-editor .ed-cab .ed-seta,#vm-editor .ed-cab .ed-ondaic,#vm-editor .ed-cab button.ed-acao{height:48px!important}'
+      + '#vm-editor .ed-cab .ed-titulo{font-size:18px!important}'
+      + '#vm-editor .ed-lado{width:80px!important;padding:9.3px 8px 8px!important;gap:8px!important}'
+      + '#vm-editor .ed-lado .ed-ms button{width:33.3px!important;height:32px!important;border-radius:6.7px!important;font-size:16px!important}'
+      + '#vm-editor .ed-lado .ed-db{font-size:14px!important}'
+      + '#vm-editor .ed-lado input[type=range]::-webkit-slider-thumb{width:14.7px!important;height:14.7px!important;margin-top:-6.2px!important}'
+      + '.fx-card.aberto .fx-corpo{display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:13.3px!important;row-gap:9.3px!important;align-items:start!important}'
+      + '.fx-card.aberto .fx-corpo .fx-linha{grid-column:1!important}'
+      + '.fx-card.aberto .fx-corpo .fx-curva{grid-column:2!important;grid-row:1 / span 3!important;margin-top:0!important;height:100%!important;min-height:120px!important}'
+      + '.fx-card.aberto .fx-corpo .fx-preset{grid-column:1 / -1!important}'
+      + '.fx-linha{font-size:14.7px!important}'
+      + '.fx-linha b{font-size:14.7px!important}'
+      + '.fx-linha span{width:82px!important}'
+      + '.fx-linha b{width:64px!important}'
       + '#vm-t-mixer .mx-faixa .ticks{position:absolute;top:4px;bottom:4px;left:-6.7px;right:-6.7px;pointer-events:none}'
       + '#vm-t-mixer .mx-faixa .ticks i{position:absolute;left:0;right:0;height:1.3px;background:linear-gradient(to right,rgba(255,255,255,.15) 0 6.7px,transparent 6.7px calc(100% - 6.7px),rgba(255,255,255,.15) calc(100% - 6.7px) 100%)}'
       + '#vm-t-mixer .mx-faixa .ticks i.mj{height:2.7px;background:linear-gradient(to right,rgba(255,255,255,.42) 0 9.3px,transparent 9.3px calc(100% - 9.3px),rgba(255,255,255,.42) calc(100% - 9.3px) 100%)}'
@@ -2509,8 +2528,8 @@
       + '#vm-t-mixer .mx-botoes button#mx-rec{flex:0 0 70.7px!important;height:70.7px!important;border-radius:50%!important;border:2.7px solid #ff3b30!important;background:#140708!important;color:#ff3b30!important}'
       + '.mx-faixa .nome,.mx-faixa .pan-valor,.mx-faixa .val{white-space:nowrap!important}'
       + 'html,body,#vm,#vm-corpo{background:#000!important}'
-      + 'body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99999;opacity:.035;background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/></filter><rect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/></svg>")}'
-      + '.mx-faixa,.xp-cartao,.xp-lista,.xp-normal,.xp-abas,.fx-card,.fx-pista{background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.10)!important}'
+      + 'body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99999;opacity:.015;background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/></filter><rect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/></svg>")}'
+      + '.mx-faixa,.xp-cartao,.xp-lista,.xp-normal,.xp-abas,.fx-card,.fx-pista{background:rgba(255,255,255,.028)!important;border-color:rgba(255,255,255,.10)!important}'
       + '.xp-linha span,.xp-normal b,.xp-titulo,.xp-info b,.fx-tit b{color:#f4f6f9!important}'
       + '.xp-linha b{color:#b6bdc6!important}'
       + '#vm-t-exportar{padding:0!important;gap:0!important;overflow:hidden!important;display:none;flex-direction:column;flex:1 1 auto;min-height:0}'
@@ -3103,6 +3122,13 @@
     return Math.max(1, Math.min(100, Math.round((db + 48) / 48 * 100)));
   }
 
+  function mxNomeCurto(n) {
+    var t = String(n || '');
+    if (/^background/i.test(t)) return 'Bg Music';
+    if (/^sfx/i.test(t)) return 'SFX';
+    return t;
+  }
+
   function mxTicks() {
     // 9 marcas maiores (uma por rotulo) e 3 menores entre cada par
     var out = '';
@@ -3124,7 +3150,7 @@
     var strips = faixas.map(function (fa, i) {
       return '<div class="mx-faixa" data-c3="' + i + '" style="--c:' + fa.cor + '">'
         + '<span class="barra"></span>'
-        + '<span class="nome">' + fa.nome.replace(/[<>&]/g, '') + '</span>'
+        + '<span class="nome">' + mxNomeCurto(fa.nome).replace(/[<>&]/g, '') + '</span>'
         + '<div class="pan"><div class="pan-pilula"><span>L</span><span>‹</span>'
         + '<input type="range" min="-1" max="1" step="0.05" value="' + fa.pan + '" data-m3="p" data-i="' + i + '">'
         + '<span>›</span><span>R</span></div>'
@@ -3844,9 +3870,9 @@
 
       // ---- AMOLED com textura + contraste (pedido do dono) ----
       + 'html,body,#vm,#vm-corpo{background:#000!important}'
-      + 'body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99999;opacity:.055;'
+      + 'body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:99999;opacity:.015;'
       + 'background-image:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 width=%22160%22 height=%22160%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%22.85%22 numOctaves=%222%22 stitchTiles=%22stitch%22/></filter><rect width=%22160%22 height=%22160%22 filter=%22url(%23n)%22/></svg>")}'
-      + '.mx-faixa,.xp-cartao,.xp-lista,.xp-normal,.xp-abas,.fx-card,.fx-pista{background:rgba(255,255,255,.055)!important;border-color:rgba(255,255,255,.10)!important;'
+      + '.mx-faixa,.xp-cartao,.xp-lista,.xp-normal,.xp-abas,.fx-card,.fx-pista{background:rgba(255,255,255,.028)!important;border-color:rgba(255,255,255,.10)!important;'
       + 'box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 1px 2px rgba(0,0,0,.6)!important}'
       + '.mx-faixa .nome{background:rgba(255,255,255,.10)!important;color:#f4f6f9!important}'
       + '.mx-faixa .pan-pilula,.mx-faixa .pan-valor,.mx-faixa .val,.mx-faixa .pan .regua{background:rgba(255,255,255,.09)!important;color:#e8ebef!important}'
