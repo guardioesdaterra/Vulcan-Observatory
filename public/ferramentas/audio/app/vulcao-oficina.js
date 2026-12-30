@@ -448,7 +448,9 @@
       estadoWam('carregando…');
       c.carregar(url).then(function (info) {
         wamPlugin = info;
-        estadoWam((info.descricao && info.descricao.nome || 'plugin') + ' · ' + (info.params.length || 0) + ' parâmetros');
+        // plugin só com GUI (Faust) não expõe parâmetros: não anuncia "0 parâmetros"
+        var nomePl = (info.descricao && info.descricao.nome) || 'plugin';
+        estadoWam(info.params.length ? nomePl + ' · ' + info.params.length + ' parâmetros' : nomePl);
         btnLimpar.disabled = false;
       }).catch(function (e) { estadoWam('falhou: ' + (e && e.message || e)); });
     });

@@ -561,7 +561,10 @@ body::before {
 #vo-oficina .cab2 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 #vo-oficina .cab2 span { font-size: 11px; color: #8d8175; }
 #vo-oficina select { box-sizing: border-box; max-width: 100%; width: 100%; background: #0b0a09; color: var(--vo-ink); border: 1px solid rgba(63,48,41,.8); border-radius: 6px; padding: 5px 6px; font: inherit; }
-#vo-oficina #vo-wam-palco { margin-top: 8px; }
+#vo-oficina #vo-wam-palco { margin-top: 8px; max-height: 42vh; overflow-y: auto; overflow-x: hidden; border-radius: 8px; scrollbar-width: thin; scrollbar-color: var(--vo-orange) #17100d; }
+#vo-oficina #vo-wam-palco::-webkit-scrollbar { width: 10px; height: 0; }
+#vo-oficina #vo-wam-palco::-webkit-scrollbar-track { background: #17100d; }
+#vo-oficina #vo-wam-palco::-webkit-scrollbar-thumb { background: var(--vo-orange); border: 2px solid #17100d; border-radius: 6px; }
 #vo-oficina #vo-wam-palco iframe { background: #0b0b0d; border-radius: 8px; }
 
 /* o input nativo de arquivo era o que estourava 11 px para a direita */
