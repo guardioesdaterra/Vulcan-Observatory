@@ -587,6 +587,36 @@
     if (el) el.textContent = txt;
   }
 
+  var analisador = null, lacoVivo = 0, binsVivos = null;
+
+  /* Analisador ligado à reprodução: enquanto o áudio toca, os bins vão para
+   * a janela do EQ (o analisador passa a andar). Para sozinho no fim. */
+  function ligarAnalisador(no) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!analisador) {
+      analisador = ctxOuvir.createAnalyser();
+      analisador.fftSize = 2048;
+      analisador.smoothingTimeConstant = 0.72;
+      binsVivos = new Uint8Array(analisador.frequencyBinCount);
+    }
+    no.connect(analisador);
+    if (lacoVivo) cancelAnimationFrame(lacoVivo);
+    var ultimo = 0;
+    function passo(ts) {
+      lacoVivo = requestAnimationFrame(passo);
+      if (ts - ultimo < 45) return;          // ~22 quadros por segundo bastam
+      ultimo = ts;
+      analisador.getByteFrequencyData(binsVivos);
+      if (eqJanela && eqJanela.espectroAoVivo) eqJanela.espectroAoVivo(binsVivos);
+      if (eqComp && eqComp.espectroAoVivo) eqComp.espectroAoVivo(binsVivos);
+    }
+    lacoVivo = requestAnimationFrame(passo);
+  }
+
+  function desligarAnalisador() {
+    if (lacoVivo) { cancelAnimationFrame(lacoVivo); lacoVivo = 0; }
+  }
+
   function ouvir() {
     processar(function (r) {
       if (!r) return;
@@ -597,7 +627,10 @@
       for (var c = 0; c < r.canais.length; c++) buf.copyToChannel(r.canais[c], c);
       fonte = ctxOuvir.createBufferSource();
       fonte.buffer = buf;
+      try { ligarAnalisador(fonte); } catch (e) {}
       fonte.connect(ctxOuvir.destination);
+      fonte.onended = desligarAnalisador;
+      if (ctxOuvir.state === 'suspended') ctxOuvir.resume();
       fonte.start(0);
       prepararSaida(r);
       resultadoParams = assinaturaParams();
