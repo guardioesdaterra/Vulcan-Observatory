@@ -1,0 +1,19 @@
+{
+ "models": [
+  {
+   "marker": "Cristo Redentor",
+   "image": "cristo.png",
+   "k": 0.087
+  },
+  {
+   "marker": "Fonte Pedro Botelho",
+   "image": "fonte.png",
+   "k": 0.06
+  },
+  {
+   "marker": "Capela de Santa Cruz",
+   "image": "capela.png",
+   "k": 0.051
+  }
+ ]
+}

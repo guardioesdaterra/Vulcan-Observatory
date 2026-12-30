@@ -1,0 +1,28 @@
+{
+ "name": "bandeira",
+ "center": [
+  -46.391693,
+  -21.726194
+ ],
+ "size_m": [
+  24000,
+  24000
+ ],
+ "grid": [
+  1024,
+  1024
+ ],
+ "tex": 3072,
+ "z_img": 15,
+ "z_dem": 14,
+ "min_h": 860,
+ "max_h": 1573,
+ "credits": "Sentinel-2 L2A (Copernicus) \u00b7 SRTM/NASA \u00b7 OpenStreetMap",
+ "imagery_source": "Sentinel-2 L2A (Copernicus) via AWS sentinel-cogs",
+ "scenes": [
+  "S2A_23KLR_20261226_1_L2A",
+  "S2A_23KLS_20261226_1_L2A",
+  "S2B_23KLR_20261226_0_L2A",
+  "S2B_23KLS_20261226_0_L2A"
+ ]
+}
