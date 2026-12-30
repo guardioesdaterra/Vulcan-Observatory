@@ -1,9 +1,9 @@
 {
  "slug": "sao-sebastiao-da-grama",
  "scene": [
-  "CBERS4A_WPM_PCA_RGB321_20260301_203_140"
+  "CBERS4A_WPM_PCA_RGB321_20260502_204_140"
  ],
- "datetime": "2026-03-01T00:00:00.000000Z",
+ "datetime": "2026-05-02T00:00:00.000000Z",
  "crs": "EPSG:32723",
  "radius_km": 8.0,
  "core_km": 2.5,
@@ -12,7 +12,7 @@
  "minzoom": 12,
  "maxzoom": 16,
  "ext": "webp",
- "tone_gain": 0.966,
+ "tone_gain": 0.971,
  "tone_residue": 0.0,
  "bbox": [
   -46.90005136769749,

@@ -670,6 +670,12 @@ async function goCity(c: City) {
   void loadMining()
   void loadMineMarkers()
   for (const id of ['mining-fill', 'mining-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
+  // Poligono recortado na divisa do municipio (Tupa, 30/12: "os poligonos dentro de cada
+  // municipio"). O mining.geojson traz uma feicao por pedaco, com o slug do municipio;
+  // aqui so entra o pedaco da cidade aberta, entao processo que atravessa a divisa nao
+  // invade o vizinho.
+  map?.setFilter('mining-fill', ['==', ['get', 'slug'], c.slug] as any)
+  map?.setFilter('mining-line', ['==', ['get', 'slug'], c.slug] as any)
   // A mascara do disco (o preto fora da caldeira) atravessava o quadro das cidades que ficam
   // perto da borda, em Pocos como uma cunha preta de aresta reta (Tupa, 30/12: nenhuma aresta
   // dura em nenhuma altitude). No modo cidade ela sai: o mosaico largo cobre o entorno.
