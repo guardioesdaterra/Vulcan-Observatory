@@ -14,13 +14,13 @@
     window.VULCAO_WAM_ATIVO = true;
     window.VULCAO_WAM_HOST = 'https://wam-vulcao.pages.dev';
   </script>
-  <script src="vulcao-eq.js"></script>
-  <script src="vulcao-wam.js"></script>
-  <script src="vulcao-menu.js"></script>
-  <script src="vulcao-oficina.js"></script>
-    <script src="vulcao-meter.js"></script>
-    <script src="vulcao-chrome.js"></script>
-  <script src="dj-handoff.js"></script>
+  <script defer src="vulcao-eq.js"></script>
+  <script defer src="vulcao-wam.js"></script>
+  <script defer src="vulcao-menu.js"></script>
+  <script defer src="vulcao-oficina.js"></script>
+  <script defer src="vulcao-meter.js"></script>
+  <script defer src="vulcao-chrome.js"></script>
+  <script defer src="dj-handoff.js"></script>
   <link rel="stylesheet" type="text/css" href="css/wavacity_0.9.6.css">
 </head>
 <body class="overflow-hidden">
@@ -32,9 +32,23 @@
     <div id="screenshot-container">
       <img id="screenshot" src="images/loading-screenshot.jpg" width="800" alt="Editor de áudio do Vulcão">
       <div id="progress-container">
-        <button id="open-editor" type="button" hidden>Abrir o editor</button>
-        <div id="progress-text">Carregando o editor...</div>
+        <div id="carga-topo">
+          <b id="progress-text">Preparando o editor…</b>
+          <span id="carga-pct">0%</span>
+        </div>
         <div id="progress-bar"><div id="progress-bar-position"></div></div>
+        <div id="carga-detalhe">—</div>
+        <ol id="carga-passos">
+          <li data-passo="iso">Preparar o isolamento de áudio</li>
+          <li data-passo="motor">Baixar o motor (24 MB)</li>
+          <li data-passo="rec">Baixar os recursos (6,3 MB)</li>
+          <li data-passo="ini">Iniciar o motor</li>
+        </ol>
+        <div id="carga-erro" hidden>
+          <span id="carga-erro-txt"></span>
+          <button id="carga-retry" type="button">Tentar de novo</button>
+        </div>
+        <button id="open-editor" type="button" hidden>Abrir o editor</button>
       </div>
     </div>
     <div id="splash-foot">
@@ -71,78 +85,192 @@
   <div id="window-container"></div>
   <script>
     var mainWindow = document.getElementById('main-window');
-    var statusElement = document.getElementById('progress-text');
-    var progressElement = document.getElementById('progress-bar-position');
-    var moduleBytesLoaded = 0;
-    var dataBytesLoaded = 0;
-    var totalDownloadSize = 0;
+    var TITULO = document.getElementById('progress-text');
+    var PCT = document.getElementById('carga-pct');
+    var BARRA = document.getElementById('progress-bar-position');
+    var DETALHE = document.getElementById('carga-detalhe');
+    var LISTA = document.getElementById('carga-passos');
+    var ERRO = document.getElementById('carga-erro');
+    var ERRO_TXT = document.getElementById('carga-erro-txt');
+    var CHAVE_CACHE = 'vulcao-audio-v1';
+    var ARQ = { motor: 'wavacity_0.9.6_wasm32.30986685.wasm', rec: 'wavacity_0.9.6.data' };
+    var TAM = { motor: 24389665, rec: 6597020 };
+    var TOTAL = TAM.motor + TAM.rec;
+    var carregado = 0;
+    var marcos = [];
+    var deCache = { motor: false, rec: false };
+
+    function formatarMB(b) {
+      if (b >= 1048576) return (b / 1048576).toFixed(1).replace('.', ',') + ' MB';
+      return Math.max(1, Math.round(b / 1024)) + ' KB';
+    }
+    function passo(id, estado, texto) {
+      var li = LISTA && LISTA.querySelector('li[data-passo="' + id + '"]');
+      if (!li) return;
+      li.dataset.estado = estado;
+      var extra = li.querySelector('span');
+      if (!extra) { extra = document.createElement('span'); li.appendChild(extra); }
+      extra.textContent = texto || '';
+    }
+    function pintarBarra() {
+      var p = TOTAL ? Math.min(100, 100 * carregado / TOTAL) : 0;
+      if (BARRA) BARRA.style.width = p + '%';
+      if (PCT) PCT.textContent = Math.round(p) + '%';
+    }
+    function detalhe(t) { if (DETALHE) DETALHE.textContent = t; }
+    function velocidade() {
+      var agora = performance.now();
+      marcos.push([agora, carregado]);
+      while (marcos.length > 2 && agora - marcos[0][0] > 2000) marcos.shift();
+      if (marcos.length < 2) return 0;
+      var d = marcos[marcos.length - 1][0] - marcos[0][0];
+      if (d < 250) return 0;
+      return (marcos[marcos.length - 1][1] - marcos[0][1]) / (d / 1000);
+    }
+    function pintarDetalhe(rotulo) {
+      var v = velocidade();
+      var resto = Math.max(0, TOTAL - carregado);
+      var eta = v > 20000 ? resto / v : 0;
+      var txt = (rotulo ? rotulo + ' · ' : '') + formatarMB(carregado) + ' de ' + formatarMB(TOTAL);
+      if (v > 20000) {
+        txt += ' · ' + formatarMB(v) + '/s';
+        if (eta > 0) txt += ' · faltam ' + (eta > 90 ? Math.round(eta / 60) + ' min' : Math.round(eta) + ' s');
+      } else {
+        txt += ' · medindo a velocidade…';
+      }
+      detalhe(txt);
+    }
+    function estaIsolado() {
+      return typeof SharedArrayBuffer === 'function' && (window.crossOriginIsolated === true || self.crossOriginIsolated === true);
+    }
+
+    /* Baixa com progresso de verdade: bytes, %, velocidade e ETA.
+     * Guarda no Cache Storage para a próxima visita ser instantânea. */
+    async function baixarArquivo(url, chave) {
+      var cache = null;
+      try { cache = await caches.open(CHAVE_CACHE); } catch (e) {}
+      if (cache) {
+        try {
+          var guardado = await cache.match(url);
+          if (guardado) {
+            var bufCache = await guardado.arrayBuffer();
+            carregado += bufCache.byteLength;
+            deCache[chave] = true;
+            pintarBarra();
+            pintarDetalhe(chave === 'motor' ? 'motor do cache' : 'recursos do cache');
+            passo(chave, 'ok', formatarMB(bufCache.byteLength) + ' (cache)');
+            return bufCache;
+          }
+        } catch (e) {}
+      }
+      var resposta = await fetch(url, { cache: 'default' });
+      if (!resposta.ok) throw new Error('o arquivo ' + url + ' respondeu ' + resposta.status + ' ' + (resposta.statusText || ''));
+      var totalArquivo = Number(resposta.headers.get('Content-Length')) || TAM[chave] || 0;
+      var partes = [], recebido = 0, ultimo = 0;
+      if (resposta.body && resposta.body.getReader) {
+        var leitor = resposta.body.getReader();
+        for (;;) {
+          var lido = await leitor.read();
+          if (lido.done) break;
+          partes.push(lido.value);
+          recebido += lido.value.byteLength;
+          carregado += lido.value.byteLength;
+          var agora = performance.now();
+          if (agora - ultimo > 120) {
+            ultimo = agora;
+            pintarBarra();
+            pintarDetalhe((chave === 'motor' ? 'motor' : 'recursos') + ' ' + formatarMB(recebido) + '/' + formatarMB(totalArquivo));
+          }
+        }
+      } else {
+        var inteiro = new Uint8Array(await resposta.arrayBuffer());
+        partes.push(inteiro);
+        recebido = inteiro.byteLength;
+        carregado += recebido;
+        pintarBarra();
+      }
+      var junto = new Uint8Array(recebido), pos = 0;
+      for (var i = 0; i < partes.length; i++) { junto.set(partes[i], pos); pos += partes[i].byteLength; }
+      if (cache) {
+        try { await cache.put(url, new Response(junto.slice(0), { headers: { 'Content-Type': 'application/octet-stream' } })); } catch (e) {}
+      }
+      return junto.buffer;
+    }
+
+    function falhar(e) {
+      var msg = (e && e.message) ? e.message : 'falha de rede';
+      if (TITULO) TITULO.textContent = 'Não deu para carregar o editor';
+      if (ERRO) ERRO.hidden = false;
+      if (ERRO_TXT) ERRO_TXT.textContent = msg;
+      if (LISTA) {
+        Array.prototype.forEach.call(LISTA.querySelectorAll('li[data-estado="ativo"]'), function (li) { li.dataset.estado = 'erro'; });
+      }
+      detalhe('o que já baixou ficou guardado; toque em "Tentar de novo".');
+      console.error('[carga]', msg);
+    }
+
+    window.__cargaInicio = performance.now();
+    var carregando = false;
+    async function carregar() {
+      if (carregando) return;
+      carregando = true;
+      if (ERRO) ERRO.hidden = true;
+      try {
+        passo('iso', 'ativo', '');
+        if (!estaIsolado()) {
+          TITULO.textContent = 'Preparando o isolamento de áudio…';
+          detalhe('primeira visita: a página recarrega uma vez para liberar o áudio. Depois disso abre direto.');
+        } else {
+          passo('iso', 'ok', 'pronto');
+        }
+        TITULO.textContent = 'Baixando o motor do editor…';
+        passo('motor', 'ativo', '');
+        pintarDetalhe('motor');
+        var motor = await baixarArquivo(ARQ.motor, 'motor');
+        passo('motor', 'ok', formatarMB(motor.byteLength) + (deCache.motor ? ' (cache)' : ''));
+
+        TITULO.textContent = 'Baixando os recursos do editor…';
+        passo('rec', 'ativo', '');
+        pintarDetalhe('recursos');
+        var dados = await baixarArquivo(ARQ.rec, 'rec');
+        passo('rec', 'ok', formatarMB(dados.byteLength) + (deCache.rec ? ' (cache)' : ''));
+
+        TITULO.textContent = 'Iniciando o motor…';
+        passo('ini', 'ativo', '');
+        detalhe('compilando ' + formatarMB(motor.byteLength) + ' de WebAssembly…');
+        Module.wasmBinary = motor;
+        Module.getPreloadedPackage = function () { return dados; };
+        window.__cargaBaixada = performance.now();
+        startEditor();
+      } catch (e) {
+        carregando = false;
+        falhar(e);
+      }
+    }
+
+    var Module = {
+      preRun: [function () { setModuleArgs(); createCanvas(); }],
+      postRun: [],
+      print: function (text) { if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' '); console.log(text); },
+      printErr: function (text) { if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' '); console.error(text); },
+      setStatus: function (text) {
+        if (!text) return;
+        var m = text.match(/\((\d+)\/(\d+)\)/);
+        if (m) {
+          var feito = parseInt(m[1], 10), tot = parseInt(m[2], 10);
+          if (tot > 0 && feito <= tot) detalhe('preparando os arquivos do editor · ' + Math.round(100 * feito / tot) + '%');
+        }
+      },
+      totalDependencies: 0,
+      onAbort: function (what) { falhar(new Error('o motor parou: ' + (what || 'erro interno'))); },
+      onRuntimeInitialized: function () { onRuntimeInitialized(); }
+    };
+
     var showSplash = function (show) {
       var element = document.getElementById('splash-screen');
       element.style.display = show ? 'block' : 'none';
     };
-    var updateProgress = function () {
-      if (totalDownloadSize > 0) {
-        var bytesLoaded = moduleBytesLoaded + dataBytesLoaded;
-        progressElement.style.width = 100 * bytesLoaded / totalDownloadSize + '%';
-        progressElement.hidden = false;
-      }
-    };
-    var updateModuleProgress = function (bytesLoaded, totalSize) {
-      moduleBytesLoaded = bytesLoaded;
-      totalDownloadSize = totalSize;
-      updateProgress();
-    };
-    var updateDataProgress = function (bytesLoaded) {
-      dataBytesLoaded = bytesLoaded;
-      updateProgress();
-    };
-    var loadFailed = false;
-    var showLoadError = function () {
-      const splash = document.getElementById('splash-screen');
-      if (!loadFailed && splash.style.display !== 'none') {
-        loadFailed = true;
-        statusElement.textContent = 'Não foi possível carregar o editor.';
-        document.getElementById('progress-bar').hidden = true;
-        const retry = document.createElement('button');
-        retry.textContent = 'Tentar de novo';
-        retry.onclick = () => window.location.reload();
-        statusElement.after(retry);
-      }
-    };
-    var setStatus = function (text) {
-      if (loadFailed) return;
-      var m = text.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/);
-      if (m) { updateDataProgress(parseInt(m[2], 10)); } else { statusElement.innerHTML = text; }
-    };
-    var fetchWithProgress = async function (path, options, dataPackage = false) {
-      const response = await fetch(path, options);
-      if (!response.ok) throw new Error('Download failed (' + response.status + '): ' + path);
-      if (response.body && typeof TransformStream !== 'undefined') {
-        const parts = path.split('.');
-        const total = Number(parts[parts.length - 2]) || Number(response.headers.get('Content-Length'));
-        let loaded = 0;
-        const ts = new TransformStream({
-          transform(chunk, ctrl) {
-            loaded += chunk.byteLength;
-            if (dataPackage) { updateDataProgress(loaded); } else { updateModuleProgress(loaded, total); }
-            ctrl.enqueue(chunk);
-          }
-        });
-        return new Response(response.body.pipeThrough(ts), response);
-      }
-      return response;
-    };
-    var fetchDataPackage = async function (path, size, callback, errback) {
-      let data;
-      for (const cache of ['default', 'reload']) {
-        try {
-          const response = await fetchWithProgress(path, {cache}, true);
-          data = await response.arrayBuffer();
-          break;
-        } catch (e) { if (cache === 'reload') { errback(); return; } }
-      }
-      callback(data);
-    };
+
     var decodeQueryString = function (str) {
       var output = {};
       if (!str) return output;
@@ -172,6 +300,9 @@
     };
     var onPreRun = function () { setModuleArgs(); createCanvas(); };
     var onRuntimeInitialized = function () {
+      passo('ini', 'ok', 'pronto');
+      if (TITULO) TITULO.textContent = 'Pronto';
+      if (DETALHE && window.__cargaInicio) detalhe('editor pronto em ' + ((performance.now() - window.__cargaInicio) / 1000).toFixed(1).replace('.', ',') + ' s');
       showSplash(false);
       ligarBarra();
       window.addEventListener('resize', function () {
@@ -193,16 +324,7 @@
         viewportObserver.observe(mainWindow);
       }
     };
-    var Module = {
-      preRun: [onPreRun],
-      postRun: [],
-      print: function (text) { if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' '); console.log(text); },
-      printErr: function (text) { if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' '); console.error(text); },
-      setStatus: setStatus,
-      totalDependencies: 0,
-      onAbort: showLoadError,
-      onRuntimeInitialized: onRuntimeInitialized
-    };
+
     function ligarDica() {
       var dica = document.getElementById('giro-dica');
       var fechar = document.getElementById('giro-fechar');
@@ -245,13 +367,18 @@
     function startEditor() {
       const script = document.createElement('script');
       script.src = 'wavacity_0.9.6_wasm32.js';
-      script.onerror = showLoadError;
+      script.onerror = function () { falhar(new Error('o arquivo wavacity_0.9.6_wasm32.js não carregou')); };
       document.body.appendChild(script);
     }
-    if (typeof WebAssembly !== 'object' || typeof SharedArrayBuffer !== 'function' || typeof Worker !== 'function') {
-      Module.setStatus('Navegador sem suporte: use Chrome ou Firefox no computador.');
+
+    var retry = document.getElementById('carga-retry');
+    if (retry) retry.addEventListener('click', function () { carregando = false; carregar(); });
+
+    if (typeof WebAssembly !== 'object' || typeof Worker !== 'function') {
+      TITULO.textContent = 'Navegador sem suporte';
+      detalhe('use Chrome, Firefox ou Edge no computador, ou um navegador atualizado no celular.');
     } else {
-      startEditor();
+      carregar();
     }
   </script>
 </body>
