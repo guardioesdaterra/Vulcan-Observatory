@@ -245,10 +245,21 @@
     var m = e > 0 ? -0.691 + 10 * Math.log10(e) : -Infinity;
     acumulado.push(e);
     if (acumulado.length > 300) acumulado.shift();
+    var curtas = [];
+    for (var j = 0; j + 30 <= acumulado.length; j += 10) {
+      var soma3 = 0;
+      for (var q = 0; q < 30; q++) soma3 += acumulado[j + q];
+      curtas.push(lufsDeEnergia(soma3 / 30));
+    }
+    curtas = curtas.filter(function (v) { return isFinite(v) && v > -70; }).sort(function (a, b) { return a - b; });
+    var lra = curtas.length > 3
+      ? curtas[Math.floor(curtas.length * 0.95)] - curtas[Math.floor(curtas.length * 0.10)]
+      : 0;
     return {
       momento: m,
       curto: integrado(acumulado.slice(-30)),
       integrado: integrado(acumulado),
+      lra: lra,
       pico: pico
     };
   }
@@ -265,7 +276,7 @@
       '<span class="val"><b id="vo-m">-inf</b><i>M</i></span>' +
       '<span class="val"><b id="vo-s">-inf</b><i>S</i></span>' +
       '<span class="val"><b id="vo-i">-inf</b><i>I</i></span>' +
-      '<span class="val"><b id="vo-p">-inf</b><i>dBTP</i></span>' +
+      '<span class="val"><b id="vo-p">-inf</b><i>pico</i></span>' +
       '<span id="vo-selo" class="selo">sem sinal</span>' +
       '<select id="vo-alvo" title="Alvo de loudness">' +
       Object.keys(ALVOS).map(function (k) {
@@ -292,6 +303,7 @@
     else if (d.integrado > alvo + 1) { selo.textContent = 'alto ' + (d.integrado - alvo).toFixed(1) + ' dB'; selo.className = 'selo alto'; }
     else if (d.integrado < alvo - 1) { selo.textContent = 'baixo ' + (alvo - d.integrado).toFixed(1) + ' dB'; selo.className = 'selo baixo'; }
     else { selo.textContent = 'dentro'; selo.className = 'selo ok'; }
+    if (isFinite(d.integrado) && d.lra > 0) selo.title = 'LRA ' + d.lra.toFixed(1) + ' LU';
   }
 
 

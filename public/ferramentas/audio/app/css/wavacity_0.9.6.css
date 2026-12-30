@@ -442,7 +442,14 @@ body::before {
   padding: 3px 5px;
 }
 @media (max-width: 700px) {
-  #vo-medidor { display: none; }
+  /* no telefone o medidor fica compacto: só o integrado e o selo */
+  #vo-medidor { gap: 6px; margin-right: 6px; font-size: 11px; }
+  #vo-medidor .rot,
+  #vo-medidor .val:nth-of-type(1),
+  #vo-medidor .val:nth-of-type(2),
+  #vo-medidor .val:nth-of-type(4),
+  #vo-medidor select { display: none; }
+  #vo-medidor .selo { font-size: 9px; padding: 1px 6px; }
 }
 
 /* cartão de relatório do arquivo */
