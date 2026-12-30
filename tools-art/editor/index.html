@@ -24,6 +24,13 @@
     <button type="button" role="tab" data-tab="audio" aria-selected="false" aria-controls="frame" data-i18n="tAudio">Áudio</button>
   </nav>
   <p class="note" id="note" hidden></p>
+  <div class="externo" id="externo" hidden>
+    <p class="ext-k" data-i18n="extK">Áudio</p>
+    <h2 data-i18n="extTitle">O editor de áudio abre em uma aba própria</h2>
+    <p data-i18n="extWhy">Ele precisa de um processo isolado para liberar o som na memória (SharedArrayBuffer). Dentro desta moldura o navegador não libera, e o editor aparecia vazio.</p>
+    <a class="ext-btn" id="ext-link" href="/ferramentas/audio/app/" target="_blank" rel="noopener" data-i18n="extOpen">Abrir o editor de áudio →</a>
+    <p class="ext-nota" data-i18n="extNote">Abre em uma aba nova. O áudio não sai do seu computador.</p>
+  </div>
   <div class="stage">
     <iframe id="frame" title="Ferramenta" src="about:blank" loading="lazy" allow="clipboard-write"></iframe>
   </div>
