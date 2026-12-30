@@ -2975,7 +2975,37 @@
       + '.mx-botoes{display:flex;align-items:center;justify-content:space-between;gap:6px}'
       + '.mx-botoes button{flex:1 1 0;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.05);color:#e6e6e6;font-size:15px}'
       + '.mx-botoes button#mx-play{background:rgba(255,106,0,.16);border-color:rgba(255,106,0,.45);color:#ff9b3d}'
-      + '.mx-botoes button#mx-rec{color:#ff6a00;border-color:rgba(255,106,0,.5)}';
+      + '.mx-botoes button#mx-rec{color:#ff6a00;border-color:rgba(255,106,0,.5)}'
+      // segunda passada: aproximar do mockup
+      + '.mx-faixa{border-radius:16px;padding:0 0 10px;gap:6px}'
+      + '.mx-faixa .nome{font-size:11px;padding:7px 5px;letter-spacing:.01em}'
+      + '.mx-faixa .pan{gap:4px;padding:3px 5px}'
+      + '.mx-faixa .pan-pilula{height:26px;border-radius:10px;padding:0 7px}'
+      + '.mx-faixa .pan-pilula span{font-size:9px;color:#a3a3a3}'
+      + '.mx-faixa .pan-pilula input{width:44px!important;height:18px!important}'
+      + '.mx-faixa .pan-valor{height:26px;border-radius:10px;font-size:10px}'
+      + '.mx-faixa .ms{gap:6px;margin-top:2px}'
+      + '.mx-faixa .ms button{width:34px;height:30px;border-radius:9px;font-size:12px;font-weight:700}'
+      + '.mx-faixa .corpo{gap:2px;padding:0 6px}'
+      + '.mx-faixa .escala{width:18px;font-size:8.5px;color:#6e6e6e;padding:4px 0}'
+      + '.mx-faixa .metros{width:18px;gap:2px;margin-left:1px}'
+      + '.mx-faixa .metros i{border-radius:1.5px}'
+      + '.mx-faixa .val{background:#141414;border:1px solid #262626;border-radius:8px;padding:4px 7px;min-width:54px;'
+      + 'text-align:center;font-size:9.5px;color:#dcdcdc;margin-top:4px}'
+      + '.mx-transp{gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}'
+      + '.mx-linha1{font-size:11.5px}'
+      + '.mx-botoes{gap:8px;justify-content:center}'
+      + '.mx-botoes button{height:52px;max-width:62px;border-radius:50%;font-size:0;display:flex;align-items:center;justify-content:center}'
+      + '.mx-botoes button svg{width:20px;height:20px;display:block}'
+      + '.mx-botoes button#mx-rec svg{fill:#ff6a00;stroke:#ff6a00}'
+      + '.mx-botoes button#mx-play{background:rgba(255,106,0,.18)!important;border-color:rgba(255,106,0,.45)!important}'
+      + '.mx-faixa .trilho input::-webkit-slider-runnable-track{width:14px;background:#0d0d0d;box-shadow:inset 0 0 0 1px #202020}'
+      + '.mx-faixa .trilho input::-webkit-slider-thumb{width:28px;height:18px;border-radius:4px;'
+      + 'background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(0,0,0,.12)),var(--c,#ff6a00);'
+      + 'box-shadow:0 1px 4px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.35)}'
+      + '.mx-faixa .metros{width:20px;gap:2.5px;padding-left:1px;border-left:1px solid #171717}'
+      + '.mx-faixa .metros i{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.65) 0 1.5px,transparent 1.5px 3.5px),'
+      + 'linear-gradient(0deg,#3ddc84 0%,#3ddc84 58%,#ffc247 76%,#ff6a00 100%)}';
     document.head.appendChild(s);
   }
 
@@ -3034,11 +3064,13 @@
       + '<div class="mx-linha1"><span id="mx-tempo">00:00.00 / 00:00.00</span>'
       + '<span style="color:#6f6f6f" id="mx-fmt">44,1 kHz · 24-bit</span>'
       + '<span class="medidor-out"><i></i><i></i></span></div>'
-      + '<div class="mx-botoes"><button id="mx-inicio" aria-label="Início">⏮</button>'
-      + '<button id="mx-play" aria-label="Tocar">▶</button>'
-      + '<button id="mx-rec" aria-label="Gravar">●</button>'
-      + '<button id="mx-stop" aria-label="Parar">■</button>'
-      + '<button id="mx-loop" aria-label="Repetir">↻</button></div>'
+      + '<div class="mx-botoes">'
+      + '<button id="mx-inicio" aria-label="Início"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5l-11 7 11 7z"/></svg></button>'
+      + '<button id="mx-play" aria-label="Tocar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg></button>'
+      + '<button id="mx-rec" aria-label="Gravar"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7"/></svg></button>'
+      + '<button id="mx-stop" aria-label="Parar"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>'
+      + '<button id="mx-loop" aria-label="Repetir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 16"/><path d="M4 20v-4h4"/></svg></button>'
+      + '</div>'
       + '</div>';
 
     Array.prototype.forEach.call(alvo.querySelectorAll('input[data-m3]'), function (inp) {
@@ -3173,6 +3205,98 @@
     document.head.appendChild(s);
   }
 
+
+  // ---- redução de ruído por subtração espectral (código próprio) ----------
+  function fft(re, im, inverso) {
+    var n = re.length, i, j, k, m, t, ur, ui, vr, vi, wr, wi, tr, ti;
+    for (i = 1, j = 0; i < n; i++) {
+      var bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) { t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+    }
+    for (m = 2; m <= n; m <<= 1) {
+      var ang = (inverso ? 2 : -2) * Math.PI / m;
+      wr = Math.cos(ang); wi = Math.sin(ang);
+      for (i = 0; i < n; i += m) {
+        ur = 1; ui = 0;
+        for (k = 0; k < m / 2; k++) {
+          var a1 = i + k, a2 = i + k + m / 2;
+          vr = re[a2] * ur - im[a2] * ui;
+          vi = re[a2] * ui + im[a2] * ur;
+          re[a2] = re[a1] - vr; im[a2] = im[a1] - vi;
+          re[a1] += vr; im[a1] += vi;
+          tr = ur * wr - ui * wi; ui = ur * wi + ui * wr; ur = tr;
+        }
+      }
+    }
+    if (inverso) for (i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+
+  function reduzirRuido(canais, taxa, reducaoDb, sensibilidade) {
+    var N = 1024, H = 512;
+    var janela = new Float32Array(N);
+    for (var i = 0; i < N; i++) janela[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+    // piso de ruído estimado por bin: mínimo entre quadros (percentil baixo)
+    var alfa = Math.min(4, Math.max(0.5, reducaoDb / 10));      // sobresubtração
+    var piso = Math.pow(10, -(20 + sensibilidade * 2) / 20);    // quanto do sinal fica no mínimo
+    return canais.map(function (entrada) {
+      var n = entrada.length;
+      var quadros = Math.ceil(n / H) + 1;
+      var ruido = new Float32Array(N / 2 + 1);
+      var re = new Float32Array(N), im = new Float32Array(N);
+      // primeira passada: estimar o piso por bin
+      var espectros = [];
+      for (var q = 0; q < quadros; q++) {
+        var ini = q * H;
+        for (var k = 0; k < N; k++) {
+          var v = entrada[ini + k] || 0;
+          re[k] = v * janela[k]; im[k] = 0;
+        }
+        fft(re, im, false);
+        var mag = new Float32Array(N / 2 + 1);
+        for (var b = 0; b <= N / 2; b++) mag[b] = Math.sqrt(re[b] * re[b] + im[b] * im[b]);
+        espectros.push(mag);
+      }
+      // mediana por bin: o mínimo entre quadros fica perto de zero com ruído aleatório e não
+      // serve de piso; a mediana dá o nível típico do ruído em cada frequência
+      var coluna = new Float32Array(espectros.length);
+      for (var b2 = 0; b2 <= N / 2; b2++) {
+        for (var q2 = 0; q2 < espectros.length; q2++) coluna[q2] = espectros[q2][b2];
+        var ord = Array.prototype.slice.call(coluna).sort(function (x, y) { return x - y; });
+        ruido[b2] = ord[Math.floor(ord.length * 0.3)];
+      }
+      // segunda passada: subtrair e recompor
+      var saida = new Float32Array(n + N);
+      var peso = new Float32Array(n + N);
+      for (var q3 = 0; q3 < quadros; q3++) {
+        var ini3 = q3 * H;
+        for (var k3 = 0; k3 < N; k3++) {
+          var v3 = entrada[ini3 + k3] || 0;
+          re[k3] = v3 * janela[k3]; im[k3] = 0;
+        }
+        fft(re, im, false);
+        for (var b3 = 0; b3 <= N / 2; b3++) {
+          var m3 = Math.sqrt(re[b3] * re[b3] + im[b3] * im[b3]);
+          if (!m3) continue;
+          var limpo = m3 - alfa * ruido[b3];
+          if (limpo < piso * m3) limpo = piso * m3;
+          var ganho = limpo / m3;
+          re[b3] *= ganho; im[b3] *= ganho;
+          if (b3 > 0 && b3 < N / 2) { re[N - b3] *= ganho; im[N - b3] *= ganho; }
+        }
+        fft(re, im, true);
+        for (var k4 = 0; k4 < N; k4++) {
+          saida[ini3 + k4] += re[k4] * janela[k4];
+          peso[ini3 + k4] += janela[k4] * janela[k4];
+        }
+      }
+      var fim = new Float32Array(n);
+      for (var z = 0; z < n; z++) fim[z] = peso[z] > 1e-6 ? saida[z] / peso[z] : entrada[z];
+      return fim;
+    });
+  }
+
   function fxCurva() {
     var cv = document.getElementById('fx-curva-cv');
     if (!cv) return;
@@ -3242,20 +3366,12 @@
     var canais = fa.canais.map(function (ch) { return new Float32Array(ch); });
     // 1) redução de ruído: porta por janelas de 20 ms
     if (FX.nr.on) {
-      var jan = Math.round(taxa * 0.02), aten = Math.pow(10, -Math.abs(FX.nr.red) / 20);
-      var limiar = Math.pow(10, -(60 - FX.nr.sens * 4) / 20);
-      canais.forEach(function (ch) {
-        for (var i = 0; i < ch.length; i += jan) {
-          var soma = 0, n = 0;
-          for (var k = i; k < Math.min(ch.length, i + jan); k++) { soma += ch[k] * ch[k]; n++; }
-          if (Math.sqrt(soma / Math.max(1, n)) < limiar) {
-            for (var k2 = i; k2 < Math.min(ch.length, i + jan); k2++) ch[k2] *= aten;
-          }
-        }
-      });
+      aviso('Reduzindo ruído…');
+      canais = reduzirRuido(canais, taxa, Math.abs(FX.nr.red), FX.nr.sens);
     }
     var terminar = function (saida) {
       for (var c = 0; c < Math.min(saida.length, fa.canais.length); c++) fa.canais[c] = saida[c];
+      if (fa === faixas[selecionada]) canais = fa.canais;
       desenharPistas(); atualizarEstudio && atualizarEstudio();
       marcarAcao('cadeia de efeitos');
       aviso('Cadeia aplicada em ' + fa.nome + '.');
