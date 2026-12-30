@@ -109,7 +109,12 @@
   }
   // texto escuro sobre chrome claro -> texto claro
   function textoClaro(rgb) {
-    if (rgb[3] < 0.99) return null;
+    if (rgb[3] < 0.99) {
+      // texto em alfa parcial (nome de faixa, rótulos de régua): sobe o contraste
+      var la = lum(rgb);
+      if (la > 0.30) return [216, 209, 196, 1];
+      return null;
+    }
     var l = lum(rgb);
     if (l < 0.42) return [245, 239, 232, 1];
     if (l < 0.62 && sat(rgb) < 0.2) return [156, 143, 130, 1];
@@ -357,9 +362,11 @@
     var rgb = parse(atual);
     var novo = rgb && textoClaro(rgb);
     if (!novo) return fillTextOriginal.apply(this, arguments);
+    var ga = this.globalAlpha;
     this.fillStyle = 'rgba(' + novo[0] + ',' + novo[1] + ',' + novo[2] + ',1)';
+    this.globalAlpha = 1;
     try { return fillTextOriginal.apply(this, arguments); }
-    finally { this.fillStyle = atual; }
+    finally { this.fillStyle = atual; this.globalAlpha = ga; }
   };
 
   var strokeOriginal = P.stroke;
