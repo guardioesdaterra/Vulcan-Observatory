@@ -56,3 +56,52 @@ Medido a 390x844 com três áudios: pistas `#ff6a00`, `#3ddc84`, `#ffc247`; áre
 sem rolagem; tocar levou o tempo a 00:00.94 de 00:09.00 com a cabeça andando; as sete ferramentas
 e as quatro abas respondem. As ondas dos prints são de áudios de teste sintetizados (rajadas com
 pausas), feitos só para a comparação.
+
+## 8. Celular: telas de Efeitos, Mixer e Exportar no nível do editor
+
+As três telas viraram telas cheias com a mesma linguagem do editor (AMOLED, cartões de 18 px,
+ícones em laranja e verde, tipografia grande):
+
+- **Efeitos**: cartão do Equalizador em destaque (8 faixas, limitador em −1 dBFS), grade de dois
+  com Fade in, Fade out, Ganho ±3 dB, Normalizar e Silenciar, e a Coleção completa no fim. Cada
+  cartão diz o que faz em uma linha.
+- **Mixer**: uma faixa por pista com o ponto da cor da pista, nome, valor em dB, fader grande com
+  o medidor de nível correndo atrás (verde → amarelo → laranja), panorâmica com L/C/R e os botões
+  M e S na própria faixa. Mexer em qualquer controle redesenha a onda na hora.
+- **Exportar**: três cartões de formato com o tamanho estimado (WAV, MP3 128 kbps, OGG qualidade 4)
+  e os dois botões de deck A/B, com o aviso de que o arquivo não sai do aparelho.
+
+Medido a 390x844 com três áudios: Efeitos com 8 cartões, Mixer com 3 faixas e medidor a 31%
+durante a reprodução, Exportar com WAV 1,5 MB / MP3 0,1 MB / OGG 0,1 MB.
+
+## 9. Celular: Efeitos, Mixer e Exportar como telas do app (abas sempre visíveis)
+
+As três deixaram de ser folhas por cima e viraram telas do app, ao lado do editor: as quatro abas
+(Editor, Efeitos, Mixer, Exportar) ficam visíveis nas três, e cada tela usa a altura inteira.
+
+- **Efeitos**: prévia da onda da pista com a seleção marcada, seções "Equalização" e "Dinâmica",
+  ícones em SVG (não glifos), cartões de vidro com brilho laranja/verde e um cartão de desfazer no
+  fim mostrando quantos passos restam.
+- **Mixer**: faders verticais altos por pista com medidor de nível correndo ao lado (verde → amarelo
+  → laranja), pan com L/C/R, M/S na faixa e uma faixa MASTER com brilho laranja e medidor próprio.
+- **Exportar**: prévia da onda, cartões de formato com tamanho estimado (WAV sem perdas 1,5 MB ·
+  44,1 kHz; MP3 128 kbps 0,1 MB; OGG qualidade 4 0,1 MB) e os dois decks com brilho laranja/verde.
+
+Medido a 390x844 com três áudios: as quatro abas visíveis em todas as telas; Mixer com 4 faixas
+(3 pistas + master) e medidor a 16–33% durante a reprodução; Exportar com os três tamanhos
+preenchidos; Efeitos com 8 ações e o histórico.
+
+Corrigido no caminho: a tela do editor não se escondia (`display:flex` com id vencia a regra
+`.vm-tela`), então as telas novas apareciam empilhadas embaixo do editor; e o botão Exportar abria
+o Mixer porque a folha antiga do Mixer ficava aberta por cima.
+
+## 10. Celular: resumo da mistura e última ação nas telas de Efeitos e Exportar
+
+As duas telas ganharam, no pé, um cartão **Resumo da mistura** (pico em dBFS, loudness aproximado
+em LUFS, duração e número de pistas, calculados sobre a mistura das pistas respeitando M, S, ganho
+e pan) e a linha **Última ação** (corte, fade, ganho, normalização, equalizador aplicado, envio
+para deck), que antes só existia escondida na folha Medir. Em Efeitos também entrou o cartão
+**Desfazer**, mostrando quantos passos restam.
+
+Medido a 390x844 com três áudios de 9 s: pico 0,4 dBFS, loudness −14,1 LUFS, duração 0:09,0,
+3 pistas; a tela de Efeitos passou a ocupar a altura inteira, sem o vazio do pé.
