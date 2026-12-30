@@ -325,12 +325,12 @@
           <ul class="mp-facts">
             <li><b class="display">{{ n(escolas.totais.escolas) }}</b><p>{{ t('escolas em atividade') }}</p></li>
             <li><b class="display">{{ n(escolas.totais.matriculas.total) }}</b><p>{{ t('matrículas na educação básica') }}</p></li>
-            <li v-for="(v, k) in escolas.totais.por_rede" :key="k"><b class="display">{{ n(v) }}</b><p>{{ k }}</p></li>
+            <li v-for="(v, k) in escolas.totais.por_rede" :key="k"><b class="display">{{ n(v) }}</b><p>{{ t(k) }}</p></li>
           </ul>
           <VoGlassList :n="6">
             <li v-for="e in escolas.escolas" :key="e.co_entidade">
               <b>{{ e.nome }}</b>
-              <span class="mp-sub">{{ e.rede }} · {{ e.localizacao }}<template v-if="e.bairro"> · {{ e.bairro }}</template></span>
+              <span class="mp-sub">{{ t(e.rede) }} · {{ t(e.localizacao) }}<template v-if="e.bairro"> · {{ e.bairro }}</template></span>
               <span class="mono mut">{{ n(e.matriculas.total) }} {{ t('matrículas') }} · {{ t('código INEP') }} {{ e.co_entidade }}</span>
             </li>
           </VoGlassList>
