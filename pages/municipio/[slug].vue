@@ -317,8 +317,31 @@
         <p class="mono mp-src">{{ t('Fonte') }}: Jornal do Vulcão · {{ t('só fontes públicas, cada item com fonte e data') }} · <NuxtLink to="/jornal">{{ t('Todas as edições') }}</NuxtLink></p>
       </section>
 
+      <section id="mp-escolas" class="mp-s" aria-labelledby="mp-h-escolas">
+        <div class="chap mono"><b>11</b><i /><span>{{ t('Escolas') }}</span></div>
+        <h2 id="mp-h-escolas" class="display mp-h">{{ t('As escolas da educação básica na cidade') }}</h2>
+        <p class="mp-lede">{{ t('Quem atende, em que rede e com quantos alunos. Cada escola vem do Censo Escolar, com o código oficial do INEP para conferência.') }}</p>
+        <template v-if="escolas?.escolas?.length">
+          <ul class="mp-facts">
+            <li><b class="display">{{ n(escolas.totais.escolas) }}</b><p>{{ t('escolas em atividade') }}</p></li>
+            <li><b class="display">{{ n(escolas.totais.matriculas.total) }}</b><p>{{ t('matrículas na educação básica') }}</p></li>
+            <li v-for="(v, k) in escolas.totais.por_rede" :key="k"><b class="display">{{ n(v) }}</b><p>{{ k }}</p></li>
+          </ul>
+          <VoGlassList :n="6">
+            <li v-for="e in escolas.escolas" :key="e.co_entidade">
+              <b>{{ e.nome }}</b>
+              <span class="mp-sub">{{ e.rede }} · {{ e.localizacao }}<template v-if="e.bairro"> · {{ e.bairro }}</template></span>
+              <span class="mono mut">{{ n(e.matriculas.total) }} {{ t('matrículas') }} · {{ t('código INEP') }} {{ e.co_entidade }}</span>
+            </li>
+          </VoGlassList>
+          <p v-if="escolas2023" class="mono mut">{{ escolas2023 }}</p>
+          <p class="mono mp-src">{{ t('Fonte') }}: <a :href="escolas.fonte.url" target="_blank" rel="noopener">INEP — Censo Escolar da Educação Básica {{ escolas.fonte.edicao }}</a> · {{ t('só escolas em atividade') }} · {{ t('coletado em') }} {{ d(escolas.fonte.coletado_em) }}</p>
+        </template>
+        <p v-else class="mut" role="status">{{ t('Sem dados de escolas para esta cidade.') }}</p>
+      </section>
+
       <section id="mp-fontes" class="mp-s">
-        <div class="chap mono"><b>11</b><i /><span>{{ t('Coleta') }}</span></div>
+        <div class="chap mono"><b>12</b><i /><span>{{ t('Coleta') }}</span></div>
         <p class="mp-lede">{{ t('Esta página é montada por uma coleta automática diária (GitHub Actions) que lê fontes públicas e grava um arquivo por cidade. Fontes que falham mantêm o dado anterior, marcado.') }} {{ t('Última coleta') }}: {{ d(doc.generated_at) }}.</p>
         <ul class="mp-status mono"><li v-for="s in doc.status" :key="s.id" :class="{ bad: !s.ok }">{{ s.id }}: {{ s.ok ? 'ok' : (s.kept_previous ? t('falhou, dado anterior mantido') : t('falhou')) }}</li></ul>
       </section>
@@ -371,6 +394,19 @@ const base = useRuntimeConfig().app.baseURL
 const name = computed(() => MUN_SLUGS.find((c) => c.slug === slug.value)?.name ?? '')
 const { data: doc, pending } = await useFetch<any>(() => `${base}data/municipios/${slug.value}.json`, { server: false, default: () => null })
 const { data: hydro } = await useFetch<any>(() => `${base}data/municipios/hydro/${slug.value}.json`, { server: false, default: () => null })
+// Escolas: sempre do JSON publicado pelo coletor do Censo Escolar, nunca escrito na página.
+// 2025 é a edição que a página mostra; 2023 entra só como nota quando o número mudou.
+const { data: escolas } = await useFetch<any>(() => `${base}data/escolas/2025/${slug.value}.json`, { server: false, default: () => null })
+const { data: escolasAntigas } = await useFetch<any>(() => `${base}data/escolas/2023/${slug.value}.json`, { server: false, default: () => null })
+const escolas2023 = computed(() => {
+  const a = escolasAntigas.value, b = escolas.value
+  if (!a?.totais || !b?.totais) return ''
+  const ea = a.totais.escolas, ma = a.totais.matriculas.total
+  if (ea === b.totais.escolas && ma === b.totais.matriculas.total) return ''
+  return locale.value === 'en'
+    ? `In the 2023 census the city had ${ea} schools and ${ma} enrolments.`
+    : `No Censo de 2023 a cidade tinha ${ea} escolas e ${ma} matrículas.`
+})
 const B = computed<any>(() => doc.value?.blocks ?? {})
 const cityKey = computed(() => (doc.value?.name === 'Ibitiúra de Minas' ? 'Ibitiura de Minas' : doc.value?.name ?? name.value))
 const lede = computed(() => t('Notícias, Câmara, fotos, biodiversidade, cultura e áreas protegidas, cada item com fonte e data.'))
@@ -425,7 +461,7 @@ const KIND: Record<string, string> = { agente_cultural: 'Agente cultural', espac
 const sections = computed(() => [
   { id: 'mp-resumo', l: 'Resumo' }, { id: 'mp-noticias', l: 'Notícias' }, { id: 'mp-camara', l: 'Câmara' }, ...(hasGeral.value ? [{ id: 'mp-geral', l: 'Geral da região' }] : []), { id: 'mp-fotos', l: 'Fotos' },
   { id: 'mp-vida', l: 'Biodiversidade' }, { id: 'mp-cultura', l: 'Cultura' }, { id: 'mp-pnab', l: 'PNAB' }, { id: 'mp-aguas', l: 'Águas' }, { id: 'mp-protegidas', l: 'Áreas protegidas' },
-  { id: 'mp-jornal', l: 'Jornal' },
+  { id: 'mp-jornal', l: 'Jornal' }, { id: 'mp-escolas', l: 'Escolas' },
 ])
 const { data: inst } = await useFetch<any>(() => `${base}data/institucional.json`, { server: false, default: () => null })
 const { data: damBoard } = await useFetch<any>(() => `${base}data/dam-board.json`, { server: false, default: () => null })
