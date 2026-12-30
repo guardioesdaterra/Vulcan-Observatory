@@ -3146,15 +3146,23 @@
   }
 
   // mapeamento dB -> % do curso: 0 dB no MEIO, +6 no topo, negativos comprimidos
+  // curva do fader: passo 0->+6 igual ao passo 0->-6, compressao gradual so mais embaixo
+  var MX_PONTOS = [[6, 0], [0, 19.2], [-6, 38.5], [-12, 52.9], [-18, 64.4], [-24, 74.0], [-36, 85.5], [-48, 94.2], [-60, 100]];
   function mxPct(db) {
     var d = Number(db) || 0;
-    if (d >= 0) return 50 - 50 * Math.min(1, d / 6);
-    if (d <= -48) return 94;
-    return 50 + 44 * (-d / 48);
+    if (d >= MX_PONTOS[0][0]) return MX_PONTOS[0][1];
+    for (var i = 1; i < MX_PONTOS.length; i++) {
+      if (d >= MX_PONTOS[i][0]) {
+        var a = MX_PONTOS[i - 1], b = MX_PONTOS[i];
+        var t = (d - b[0]) / (a[0] - b[0]);
+        return b[1] + (a[1] - b[1]) * t;
+      }
+    }
+    return 100;
   }
   var MX_ROT = [['+6', 6], ['0', 0], ['−6', -6], ['−12', -12], ['−18', -18], ['−24', -24], ['−36', -36], ['−48', -48], ['−∞', -60]];
   function mxPosicoes() {
-    return MX_ROT.map(function (p) { return p[1] === -60 ? 100 : mxPct(p[1]); });
+    return MX_ROT.map(function (p) { return mxPct(p[1]); });
   }
   function mxTicks() {
     var pos = mxPosicoes(), out = '';
@@ -4101,15 +4109,23 @@
     return t;
   }
 
+  // curva do fader: passo 0->+6 igual ao passo 0->-6, compressao gradual so mais embaixo
+  var MX_PONTOS = [[6, 0], [0, 19.2], [-6, 38.5], [-12, 52.9], [-18, 64.4], [-24, 74.0], [-36, 85.5], [-48, 94.2], [-60, 100]];
   function mxPct(db) {
     var d = Number(db) || 0;
-    if (d >= 0) return 50 - 50 * Math.min(1, d / 6);
-    if (d <= -48) return 94;
-    return 50 + 44 * (-d / 48);
+    if (d >= MX_PONTOS[0][0]) return MX_PONTOS[0][1];
+    for (var i = 1; i < MX_PONTOS.length; i++) {
+      if (d >= MX_PONTOS[i][0]) {
+        var a = MX_PONTOS[i - 1], b = MX_PONTOS[i];
+        var t = (d - b[0]) / (a[0] - b[0]);
+        return b[1] + (a[1] - b[1]) * t;
+      }
+    }
+    return 100;
   }
   var MX_ROT = [['+6', 6], ['0', 0], ['−6', -6], ['−12', -12], ['−18', -18], ['−24', -24], ['−36', -36], ['−48', -48], ['−∞', -60]];
   function mxPosicoes() {
-    return MX_ROT.map(function (p) { return p[1] === -60 ? 100 : mxPct(p[1]); });
+    return MX_ROT.map(function (p) { return mxPct(p[1]); });
   }
   function mxTicks() {
     var pos = mxPosicoes(), out = '';
