@@ -125,3 +125,9 @@
 @supports(padding:max(0px)){@media(max-width:760px){
  .corta-subtitle-dialog[open] .sub-identity{padding-top:env(safe-area-inset-top,0px);height:calc(46px + env(safe-area-inset-top,0px))}
 }}
+/* No celular a barra de arquivo quebra em duas linhas em vez de cortar
+   "Seu arquivo fica no dispositivo" no meio (o limite de 56% cortava a frase). */
+@media(max-width:440px){
+  .sub-file-bar{flex-wrap:wrap;row-gap:1px}
+  .sub-file-bar>span:nth-child(2){max-width:none}
+}
