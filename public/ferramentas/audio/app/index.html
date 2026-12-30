@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>VULCÃO ÁUDIO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=0.75">
+  <meta name="description" content="Editor de áudio multipista do Observatório do Vulcão, no navegador.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.ico">
+  <script src="coi-serviceworker.js"></script>
+  <link rel="stylesheet" type="text/css" href="css/wavacity_0.9.6.css">
+</head>
+<body class="overflow-hidden">
+  <div id="splash-screen">
+    <div id="splash-header">
+      <h1 id="splash-title">VULCÃO <span class="accent">ÁUDIO</span></h1>
+      <div id="splash-sub">Editor multipista · Observatório do Vulcão</div>
+    </div>
+    <div id="screenshot-container">
+      <img id="screenshot" src="images/loading-screenshot.jpg" width="800" alt="Editor de áudio do Vulcão">
+      <div id="progress-container">
+        <button id="open-editor" type="button" hidden>Abrir o editor</button>
+        <div id="progress-text">Carregando o editor...</div>
+        <div id="progress-bar"><div id="progress-bar-position"></div></div>
+      </div>
+    </div>
+    <div id="splash-foot">
+      Grava, corta, limpa ruído e exporta em WAV, MP3, OGG e FLAC. O arquivo não sai do seu aparelho.<br>
+      Código aberto sob GPL, a partir do <a href="https://wavacity.com/" target="_blank" rel="noopener">Wavacity</a>
+      e do Audacity · <a href="https://vulcao.org/ferramentas/">vulcao.org</a>
+    </div>
+  </div>
+  <div id="main-window"></div>
+  <div id="window-container"></div>
+  <script>
+    var mainWindow = document.getElementById('main-window');
+    var statusElement = document.getElementById('progress-text');
+    var progressElement = document.getElementById('progress-bar-position');
+    var moduleBytesLoaded = 0;
+    var dataBytesLoaded = 0;
+    var totalDownloadSize = 0;
+    var showSplash = function (show) {
+      var element = document.getElementById('splash-screen');
+      element.style.display = show ? 'block' : 'none';
+    };
+    var updateProgress = function () {
+      if (totalDownloadSize > 0) {
+        var bytesLoaded = moduleBytesLoaded + dataBytesLoaded;
+        progressElement.style.width = 100 * bytesLoaded / totalDownloadSize + '%';
+        progressElement.hidden = false;
+      }
+    };
+    var updateModuleProgress = function (bytesLoaded, totalSize) {
+      moduleBytesLoaded = bytesLoaded;
+      totalDownloadSize = totalSize;
+      updateProgress();
+    };
+    var updateDataProgress = function (bytesLoaded) {
+      dataBytesLoaded = bytesLoaded;
+      updateProgress();
+    };
+    var loadFailed = false;
+    var showLoadError = function () {
+      const splash = document.getElementById('splash-screen');
+      if (!loadFailed && splash.style.display !== 'none') {
+        loadFailed = true;
+        statusElement.textContent = 'Não foi possível carregar o editor.';
+        document.getElementById('progress-bar').hidden = true;
+        const retry = document.createElement('button');
+        retry.textContent = 'Tentar de novo';
+        retry.onclick = () => window.location.reload();
+        statusElement.after(retry);
+      }
+    };
+    var setStatus = function (text) {
+      if (loadFailed) return;
+      var m = text.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/);
+      if (m) { updateDataProgress(parseInt(m[2], 10)); } else { statusElement.innerHTML = text; }
+    };
+    var fetchWithProgress = async function (path, options, dataPackage = false) {
+      const response = await fetch(path, options);
+      if (!response.ok) throw new Error('Download failed (' + response.status + '): ' + path);
+      if (response.body && typeof TransformStream !== 'undefined') {
+        const parts = path.split('.');
+        const total = Number(parts[parts.length - 2]) || Number(response.headers.get('Content-Length'));
+        let loaded = 0;
+        const ts = new TransformStream({
+          transform(chunk, ctrl) {
+            loaded += chunk.byteLength;
+            if (dataPackage) { updateDataProgress(loaded); } else { updateModuleProgress(loaded, total); }
+            ctrl.enqueue(chunk);
+          }
+        });
+        return new Response(response.body.pipeThrough(ts), response);
+      }
+      return response;
+    };
+    var fetchDataPackage = async function (path, size, callback, errback) {
+      let data;
+      for (const cache of ['default', 'reload']) {
+        try {
+          const response = await fetchWithProgress(path, {cache}, true);
+          data = await response.arrayBuffer();
+          break;
+        } catch (e) { if (cache === 'reload') { errback(); return; } }
+      }
+      callback(data);
+    };
+    var decodeQueryString = function (str) {
+      var output = {};
+      if (!str) return output;
+      str.split('&').forEach(function (pair) {
+        var bits = pair.split('=');
+        if (!bits[0]) return;
+        output[decodeURIComponent(bits[0])] = decodeURIComponent((bits[1] || '').replace(/\+/g, ' '));
+      });
+      return output;
+    };
+    var setModuleArgs = function () {
+      var args = [];
+      var queryParams = decodeQueryString(window.location.search.slice(1));
+      Module['queryParams'] = queryParams;
+      for (var key in queryParams) { args.push('--' + key + '=' + queryParams[key]); }
+      Module['arguments'] = args;
+    };
+    var createCanvas = function () {
+      var canvas = document.createElement('canvas');
+      canvas.id = 'canvas';
+      canvas.style.display = 'none';
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      canvas.oncontextmenu = function (event) { event.preventDefault(); };
+      mainWindow.appendChild(canvas);
+      Module.canvas = canvas;
+    };
+    var onPreRun = function () { setModuleArgs(); createCanvas(); };
+    var onRuntimeInitialized = function () {
+      showSplash(false);
+      var canvas = Module.canvas;
+      canvas.style.display = 'block';
+      if (typeof ResizeObserver === 'function') {
+        const viewportObserver = new ResizeObserver(function () {
+          window.requestAnimationFrame(function () {
+            if (canvas.clientWidth !== mainWindow.clientWidth || canvas.clientHeight !== mainWindow.clientHeight) {
+              window.dispatchEvent(new Event('resize'));
+            }
+          });
+        });
+        viewportObserver.observe(mainWindow);
+      }
+    };
+    var Module = {
+      preRun: [onPreRun],
+      postRun: [],
+      print: function (text) { if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' '); console.log(text); },
+      printErr: function (text) { if (arguments.length > 1) text = Array.prototype.slice.call(arguments).join(' '); console.error(text); },
+      setStatus: setStatus,
+      totalDependencies: 0,
+      onAbort: showLoadError,
+      onRuntimeInitialized: onRuntimeInitialized
+    };
+    function startEditor() {
+      const script = document.createElement('script');
+      script.src = 'wavacity_0.9.6_wasm32.js';
+      script.onerror = showLoadError;
+      document.body.appendChild(script);
+    }
+    if (typeof WebAssembly !== 'object' || typeof SharedArrayBuffer !== 'function' || typeof Worker !== 'function') {
+      Module.setStatus('Navegador sem suporte: use Chrome ou Firefox no computador.');
+    } else {
+      startEditor();
+    }
+  </script>
+</body>
+</html>
