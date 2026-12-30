@@ -125,10 +125,7 @@
 
   var EFEITOS = [
     { id: 'ganho', nome: 'Ganho', params: [{ k: 'db', rot: 'dB', min: -24, max: 24, step: 0.5, val: 0 }] },
-    { id: 'eq', nome: 'EQ 3 bandas', eq: true, params: [
-      { k: 'low', rot: 'Grave dB', min: -18, max: 18, step: 1, val: 0 },
-      { k: 'mid', rot: 'Médio dB', min: -18, max: 18, step: 1, val: 0 },
-      { k: 'high', rot: 'Agudo dB', min: -18, max: 18, step: 1, val: 0 }] },
+    { id: 'eq', nome: 'Equalizador (curva)', eq: true, params: [] },
     { id: 'hp', nome: 'Corta-graves', params: [{ k: 'hz', rot: 'Hz', min: 20, max: 800, step: 10, val: 80 }] },
     { id: 'lp', nome: 'Corta-agudos', params: [{ k: 'hz', rot: 'Hz', min: 1000, max: 20000, step: 100, val: 16000 }] },
     { id: 'comp', nome: 'Compressor', params: [
@@ -197,9 +194,9 @@
       if (sai > 0) p.exponentialRampToValueAtTime(0.0001, dur);
       ligar(gf);
     }
-    if (marcado('eq')) {
-      var bandas = bandasAtuais();
-      bandas.forEach(function (b) {
+    if (marcado('eq') && eqComp) {
+      // todas as unidades ligadas, em série, na ordem das abas
+      eqComp.bandasAtivas().forEach(function (b) {
         var n = ctx.createBiquadFilter();
         n.type = b.t; n.frequency.value = b.f; n.Q.value = b.q; n.gain.value = b.g;
         ligar(n);
@@ -344,7 +341,7 @@
           '<input type="range" data-p="' + f.id + '.' + p.k + '" min="' + p.min + '" max="' + p.max +
           '" step="' + p.step + '" value="' + p.val + '"><b>' + p.val + '</b></label>';
       }).join('');
-      var extra = f.eq ? '<canvas class="curva" data-curva="' + f.id + '" width="300" height="104"></canvas>' : '';
+      var extra = f.eq ? '<div id="vo-eq-mount"></div>' : '';
       return '<div class="fx"><label class="cab"><input type="checkbox" data-fx="' + f.id + '"><b>' + f.nome + '</b></label>' +
         '<div class="params">' + ps + extra + '</div></div>';
     }).join('');
@@ -402,8 +399,15 @@
         if (cv && r.dataset.p && r.dataset.p.indexOf('eq.') === 0) desenharCurva(cv);
       });
     });
-    var cv0 = el.querySelector('canvas[data-curva]');
-    if (cv0) { desenharCurva(cv0); ligarCurva(cv0); }
+    var alvoEq = el.querySelector('#vo-eq-mount');
+    if (alvoEq && window.VULCAO_EQ) {
+      eqComp = window.VULCAO_EQ.criar({ alvo: alvoEq });
+      if (buffer) {
+        var cs = [];
+        for (var ci = 0; ci < buffer.numberOfChannels; ci++) cs.push(buffer.getChannelData(ci));
+        eqComp.espectro(cs, buffer.sampleRate);
+      }
+    }
     document.getElementById('vo-of-fechar').addEventListener('click', function () { el.hidden = true; });
     var arq = document.getElementById('vo-pl-arquivo');
     if (arq) arq.addEventListener('change', function () {
@@ -489,230 +493,7 @@
   }
 
   // resposta em frequência da EQ, medida pelo próprio navegador
-  /* EQ paramétrico com curva.
-   *
-   * Três faixas fixas (graves 140 Hz lowshelf, médios 1 kHz peaking, agudos
-   * 8 kHz highshelf) ligadas aos sliders, mais pontos que o usuário acrescenta
-   * na curva:
-   *   clique na área vazia  -> novo ponto (peaking) naquele Hz e dB
-   *   arrastar              -> move Hz e dB do ponto
-   *   roda do mouse          -> Q (largura) do ponto
-   *   duplo clique           -> remove o ponto (as três faixas base ficam)
-   * A curva é a resposta real dos filtros (getFrequencyResponse), recalculada a
-   * cada movimento; cada faixa também desenha a própria linha, mais fina.
-   */
-  var EQ_MAX = 8;
-  var eqPontos = null;
-
-  function eqIniciar() {
-    if (eqPontos) return;
-    eqPontos = [
-      { t: 'lowshelf', f: 140, q: 0.7, g: 0, slider: 'low', rot: 'graves' },
-      { t: 'peaking', f: 1000, q: 1.0, g: 0, slider: 'mid', rot: 'médios' },
-      { t: 'highshelf', f: 8000, q: 0.7, g: 0, slider: 'high', rot: 'agudos' }
-    ];
-  }
-
-  function bandasAtuais() {
-    eqIniciar();
-    return eqPontos.map(function (b) {
-      return { t: b.t, f: b.f, q: b.q, g: b.slider ? valor('eq', b.slider) : b.g };
-    });
-  }
-
-  function hzTxt(f) {
-    return f >= 1000 ? (Math.round(f / 100) / 10) + ' kHz' : Math.round(f) + ' Hz';
-  }
-
-  var EQ_MIN = 20, EQ_MAXHZ = 20000;
-
-  function eqGeom(cv) {
-    return {
-      w: cv.width, h: cv.height,
-      x: function (f) { return (Math.log(f / EQ_MIN) / Math.log(EQ_MAXHZ / EQ_MIN)) * cv.width; },
-      f: function (x) { return EQ_MIN * Math.pow(EQ_MAXHZ / EQ_MIN, Math.max(0, Math.min(1, x / cv.width))); },
-      y: function (db) { return cv.height / 2 - (db / 18) * (cv.height / 2 - 10); },
-      db: function (y) { return ((cv.height / 2 - y) / (cv.height / 2 - 10)) * 18; }
-    };
-  }
-
-  function eqResposta(bandas, N) {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    var ctx = new AC();
-    var nos = bandas.map(function (b) {
-      var n = ctx.createBiquadFilter();
-      n.type = b.t; n.frequency.value = b.f; n.Q.value = b.q; n.gain.value = b.g;
-      return n;
-    });
-    var freqs = new Float32Array(N);
-    for (var i = 0; i < N; i++) freqs[i] = EQ_MIN * Math.pow(EQ_MAXHZ / EQ_MIN, i / (N - 1));
-    var total = new Float32Array(N).fill(1);
-    var porBanda = [];
-    nos.forEach(function (n) {
-      var mag = new Float32Array(N), ph = new Float32Array(N);
-      n.getFrequencyResponse(freqs, mag, ph);
-      porBanda.push(mag);
-      for (var k = 0; k < N; k++) total[k] *= mag[k];
-    });
-    if (ctx.close) ctx.close();
-    return { freqs: freqs, total: total, porBanda: porBanda };
-  }
-
-  function eqDbNaCurva(resp, f) {
-    var N = resp.freqs.length;
-    var i = Math.round(Math.log(f / EQ_MIN) / Math.log(EQ_MAXHZ / EQ_MIN) * (N - 1));
-    i = Math.max(0, Math.min(N - 1, i));
-    return 20 * Math.log10(Math.max(resp.total[i], 1e-6));
-  }
-
-  function desenharCurva(cv) {
-    eqIniciar();
-    var c = cv.getContext('2d');
-    var g = eqGeom(cv), w = g.w, h = g.h;
-    c.clearRect(0, 0, w, h);
-    c.fillStyle = '#0b0a09'; c.fillRect(0, 0, w, h);
-
-    // grade
-    c.strokeStyle = 'rgba(63,48,41,.85)'; c.lineWidth = 1;
-    [-12, -6, 6, 12].forEach(function (db) { var y = g.y(db); c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); });
-    [100, 1000, 10000].forEach(function (f) { var x = g.x(f); c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); });
-    c.strokeStyle = 'rgba(245,239,232,.35)';
-    c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
-
-    var N = 180;
-    var resp = eqResposta(bandasAtuais(), N);
-    if (!resp) return;
-
-    // linha fina de cada faixa (a "dinâmica" que mostra o que cada ponto faz)
-    resp.porBanda.forEach(function (mag) {
-      c.beginPath();
-      for (var i = 0; i < N; i++) {
-        var db = 20 * Math.log10(Math.max(mag[i], 1e-6));
-        var px = (i / (N - 1)) * w, py = g.y(db);
-        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
-      }
-      c.strokeStyle = 'rgba(255,91,0,.28)'; c.lineWidth = 1; c.stroke();
-    });
-
-    // curva total
-    c.beginPath();
-    for (var x = 0; x < N; x++) {
-      var dbt = 20 * Math.log10(Math.max(resp.total[x], 1e-6));
-      var px2 = (x / (N - 1)) * w, py2 = g.y(dbt);
-      if (x === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
-    }
-    c.strokeStyle = '#ff5b00'; c.lineWidth = 2; c.stroke();
-
-    // pontos
-    var bandas = bandasAtuais();
-    c.font = '9px system-ui, sans-serif';
-    c.textBaseline = 'middle';
-    eqPontos.forEach(function (b, i) {
-      var ganho = bandas[i].g;
-      var bx = g.x(b.f), by = g.y(ganho);
-      c.beginPath(); c.arc(bx, by, b.slider ? 4 : 5, 0, Math.PI * 2);
-      c.fillStyle = b.slider ? '#ff5b00' : '#ffb27a'; c.fill();
-      c.strokeStyle = '#0b0a09'; c.lineWidth = 1.5; c.stroke();
-      var txt = hzTxt(b.f) + ' ' + (ganho > 0 ? '+' : '') + Math.round(ganho) + ' dB' +
-        (b.t === 'peaking' ? ' Q' + (Math.round(b.q * 10) / 10) : '');
-      var lw = c.measureText(txt).width;
-      var lx = Math.min(Math.max(bx - lw / 2, 2), w - lw - 2);
-      c.fillStyle = b.slider ? '#d4cdc0' : '#ffb27a';
-      c.fillText(txt, lx, by < h / 2 ? by - 10 : by + 11);
-    });
-
-    // eixos
-    c.fillStyle = '#8d8175';
-    c.textBaseline = 'alphabetic';
-    [100, 1000, 10000].forEach(function (f) {
-      var t = hzTxt(f), lx = Math.min(Math.max(g.x(f) - c.measureText(t).width / 2, 2), w - c.measureText(t).width - 2);
-      c.fillText(t, lx, h - 2);
-    });
-    c.fillStyle = '#6b6058';
-    c.fillText('+18', 2, 10);
-    c.fillText('-18', 2, h - 12);
-  }
-
-  /* Liga os eventos do mouse na curva: arrastar ponto, roda = Q, duplo clique
-   * remove, clique no vazio acrescenta. */
-  function ligarCurva(cv) {
-    var arrastando = -1;
-
-    function pontoPerto(ev) {
-      var r = cv.getBoundingClientRect();
-      var x = (ev.clientX - r.left) * (cv.width / r.width);
-      var y = (ev.clientY - r.top) * (cv.height / r.height);
-      var g = eqGeom(cv), bandas = bandasAtuais();
-      var melhor = -1, dist = 14;
-      eqPontos.forEach(function (b, i) {
-        var dx = g.x(b.f) - x, dy = g.y(bandas[i].g) - y;
-        var d = Math.sqrt(dx * dx + dy * dy);
-        if (d < dist) { dist = d; melhor = i; }
-      });
-      return { i: melhor, x: x, y: y, g: g };
-    }
-
-    cv.addEventListener('mousedown', function (ev) {
-      var p = pontoPerto(ev);
-      if (p.i >= 0) { arrastando = p.i; ev.preventDefault(); return; }
-      // clique no vazio: novo ponto
-      eqIniciar();
-      if (eqPontos.length >= EQ_MAX) return;
-      eqPontos.push({ t: 'peaking', f: p.g.f(p.x), q: 1.0, g: Math.round(p.g.db(p.y)) });
-      desenharCurva(cv);
-      arrastando = eqPontos.length - 1;
-      ev.preventDefault();
-    });
-
-    cv.addEventListener('mousemove', function (ev) {
-      if (arrastando < 0) {
-        var q = pontoPerto(ev);
-        cv.style.cursor = q.i >= 0 ? 'grab' : 'crosshair';
-        return;
-      }
-      var r = cv.getBoundingClientRect();
-      var x = (ev.clientX - r.left) * (cv.width / r.width);
-      var y = (ev.clientY - r.top) * (cv.height / r.height);
-      var g = eqGeom(cv);
-      var b = eqPontos[arrastando];
-      b.f = Math.max(EQ_MIN, Math.min(EQ_MAXHZ, g.f(x)));
-      var db = Math.max(-18, Math.min(18, Math.round(g.db(y))));
-      if (b.slider) {
-        var inp = document.querySelector('input[data-p="eq.' + b.slider + '"]');
-        if (inp) {
-          inp.value = db;
-          inp.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-      } else {
-        b.g = db;
-      }
-      desenharCurva(cv);
-      ev.preventDefault();
-    });
-
-    window.addEventListener('mouseup', function () { arrastando = -1; });
-
-    cv.addEventListener('wheel', function (ev) {
-      var p = pontoPerto(ev);
-      if (p.i < 0) return;
-      var b = eqPontos[p.i];
-      if (b.t !== 'peaking') return;
-      b.q = Math.max(0.3, Math.min(12, b.q * (ev.deltaY > 0 ? 0.85 : 1.18)));
-      desenharCurva(cv);
-      ev.preventDefault();
-    }, { passive: false });
-
-    cv.addEventListener('dblclick', function (ev) {
-      var p = pontoPerto(ev);
-      if (p.i < 0 || eqPontos[p.i].slider) return;   // as três faixas base ficam
-      eqPontos.splice(p.i, 1);
-      desenharCurva(cv);
-      ev.preventDefault();
-    });
-
-    cv.title = 'Clique para acrescentar um ponto · arraste para mover · roda muda a largura (Q) · duplo clique remove';
-  }
+  var eqComp = null;   // componente VULCAO_EQ montado no painel
 
   function aviso(txt) {
     var el = document.getElementById('vo-of-arq');
@@ -894,5 +675,10 @@
     },
     definirBuffer: function (b, n) {
     buffer = b; nome = n || 'audio'; mostrarArquivo();
+    if (eqComp && b) {
+      var cs2 = [];
+      for (var c4 = 0; c4 < b.numberOfChannels; c4++) cs2.push(b.getChannelData(c4));
+      eqComp.espectro(cs2, b.sampleRate);
+    }
   } };
 })();

@@ -1,0 +1,53 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>EQ plugin (stub)</title>
+<link rel="stylesheet" href="css/wavacity_0.9.6.css">
+<style>body{background:#0b0a09;color:#eee;font:13px system-ui;margin:0;padding:12px}#palco{width:420px}</style>
+</head><body>
+<div id="palco"></div>
+<script src="vulcao-eq.js"></script>
+<script>
+/* stub do lado do frame: mesmo contrato do client/EQ-PLUGIN-API.md */
+var API = {
+  bands: [
+    { id: 'b1', type: 'lowshelf', freq: 140, gain: 4, q: 0.7, enabled: true },
+    { id: 'b2', type: 'bell', freq: 1000, gain: -6, q: 1.2, enabled: true },
+    { id: 'b3', type: 'highshelf', freq: 8000, gain: 3, q: 0.7, enabled: true }
+  ],
+  global: { gain: 0, mix: 1, invert: false },
+  chamadas: [],
+  setBands: function (p) { this.chamadas.push('setBands'); this.bands = p.bands; return { type: 'bands', bands: this.bands }; },
+  getBands: function () { this.chamadas.push('getBands'); return { type: 'bands', bands: this.bands }; },
+  setGlobal: function (p) { this.chamadas.push('setGlobal'); this.global = p.global; return { type: 'global', global: this.global }; },
+  getGlobal: function () { return { type: 'global', global: this.global }; },
+  onSpectrum: function (cb) { this._cb = cb; var self = this; setTimeout(function () { self.emitir(); }, 250); },
+  spectrumStart: function () { this.chamadas.push('spectrumStart'); return { running: true }; },
+  emitir: function () {
+    var bins = [];
+    for (var i = 0; i < 160; i++) bins.push(Math.round(190 * Math.exp(-Math.pow((i - 55) / 22, 2)) + 20 * Math.exp(-Math.pow((i - 110) / 12, 2))));
+    if (this._cb) this._cb(bins);
+  },
+  getResponse: function (p) {
+    this.chamadas.push('getResponse');
+    var freqs = (p && p.freqs) || p;
+    var ctx = new OfflineAudioContext(1, 128, 48000);
+    var nos = this.bands.filter(function (b) { return b.enabled && Math.abs(b.gain) >= 0.05; }).map(function (b) {
+      var n = ctx.createBiquadFilter();
+      n.type = b.type === 'bell' ? 'peaking' : b.type;
+      n.frequency.value = b.freq; n.Q.value = b.q; n.gain.value = b.gain;
+      return n;
+    });
+    var db = [];
+    for (var i = 0; i < freqs.length; i++) {
+      var total = 1;
+      for (var k = 0; k < nos.length; k++) {
+        var mag = new Float32Array(1), ph = new Float32Array(1);
+        nos[k].getFrequencyResponse(new Float32Array([freqs[i]]), mag, ph);
+        total *= mag[0];
+      }
+      db.push(20 * Math.log10(Math.max(total, 1e-6)));
+    }
+    return { type: 'response', db: db, freqs: freqs };
+  }
+};
+window.VULCAO_EQ_API = API;
+window.eqPlug = VULCAO_EQ.criar({ alvo: document.getElementById('palco'), api: API });
+</script></body></html>
