@@ -11,7 +11,7 @@
    ],
    "pixel_m": 2,
    "date": "13/08/2026",
-   "v": 10
+   "v": 13
   },
   {
    "file": "hospital.png",
@@ -23,11 +23,11 @@
    ],
    "pixel_m": 2,
    "date": "13/08/2026",
-   "v": 10
+   "v": 13
   },
   {
    "file": "andradas.jpg",
-   "alpha": "andradas-a.png?v=10",
+   "alpha": "andradas-a.png?v=13",
    "bbox": [
     -22.096291,
     -46.599838,
@@ -36,11 +36,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-08-13",
-   "v": 10
+   "v": 13
   },
   {
    "file": "bandeira.jpg",
-   "alpha": "bandeira-a.png?v=11",
+   "alpha": "bandeira-a.png?v=14",
    "bbox": [
     -21.755005,
     -46.414565,
@@ -49,11 +49,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-07-08",
-   "v": 11
+   "v": 14
   },
   {
    "file": "botelhos.jpg",
-   "alpha": "botelhos-a.png?v=11",
+   "alpha": "botelhos-a.png?v=14",
    "bbox": [
     -21.668151,
     -46.41567,
@@ -62,11 +62,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-05-07",
-   "v": 11
+   "v": 14
   },
   {
    "file": "caldas.jpg",
-   "alpha": "caldas-a.png?v=10",
+   "alpha": "caldas-a.png?v=13",
    "bbox": [
     -21.95056,
     -46.415161,
@@ -75,11 +75,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-08-13",
-   "v": 10
+   "v": 13
   },
   {
    "file": "divinolandia.jpg",
-   "alpha": "divinolandia-a.png?v=10",
+   "alpha": "divinolandia-a.png?v=13",
    "bbox": [
     -21.687408,
     -46.766112,
@@ -88,11 +88,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-07-08",
-   "v": 10
+   "v": 13
   },
   {
    "file": "ibitiura.jpg",
-   "alpha": "ibitiura-a.png?v=10",
+   "alpha": "ibitiura-a.png?v=13",
    "bbox": [
     -22.096449,
     -46.47108,
@@ -101,11 +101,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-08-13",
-   "v": 10
+   "v": 13
   },
   {
    "file": "pocos.jpg",
-   "alpha": "pocos-a.png?v=10",
+   "alpha": "pocos-a.png?v=13",
    "bbox": [
     -21.816981,
     -46.593816,
@@ -114,11 +114,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-08-13",
-   "v": 10
+   "v": 13
   },
   {
    "file": "santa-rita.jpg",
-   "alpha": "santa-rita-a.png?v=10",
+   "alpha": "santa-rita-a.png?v=13",
    "bbox": [
     -22.055838,
     -46.366016,
@@ -127,11 +127,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-08-13",
-   "v": 10
+   "v": 13
   },
   {
    "file": "sao-joao.jpg",
-   "alpha": "sao-joao-a.png?v=10",
+   "alpha": "sao-joao-a.png?v=13",
    "bbox": [
     -21.990269,
     -46.820169,
@@ -140,11 +140,11 @@
    ],
    "pixel_m": 2.4,
    "date": "2026-05-07",
-   "v": 10
+   "v": 13
   },
   {
    "file": "sao-sebastiao.jpg",
-   "alpha": "sao-sebastiao-a.png?v=11",
+   "alpha": "sao-sebastiao-a.png?v=14",
    "bbox": [
     -21.729572,
     -46.841003,
@@ -153,11 +153,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-05-07",
-   "v": 11
+   "v": 14
   },
   {
    "file": "santo-antonio.jpg",
-   "alpha": "santo-antonio-a.png?v=10",
+   "alpha": "santo-antonio-a.png?v=13",
    "bbox": [
     -22.159261,
     -46.709448,
@@ -166,11 +166,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-04-06",
-   "v": 10
+   "v": 13
   },
   {
    "file": "vargem-grande.jpg",
-   "alpha": "vargem-grande-a.png?v=10",
+   "alpha": "vargem-grande-a.png?v=13",
    "bbox": [
     -21.844538,
     -46.907819,
@@ -179,11 +179,11 @@
    ],
    "pixel_m": 2.31,
    "date": "2026-05-02",
-   "v": 10
+   "v": 13
   },
   {
    "file": "aguas-da-prata.jpg",
-   "alpha": "aguas-da-prata-a.png?v=10",
+   "alpha": "aguas-da-prata-a.png?v=13",
    "bbox": [
     -21.973378,
     -46.748267,
@@ -192,11 +192,11 @@
    ],
    "pixel_m": 2.5,
    "date": "2026-05-07",
-   "v": 10
+   "v": 13
   },
   {
    "file": "pocos-viridis.jpg",
-   "alpha": "pocos-viridis-a.png?v=10",
+   "alpha": "pocos-viridis-a.png?v=13",
    "bbox": [
     -21.836435,
     -46.67454,
@@ -205,11 +205,11 @@
    ],
    "pixel_m": 1.74,
    "date": "08/07/2026",
-   "v": 10
+   "v": 13
   },
   {
    "file": "pocos-raras.jpg",
-   "alpha": "pocos-raras-a.png?v=10",
+   "alpha": "pocos-raras-a.png?v=13",
    "bbox": [
     -21.756095,
     -46.593159,
@@ -218,11 +218,11 @@
    ],
    "pixel_m": 1.74,
    "date": "13/08/2026",
-   "v": 10
+   "v": 13
   },
   {
    "file": "pocos-caldense.jpg",
-   "alpha": "pocos-caldense-a.png?v=10",
+   "alpha": "pocos-caldense-a.png?v=13",
    "bbox": [
     -21.969535,
     -46.611329,
@@ -231,11 +231,11 @@
    ],
    "pixel_m": 2.8,
    "date": "13/08/2026",
-   "v": 10
+   "v": 13
   },
   {
    "file": "pocos-pedra.jpg",
-   "alpha": "pocos-pedra-a.png?v=10",
+   "alpha": "pocos-pedra-a.png?v=13",
    "bbox": [
     -21.779961,
     -46.576298,
@@ -244,7 +244,7 @@
    ],
    "pixel_m": 2.8,
    "date": "08/07/2026",
-   "v": 10
+   "v": 13
   }
  ]
 }
