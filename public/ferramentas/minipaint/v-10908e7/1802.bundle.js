@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkminiPaint)?self.webpackChunkminiPaint:self.webpackChunkminiPaint=[]).push([[1802],{41802(e,i,a){a.d(i,{createPacketServices:()=>n.$});var n=a(75324);a(80369)}}]);
