@@ -187,16 +187,14 @@
       '</div>' +
       '<details class="vq-lista"><summary>faixas</summary><div class="vq-faixas"></div></details>' +
       '<div class="vq-rodape">' +
-      '  <div class="vq-linha"><input type="text" class="vq-nome" placeholder="nome da curva" maxlength="40">' +
-      '  <button type="button" class="vq-mini" data-acao="salvar">Salvar</button></div>' +
-      '  <div class="vq-linha vq-global" hidden>' +
-      '    <label>ganho <input type="number" class="vq-gain" min="-30" max="30" step="0.5" value="0"> dB</label>' +
-      '    <label>mix <input type="number" class="vq-mix" min="0" max="100" step="5" value="100"> %</label>' +
-      '    <label class="vq-lig"><input type="checkbox" class="vq-inv"> inverter</label>' +
-      '  </div>' +
-      '  <div class="vq-linha"><select class="vq-salvas"></select>' +
+      '  <input type="text" class="vq-nome" placeholder="nome da curva" maxlength="40">' +
+      '  <button type="button" class="vq-mini" data-acao="salvar">Salvar</button>' +
+      '  <select class="vq-salvas"></select>' +
       '  <button type="button" class="vq-mini" data-acao="aplicar">Aplicar</button>' +
-      '  <button type="button" class="vq-mini" data-acao="apagar">Apagar</button></div>' +
+      '  <button type="button" class="vq-mini" data-acao="apagar">Apagar</button>' +
+      '  <span class="vq-global" hidden>ganho <input type="number" class="vq-gain" min="-30" max="30" step="0.5" value="0"> dB ' +
+      '  mix <input type="number" class="vq-mix" min="0" max="100" step="5" value="100"> % ' +
+      '  <label class="vq-lig"><input type="checkbox" class="vq-inv"> inverter</label></span>' +
       '</div>';
 
     alvo.innerHTML = '';
@@ -234,89 +232,142 @@
       cv.height = Math.max(120, Math.round(r.height * dpr));
       cv.style.width = '100%';
       cv.style.height = '100%';
+      fundoW = 0;   // força redesenhar grade e escalas no novo tamanho
       desenhar();
     }
 
-    function desenhar() {
+    // ---- desenho -------------------------------------------------------
+    var fundoCv = document.createElement('canvas');
+    var fundoW = 0, fundoH = 0;
+    var binsSuave = null, nivelSuave = 0, picoHold = 0, hover = -1;
+    var binsVivo = null, quadrosVivo = 0;
+    var anim = 0, ultimoBinsEm = 0, desenhoAgendado = false;
+
+    function pedirDesenho() {
+      if (desenhoAgendado) return;
+      desenhoAgendado = true;
+      requestAnimationFrame(function () { desenhoAgendado = false; desenhar(); });
+    }
+
+    function construirFundo() {
       var g = geom(), w = g.w, h = g.h;
-      var u = unidade();
-      c.clearRect(0, 0, w, h);
-
-      // fundo
-      var fundo = c.createLinearGradient(0, 0, 0, h);
-      fundo.addColorStop(0, '#120d0a'); fundo.addColorStop(1, '#0a0807');
-      c.fillStyle = fundo; c.fillRect(0, 0, w, h);
-
-      // grade
-      c.strokeStyle = 'rgba(63,48,41,.75)'; c.lineWidth = Math.max(1, h / 320);
-      [-12, -6, 6, 12].forEach(function (db) { var y = g.y(db); c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); });
-      [30, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].forEach(function (f) {
-        var x = g.x(f);
-        c.strokeStyle = (f === 100 || f === 1000 || f === 10000) ? 'rgba(63,48,41,.9)' : 'rgba(63,48,41,.35)';
-        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke();
+      if (fundoW !== w || fundoH !== h) { fundoCv.width = w; fundoCv.height = h; fundoW = w; fundoH = h; }
+      var f = fundoCv.getContext('2d');
+      f.clearRect(0, 0, w, h);
+      var fundo = f.createLinearGradient(0, 0, 0, h);
+      fundo.addColorStop(0, '#151110'); fundo.addColorStop(.45, '#0e0b0a'); fundo.addColorStop(1, '#070606');
+      f.fillStyle = fundo; f.fillRect(0, 0, w, h);
+      [-18, -12, -6, 0, 6, 12, 18].forEach(function (db) {
+        var y = Math.round(g.y(db)) + .5;
+        f.strokeStyle = db === 0 ? 'rgba(232,220,206,.30)'
+          : (db === 18 || db === -18 ? 'rgba(150,124,104,.34)' : 'rgba(110,88,74,.20)');
+        f.beginPath(); f.moveTo(0, y); f.lineTo(w, y); f.stroke();
       });
+      [20, 30, 50, 70, 100, 200, 300, 500, 700, 1000, 2000, 3000, 5000, 7000, 10000, 20000].forEach(function (fr) {
+        var x = Math.round(g.x(fr)) + .5;
+        var forte = (fr === 100 || fr === 1000 || fr === 10000);
+        f.strokeStyle = forte ? 'rgba(150,124,104,.34)' : 'rgba(110,88,74,.16)';
+        f.beginPath(); f.moveTo(x, 0); f.lineTo(x, h); f.stroke();
+      });
+      var fs = Math.round(Math.max(10, Math.min(15, h / 40)));
+      f.font = fs + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+      f.textBaseline = 'middle';
+      [18, 12, 6, 0, -6, -12].forEach(function (db) {
+        var y = Math.max(12, Math.min(h - 40, g.y(db)));
+        var t = (db > 0 ? '+' : '') + db;
+        f.fillStyle = db === 0 ? 'rgba(232,220,206,.8)' : 'rgba(158,138,122,.75)';
+        f.textAlign = 'left'; f.fillText(t, 7, y);
+        f.textAlign = 'right'; f.fillText(t, w - 27, y);
+      });
+      f.textAlign = 'left'; f.textBaseline = 'alphabetic';
+      f.font = Math.round(fs * 1.05) + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+      var ultimo = -999;
+      [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].forEach(function (fr) {
+        var t = fr >= 1000 ? (fr / 1000) + 'k' : String(fr);
+        var larg = f.measureText(t).width;
+        var lx = Math.min(Math.max(g.x(fr) - larg / 2, 4), w - larg - 32);
+        if (lx - ultimo < larg + 12) return;
+        ultimo = lx;
+        f.fillStyle = 'rgba(158,138,122,.72)';
+        f.fillText(t, lx, h - 7);
+      });
+    }
 
-      // espectro: do áudio local (editor) ou do evento do plugin
-      if (modoPlugin && binsEspectro) {
-        var nb = binsEspectro.length;
-        c.beginPath(); c.moveTo(0, h);
-        for (var bx = 0; bx < w; bx++) {
-          var idx = Math.min(nb - 1, Math.round((bx / w) * (nb - 1)));
-          var v = (binsEspectro[idx] || 0) / 255;
-          c.lineTo(bx, h - v * (h - 8));
+    function desenharEspectro(g) {
+      var w = g.w, h = g.h, base = h - 2, topo = g.y(18);
+      var pontos = null;
+      var fonteBins = binsVivo || (modoPlugin ? binsEspectro : null);
+      if (fonteBins) {
+        if (!binsSuave || binsSuave.length !== fonteBins.length) binsSuave = new Float32Array(fonteBins.length);
+        for (var i = 0; i < fonteBins.length; i++) {
+          var nv = fonteBins[i] / 255;
+          binsSuave[i] = nv > binsSuave[i] ? nv : binsSuave[i] * 0.90;   // sobe rápido, desce macio
         }
-        c.lineTo(w, h); c.closePath();
-        var gp = c.createLinearGradient(0, 0, 0, h);
-        gp.addColorStop(0, 'rgba(150,150,160,.34)');
-        gp.addColorStop(1, 'rgba(150,150,160,.05)');
-        c.fillStyle = gp; c.fill();
-      } else if (espectro) {
-        var N = espectro.mag.length;
-        var maxDb = -200, minDb = -110;
-        var vals = new Float32Array(w);
+        pontos = new Float32Array(w);
         for (var px = 0; px < w; px++) {
-          var f = g.f(px);
-          var bin = Math.round(f / (espectro.taxa / espectro.N));
-          bin = Math.max(1, Math.min(N - 1, bin));
-          var m = Math.max(espectro.mag[bin], 1e-6);
-          vals[px] = 20 * Math.log10(m);
-          if (vals[px] > maxDb) maxDb = vals[px];
+          var fi = Math.min(binsSuave.length - 1, Math.round((px / w) * (binsSuave.length - 1)));
+          pontos[px] = binsSuave[fi];
         }
-        var topo = Math.max(-20, maxDb);
-        c.beginPath();
-        c.moveTo(0, h);
+      } else if (espectro) {
+        /* Espectro do arquivo: interpola entre bins (o mapa é log, então
+         * vários pixels caem no mesmo bin) e alisa na horizontal. */
+        var N = espectro.mag.length, passo = espectro.taxa / espectro.N;
+        var vals = new Float32Array(w), maxDb = -200;
+        for (var x = 0; x < w; x++) {
+          var pos = g.f(x) / passo;
+          var i0 = Math.max(1, Math.min(N - 2, Math.floor(pos)));
+          var frac = Math.max(0, Math.min(1, pos - i0));
+          var m0 = Math.max(espectro.mag[i0], 1e-7), m1 = Math.max(espectro.mag[i0 + 1], 1e-7);
+          var m = Math.exp(Math.log(m0) * (1 - frac) + Math.log(m1) * frac);
+          vals[x] = 20 * Math.log10(m);
+          if (vals[x] > maxDb) maxDb = vals[x];
+        }
+        var alisado = new Float32Array(w);
+        var raio = Math.max(2, Math.round(w / 300));
+        for (var x3 = 0; x3 < w; x3++) {
+          var soma = 0, cont = 0;
+          for (var d3 = -raio; d3 <= raio; d3++) {
+            var ix = x3 + d3;
+            if (ix < 0 || ix >= w) continue;
+            soma += vals[ix]; cont++;
+          }
+          alisado[x3] = soma / Math.max(1, cont);
+        }
+        var topoDb = Math.max(-12, maxDb + 4);
+        pontos = new Float32Array(w);
         for (var x2 = 0; x2 < w; x2++) {
-          var norm = Math.max(0, Math.min(1, (vals[x2] - (topo - 80)) / 80));
-          c.lineTo(x2, h - norm * (h - 6));
+          pontos[x2] = Math.max(0, Math.min(1, (alisado[x2] - (topoDb - 66)) / 66));
         }
-        c.lineTo(w, h); c.closePath();
-        var gr = c.createLinearGradient(0, 0, 0, h);
-        gr.addColorStop(0, 'rgba(132,132,144,.40)');
-        gr.addColorStop(1, 'rgba(132,132,144,.05)');
-        c.fillStyle = gr; c.fill();
       }
-
-      // no modo plugin a curva vem medida pelo próprio plugin
-      if (modoPlugin && curvaMedida && curvaMedida.length) {
-        var Nm = curvaMedida.length;
-        c.beginPath();
-        for (var km = 0; km < Nm; km++) {
-          var xm = (km / (Nm - 1)) * w, ym = g.y(curvaMedida[km]);
-          if (km === 0) c.moveTo(xm, ym); else c.lineTo(xm, ym);
-        }
-        c.strokeStyle = u.ativo ? '#ff5b00' : '#6b6058';
-        c.lineWidth = Math.max(2, h / 150); c.stroke();
-        c.lineTo(w, g.y(0)); c.lineTo(0, g.y(0)); c.closePath();
-        c.fillStyle = u.ativo ? 'rgba(255,91,0,.13)' : 'rgba(107,96,88,.10)'; c.fill();
-        c.strokeStyle = 'rgba(245,239,232,.30)'; c.lineWidth = 1;
-        c.beginPath(); c.moveTo(0, g.y(0)); c.lineTo(w, g.y(0)); c.stroke();
-        desenharNos(g, u, c, h, w);
-        desenharEixos(g, c, h, w);
-        return;
+      if (!pontos) return;
+      c.beginPath(); c.moveTo(0, base);
+      for (var k = 0; k < w; k++) c.lineTo(k, base - pontos[k] * (base - topo) * 0.92);
+      c.lineTo(w, base); c.closePath();
+      c.fillStyle = 'rgba(188,202,218,.105)';
+      c.fill();
+      // textura fina: uma segunda passada deslocada, bem leve
+      c.save();
+      c.translate(0, 2);
+      c.fillStyle = 'rgba(214,226,240,.05)';
+      c.fill();
+      c.restore();
+      c.beginPath();
+      for (var k2 = 0; k2 < w; k2++) {
+        var y2 = base - pontos[k2] * (base - topo) * 0.92;
+        if (k2 === 0) c.moveTo(0, y2); else c.lineTo(k2, y2);
       }
+      c.strokeStyle = 'rgba(224,234,246,.34)'; c.lineWidth = 1; c.stroke();
+      var soma2 = 0;
+      for (var k3 = 0; k3 < pontos.length; k3++) soma2 += pontos[k3] * pontos[k3];
+      var nivel = Math.sqrt(soma2 / Math.max(1, pontos.length)) * 0.85;   // RMS do analisador
+      nivel = Math.max(0, Math.min(1, nivel));
+      nivelSuave = Math.max(nivelSuave * 0.90, nivel);
+      picoHold = Math.max(picoHold * 0.985, nivelSuave);
+    }
 
-      // resposta de cada faixa: linha e ÁREA preenchida na cor da faixa
-      var resp = resposta(u.pontos, Math.max(160, Math.round(w / 2)));
+    function desenharFaixasCurvas(g, u) {
+      var w = g.w, h = g.h;
+      var resp = resposta(u.pontos, Math.max(220, Math.round(w / 2)));
       if (!resp) return;
       var i = 0;
       u.pontos.forEach(function (b, idx) {
@@ -324,91 +375,140 @@
         var mag = resp.porBanda[i++];
         if (!mag) return;
         var cor = CORES[idx % CORES.length];
+        var sel = (idx === selecionada || idx === hover);
         c.beginPath();
         for (var k = 0; k < mag.length; k++) {
           var dbb = 20 * Math.log10(Math.max(mag[k], 1e-6));
           var xx = (k / (mag.length - 1)) * w, yy = g.y(dbb);
           if (k === 0) c.moveTo(xx, yy); else c.lineTo(xx, yy);
         }
-        c.strokeStyle = cor + '88';
-        c.lineWidth = Math.max(1, h / 320);
-        c.stroke();
-        // área entre a resposta da faixa e a linha de 0 dB
         c.lineTo(w, g.y(0)); c.lineTo(0, g.y(0)); c.closePath();
-        c.fillStyle = cor + (idx === selecionada ? '2e' : '1c');
-        c.fill();
+        var gf = c.createLinearGradient(0, g.y(18), 0, g.y(-18));
+        gf.addColorStop(0, cor + (sel ? '4d' : '30'));
+        gf.addColorStop(.5, cor + (sel ? '22' : '13'));
+        gf.addColorStop(1, cor + '07');
+        c.fillStyle = gf; c.fill();
+        c.save();
+        c.shadowColor = cor; c.shadowBlur = sel ? 16 : 9;
+        c.strokeStyle = cor + (sel ? 'ee' : 'b8');
+        c.lineWidth = Math.max(1.4, h / 300);
+        c.stroke();
+        c.restore();
       });
-
-      // curva total, com área preenchida
       c.beginPath();
       for (var k2 = 0; k2 < resp.total.length; k2++) {
         var dbt = 20 * Math.log10(Math.max(resp.total[k2], 1e-6));
         var px2 = (k2 / (resp.total.length - 1)) * w, py2 = g.y(dbt);
         if (k2 === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
       }
-      c.strokeStyle = u.ativo ? '#ff5b00' : '#6b6058';
-      c.lineWidth = Math.max(2, h / 150);
-      c.stroke();
+      var corTotal = u.ativo ? '#ff7a1a' : '#6b6058';
+      c.save();
+      c.shadowColor = corTotal; c.shadowBlur = 20;
+      c.strokeStyle = corTotal; c.lineWidth = Math.max(2.2, h / 210); c.stroke();
+      c.restore();
+      c.save();
+      c.strokeStyle = 'rgba(255,236,220,.85)'; c.lineWidth = Math.max(1, h / 420); c.stroke();
+      c.restore();
       c.lineTo(w, g.y(0)); c.lineTo(0, g.y(0)); c.closePath();
-      c.fillStyle = u.ativo ? 'rgba(255,91,0,.13)' : 'rgba(107,96,88,.10)';
+      c.fillStyle = u.ativo ? 'rgba(255,122,26,.09)' : 'rgba(107,96,88,.07)';
       c.fill();
-
-      // linha de 0 dB
-      c.strokeStyle = 'rgba(245,239,232,.30)'; c.lineWidth = 1;
-      c.beginPath(); c.moveTo(0, g.y(0)); c.lineTo(w, g.y(0)); c.stroke();
-
-      desenharNos(g, u, c, h, w);
-      desenharEixos(g, c, h, w);
     }
 
-    function desenharNos(g, u, c, h, w) {
-      // nós
-      var raio = Math.max(5, Math.min(9, h / 34));
-      c.textBaseline = 'middle';
-      c.font = Math.round(Math.max(10, h / 26)) + 'px system-ui, sans-serif';
+    function desenharNos(g, u) {
+      var h = g.h, w = g.w;
+      var raio = Math.max(5, Math.min(9, h / 40));
       u.pontos.forEach(function (b, idx) {
-        var bx = g.x(b.f), by = g.y(b.g);
-        var cor = CORES[idx % CORES.length];
-        if (idx === selecionada) {
-          c.beginPath(); c.arc(bx, by, raio + 6, 0, Math.PI * 2);
-          c.strokeStyle = cor; c.lineWidth = Math.max(2, h / 150); c.stroke();
-          c.beginPath(); c.arc(bx, by, raio + 10, 0, Math.PI * 2);
-          c.strokeStyle = cor + '55'; c.lineWidth = 1; c.stroke();
+        var bx = g.x(b.f), by = g.y(b.g), cor = CORES[idx % CORES.length];
+        var sel = idx === selecionada, hov = idx === hover;
+        if (sel || hov) {
+          c.beginPath(); c.arc(bx, by, raio + 7, 0, Math.PI * 2);
+          c.strokeStyle = cor; c.lineWidth = 1.6; c.stroke();
         }
+        c.save();
+        c.shadowColor = cor; c.shadowBlur = sel ? 18 : 9;
         c.beginPath(); c.arc(bx, by, raio, 0, Math.PI * 2);
-        c.fillStyle = b.on === false ? '#3a302a' : cor;
-        c.fill();
-        c.strokeStyle = '#0b0a09'; c.lineWidth = Math.max(2, h / 140); c.stroke();
-        if (b.on === false || Math.abs(b.g) < 0.5) return;
-        var txt = hzTxt(b.f) + '  ' + dbTxt(b.g) + (b.t === 'peaking' ? '  Q' + (Math.round(b.q * 10) / 10).toString().replace('.', ',') : '');
-        var lw = c.measureText(txt).width;
-        var lx = Math.min(Math.max(bx - lw / 2, 4), w - lw - 4);
-        var ly = by < h / 2 ? by - raio - 9 : by + raio + 9;
-        if (idx % 2) ly += by < h / 2 ? -16 : 16;   // alterna para não sobrepor
-        c.fillStyle = 'rgba(11,10,9,.72)';
-        c.fillRect(lx - 4, ly - 9, lw + 8, 18);
-        c.fillStyle = cor;
-        c.fillText(txt, lx, ly);
+        c.fillStyle = b.on === false ? '#3a302a' : cor; c.fill();
+        c.restore();
+        c.beginPath(); c.arc(bx, by, raio, 0, Math.PI * 2);
+        c.strokeStyle = 'rgba(10,8,7,.9)'; c.lineWidth = 1.5; c.stroke();
       });
+      var alvo = selecionada >= 0 ? selecionada : hover;
+      if (alvo < 0 || alvo >= u.pontos.length) return;
+      var b2 = u.pontos[alvo], cor2 = CORES[alvo % CORES.length];
+      var txt = hzTxt(b2.f) + '   ' + dbTxt(b2.g) +
+        (b2.t === 'peaking' ? '   Q ' + (Math.round(b2.q * 10) / 10).toString().replace('.', ',') : '');
+      c.font = Math.round(Math.max(11, Math.min(16, h / 30))) + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+      var lw = c.measureText(txt).width;
+      var bx2 = g.x(b2.f), by2 = g.y(b2.g);
+      var lx = Math.min(Math.max(bx2 - lw / 2, 6), w - lw - 34);
+      var ly = by2 < h / 2 ? by2 - raio - 12 : by2 + raio + 16;
+      if (ly < 16) ly = by2 + raio + 16;
+      if (ly > h - 18) ly = by2 - raio - 12;
+      c.save();
+      c.textBaseline = 'middle';
+      c.shadowColor = 'rgba(0,0,0,.95)'; c.shadowBlur = 6;
+      c.fillStyle = cor2;
+      c.fillText(txt, lx, ly);
+      c.restore();
     }
 
-    function desenharEixos(g, c, h, w) {
-      c.fillStyle = '#8d8175';
-      c.textBaseline = 'alphabetic';
-      var ultimoX = -99;
-      [50, 100, 200, 500, 1000, 2000, 5000, 10000].forEach(function (f) {
-        var t = f >= 1000 ? (f / 1000) + 'k' : String(f);
-        var larg = c.measureText(t).width;
-        var lx2 = Math.min(Math.max(g.x(f) - larg / 2, 2), w - larg - 2);
-        if (lx2 - ultimoX < larg + 6) return;      // não deixa colar no anterior
-        ultimoX = lx2;
-        c.fillText(t, lx2, h - 3);
-      });
-      ['+18', '+9', '0', '-9', '-18'].forEach(function (t, idx) {
-        var dbs = [18, 9, 0, -9, -18][idx];
-        c.fillStyle = '#6b6058';
-        c.fillText(t, 3, Math.min(h - 14, g.y(dbs) + 4));
-      });
+    function desenharMedidor(g) {
+      var h = g.h, w = g.w, x0 = w - 12, larg = 6, topo = 12, base = h - 30;
+      c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(x0, topo, larg, base - topo);
+      var alt = Math.max(0, Math.min(1, nivelSuave)) * (base - topo);
+      if (alt > 0.5) {
+        var gr = c.createLinearGradient(0, base, 0, topo);
+        gr.addColorStop(0, '#33c463'); gr.addColorStop(.72, '#e6c53c'); gr.addColorStop(1, '#ff3d1f');
+        c.fillStyle = gr; c.fillRect(x0, base - alt, larg, alt);
+      }
+      var py = base - Math.max(0, Math.min(1, picoHold)) * (base - topo);
+      c.fillStyle = 'rgba(245,239,232,.9)'; c.fillRect(x0 - 1, py - 1, larg + 2, 2);
+      c.strokeStyle = 'rgba(150,124,104,.35)'; c.lineWidth = 1;
+      c.strokeRect(x0 + .5, topo + .5, larg - 1, base - topo - 1);
+    }
+
+    function desenhar() {
+      var g = geom(), w = g.w, h = g.h, u = unidade();
+      construirFundo();
+      c.clearRect(0, 0, w, h);
+      c.drawImage(fundoCv, 0, 0);
+      desenharEspectro(g);
+      if (modoPlugin && curvaMedida && curvaMedida.length) {
+        var Nm = curvaMedida.length;
+        c.beginPath();
+        for (var km = 0; km < Nm; km++) {
+          var xm = (km / (Nm - 1)) * w, ym = g.y(curvaMedida[km]);
+          if (km === 0) c.moveTo(xm, ym); else c.lineTo(xm, ym);
+        }
+        c.save();
+        c.shadowColor = u.ativo ? '#ff7a1a' : '#6b6058'; c.shadowBlur = 18;
+        c.strokeStyle = u.ativo ? '#ff7a1a' : '#6b6058';
+        c.lineWidth = Math.max(2.2, h / 210); c.stroke();
+        c.restore();
+        c.lineTo(w, g.y(0)); c.lineTo(0, g.y(0)); c.closePath();
+        c.fillStyle = u.ativo ? 'rgba(255,122,26,.10)' : 'rgba(107,96,88,.08)';
+        c.fill();
+        desenharNos(g, u);
+        desenharMedidor(g);
+        return;
+      }
+      desenharFaixasCurvas(g, u);
+      desenharNos(g, u);
+      desenharMedidor(g);
+    }
+
+    function iniciarAnim() {
+      if (anim) return;
+      function passo() {
+        desenhar();
+        if (Date.now() - ultimoBinsEm > 900) {
+          cancelAnimationFrame(anim); anim = 0;
+          if (binsVivo) { binsVivo = null; binsSuave = null; desenhar(); }
+          return;
+        }
+        anim = requestAnimationFrame(passo);
+      }
+      anim = requestAnimationFrame(passo);
     }
 
     var painel = el.querySelector('.vq-painel');
@@ -460,14 +560,11 @@
       // posição: acima do nó, ou abaixo se não couber
       var g = geom(), r = cv.getBoundingClientRect(), pr = painel.getBoundingClientRect();
       var nx = g.x(b.f) * (r.width / cv.width), ny = g.y(b.g) * (r.height / cv.height);
-      var left = Math.max(4, Math.min(r.width - pr.width - 4, nx - pr.width / 2));
-      var top;
-      if (grande) {
-        top = Math.max(4, r.height - pr.height - 16);     // ancorado baixo, não cobre a curva
-      } else {
-        top = ny - pr.height - 26;
-        if (top < 4) top = Math.min(r.height - pr.height - 4, ny + 18);
-      }
+      var left = (nx < r.width / 2) ? nx + 34 : nx - pr.width - 34;
+      left = Math.max(4, Math.min(r.width - pr.width - 4, left));
+      var limite = r.height - 26;                        // zona dos rótulos de Hz
+      var top = (ny < r.height / 2) ? ny + 30 : ny - pr.height - 30;
+      top = Math.max(6, Math.min(top, limite - pr.height));
       painel.style.left = left + 'px';
       painel.style.top = top + 'px';
     }
@@ -605,7 +702,9 @@
 
     cv.addEventListener('mousemove', function (ev) {
       if (arrastando < 0) {
-        cv.style.cursor = perto(ev).i >= 0 ? 'grab' : 'crosshair';
+        var pi = perto(ev).i;
+        cv.style.cursor = pi >= 0 ? 'grab' : 'crosshair';
+        if (pi !== hover) { hover = pi; pedirDesenho(); }
         return;
       }
       var r = cv.getBoundingClientRect();
@@ -615,13 +714,19 @@
       if (!b) return;
       b.f = Math.max(MIN, Math.min(MAX, g.f(x)));
       b.g = Math.max(-DB, Math.min(DB, Math.round(g.db(y) * 10) / 10));
-      desenharFaixas(); desenhar(); atualizarPainel();
+      var linha = faixasEl.querySelector('.vq-faixa[data-i="' + arrastando + '"]');
+      if (linha) {
+        linha.querySelector('[data-campo=f]').value = Math.round(b.f);
+        linha.querySelector('[data-campo=g]').value = b.g;
+      }
+      pedirDesenho(); atualizarPainel();
       if (modoPlugin) sincronizarPlugin();
       if (aoMudar) aoMudar(bandasAtivas());
       ev.preventDefault();
     });
 
     global.addEventListener('mouseup', function () { arrastando = -1; });
+    cv.addEventListener('mouseleave', function () { if (hover !== -1) { hover = -1; pedirDesenho(); } });
 
     cv.addEventListener('wheel', function (ev) {
       var p = perto(ev);
@@ -778,7 +883,7 @@
         }
         atualizar(); atualizarCurvaPlugin();
       }).catch(function () { atualizarCurvaPlugin(); });
-      if (api.onSpectrum) api.onSpectrum(function (bins) { binsEspectro = bins; desenhar(); });
+      if (api.onSpectrum) api.onSpectrum(function (bins) { binsEspectro = bins; ultimoBinsEm = Date.now(); iniciarAnim(); });
       if (api.spectrumStart) { try { api.spectrumStart({ fps: 20 }); } catch (e) {} }
     } else {
       atualizar();
@@ -793,6 +898,14 @@
       get curva() { return curvaMedida; },
       get modo() { return modoPlugin ? 'plugin' : 'editor'; },
       espectro: function (canais, taxa) { espectro = espectroDe(canais, taxa, 1024); desenhar(); },
+      /* bins 0..255 do áudio tocando: o analisador passa a andar */
+      espectroAoVivo: function (bins) {
+        if (!bins || !bins.length) return;
+        binsVivo = bins; ultimoBinsEm = Date.now();
+        quadrosVivo++;
+        el.dataset.vivo = String(quadrosVivo);
+        iniciarAnim();
+      },
       redesenhar: atualizar,
       selecionar: function (i) { selecionada = i; atualizarPainel(); desenhar(); },
       destruir: function () { el.remove(); }
