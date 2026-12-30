@@ -20,6 +20,7 @@
   <script defer src="vulcao-oficina.js"></script>
   <script defer src="vulcao-meter.js"></script>
   <script defer src="vulcao-chrome.js"></script>
+  <script defer src="vulcao-mobile.js"></script>
   <script defer src="dj-handoff.js"></script>
   <link rel="stylesheet" type="text/css" href="css/wavacity_0.9.6.css">
 </head>
@@ -374,7 +375,15 @@
     var retry = document.getElementById('carga-retry');
     if (retry) retry.addEventListener('click', function () { carregando = false; carregar(); });
 
-    if (typeof WebAssembly !== 'object' || typeof Worker !== 'function') {
+    /* No celular o fluxo de aplicativo (vulcao-mobile.js) assume a tela e não
+     * usa o wasm: não baixamos os 30 MB do motor. */
+    var soMobile = /[?&]mobile=1/.test(location.search) ||
+      (window.matchMedia && window.matchMedia('(max-width: 720px) and (pointer: coarse)').matches);
+    if (soMobile) {
+      window.__VULCAO_SO_MOBILE = true;
+      if (TITULO) TITULO.textContent = 'Abrindo o editor…';
+      showSplash(false);
+    } else if (typeof WebAssembly !== 'object' || typeof Worker !== 'function') {
       TITULO.textContent = 'Navegador sem suporte';
       detalhe('use Chrome, Firefox ou Edge no computador, ou um navegador atualizado no celular.');
     } else {
