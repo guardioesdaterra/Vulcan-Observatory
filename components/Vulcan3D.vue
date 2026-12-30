@@ -1,3 +1,4 @@
+@@HUNK@@
 <template>
   <main class="vc">
     <div ref="el" class="vc-map" role="application" :aria-label="t('Mapa 3D da caldeira e das treze cidades')" />
@@ -193,6 +194,8 @@ function style() {
       poi: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
       // Malha municipal oficial (IBGE) das treze cidades, uma feicao por municipio.
       territory: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
+      // Processos minerarios ativos da ANM (SIGMINE) dentro de cada municipio.
+      mining: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
       buildings: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
       protected: { type: 'geojson' as const, data: { type: 'FeatureCollection' as const, features: [] as unknown[] } },
     },
@@ -248,6 +251,10 @@ function style() {
       // Dentro de uma cidade, o contorno dela ganha sombra e corpo; os outros apagam.
       { id: 'territory-casing', type: 'line' as const, source: 'territory', filter: ['==', ['get', 'slug'], ''] as any, paint: { 'line-color': '#0b0906', 'line-width': 5.0, 'line-opacity': 0.32, 'line-blur': 3 } },
       { id: 'territory-active', type: 'line' as const, source: 'territory', filter: ['==', ['get', 'slug'], ''] as any, paint: { 'line-color': '#ffd9a0', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1.6, 16, 2.6] as any, 'line-opacity': 0.92 } },
+      // Mineracao (ANM/SIGMINE): poligono de cada processo minerario ativo dentro do
+      // municipio. Lavra em tom cheio, pesquisa e disponibilidade quase transparentes.
+      { id: 'mining-fill', type: 'fill' as const, source: 'mining', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e0a23c', 'fill-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.16, 0.05] as any } },
+      { id: 'mining-line', type: 'line' as const, source: 'mining', layout: { visibility: 'none' as const }, paint: { 'line-color': ['case', ['in', 'LAVRA', ['get', 'fase']], '#f5b954', '#c8a06a'] as any, 'line-width': ['case', ['in', 'LAVRA', ['get', 'fase']], 1.4, 0.8] as any, 'line-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.85, 0.4] as any } },
       { id: 'poi', type: 'circle' as const, source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 4, 'circle-stroke-width': 1.4, 'circle-stroke-color': '#0a0a0a' } },
       // Dois niveis de rotulo: os pontos que definem a cidade aparecem no zoom de entrada,
       // os secundarios so quando a camera desce. Sem isso, no enquadramento de entrada os
@@ -312,6 +319,8 @@ function goCaldera() {
   void loadProtected()
   void loadTerritories()
   setTerritoryFocus('')
+  for (const id of ['mining-fill', 'mining-line']) map?.setLayoutProperty(id, 'visibility', 'none')
+  for (const id of ['outside', 'outside-fade']) map?.setLayoutProperty(id, 'visibility', 'visible')
   if (citySatId && map?.getLayer(citySatId)) { map.removeLayer(citySatId); citySatId = '' }
   map?.setPaintProperty('water', 'fill-opacity', 0.62)
   map?.setMaxZoom(OVERVIEW_MAXZOOM)
@@ -417,6 +426,14 @@ async function loadProtected() {
   updateEdgeLabels()
 }
 
+let miningLoaded = false
+async function loadMining() {
+  if (miningLoaded) return
+  miningLoaded = true
+  const d = await fetch(base + 'data/vulcan/mining.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  const src = map?.getSource('mining') as { setData?: (x: unknown) => void } | undefined
+  if (d?.features) src?.setData?.(d)
+}
 // Contornos dos municipios (IBGE). Carrega uma vez; o foco troca a cada cidade.
 let territoryLoaded = false
 async function loadTerritories() {
@@ -443,6 +460,23 @@ function editDist(a: string, b: string) {
     prev = cur
   }
   return prev[b.length]
+}
+// Servicos de saude, educacao e assistencia (OSM): o que define a cidade para o Tupa.
+// Vem de public/data/vulcan/services.geojson, gerado a partir do Overpass.
+let servicesCache: Record<string, Poi[]> | null = null
+async function loadServices() {
+  if (servicesCache) return servicesCache
+  const d = await fetch(base + 'data/vulcan/services.geojson').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+  const out: Record<string, Poi[]> = {}
+  for (const f of d?.features ?? []) {
+    const q = f.properties
+    ;(out[q.slug] ??= []).push({
+      name: q.name, type: q.kind ?? 'servico', lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0],
+      url: q.osm ? 'https://www.openstreetmap.org/' + String(q.osm) : undefined, rank: 100,
+    })
+  }
+  servicesCache = out
+  return out
 }
 const poiCache: Record<string, Poi[]> = {}
 let poiList: Poi[] = []
@@ -471,17 +505,22 @@ async function loadPois(c: City) {
   // Saloes do Reino saem do mapa (Tupa, 20:43 "pode tirar"): o pedido e sobre os pontos
   // destacados, o dado segue no JSON do OSM. A lista duravel e scripts/vulcan/poi-exclude.json,
   // que este patch nao toca de proposito (o escritor mantem o arquivo); aqui fica o filtro da tela.
-  const SKIP = /sal[aã]o do reino|testemunhas de jeov[aá]/
+  // Marcadores (Tupa, 30/12 07:55): "nada de igrejas, foque em hospitais, escolas, CAPs etc".
+  // Igreja nao entra; saude, educacao e assistencia sobem para o primeiro plano.
+  const SKIP = /igreja|par[oó]quia|capela|catedral|santu[aá]rio|templo|sal[aã]o do reino|testemunhas de jeov|centro esp[ií]rita|assembleia de deus|universal do reino|batista|presbiteriana|adventista|congrega[cç][aã]o|pastoral/i
+  const PRIORITY = /hospital|maternidade|pronto[- ]socorro|\bupa\b|\bubs\b|unidade b[aá]sica|posto de sa[uú]de|unidade de sa[uú]de|cl[ií]nica|policl[ií]nica|\bcaps\b|psicossocial|ambulat[oó]rio|laborat[oó]rio|escola|col[eé]gio|creche|cemei|pr[eé]-escola|instituto federal|universidade|faculdade|biblioteca|centro cultural|lar de idosos|asilo|apae/i
+  const services = (await loadServices())[c.slug] ?? []
   const seen: string[] = []
   const list: Poi[] = []
-  for (const p of [...local, ...(poiCache[c.slug] ?? [])]) {
+  for (const p of [...services, ...local, ...(poiCache[c.slug] ?? [])]) {
     const k = norm(p.name)
     if (!k || SKIP.test(k)) continue
     // Placas repetidas do Caminho da Fe (Aguas da Prata tem duas, com grafias diferentes)
     // entram como um ponto so: nome quase igual e o mesmo lugar, fica o de maior peso.
     if (seen.some((s) => s === k || (k.length >= 12 && Math.abs(s.length - k.length) <= 3 && editDist(s, k) <= 2))) continue
     seen.push(k)
-    list.push(p)
+    // Saude, educacao e assistencia viram marcador principal; o resto fica secundario.
+    list.push(PRIORITY.test(p.name) ? { ...p, rank: 100 } : { ...p, rank: Math.min(p.rank ?? 50, 45) })
   }
   if (!list.length) {
     for (const p of pois.value) {
@@ -594,6 +633,12 @@ async function goCity(c: City) {
   map?.setPaintProperty('water', 'fill-opacity', 0.55)
   void loadTerritories()
   setTerritoryFocus(c.slug)
+  void loadMining()
+  for (const id of ['mining-fill', 'mining-line']) map?.setLayoutProperty(id, 'visibility', 'visible')
+  // A mascara do disco (o preto fora da caldeira) atravessava o quadro das cidades que ficam
+  // perto da borda, em Pocos como uma cunha preta de aresta reta (Tupa, 30/12: nenhuma aresta
+  // dura em nenhuma altitude). No modo cidade ela sai: o mosaico largo cobre o entorno.
+  for (const id of ['outside', 'outside-fade']) map?.setLayoutProperty(id, 'visibility', 'none')
   await Promise.all([loadPois(c), loadProtected(), loadCitySat(c), loadBuildings(c)])
   // Se outra cidade foi pedida no meio desta, o que chegou atrasado nao entra.
   if (token !== cityToken) return
