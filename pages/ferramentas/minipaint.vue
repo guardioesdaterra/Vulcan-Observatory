@@ -1,21 +1,25 @@
 <template>
-  <ToolFrame src="/ferramentas/minipaint/app/" title="miniPaint" headerless />
+  <div class="vo-redir">
+    <p>Esta página virou aba do editor: <NuxtLink to="/editor/imagem/">/editor/imagem/</NuxtLink>.</p>
+  </div>
 </template>
 
 <script setup lang="ts">
-// noSiteHeader: o app traz o proprio cabecalho e some com a propria barra quando
-// encontra o header do site no DOM. Aqui o header do site nem e montado.
-definePageMeta({ dedicatedContribution: true, noSiteHeader: true })
-usePageTitle('miniPaint', 'miniPaint')
-useHead({ meta: [{ name: 'description', content: 'Editor de imagem' }] })
-
-// no celular o dock do site cobre a barra de baixo do editor: esconde so nesta pagina
-onMounted(() => document.documentElement.classList.add('tool-dock-off'))
-onUnmounted(() => document.documentElement.classList.remove('tool-dock-off'))
-</script>
-
-<style>
-@media (max-width: 800px) {
-  html.tool-dock-off nav.dock { display: none !important; }
+// Redirect permanente para /editor/imagem/.
+// A borda da Cloudflare já responde 301 nas URLs sem query; quando a URL chega com
+// query string (o Pages normaliza a barra final antes de a rota casar), o redirect
+// sai aqui, mantendo a query.
+definePageMeta({ dedicatedContribution: true })
+const DEST = '/editor/imagem/'
+useHead(() => ({
+  title: 'Vulcão Editor · Observatório do Vulcão',
+  meta: [
+    { 'http-equiv': 'refresh', content: `0;url=${DEST}` },
+    { name: 'robots', content: 'noindex' },
+  ],
+  link: [{ rel: 'canonical', href: `https://vulcao.org${DEST}` }],
+}))
+if (import.meta.client) {
+  navigateTo(DEST + window.location.search, { replace: true })
 }
-</style>
+</script>
