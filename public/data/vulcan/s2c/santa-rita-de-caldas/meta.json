@@ -1,18 +1,18 @@
 {
  "slug": "santa-rita-de-caldas",
  "scene": [
-  "CBERS4A_WPM_PCA_RGB321_20260813_202_141"
+  "CBERS4A_WPM_PCA_RGB321_20250906_202_141"
  ],
- "datetime": "2026-08-13T00:00:00.000000Z",
+ "datetime": "2025-09-06T00:00:00.000000Z",
  "crs": "EPSG:32723",
  "radius_km": 8.0,
  "core_km": 2.5,
  "resolution_m": 2,
- "tiles": 364,
+ "tiles": 419,
  "minzoom": 12,
  "maxzoom": 16,
  "ext": "webp",
- "tone_gain": 0.798,
+ "tone_gain": 0.792,
  "tone_residue": 0.0,
  "bbox": [
   -46.410053686836946,

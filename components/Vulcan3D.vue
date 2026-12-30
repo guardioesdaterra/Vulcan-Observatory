@@ -1,4 +1,4 @@
-@@HUNK@@
+++ b/components/Vulcan3D.vue
 <template>
   <main class="vc">
     <div ref="el" class="vc-map" role="application" :aria-label="t('Mapa 3D da caldeira e das treze cidades')" />
@@ -253,8 +253,8 @@ function style() {
       { id: 'territory-active', type: 'line' as const, source: 'territory', filter: ['==', ['get', 'slug'], ''] as any, paint: { 'line-color': '#ffd9a0', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1.6, 16, 2.6] as any, 'line-opacity': 0.92 } },
       // Mineracao (ANM/SIGMINE): poligono de cada processo minerario ativo dentro do
       // municipio. Lavra em tom cheio, pesquisa e disponibilidade quase transparentes.
-      { id: 'mining-fill', type: 'fill' as const, source: 'mining', layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e0a23c', 'fill-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.16, 0.05] as any } },
-      { id: 'mining-line', type: 'line' as const, source: 'mining', layout: { visibility: 'none' as const }, paint: { 'line-color': ['case', ['in', 'LAVRA', ['get', 'fase']], '#f5b954', '#c8a06a'] as any, 'line-width': ['case', ['in', 'LAVRA', ['get', 'fase']], 1.4, 0.8] as any, 'line-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.85, 0.4] as any } },
+      { id: 'mining-fill', type: 'fill' as const, source: 'mining', minzoom: 12.6, layout: { visibility: 'none' as const }, paint: { 'fill-color': '#e0a23c', 'fill-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.16, 0.05] as any } },
+      { id: 'mining-line', type: 'line' as const, source: 'mining', minzoom: 12.6, layout: { visibility: 'none' as const }, paint: { 'line-color': ['case', ['in', 'LAVRA', ['get', 'fase']], '#f5b954', '#c8a06a'] as any, 'line-width': ['case', ['in', 'LAVRA', ['get', 'fase']], 1.4, 0.8] as any, 'line-opacity': ['case', ['in', 'LAVRA', ['get', 'fase']], 0.85, 0.4] as any } },
       { id: 'poi', type: 'circle' as const, source: 'poi', paint: { 'circle-color': '#ffd23f', 'circle-radius': 4, 'circle-stroke-width': 1.4, 'circle-stroke-color': '#0a0a0a' } },
       // Dois niveis de rotulo: os pontos que definem a cidade aparecem no zoom de entrada,
       // os secundarios so quando a camera desce. Sem isso, no enquadramento de entrada os

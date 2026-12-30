@@ -1,18 +1,18 @@
 {
  "slug": "botelhos",
  "scene": [
-  "CBERS4A_WPM_PCA_RGB321_20260813_202_140"
+  "CBERS4A_WPM_PCA_RGB321_20260507_203_140"
  ],
- "datetime": "2026-08-13T00:00:00.000000Z",
+ "datetime": "2026-05-07T00:00:00.000000Z",
  "crs": "EPSG:32723",
  "radius_km": 8.0,
  "core_km": 2.5,
  "resolution_m": 2,
- "tiles": 360,
+ "tiles": 429,
  "minzoom": 12,
  "maxzoom": 16,
  "ext": "webp",
- "tone_gain": 0.828,
+ "tone_gain": 0.926,
  "tone_residue": 0.0,
  "bbox": [
   -46.472489884564304,

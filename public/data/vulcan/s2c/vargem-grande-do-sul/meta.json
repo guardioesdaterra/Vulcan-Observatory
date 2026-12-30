@@ -1,19 +1,18 @@
 {
  "slug": "vargem-grande-do-sul",
  "scene": [
-  "CBERS4A_WPM_PCA_RGB321_20260502_204_140",
-  "CBERS4A_WPM_PCA_RGB321_20260507_203_141"
+  "CBERS4A_WPM_PCA_RGB321_20260406_203_141"
  ],
- "datetime": "2026-05-02T00:00:00.000000Z",
+ "datetime": "2026-04-06T00:00:00.000000Z",
  "crs": "EPSG:32723",
  "radius_km": 8.0,
  "core_km": 2.5,
  "resolution_m": 2,
- "tiles": 376,
+ "tiles": 440,
  "minzoom": 12,
  "maxzoom": 16,
  "ext": "webp",
- "tone_gain": 0.907,
+ "tone_gain": 0.805,
  "tone_residue": 0.0,
  "bbox": [
   -46.973305203881566,

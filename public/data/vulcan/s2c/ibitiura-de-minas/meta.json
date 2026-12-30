@@ -1,18 +1,18 @@
 {
  "slug": "ibitiura-de-minas",
  "scene": [
-  "CBERS4A_WPM_PCA_RGB321_20260813_202_141"
+  "CBERS4A_WPM_PCA_RGB321_20250701_203_141"
  ],
- "datetime": "2026-08-13T00:00:00.000000Z",
+ "datetime": "2025-07-01T00:00:00.000000Z",
  "crs": "EPSG:32723",
  "radius_km": 8.0,
  "core_km": 2.5,
  "resolution_m": 2,
- "tiles": 364,
+ "tiles": 411,
  "minzoom": 12,
  "maxzoom": 16,
  "ext": "webp",
- "tone_gain": 0.808,
+ "tone_gain": 0.844,
  "tone_residue": 0.0,
  "bbox": [
   -46.5376964289865,
