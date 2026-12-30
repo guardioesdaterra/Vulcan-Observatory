@@ -9,12 +9,18 @@ Estado em 30/12, 11:41.
   (`window.AudioContext` → `Envolvido`), e pendura um `AnalyserNode` em todo nó que
   conecta em `context.destination`.
 - Mede LUFS momentâneo (400 ms), curto (3 s), integrado com gating absoluto (-70 LUFS)
-  e relativo (-10 LU), e true peak.
+  e relativo (-10 LU), e pico de amostra (não true peak: true peak exige
+  sobreamostragem 4x, ainda não feito — o rótulo na tela diz "pico").
 - Selo "dentro / alto / baixo" contra alvo configurável: Spotify -14, YouTube -14,
   Apple -16, Podcast -16, EBU R128 -23.
 - DSP validado fora do navegador (`node -e` com seno de 1 kHz):
   -23 dBFS RMS → -23.04 LUFS · -14 dBFS RMS → -14.04 LUFS.
 - Não verificado: leitura ao vivo com áudio tocando (headless não reproduz som).
+
+**Integração com o DJ (verificada 30/12 11:44)**
+- WAV de 2 s semeado no IndexedDB como o DJ grava → `?dj-handoff=latest` → arquivo
+  entregue ao app e faixa com forma de onda. Registro apagado depois de lido.
+- Bytes inválidos (JPEG) → app recusa com diálogo legível; validação intacta.
 
 ## Próximos lotes
 

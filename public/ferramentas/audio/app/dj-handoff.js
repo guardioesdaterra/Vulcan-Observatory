@@ -34,6 +34,14 @@
           el.files = dt.files;
           entregue = true;
           el.dispatchEvent(new Event('change', { bubbles: true }));
+          // o app não renomeia o projeto ao importar; ao menos o título da aba
+          // passa a ser o nome do arquivo vindo do DJ
+          try {
+            var nome = String(handoff.name || '').replace(/\.[^.]+$/, '');
+            if (nome) {
+              setTimeout(function () { document.title = nome; }, 1500);
+            }
+          } catch (e) {}
         } catch (e) {
           if (window.console) console.warn('[vulcao-dj] nao deu para entregar a gravacao', e);
         }
