@@ -90,10 +90,6 @@ html.tool-page { --dock-h: 0px !important }
 html.tool-page, html.tool-page body { overflow: hidden !important; overscroll-behavior: none }
 /* app com cabecalho proprio: o do site sai e a ferramenta comeca no topo */
 html.tool-headerless header.vh { display: none !important }
-/* O dock e as cachoeiras dos cantos aparecem juntos, só quando ele é chamado. */
-html.tool-page nav.dock { transform: translate(-50%, 150%) scale(.68) !important; transition: transform .3s var(--ease, ease) }
-html.tool-page.tool-dock-up nav.dock { transform: translate(-50%, 0) scale(.68) !important }
-html.tool-page .vdock-hint, html.tool-page .casc-mini { display: none !important }
-html.tool-page .orn { opacity: 0; transition: opacity .3s var(--ease, ease); pointer-events: none }
-html.tool-page.tool-dock-up .orn { opacity: 1 }
+/* O dock e as cachoeiras: as regras vivem em assets/css/main.css, porque precisam
+   valer tambem nas paginas de ferramenta que nao usam ToolFrame. */
 </style>
