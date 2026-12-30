@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T17:46:47.272Z",
+ "generated_at": "2026-12-30T18:03:09.435Z",
  "cities": [
   {
    "slug": "caldas",
@@ -31,9 +31,7 @@
     "ucs": 1,
     "osm_areas": 2
    },
-   "failed": [
-    "falls"
-   ]
+   "failed": []
   },
   {
    "slug": "aguas-da-prata",
@@ -42,7 +40,7 @@
    "counts": {
     "news": 20,
     "camara": 6,
-    "photos": 18,
+    "photos": 0,
     "species": 299,
     "culture": 12,
     "pnab_links": 2,
@@ -129,7 +127,9 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": []
+   "failed": [
+    "falls"
+   ]
   },
   {
    "slug": "divinolandia",
@@ -138,7 +138,7 @@
    "counts": {
     "news": 10,
     "camara": 0,
-    "photos": 1,
+    "photos": 0,
     "species": 113,
     "culture": 0,
     "pnab_links": 0,
@@ -170,7 +170,7 @@
    "counts": {
     "news": 9,
     "camara": 15,
-    "photos": 15,
+    "photos": 0,
     "species": 22,
     "culture": 3,
     "pnab_links": 0,
