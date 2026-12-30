@@ -17,22 +17,31 @@ jobs:
       - name: Collect
         run: node scripts/collect-explorar.mjs
       - name: Commit when changed
+        env:
+          DATA_PATH: public/data
         id: commit
         run: |
+          set -euo pipefail
           echo "changed=0" >> "$GITHUB_OUTPUT"
           git config user.name guardioesdaterra
           git config user.email guardioesdaterra@users.noreply.github.com
-          git add -A public/data
-          if git diff --cached --quiet; then exit 0; fi
+          git add -- "$DATA_PATH"
+          if git diff --cached --quiet; then echo "no data change"; exit 0; fi
+          outside=$(git diff --cached --name-only | grep -v -E "^${DATA_PATH}(/|$)" || true)
+          if [ -n "$outside" ]; then echo "refusing to commit paths outside $DATA_PATH:"; echo "$outside"; exit 1; fi
           git commit -m "data: explorar collection"
           pushed=0
           for i in 1 2 3 4 5; do
+            left=$(git status --porcelain --untracked-files=all)
+            if [ -n "$left" ]; then echo "collector left files out of the commit:"; echo "$left"; exit 1; fi
             git fetch -q origin "$GITHUB_REF_NAME"
-            git rebase --autostash -X theirs "origin/$GITHUB_REF_NAME" || { git rebase --abort; exit 1; }
-            if git push; then pushed=1; break; fi
+            if ! git merge-base --is-ancestor "origin/$GITHUB_REF_NAME" HEAD; then
+              git rebase "origin/$GITHUB_REF_NAME" || { git rebase --abort; echo "rebase conflict on collected data; nothing pushed"; exit 1; }
+            fi
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then pushed=1; break; fi
             sleep $((i * 5))
           done
-          [ "$pushed" = 1 ] || exit 1
+          [ "$pushed" = 1 ] || { echo "push did not land after 5 attempts"; exit 1; }
           echo "changed=1" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   # O push do coletor usa o token do Actions, que não reaciona workflows.
