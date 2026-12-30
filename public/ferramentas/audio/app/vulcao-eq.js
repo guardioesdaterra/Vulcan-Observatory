@@ -219,7 +219,7 @@
       /* Canaleta à direita para a escala de dB e o medidor: sem ela, num
        * aparelho de 390 px o ponto de 10 kHz encosta na escala. */
       var dpr = global.devicePixelRatio || 1;
-      var guto = Math.round(Math.max(18, Math.min(34, (full / dpr) * 0.06)) * dpr);   // 6% da largura em px de CSS, 18 a 34
+      var guto = Math.round((Math.max(18, Math.min(34, (full / dpr) * 0.06)) + 14) * dpr);   // escala (6% em px de CSS, 18 a 34) + folga do nó
       var w = full - guto;
       var my = Math.max(22, Math.min(58, h * 0.095));   // folga para o anel do nó não cortar
       return {
@@ -244,7 +244,6 @@
 
     // ---- desenho -------------------------------------------------------
     var fundoCv = document.createElement('canvas');
-    var escalaCv = document.createElement('canvas');
     var fundoW = 0, fundoH = 0;
     var binsSuave = null, nivelSuave = 0, picoHold = 0, hover = -1;
     var binsVivo = null, quadrosVivo = 0;
@@ -258,9 +257,9 @@
 
     function construirFundo() {
       var g = geom(), w = g.w, h = g.h;
-      if (fundoW !== w || fundoH !== h) { fundoCv.width = w; fundoCv.height = h; fundoW = w; fundoH = h; }
+      if (fundoW !== g.full || fundoH !== h) { fundoCv.width = g.full; fundoCv.height = h; fundoW = g.full; fundoH = h; }
       var f = fundoCv.getContext('2d');
-      f.clearRect(0, 0, w, h);
+      f.clearRect(0, 0, g.full, h);
       var fundo = f.createLinearGradient(0, 0, 0, h);
       fundo.addColorStop(0, '#151110'); fundo.addColorStop(.45, '#0e0b0a'); fundo.addColorStop(1, '#070606');
       f.fillStyle = fundo; f.fillRect(0, 0, g.full, h);
@@ -278,35 +277,33 @@
       });
     }
 
-    /* Escalas em camada separada, desenhada por último: o analisador e as
-     * curvas passam por baixo delas, nunca por cima. */
-    function construirEscalas() {
-      var g = geom(), w = g.w, h = g.h;
-      if (escalaCv.width !== g.full || escalaCv.height !== h) { escalaCv.width = g.full; escalaCv.height = h; }
-      var f = escalaCv.getContext('2d');
-      f.clearRect(0, 0, g.full, h);
+    /* Escalas desenhadas por ÚLTIMO, direto no canvas principal: ficam por
+     * cima do analisador e das curvas, e são desenhadas uma vez só. */
+    function desenharEscalas(g) {
+      var w = g.w, h = g.h, dpr = global.devicePixelRatio || 1;
       var fs = Math.round(Math.max(10, Math.min(15, h / 40)));
-      f.font = fs + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
-      f.textBaseline = 'middle';
+      c.textBaseline = 'middle';
+      c.font = fs + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
       [18, 12, 6, 0, -6, -12].forEach(function (db) {
         var y = Math.max(12, Math.min(h - 40, g.y(db)));
         var t = (db > 0 ? '+' : '') + db;
-        f.fillStyle = db === 0 ? 'rgba(232,220,206,.8)' : 'rgba(158,138,122,.75)';
-        f.textAlign = 'left'; f.fillText(t, 7, y);
-        f.textAlign = 'right'; f.fillText(t, g.full - 13, y);
+        c.fillStyle = db === 0 ? 'rgba(232,220,206,.82)' : 'rgba(168,148,132,.78)';
+        c.textAlign = 'left'; c.fillText(t, 7, y);
+        c.textAlign = 'right'; c.fillText(t, g.full - Math.round(10 * dpr), y);
       });
-      f.textAlign = 'left'; f.textBaseline = 'alphabetic';
-      f.font = Math.round(fs * 1.05) + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
+      c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+      c.font = Math.round(fs * 1.05) + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
       var ultimo = -999;
       [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].forEach(function (fr) {
         var t = fr >= 1000 ? (fr / 1000) + 'k' : String(fr);
-        var larg = f.measureText(t).width;
+        var larg = c.measureText(t).width;
         var lx = Math.min(Math.max(g.x(fr) - larg / 2, 4), w - larg - 2);
         if (lx - ultimo < larg + 12) return;
         ultimo = lx;
-        f.fillStyle = 'rgba(158,138,122,.72)';
-        f.fillText(t, lx, h - 7);
+        c.fillStyle = 'rgba(168,148,132,.72)';
+        c.fillText(t, lx, h - 7);
       });
+      c.textBaseline = 'middle';
     }
 
     function desenharEspectro(g) {
@@ -469,24 +466,27 @@
     }
 
     function desenharMedidor(g) {
-      var h = g.h, w = g.full, x0 = w - 9, larg = 5, topo = 12, base = h - 30;
-      c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(x0, topo, larg, base - topo);
+      var dpr = global.devicePixelRatio || 1;
+      var h = g.h, w = g.full, larg = Math.round(5 * dpr), x0 = w - Math.round(7 * dpr), topo = 12, base = h - 30;
+      c.fillStyle = 'rgba(255,255,255,.025)'; c.fillRect(x0, topo, larg, base - topo);
       var alt = Math.max(0, Math.min(1, nivelSuave)) * (base - topo);
       if (alt > 0.5) {
         var gr = c.createLinearGradient(0, base, 0, topo);
         gr.addColorStop(0, '#33c463'); gr.addColorStop(.72, '#e6c53c'); gr.addColorStop(1, '#ff3d1f');
         c.fillStyle = gr; c.fillRect(x0, base - alt, larg, alt);
       }
-      var py = base - Math.max(0, Math.min(1, picoHold)) * (base - topo);
-      c.fillStyle = 'rgba(245,239,232,.9)'; c.fillRect(x0 - 1, py - 1, larg + 2, 2);
-      c.strokeStyle = 'rgba(150,124,104,.35)'; c.lineWidth = 1;
+      if (picoHold > 0.02) {
+        var py = base - Math.min(1, picoHold) * (base - topo);
+        c.fillStyle = 'rgba(245,239,232,.75)'; c.fillRect(x0 - 1, py - 1, larg + 2, 2);
+      }
+      c.strokeStyle = 'rgba(150,124,104,.22)'; c.lineWidth = 1;
       c.strokeRect(x0 + .5, topo + .5, larg - 1, base - topo - 1);
     }
 
     function desenhar() {
       var g = geom(), w = g.w, h = g.h, u = unidade();
       construirFundo();
-      c.clearRect(0, 0, w, h);
+      c.clearRect(0, 0, g.full, h);   // inclui a canaleta da direita
       c.drawImage(fundoCv, 0, 0);
       desenharEspectro(g);
       if (modoPlugin && curvaMedida && curvaMedida.length) {
@@ -505,15 +505,13 @@
         c.fillStyle = u.ativo ? 'rgba(255,122,26,.10)' : 'rgba(107,96,88,.08)';
         c.fill();
         desenharNos(g, u);
-        construirEscalas();
-        c.drawImage(escalaCv, 0, 0);
+        desenharEscalas(g);
         desenharMedidor(g);
         return;
       }
       desenharFaixasCurvas(g, u);
       desenharNos(g, u);
-      construirEscalas();
-      c.drawImage(escalaCv, 0, 0);
+      desenharEscalas(g);
       desenharMedidor(g);
     }
 
@@ -603,14 +601,14 @@
 
     Object.keys(knobs).forEach(function (campo) {
       var cvk = knobs[campo], arrastandoKnob = false, ultimoY = 0;
-      cvk.addEventListener('mousedown', function (ev) { arrastandoKnob = true; ultimoY = ev.clientY; ev.preventDefault(); });
+      cvk.addEventListener('mousedown', function (ev) { arrastandoKnob = true; mexendoKnob = true; ultimoY = ev.clientY; ev.preventDefault(); });
       window.addEventListener('mousemove', function (ev) {
         if (!arrastandoKnob) return;
         var d = (ultimoY - ev.clientY) / 3;
         ultimoY = ev.clientY;
         if (d) mexerKnob(campo, d);
       });
-      window.addEventListener('mouseup', function () { arrastandoKnob = false; });
+      window.addEventListener('mouseup', function () { arrastandoKnob = false; mexendoKnob = false; });
       cvk.addEventListener('wheel', function (ev) {
         mexerKnob(campo, ev.deltaY > 0 ? -1 : 1);
         ev.preventDefault();
@@ -866,6 +864,34 @@
       }).catch(function () {});
     }
 
+    var assinaturaEnviada = '', lacoSync = 0, mexendoKnob = false;
+
+    function assinaturaBandas(bs) {
+      return (bs || []).map(function (b) {
+        return [b.type, Math.round(b.freq), Math.round(b.gain * 100) / 100, Math.round(b.q * 100) / 100, b.enabled === false ? 0 : 1].join(':');
+      }).join('|');
+    }
+
+    /* O host pode trocar as bandas por fora (setBands do frame). De tempos em
+     * tempos a janela relê e adota o que veio, sem atropelar um arrasto. */
+    function vigiarBandas() {
+      if (!api || !api.getBands || lacoSync) return;
+      lacoSync = setInterval(function () {
+        if (arrastando >= 0 || mexendoKnob) return;
+        Promise.resolve(api.getBands()).then(function (r) {
+          if (!r || !r.bands) return;
+          var assin = assinaturaBandas(r.bands);
+          if (assin === assinaturaEnviada) return;
+          assinaturaEnviada = assin;
+          unidades = [{ nome: 'EQ', ativo: true, pontos: doContrato(r.bands) }];
+          aberta = 0;
+          if (selecionada >= unidades[0].pontos.length) selecionada = -1;
+          desenharAbas(); desenharFaixas(); desenhar(); atualizarPainel();
+          atualizarCurvaPlugin();
+        }).catch(function () {});
+      }, 500);
+    }
+
     function sincronizarPlugin() {
       if (!modoPlugin || !api.setBands) return;
       Promise.resolve(api.setBands({ bands: paraContrato(unidade().pontos) })).then(function (r) {
@@ -904,6 +930,7 @@
         atualizar(); atualizarCurvaPlugin();
       }).catch(function () { atualizarCurvaPlugin(); });
       if (api.onSpectrum) api.onSpectrum(function (bins) { binsEspectro = bins; ultimoBinsEm = Date.now(); iniciarAnim(); });
+      vigiarBandas();
       if (api.spectrumStart) { try { api.spectrumStart({ fps: 20 }); } catch (e) {} }
     } else {
       atualizar();
@@ -928,7 +955,7 @@
       },
       redesenhar: atualizar,
       selecionar: function (i) { selecionada = i; atualizarPainel(); desenhar(); },
-      destruir: function () { el.remove(); }
+      destruir: function () { if (lacoSync) { clearInterval(lacoSync); lacoSync = 0; } el.remove(); }
     };
   }
 
