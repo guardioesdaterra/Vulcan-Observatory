@@ -121,7 +121,9 @@
           pendentes[id] = { ok: ok, falha: falha };
           var msg = { nonce: sessao, id: id, op: op };
           for (var k in dados) if (Object.prototype.hasOwnProperty.call(dados, k)) msg[k] = dados[k];
-          iframe.contentWindow.postMessage(msg, host, transferir || []);
+          // destino '*' de propósito: o frame é de origem opaca ("null"), então um
+          // targetOrigin com o host seria descartado. Quem protege é o nonce.
+          iframe.contentWindow.postMessage(msg, '*', transferir || []);
           setTimeout(function () {
             if (pendentes[id]) { delete pendentes[id]; falha(falhar(op + ': tempo esgotado')); }
           }, limite || 60000);
