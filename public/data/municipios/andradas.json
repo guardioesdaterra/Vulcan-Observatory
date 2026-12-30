@@ -5,10 +5,10 @@
  "ibge": 3102605,
  "lat": -22.0711,
  "lon": -46.5703,
- "generated_at": "2026-12-30T18:03:09.435Z",
+ "generated_at": "2026-12-30T19:45:06.978Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "title": "Andradas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Andradas é um município brasileiro do estado de Minas Gerais, situado na microrregião de Poços de Caldas. Sua população recenseada em 2022 era de 40 553 habitantes. A área municipal é de 469,396 km² e a densidade demográfica, 86,39 habitantes por quilômetro quadrado. É a Capital Mineira do Vinho desde setembro de 2025.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "qid": "Q1754887",
    "url": "https://www.wikidata.org/wiki/Q1754887",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "Andradas - MG - panoramio.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0711,-46.5703"
   },
   "inat": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "place_id": 21674,
    "place": "Andradas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21674&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "name": "Câmara Municipal de Andradas",
    "site": "https://www.andradas.mg.leg.br/",
    "items": [
@@ -472,7 +472,7 @@
    "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
   },
   "culture": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "counts": {
     "agente_cultural": 6,
     "ponto_turistico": 2
@@ -580,7 +580,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -667,7 +667,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "links": [
     {
      "status": "official: editais PNAB Andradas, resultado preliminar",
@@ -701,10 +701,11 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/315087",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "História",
@@ -802,7 +803,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "population": {
     "value": 40553,
     "year": 2022
@@ -824,7 +825,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "Patrimônio histórico de Andradas",
@@ -844,7 +845,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "see": [
     {
      "name": "Parque Municipal Ricardo Sasseron",
@@ -974,7 +975,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "name": "Cachoeira da Aldeia",
@@ -1049,7 +1050,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "name": "Área de Lazer Delmiro Bassi",
@@ -1156,7 +1157,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "kind": "guia",
@@ -1199,7 +1200,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -1208,13 +1209,13 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
-     "title": "Projeto em vídeo para redes sociais destaca história e curiosidades sobre Andradas",
-     "url": "https://andradas.portaldacidade.com/noticias/cidade/projeto-em-video-para-redes-sociais-destaca-historia-e-curiosidades-sobre-andradas-3206",
-     "source": "Portal da Cidade - Andradas",
-     "date": "2026-12-29",
+     "title": "Andradas encerra 2026 com destaque no turismo regional e reconhecimento gastronômico",
+     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOOWlhRkFMcF9EYktFdnNwWUlMOFptQ3lqU3k3UEJ2NWpjc25aN0xOQ3JXcWg4T1l3anc5REhjU2UwS2RIcmZlWGwtV2J4SUpfaXV3TzFMRXlXZ3hlX2ZMNkN4YldEdlpBRG9SOXV3LTJWbUgzUnVWVzJuSW53RUY5RjJzQ0xLTFNSVUo3akJOLUZ2MXJWNGltX0Y2dEJ5WWNFZmlIcDBoMzNyOUhXV2ZDbnhIUmNrbFhnc2xWMnNfNkl3UjZFQWVHVU11eEFFMmZ5Z3RfWTdDX24xZw?oc=5",
+     "source": "Portal da Cidade - Andradas / MG",
+     "date": "2026-12-30",
      "collected": false
     },
     {
@@ -1344,6 +1345,13 @@
      "collected": false
     },
     {
+     "title": "Prefeiturade Andradas",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRjVtRmtuUEdMUjNhNGp3YXpOVHROQ1ZUWlhZMktIWGpzX0lmSnJ4YldTUnZyV2hTTWRISkd3aVdYUDlFa3dLMFdJWWhIdmEwWS0ySWlXeWVuZlhSbU9JcC1Ba2Z0R3puTWhPbGtnVTRhR3N1d2FicHVUWWZHNWJSUmNnQjhlQXZiTHVvNEd2c0lDaXg5VHJOb2U5QlBodGpTclQ1d2pNYVdFb1FFUlp4QVJGNA?oc=5",
+     "source": "Prefeitura de Andradas",
+     "date": "2026-12-22",
+     "collected": false
+    },
+    {
      "title": "Prefeitura de Andradas assina contrato com Santa Casa de Poços de Caldas para nova gestão do hospital",
      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcU1id1QtNkFMclVlRjhhbHdibFU4SkxyZHdGMjF3WkZZbXU3Z0c5eVNMTTlDVF9HWV9ScUdsWW5iNU8tTU9wUnhuVzBtcnkwb3dLUTYyTldMM21yRXdIZ0tFYkVOcWF1R3h4RnJSOXQ0cXZnLVFnem5SbU5oc01DZXRfQ21YREhrTmRLNWVqcG5mR1lLQ3I1ZnlnQzl3cXNNS0k3WDRQRmt5Q1dnejFsdHhEaWxic1BPU3F6WkFGZlZyRDlySml3a0llUV9QT0d2MmYtUWFGUE1hZw?oc=5",
      "source": "Prefeitura de Andradas",
@@ -1351,22 +1359,8 @@
      "collected": false
     },
     {
-     "title": "Andradas se destaca na Rota do Vulcão e oferece opção de aventura para as férias",
-     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQaEV1Q3E0cUlFRGk3V3B4TEk0a0tMMHFKb3Q0MTJEbk52bFozSFhUR1BYNlF0cmU2Q0FSNl9pTUUxR0Z2bmlDczJ6YWFzOGVRRmNsNVJFa1pUQ3plSDhCV0VpXzhzTGJ6RkVCdkk4YW5lbTgtajVWeTU1T1ozRWxNdXRUNVFlMjR0SHhGZmZxdHpoRUh1THdTTGlIb0c3cFF0WG9EcVJfczJIRUVtWldQRXNGMjBxS2xNdHRIMGVKZWhxclEtUlY4YzAwYUlyZjVNWE9TcEpR?oc=5",
-     "source": "Portal da Cidade - Andradas / MG",
-     "date": "2026-12-17",
-     "collected": false
-    },
-    {
      "title": "Prefeitura mobiliza equipes para recuperar áreas atingida...",
      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9uWEFOc005VjBuQ2VHMTBSRjN4dDlJMkFxelU0Q0VadXlLb0JsUkt1Uzc4UGNCeWJTdF9rRmJ4LXg0WHJCd3o0UmM5T0NSN3dUUWloZVpn?oc=5",
-     "source": "Prefeitura de Andradas",
-     "date": "2026-12-17",
-     "collected": false
-    },
-    {
-     "title": "Prefeiturade Andradas",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaThSZHE5SVplb2daTmJrVmV6SWJtbHRIZ3duaEVZVVo4NG9wUTFzOVVEYWRka2owZzZGV19iMlBLYmFiVngxVmdBZWUtSkpjM3FTWGI3aEpuTGxXTGdtalVjOGo5ZFhPNElpdkdVcW9sVkNCQUxUbVVMRGpGOXlFaXdPVHZJNUN2NHE4Wm5nVlNqMV9DSUhpa3pWeGpIM1cwUE9xVmFKdGM3eE42ZVJKMms5WQ?oc=5",
      "source": "Prefeitura de Andradas",
      "date": "2026-12-17",
      "collected": false
@@ -1489,6 +1483,13 @@
      "source": "PocosCom",
      "date": "2026-09-09",
      "collected": false
+    },
+    {
+     "title": "Prefeitura de Andradas assina contrato de concessão e dá início à transformação do saneamento no município",
+     "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOeXdDcmczU2tTdXllNndMd3BQWUZXV0hySmYxNlZWdjR3WXRiNGFrUno2Vl9iU19ycTNiQ1g2Ry1UTTFLdGFyNTZORWJYdkJSWVpyWjRlMWJwb2pBX0tUaXpJa2o2MmF1WUVFbXg3Qk5hbFlUS0ttb0pKNVhQTXNUNWZ5SFh1R1FOd3V2c0ZLN1JWdG8wR1k5aURJVjktdzVUdXJwekRwaXZtNUN0UTlITl9GckZFUTZmM2MxTWR3bVFFejFFWWsxRlh1QVlrS3NKQUtWakVDNnRaTWlmLXc2STBqZXYzaXdtSUwxMEN0OWFvQS00YWhtbzN5NTlXejdYcHlpdW0wMA?oc=5",
+     "source": "Prefeitura de Andradas",
+     "date": "2026-09-08",
+     "collected": false
     }
    ]
   }
@@ -1528,7 +1529,9 @@
   },
   {
    "id": "osm",
-   "ok": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",

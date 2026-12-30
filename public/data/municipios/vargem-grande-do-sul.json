@@ -5,10 +5,10 @@
  "ibge": 3556404,
  "lat": -21.8319,
  "lon": -46.8939,
- "generated_at": "2026-12-30T18:03:09.435Z",
+ "generated_at": "2026-12-30T19:45:06.978Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "title": "Vargem Grande do Sul",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Vargem Grande do Sul é um município brasileiro do Estado de São Paulo. Sua população estimada em 2024 pelo IBGE era de 41.226 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "qid": "Q767854",
    "url": "https://www.wikidata.org/wiki/Q767854",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "inat": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "place_id": 25381,
    "place": "Vargem Grande do Sul, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=25381&quality_grade=research",
@@ -180,7 +180,7 @@
    "stale": true
   },
   "culture": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -188,7 +188,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -268,7 +268,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -293,10 +293,11 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/297971",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "História",
@@ -384,7 +385,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "population": {
     "value": 40133,
     "year": 2022
@@ -406,12 +407,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "see": [
     {
      "name": "Barragem Eduíno Sbardellini",
@@ -450,14 +451,14 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [],
    "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "name": "Bosque Municipal",
@@ -574,7 +575,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "kind": "guia",
@@ -617,7 +618,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -626,7 +627,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "ITBI 1. Aquisição de Imóvel Urbano e Emissão de ITBI Documentos necessários • Requerimento de",
@@ -697,13 +698,6 @@
      "source": "G1",
      "date": "2026-11-30",
      "collected": false
-    },
-    {
-     "title": "A Prefeitura Municipal de Vargem Grande do Sul, por meio do Departamento de Cultura e Turismo, torna pública a Inscrição de P",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNV2NudnIxQWhOOTVpWnZLNWxEMlBVZ0hydFMxQzdKSGYtM09LMU9ZNk1ZNzcwY0NJNlpNZnBCdFFpVm80YVp2ZXVVWGZvTWhsTHpaQUVWS0F5MDZna0hoLURtMXNVdDhGS3RCQ3pYczJIWXZDb1VWM2QzczdVdWhqcUZmOEpnSHVEbWl0VzNVZERGTG1RU2hZYTl3?oc=5",
-     "source": "Prefeitura de Vargem Grande do Sul",
-     "date": "2026-04-15",
-     "collected": false
     }
    ]
   }
@@ -746,7 +740,9 @@
   },
   {
    "id": "osm",
-   "ok": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",

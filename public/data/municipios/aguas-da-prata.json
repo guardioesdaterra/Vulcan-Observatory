@@ -5,10 +5,10 @@
  "ibge": 3500402,
  "lat": -21.9319,
  "lon": -46.7178,
- "generated_at": "2026-12-30T18:03:09.435Z",
+ "generated_at": "2026-12-30T19:45:06.978Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "title": "Águas da Prata",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Águas da Prata é um município brasileiro do estado de São Paulo, localizado a 238 km da capital, na encosta do planalto do vulcão de Poços de Caldas. Suas atrações naturais atraem turistas de todo país. O município é formado pela sede e pelo distrito de São Roque da Fartura.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "qid": "Q1647805",
    "url": "https://www.wikidata.org/wiki/Q1647805",
    "population": {
@@ -38,8 +38,195 @@
    "ibge": "3500402",
    "license": "CC0"
   },
+  "photos": {
+   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "items": [
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda 12.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/ParqueestadualAguasdaPrataPessoabsurda_12.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda_12.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-08 16:03:16",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda 11.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/ParqueestadualAguasdaPrataPessoabsurda_11.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda_11.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-05-27 16:16:36",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataAndrea 5.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/ParqueestadualAguasdaPrataAndrea_5.jpg/960px-ParqueestadualAguasdaPrataAndrea_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataAndrea_5.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-05-27 16:15:32",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataAndrea 3.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/ParqueestadualAguasdaPrataAndrea_3.jpg/960px-ParqueestadualAguasdaPrataAndrea_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataAndrea_3.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-05-27 16:16:17",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda2345.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/ParqueestadualAguasdaPrataPessoabsurda2345.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda2345.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda2345.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-14 15:41:51",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda005.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/ParqueestadualAguasdaPrataPessoabsurda005.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda005.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:05",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda006.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/ParqueestadualAguasdaPrataPessoabsurda006.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda006.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:22",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda010.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/ParqueestadualAguasdaPrataPessoabsurda010.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda010.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:55",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda009.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ParqueestadualAguasdaPrataPessoabsurda009.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda009.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:44:31",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda011.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ParqueestadualAguasdaPrataPessoabsurda011.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda011.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:45:14",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda012.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/ParqueestadualAguasdaPrataPessoabsurda012.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda012.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:45:36",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda013.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/ParqueestadualAguasdaPrataPessoabsurda013.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda013.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:46:04",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda014.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/ParqueestadualAguasdaPrataPessoabsurda014.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda014.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:46:25",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda016.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/ParqueestadualAguasdaPrataPessoabsurda016.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda016.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:49:17",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda017.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/ParqueestadualAguasdaPrataPessoabsurda017.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda017.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:55:54",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda018.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ParqueestadualAguasdaPrataPessoabsurda018.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda018.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:56:27",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda019.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/ParqueestadualAguasdaPrataPessoabsurda019.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda019.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:56:35",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    },
+    {
+     "title": "ParqueestadualAguasdaPrataPessoabsurda020.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/ParqueestadualAguasdaPrataPessoabsurda020.jpg/960px-ParqueestadualAguasdaPrataPessoabsurda020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:ParqueestadualAguasdaPrataPessoabsurda020.jpg",
+     "author": "Pessoabsurda",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "date": "2021-06-15 15:57:04",
+     "description": "Parque Estadual Águas da Prata de nível Estadual, localizado (a) em Águas da Prata (SP)"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9319,-46.7178"
+  },
   "inat": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "place_id": 24751,
    "place": "Águas da Prata, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research",
@@ -171,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "name": "Câmara Municipal de Águas da Prata",
    "site": "https://www.cmaguasdaprata.sp.gov.br/",
    "items": [
@@ -210,7 +397,7 @@
    "what": "notícias do site da Câmara (leitura da página inicial, data lida na própria notícia)"
   },
   "culture": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "counts": {
     "espaco_cultural": 3,
     "ponto_turistico": 4,
@@ -368,7 +555,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -455,7 +642,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "links": [
     {
      "status": "press: edital cultural PNAB, R$ 45,7 mil (confirm the city is Águas da Prata SP)",
@@ -474,7 +661,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "areas": [
     {
      "name": "Reserva Estadual de Águas da Prata",
@@ -540,7 +727,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "Estância hidromineral",
@@ -654,7 +841,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "population": {
     "value": 7369,
     "year": 2022
@@ -676,7 +863,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "A cidade: história e estância hidromineral",
@@ -703,7 +890,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "spots": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "name": "Cristo Redentor (Complexo do Cristo)",
@@ -877,7 +1064,7 @@
    "note": "Situação dos pontos turísticos segundo a Prefeitura e fontes citadas. Cada item mostra fonte e data. Ideias de uso aparecem separadas e marcadas como sugestões."
   },
   "geopark": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "intro_pt": "O artigo situa o fim do Vale do Quartel um pouco a nordeste de Águas da Prata.",
    "intro_en": "The paper places the end of the Vale do Quartel a little north-east of Águas da Prata.",
    "facts": [
@@ -909,7 +1096,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "see": [
     {
      "name": "Cristo Redentor de Águas da Prata",
@@ -1088,7 +1275,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "name": "Cachoeira Cascatinha",
@@ -1193,7 +1380,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "name": "Área de São francisco",
@@ -1370,7 +1557,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "kind": "guia",
@@ -1413,7 +1600,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "name": "PARQUE ESTADUAL ÁGUAS DA PRATA",
@@ -1431,7 +1618,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "Prefeitura Municipal de Águas da Prata",
@@ -1587,8 +1774,7 @@
   },
   {
    "id": "photos",
-   "ok": true,
-   "skipped": true
+   "ok": true
   },
   {
    "id": "inat",

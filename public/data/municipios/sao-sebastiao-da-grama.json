@@ -5,10 +5,10 @@
  "ibge": 3550803,
  "lat": -21.7108,
  "lon": -46.8208,
- "generated_at": "2026-12-30T18:03:09.435Z",
+ "generated_at": "2026-12-30T19:45:06.978Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "title": "São Sebastião da Grama",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "São Sebastião da Grama é um município brasileiro do estado de São Paulo. Sua população estimada em 2026 era de 10.484 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "qid": "Q1648307",
    "url": "https://www.wikidata.org/wiki/Q1648307",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "ISS006-E-38286 - View of Brazil.jpg",
@@ -56,7 +56,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7108,-46.8208"
   },
   "inat": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "place_id": 25316,
    "place": "São Sebastião da Grama, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=25316&quality_grade=research",
@@ -188,7 +188,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "name": "Câmara Municipal de São Sebastião da Grama",
    "site": "https://www.camarassgrama.sp.gov.br/",
    "items": [],
@@ -196,7 +196,7 @@
    "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
   },
   "culture": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "counts": {
     "agente_cultural": 1
    },
@@ -219,7 +219,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -292,7 +292,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -312,10 +312,11 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298006",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
+   "stale": true
   },
   "wikisections": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "História",
@@ -351,7 +352,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "population": {
     "value": 10441,
     "year": 2022
@@ -373,12 +374,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "see": [
     {
      "name": "Museu Prefeito Araken Cruz",
@@ -403,7 +404,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "name": "Cachoeira do Fartura",
@@ -421,7 +422,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "name": "Centro Cultural",
@@ -468,7 +469,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
   },
   "visit": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "kind": "guia",
@@ -511,7 +512,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -520,7 +521,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-30T19:45:06.978Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para São Sebastião da Grama (SP): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
@@ -616,7 +617,9 @@
   },
   {
    "id": "osm",
-   "ok": true
+   "ok": false,
+   "error": "overpass: unavailable (skipped after earlier failure in this run)",
+   "kept_previous": true
   },
   {
    "id": "wikisections",
