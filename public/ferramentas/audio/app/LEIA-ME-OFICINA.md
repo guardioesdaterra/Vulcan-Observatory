@@ -69,3 +69,19 @@ Lado a lado: DJ na metade direita · Telas… (DJ / Editor na tela N) · Tela ch
 para abrir o DJ ou o editor na tela escolhida com `left/top/width/height`; sem permissão ou sem a
 API, abre nesta tela e o usuário arrasta. O contrato do deck não muda entre janelas: IndexedDB
 `dj-vulcao-deck` + BroadcastChannel na mesma origem.
+
+## 7. EQ paramétrico (30/12, fim da tarde)
+
+O "EQ 3 bandas" virou EQ paramétrico de verdade, com a curva como superfície de controle:
+
+- **clique** na área da curva acrescenta um ponto (peaking) naquele Hz e dB — até 8 faixas;
+- **arrastar** move o ponto (Hz e dB) e a curva é recalculada a cada movimento;
+- **roda do mouse** sobre um ponto muda a largura (Q, de 0,3 a 12);
+- **duplo clique** remove o ponto (as três faixas base ficam sempre);
+- cada faixa desenha a própria linha fina; a soma aparece na curva laranja cheia;
+- as três faixas base continuam nos sliders: graves 140 Hz (lowshelf), médios 1 kHz (peaking),
+  agudos 8 kHz (highshelf).
+
+Com os pontos livres dá para estourar 0 dBFS, então a saída ganhou uma rede de segurança: se o
+pico passar de 0 dBFS o arquivo inteiro é baixado até caber, e o painel diz "cortado X dB para não
+estourar". Isso não é normalização para alvo — essa continua sendo a opção "Normalizar para alvo".

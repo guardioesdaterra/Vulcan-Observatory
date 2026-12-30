@@ -22,7 +22,7 @@
 
   function telaAtual() {
     return {
-      rotulo: 'esta tela',
+      rotulo: 'nesta tela',
       left: 0, top: 0,
       width: (window.screen && screen.availWidth) || 1280,
       height: (window.screen && screen.availHeight) || 800,
@@ -38,7 +38,7 @@
     return window.getScreenDetails().then(function (d) {
       var lista = (d.screens || []).map(function (s, i) {
         return {
-          rotulo: 'tela ' + (i + 1) + (s.isPrimary ? ' (principal)' : ''),
+          rotulo: 'na tela ' + (i + 1) + (s.isPrimary ? ' (principal)' : ''),
           left: s.availLeft, top: s.availTop,
           width: s.availWidth, height: s.availHeight,
           principal: !!s.isPrimary,
@@ -154,8 +154,8 @@
       if (!alvo) return;
       var frag = document.createDocumentFragment();
       lista.forEach(function (t, i) {
-        frag.appendChild(item('DJ na ' + t.rotulo, function () { abrirJanela(DJ_URL, 'vulcao-dj', t, false); }));
-        frag.appendChild(item('Editor na ' + t.rotulo, function () { abrirJanela(editorUrl(), 'vulcao-editor-' + i, t, false); }));
+        frag.appendChild(item('DJ ' + t.rotulo, function () { abrirJanela(DJ_URL, 'vulcao-dj', t, false); }));
+        frag.appendChild(item('Editor ' + t.rotulo, function () { abrirJanela(editorUrl(), 'vulcao-editor-' + i, t, false); }));
       });
       if (lista.length === 1) {
         var nota = document.createElement('div');
