@@ -1,0 +1,50 @@
+<template>
+  <main class="subtitle-page">
+    <SubtitleEditor :locale="locale" :transcribe="transcribe" :embedded="embedded" :initial="initial" :apply="apply" />
+    <nav v-if="!embedded" class="subtitle-return" :aria-label="l('Outras ferramentas','Other tools')"><NuxtLink to="/ferramentas/reels/">{{ l('Abrir Corta! para criar reels','Open Corta! to create reels') }} ↗</NuxtLink></nav>
+  </main>
+</template>
+<script setup lang="ts">
+import SubtitleEditor from '../../components/corta/SubtitleEditor.vue'
+import { loadCortaAssets } from '../../utils/corta/load-corta'
+import type { Cue, TranscribeFile } from '../../utils/corta/subtitle-types'
+definePageMeta({ dedicatedContribution: true })
+const route = useRoute()
+const { locale } = useLocale()
+const l = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
+const base = useRuntimeConfig().app.baseURL.replace(/\/?$/, '/') + 'ferramentas/reels/'
+// Modo embutido: aberto pelo Corta numa moldura, com as falas do reel e o botão
+// "Aplicar aos reels" devolvendo o resultado por postMessage para o app do Corta.
+const embedded = computed(() => route.query.embed === '1')
+const initial = ref<Omit<Cue, 'id'>[]>([])
+const apply = (cues: Cue[]) => {
+  window.parent?.postMessage({ tipo: 'vo-legendas', cues: cues.map(({ id, ...c }) => c) }, location.origin)
+  return true
+}
+let onMessage: ((event: MessageEvent) => void) | null = null
+onMounted(() => {
+  if (!embedded.value) return
+  onMessage = (event: MessageEvent) => {
+    if (event.origin !== location.origin) return
+    const data = event.data || {}
+    if (data.tipo === 'vo-legendas-iniciais' && Array.isArray(data.cues)) initial.value = data.cues
+  }
+  window.addEventListener('message', onMessage)
+})
+onBeforeUnmount(() => { if (onMessage) window.removeEventListener('message', onMessage) })
+// A transcrição vem do app do Corta (mesmo Whisper). Se o build do Corta ainda não
+// publicar studio-entry.json, a página continua funcionando sem transcrever.
+const transcribe: TranscribeFile = async (file, opts) => {
+  try {
+    const assets = await loadCortaAssets(base)
+    return await assets.transcribeFile(file, opts)
+  } catch (error) {
+    console.warn('Transcrição indisponível:', error)
+    throw Error('A transcrição automática não está disponível nesta versão. Abra um SRT/VTT ou escreva as falas.')
+  }
+}
+useHead(() => ({ title: l('Estúdio de legendas | Observatório do Vulcão', 'Subtitle studio | Volcano Observatory'), meta: [{ name: 'description', content: l('Edite e sincronize legendas com vídeo e onda de áudio, sem enviar arquivos.', 'Edit and sync subtitles with video and an audio waveform without uploading files.') }], link: [{ rel: 'canonical', href: 'https://vulcao.org/ferramentas/legendas/' }] }))
+</script>
+<style scoped>
+.subtitle-page{max-width:none;min-height:calc(100dvh - 40px);padding:82px clamp(8px,2.5vw,38px) 14px;background:#000}.subtitle-page:has(.sub-embedded){padding:0;min-height:100dvh}.subtitle-return{max-width:1680px;margin:9px auto 0;text-align:right;font-size:12px}.subtitle-return a{color:#ecac82}@media(max-width:700px){.subtitle-page{padding-top:69px}}
+</style>
