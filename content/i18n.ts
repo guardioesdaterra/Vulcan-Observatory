@@ -1340,4 +1340,13 @@ export const EN: Record<string, string> = {
  "REDE": "NETWORK",
  "NAVEGAR": "BROWSE",
  "Rede": "Network",
+  "Escolas": "Schools",
+  "As escolas da educação básica na cidade": "The basic-education schools in the city",
+  "Quem atende, em que rede e com quantos alunos. Cada escola vem do Censo Escolar, com o código oficial do INEP para conferência.": "Who runs them, in which network, with how many students. Every school comes from the School Census, with the official INEP code for checking.",
+  "escolas em atividade": "schools in activity",
+  "matrículas na educação básica": "basic-education enrolments",
+  "matrículas": "enrolments",
+  "código INEP": "INEP code",
+  "só escolas em atividade": "only schools in activity",
+  "Sem dados de escolas para esta cidade.": "No school data for this city.",
 }
