@@ -56,5 +56,20 @@ const transcribe: TranscribeFile = async (file, opts) => {
 useHead(() => ({ title: l('Estúdio de legendas | Observatório do Vulcão', 'Subtitle studio | Volcano Observatory'), meta: [{ name: 'description', content: l('Edite e sincronize legendas com vídeo e onda de áudio, sem enviar arquivos.', 'Edit and sync subtitles with video and an audio waveform without uploading files.') }], link: [{ rel: 'canonical', href: 'https://vulcao.org/ferramentas/legendas/' }] }))
 </script>
 <style scoped>
-.subtitle-page{max-width:none;min-height:calc(100dvh - 40px);padding:82px clamp(8px,2.5vw,38px) 14px;background:#000}.subtitle-page:has(.sub-embedded){padding:0;min-height:100dvh}.subtitle-return{max-width:1680px;margin:9px auto 0;text-align:right;font-size:12px}.subtitle-return a{color:#ecac82}@media(max-width:700px){.subtitle-page{padding-top:69px}}
+/* `main:not(.home):not(.mapa)` do site (assets/css/main.css) tem a mesma
+   especificidade de `.subtitle-page[data-v]` e zerava o padding: o cabeçalho do
+   Estúdio ficava atrás do header fixo do site. `body main.subtitle-page` ganha. */
+body main.subtitle-page{max-width:none;min-height:calc(100dvh - 40px);padding:82px clamp(8px,2.5vw,38px) 14px;background:#000}
+body main.subtitle-page:has(.sub-embedded){padding:0;min-height:100dvh}
+.subtitle-return{max-width:1680px;margin:9px auto 0;text-align:right;font-size:12px}.subtitle-return a{color:#ecac82}
+@media(max-width:700px){body main.subtitle-page{padding-top:69px}}
+</style>
+<style>
+/* O dock flutuante do site (nav.vdock + canvas + dica) fica por cima do editor
+   em tela cheia e cobre conteúdo, principalmente no celular. A navegação continua
+   no cabeçalho do site. */
+body:has(main.subtitle-page) .vdock,
+body:has(main.subtitle-page) .vdock-cv,
+body:has(main.subtitle-page) .vdock-tip,
+body:has(main.subtitle-page) .vdock-veil { display: none !important }
 </style>

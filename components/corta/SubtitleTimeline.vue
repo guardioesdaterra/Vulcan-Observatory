@@ -65,7 +65,7 @@ function draw(){
   }
 }
 function cancelWorker(){ticket++;worker?.terminate();worker=undefined}
-watch(()=>[props.file,props.fileDuration,props.mutedWave] as const,([file,len,hidden],[oldFile,oldLen]=[null,0])=>{
+watch(()=>[props.file,props.fileDuration,props.mutedWave] as const,([file,len,hidden]:readonly [File|null,number,boolean],[oldFile,oldLen]:readonly unknown[]=[])=>{
   cancelWorker();if(file!==oldFile||len!==oldLen){peaks=undefined;viewport.value=0}progress.value=0
   if(hidden||!file||!(len>0)){state.value=hidden?'disabled':'idle';draw();return}
   if(peaks){state.value='ready';draw();return}
