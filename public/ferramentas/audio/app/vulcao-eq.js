@@ -215,10 +215,15 @@
     }
 
     function geom() {
-      var w = cv.width, h = cv.height;
+      var full = cv.width, h = cv.height;
+      /* Canaleta à direita para a escala de dB e o medidor: sem ela, num
+       * aparelho de 390 px o ponto de 10 kHz encosta na escala. */
+      var dpr = global.devicePixelRatio || 1;
+      var guto = Math.round(Math.max(18, Math.min(34, (full / dpr) * 0.06)) * dpr);   // 6% da largura em px de CSS, 18 a 34
+      var w = full - guto;
       var my = Math.max(22, Math.min(58, h * 0.095));   // folga para o anel do nó não cortar
       return {
-        w: w, h: h,
+        w: w, h: h, full: full, guto: guto,
         x: function (f) { return (Math.log(f / MIN) / Math.log(MAX / MIN)) * w; },
         f: function (x) { return MIN * Math.pow(MAX / MIN, Math.max(0, Math.min(1, x / w))); },
         y: function (db) { return h / 2 - (db / DB) * (h / 2 - my); },
@@ -258,7 +263,7 @@
       f.clearRect(0, 0, w, h);
       var fundo = f.createLinearGradient(0, 0, 0, h);
       fundo.addColorStop(0, '#151110'); fundo.addColorStop(.45, '#0e0b0a'); fundo.addColorStop(1, '#070606');
-      f.fillStyle = fundo; f.fillRect(0, 0, w, h);
+      f.fillStyle = fundo; f.fillRect(0, 0, g.full, h);
       [-18, -12, -6, 0, 6, 12, 18].forEach(function (db) {
         var y = Math.round(g.y(db)) + .5;
         f.strokeStyle = db === 0 ? 'rgba(232,220,206,.30)'
@@ -277,9 +282,9 @@
      * curvas passam por baixo delas, nunca por cima. */
     function construirEscalas() {
       var g = geom(), w = g.w, h = g.h;
-      if (escalaCv.width !== w || escalaCv.height !== h) { escalaCv.width = w; escalaCv.height = h; }
+      if (escalaCv.width !== g.full || escalaCv.height !== h) { escalaCv.width = g.full; escalaCv.height = h; }
       var f = escalaCv.getContext('2d');
-      f.clearRect(0, 0, w, h);
+      f.clearRect(0, 0, g.full, h);
       var fs = Math.round(Math.max(10, Math.min(15, h / 40)));
       f.font = fs + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
       f.textBaseline = 'middle';
@@ -288,7 +293,7 @@
         var t = (db > 0 ? '+' : '') + db;
         f.fillStyle = db === 0 ? 'rgba(232,220,206,.8)' : 'rgba(158,138,122,.75)';
         f.textAlign = 'left'; f.fillText(t, 7, y);
-        f.textAlign = 'right'; f.fillText(t, w - 27, y);
+        f.textAlign = 'right'; f.fillText(t, g.full - 13, y);
       });
       f.textAlign = 'left'; f.textBaseline = 'alphabetic';
       f.font = Math.round(fs * 1.05) + 'px ui-monospace, SFMono-Regular, Menlo, monospace';
@@ -296,7 +301,7 @@
       [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].forEach(function (fr) {
         var t = fr >= 1000 ? (fr / 1000) + 'k' : String(fr);
         var larg = f.measureText(t).width;
-        var lx = Math.min(Math.max(g.x(fr) - larg / 2, 4), w - larg - 32);
+        var lx = Math.min(Math.max(g.x(fr) - larg / 2, 4), w - larg - 2);
         if (lx - ultimo < larg + 12) return;
         ultimo = lx;
         f.fillStyle = 'rgba(158,138,122,.72)';
@@ -464,7 +469,7 @@
     }
 
     function desenharMedidor(g) {
-      var h = g.h, w = g.w, x0 = w - 12, larg = 6, topo = 12, base = h - 30;
+      var h = g.h, w = g.full, x0 = w - 9, larg = 5, topo = 12, base = h - 30;
       c.fillStyle = 'rgba(255,255,255,.05)'; c.fillRect(x0, topo, larg, base - topo);
       var alt = Math.max(0, Math.min(1, nivelSuave)) * (base - topo);
       if (alt > 0.5) {
