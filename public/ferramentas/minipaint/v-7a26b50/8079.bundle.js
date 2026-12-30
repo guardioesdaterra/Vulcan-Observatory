@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(self.webpackChunkminiPaint)?self.webpackChunkminiPaint:self.webpackChunkminiPaint=[]).push([[8079],{28079(e,i,a){a.d(i,{createTreemapServices:()=>n.d});var n=a(80016);a(80369)}}]);
