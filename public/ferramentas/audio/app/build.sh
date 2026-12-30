@@ -24,7 +24,7 @@ cp site/index.html dist/
 cp site/css/wavacity_0.9.6.css dist/css/
 cp site/images/*.jpg site/images/*.png dist/images/ 2>/dev/null || cp site/images/loading-screenshot.jpg dist/images/
 cp site/favicon.ico dist/ 2>/dev/null || true
-for f in dj-handoff.js coi-serviceworker.js vulcao-chrome.js; do [ -f "site/$f" ] && cp "site/$f" dist/; done
+for f in dj-handoff.js coi-serviceworker.js vulcao-chrome.js vulcao-meter.js; do [ -f "site/$f" ] && cp "site/$f" dist/; done
 cp "upstream/wavacity_${V}_wasm32.js" "upstream/wavacity_${V}.data" "upstream/audioprocessor_${V}.js" dist/
 cp "site/$WASM" dist/
 cp _headers LICENSE.txt NOTICE.md dist/ 2>/dev/null || true
