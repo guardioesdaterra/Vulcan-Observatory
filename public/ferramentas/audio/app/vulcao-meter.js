@@ -165,24 +165,49 @@
   }
 
 
-  // quando o usuário abre um arquivo, mede e mostra o cartão
-  if (typeof document !== 'undefined') document.addEventListener('change', function (ev) {
-    var t = ev.target;
-    if (!t || t.tagName !== 'INPUT' || String(t.type).toLowerCase() !== 'file') return;
-    var f = t.files && t.files[0];
-    if (!f) return;
+  /* Quando um arquivo é aberto, mede e mostra o cartão, e entrega o áudio para
+   * a Oficina.
+   *
+   * O gancho NÃO é no evento "change" do <input type="file">: o Wavacity cria o
+   * input fora do DOM (nunca é anexado à página), então o evento não chega ao
+   * document e a Oficina ficava sem áudio. Todo áudio que o app abre — botão
+   * "Abrir arquivo", Ctrl+O, arrastar e o handoff do DJ — passa por
+   * file.arrayBuffer(); é aí que a gente pega.
+   */
+  var ultimoArquivo = { chave: '', t: 0 };
+
+  function capturarArquivo(blob, bytes) {
+    if (!blob || !bytes) return;
+    var nome = String(blob.name || 'audio');
+    var tipo = String(blob.type || '');
+    if (!/^audio\//i.test(tipo) &&
+        !/\.(wav|mp3|ogg|oga|flac|m4a|aac|aif|aiff|opus|webm|mp4|wma)$/i.test(nome)) return;
+    var chave = nome + '|' + bytes.byteLength;
+    var agora = Date.now();
+    if (chave === ultimoArquivo.chave && agora - ultimoArquivo.t < 5000) return;
+    ultimoArquivo = { chave: chave, t: agora };
     var AC2 = window.AudioContext || window.webkitAudioContext;
     if (!AC2) return;
-    f.arrayBuffer().then(function (b) {
-      var off = new OfflineAudioContext(1, 1, 44100);
-      return off.decodeAudioData(b);
-    }).then(function (ab) {
+    var copia = bytes.slice(0);                       // decodeAudioData consome o buffer
+    var off = new OfflineAudioContext(1, 1, 44100);
+    off.decodeAudioData(copia).then(function (ab) {
       var canais = [];
       for (var c = 0; c < ab.numberOfChannels; c++) canais.push(ab.getChannelData(c));
       cartao(analisarCanais(canais, ab.sampleRate));
-      if (window.VULCAO_OFICINA) window.VULCAO_OFICINA.definirBuffer(ab, f.name);
+      if (window.VULCAO_OFICINA) window.VULCAO_OFICINA.definirBuffer(ab, nome);
     }).catch(function () {});
-  }, true);
+  }
+
+  if (typeof Blob !== 'undefined' && Blob.prototype.arrayBuffer) {
+    var arrayBufferOriginal = Blob.prototype.arrayBuffer;
+    Blob.prototype.arrayBuffer = function () {
+      var alvo = this;
+      return arrayBufferOriginal.apply(this, arguments).then(function (buf) {
+        try { capturarArquivo(alvo, buf); } catch (e) {}
+        return buf;
+      });
+    };
+  }
 
   DSP.analisar = analisarCanais;
   if (typeof module !== 'undefined' && module.exports) { module.exports = DSP; return; }
