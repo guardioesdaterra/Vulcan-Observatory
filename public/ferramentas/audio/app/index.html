@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="favicon.ico">
   <script src="coi-serviceworker.js"></script>
+  <script src="vulcao-chrome.js"></script>
   <script src="dj-handoff.js"></script>
   <link rel="stylesheet" type="text/css" href="css/wavacity_0.9.6.css">
 </head>
@@ -29,6 +30,17 @@
       Grava, corta, limpa ruído e exporta em WAV, MP3, OGG e FLAC. O arquivo não sai do seu aparelho.<br>
       Código aberto sob GPL, a partir do <a href="https://wavacity.com/" target="_blank" rel="noopener">Wavacity</a>
       e do Audacity · <a href="https://vulcao.org/ferramentas/">vulcao.org</a>
+    </div>
+  </div>
+  <div id="app-bar">
+    <a class="brand" href="https://vulcao.org/ferramentas/" title="Ferramentas do Vulcão">
+      <span class="mark">VULCÃO</span><span class="mark-2">ÁUDIO</span>
+    </a>
+    <div class="bar-actions">
+      <button id="btn-open" type="button" title="Abrir um arquivo de áudio (Ctrl+O)">Abrir arquivo</button>
+      <a id="btn-dj" href="https://vulcao.org/dj/convidado" target="_blank" rel="noopener" title="Abrir o DJ-VULCÃO">DJ</a>
+      <a id="btn-site" href="https://vulcao.org/ferramentas/" target="_blank" rel="noopener" title="Ferramentas do Vulcão">Ferramentas</a>
+      <button id="btn-full" type="button" title="Tela cheia">⛶</button>
     </div>
   </div>
   <div id="main-window"></div>
@@ -128,8 +140,8 @@
       var canvas = document.createElement('canvas');
       canvas.id = 'canvas';
       canvas.style.display = 'none';
-      canvas.style.width = window.innerWidth + 'px';
-      canvas.style.height = window.innerHeight + 'px';
+      canvas.style.width = mainWindow.clientWidth + 'px';
+      canvas.style.height = mainWindow.clientHeight + 'px';
       canvas.oncontextmenu = function (event) { event.preventDefault(); };
       mainWindow.appendChild(canvas);
       Module.canvas = canvas;
@@ -137,6 +149,13 @@
     var onPreRun = function () { setModuleArgs(); createCanvas(); };
     var onRuntimeInitialized = function () {
       showSplash(false);
+      ligarBarra();
+      window.addEventListener('resize', function () {
+        var c = document.getElementById('canvas');
+        if (!c) return;
+        c.style.width = mainWindow.clientWidth + 'px';
+        c.style.height = mainWindow.clientHeight + 'px';
+      });
       var canvas = Module.canvas;
       canvas.style.display = 'block';
       if (typeof ResizeObserver === 'function') {
@@ -160,6 +179,24 @@
       onAbort: showLoadError,
       onRuntimeInitialized: onRuntimeInitialized
     };
+    function ligarBarra() {
+      var abrir = document.getElementById('btn-open');
+      if (abrir) abrir.addEventListener('click', function () {
+        var canvas = document.getElementById('canvas');
+        if (!canvas) return;
+        ['keydown', 'keypress', 'keyup'].forEach(function (t) {
+          canvas.dispatchEvent(new KeyboardEvent(t, {
+            key: 'o', code: 'KeyO', keyCode: 79, which: 79,
+            ctrlKey: true, bubbles: true, cancelable: true
+          }));
+        });
+      });
+      var full = document.getElementById('btn-full');
+      if (full) full.addEventListener('click', function () {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      });
+    }
     function startEditor() {
       const script = document.createElement('script');
       script.src = 'wavacity_0.9.6_wasm32.js';

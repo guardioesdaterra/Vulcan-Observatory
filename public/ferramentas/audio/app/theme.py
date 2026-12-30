@@ -68,8 +68,8 @@ MAP = {
     "8c3cbe": "#ff7a00", # HzPlot
     "c83296": "#ff9a40", # WavelengthPlot
     "303030": BG,        # EnvelopeBackground
-    "a0aad2": "#d8c7b8", # MuteButtonActive
-    "b4b4b9": "#8a857f", # MuteButtonVetoed
+    "a0aad2": "#2a1f18", # MuteButtonActive
+    "b4b4b9": "#241a12", # MuteButtonVetoed
     "14151a": ORANGE,    # CursorPen / PlaybackPen
     "f7b6b6": "#ff8a8a", # RecordingPen
     "f8f8f9": "#ffd9b3", # PlaybackBrush
@@ -119,6 +119,9 @@ MAP = {
     "3c445a": "#241206", # BeatFillStrongSelBrush
     "40485d": "#1a0f08", # BeatFillWeakSelBrush
     "4a4d59": "#3a2410", # LoopEnabled
+    "a0a0a0": "#2a1f18", # botões/realces de sistema
+    "d6d6d6": "#17100d",
+    "969696": "#3f3029",
 }
 def _rgb(v):
     return tuple(int(v.lstrip('#')[i:i + 2], 16) for i in (0, 2, 4))
