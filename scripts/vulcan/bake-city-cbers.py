@@ -25,13 +25,13 @@ RADIUS_KM = 2.0
 # conjunto que so tem z14+ nao desenha nada se a camera parar abaixo disso.
 MINZ, MAXZ = 12, 16
 CITIES = {
-    'pocos-de-caldas': (-21.7878, -46.5619), 'aguas-da-prata': (-21.9319, -46.7178),
-    'caldas': (-21.9167, -46.3833), 'andradas': (-22.0711, -46.5703),
-    'ibitiura-de-minas': (-22.0514, -46.4586), 'santa-rita-de-caldas': (-22.0289, -46.3311),
-    'sao-joao-da-boa-vista': (-21.9697, -46.7939), 'bandeira-do-sul': (-21.7278, -46.3858),
-    'divinolandia': (-21.6614, -46.7392), 'santo-antonio-do-jardim': (-22.1158, -46.68),
-    'botelhos': (-21.6424, -46.3937), 'sao-sebastiao-da-grama': (-21.7108, -46.8208),
-    'vargem-grande-do-sul': (-21.8319, -46.8939),
+    'pocos-de-caldas': (-21.790032, -46.564793), 'aguas-da-prata': (-21.946428, -46.719212),
+    'caldas': (-21.923611, -46.386111), 'andradas': (-22.069341, -46.570758),
+    'ibitiura-de-minas': (-22.060833, -46.439722), 'santa-rita-de-caldas': (-22.028889, -46.336944),
+    'sao-joao-da-boa-vista': (-21.969399, -46.799116), 'bandeira-do-sul': (-21.728056, -46.385555),
+    'divinolandia': (-21.660458, -46.737115), 'santo-antonio-do-jardim': (-22.115854, -46.683954),
+    'botelhos': (-21.649413, -46.395509), 'sao-sebastiao-da-grama': (-21.711885, -46.828416),
+    'vargem-grande-do-sul': (-21.831064, -46.893303),
 }
 
 
