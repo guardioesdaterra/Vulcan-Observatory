@@ -12,8 +12,8 @@
  "minzoom": 12,
  "maxzoom": 16,
  "ext": "webp",
- "tone_gain": 0.7,
- "tone_residue": -2.12,
+ "tone_gain": 0.79,
+ "tone_residue": 0.0,
  "bbox": [
   -46.46224844645353,
   -21.9903485179381,
