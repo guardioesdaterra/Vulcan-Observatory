@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-29",
+ "generated_at": "2026-12-30",
  "sources": {
   "anm": {
    "file": "public/data/eg-claims.geojson",
    "processes": 2047,
    "info": {
-    "fetched_at": "2026-12-29T15:18:37.282Z",
+    "fetched_at": "2026-12-30T14:37:18.626Z",
     "source_url": "https://geo.anm.gov.br/arcgis/rest/services/SIGMINE/dados_anm/MapServer/0",
     "official": {
      "checked": true,
@@ -21,7 +21,7 @@
    "name": "IBGE, Malhas territoriais, API de malhas v3 (municipios)",
    "url_template": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/<codigo_ibge>?formato=application/vnd.geo+json&qualidade=maxima",
    "docs": "https://servicodados.ibge.gov.br/api/docs/malhas?versao=3",
-   "retrieved": "2026-12-29",
+   "retrieved": "2026-12-30",
    "quality": "maxima (API)"
   }
  },
@@ -231,19 +231,17 @@
      "DISPONIBILIDADE": 12,
      "REQUERIMENTO DE LAVRA": 38,
      "DIREITO DE REQUERER A LAVRA": 5,
-     "AUTORIZAÇÃO DE PESQUISA": 61,
+     "AUTORIZAÇÃO DE PESQUISA": 62,
      "LICENCIAMENTO": 5,
      "REQUERIMENTO DE PESQUISA": 9,
      "APTO PARA DISPONIBILIDADE": 2,
      "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 1,
-     "AUTORIZA��ÃO DE PESQUISA": 1,
      "REGISTRO DE EXTRAÇÃO": 1
     },
     "ree_by_phase": {
      "CONCESSÃO DE LAVRA": 2,
      "REQUERIMENTO DE LAVRA": 1,
-     "AUTORIZAÇÃO DE PESQUISA": 34,
-     "AUTORIZA��ÃO DE PESQUISA": 1
+     "AUTORIZAÇÃO DE PESQUISA": 35
     }
    }
   },
@@ -467,12 +465,11 @@
      "LICENCIAMENTO": 7,
      "REQUERIMENTO DE PESQUISA": 1,
      "REQUERIMENTO DE LICENCIAMENTO": 2,
-     "AUTORIZAÇÃO DE PESQUISA": 10,
-     "CONCESSÃO DE LAVRA": 1,
-     "AUTORIZA��ÃO DE PESQUISA": 1
+     "AUTORIZAÇÃO DE PESQUISA": 11,
+     "CONCESSÃO DE LAVRA": 1
     },
     "ree_by_phase": {
-     "AUTORIZA��ÃO DE PESQUISA": 1
+     "AUTORIZAÇÃO DE PESQUISA": 1
     }
    },
    "tocando": {
@@ -483,13 +480,11 @@
      "LICENCIAMENTO": 7,
      "REQUERIMENTO DE PESQUISA": 1,
      "REQUERIMENTO DE LICENCIAMENTO": 2,
-     "AUTORIZAÇÃO DE PESQUISA": 17,
-     "CONCESSÃO DE LAVRA": 1,
-     "AUTORIZA��ÃO DE PESQUISA": 1
+     "AUTORIZAÇÃO DE PESQUISA": 18,
+     "CONCESSÃO DE LAVRA": 1
     },
     "ree_by_phase": {
-     "AUTORIZAÇÃO DE PESQUISA": 3,
-     "AUTORIZA��ÃO DE PESQUISA": 1
+     "AUTORIZAÇÃO DE PESQUISA": 4
     }
    }
   },
