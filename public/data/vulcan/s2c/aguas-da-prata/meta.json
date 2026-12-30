@@ -1,25 +1,24 @@
 {
  "slug": "aguas-da-prata",
  "scene": [
-  "CBERS4A_WPM_PCA_RGB321_20260507_203_141",
-  "CBERS4A_WPM_PCA_RGB321_20260813_202_141"
+  "CBERS4A_WPM_PCA_RGB321_20260507_203_141"
  ],
  "datetime": "2026-05-07T00:00:00.000000Z",
  "crs": "EPSG:32723",
  "radius_km": 8.0,
  "core_km": 2.5,
  "resolution_m": 2,
- "tiles": 413,
+ "tiles": 363,
  "minzoom": 12,
  "maxzoom": 16,
  "ext": "webp",
- "tone_gain": 0.973,
+ "tone_gain": 1.066,
  "tone_residue": 0.0,
  "bbox": [
-  -46.79709298903373,
-  -22.005859963854792,
-  -46.63869188341854,
-  -21.857927834587976
+  -46.79851594954,
+  -22.02038718583076,
+  -46.64009632473563,
+  -21.87245304806126
  ],
  "source": {
   "name": "CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)",

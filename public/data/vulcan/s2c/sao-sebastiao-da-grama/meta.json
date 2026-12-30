@@ -8,17 +8,17 @@
  "radius_km": 8.0,
  "core_km": 2.5,
  "resolution_m": 2,
- "tiles": 397,
+ "tiles": 396,
  "minzoom": 12,
  "maxzoom": 16,
  "ext": "webp",
- "tone_gain": 0.971,
+ "tone_gain": 0.956,
  "tone_residue": 0.0,
  "bbox": [
-  -46.90005136769749,
-  -21.78483931094049,
-  -46.741697994100065,
-  -21.636756397745373
+  -46.907666155316356,
+  -21.78595098780232,
+  -46.74930401337496,
+  -21.637825326599916
  ],
  "source": {
   "name": "CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)",
