@@ -1,0 +1,9 @@
+export type WordAnchor={text:string;start:number;end:number;timing?:'asr'|'estimated'};
+export type SourceCue={text:string;start:number;end:number;words?:WordAnchor[]};
+export type AnimationMode='auto'|'word'|'off';
+export type TimedWord=WordAnchor&{index:number;timing:'asr'|'estimated'};
+export function animationMode(value:unknown):AnimationMode;
+export function captionWords(text:unknown):{text:string;index:number}[];
+export function readWordAnchors(value:unknown):WordAnchor[]|undefined;
+export function resolveWordTiming(cue:SourceCue,clean:string):TimedWord[];
+export function activeWordAt(words:TimedWord[],time:number):TimedWord|null;

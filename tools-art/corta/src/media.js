@@ -17,7 +17,7 @@ export async function openLocal(file){
   return {input,video,audio,videoStart,duration,file};
  }catch(error){input.dispose();throw error;}
 }
-function workerForAsr(mode){
+function workerForAsr(mode,base){
  const worker=new Worker(new URL('./asr.worker.js',import.meta.url),{type:'module'});
  let pending=null,n=0;
  const reject=(err)=>{if(pending){clearTimeout(pending.timer);const req=pending;pending=null;req.reject(err);}};
@@ -32,7 +32,7 @@ function workerForAsr(mode){
   const id=++n,timer=mode==='webgpu'?setTimeout(()=>close(Error('Processamento WebGPU demorou demais para responder.')),cmd==='load'?90000:45000):undefined;
   pending={id,timer,resolve,reject:rejectPromise};
   const payload=samples?.slice();
-  worker.postMessage({id,cmd,mode,samples:payload,language,base:new URL('./',location.href).href},payload?[payload.buffer]:[]);
+  worker.postMessage({id,cmd,mode,samples:payload,language,base:base??new URL('./',location.href).href},payload?[payload.buffer]:[]);
  })};
 }
 const ASR_RATE=16000, CORE=24, OVER=3, HOP=.025;
@@ -67,10 +67,10 @@ function silentWindows(volume,duration,criterion,minSeconds){
  }
  return out;
 }
-export async function analyze(media,{language='portuguese',level=-38,transcribe=true,signal,onProgress,onBackend}={}){
+export async function analyze(media,{language='portuguese',level=-38,transcribe=true,signal,onProgress,onBackend,modelBase}={}){
  if(!media.audio)return {words:[],silences:[],verifiedQuiet:[]};
  const sink=new AudioBufferSink(media.audio),words=[],volume=[];
- const session=transcribe?prepareAsrSession({makeWorker:workerForAsr,signal,mayTryGPU:!!navigator.gpu,onState:onBackend}):null;
+ const session=transcribe?prepareAsrSession({makeWorker:mode=>workerForAsr(mode,modelBase),signal,mayTryGPU:!!navigator.gpu,onState:onBackend}):null;
  try {
   if(session){onProgress?.(0,'Preparando o modelo de voz…'); await session.start();}
   for(let t=0;t<media.duration;t+=CORE){

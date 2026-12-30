@@ -65,6 +65,7 @@
       <NuxtLink to="/contribuir" class="btn">{{ L('Contribuir', 'Contribute') }}</NuxtLink>
       <NuxtLink to="/ferramentas/editor" class="btn line">{{ L('Vulcão Editor · vídeo, conversão e áudio', 'Vulcão Editor · video, conversion and audio') }}</NuxtLink>
       <NuxtLink to="/ferramentas/reels" class="btn line">{{ L('Vulcão Edits · cortes, legendas e áudio', 'Vulcão Edits · cuts, captions and audio') }}</NuxtLink>
+      <NuxtLink to="/ferramentas/legendas" class="btn line">{{ L('Vulcão Legendas · legendas de vídeo', 'Vulcão Legendas · video captions') }}</NuxtLink>
       <a href="https://github.com/VulcanObservatory" target="_blank" rel="noopener noreferrer" class="btn line">{{ L('Todos os repositórios', 'All repositories') }}</a>
     </p>
   </main>
@@ -101,6 +102,7 @@ const HUB: { slug: string; nome: string; to: string; cat: string; pt: string; en
   { slug: 'pintura', nome: 'Pintura', to: '/ferramentas/pintura/', cat: 'imagem', pt: 'Photopea: camadas, PSD e retoque de foto', en: 'Photopea: layers, PSD and photo retouching' },
   { slug: 'minipaint', nome: 'miniPaint', to: '/ferramentas/minipaint/', cat: 'imagem', pt: 'Pintura e retoque de imagem com camadas', en: 'Painting and retouching with layers' },
   { slug: 'reels', nome: 'Vulcão Edits', to: '/ferramentas/reels/', cat: 'video', pt: 'Cortes, legendas e áudio no navegador', en: 'Cuts, captions and audio in the browser' },
+  { slug: 'legendas', nome: 'Vulcão Legendas', to: '/ferramentas/legendas/', cat: 'video', pt: 'Editor de legendas: tempos, atalhos, SRT/VTT e vídeo com a legenda queimada', en: 'Subtitle editor: timings, shortcuts, SRT/VTT and video with burned-in captions' },
   { slug: 'pdf', nome: 'Leitor PDF', to: '/ferramentas/pdf/', cat: 'docs', pt: 'Lê PDF sem sair do site', en: 'Reads PDF without leaving the site' },
   { slug: 'juntar', nome: 'Juntar PDF', to: '/ferramentas/pdf-juntar/', cat: 'docs', pt: 'Une PDFs em um arquivo, ou tira páginas', en: 'Joins PDFs into one file, or pulls pages out' },
 ]

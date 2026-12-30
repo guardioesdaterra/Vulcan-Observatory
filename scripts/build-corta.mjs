@@ -1,5 +1,5 @@
 import {spawn} from 'node:child_process';
-import {cp, mkdir, rm, readFile, writeFile} from 'node:fs/promises';
+import {cp, mkdir, rm, readFile, writeFile, readdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 const source=fileURLToPath(new URL('../tools-art/corta/',import.meta.url));
@@ -17,6 +17,14 @@ await run('run','build');
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 await cp(join(source,'dist'),out,{recursive:true});
+// studio-entry.json: o Estúdio de legendas (/ferramentas/legendas/) importa o
+// transcribeFile daqui para transcrever com o mesmo modelo, sem duplicar pesos.
+const assets=await readdir(join(out,'assets'));
+const entryJs=assets.find((f)=>/^studio-entry-[\w-]+\.js$/.test(f));
+const entryCss=assets.find((f)=>/^studio-entry-[\w-]+\.css$/.test(f));
+if(!entryJs)throw Error('Corta: entrada studio-entry não foi gerada.');
+await writeFile(join(out,'studio-entry.json'),JSON.stringify({js:`assets/${entryJs}`,css:entryCss?[`assets/${entryCss}`]:[]}));
+console.log('Corta: studio-entry.json →',entryJs);
 const licenseDir=join(out,'licencas');
 await mkdir(licenseDir,{recursive:true});
 for(const [pkg, name] of [['@huggingface/transformers','Transformers.js'],['mediabunny','Mediabunny'],['@mediabunny/aac-encoder','AAC-Encoder'],['@fontsource/noto-sans','Noto-Sans'],['@fontsource/noto-serif-display','Noto-Serif-Display'],['@fontsource/instrument-serif','Instrument-Serif'],['@fontsource-variable/inter-tight','Inter-Tight'],['@fontsource-variable/oswald','Oswald']])

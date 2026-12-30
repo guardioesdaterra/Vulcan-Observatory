@@ -1,0 +1,1 @@
+{"extends":"./.nuxt/tsconfig.json","compilerOptions":{"skipLibCheck":true},"include":[".nuxt/nuxt.d.ts","components/corta/*.vue","utils/corta/*.ts","utils/corta/*.mts","pages/ferramentas/legendas.vue","pages/ferramentas/reels.vue"],"exclude":["node_modules","tools-art",".output"]}
