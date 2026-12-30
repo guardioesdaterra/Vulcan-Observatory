@@ -70,6 +70,27 @@
     return c.processar(canais, taxa);
   }
 
+  /* Rede de segurança: o EQ paramétrico e os plugins podem passar de 0 dBFS.
+   * Se passar, baixa o arquivo inteiro até o pico caber (não é normalizar para
+   * alvo — isso é o outro passo). Devolve o que fez, para o painel avisar. */
+  function limitarSaida(canais) {
+    var pico = 0;
+    for (var c = 0; c < canais.length; c++) {
+      var ch = canais[c];
+      for (var i = 0; i < ch.length; i++) {
+        var a = Math.abs(ch[i]);
+        if (a > pico) pico = a;
+      }
+    }
+    if (pico <= 0.999) return null;
+    var k = 0.999 / pico;
+    for (var c2 = 0; c2 < canais.length; c2++) {
+      var ch2 = canais[c2];
+      for (var j = 0; j < ch2.length; j++) ch2[j] *= k;
+    }
+    return { picoAntes: pico, ganhoDb: 20 * Math.log10(k) };
+  }
+
   /* Normaliza depois dos efeitos: alvo LUFS do painel (padrão -14) e pico
    * abaixo de 0 dBFS. Plugin de terceiro estoura fácil (o QuadraFuzz e o Grey
    * Hole passavam de 1,0 com entrada em 0,25), então o pico é tratado aqui. */
@@ -177,11 +198,7 @@
       ligar(gf);
     }
     if (marcado('eq')) {
-      var bandas = [
-        { t: 'lowshelf', f: 140, q: 0.7, g: valor('eq', 'low') },
-        { t: 'peaking', f: 1000, q: 1.0, g: valor('eq', 'mid') },
-        { t: 'highshelf', f: 8000, q: 0.7, g: valor('eq', 'high') }
-      ];
+      var bandas = bandasAtuais();
       bandas.forEach(function (b) {
         var n = ctx.createBiquadFilter();
         n.type = b.t; n.frequency.value = b.f; n.Q.value = b.q; n.gain.value = b.g;
@@ -283,7 +300,8 @@
           var final = depoisWam || depoisTexto;
           var norm = null;
           if (wamPlugin || plugin.ativo) norm = normalizarFinal(final, saida.sampleRate);
-          cb({ canais: final, taxa: saida.sampleRate, normalizado: norm });
+          var corte = limitarSaida(final);
+          cb({ canais: final, taxa: saida.sampleRate, normalizado: norm, limitado: corte });
         });
       }).catch(function (e) {
         aviso('Plugin: ' + (e && e.message || 'falhou') + ' — resultado sem o plugin.');
@@ -385,7 +403,7 @@
       });
     });
     var cv0 = el.querySelector('canvas[data-curva]');
-    if (cv0) desenharCurva(cv0);
+    if (cv0) { desenharCurva(cv0); ligarCurva(cv0); }
     document.getElementById('vo-of-fechar').addEventListener('click', function () { el.hidden = true; });
     var arq = document.getElementById('vo-pl-arquivo');
     if (arq) arq.addEventListener('change', function () {
@@ -471,96 +489,229 @@
   }
 
   // resposta em frequência da EQ, medida pelo próprio navegador
-  /* Curva do EQ: resposta real dos três filtros (getFrequencyResponse), eixo de
-   * frequência em escala logarítmica, e cada banda marcada com o Hz e o ganho.
-   * Frequências fixas: graves 140 Hz (lowshelf), médios 1 kHz (peaking),
-   * agudos 8 kHz (highshelf) — as mesmas do plugin Vulcão EQ. */
-  var BANDAS_EQ = [
-    { t: 'lowshelf', f: 140, q: 0.7, g: 'low', rot: 'graves' },
-    { t: 'peaking', f: 1000, q: 1.0, g: 'mid', rot: 'médios' },
-    { t: 'highshelf', f: 8000, q: 0.7, g: 'high', rot: 'agudos' }
-  ];
+  /* EQ paramétrico com curva.
+   *
+   * Três faixas fixas (graves 140 Hz lowshelf, médios 1 kHz peaking, agudos
+   * 8 kHz highshelf) ligadas aos sliders, mais pontos que o usuário acrescenta
+   * na curva:
+   *   clique na área vazia  -> novo ponto (peaking) naquele Hz e dB
+   *   arrastar              -> move Hz e dB do ponto
+   *   roda do mouse          -> Q (largura) do ponto
+   *   duplo clique           -> remove o ponto (as três faixas base ficam)
+   * A curva é a resposta real dos filtros (getFrequencyResponse), recalculada a
+   * cada movimento; cada faixa também desenha a própria linha, mais fina.
+   */
+  var EQ_MAX = 8;
+  var eqPontos = null;
 
-  function hzTxt(f) {
-    return f >= 1000 ? (f / 1000) + ' kHz' : f + ' Hz';
+  function eqIniciar() {
+    if (eqPontos) return;
+    eqPontos = [
+      { t: 'lowshelf', f: 140, q: 0.7, g: 0, slider: 'low', rot: 'graves' },
+      { t: 'peaking', f: 1000, q: 1.0, g: 0, slider: 'mid', rot: 'médios' },
+      { t: 'highshelf', f: 8000, q: 0.7, g: 0, slider: 'high', rot: 'agudos' }
+    ];
   }
 
-  function desenharCurva(cv) {
-    var c = cv.getContext('2d');
-    var w = cv.width, h = cv.height;
-    c.clearRect(0, 0, w, h);
-    c.fillStyle = '#0b0a09'; c.fillRect(0, 0, w, h);
+  function bandasAtuais() {
+    eqIniciar();
+    return eqPontos.map(function (b) {
+      return { t: b.t, f: b.f, q: b.q, g: b.slider ? valor('eq', b.slider) : b.g };
+    });
+  }
+
+  function hzTxt(f) {
+    return f >= 1000 ? (Math.round(f / 100) / 10) + ' kHz' : Math.round(f) + ' Hz';
+  }
+
+  var EQ_MIN = 20, EQ_MAXHZ = 20000;
+
+  function eqGeom(cv) {
+    return {
+      w: cv.width, h: cv.height,
+      x: function (f) { return (Math.log(f / EQ_MIN) / Math.log(EQ_MAXHZ / EQ_MIN)) * cv.width; },
+      f: function (x) { return EQ_MIN * Math.pow(EQ_MAXHZ / EQ_MIN, Math.max(0, Math.min(1, x / cv.width))); },
+      y: function (db) { return cv.height / 2 - (db / 18) * (cv.height / 2 - 10); },
+      db: function (y) { return ((cv.height / 2 - y) / (cv.height / 2 - 10)) * 18; }
+    };
+  }
+
+  function eqResposta(bandas, N) {
     var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-
-    var N = 160, MIN = 20, MAX = 20000;
-    function xDeHz(f) { return (Math.log(f / MIN) / Math.log(MAX / MIN)) * w; }
-    function yDeDb(db) { return h / 2 - (db / 18) * (h / 2 - 10); }
-
-    // grade: 0 dB, ±6 e ±12 dB, e frequências de referência
-    c.strokeStyle = 'rgba(63,48,41,.85)'; c.lineWidth = 1;
-    [-12, -6, 6, 12].forEach(function (db) {
-      var y = yDeDb(db);
-      c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke();
-    });
-    [100, 1000, 10000].forEach(function (f) {
-      var x = xDeHz(f);
-      c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke();
-    });
-    c.strokeStyle = 'rgba(245,239,232,.35)';
-    c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
-
+    if (!AC) return null;
     var ctx = new AC();
-    var nos = BANDAS_EQ.map(function (b) {
+    var nos = bandas.map(function (b) {
       var n = ctx.createBiquadFilter();
-      n.type = b.t; n.frequency.value = b.f; n.Q.value = b.q; n.gain.value = valor('eq', b.g);
+      n.type = b.t; n.frequency.value = b.f; n.Q.value = b.q; n.gain.value = b.g;
       return n;
     });
     var freqs = new Float32Array(N);
-    for (var i2 = 0; i2 < N; i2++) freqs[i2] = MIN * Math.pow(MAX / MIN, i2 / (N - 1));
+    for (var i = 0; i < N; i++) freqs[i] = EQ_MIN * Math.pow(EQ_MAXHZ / EQ_MIN, i / (N - 1));
     var total = new Float32Array(N).fill(1);
+    var porBanda = [];
     nos.forEach(function (n) {
       var mag = new Float32Array(N), ph = new Float32Array(N);
       n.getFrequencyResponse(freqs, mag, ph);
+      porBanda.push(mag);
       for (var k = 0; k < N; k++) total[k] *= mag[k];
     });
     if (ctx.close) ctx.close();
+    return { freqs: freqs, total: total, porBanda: porBanda };
+  }
 
-    c.beginPath();
-    for (var x = 0; x < N; x++) {
-      var db = 20 * Math.log10(Math.max(total[x], 1e-6));
-      var px = (x / (N - 1)) * w, py = yDeDb(db);
-      if (x === 0) c.moveTo(px, py); else c.lineTo(px, py);
-    }
-    c.strokeStyle = '#ff5b00'; c.lineWidth = 1.8; c.stroke();
+  function eqDbNaCurva(resp, f) {
+    var N = resp.freqs.length;
+    var i = Math.round(Math.log(f / EQ_MIN) / Math.log(EQ_MAXHZ / EQ_MIN) * (N - 1));
+    i = Math.max(0, Math.min(N - 1, i));
+    return 20 * Math.log10(Math.max(resp.total[i], 1e-6));
+  }
 
-    // marca de cada banda: ponto na curva + Hz + ganho
-    c.font = '9px system-ui, sans-serif';
-    c.textBaseline = 'middle';
-    BANDAS_EQ.forEach(function (b, i) {
-      var mag = new Float32Array(1), ph = new Float32Array(1);
-      nos[i].getFrequencyResponse(new Float32Array([b.f]), mag, ph);
-      var db = 20 * Math.log10(Math.max(mag[0], 1e-6));
-      var bx = xDeHz(b.f), by = yDeDb(db);
-      c.fillStyle = '#ff5b00';
-      c.beginPath(); c.arc(bx, by, 2.6, 0, Math.PI * 2); c.fill();
-      var g = valor('eq', b.g);
-      var txt = hzTxt(b.f) + ' ' + (g > 0 ? '+' : '') + g + ' dB';
-      var lx = Math.min(Math.max(bx - c.measureText(txt).width / 2, 2), w - c.measureText(txt).width - 2);
-      c.fillStyle = '#d4cdc0';
-      c.fillText(txt, lx, by < h / 2 ? by - 9 : by + 10);
+  function desenharCurva(cv) {
+    eqIniciar();
+    var c = cv.getContext('2d');
+    var g = eqGeom(cv), w = g.w, h = g.h;
+    c.clearRect(0, 0, w, h);
+    c.fillStyle = '#0b0a09'; c.fillRect(0, 0, w, h);
+
+    // grade
+    c.strokeStyle = 'rgba(63,48,41,.85)'; c.lineWidth = 1;
+    [-12, -6, 6, 12].forEach(function (db) { var y = g.y(db); c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); });
+    [100, 1000, 10000].forEach(function (f) { var x = g.x(f); c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); });
+    c.strokeStyle = 'rgba(245,239,232,.35)';
+    c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
+
+    var N = 180;
+    var resp = eqResposta(bandasAtuais(), N);
+    if (!resp) return;
+
+    // linha fina de cada faixa (a "dinâmica" que mostra o que cada ponto faz)
+    resp.porBanda.forEach(function (mag) {
+      c.beginPath();
+      for (var i = 0; i < N; i++) {
+        var db = 20 * Math.log10(Math.max(mag[i], 1e-6));
+        var px = (i / (N - 1)) * w, py = g.y(db);
+        if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+      }
+      c.strokeStyle = 'rgba(255,91,0,.28)'; c.lineWidth = 1; c.stroke();
     });
 
-    // eixo de frequência
+    // curva total
+    c.beginPath();
+    for (var x = 0; x < N; x++) {
+      var dbt = 20 * Math.log10(Math.max(resp.total[x], 1e-6));
+      var px2 = (x / (N - 1)) * w, py2 = g.y(dbt);
+      if (x === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
+    }
+    c.strokeStyle = '#ff5b00'; c.lineWidth = 2; c.stroke();
+
+    // pontos
+    var bandas = bandasAtuais();
+    c.font = '9px system-ui, sans-serif';
+    c.textBaseline = 'middle';
+    eqPontos.forEach(function (b, i) {
+      var ganho = bandas[i].g;
+      var bx = g.x(b.f), by = g.y(ganho);
+      c.beginPath(); c.arc(bx, by, b.slider ? 4 : 5, 0, Math.PI * 2);
+      c.fillStyle = b.slider ? '#ff5b00' : '#ffb27a'; c.fill();
+      c.strokeStyle = '#0b0a09'; c.lineWidth = 1.5; c.stroke();
+      var txt = hzTxt(b.f) + ' ' + (ganho > 0 ? '+' : '') + Math.round(ganho) + ' dB' +
+        (b.t === 'peaking' ? ' Q' + (Math.round(b.q * 10) / 10) : '');
+      var lw = c.measureText(txt).width;
+      var lx = Math.min(Math.max(bx - lw / 2, 2), w - lw - 2);
+      c.fillStyle = b.slider ? '#d4cdc0' : '#ffb27a';
+      c.fillText(txt, lx, by < h / 2 ? by - 10 : by + 11);
+    });
+
+    // eixos
     c.fillStyle = '#8d8175';
     c.textBaseline = 'alphabetic';
     [100, 1000, 10000].forEach(function (f) {
-      var t = hzTxt(f), x2 = Math.min(Math.max(xDeHz(f) - c.measureText(t).width / 2, 2), w - c.measureText(t).width - 2);
-      c.fillText(t, x2, h - 2);
+      var t = hzTxt(f), lx = Math.min(Math.max(g.x(f) - c.measureText(t).width / 2, 2), w - c.measureText(t).width - 2);
+      c.fillText(t, lx, h - 2);
     });
     c.fillStyle = '#6b6058';
     c.fillText('+18', 2, 10);
     c.fillText('-18', 2, h - 12);
+  }
+
+  /* Liga os eventos do mouse na curva: arrastar ponto, roda = Q, duplo clique
+   * remove, clique no vazio acrescenta. */
+  function ligarCurva(cv) {
+    var arrastando = -1;
+
+    function pontoPerto(ev) {
+      var r = cv.getBoundingClientRect();
+      var x = (ev.clientX - r.left) * (cv.width / r.width);
+      var y = (ev.clientY - r.top) * (cv.height / r.height);
+      var g = eqGeom(cv), bandas = bandasAtuais();
+      var melhor = -1, dist = 14;
+      eqPontos.forEach(function (b, i) {
+        var dx = g.x(b.f) - x, dy = g.y(bandas[i].g) - y;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d < dist) { dist = d; melhor = i; }
+      });
+      return { i: melhor, x: x, y: y, g: g };
+    }
+
+    cv.addEventListener('mousedown', function (ev) {
+      var p = pontoPerto(ev);
+      if (p.i >= 0) { arrastando = p.i; ev.preventDefault(); return; }
+      // clique no vazio: novo ponto
+      eqIniciar();
+      if (eqPontos.length >= EQ_MAX) return;
+      eqPontos.push({ t: 'peaking', f: p.g.f(p.x), q: 1.0, g: Math.round(p.g.db(p.y)) });
+      desenharCurva(cv);
+      arrastando = eqPontos.length - 1;
+      ev.preventDefault();
+    });
+
+    cv.addEventListener('mousemove', function (ev) {
+      if (arrastando < 0) {
+        var q = pontoPerto(ev);
+        cv.style.cursor = q.i >= 0 ? 'grab' : 'crosshair';
+        return;
+      }
+      var r = cv.getBoundingClientRect();
+      var x = (ev.clientX - r.left) * (cv.width / r.width);
+      var y = (ev.clientY - r.top) * (cv.height / r.height);
+      var g = eqGeom(cv);
+      var b = eqPontos[arrastando];
+      b.f = Math.max(EQ_MIN, Math.min(EQ_MAXHZ, g.f(x)));
+      var db = Math.max(-18, Math.min(18, Math.round(g.db(y))));
+      if (b.slider) {
+        var inp = document.querySelector('input[data-p="eq.' + b.slider + '"]');
+        if (inp) {
+          inp.value = db;
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      } else {
+        b.g = db;
+      }
+      desenharCurva(cv);
+      ev.preventDefault();
+    });
+
+    window.addEventListener('mouseup', function () { arrastando = -1; });
+
+    cv.addEventListener('wheel', function (ev) {
+      var p = pontoPerto(ev);
+      if (p.i < 0) return;
+      var b = eqPontos[p.i];
+      if (b.t !== 'peaking') return;
+      b.q = Math.max(0.3, Math.min(12, b.q * (ev.deltaY > 0 ? 0.85 : 1.18)));
+      desenharCurva(cv);
+      ev.preventDefault();
+    }, { passive: false });
+
+    cv.addEventListener('dblclick', function (ev) {
+      var p = pontoPerto(ev);
+      if (p.i < 0 || eqPontos[p.i].slider) return;   // as três faixas base ficam
+      eqPontos.splice(p.i, 1);
+      desenharCurva(cv);
+      ev.preventDefault();
+    });
+
+    cv.title = 'Clique para acrescentar um ponto · arraste para mover · roda muda a largura (Q) · duplo clique remove';
   }
 
   function aviso(txt) {
@@ -602,7 +753,8 @@
     mostrarArquivo(' · resultado ' + Math.round(blob.size / 1024) + ' KB · pico ' +
       (pk > 0 ? (20 * Math.log10(pk)).toFixed(1) : '-inf') + ' dBFS' + lufsFinal +
       (r.normalizado ? ' · normalizado ' + (r.normalizado.ganhoDb >= 0 ? '+' : '') +
-        r.normalizado.ganhoDb.toFixed(1) + ' dB' + (r.normalizado.limitado ? ' (pico limitado)' : '') : ''));
+        r.normalizado.ganhoDb.toFixed(1) + ' dB' + (r.normalizado.limitado ? ' (pico limitado)' : '') : '') +
+      (r.limitado ? ' · cortado ' + r.limitado.ganhoDb.toFixed(1) + ' dB para não estourar' : ''));
     document.getElementById('vo-of-baixar').disabled = false;
     document.getElementById('vo-of-editor').disabled = false;
     var da = document.getElementById('vo-of-deck-a'), db = document.getElementById('vo-of-deck-b');
