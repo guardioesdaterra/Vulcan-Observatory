@@ -1,4 +1,4 @@
-/* VULCÃO ÁUDIO — Oficina: efeitos aplicados ao arquivo aberto.
+/* VULCÃO ÁUDIO — Coleção de efeitos aplicada ao arquivo aberto.
  *
  * Roda na casca, sem depender do wasm: pega o áudio que o usuário abriu,
  * processa fora da tela (OfflineAudioContext) com nós nativos do navegador,
@@ -326,12 +326,12 @@
           '<input type="range" data-p="' + f.id + '.' + p.k + '" min="' + p.min + '" max="' + p.max +
           '" step="' + p.step + '" value="' + p.val + '"><b>' + p.val + '</b></label>';
       }).join('');
-      var extra = f.eq ? '<canvas class="curva" data-curva="' + f.id + '" width="252" height="72"></canvas>' : '';
+      var extra = f.eq ? '<canvas class="curva" data-curva="' + f.id + '" width="300" height="104"></canvas>' : '';
       return '<div class="fx"><label class="cab"><input type="checkbox" data-fx="' + f.id + '"><b>' + f.nome + '</b></label>' +
         '<div class="params">' + ps + extra + '</div></div>';
     }).join('');
     el.innerHTML =
-      '<header><b>Oficina de efeitos</b><button type="button" id="vo-of-fechar" aria-label="Fechar">×</button></header>' +
+      '<header><b>Coleção de efeitos</b><button type="button" id="vo-of-fechar" aria-label="Fechar">×</button></header>' +
       '<div class="corpo">' +
       '<p class="arq" id="vo-of-arq">Abra um arquivo no editor para usar a oficina.</p>' +
       linhas +
@@ -471,29 +471,53 @@
   }
 
   // resposta em frequência da EQ, medida pelo próprio navegador
+  /* Curva do EQ: resposta real dos três filtros (getFrequencyResponse), eixo de
+   * frequência em escala logarítmica, e cada banda marcada com o Hz e o ganho.
+   * Frequências fixas: graves 140 Hz (lowshelf), médios 1 kHz (peaking),
+   * agudos 8 kHz (highshelf) — as mesmas do plugin Vulcão EQ. */
+  var BANDAS_EQ = [
+    { t: 'lowshelf', f: 140, q: 0.7, g: 'low', rot: 'graves' },
+    { t: 'peaking', f: 1000, q: 1.0, g: 'mid', rot: 'médios' },
+    { t: 'highshelf', f: 8000, q: 0.7, g: 'high', rot: 'agudos' }
+  ];
+
+  function hzTxt(f) {
+    return f >= 1000 ? (f / 1000) + ' kHz' : f + ' Hz';
+  }
+
   function desenharCurva(cv) {
     var c = cv.getContext('2d');
     var w = cv.width, h = cv.height;
     c.clearRect(0, 0, w, h);
     c.fillStyle = '#0b0a09'; c.fillRect(0, 0, w, h);
-    c.strokeStyle = '#3f3029'; c.lineWidth = 1;
-    [0.25, 0.5, 0.75].forEach(function (f) { c.beginPath(); c.moveTo(0, h * f); c.lineTo(w, h * f); c.stroke(); });
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
+
+    var N = 160, MIN = 20, MAX = 20000;
+    function xDeHz(f) { return (Math.log(f / MIN) / Math.log(MAX / MIN)) * w; }
+    function yDeDb(db) { return h / 2 - (db / 18) * (h / 2 - 10); }
+
+    // grade: 0 dB, ±6 e ±12 dB, e frequências de referência
+    c.strokeStyle = 'rgba(63,48,41,.85)'; c.lineWidth = 1;
+    [-12, -6, 6, 12].forEach(function (db) {
+      var y = yDeDb(db);
+      c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke();
+    });
+    [100, 1000, 10000].forEach(function (f) {
+      var x = xDeHz(f);
+      c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke();
+    });
+    c.strokeStyle = 'rgba(245,239,232,.35)';
+    c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
+
     var ctx = new AC();
-    var bandas = [
-      { t: 'lowshelf', f: 140, q: 0.7, g: valor('eq', 'low') },
-      { t: 'peaking', f: 1000, q: 1.0, g: valor('eq', 'mid') },
-      { t: 'highshelf', f: 8000, q: 0.7, g: valor('eq', 'high') }
-    ];
-    var nos = bandas.map(function (b) {
+    var nos = BANDAS_EQ.map(function (b) {
       var n = ctx.createBiquadFilter();
-      n.type = b.t; n.frequency.value = b.f; n.Q.value = b.q; n.gain.value = b.g;
+      n.type = b.t; n.frequency.value = b.f; n.Q.value = b.q; n.gain.value = valor('eq', b.g);
       return n;
     });
-    var N = 128;
     var freqs = new Float32Array(N);
-    for (var i2 = 0; i2 < N; i2++) freqs[i2] = 20 * Math.pow(1000, i2 / (N - 1));
+    for (var i2 = 0; i2 < N; i2++) freqs[i2] = MIN * Math.pow(MAX / MIN, i2 / (N - 1));
     var total = new Float32Array(N).fill(1);
     nos.forEach(function (n) {
       var mag = new Float32Array(N), ph = new Float32Array(N);
@@ -501,17 +525,42 @@
       for (var k = 0; k < N; k++) total[k] *= mag[k];
     });
     if (ctx.close) ctx.close();
+
     c.beginPath();
-    for (var x = 0; x <= N - 1; x++) {
+    for (var x = 0; x < N; x++) {
       var db = 20 * Math.log10(Math.max(total[x], 1e-6));
-      var y = h / 2 - (db / 18) * (h / 2 - 4);
-      var px = (x / (N - 1)) * w;
-      if (x === 0) c.moveTo(px, y); else c.lineTo(px, y);
+      var px = (x / (N - 1)) * w, py = yDeDb(db);
+      if (x === 0) c.moveTo(px, py); else c.lineTo(px, py);
     }
-    c.strokeStyle = '#ff5b00'; c.lineWidth = 1.6; c.stroke();
-    // linha de 0 dB
-    c.strokeStyle = 'rgba(245,239,232,.25)';
-    c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
+    c.strokeStyle = '#ff5b00'; c.lineWidth = 1.8; c.stroke();
+
+    // marca de cada banda: ponto na curva + Hz + ganho
+    c.font = '9px system-ui, sans-serif';
+    c.textBaseline = 'middle';
+    BANDAS_EQ.forEach(function (b, i) {
+      var mag = new Float32Array(1), ph = new Float32Array(1);
+      nos[i].getFrequencyResponse(new Float32Array([b.f]), mag, ph);
+      var db = 20 * Math.log10(Math.max(mag[0], 1e-6));
+      var bx = xDeHz(b.f), by = yDeDb(db);
+      c.fillStyle = '#ff5b00';
+      c.beginPath(); c.arc(bx, by, 2.6, 0, Math.PI * 2); c.fill();
+      var g = valor('eq', b.g);
+      var txt = hzTxt(b.f) + ' ' + (g > 0 ? '+' : '') + g + ' dB';
+      var lx = Math.min(Math.max(bx - c.measureText(txt).width / 2, 2), w - c.measureText(txt).width - 2);
+      c.fillStyle = '#d4cdc0';
+      c.fillText(txt, lx, by < h / 2 ? by - 9 : by + 10);
+    });
+
+    // eixo de frequência
+    c.fillStyle = '#8d8175';
+    c.textBaseline = 'alphabetic';
+    [100, 1000, 10000].forEach(function (f) {
+      var t = hzTxt(f), x2 = Math.min(Math.max(xDeHz(f) - c.measureText(t).width / 2, 2), w - c.measureText(t).width - 2);
+      c.fillText(t, x2, h - 2);
+    });
+    c.fillStyle = '#6b6058';
+    c.fillText('+18', 2, 10);
+    c.fillText('-18', 2, h - 12);
   }
 
   function aviso(txt) {
@@ -577,9 +626,11 @@
    * O DJ responde {type:'take-consumed', id} e apaga o registro. Se não houver
    * mesa aberta, abre /dj/convidado/?dj-take=pending (ou /dj/mesa/ se logado).
    */
-  function enviarParaDeck(deck) {
-    if (!resultado) return;
-    var blob = wav(resultado.canais, resultado.taxa);
+  function enviarParaDeck(deck, canaisAvulsos, taxaAvulsa) {
+    var canais = canaisAvulsos || (resultado && resultado.canais);
+    var taxa = taxaAvulsa || (resultado && resultado.taxa);
+    if (!canais) return;
+    var blob = wav(canais, taxa);
     if (blob.size > 128 * 1024 * 1024) { aviso('Arquivo grande demais para o deck (limite 128 MB).'); return; }
     var nomeDeck = (nome || 'audio').replace(/\.[^.]+$/, '') + '-vulcao.wav';
     var db = indexedDB.open('dj-vulcao-deck', 1);
@@ -665,7 +716,31 @@
     p.textContent = nome + ' · ' + buffer.duration.toFixed(1) + ' s · ' + buffer.sampleRate + ' Hz' + (extra || '');
   }
 
-  window.VULCAO_OFICINA = { abrir: abrir, definirBuffer: function (b, n) {
+  function canaisDoArquivo() {
+    if (!buffer) return null;
+    var canais = [];
+    for (var c = 0; c < buffer.numberOfChannels; c++) canais.push(new Float32Array(buffer.getChannelData(c)));
+    return { canais: canais, taxa: buffer.sampleRate };
+  }
+
+  window.VULCAO_OFICINA = {
+    abrir: abrir,
+    temArquivo: function () { return !!buffer; },
+    temResultado: function () { return !!resultado; },
+    /* manda o resultado processado (o que já foi ouvido) para o deck */
+    enviarResultado: function (deck) {
+      if (!resultado) return false;
+      enviarParaDeck(deck);
+      return true;
+    },
+    /* manda o arquivo aberto, sem efeito, direto para o deck do DJ */
+    enviarAberto: function (deck) {
+      var a = canaisDoArquivo();
+      if (!a) return false;
+      enviarParaDeck(deck, a.canais, a.taxa);
+      return true;
+    },
+    definirBuffer: function (b, n) {
     buffer = b; nome = n || 'audio'; mostrarArquivo();
   } };
 })();

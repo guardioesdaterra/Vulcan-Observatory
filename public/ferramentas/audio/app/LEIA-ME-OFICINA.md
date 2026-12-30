@@ -44,3 +44,28 @@ thin` + `scrollbar-color` para Firefox e os pseudo-elementos `::-webkit-scrollba
 O transbordo horizontal era de 11 px, causado pelo `<input type="file">` nativo ("Escolher arquivo")
 que não encolhia; com `width/max-width: 100%` + `box-sizing: border-box` e `overflow-x: hidden`
 o painel ficou com transbordo 0. O botão do input de arquivo também saiu do branco do sistema.
+
+## 6. Coleção, EQ visual, menu de contexto e telas (30/12, tarde)
+
+**Nome.** O painel virou "Coleção": botão da barra "Coleção", cabeçalho "Coleção de efeitos",
+item do menu e avisos. Só o nome mudou — categorias, busca e cadeias salvas não foram pedidas.
+
+**EQ visual.** O "EQ 3 bandas" nativo agora desenha a curva de resposta de verdade
+(`getFrequencyResponse` dos três filtros), com eixo logarítmico (100 Hz / 1 kHz / 10 kHz), escala
+de ±18 dB e cada faixa marcada com o Hz e o ganho. Frequências fixas do EQ nativo: graves
+140 Hz (lowshelf, Q 0,7), médios 1 kHz (peaking, Q 1,0), agudos 8 kHz (highshelf, Q 0,7) — as
+mesmas do plugin Vulcão EQ.
+
+**GUI do plugin.** O painel passou a 340 px e a área do plugin virou uma caixa com rolagem nos dois
+eixos (56vh): os seis controles do Vulcão EQ aparecem inteiros, sem corte à direita.
+
+**Menu de contexto.** O app já tem o menu dele (Cortar, Copiar, Dividir clipe…) desenhado dentro do
+canvas. O nosso abre com **Shift+clique direito**, com clique direito **fora** da área do app
+(barra, rodapé) e pelo botão **⋯** da barra. Itens: Abrir arquivo · Coleção de efeitos ·
+Enviar arquivo aberto → deck A/B · Enviar resultado → deck A/B (desabilitado até haver resultado) ·
+Lado a lado: DJ na metade direita · Telas… (DJ / Editor na tela N) · Tela cheia.
+
+**Telas.** Usa `getScreenDetails()` (API de gerenciamento de janelas) quando o navegador permite,
+para abrir o DJ ou o editor na tela escolhida com `left/top/width/height`; sem permissão ou sem a
+API, abre nesta tela e o usuário arrasta. O contrato do deck não muda entre janelas: IndexedDB
+`dj-vulcao-deck` + BroadcastChannel na mesma origem.

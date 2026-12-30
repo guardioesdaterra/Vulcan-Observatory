@@ -10,11 +10,12 @@
   <script src="coi-serviceworker.js"></script>
   <script>
     /* Plugins de efeito (WAM): host isolado, outra origem. Ligado em 30/12.
-       Se o host sair do ar, a Oficina mostra o aviso e o resto segue normal. */
+       Se o host sair do ar, a Coleção mostra o aviso e o resto segue normal. */
     window.VULCAO_WAM_ATIVO = true;
     window.VULCAO_WAM_HOST = 'https://wam-vulcao.pages.dev';
   </script>
   <script src="vulcao-wam.js"></script>
+  <script src="vulcao-menu.js"></script>
   <script src="vulcao-oficina.js"></script>
     <script src="vulcao-meter.js"></script>
     <script src="vulcao-chrome.js"></script>
@@ -48,7 +49,7 @@
     <div class="bar-actions">
       <div class="grupo">
         <button id="btn-open" type="button" title="Abrir um arquivo de áudio (Ctrl+O)">Abrir arquivo</button>
-        <button id="btn-oficina" type="button" title="Oficina de efeitos">Oficina</button>
+        <button id="btn-oficina" type="button" title="Coleção de efeitos">Coleção</button>
         <button id="btn-deck" type="button" title="Enviar o resultado para o deck A do DJ">→ deck</button>
       </div>
       <div class="grupo">
@@ -56,6 +57,7 @@
         <a id="btn-site" href="https://vulcao.org/ferramentas/" target="_blank" rel="noopener" title="Ferramentas do Vulcão">Ferramentas</a>
       </div>
       <div class="grupo">
+        <button id="btn-menu" type="button" title="Mais ações: enviar para o DJ, abrir em outra tela (Shift+clique direito)" aria-haspopup="menu">⋯</button>
         <button id="btn-full" type="button" title="Tela cheia (F11)">⛶</button>
       </div>
     </div>
