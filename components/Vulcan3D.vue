@@ -244,7 +244,7 @@ function style() {
       // Contorno do territorio inteiro de cada municipio (line art), malha oficial do IBGE
       // (public/data/vulcan/territories.geojson, API de malhas v3). Sem preenchimento: marca a
       // area da cidade sem cobrir a imagem. No panorama os treze ficam no mesmo tom fraco.
-      { id: 'territory-line', type: 'line' as const, source: 'territory', paint: { 'line-color': '#ffe4b8', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.7, 13, 1.5] as any, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.32, 11, 0.22, 14, 0.15] as any } },
+      { id: 'territory-line', type: 'line' as const, source: 'territory', paint: { 'line-color': '#ffe4b8', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.1, 13, 1.8] as any, 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 0.55, 11, 0.40, 14, 0.30] as any } },
       // Dentro de uma cidade, o contorno dela ganha sombra e corpo; os outros apagam.
       { id: 'territory-casing', type: 'line' as const, source: 'territory', filter: ['==', ['get', 'slug'], ''] as any, paint: { 'line-color': '#0b0906', 'line-width': 5.0, 'line-opacity': 0.32, 'line-blur': 3 } },
       { id: 'territory-active', type: 'line' as const, source: 'territory', filter: ['==', ['get', 'slug'], ''] as any, paint: { 'line-color': '#ffd9a0', 'line-width': ['interpolate', ['linear'], ['zoom'], 12, 1.6, 16, 2.6] as any, 'line-opacity': 0.92 } },

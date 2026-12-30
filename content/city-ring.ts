@@ -22,15 +22,3 @@ export const RING_CITIES = [
 ]
 const WIND = ['N', 'NNE', 'NE', 'ENE', 'L', 'ESE', 'SE', 'SSE', 'S', 'SSO', 'SO', 'OSO', 'O', 'ONO', 'NO', 'NNO']
 const WIND_EN = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']
-export function ringRows() {
-  const k = Math.cos((RING_CENTER.lat * Math.PI) / 180)
-  return RING_CITIES.map((c) => {
-    const dx = (c.lon - RING_CENTER.lon) * 111.32 * k
-    const dy = (c.lat - RING_CENTER.lat) * 110.57
-    const km = Math.hypot(dx, dy)
-    const brg = (Math.atan2(dx, dy) * 180 + 360 * 180 / Math.PI * 0) / Math.PI
-    const b = (brg + 360) % 360
-    const i = Math.round(b / 22.5) % 16
-    return { ...c, dx, dy, km, dir: WIND[i]!, dirEn: WIND_EN[i]! }
-  }).sort((a, b) => a.km - b.km)
-}

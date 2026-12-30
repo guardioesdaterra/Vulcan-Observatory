@@ -5,22 +5,24 @@
  ],
  "datetime": "2026-07-08T00:00:00.000000Z",
  "crs": "EPSG:32723",
- "radius_km": 2.66,
+ "radius_km": 8.0,
+ "core_km": 2.5,
  "resolution_m": 2,
- "tiles": 115,
+ "tiles": 369,
  "minzoom": 12,
  "maxzoom": 16,
- "bbox": [
-  -46.84653431546828,
-  -21.73485949212331,
-  -46.795066573543174,
-  -21.686728872834713
- ],
  "ext": "webp",
+ "tone_gain": 0.844,
+ "tone_residue": 0.0,
+ "bbox": [
+  -46.90005136769749,
+  -21.78483931094049,
+  -46.741697994100065,
+  -21.636756397745373
+ ],
  "source": {
   "name": "CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)",
-  "collection": "CB4A-WPM-PCA-FUSED-1",
-  "href": "https://data.inpe.br/bdc/stac/v1/collections/CB4A-WPM-PCA-FUSED-1",
-  "license": "CC BY 4.0"
+  "license": "CC BY 4.0",
+  "collection": "CB4A-WPM-PCA-FUSED-1"
  }
 }

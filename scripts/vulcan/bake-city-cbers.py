@@ -375,8 +375,16 @@ def prepare_blockwise(arr, tr, crs, block=512):
         # Onde o CBERS nao tem dado (buraco de cena) o mosaico entra com a cor pura: sem isso
         # a razao de luminancia de um buraco (quase zero) escurecia a faixa toda.
         bad = s2bad | (lum_cb <= 4) | (sub.mean(axis=0) <= 4)
-        ratio = np.where(bad, 1.0, np.clip(lum_cb / lum_s2, 0.55, 1.9))
+        ratio = np.where(bad, 1.0, np.clip(lum_cb / lum_s2, 0.60, 1.45))
+        # Realce contido (Main, 21:56: o centro de Andradas estourava em branco). A razao
+        # chegava a 1,9 no tecido urbano claro do CBERS e empurrava o miolo para 255; aqui a
+        # razao fecha em 1,45 e o topo tem joelho suave, entao a cidade fica clara sem perder
+        # telhado e rua.
         detail = np.clip(s2 * ratio[None, :, :], 0, 255)
+        hi = 228.0
+        over = detail > hi
+        if over.any():
+            detail[over] = hi + (detail[over] - hi) * 0.35
         pure = s2.copy()
         if s2bad.any():
             pure[:, s2bad] = sub[:, s2bad]
@@ -387,6 +395,136 @@ def prepare_blockwise(arr, tr, crs, block=512):
     print(' prepare em faixas', arr.shape, flush=True)
     return out
 
+
+def tone_gain(arr, tr, crs):
+    """Ganho para a luminancia media do recorte bater com a do mosaico base.
+
+    O escritor mediu |dL| de ate 14,8 entre o recorte e a base (Pocos +14,8, Vargem -11,7).
+    A cor ja vem do mosaico, mas o clip da razao de luminancia e o stretch deixam a media
+    fora. Aqui a media do recorte e comparada com a do mosaico na mesma grade e o ganho
+    global corrige; a diferenca residual sai no log para conferir.
+    """
+    if not os.path.exists(S2_FINE):
+        return 1.0, 0.0
+    s2 = np.zeros(arr.shape, dtype=np.float32)
+    try:
+        with rasterio.open(S2_FINE) as f:
+            for i in range(3):
+                reproject(source=rasterio.band(f, i + 1), destination=s2[i], src_transform=f.transform,
+                          src_crs=f.crs, dst_transform=tr, dst_crs=crs,
+                          resampling=rasterio.enums.Resampling.average)
+    except Exception as e:
+        print(' s2 falhou no tom', repr(e)[:70], flush=True)
+        return 1.0, 0.0
+    lum_a = arr.astype(np.float32).mean(axis=0)
+    lum_s = s2.mean(axis=0)
+    ok = (lum_a > 4) & (lum_s > 4)
+    if ok.sum() < 5000:
+        return 1.0, 0.0
+    k = float(lum_s[ok].mean() / max(1e-3, float(lum_a[ok].mean())))
+    k = float(np.clip(k, 0.7, 1.3))
+    resid = float(lum_s[ok].mean() - lum_a[ok].mean() * k)
+    print(' tom ganho %.3f residuo %.2f (0-255)' % (k, resid), flush=True)
+    return k, resid
+
+
+def tile_wide(slug, wide, trw, core, trc, crs, used, when, wide_km, core_km):
+    """Tiles a partir de duas fontes: 4 m na area toda, 2 m so no miolo.
+
+    Motivo (escritor, 21:34): a vista obliqua mostra 8-10 km, entao o recorte de 2,6 km
+    deixava a borda dentro do quadro. Agora o raio vai a wide_km e o degrade comeca 1,5 km
+    antes da borda. Como z15 ja e ~4,8 m/px, o miolo de 2 m so e necessario no z16: assim o
+    numero de tiles fica em ~350 por cidade em vez de ~900.
+    """
+    lat, lon = CITIES[slug]
+    # Pasta limpa: tile do raio antigo ficaria servido ao lado do novo e a borda velha
+    # reapareceria no meio do recorte novo.
+    import shutil
+    shutil.rmtree(os.path.join(OUT, slug), ignore_errors=True)
+    wide = np.clip(wide, 1, 255).astype(np.uint8)
+    wide = prepare_blockwise(wide, trw, crs)
+    k, resid = tone_gain(wide, trw, crs)
+    if abs(k - 1.0) > 0.002:
+        wide = np.clip(wide.astype(np.float32) * k, 0, 255).astype(np.uint8)
+    core = np.clip(core, 1, 255).astype(np.uint8)
+    core = prepare_blockwise(core, trc, crs)
+    if abs(k - 1.0) > 0.002:
+        core = np.clip(core.astype(np.float32) * k, 0, 255).astype(np.uint8)
+    pw = os.path.join(CACHE, slug + '-wide-blend.tif')
+    pc = os.path.join(CACHE, slug + '-core-blend.tif')
+    for path, arr, tr in ((pw, wide, trw), (pc, core, trc)):
+        with rasterio.open(path, 'w', driver='GTiff', height=arr.shape[1], width=arr.shape[2], count=3,
+                           dtype='uint8', crs=crs, transform=tr) as d:
+            d.write(arr)
+    FEATHER = 1500.0
+    total = skipped = 0
+    srcs = {}
+    for tag, path in (('wide', pw), ('core', pc)):
+        s = rasterio.open(path)
+        left, top = s.transform.c, s.transform.f
+        l0, b0, l1, t1 = transform_bounds(s.crs, 'EPSG:4326', left,
+                                          top + s.height * s.transform.e,
+                                          left + s.width * s.transform.a, top)
+        srcs[tag] = (s, l0, b0, l1, t1, transform_bounds('EPSG:4326', s.crs, l0, b0, l1, t1))
+    sw, wl0, wb0, wl1, wt1, (wx0, wy0, wx1, wy1) = srcs['wide']
+    cx_m = 0.5 * (wx0 + wx1)
+    cy_m = 0.5 * (wy0 + wy1)
+    rad_m = 0.5 * min(wx1 - wx0, wy1 - wy0) - 200.0
+    for z in range(MINZ, MAXZ + 1):
+        tag = 'core' if z >= 16 else 'wide'
+        src, lon0, lat0, lon1, lat1, _ = srcs[tag]
+        x0, y0 = deg2num(lat1, lon0, z)
+        x1, y1 = deg2num(lat0, lon1, z)
+        for x in range(x0, x1 + 1):
+            for y in range(y0, y1 + 1):
+                tlat1, tlon0 = num2deg(x, y, z)
+                tlat0, tlon1 = num2deg(x + 1, y + 1, z)
+                if tlon1 < wl0 or tlon0 > wl1 or tlat1 < wb0 or tlat0 > wt1:
+                    skipped += 1
+                    continue
+                if tlon1 < lon0 or tlon0 > lon1 or tlat1 < lat0 or tlat0 > lat1:
+                    skipped += 1
+                    continue
+                l, b, r, t = transform_bounds('EPSG:4326', src.crs, tlon0, tlat0, tlon1, tlat1)
+                dst_tr = rasterio.transform.from_bounds(l, b, r, t, 256, 256)
+                out = np.zeros((3, 256, 256), dtype=np.uint8)
+                for i in range(3):
+                    reproject(source=rasterio.band(src, i + 1), destination=out[i],
+                              dst_transform=dst_tr, dst_crs=src.crs,
+                              resampling=rasterio.enums.Resampling.bilinear)
+                rgb = np.transpose(out, (1, 2, 0))
+                yy, xx = np.mgrid[0:256, 0:256]
+                px = dst_tr.c + (xx + 0.5) * dst_tr.a
+                py = dst_tr.f + (yy + 0.5) * dst_tr.e
+                dist = np.hypot(px - cx_m, py - cy_m)
+                tt = np.clip((rad_m - dist) / FEATHER, 0, 1)
+                a = tt * tt * (3.0 - 2.0 * tt)
+                if a.max() <= 0.002:
+                    skipped += 1
+                    continue
+                if a.min() < 0.999:
+                    soft = np.asarray(Image.fromarray(rgb, 'RGB').filter(ImageFilter.GaussianBlur(1.6)))
+                    w = ((1.0 - a) * 0.85)[..., None]
+                    rgb = np.clip(rgb.astype(np.float32) * (1.0 - w) + soft.astype(np.float32) * w, 0, 255).astype(np.uint8)
+                rgba = np.dstack([rgb, (a * 255).astype(np.uint8)])
+                d2 = os.path.join(OUT, slug, str(z), str(x))
+                os.makedirs(d2, exist_ok=True)
+                Image.fromarray(rgba, 'RGBA').save(os.path.join(d2, f'{y}.webp'), quality=82, method=4)
+                total += 1
+    for s in srcs.values():
+        s[0].close()
+    for path in (pw, pc):
+        if os.path.exists(path):
+            os.remove(path)
+    meta = {'slug': slug, 'scene': used or [], 'datetime': when, 'crs': str(crs),
+            'radius_km': wide_km, 'core_km': core_km, 'resolution_m': 2, 'tiles': total,
+            'minzoom': MINZ, 'maxzoom': MAXZ, 'ext': 'webp', 'tone_gain': round(k, 3),
+            'tone_residue': round(resid, 2),
+            'bbox': [wl0, wb0, wl1, wt1],
+            'source': {'name': 'CBERS-4A/WPM PCA fused (INPE, Brazil Data Cube)',
+                       'license': 'CC BY 4.0', 'collection': COLL}}
+    json.dump(meta, open(os.path.join(OUT, slug, 'meta.json'), 'w'), ensure_ascii=False, indent=1)
+    print(' tiles', total, 'parciais', skipped, flush=True)
 
 def tile(slug, arr, tr, crs, used=None, when=None):
     """Recorta os tiles direto do GeoTIFF em cache, por reproject.
@@ -507,5 +645,26 @@ if __name__ == '__main__':
         if a.startswith('--radius='):
             radius = float(a.split('=', 1)[1])
     tile_only = '--tile-only' in sys.argv
+    if '--tile-wide' in sys.argv:
+        wide_km = core_km = None
+        for a in sys.argv[1:]:
+            if a.startswith('--wide='):
+                wide_km = float(a.split('=', 1)[1])
+            if a.startswith('--core='):
+                core_km = float(a.split('=', 1)[1])
+        for slug in (args or ['pocos-de-caldas']):
+            pw = os.path.join(CACHE, slug + '-wide.tif')
+            pc = os.path.join(CACHE, slug + '-core.tif')
+            if not (os.path.exists(pw) and os.path.exists(pc)):
+                print(slug, 'sem cache wide/core'); continue
+            with rasterio.open(pw) as c:
+                wide = c.read(); trw = c.transform; crs = c.crs
+            with rasterio.open(pc) as c:
+                core = c.read(); trc = c.transform
+            side = os.path.join(CACHE, slug + '-wide.json')
+            info = json.load(open(side)) if os.path.exists(side) else {}
+            tile_wide(slug, wide, trw, core, trc, crs, info.get('scene'), info.get('datetime'),
+                      wide_km or info.get('wide_km') or 8.0, core_km or info.get('core_km') or 2.5)
+        sys.exit(0)
     for slug in (args or ['pocos-de-caldas']):
         bake(slug, fetch_only=fetch_only, tile_only=tile_only, radius_km=radius)
