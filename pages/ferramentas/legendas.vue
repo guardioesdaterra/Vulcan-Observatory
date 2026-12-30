@@ -1,6 +1,6 @@
 <template>
   <main class="subtitle-page">
-    <SubtitleEditor :locale="locale" :transcribe="transcribe" :embedded="embedded" :initial="initial" :source="source" :apply="apply" :apply-label="applyLabel" />
+    <SubtitleEditor :locale="uiLocale" :transcribe="transcribe" :embedded="embedded" :initial="initial" :source="source" :apply="apply" :apply-label="applyLabel" />
     <nav v-if="!embedded" class="subtitle-return" :aria-label="l('Outras ferramentas','Other tools')"><NuxtLink to="/ferramentas/reels/">{{ l('Abrir Corta! para criar reels','Open Corta! to create reels') }} ↗</NuxtLink></nav>
   </main>
 </template>
@@ -11,11 +11,14 @@ import type { Cue, TranscribeFile } from '../../utils/corta/subtitle-types'
 definePageMeta({ dedicatedContribution: true })
 const route = useRoute()
 const { locale } = useLocale()
-const l = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
+// Embutido, a moldura manda no idioma: o Estúdio de filmes e o Corta são em
+// português, então o padrão é pt (?lang=en só se um hospedeiro pedir inglês).
+const embedded = computed(() => route.query.embed === '1')
+const uiLocale = computed<string>(() => (embedded.value ? (route.query.lang === 'en' ? 'en' : 'pt') : locale.value))
+const l = (pt: string, en: string) => (uiLocale.value === 'en' ? en : pt)
 const base = useRuntimeConfig().app.baseURL.replace(/\/?$/, '/') + 'ferramentas/reels/'
 // Modo embutido: aberto pelo Corta numa moldura, com as falas do reel e o botão
 // "Aplicar aos reels" devolvendo o resultado por postMessage para o app do Corta.
-const embedded = computed(() => route.query.embed === '1')
 const initial = ref<Omit<Cue, 'id'>[]>([])
 // Quem embute pode renomear o botão de aplicar (no Estúdio de filmes: guardar as falas).
 const applyLabel = computed(() => (typeof route.query.rotulo === 'string' ? route.query.rotulo : undefined))
