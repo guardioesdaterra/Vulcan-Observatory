@@ -93,7 +93,7 @@ const estatico = (p?: string) => !!p && p.endsWith('/')
 const HUB: { slug: string; nome: string; to: string; cat: string; pt: string; en: string }[] = [
   { slug: 'editor', nome: 'Vulcão Editor', to: '/ferramentas/editor/', cat: 'video', pt: 'Vídeo, conversor e áudio num lugar só', en: 'Video, converter and audio in one place' },
   { slug: 'converter', nome: 'Conversor', to: '/ferramentas/converter/', cat: 'video', pt: 'Converte e corta vídeo e áudio no navegador', en: 'Converts and cuts video and audio in the browser' },
-  { slug: 'audio', nome: 'Áudio', to: '/ferramentas/audio/', cat: 'audio', pt: 'Corta, junta e normaliza o áudio', en: 'Cuts, joins and normalises audio' },
+  { slug: 'audio', nome: 'Áudio', to: '/ferramentas/audio/', cat: 'audio', pt: 'Editor de áudio (Wavacity) no tema do Vulcão: corta, junta e normaliza', en: 'Audio editor (Wavacity) in the Vulcão theme: cut, join and normalise' },
   { slug: 'docs', nome: 'Docs', to: '/ferramentas/docs/', cat: 'docs', pt: 'Livros em páginas e arquivos do Word', en: 'Paged books and Word files' },
   { slug: 'planilhas', nome: 'Planilhas', to: '/ferramentas/planilhas/', cat: 'docs', pt: 'Planilhas no navegador, salvas no aparelho', en: 'Spreadsheets in the browser, saved on the device' },
   { slug: 'apresentacoes', nome: 'Apresentações', to: '/ferramentas/apresentacoes/', cat: 'docs', pt: 'Slides no navegador, com exportação para PowerPoint', en: 'Slides in the browser, with PowerPoint export' },
