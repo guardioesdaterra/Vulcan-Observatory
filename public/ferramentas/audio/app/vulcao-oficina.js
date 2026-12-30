@@ -341,7 +341,7 @@
           '<input type="range" data-p="' + f.id + '.' + p.k + '" min="' + p.min + '" max="' + p.max +
           '" step="' + p.step + '" value="' + p.val + '"><b>' + p.val + '</b></label>';
       }).join('');
-      var extra = f.eq ? '<div id="vo-eq-mount"></div>' : '';
+      var extra = f.eq ? '<div class="eq-barra"><button type="button" class="vq-mini" id="vo-eq-janela" title="Abrir o EQ numa janela grande">Abrir janela do EQ ⤢</button></div><div id="vo-eq-mount"></div>' : '';
       return '<div class="fx"><label class="cab"><input type="checkbox" data-fx="' + f.id + '"><b>' + f.nome + '</b></label>' +
         '<div class="params">' + ps + extra + '</div></div>';
     }).join('');
@@ -405,8 +405,10 @@
       if (buffer) {
         var cs = [];
         for (var ci = 0; ci < buffer.numberOfChannels; ci++) cs.push(buffer.getChannelData(ci));
-        eqComp.espectro(cs, buffer.sampleRate);
+        alimentarEspectro(cs, buffer.sampleRate);
       }
+      var bJan = el.querySelector('#vo-eq-janela');
+      if (bJan) bJan.addEventListener('click', abrirJanelaEq);
     }
     document.getElementById('vo-of-fechar').addEventListener('click', function () { el.hidden = true; });
     var arq = document.getElementById('vo-pl-arquivo');
@@ -494,6 +496,25 @@
 
   // resposta em frequência da EQ, medida pelo próprio navegador
   var eqComp = null;   // componente VULCAO_EQ montado no painel
+  var eqJanela = null; // componente montado na janela grande
+  var ultimoEsp = null;
+
+  function alimentarEspectro(canais, taxa) {
+    ultimoEsp = { canais: canais, taxa: taxa };
+    if (eqComp) eqComp.espectro(canais, taxa);
+    if (eqJanela) eqJanela.espectro(canais, taxa);
+  }
+
+  function abrirJanelaEq() {
+    if (!window.VULCAO_EQ || !eqComp || eqJanela) return;
+    eqJanela = window.VULCAO_EQ.abrirJanela({
+      unidades: eqComp.unidades,          // mesmo estado das faixas do painel
+      subtitulo: buffer ? 'arquivo aberto' : 'sem áudio carregado',
+      aoMudar: function () { if (eqComp) eqComp.redesenhar(); },
+      aoFechar: function () { eqJanela = null; if (eqComp) eqComp.redesenhar(); }
+    });
+    if (ultimoEsp) eqJanela.espectro(ultimoEsp.canais, ultimoEsp.taxa);
+  }
 
   function aviso(txt) {
     var el = document.getElementById('vo-of-arq');
@@ -678,7 +699,7 @@
     if (eqComp && b) {
       var cs2 = [];
       for (var c4 = 0; c4 < b.numberOfChannels; c4++) cs2.push(b.getChannelData(c4));
-      eqComp.espectro(cs2, b.sampleRate);
+      alimentarEspectro(cs2, b.sampleRate);
     }
   } };
 })();

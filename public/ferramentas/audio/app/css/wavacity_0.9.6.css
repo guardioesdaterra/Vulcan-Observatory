@@ -623,6 +623,25 @@ body::before {
 .vq-mini { font: inherit; font-size: 11px; color: var(--vo-ink); background: #17100d; border: 1px solid var(--vo-hair); border-radius: 7px; padding: 3px 8px; cursor: pointer; }
 .vq-mini:hover { border-color: var(--vo-orange); color: var(--vo-orange); }
 .vq-lig { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: #b9ae9f; }
+.vq-janela { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center;
+  padding: 16px; box-sizing: border-box; background: rgba(6,5,4,.9); }
+.vq-janela-cx { width: min(1520px, 96vw); height: min(920px, 93vh); display: flex; flex-direction: column;
+  background: #0b0a09; border: 1px solid var(--vo-hair); border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.85); overflow: hidden; }
+.vq-janela-cx header { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-bottom: 1px solid var(--vo-hair); }
+.vq-janela-cx header b { color: var(--vo-orange); font-size: 12px; letter-spacing: .09em; }
+.vq-janela-sub { flex: 1 1 auto; font-size: 11px; color: var(--vo-mut); }
+.vq-janela-mount { flex: 1 1 auto; min-height: 0; display: flex; }
+.vq-janela-mount > .vq { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0;
+  border: 0; border-radius: 0; background: transparent; }
+.vq-grande .vq-tela { flex: 1 1 auto; height: auto; min-height: 0; }
+.vq-grande .vq-painel { width: 300px; padding: 10px; }
+.vq-grande .vq-knob { width: 82px; }
+.vq-grande .vq-knob canvas { width: 70px; height: 70px; }
+.vq-grande .vq-knob span { font-size: 9.5px; }
+.vq-grande .vq-knob b { font-size: 11.5px; }
+.vq-grande .vq-painel-nome { font-size: 11.5px; }
+.vq-grande .vq-lista { flex: 0 0 auto; max-height: 132px; overflow: auto; }
+.eq-barra { margin: 6px 0 4px; }
 .vq-tela { position: relative; height: clamp(260px, 44vh, 420px); border-radius: 8px; overflow: hidden; border: 1px solid rgba(63,48,41,.7); }
 .vq-cv { display: block; width: 100%; height: 100%; cursor: crosshair; }
 .vq-lista { margin-top: 6px; }
@@ -651,6 +670,7 @@ body::before {
 .vq-faixa button { font: inherit; font-size: 11px; line-height: 1; color: var(--vo-mut); background: none; border: 0; cursor: pointer; padding: 0; }
 .vq-faixa button:hover { color: var(--vo-orange); }
 .vq-rodape { display: flex; flex-direction: column; gap: 4px; margin-top: 7px; }
+.vq-global[hidden] { display: none; }
 .vq-global { gap: 8px; flex-wrap: wrap; font-size: 10.5px; color: #b9ae9f; }
 .vq-global label { display: inline-flex; align-items: center; gap: 4px; }
 .vq-global input[type=number] { width: 52px; font: inherit; font-size: 10.5px; color: var(--vo-ink); background: #17100d; border: 1px solid var(--vo-hair); border-radius: 5px; padding: 2px 3px; }
