@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T16:20:36.552Z",
+ "generated_at": "2026-12-30T17:46:47.272Z",
  "cities": [
   {
    "slug": "caldas",
@@ -25,13 +25,15 @@
     "news": 40,
     "camara": 15,
     "photos": 18,
-    "species": 614,
+    "species": 615,
     "culture": 107,
     "pnab_links": 2,
     "ucs": 1,
     "osm_areas": 2
    },
-   "failed": []
+   "failed": [
+    "falls"
+   ]
   },
   {
    "slug": "aguas-da-prata",
