@@ -3146,13 +3146,19 @@
   }
 
   // mapeamento dB -> % do curso: 0 dB no MEIO, +6 no topo, negativos comprimidos
-  // taper continuo: 0 em 50%, +6 em 0%, -infinito em 100%, mesma inclinacao nos dois lados do zero
-  var MX_B = 60, MX_A = 0.6, MX_L = Math.log(1 + 0.6 * 60);
+  // regua uniforme: todos os passos entre rotulos consecutivos com o mesmo tamanho
+  var MX_VALS = [6, 0, -6, -12, -18, -24, -36, -48, -60];
   function mxPct(db) {
     var d = Number(db) || 0;
-    if (d >= 0) return 50 - (50 / 6) * Math.min(6, d);
-    var v = Math.min(MX_B, -d);
-    return 50 + 50 * Math.log(1 + MX_A * v) / MX_L;
+    var n = MX_VALS.length - 1;
+    if (d >= MX_VALS[0]) return 0;
+    for (var i = 1; i <= n; i++) {
+      if (d >= MX_VALS[i]) {
+        var t = (MX_VALS[i - 1] - d) / (MX_VALS[i - 1] - MX_VALS[i]);
+        return ((i - 1) + t) * (100 / n);
+      }
+    }
+    return 100;
   }
   var MX_ROT = [['+6', 6], ['0', 0], ['−6', -6], ['−12', -12], ['−18', -18], ['−24', -24], ['−36', -36], ['−48', -48], ['−∞', -60]];
   function mxPosicoes() {
@@ -4103,13 +4109,19 @@
     return t;
   }
 
-  // taper continuo: 0 em 50%, +6 em 0%, -infinito em 100%, mesma inclinacao nos dois lados do zero
-  var MX_B = 60, MX_A = 0.6, MX_L = Math.log(1 + 0.6 * 60);
+  // regua uniforme: todos os passos entre rotulos consecutivos com o mesmo tamanho
+  var MX_VALS = [6, 0, -6, -12, -18, -24, -36, -48, -60];
   function mxPct(db) {
     var d = Number(db) || 0;
-    if (d >= 0) return 50 - (50 / 6) * Math.min(6, d);
-    var v = Math.min(MX_B, -d);
-    return 50 + 50 * Math.log(1 + MX_A * v) / MX_L;
+    var n = MX_VALS.length - 1;
+    if (d >= MX_VALS[0]) return 0;
+    for (var i = 1; i <= n; i++) {
+      if (d >= MX_VALS[i]) {
+        var t = (MX_VALS[i - 1] - d) / (MX_VALS[i - 1] - MX_VALS[i]);
+        return ((i - 1) + t) * (100 / n);
+      }
+    }
+    return 100;
   }
   var MX_ROT = [['+6', 6], ['0', 0], ['−6', -6], ['−12', -12], ['−18', -18], ['−24', -24], ['−36', -36], ['−48', -48], ['−∞', -60]];
   function mxPosicoes() {
