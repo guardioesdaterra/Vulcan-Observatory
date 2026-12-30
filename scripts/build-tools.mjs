@@ -12,7 +12,9 @@ const site = join(root, '.output/public');
 
 const APPS = [
   {dir: 'tools-art/converter', out: 'ferramentas/converter/app', nome: 'Converter e cortar', core: '@ffmpeg/core'},
-  {dir: 'tools-art/audio', out: 'ferramentas/audio/app', nome: 'Editor de áudio'},
+  // Editor de áudio: desde 30/12 o app publicado em /ferramentas/audio/app/ é o
+  // nosso build do Wavacity (public/ferramentas/audio/app), então o build do
+  // tools-art/audio saiu daqui — ele apagava a pasta e voltava o editor antigo.
   {dir: 'tools-art/editor', out: 'ferramentas/editor/app', nome: 'Vulcão Editor'},
   {dir: 'tools-art/docs', out: 'ferramentas/docs/app', nome: 'Vulcão Docs'},
 ];
