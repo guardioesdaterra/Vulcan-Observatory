@@ -1,0 +1,157 @@
+{
+ "slug": "divinolandia",
+ "nome": "Divinolândia",
+ "uf": "SP",
+ "ibge": "3513900",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2023,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "microdados_ed_basica_2023.csv",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 9,
+  "por_rede": {
+   "Municipal": 7,
+   "Estadual": 1,
+   "Privada": 1
+  },
+  "matriculas": {
+   "total": 1925,
+   "infantil": 524,
+   "fundamental": 1125,
+   "medio": 276,
+   "eja": 0
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "35278099",
+   "nome": "EUCLIDES DA CUNHA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 499,
+    "infantil": 0,
+    "fundamental": 499,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35067416",
+   "nome": "MOACYR LOPES DE CARVALHO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 424,
+    "infantil": 264,
+    "fundamental": 160,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35019239",
+   "nome": "EDUARDO VICENTE NASSER DEPUTADO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 382,
+    "infantil": 0,
+    "fundamental": 106,
+    "medio": 276,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35221818",
+   "nome": "GERMINAL FERRARI PROFESSOR EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "CAMPESTRINHO",
+   "matriculas": {
+    "total": 199,
+    "infantil": 48,
+    "fundamental": 151,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35577492",
+   "nome": "CRECHE ESCOLA SUELI RAIMUNDO GONCALVES",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 137,
+    "infantil": 137,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35221797",
+   "nome": "JOSE PEREIRA DA SILVA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "RIBEIRAO DO SANTO ANTONIO",
+   "matriculas": {
+    "total": 116,
+    "infantil": 24,
+    "fundamental": 92,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35582566",
+   "nome": "COLEGIO EDUQUE",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 84,
+    "infantil": 23,
+    "fundamental": 61,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35221806",
+   "nome": "JOSE ALVARES CANHA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "TRES BARRAS",
+   "matriculas": {
+    "total": 82,
+    "infantil": 28,
+    "fundamental": 54,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35429417",
+   "nome": "CENTRO MUNICIPAL DE APRENDIZAGEM E INCLUSAO SOCIAL CMAIS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "NOVA DIVINOLANDIA",
+   "matriculas": {
+    "total": 2,
+    "infantil": 0,
+    "fundamental": 2,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

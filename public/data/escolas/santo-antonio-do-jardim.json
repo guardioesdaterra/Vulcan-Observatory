@@ -1,0 +1,114 @@
+{
+ "slug": "santo-antonio-do-jardim",
+ "nome": "Santo Antônio do Jardim",
+ "uf": "SP",
+ "ibge": "3548104",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2023,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "microdados_ed_basica_2023.csv",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 6,
+  "por_rede": {
+   "Estadual": 2,
+   "Municipal": 4
+  },
+  "matriculas": {
+   "total": 1276,
+   "infantil": 262,
+   "fundamental": 741,
+   "medio": 273,
+   "eja": 0
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "35020679",
+   "nome": "JOSE JUSTINO DE OLIVEIRA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 467,
+    "infantil": 0,
+    "fundamental": 256,
+    "medio": 211,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35283061",
+   "nome": "ROMUALDO DE SOUZA BRITO EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 335,
+    "infantil": 0,
+    "fundamental": 335,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35919366",
+   "nome": "BAIRRO JAGUARI",
+   "rede": "Estadual",
+   "localizacao": "Rural",
+   "bairro": "BAIRRO JAGUARI",
+   "matriculas": {
+    "total": 212,
+    "infantil": 0,
+    "fundamental": 150,
+    "medio": 62,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35085169",
+   "nome": "LEOCADIA SOBOLEWSKA NAMEM PROFESSORA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 139,
+    "infantil": 139,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35434346",
+   "nome": "MARIO COVAS GOVERNADOR EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM PRIMAVERA",
+   "matriculas": {
+    "total": 94,
+    "infantil": 94,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35299388",
+   "nome": "MAGDALENA DUARTE TEIXEIRA ORMASTRONI EMEI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM PRIMAVERA",
+   "matriculas": {
+    "total": 29,
+    "infantil": 29,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

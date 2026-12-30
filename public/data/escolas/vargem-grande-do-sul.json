@@ -1,0 +1,423 @@
+{
+ "slug": "vargem-grande-do-sul",
+ "nome": "Vargem Grande do Sul",
+ "uf": "SP",
+ "ibge": "3556404",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2023,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "microdados_ed_basica_2023.csv",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 28,
+  "por_rede": {
+   "Estadual": 7,
+   "Privada": 6,
+   "Municipal": 15
+  },
+  "matriculas": {
+   "total": 8291,
+   "infantil": 1940,
+   "fundamental": 4499,
+   "medio": 1448,
+   "eja": 146
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "35905665",
+   "nome": "JOSE GILBERTO DE OLIVEIRA SOUZA PROFESSOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOLORES",
+   "matriculas": {
+    "total": 1025,
+    "infantil": 0,
+    "fundamental": 388,
+    "medio": 511,
+    "eja": 126
+   }
+  },
+  {
+   "co_entidade": "35113049",
+   "nome": "D PEDRO II ESCOLA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 704,
+    "infantil": 146,
+    "fundamental": 358,
+    "medio": 154,
+    "eja": 20
+   }
+  },
+  {
+   "co_entidade": "35446385",
+   "nome": "NAIR BOLONHA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "COHAB NOVA VARGEM GRANDE",
+   "matriculas": {
+    "total": 655,
+    "infantil": 179,
+    "fundamental": 476,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35391049",
+   "nome": "VARGEM GRANDE DO SUL ETEC DE",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SAO JOSE",
+   "matriculas": {
+    "total": 562,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 330,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35900576",
+   "nome": "ACHILES RODRIGUES PROFESSOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "HOMERO CORREA LEITE",
+   "matriculas": {
+    "total": 475,
+    "infantil": 0,
+    "fundamental": 279,
+    "medio": 196,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35245513",
+   "nome": "MARIO BENI EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SAO JOSE",
+   "matriculas": {
+    "total": 465,
+    "infantil": 129,
+    "fundamental": 336,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35019057",
+   "nome": "ALEXANDRE FLEMING",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 440,
+    "infantil": 0,
+    "fundamental": 304,
+    "medio": 136,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35243139",
+   "nome": "DONIZETTI PADRE CRECHE E EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA POLAR",
+   "matriculas": {
+    "total": 439,
+    "infantil": 197,
+    "fundamental": 242,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35149184",
+   "nome": "ANTONIO COURY EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SANTA MARTA",
+   "matriculas": {
+    "total": 431,
+    "infantil": 122,
+    "fundamental": 309,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35019021",
+   "nome": "BENJAMIN BASTOS",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 424,
+    "infantil": 0,
+    "fundamental": 424,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35436434",
+   "nome": "FRANCISCO RIBEIRO CARRIL PROF EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 391,
+    "infantil": 108,
+    "fundamental": 283,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35019033",
+   "nome": "GILBERTO GIRALDI",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM BELA VISTA",
+   "matriculas": {
+    "total": 357,
+    "infantil": 0,
+    "fundamental": 236,
+    "medio": 121,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35468927",
+   "nome": "EXTERNATO VARGEM COLEGIO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 287,
+    "infantil": 84,
+    "fundamental": 203,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35243127",
+   "nome": "HENRIQUE DE BRITO NOVAES PROFESSOR EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA SANTANA",
+   "matriculas": {
+    "total": 257,
+    "infantil": 65,
+    "fundamental": 192,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35009564",
+   "nome": "EMEB PROF FLAVIO IARED",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM FORTALEZA",
+   "matriculas": {
+    "total": 229,
+    "infantil": 0,
+    "fundamental": 229,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35480587",
+   "nome": "GERALDO CARA RINALDI CRECHE EMEI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SANTO EXPEDITO",
+   "matriculas": {
+    "total": 147,
+    "infantil": 147,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35142803",
+   "nome": "NOVA ERA E ESPELHO MAGICO COLEGIO",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 122,
+    "infantil": 28,
+    "fundamental": 94,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35005531",
+   "nome": "CRECHE MUNICIPAL MARIA PEREIRA DA FONSECA D ZINHA CORDEIRO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM FORTALEZA",
+   "matriculas": {
+    "total": 116,
+    "infantil": 116,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35149172",
+   "nome": "ALICE HELENA GIOVANELLI JOAO CRECHE E EMEI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM SANTA MARTA",
+   "matriculas": {
+    "total": 113,
+    "infantil": 113,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35243115",
+   "nome": "DARCI TRONCOSO PERES DE CARVALHO PROFA EMEB",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM FORTALEZA",
+   "matriculas": {
+    "total": 101,
+    "infantil": 101,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35094912",
+   "nome": "IRMA GERTRUDES E EMEI PEIXINHO DOURADO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM DOLORES",
+   "matriculas": {
+    "total": 94,
+    "infantil": 94,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35067441",
+   "nome": "CEZARINA CRECHE E EMEI AMOR PERFEITO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA SANTANA",
+   "matriculas": {
+    "total": 92,
+    "infantil": 92,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35409753",
+   "nome": "COLEGIO VITORIA",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 88,
+    "infantil": 28,
+    "fundamental": 60,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35009333",
+   "nome": "CRECHE MUNICIPAL EVANGELINE CIACCO DE OLIVEIRA D EVANGE",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "JARDIM FERRI",
+   "matriculas": {
+    "total": 85,
+    "infantil": 85,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35275037",
+   "nome": "VIRGINIA LOPES RUIZ DONA CRECHE E EMEI",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "VILA SANTA TEREZINHA",
+   "matriculas": {
+    "total": 80,
+    "infantil": 80,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35190974",
+   "nome": "ESCOLA DE EDUCACAO ESPECIAL FRANCISCO THOMAZ CINTRA DE ANDRADE",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "VILA SANTANA",
+   "matriculas": {
+    "total": 73,
+    "infantil": 2,
+    "fundamental": 71,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35007815",
+   "nome": "COLEGIO MONTESSORI COC",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 39,
+    "infantil": 24,
+    "fundamental": 15,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "35459872",
+   "nome": "CEL JTO A EE BENJAMIN BASTOS",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 0,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

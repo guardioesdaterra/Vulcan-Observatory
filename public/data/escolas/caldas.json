@@ -1,0 +1,255 @@
+{
+ "slug": "caldas",
+ "nome": "Caldas",
+ "uf": "MG",
+ "ibge": "3110301",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2023,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "microdados_ed_basica_2023.csv",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 16,
+  "por_rede": {
+   "Estadual": 6,
+   "Municipal": 8,
+   "Privada": 2
+  },
+  "matriculas": {
+   "total": 2486,
+   "infantil": 520,
+   "fundamental": 1368,
+   "medio": 376,
+   "eja": 177
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "31124192",
+   "nome": "EE VICENTE LANDI JUNIOR",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "SANTA CRUZ",
+   "matriculas": {
+    "total": 469,
+    "infantil": 0,
+    "fundamental": 122,
+    "medio": 321,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124141",
+   "nome": "EM PRESIDENTE CRISPIM JACQUES BIAS FORTES",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTA CRUZ",
+   "matriculas": {
+    "total": 453,
+    "infantil": 0,
+    "fundamental": 453,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124184",
+   "nome": "EE SOUZA NOVAIS",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 421,
+    "infantil": 0,
+    "fundamental": 421,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124168",
+   "nome": "EM DR PAIVA DE OLIVEIRA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "POCINHOS DO RIO VERDE",
+   "matriculas": {
+    "total": 202,
+    "infantil": 202,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124214",
+   "nome": "CESEC PROFESSORA ELVIRA RODRIGUES PEREIRA",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 163,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 163
+   }
+  },
+  {
+   "co_entidade": "31125946",
+   "nome": "EM JOAO FERREIRA ELIAS AMARANTE",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "LARANJEIRAS DE CALDAS",
+   "matriculas": {
+    "total": 122,
+    "infantil": 28,
+    "fundamental": 94,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31268984",
+   "nome": "EM MAURO FRANCO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SAO PEDRO DE CALDAS",
+   "matriculas": {
+    "total": 120,
+    "infantil": 39,
+    "fundamental": 81,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124222",
+   "nome": "EM DE SANTANA DE CALDAS",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTANA DE CALDAS",
+   "matriculas": {
+    "total": 100,
+    "infantil": 35,
+    "fundamental": 65,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31366323",
+   "nome": "CEMEI PROFESSORA ROSAURA GENEROSO",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 94,
+    "infantil": 94,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31125741",
+   "nome": "COLEGIO MUNICIPAL URIEL ALVIM",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "SANTA CRUZ",
+   "matriculas": {
+    "total": 65,
+    "infantil": 0,
+    "fundamental": 0,
+    "medio": 46,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31288292",
+   "nome": "CRECHE CASULO SANTA CRUZ",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "SANTA CRUZ",
+   "matriculas": {
+    "total": 62,
+    "infantil": 62,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31124231",
+   "nome": "EE JOSE FRANCO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 60,
+    "infantil": 0,
+    "fundamental": 60,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31322610",
+   "nome": "EE INDIGENA XUCURU KARIRI WARKANA DE ARUANA",
+   "rede": "Estadual",
+   "localizacao": "Rural",
+   "bairro": "PECUARIA",
+   "matriculas": {
+    "total": 47,
+    "infantil": 1,
+    "fundamental": 34,
+    "medio": 4,
+    "eja": 8
+   }
+  },
+  {
+   "co_entidade": "31288322",
+   "nome": "CRECHE CASULO ESPERANCA BRETAS",
+   "rede": "Privada",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 46,
+    "infantil": 46,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31377929",
+   "nome": "EE DE EDUCACAO INFANTIL ENSINO FUNDAMENTAL - ANOS INICIAIS E FINAIS E ENSINO MEDIO",
+   "rede": "Estadual",
+   "localizacao": "Rural",
+   "bairro": "RIO VERDE",
+   "matriculas": {
+    "total": 45,
+    "infantil": 13,
+    "fundamental": 21,
+    "medio": 5,
+    "eja": 6
+   }
+  },
+  {
+   "co_entidade": "31125881",
+   "nome": "EM STA TEREZINHA II",
+   "rede": "Municipal",
+   "localizacao": "Rural",
+   "bairro": "RIO PARDO",
+   "matriculas": {
+    "total": 17,
+    "infantil": 0,
+    "fundamental": 17,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}

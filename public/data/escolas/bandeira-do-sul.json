@@ -1,0 +1,72 @@
+{
+ "slug": "bandeira-do-sul",
+ "nome": "Bandeira do Sul",
+ "uf": "MG",
+ "ibge": "3105301",
+ "fonte": {
+  "nome": "INEP — Censo Escolar da Educação Básica",
+  "edicao": 2023,
+  "url": "https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar",
+  "arquivo": "microdados_ed_basica_2023.csv",
+  "criterio": "escolas com TP_SITUACAO_FUNCIONAMENTO = 1 (em atividade)",
+  "coletado_em": "2026-12-30"
+ },
+ "totais": {
+  "escolas": 3,
+  "por_rede": {
+   "Estadual": 1,
+   "Municipal": 2
+  },
+  "matriculas": {
+   "total": 1301,
+   "infantil": 356,
+   "fundamental": 688,
+   "medio": 195,
+   "eja": 24
+  }
+ },
+ "escolas": [
+  {
+   "co_entidade": "31123897",
+   "nome": "EE JOSE BANDEIRA DE CARVALHO",
+   "rede": "Estadual",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 545,
+    "infantil": 0,
+    "fundamental": 288,
+    "medio": 195,
+    "eja": 24
+   }
+  },
+  {
+   "co_entidade": "31268976",
+   "nome": "EM PROFA ADELAIDE MUNIZ DA SILVA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "CENTRO",
+   "matriculas": {
+    "total": 400,
+    "infantil": 0,
+    "fundamental": 400,
+    "medio": 0,
+    "eja": 0
+   }
+  },
+  {
+   "co_entidade": "31355011",
+   "nome": "CENTRO MUNICIPAL DE EDUCACAO INFANTIL LUIZ CARLOS VIANA",
+   "rede": "Municipal",
+   "localizacao": "Urbana",
+   "bairro": "RESIDENCIAL REZENDE",
+   "matriculas": {
+    "total": 356,
+    "infantil": 356,
+    "fundamental": 0,
+    "medio": 0,
+    "eja": 0
+   }
+  }
+ ]
+}
