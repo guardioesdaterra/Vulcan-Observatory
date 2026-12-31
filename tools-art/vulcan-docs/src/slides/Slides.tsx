@@ -123,6 +123,17 @@ export default function Slides({
   const [renaming, setRenaming] = React.useState<string | null>(null);
   const [apresentando, setApresentando] = React.useState(false);
   const [compartilhar, setCompartilhar] = React.useState(false);
+  // o backend de links só sobe com o token Mycelium; até lá o painel fica
+  // atrás de flag (?sharebeta=1 ou localStorage) para ninguém achar um botão
+  // que responde 503
+  const betaCompartilhar = React.useMemo(() => {
+    try {
+      if (new URLSearchParams(location.search).get("sharebeta") === "1") return true;
+      return localStorage.getItem("vulcao.slides.sharebeta") === "1";
+    } catch {
+      return false;
+    }
+  }, []);
   const [acesso, setAcesso] = React.useState<{ role: Papel; jwt: string; deckId: string } | null>(null);
   const [erroAcesso, setErroAcesso] = React.useState<string | null>(null);
   const [comentario, setComentario] = React.useState("");
@@ -583,8 +594,9 @@ export default function Slides({
   };
 
   return (
-    <div className="shell slides-shell">
+    <div className={"shell slides-shell" + (somenteLeitura ? " so-leitura" : "")}>
       {embed && railOpen && <div className="scrim" onClick={() => setRailOpen(false)} />}
+      {!somenteLeitura && (
       <aside className={"sidebar slides-rail" + (railOpen ? " open" : "")}>
         <div className="ws">
           <WolfMark size={22} />
@@ -734,6 +746,7 @@ export default function Slides({
           <span className="save-dot" /> Salvo neste aparelho
         </div>
       </aside>
+      )}
 
       <main className="slides-main">
         {erroAcesso && (
@@ -748,7 +761,7 @@ export default function Slides({
           </div>
         )}
         <header className="slides-top">
-          {embed && (
+          {embed && !somenteLeitura && (
             <button
               className="embed-rail-toggle"
               onClick={() => setRailOpen((v) => !v)}
@@ -776,7 +789,7 @@ export default function Slides({
                 ›
               </button>
             </span>
-            {!acesso && (
+            {!acesso && betaCompartilhar && (
               <button className="ghost-btn" onClick={() => setCompartilhar(true)}>
                 Compartilhar
               </button>
@@ -784,6 +797,7 @@ export default function Slides({
             <button className="ghost-btn presentar" onClick={() => setApresentando(true)}>
               <IconPlayerPlay size={14} /> Apresentar
             </button>
+            {!somenteLeitura && (
             <span className="top-sel">
             <select
               className="sl-select trans"
@@ -807,6 +821,7 @@ export default function Slides({
               <option value="none">transição: nenhuma</option>
             </select>
             </span>
+            )}
             <button
               className="ghost-btn"
               onClick={async () => {
@@ -823,9 +838,11 @@ export default function Slides({
             <button className="ghost-btn" onClick={exportPptx} disabled={busy}>
               <IconPresentation size={14} /> PowerPoint
             </button>
-            <button className="primary-btn" onClick={novoSlide}>
-              <IconPlus size={14} /> Slide
-            </button>
+            {!somenteLeitura && (
+              <button className="primary-btn" onClick={novoSlide}>
+                <IconPlus size={14} /> Slide
+              </button>
+            )}
           </div>
         </header>
 

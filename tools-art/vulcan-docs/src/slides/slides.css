@@ -505,3 +505,7 @@ body.reveal-viewport, html.reveal-viewport { background: #000 !important; }
   width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14);
   border-radius: 10px; padding: 10px 12px; color: #f5efe8; font: 400 13px "Inter Tight", system-ui;
 }
+
+/* modo link: o trilho some e o palco ocupa a largura toda */
+.slides-shell.so-leitura { grid-template-columns: minmax(0, 1fr) !important; }
+.slides-shell.so-leitura .slides-rail { display: none !important; }
