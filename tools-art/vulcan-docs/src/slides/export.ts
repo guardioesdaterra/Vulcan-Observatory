@@ -19,7 +19,13 @@ ${s.els
       : "";
     const caixa = `left:${e.x}px;top:${e.y}px;width:${e.w}px;height:${e.h}px;`;
     if (e.kind === "image" && e.src)
-      return `<div class="el img" style="${caixa}${padrao}"><img src="${e.src}" style="width:100%;height:100%;object-fit:contain;${filtro}"/></div>`;
+      // o lineart da imagem vai por CIMA dela, como no editor (.sl-pat);
+      // como background ele ficaria escondido atrás da foto
+      return `<div class="el img" style="${caixa}"><img src="${e.src}" style="width:100%;height:100%;object-fit:contain;${filtro}"/>${
+        e.pattern
+          ? `<i style="position:absolute;inset:0;background-image:url(&quot;${patternUrl(e.pattern)}&quot;);background-repeat:repeat"></i>`
+          : ""
+      }</div>`;
     return `<div class="el" style="${caixa}
   color:${e.color};font-size:${e.size}px;font-weight:${e.bold ? 700 : 400};
   font-style:${e.italic ? "italic" : "normal"};text-align:${e.align};
