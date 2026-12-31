@@ -15,6 +15,13 @@ import {
   IconFileTypePdf,
   IconPresentation,
   IconPhoto,
+  IconEye,
+  IconEyeOff,
+  IconLock,
+  IconLockOpen,
+  IconArrowUp,
+  IconArrowDown,
+  IconExternalLink,
   IconArrowBackUp,
   IconArrowForwardUp,
 } from "@tabler/icons-react";
@@ -27,6 +34,8 @@ import {
   blankSlide,
   newImage,
   newText,
+  patternUrl,
+  PATTERNS,
   uid,
   type El,
   type Slide,
@@ -63,6 +72,25 @@ const lerStore = (): Store => {
   }
   const deck = novoDeck();
   return { decks: [deck], activeId: deck.id };
+};
+
+// guias de alinhamento desenhadas direto no DOM: aparecem durante o arraste
+// sem depender de estado do React no meio do gesto
+const guias = (gx?: number, gy?: number) => {
+  const cv = document.querySelector(".slide-canvas") as HTMLElement | null;
+  const antigos = document.querySelectorAll(".sl-guide");
+  antigos.forEach((n) => n.remove());
+  if (!cv) return;
+  const r = cv.getBoundingClientRect();
+  const k = r.width / SLIDE_W;
+  const criar = (cls: string, css: string) => {
+    const i = document.createElement("i");
+    i.className = `sl-guide ${cls}`;
+    i.style.cssText = `position:fixed;z-index:9000;background:#9BE564;pointer-events:none;box-shadow:0 0 0 0.5px rgba(0,0,0,.35);${css}`;
+    document.body.appendChild(i);
+  };
+  if (gx !== undefined) criar("v", `left:${r.left + gx * k}px;top:${r.top}px;width:1px;height:${r.height}px`);
+  if (gy !== undefined) criar("h", `top:${r.top + gy * k}px;left:${r.left}px;height:1px;width:${r.width}px`);
 };
 
 const limitar = (e: El): El => ({
@@ -196,10 +224,62 @@ export default function Slides({
       ),
     );
 
+  const moverCamada = (id: string, dir: number) =>
+    aplicar((all) =>
+      all.map((s2, i) => {
+        if (i !== current) return s2;
+        const els = [...s2.els];
+        const k = els.findIndex((x) => x.id === id);
+        const j = k + dir;
+        if (k < 0 || j < 0 || j >= els.length) return s2;
+        [els[k], els[j]] = [els[j], els[k]];
+        return { ...s2, els };
+      })
+    );
+
+  const patchFiltro = (m: Partial<NonNullable<El["filters"]>>) => {
+    if (!sel) return;
+    const base = sel.filters ?? { brightness: 1, contrast: 1, saturate: 1, grayscale: false };
+    patchCom(sel.id, { filters: { ...base, ...m } });
+  };
+
   const patchCom = (id: string, over: Partial<El>) => {
     pushHistory();
     patch(id, over);
   };
+
+  // hook de verificação do PDF: com ?pdfdebug=1 o MESMO documento que vai para
+  // o frame de impressão é escrito num iframe visível, e __vulcaoPdfHtml()
+  // devolve o HTML exato para medir sem depender da janela de impressão
+  React.useEffect(() => {
+    if (!/[?&]pdfdebug=1/.test(location.search)) return;
+    let vivo = true;
+    (async () => {
+      const { toSlidesHtml, fontesEmbutidas } = await import("./export");
+      const css = await fontesEmbutidas();
+      const html = toSlidesHtml(slides, deck.title, css);
+      (window as unknown as { __vulcaoPdfHtml?: () => string }).__vulcaoPdfHtml = () => html;
+      if (!vivo) return;
+      let f = document.getElementById("vulcao-pdfdebug-frame") as HTMLIFrameElement | null;
+      if (!f) {
+        f = document.createElement("iframe");
+        f.id = "vulcao-pdfdebug-frame";
+        f.title = "Documento do PDF";
+        f.style.cssText =
+          "position:fixed;left:0;bottom:0;width:640px;height:360px;border:1px solid #f2603c;z-index:9999;background:#0a0a0a";
+        document.body.appendChild(f);
+      }
+      const d = f.contentDocument;
+      if (d) {
+        d.open();
+        d.write(html);
+        d.close();
+      }
+    })();
+    return () => {
+      vivo = false;
+    };
+  }, [slides, deck.title]);
 
   // escala do palco: 1280x720 cabe na largura disponível
   React.useEffect(() => {
@@ -312,7 +392,40 @@ export default function Slides({
   const scaleRef = React.useRef(scale);
   scaleRef.current = scale;
 
+  // ímã: encosta no centro e nas bordas do slide e nas bordas dos vizinhos
+  const ímã = (el: El, x: number, y: number) => {
+    const T = 9;
+    const visiveis = slide.els.filter((o) => o.id !== el.id && !o.hidden);
+    const alvosX = [0, SLIDE_W / 2, SLIDE_W, ...visiveis.flatMap((o) => [o.x, o.x + o.w / 2, o.x + o.w])];
+    const alvosY = [0, SLIDE_H / 2, SLIDE_H, ...visiveis.flatMap((o) => [o.y, o.y + o.h / 2, o.y + o.h])];
+    let bx = x;
+    let by = y;
+    let gx: number | undefined;
+    let gy: number | undefined;
+    for (const m of [x, x + el.w / 2, x + el.w]) {
+      for (const a of alvosX) {
+        if (Math.abs(m - a) < T) {
+          bx = x + (a - m);
+          gx = a;
+        }
+      }
+    }
+    for (const m of [y, y + el.h / 2, y + el.h]) {
+      for (const a of alvosY) {
+        if (Math.abs(m - a) < T) {
+          by = y + (a - m);
+          gy = a;
+        }
+      }
+    }
+    return { x: bx, y: by, gx, gy };
+  };
+
   const startDrag = (e: React.PointerEvent, el: El, mode: "move" | "resize") => {
+    if (el.locked && mode === "move") {
+      setSelected(el.id);
+      return;
+    }
     e.stopPropagation();
     setSelected(el.id);
     if (mode === "move" && editing === el.id) return;
@@ -328,11 +441,16 @@ export default function Slides({
       const dx = (ev.clientX - d.sx) / k;
       const dy = (ev.clientY - d.sy) / k;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-      if (d.mode === "move") patch(d.id, { x: d.ox + dx, y: d.oy + dy });
+      if (d.mode === "move") {
+        const alvo = ímã({ ...(slide.els.find((e) => e.id === d.id) as El), x: d.ox + dx, y: d.oy + dy }, d.ox + dx, d.oy + dy);
+        patch(d.id, { x: alvo.x, y: alvo.y });
+        guias(alvo.gx, alvo.gy);
+      }
       else patch(d.id, { w: Math.max(80, d.ow + dx), h: Math.max(40, d.oh + dy) });
     };
     const up = () => {
       drag.current = null;
+      guias();
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
@@ -510,6 +628,57 @@ export default function Slides({
             </button>
           ))}
         </div>
+
+        <div className="rail-head layers-head">
+          <span>Camadas</span>
+          <em>{slide.els.length}</em>
+        </div>
+        <div className="layers">
+          {[...slide.els].reverse().map((e) => (
+            <div key={e.id} className={"layer" + (e.id === selected ? " on" : "")}>
+              <button
+                className="layer-name"
+                onClick={() => setSelected(e.id)}
+                title={e.kind === "image" ? "Imagem" : e.text || "Texto"}
+              >
+                {e.kind === "image" ? "Imagem" : (e.text || "Texto").slice(0, 18)}
+              </button>
+              <button
+                className={"layer-ico" + (e.hidden ? " off" : "")}
+                title={e.hidden ? "Mostrar" : "Ocultar"}
+                onClick={() =>
+                  aplicar((all) => all.map((s2, i) => (i === current ? { ...s2, els: s2.els.map((x) => (x.id === e.id ? { ...x, hidden: !x.hidden } : x)) } : s2)))
+                }
+              >
+                {e.hidden ? <IconEyeOff size={13} /> : <IconEye size={13} />}
+              </button>
+              <button
+                className={"layer-ico" + (e.locked ? " on" : "")}
+                title={e.locked ? "Destravar" : "Travar"}
+                onClick={() =>
+                  aplicar((all) => all.map((s2, i) => (i === current ? { ...s2, els: s2.els.map((x) => (x.id === e.id ? { ...x, locked: !x.locked } : x)) } : s2)))
+                }
+              >
+                {e.locked ? <IconLock size={13} /> : <IconLockOpen size={13} />}
+              </button>
+              <button
+                className="layer-ico"
+                title="Subir"
+                onClick={() => moverCamada(e.id, 1)}
+              >
+                <IconArrowUp size={13} />
+              </button>
+              <button
+                className="layer-ico"
+                title="Descer"
+                onClick={() => moverCamada(e.id, -1)}
+              >
+                <IconArrowDown size={13} />
+              </button>
+            </div>
+          ))}
+          {!slide.els.length && <p className="layers-empty">Sem camadas neste slide.</p>}
+        </div>
         <div className="rail-foot">
           <span className="save-dot" /> Salvo neste aparelho
         </div>
@@ -574,7 +743,7 @@ export default function Slides({
           <button className="line-bg" title="Refazer (Ctrl+Shift+Z)" onClick={refazer} disabled={!future.length}>
             <IconArrowForwardUp size={13} />
           </button>
-          <span className="doc-tools-label">Texto</span>
+          <span className="doc-tools-label">Inserir</span>
           <button className="line-bg" onClick={() => addEl({ text: "Título", size: 72, serif: true })}>
             <IconTypography size={13} /> título
           </button>
@@ -632,6 +801,8 @@ export default function Slides({
               onClick={() => setSlide({ bg: c })}
             />
           ))}
+          {sel?.kind === "text" && (
+            <>
           <span className="doc-tools-label">Fonte</span>
           <button className="line-bg" title="Menor" onClick={() => sel && patchCom(sel.id, { size: Math.max(12, sel.size - 4) })}>
             A−
@@ -657,6 +828,89 @@ export default function Slides({
           <button className="line-bg" onClick={() => sel && patchCom(sel.id, { align: "right" })}>
             <IconAlignRight size={13} />
           </button>
+            </>
+          )}
+          {sel?.kind === "image" && (
+            <>
+              <span className="doc-tools-label">Imagem</span>
+              <label className="sl-slider" title="Luz">
+                <span>luz</span>
+                <input
+                  type="range" min="0.4" max="1.8" step="0.05"
+                  value={sel.filters?.brightness ?? 1}
+                  onChange={(ev) => patchFiltro({ brightness: Number(ev.target.value) })}
+                />
+              </label>
+              <label className="sl-slider" title="Contraste">
+                <span>cont</span>
+                <input
+                  type="range" min="0.4" max="2" step="0.05"
+                  value={sel.filters?.contrast ?? 1}
+                  onChange={(ev) => patchFiltro({ contrast: Number(ev.target.value) })}
+                />
+              </label>
+              <button className={"line-bg" + (sel.filters?.grayscale ? " on" : "")} title="Preto e branco" onClick={() => patchFiltro({ grayscale: !sel.filters?.grayscale })}>
+                P&B
+              </button>
+              <button className="line-bg" title="Voltar ao original" onClick={() => patchCom(sel.id, { filters: null })}>
+                limpar
+              </button>
+            </>
+          )}
+          {sel && (
+            <>
+              <span className="doc-tools-label">Lineart</span>
+              <select
+                className="sl-select"
+                title="Padrão de lineart desta camada"
+                value={sel.pattern?.kind ?? ""}
+                onChange={(ev) => {
+                  const kind = ev.target.value;
+                  patchCom(sel.id, {
+                    pattern: kind
+                      ? { kind, thickness: sel.pattern?.thickness ?? 1.4, color: sel.pattern?.color ?? "#F2603C" }
+                      : null,
+                  });
+                }}
+              >
+                <option value="">sem padrão</option>
+                {PATTERNS.map((pt) => (
+                  <option key={pt.id} value={pt.id}>
+                    {pt.nome}
+                  </option>
+                ))}
+              </select>
+              {sel.pattern && (
+                <>
+                  <button
+                    className="line-bg"
+                    title="Linha mais fina"
+                    onClick={() => patchCom(sel.id, { pattern: { ...sel.pattern!, thickness: Math.max(0.4, +(sel.pattern!.thickness - 0.2).toFixed(1)) } })}
+                  >
+                    −
+                  </button>
+                  <button
+                    className="line-bg"
+                    title="Linha mais grossa"
+                    onClick={() => patchCom(sel.id, { pattern: { ...sel.pattern!, thickness: Math.min(6, +(sel.pattern!.thickness + 0.2).toFixed(1)) } })}
+                  >
+                    +
+                  </button>
+                  {["#F2603C", "#9BE564", "#F5F5F0", "#7A7A72"].map((c) => (
+                    <button
+                      key={c}
+                      className="swatch"
+                      style={{ background: c }}
+                      title={`Linha ${c}`}
+                      onClick={() => patchCom(sel.id, { pattern: { ...sel.pattern!, color: c } })}
+                    />
+                  ))}
+                </>
+              )}
+            </>
+          )}
+          {sel && (
+            <>
           <button className="line-bg" title="Trazer para a frente" onClick={() => trazerParaFrente(true)} disabled={!sel}>
             ↑frente
           </button>
@@ -674,6 +928,9 @@ export default function Slides({
           >
             <IconTrash size={12} />
           </button>
+            </>
+          )}
+          {!sel && <span className="doc-tools-label">Toque num elemento para editar</span>}
           <span className="tools-spacer" />
           <button className="line-bg" title="Duplicar slide" onClick={duplicarSlide}>
             <IconCopy size={13} /> duplicar
@@ -709,6 +966,7 @@ export default function Slides({
             >
               {slide.els.map((e) => {
                 const isSel = e.id === selected;
+                if (e.hidden && !isSel) return null;
                 const comum = {
                   left: e.x,
                   top: e.y,
@@ -724,7 +982,22 @@ export default function Slides({
                       onPointerDown={(ev) => startDrag(ev, e, "move")}
                       onClick={(ev) => ev.stopPropagation()}
                     >
-                      <img src={e.src} alt="" draggable={false} />
+                      <img
+                        src={e.src}
+                        alt=""
+                        draggable={false}
+                        style={{
+                          filter: e.filters
+                            ? `brightness(${e.filters.brightness}) contrast(${e.filters.contrast}) saturate(${e.filters.saturate})${e.filters.grayscale ? " grayscale(1)" : ""}`
+                            : undefined,
+                        }}
+                      />
+                      {e.pattern && (
+                        <i
+                          className="sl-pat"
+                          style={{ backgroundImage: `url("${patternUrl(e.pattern)}")` }}
+                        />
+                      )}
                       {isSel && (
                         <>
                           <span className="h nw" onPointerDown={(ev) => startDrag(ev, e, "resize")} />
@@ -749,6 +1022,8 @@ export default function Slides({
                       textAlign: e.align,
                       fontFamily: e.serif ? '"Instrument Serif", Georgia, serif' : '"Inter Tight", system-ui, sans-serif',
                       background: e.fill ?? "transparent",
+                      backgroundImage: e.pattern ? `url("${patternUrl(e.pattern)}")` : undefined,
+                      backgroundRepeat: e.pattern ? "repeat" : undefined,
                       padding: e.fill ? 18 : 0,
                     }}
                     onPointerDown={(ev) => startDrag(ev, e, "move")}

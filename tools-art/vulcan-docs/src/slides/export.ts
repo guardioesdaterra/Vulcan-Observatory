@@ -1,5 +1,5 @@
 // Exportação da apresentação: PDF (pelo navegador) e PPTX (pptxgenjs).
-import { SLIDE_H, SLIDE_W, type Slide } from "./model";
+import { SLIDE_H, SLIDE_W, patternUrl, type Slide } from "./model";
 
 const px = (n: number) => n / 96; // 1280px = 13,33in
 
@@ -9,15 +9,23 @@ const esc = (s: string) =>
 export const slideHtml = (s: Slide) => `
 <section class="slide" style="background:${s.bg}">
 ${s.els
-  .map((e) =>
-    e.kind === "image" && e.src
-      ? `<img class="el img" src="${e.src}" style="left:${e.x}px;top:${e.y}px;width:${e.w}px;height:${e.h}px;object-fit:contain"/>`
-      : `<div class="el" style="left:${e.x}px;top:${e.y}px;width:${e.w}px;height:${e.h}px;
+  .filter((e) => !e.hidden)
+  .map((e) => {
+    const padrao = e.pattern
+      ? `background-image:url(&quot;${patternUrl(e.pattern)}&quot;);background-repeat:repeat;`
+      : "";
+    const filtro = e.filters
+      ? `filter:brightness(${e.filters.brightness}) contrast(${e.filters.contrast}) saturate(${e.filters.saturate})${e.filters.grayscale ? " grayscale(1)" : ""};`
+      : "";
+    const caixa = `left:${e.x}px;top:${e.y}px;width:${e.w}px;height:${e.h}px;`;
+    if (e.kind === "image" && e.src)
+      return `<div class="el img" style="${caixa}${padrao}"><img src="${e.src}" style="width:100%;height:100%;object-fit:contain;${filtro}"/></div>`;
+    return `<div class="el" style="${caixa}
   color:${e.color};font-size:${e.size}px;font-weight:${e.bold ? 700 : 400};
   font-style:${e.italic ? "italic" : "normal"};text-align:${e.align};
   font-family:${e.serif ? "'Instrument Serif', Georgia, serif" : "'Inter Tight', system-ui, sans-serif"};
-  ${e.fill ? `background:${e.fill};padding:18px;` : ""}">${esc(e.text).replace(/\n/g, "<br/>")}</div>`,
-  )
+  ${e.fill ? `background:${e.fill};padding:18px;` : ""}${padrao}">${esc(e.text).replace(/\n/g, "<br/>")}</div>`;
+  })
   .join("\n")}
 </section>`;
 
