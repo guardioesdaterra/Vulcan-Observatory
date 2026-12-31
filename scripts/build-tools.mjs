@@ -14,7 +14,9 @@ const APPS = [
   {dir: 'tools-art/converter', out: 'ferramentas/converter/app', nome: 'Converter e cortar', core: '@ffmpeg/core'},
   // Docs, Planilhas e Apresentações: um build, uma pasta; as três páginas do site
   // abrem o mesmo app com ?tool= e ?embed=1.
-  {dir: 'tools-art/vulcan-docs', out: 'ferramentas/vulcan-docs/app', nome: 'Docs, Planilhas e Apresentações'},
+  // Docs, Planilhas e Apresentações: desde 31/12 o app publicado em
+  // /ferramentas/vulcan-docs/app/ é o pacote que o writer entrega (public/ferramentas/vulcan-docs/app),
+  // então o build do tools-art/vulcan-docs saiu daqui — ele apagava a pasta e voltava a versão antiga.
   // Editor de áudio: desde 30/12 o app publicado em /ferramentas/audio/app/ é o
   // nosso build do Wavacity (public/ferramentas/audio/app), então o build do
   // tools-art/audio saiu daqui — ele apagava a pasta e voltava o editor antigo.
