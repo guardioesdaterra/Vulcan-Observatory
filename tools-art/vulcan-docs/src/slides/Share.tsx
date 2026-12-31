@@ -5,6 +5,7 @@ import {
   criarDeck,
   criarLink,
   linkDoPapel,
+  PRECISA_ENTRAR,
   revogarLink,
   salvarDeck,
   type Papel,
@@ -40,6 +41,14 @@ export default function Share({
   const [estado, setEstado] = React.useState<string>("");
   const [erro, setErro] = React.useState<string | null>(null);
   const [copiado, setCopiado] = React.useState<Papel | null>(null);
+  const [precisaEntrar, setPrecisaEntrar] = React.useState(false);
+
+  const tratarErro = (e: unknown) => {
+    const msg = String((e as Error).message || e);
+    setPrecisaEntrar(msg === PRECISA_ENTRAR);
+    setErro(msg);
+    ocupado("");
+  };
 
   const ocupado = (t: string) => setEstado(t);
 
@@ -59,26 +68,30 @@ export default function Share({
       }
       await salvarDeck(id, dados);
       ocupado("deck salvo no servidor");
+      return id;
     } catch (e) {
-      ocupado("");
-      setErro(String((e as Error).message));
+      tratarErro(e);
+      return null;
     }
   };
 
   const gerar = async (role: Papel) => {
-    if (!cloudId) {
-      setErro("salve o deck no servidor primeiro");
-      return;
-    }
     setErro(null);
+    setPrecisaEntrar(false);
+    ocupado(`preparando link de ${role}…`);
+    // sem deck no servidor ainda: publica antes, para o clique nunca ser mudo
+    let id = cloudId;
+    if (!id) {
+      id = await publicar();
+      if (!id) return;
+    }
     ocupado(`criando link de ${role}…`);
     try {
-      const token = await criarLink(cloudId, role);
+      const token = await criarLink(id, role);
       setLinks((l) => ({ ...l, [role]: token }));
       ocupado("");
     } catch (e) {
-      ocupado("");
-      setErro(String((e as Error).message));
+      tratarErro(e);
     }
   };
 
@@ -91,8 +104,7 @@ export default function Share({
       setLinks((l) => ({ ...l, [role]: undefined }));
       ocupado("link revogado — quem estiver com ele perde a tela na hora");
     } catch (e) {
-      ocupado("");
-      setErro(String((e as Error).message));
+      tratarErro(e);
     }
   };
 
@@ -141,7 +153,7 @@ export default function Share({
                 </div>
                 <div className="sh-acoes">
                   {!token ? (
-                    <button className="sh-btn" onClick={() => gerar(p.id)} disabled={!cloudId}>
+                    <button className="sh-btn" onClick={() => gerar(p.id)}>
                       Criar link
                     </button>
                   ) : (
@@ -161,7 +173,16 @@ export default function Share({
         </ul>
 
         {estado && <p className="sh-msg">{estado}</p>}
-        {erro && <p className="sh-erro">{erro}</p>}
+        {erro && (
+          <div className="sh-erro">
+            {erro}
+            {precisaEntrar && (
+              <a className="sh-entrar" href="/conta" target="_blank" rel="noopener">
+                Entrar na minha conta
+              </a>
+            )}
+          </div>
+        )}
         <p className="sh-nota">
           Quem abre um link não precisa de conta. Revogar corta o acesso na hora para quem estiver assistindo
           e no próximo acesso para os outros.
