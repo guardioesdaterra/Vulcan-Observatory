@@ -18,6 +18,12 @@ export type El = {
   serif: boolean;
   fill?: string | null;
   src?: string; // imagem (data URL), só para kind "image"
+  locked?: boolean;
+  hidden?: boolean;
+  // lineart aplicado à camada (padrão vetorial com espessura e cor próprias)
+  pattern?: { kind: string; thickness: number; color: string } | null;
+  // ajustes da imagem (CSS filter)
+  filters?: { brightness: number; contrast: number; saturate: number; grayscale: boolean } | null;
 };
 
 export type Slide = {
@@ -69,3 +75,49 @@ export const newImage = (src: string, over: Partial<El> = {}): El => ({
   kind: "image",
   src,
 });
+
+// Linearts do Observatório: os mesmos desenhos do app (Topo Contours, Leaf
+// Scatter, Sprouts, Rolling Waves, Scale Ripples), em SVG, com espessura e cor
+// por camada. O padrão é gerado como data URL para servir de fundo do elemento
+// e de fundo de slide, e sai igual no PDF.
+export const PATTERNS: { id: string; nome: string }[] = [
+  { id: "topo", nome: "Curvas de nível" },
+  { id: "folhas", nome: "Folhas" },
+  { id: "brotos", nome: "Brotos" },
+  { id: "ondas", nome: "Ondas" },
+  { id: "escamas", nome: "Escamas" },
+];
+
+const svgDoPadrao = (kind: string, espessura: number, cor: string) => {
+  const t = Math.max(0.4, espessura);
+  const c = cor.replace("#", "%23");
+  const corpo: Record<string, string> = {
+    topo: `<path d="M0 20 C 30 4, 60 36, 90 20 S 150 4, 180 20" fill="none" stroke="${cor}" stroke-width="${t}"/>
+           <path d="M0 50 C 30 34, 60 66, 90 50 S 150 34, 180 50" fill="none" stroke="${cor}" stroke-width="${t}"/>
+           <path d="M0 80 C 30 64, 60 96, 90 80 S 150 64, 180 80" fill="none" stroke="${cor}" stroke-width="${t}"/>`,
+    folhas: `<path d="M20 60 C 20 30, 40 12, 60 12 C 60 40, 44 60, 20 60 Z" fill="none" stroke="${cor}" stroke-width="${t}"/>
+             <path d="M20 60 L 52 20" fill="none" stroke="${cor}" stroke-width="${t}"/>
+             <path d="M120 40 C 120 14, 138 0, 156 0 C 156 26, 142 40, 120 40 Z" fill="none" stroke="${cor}" stroke-width="${t}"/>`,
+    brotos: `<path d="M30 90 C 30 60, 44 44, 60 44 C 60 70, 48 90, 30 90 Z" fill="none" stroke="${cor}" stroke-width="${t}"/>
+             <path d="M60 44 C 76 44, 90 60, 90 90 C 72 90, 60 70, 60 44 Z" fill="none" stroke="${cor}" stroke-width="${t}"/>
+             <path d="M60 90 L 60 120" fill="none" stroke="${cor}" stroke-width="${t}"/>`,
+    ondas: `<path d="M0 30 Q 30 10, 60 30 T 120 30 T 180 30" fill="none" stroke="${cor}" stroke-width="${t}"/>
+            <path d="M0 60 Q 30 40, 60 60 T 120 60 T 180 60" fill="none" stroke="${cor}" stroke-width="${t}"/>`,
+    escamas: `<path d="M0 0 A 30 30 0 0 0 60 0" fill="none" stroke="${cor}" stroke-width="${t}"/>
+              <path d="M30 0 A 30 30 0 0 0 90 0" fill="none" stroke="${cor}" stroke-width="${t}"/>
+              <path d="M0 30 A 30 30 0 0 0 60 30" fill="none" stroke="${cor}" stroke-width="${t}"/>
+              <path d="M30 30 A 30 30 0 0 0 90 30" fill="none" stroke="${cor}" stroke-width="${t}"/>`,
+  };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="90" viewBox="0 0 120 90">${corpo[kind] ?? corpo.topo}</svg>`;
+  // sem quebras de linha: um \n dentro de url("...") invalida a declaração CSS
+  const url = svg
+    .replace(/#/g, "%23")
+    .replace(/"/g, "'")
+    .replace(/\s+/g, " ")
+    .replace(/</g, "%3C")
+    .replace(/>/g, "%3E");
+  return `data:image/svg+xml;charset=utf-8,${url}`;
+};
+
+export const patternUrl = (p: { kind: string; thickness: number; color: string }) =>
+  svgDoPadrao(p.kind, p.thickness, p.color);

@@ -997,6 +997,12 @@ body,
 }
 
 .line-bg {
+  /* inline-flex + centro: com ícone e texto na mesma linha o rótulo ficava
+     colado no pé do botão (alinhava pela base do SVG) */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   height: 20px;
   padding: 0 8px;
   border-radius: 999px;
@@ -1004,10 +1010,12 @@ body,
   background: rgba(255, 208, 194, 0.18);
   color: #ffd0c2;
   font: 600 10px var(--sans);
+  line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
 }
+.line-bg svg { display: block; flex: 0 0 auto; }
 .line-bg:hover { background: #ffd0c2; color: #141110; }
 
 /* Fundo de bloco/seção: uma faixa contínua, sem cantos soltos entre blocos */
