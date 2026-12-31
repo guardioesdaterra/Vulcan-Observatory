@@ -290,3 +290,11 @@
 .sub-workspace .sub-slider input[type="range"]::-moz-range-thumb{
   width:12px;height:12px;border:0;border-radius:50%;background:#ff4a1c;box-shadow:none;
 }
+
+/* No celular a barra de arquivo quebra em duas linhas em vez de cortar
+   "Seu arquivo fica no dispositivo" (o teto de 56% na regra acima cortava a frase).
+   Este é o CSS que o SubtitleEditor importa; subtitle-mobile.css não é carregado aqui. */
+@media(max-width:440px){
+  .sub-file-bar{flex-wrap:wrap;row-gap:1px}
+  .sub-file-bar>span:nth-child(2){max-width:none}
+}
