@@ -146,3 +146,26 @@ O lobo-guará do site (`lobo.svg`, o mesmo desenho do favicon) substituiu o "V" 
 telas, no favicon da página e no ícone de atalho do iOS. A barra de abas ganhou ícones de linha
 (lápis, brilho, sliders, seta de saída), cada aba num cartão de preto próprio (#141414) separado
 do fundo, e a aba ativa em laranja queimado (#241305) com barrinha acesa no topo.
+
+## 14. Régua do editor no tamanho da referência e fim das cópias mortas (telas29)
+
+- **A régua do editor estava 22% mais baixa e o tipo 29% menor que a referência do dono.** Medido no
+  mockup (âncora: o indicador de home do iPhone, 134 pt = 178 px, ou seja 1 px da imagem = 1,004 px
+  CSS), a régua tem 46 px CSS, o rótulo tem 10 px de altura de caixa (fonte de ~14 px) e as marcas
+  correm 13 px para cima do rodapé da régua, com as menores em 7 px. O app estava com 36 px de régua
+  e fonte de 10 px. Agora: régua 46 px, fonte 14 px, marca maior 13 px, menor 7 px, base do rótulo a
+  20 px do rodapé. Medido no DOM a 390x844: `.ed-regua` 46 px de altura, `#ed-regua-cv` 1040x90 px de
+  desenho (dpr 2), rótulos em 14 px.
+- **A régua estava 16 px fora do eixo da onda.** A coluna esquerda das pistas tinha 80 px, mas a régua
+  tinha `padding-left:96px`; a agulha era desenhada em `96 + x`, então ficava 16 px à direita do zero
+  da onda. A régua agora ocupa a largura toda e a origem é lida do DOM (largura da `.ed-lado`), então
+  régua, agulha, alça da agulha e onda partem do mesmo x. Medido: agulha em x=80, onda em x=80.
+- **Fim das cópias duplicadas (a dívida técnica nº 1).** O `vulcao-mobile.js` tinha 45 cópias mortas de
+  construtoras e funções no topo da IIFE (montarMixer3 três vezes, mxEscala/mxPct/mxTicks/xpCss duas
+  vezes, e assim por diante). Em JavaScript a última declaração vence, então as anteriores nunca eram
+  chamadas. Foram removidas 1 219 linhas (5 037 → 3 818), sem sobrar nenhuma duplicata: 107 funções no
+  topo, 0 repetidas. Prova de que nada mudou: os quatro prints (Editor, Efeitos, Mixer, Exportar), com
+  e sem seleção, saíram **idênticos pixel a pixel** antes e depois (0 de 1 316 640 pixels diferentes em
+  cada um), as medições de DOM (editor e mixer) saíram idênticas, e a bateria de ações (cortar,
+  desfazer, medir, tocar, parar, zoom, recentes, MP3 na memória, ida e volta ao início) deu o mesmo
+  resultado nos dois arquivos.
