@@ -509,3 +509,15 @@ body.reveal-viewport, html.reveal-viewport { background: #000 !important; }
 /* modo link: o trilho some e o palco ocupa a largura toda */
 .slides-shell.so-leitura { grid-template-columns: minmax(0, 1fr) !important; }
 .slides-shell.so-leitura .slides-rail { display: none !important; }
+
+.sh-erro {
+  margin: 10px 0 0; padding: 10px 12px; border-radius: 10px;
+  background: rgba(255,75,31,.12); border: 1px solid rgba(255,75,31,.45);
+  color: #ffd0c2; font: 500 12px "Inter Tight", system-ui; line-height: 1.5;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
+}
+.sh-entrar {
+  color: #f5efe8; background: rgba(255,75,31,.9); text-decoration: none;
+  border-radius: 999px; padding: 6px 12px; font-weight: 600;
+}
+.sh-entrar:hover { background: #ff4b1f; }
