@@ -44,11 +44,21 @@
 .slide-count { font: 500 11px var(--sans); color: var(--mut); letter-spacing: .06em; }
 
 .stage {
+  position: relative; touch-action: none;
   flex: 1; min-height: 0; display: grid; place-items: center;
   padding: 24px; background:
     radial-gradient(120% 90% at 50% 0%, rgba(255,75,31,.05), transparent 60%), var(--bg);
   overflow: hidden;
 }
+/* a pílula do zoom por pinça: aparece só quando o palco está ampliado */
+.zoom-pill {
+  position: absolute; right: 10px; bottom: 10px; z-index: 3;
+  font: 600 11px var(--sans); letter-spacing: .04em;
+  padding: 6px 10px; border-radius: 999px; cursor: pointer;
+  color: var(--acc); background: rgba(14,12,11,.88);
+  border: 1px solid rgba(255,75,31,.45);
+}
+.zoom-pill:hover { background: rgba(255,75,31,.16); }
 .slide-canvas {
   position: relative; transform-origin: center center;
   border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);
@@ -521,3 +531,18 @@ body.reveal-viewport, html.reveal-viewport { background: #000 !important; }
   border-radius: 999px; padding: 6px 12px; font-weight: 600;
 }
 .sh-entrar:hover { background: #ff4b1f; }
+
+/* ---------- link encerrado (fatia 2) ---------- */
+.acesso-encerrado {
+  min-height: 100dvh; display: grid; place-content: center; gap: 14px;
+  padding: 32px 24px; text-align: left; background: var(--bg);
+}
+.acesso-encerrado .ae-selo {
+  justify-self: start; font: 600 10px var(--sans); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--acc); border: 1px solid rgba(255,75,31,.45); border-radius: 999px; padding: 5px 10px;
+}
+.acesso-encerrado h2 {
+  font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.1;
+  letter-spacing: -.01em; margin: 0; color: var(--fg, #f4f0ec);
+}
+.acesso-encerrado p { margin: 0; max-width: 34ch; font: 400 14px/1.5 var(--sans); color: var(--mut); }

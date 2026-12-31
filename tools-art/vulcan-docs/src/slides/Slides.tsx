@@ -117,6 +117,9 @@ export default function Slides({
   const [selected, setSelected] = React.useState<string | null>(null);
   const [editing, setEditing] = React.useState<string | null>(null);
   const [scale, setScale] = React.useState(0.6);
+  // zoom por pinca (dois dedos) por cima do encaixe automatico, com arrasto do palco
+  const [zoom, setZoom] = React.useState(1);
+  const [pan, setPan] = React.useState({ x: 0, y: 0 });
   const [busy, setBusy] = React.useState(false);
   const [msg, setMsg] = React.useState<string | null>(null);
   const [railOpen, setRailOpen] = React.useState(false);
@@ -136,13 +139,15 @@ export default function Slides({
   }, []);
   const [acesso, setAcesso] = React.useState<{ role: Papel; jwt: string; deckId: string } | null>(null);
   const [erroAcesso, setErroAcesso] = React.useState<string | null>(null);
+  const [linkToken, setLinkToken] = React.useState<string | null>(null);
+  const [acessoEncerrado, setAcessoEncerrado] = React.useState(false);
   const [comentario, setComentario] = React.useState("");
   const [history, setHistory] = React.useState<Slide[][]>([]);
   const [future, setFuture] = React.useState<Slide[][]>([]);
   const stageRef = React.useRef<HTMLDivElement>(null);
   const imageRef = React.useRef<HTMLInputElement>(null);
   const saveT = React.useRef(0);
-  const drag = React.useRef<{ id: string; mode: "move" | "resize"; sx: number; sy: number; ox: number; oy: number; ow: number; oh: number } | null>(null);
+  const drag = React.useRef<{ id: string; mode: "move" | "resize"; sx: number; sy: number; ox: number; oy: number; ow: number; oh: number; sel: boolean; toque: boolean } | null>(null);
 
   const deck = store.decks.find((d) => d.id === store.activeId) ?? store.decks[0];
   const slides = deck.slides;
@@ -328,14 +333,53 @@ export default function Slides({
           setCurrent(0);
         }
         setAcesso({ role, jwt, deckId });
+        setLinkToken(token as string);
       } catch (e) {
-        if (vivo) setErroAcesso(String((e as Error).message));
+        if (!vivo) return;
+        // link revogado ou expirado: mostra a tela de link encerrado, não um erro técnico
+        const status = (e as { status?: number }).status;
+        if (status === 401 || status === 403) setAcessoEncerrado(true);
+        else setErroAcesso("Não foi possível abrir este link agora. Tente de novo em instantes.");
       }
     })();
     return () => {
       vivo = false;
     };
   }, []);
+
+  // link vivo: revalida o token de tempos em tempos e ao voltar o foco. Se o
+  // link foi revogado (ou o JWT expirou sem renovar), a tela fecha na hora em
+  // vez de continuar mostrando o deck em cache.
+  React.useEffect(() => {
+    if (!linkToken) return;
+    let vivo = true;
+    let intervalo = 60;
+    try {
+      const s2 = Number(localStorage.getItem("vulcao.slides.revalidar"));
+      if (s2 >= 5) intervalo = s2;
+    } catch {
+      /* ignora */
+    }
+    const conferir = async () => {
+      try {
+        const { jwt, deckId, role } = await resolverLink(linkToken);
+        if (!vivo) return;
+        setAcesso({ role, jwt, deckId });
+      } catch (e) {
+        const status = (e as { status?: number }).status;
+        if (!vivo) return;
+        if (status === 401 || status === 403) setAcessoEncerrado(true);
+      }
+    };
+    const t = setInterval(conferir, intervalo * 1000);
+    const aoFocar = () => conferir();
+    window.addEventListener("focus", aoFocar);
+    return () => {
+      vivo = false;
+      clearInterval(t);
+      window.removeEventListener("focus", aoFocar);
+    };
+  }, [linkToken]);
 
   // escala do palco: 1280x720 cabe na largura disponível
   React.useEffect(() => {
@@ -351,6 +395,99 @@ export default function Slides({
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  // pinca de dois dedos no palco: zoom de 1x a 4x e arrasto para alcançar o resto.
+  // Fica no palco, não no slide: nenhuma coordenada do deck é tocada por aqui.
+  const zoomRef = React.useRef(zoom);
+  zoomRef.current = zoom;
+  const panRef = React.useRef(pan);
+  panRef.current = pan;
+  const pinçando = React.useRef(false);
+  const pincou = React.useRef(false);
+  const ZOOM_MAX = 4;
+
+  const limitarPan = React.useCallback(
+    (x: number, y: number, z: number) => {
+      const el = stageRef.current;
+      if (!el) return { x: 0, y: 0 };
+      const sobraX = Math.max(0, (SLIDE_W * scale * z - el.clientWidth) / 2 + 24);
+      const sobraY = Math.max(0, (SLIDE_H * scale * z - el.clientHeight) / 2 + 24);
+      return { x: Math.max(-sobraX, Math.min(sobraX, x)), y: Math.max(-sobraY, Math.min(sobraY, y)) };
+    },
+    [scale],
+  );
+
+  React.useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    let gesto:
+      | { d0: number; z0: number; x0: number; y0: number; mx: number; my: number; cx: number; cy: number }
+      | null = null;
+    const dist = (t: TouchList) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    const meio = (t: TouchList) => ({
+      x: (t[0].clientX + t[1].clientX) / 2,
+      y: (t[0].clientY + t[1].clientY) / 2,
+    });
+    const comecar = (ev: TouchEvent) => {
+      if (gesto || ev.touches.length !== 2) return;
+      drag.current = null;
+      pinçando.current = true;
+      pincou.current = true;
+      const m = meio(ev.touches);
+      const r = el.getBoundingClientRect();
+      gesto = {
+        d0: Math.max(1, dist(ev.touches)),
+        z0: zoomRef.current,
+        x0: panRef.current.x,
+        y0: panRef.current.y,
+        mx: m.x,
+        my: m.y,
+        // centro do palco na tela: é a âncora do zoom
+        cx: r.x + r.width / 2,
+        cy: r.y + r.height / 2,
+      };
+    };
+    const inicio = (ev: TouchEvent) => {
+      if (ev.touches.length === 1) pincou.current = false;
+      comecar(ev);
+    };
+    const mover = (ev: TouchEvent) => {
+      if (ev.touches.length < 2) return;
+      // o segundo dedo pode chegar num touchstart próprio; se o gesto ainda
+      // não começou, começa aqui — senão o navegador assume o zoom da página
+      comecar(ev);
+      if (!gesto) return;
+      ev.preventDefault();
+      const z = Math.min(ZOOM_MAX, Math.max(1, gesto.z0 * (dist(ev.touches) / gesto.d0)));
+      const m = meio(ev.touches);
+      // amplia em torno do ponto entre os dedos: o conteúdo sob os dedos não foge
+      const k = z / gesto.z0;
+      const px = m.x - gesto.cx - (gesto.mx - gesto.cx - gesto.x0) * k;
+      const py = m.y - gesto.cy - (gesto.my - gesto.cy - gesto.y0) * k;
+      setZoom(z);
+      setPan(limitarPan(px, py, z));
+    };
+    const fim = (ev: TouchEvent) => {
+      if (ev.touches.length >= 2) return;
+      gesto = null;
+      pinçando.current = false;
+      // voltou perto de 1x: encaixa de novo, sem sobra de deslocamento
+      if (zoomRef.current <= 1.02) {
+        setZoom(1);
+        setPan({ x: 0, y: 0 });
+      }
+    };
+    el.addEventListener("touchstart", inicio, { passive: true });
+    el.addEventListener("touchmove", mover, { passive: false });
+    el.addEventListener("touchend", fim);
+    el.addEventListener("touchcancel", fim);
+    return () => {
+      el.removeEventListener("touchstart", inicio);
+      el.removeEventListener("touchmove", mover);
+      el.removeEventListener("touchend", fim);
+      el.removeEventListener("touchcancel", fim);
+    };
+  }, [limitarPan]);
 
   const sel = slide.els.find((e) => e.id === selected) ?? null;
 
@@ -445,8 +582,8 @@ export default function Slides({
 
   // arrastar / redimensionar. Sem captura de ponteiro: assim o duplo clique
   // continua chegando no elemento (com captura, o segundo clique ia para a alça).
-  const scaleRef = React.useRef(scale);
-  scaleRef.current = scale;
+  const scaleRef = React.useRef(scale * zoom);
+  scaleRef.current = scale * zoom;
 
   // ímã: encosta no centro e nas bordas do slide e nas bordas dos vizinhos
   const ímã = (el: El, x: number, y: number) => {
@@ -559,6 +696,8 @@ export default function Slides({
   }, [aplicarVoltaPintura]);
 
   const startDrag = (e: React.PointerEvent, el: El, mode: "move" | "resize") => {
+    // segundo dedo (pinca) não arrasta nem redimensiona
+    if (e.nativeEvent && e.nativeEvent.isPrimary === false) return;
     if (somenteLeitura) {
       setSelected(el.id);
       return;
@@ -568,10 +707,13 @@ export default function Slides({
       return;
     }
     e.stopPropagation();
-    setSelected(el.id);
+    // no toque a seleção e o histórico esperam: só um arrasto de verdade
+    // seleciona. Assim a pinca não abre a barra de ferramentas nem suja o undo.
+    const toque = e.pointerType === "touch";
+    if (!toque) setSelected(el.id);
     if (mode === "move" && editing === el.id) return;
-    pushHistory();
-    drag.current = { id: el.id, mode, sx: e.clientX, sy: e.clientY, ox: el.x, oy: el.y, ow: el.w, oh: el.h };
+    if (!toque) pushHistory();
+    drag.current = { id: el.id, mode, sx: e.clientX, sy: e.clientY, ox: el.x, oy: el.y, ow: el.w, oh: el.h, sel: !toque, toque };
   };
 
   React.useEffect(() => {
@@ -582,6 +724,11 @@ export default function Slides({
       const dx = (ev.clientX - d.sx) / k;
       const dy = (ev.clientY - d.sy) / k;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      if (!d.sel) {
+        setSelected(d.id);
+        pushHistory();
+        d.sel = true;
+      }
       if (d.mode === "move") {
         const alvo = ímã({ ...(slide.els.find((e) => e.id === d.id) as El), x: d.ox + dx, y: d.oy + dy }, d.ox + dx, d.oy + dy);
         patch(d.id, { x: alvo.x, y: alvo.y });
@@ -673,6 +820,13 @@ export default function Slides({
   };
 
   return (
+    acessoEncerrado ? (
+      <div className="acesso-encerrado">
+        <span className="ae-selo">Link encerrado</span>
+        <h2>Este link não abre mais</h2>
+        <p>Quem compartilhou revogou o acesso ou o link expirou. Peça um link novo para continuar vendo esta apresentação.</p>
+      </div>
+    ) : (
     <div className={"shell slides-shell" + (somenteLeitura ? " so-leitura" : "")}>
       {embed && railOpen && <div className="scrim" onClick={() => setRailOpen(false)} />}
       {!somenteLeitura && (
@@ -1186,20 +1340,32 @@ export default function Slides({
           ref={stageRef}
           onClick={(ev) => {
             const t = ev.target as HTMLElement;
+            // no toque a seleção chega aqui: o pointerdown do dedo não seleciona
+            // (senão a pinca abria a barra de ferramentas e mexia no palco)
+            const alvo = t.closest?.(".sl-el") as HTMLElement | null;
+            if (alvo?.dataset.el) {
+              setSelected(alvo.dataset.el);
+              return;
+            }
             if (t === ev.currentTarget || t.classList.contains("slide-canvas") || t.classList.contains("canvas-wrap"))
               setSelected(null);
           }}
         >
+          {/* o palco fica com o tamanho do encaixe: o zoom é só transform, então
+              ampliar não muda o layout nem empurra a barra de ferramentas */}
           <div className="canvas-wrap" style={{ width: SLIDE_W * scale, height: SLIDE_H * scale }}>
             <div
               className="slide-canvas"
               style={{
                 width: SLIDE_W,
                 height: SLIDE_H,
-                transform: `scale(${scale})`,
+                // o zoom cresce a partir do centro do palco, mais o arrasto do dedo
+                transform:
+                  `translate(${pan.x + (SLIDE_W * scale * (1 - zoom)) / 2}px, ` +
+                  `${pan.y + (SLIDE_H * scale * (1 - zoom)) / 2}px) scale(${scale * zoom})`,
                 background: slide.bg,
                 // as alças são medidas em px de tela, então não encolhem com o zoom
-                ["--sl-scale" as string]: scale,
+                ["--sl-scale" as string]: scale * zoom,
               } as React.CSSProperties}
             >
               {slide.els.map((e) => {
@@ -1215,10 +1381,14 @@ export default function Slides({
                   return (
                     <div
                       key={e.id}
+                      data-el={e.id}
                       className={"sl-el img" + (isSel ? " on" : "")}
                       style={comum}
                       onPointerDown={(ev) => startDrag(ev, e, "move")}
-                      onClick={(ev) => ev.stopPropagation()}
+                      onClick={(ev) => {
+                      ev.stopPropagation();
+                      setSelected(e.id);
+                    }}
                     >
                       <img
                         src={e.src}
@@ -1250,6 +1420,7 @@ export default function Slides({
                 return (
                   <div
                     key={e.id}
+                    data-el={e.id}
                     className={"sl-el" + (isSel ? " on" : "") + (editing === e.id ? " editing" : "")}
                     style={{
                       ...comum,
@@ -1265,7 +1436,10 @@ export default function Slides({
                       padding: e.fill ? 18 : 0,
                     }}
                     onPointerDown={(ev) => startDrag(ev, e, "move")}
-                    onClick={(ev) => ev.stopPropagation()}
+                    onClick={(ev) => {
+                      ev.stopPropagation();
+                      setSelected(e.id);
+                    }}
                     onDoubleClick={() => {
                       pushHistory();
                       setEditing(e.id);
@@ -1304,6 +1478,19 @@ export default function Slides({
               })}
             </div>
           </div>
+          {zoom > 1.02 && (
+            <button
+              className="zoom-pill"
+              title="Voltar ao tamanho normal"
+              onClick={(ev) => {
+                ev.stopPropagation();
+                setZoom(1);
+                setPan({ x: 0, y: 0 });
+              }}
+            >
+              {zoom.toFixed(1).replace(".", ",")}× · reajustar
+            </button>
+          )}
         </div>
         {acesso && (acesso.role === "commenter" || acesso.role === "editor") && (
         <div className="sh-comentar">
@@ -1344,5 +1531,6 @@ export default function Slides({
       {msg && <div className="slides-toast">{msg}</div>}
       </main>
     </div>
+    )
   );
 }
