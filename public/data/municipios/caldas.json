@@ -5,10 +5,10 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2026-12-30T19:45:06.978Z",
+ "generated_at": "2026-12-31T16:35:52.848Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "title": "Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Caldas é um município brasileiro do interior do estado de Minas Gerais, localizado na Região Geográfica Imediata de Poços de Caldas, no Sul de Minas. De acordo com o censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE) em 2022, sua população é de 14 217 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "qid": "-1",
    "url": "https://www.wikidata.org/wiki/-1",
    "population": null,
@@ -36,7 +36,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "title": "Pocinhos do Rio Verde - MG - panoramio.jpg",
@@ -223,7 +223,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833"
   },
   "inat": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "place_id": 21758,
    "place": "Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research",
@@ -355,7 +355,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "name": "Câmara Municipal de Caldas",
    "site": "https://camaracaldas.mg.gov.br/",
    "items": [
@@ -384,7 +384,7 @@
    "what": "notícias do site da Câmara (leitura da página de notícias, sem feed disponível)"
   },
   "culture": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "counts": {
     "agente_cultural": 4
    },
@@ -443,7 +443,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -530,7 +530,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "links": [
     {
      "status": "news: 33 projetos contemplados, termos assinados",
@@ -545,7 +545,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "areas": [],
    "rivers": [
     {
@@ -572,11 +572,10 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/314816",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
-   "stale": true
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "title": "História",
@@ -628,7 +627,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "population": {
     "value": 14217,
     "year": 2022
@@ -650,7 +649,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "title": "Descubra Caldas: pontos de visita do município",
@@ -663,7 +662,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "intro_pt": "O artigo trata de um geossítio descrito com o nome Pedra Branca, e cita uma tese sobre a Pedra Branca em Caldas (MG).",
    "intro_en": "The paper covers a geosite named Pedra Branca and cites a thesis on Pedra Branca in Caldas (MG).",
    "facts": [
@@ -781,10 +780,11 @@
    "source": "OpenStreetMap",
    "license": "ODbL",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
+   "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos.",
+   "stale": true
   },
   "falls": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "name": "Cachoeira Antônio Monteiro",
@@ -842,7 +842,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "name": "Aldeia Ibiramã Kiriri do Acré",
@@ -956,7 +956,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "kind": "guia",
@@ -999,7 +999,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [],
    "extra": [
     {
@@ -1027,7 +1027,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para Caldas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
@@ -1048,6 +1048,13 @@
      "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxNbzNick9wRkxUdmdTQXB6X1dtNkQxZEdpaVJVWmstZDZzSjBZTURSRktqX2NtYXVzbHVRa1VVWERidEdJaGhZVVpMZkk1bVJqdnFHelJXbV9xYTNzNXhlQUtMM1RLczd3a25kY0JnUzM0clV2OFdnQlgwTGJTNXZnZ21td0p5eDF3TTVwX2tZMUNSNnFBX21mMTZkSGZMMDVLSGhybENKTkFZQjJQNnNackI4dE1wLWZRUC1MLWR5NlZRMVJiVlpzc3RjMnRXQW9tdFpSQ0FuY1dXU1dydkZIY3NsS3gzZHdpM0ZJV3VFQTlKTzRXZUIxd2dJU1lSTjk5RkQ2Qm9iYkZBbXljeEF4Vm84RnNmeUdxcFV0R1ZqX3pvNzV5cXZmNkw3WTc1dGow0gG_AkFVX3lxTE1OME1GNERWd3Jzay12QU5FZXpQbkJOdGpoSkx2eEJkQnVBMW42V0dXN0wteFZvTDdXaFdLbFRjbVZvRVZPbndNUE03OUlSVFdsX2p0MXBMd0FRS1BtT3RKZzBQZkNEeERyS1BZaFJFUTJJdHlkbjZOcDJoY2o2b1lfeTBWb1k3T3JFbmZ3YVB3QjFCV0JheDFXaHpJaWJiaUFEUl9rZHE1OEpWamRERk13SWVmRlFpLW9kMGFFbmVPODl5VkgxRUsyaGl6cGFlcVphSnRnMU03NXBFbTVhcUsyYzY4b1BxOG9nTXJ0WFZnak5NUDNqNmpsNTlidVI4Rm5SLVZ0UU5yQW5EQ211TE80LWRGalliYktFUGExSFpUSVB0TjRFaldMeDhxcXlxc2hjTUVBRDhDSXZTQ1RaYUk?oc=5",
      "source": "G1",
      "date": "2026-12-19",
+     "collected": false
+    },
+    {
+     "title": "Meteoric obtém liminar para retomar análise de licença ambiental de projeto de terras raras em Minas",
+     "url": "https://diariodocomercio.com.br/legislacao/tjmg-libera-licenca-projeto-terras-raras-mg/",
+     "source": "Diário do Comércio",
+     "date": "2026-12-18",
      "collected": false
     },
     {
@@ -1301,13 +1308,6 @@
      "source": "Prefeitura de Caldas",
      "date": "2026-02-11",
      "collected": false
-    },
-    {
-     "title": "Barragem em antiga mina de urânio em Minas é colocada em emergência",
-     "url": "https://www.jb.com.br/brasil/meio-ambiente/2023/06/1044363-barragem-em-antiga-mina-de-uranio-em-minas-e-colocada-em-emergencia.html",
-     "source": "Jornal do Brasil",
-     "date": "2025-11-27",
-     "collected": false
     }
    ]
   }
@@ -1347,9 +1347,7 @@
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (all attempts failed)",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "wikisections",
@@ -1374,7 +1372,9 @@
   },
   {
    "id": "osmplaces",
-   "ok": true
+   "ok": false,
+   "error": "osmplaces: overpass unavailable",
+   "kept_previous": true
   },
   {
    "id": "falls",
@@ -1386,18 +1386,15 @@
   },
   {
    "id": "visit",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "cnuc",
-   "ok": true,
-   "kept": true
+   "ok": true
   },
   {
    "id": "news",
-   "ok": true,
-   "kept": true
+   "ok": true
   }
  ]
 }

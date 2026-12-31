@@ -5,10 +5,10 @@
  "ibge": 3513900,
  "lat": -21.6614,
  "lon": -46.7392,
- "generated_at": "2026-12-30T19:45:06.978Z",
+ "generated_at": "2026-12-31T16:35:52.848Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "title": "Divinolândia",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "Divinolândia é um município brasileiro do estado de São Paulo. Sua população estimada em 2024 era de 11.314 habitantes. O município é formado pela sede, pelo distrito de Campestrinho e pelo povoado de Ribeirão do Santo Antônio.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "qid": "Q588987",
    "url": "https://www.wikidata.org/wiki/Q588987",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "title": "Divinolândia-SP - panoramio.jpg",
@@ -56,7 +56,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.6614,-46.7392"
   },
   "inat": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "place_id": 24902,
    "place": "Divinolândia, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=24902&quality_grade=research",
@@ -188,7 +188,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "name": "Câmara Municipal de Divinolândia",
    "site": "https://camaradivinolandia.sp.gov.br/",
    "items": [],
@@ -196,7 +196,7 @@
    "what": "sem coleta automática: o site da Câmara não oferece feed nem API aberta"
   },
   "culture": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -204,7 +204,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -277,7 +277,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -287,7 +287,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "areas": [],
    "rivers": [
     {
@@ -302,11 +302,10 @@
    "springs_total": 0,
    "license": "ODbL, © colaboradores do OpenStreetMap",
    "url": "https://www.openstreetmap.org/relation/298148",
-   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas.",
-   "stale": true
+   "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "title": "História",
@@ -380,7 +379,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "population": {
     "value": 11158,
     "year": 2022
@@ -402,12 +401,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "see": [],
    "stay": [],
    "source": "OpenStreetMap",
@@ -416,7 +415,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-30T18:03:09.435Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "name": "Cachoeira do Campo Redondo",
@@ -441,11 +440,10 @@
    ],
    "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
-   "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa.",
-   "stale": true
+   "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "name": "Bosque",
@@ -529,10 +527,10 @@
     }
    ],
    "source": "Google Maps",
-   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem."
+   "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "kind": "guia",
@@ -575,7 +573,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -584,7 +582,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-30T19:45:06.978Z",
+   "fetched_at": "2026-12-31T16:35:52.848Z",
    "items": [
     {
      "title": "Prefeiturade Divinolândia",
@@ -605,13 +603,6 @@
      "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNZWJBdHVIUHI2S0lzQm1qWGJiNVA1S0h1RnJfVHdZVEVzeklUTl9BUXh1YkxLY3daR1NwUk9jZG9QcDNUeHhxMHBvT1pPTmJxeVlpdDI2U0FwcjF5V3hfMkJHd2ZJSWo5YTJ1Z0VxV3owTnNWQXU4Z3IxM25lcmtySTNRZ0xFV2xFeW5WNVFwZ0I3MWJZOWxLbGYyMjFQSnVrenUwaWRpLXExOWZzS01xLTFjUGZMLVc5X1hiVFJaM3MtTmNGQzhJX3ZzN1pISllKV0YxNzhUYjZ3N1NtVVlUc2pjLXU4eU9NQnVBQ1VTZGNTQk9Ib2ExWDlHZ3hlTTFocjNZY1VPdi1kYjVvVEh1clFMdFAxeWvSAaYCQVVfeXFMT2JlOVZ4eGw2dDI5dHozaldrYkFnd25mRWY2a1pVT29FZ2FKbGxQQVVyTzNZNlNEZVp4SEIzZHBhcDZDYkR2YnhsRGtXbHVMc2dxWTVNRjV0NHlFUDZ2QjJWdWdDU29hemFnM3Aza29nM2FnamtCRDRmM2UzQnVwSHg5UFZVWC1RSEFzVUU4ell0aVA2LW9ielg0c0lBOTVVUjdGRmxyOHMzWHpZdW96Sm5oNEdtcWFsS2lhazk5eTdOMjdNb2d3OEowMnhVSUxJVnU3bWRmRmlyUHltRldvVGVnM19pOFF5Si1zSmc3T1hWT0FCLXhVTEdBeVYxaGZkdTlycGQwTVVYRUdPX29tMDI0UTdlOUFVYW5SVVVRT0MxRXd4dEp3?oc=5",
      "source": "G1",
      "date": "2026-12-21",
-     "collected": false
-    },
-    {
-     "title": "Previsão do tempo hoje para Divinolândia (SP): Sol com aumento de nuvens e pancadas de chuva no fim da manhã e à tarde; à noite, temporal",
-     "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPVTBFanp3OHJUcFV5TzVkV3dVVFlXem5hUzR0b094eEtnekhZck1QejZSWW9nUXpYYWNTRTM2aldOM2RyMTJrdC1US3lsektNVG1hTEROSnlnY3BLd2dmdGJTdVU1RU1TaVJPeC13eXZZRjNpSW9BTUJFSklkdEI4dUJwblBYVEp0ZEZlYVlxV3BoRVh6UjV0WHJ3T1FUMm1ORFhYNV91TXNRM2JIUzBBaldoU24xam43RXlKNFdhQldxc0txc0Q4cEVNdTNsdzVQVm5qNlFERWJ5MXhBMHRpa1hOWEVSbDRoM295NnFKOEdaWTBXUTZmTi0tb3k2eTByQWs1Ql93aEM4MGNOMENERHhOTTZFWFnSAaYCQVVfeXFMTlQ2elNpUGhVb0VKekN3ak1rVGlUTnlaMHc5WnlERDNpM2d3Z05kUXdTSlJweEhKMHJlRzFRTktJNUczWFpLRjRkUUlOdnRhOU9YaExLTXo2bnNaZElaUFN1UDdkb0dURXhKeUxxUVQ4U3RoaTZUeExtY3Vac3BWVjRxOWEwN3hZNERBN0ZkS0lKNklBQkd1NzBhSUFkTHdCc1dDV21MczA2ejhaa2pNMXgzWHpKZE8yZWY0X0VBUUhQMmItbUEyemJWelBIZWVtMy0xU2ItSHI4aDBIQTBDd0NiTzVPZ2FWSHNFbUdyT2pLWmJ3bHUzX2xobUZVQjlidEZZMXdTRXJ5M3N5Nl9SZ3l6OC00MENucjB5UjZrbTR4TkN0b2NB?oc=5",
-     "source": "G1",
-     "date": "2026-12-18",
      "collected": false
     },
     {
@@ -694,9 +685,7 @@
   },
   {
    "id": "osm",
-   "ok": false,
-   "error": "overpass: unavailable (skipped after earlier failure in this run)",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "wikisections",
@@ -726,9 +715,7 @@
   },
   {
    "id": "falls",
-   "ok": false,
-   "error": "falls: overpass unavailable",
-   "kept_previous": true
+   "ok": true
   },
   {
    "id": "gmapsplaces",
