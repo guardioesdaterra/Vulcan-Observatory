@@ -435,3 +435,15 @@ body.reveal-viewport, html.reveal-viewport { background: #000 !important; }
 .ap { background: #000 !important; }
 .ap-host, .ap-reveal, .ap-reveal .slides { background: #000; }
 .ap-bar { z-index: 60; }
+
+/* os dois seletores do topo (transição do deck + animação do fundo) ficam
+   sempre visíveis, lado a lado, e podem quebrar linha sem sumir */
+.slides-top { overflow: visible; }
+.slides-top .top-sel {
+  display: inline-flex; align-items: center; gap: 6px;
+  flex-wrap: wrap; row-gap: 6px;
+}
+@media (max-width: 900px) {
+  .slides-top .top-sel { flex: 1 1 100%; justify-content: flex-end; }
+  .slides-top .top-sel .sl-select { max-width: 47vw; }
+}

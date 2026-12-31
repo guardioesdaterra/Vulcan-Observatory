@@ -726,6 +726,7 @@ export default function Slides({
             <button className="ghost-btn presentar" onClick={() => setApresentando(true)}>
               <IconPlayerPlay size={14} /> Apresentar
             </button>
+            <span className="top-sel">
             <select
               className="sl-select trans"
               title="Animação do fundo deste slide"
@@ -747,6 +748,7 @@ export default function Slides({
               <option value="slide">transição: deslizar</option>
               <option value="none">transição: nenhuma</option>
             </select>
+            </span>
             <button
               className="ghost-btn"
               onClick={async () => {
