@@ -170,7 +170,7 @@ html.dark .casc-hint { background:rgba(0,0,0,.58); color:#f5efe8; border-color:r
 html.dark .casc-tip { background:rgba(0,0,0,.58); color:#f5efe8; border-color:rgba(255,255,255,.16) }
 html.dark .casc-tip:hover { background:rgba(0,0,0,.72) }
 @keyframes cascTipIn { from { opacity:0; transform:translateY(4px) } }
-@media (max-width:800px) { .casc-tip { bottom:calc(var(--dock-h, 0px) + var(--casc,110px) + 10px + env(safe-area-inset-bottom, 0px)); max-width:calc(100vw - 36px) } .casc-tip.a { left:18px } .casc-tip.b { right:18px } }
+@media (max-width:800px) { /* no celular a faixa livre fica entre o cartao do hero e a barra inferior: a pilula ocupa essa linha, inteira, em vez de subir por cima do cartao */ .casc-tip { bottom:calc(var(--dock-h, 0px) + 12px + env(safe-area-inset-bottom, 0px)); left:18px; right:18px; text-align:center } .casc-tip.a, .casc-tip.b { left:18px; right:18px } }
 @media (prefers-reduced-motion: reduce) { .casc-tip, .casc-tip-txt { animation:none } }
 @media (max-width:800px) { .casc-hint { bottom:calc(var(--dock-h, 0px) + var(--casc,110px) + 10px + env(safe-area-inset-bottom, 0px)) } .casc-hint.a { left:18px } .casc-hint.b { right:18px } }
 @keyframes cascFlow { 0% { background-image:var(--f1) } 50% { background-image:var(--f2) } }
