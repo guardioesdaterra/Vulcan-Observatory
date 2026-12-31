@@ -12,7 +12,7 @@
           <path v-for="line in contourLines" :key="line.k" :class="['ct-line',`ct-l${line.layer}`]" :style="{'--k':line.k}" :d="line.d" aria-hidden="true"/>
           <template v-for="ring in contourRings" :key="ring.index">
             <path :class="['ct-rg',`ct-r${ring.index}`,{active:highlight===ring.index}]" :d="ring.d" aria-hidden="true" />
-            <path :class="['ct-hit',`ct-r${ring.index}`]" :d="ring.d" aria-hidden="true" @pointerenter="ringHover($event,ring.index)" @pointerleave="hover=null" @click.stop="toggleLevel(ring.index)" />
+            <path :class="['ct-hit',`ct-r${ring.index}`]" :d="ring.d" aria-hidden="true" @pointerenter="ringHover($event,ring.index)" @pointerleave="hover=null" @click.stop="setLevel(ring.index)" />
             <text :class="['ct-rl',`ct-r${ring.index}`]" x="508" :y="500-ring.radius-9" aria-hidden="true">{{ ringLabel(ring.index).toUpperCase() }} · {{ ring.count }}</text>
           </template>
           <path class="ct-ax" d="M500 470V530M470 500H530" aria-hidden="true"/>
@@ -82,7 +82,7 @@ const clearCity = () => { active.value = null; hover.value = null }
 const choose = (i: number) => { hover.value = null; active.value = i }
 const step = (n: number) => { const list = citiesFor(level.value); const i = list.findIndex(c => c.index === active.value); choose(list[i < 0 ? (n > 0 ? 0 : list.length - 1) : (i + n + list.length) % list.length]!.index) }
 const setLevel = (v: number | 'all') => { level.value = v; clearCity() }
-const toggleLevel = (v: number) => setLevel(level.value === v ? 'all' : v)
+// Clicar num anel seleciona aquele anel; voltar para "Todos" é só pelo botão.
 const ringHover = (e: PointerEvent, ring: number) => { if (e.pointerType === 'mouse') hover.value = { ring } }
 const cityHover = (e: PointerEvent, i: number) => { if (e.pointerType === 'mouse') hover.value = { ring: contourCities.value[i]!.group, city: i } }
 const cityDialog = ref<HTMLDialogElement | null>(null), citiesTrigger = ref<HTMLButtonElement | null>(null), citiesOpen = ref(false)
@@ -117,7 +117,7 @@ const clickOutside = (e: MouseEvent) => { const r = cityDialog.value?.getBoundin
 .ct-rg{fill:none;stroke:var(--o);stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:stroke-opacity .45s,stroke-width .2s;animation:none}
 @keyframes ct-fade{from{stroke-opacity:0;opacity:0}}
 .ct-rg.active{stroke-width:3.4}
-.ct-hit{fill:none;stroke:transparent;stroke-width:28;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}
+.ct-hit{fill:none;stroke:transparent;stroke-width:52;vector-effect:non-scaling-stroke;pointer-events:stroke;cursor:pointer}
 .ct-ax{stroke:#fff;stroke-opacity:.55;stroke-width:1;vector-effect:non-scaling-stroke}
 .ct-rl{display:none;font:600 19px var(--mono);fill:var(--o);letter-spacing:.12em}
 .ct-rl,.ct-line,.ct-pt{transition:opacity .45s}
@@ -197,5 +197,6 @@ const clickOutside = (e: MouseEvent) => { const r = cityDialog.value?.getBoundin
 </style>
 
 <style>
-.app:has(.tupa-contour[data-entry="on"]) > :is(.dock,.orn,.snd,.sn-wrap,.vdock){visibility:hidden;pointer-events:none}
+.app:has(.tupa-contour[data-entry="on"]) > :is(.orn,.snd,.sn-wrap,.vdock){visibility:hidden;pointer-events:none}
+.app:has(.tupa-contour[data-entry="on"]) > .dock{visibility:visible;z-index:130}
 </style>
