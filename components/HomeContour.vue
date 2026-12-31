@@ -191,7 +191,7 @@ const clickOutside = (e: MouseEvent) => { const r = cityDialog.value?.getBoundin
 .ct-bottom{display:flex;justify-content:space-between;align-items:center;font:500 11px var(--mono);color:#ddd;gap:6px}
 .ct-bottom small a{display:inline;min-height:0;white-space:nowrap}.ct-bottom>a{white-space:nowrap}.ct-bottom a{color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
 .tupa-contour .ct-reading{line-height:.91;white-space:nowrap}.ct-reading span{display:block}.ct-reading small{display:block;margin-left:0;margin-top:10px}
-@media(min-width:900px){.tupa-contour{padding-top:82px}.tupa-contour .ct-panel{left:auto;right:16px;top:84px;bottom:auto;width:380px}.ct-stage svg{max-height:64svh}.tupa-contour .ct-copy h1{font-size:clamp(70px,8.7vw,132px)}.ct-stage text{pointer-events:none}}
+@media(min-width:900px){.tupa-contour{padding-top:82px;padding-bottom:88px}.tupa-contour .ct-panel{left:auto;right:16px;top:84px;bottom:auto;width:380px}.ct-stage svg{max-height:64svh}.tupa-contour .ct-copy h1{font-size:clamp(70px,8.7vw,132px)}.ct-stage text{pointer-events:none}}
 @media(max-width:899px){.tupa-contour{--pad:18px;padding-bottom:calc(var(--dock-h,80px) + 12px)}.ct-stage svg{max-height:30svh}.ct-copy{padding-top:12px}.ct-seg button{font-size:10px}.ct-reading{font-size:44px}.ct-nav{gap:4px}.ct-rn{font-size:20px}.ct-dock{gap:8px}.ct-sub{margin-top:8px!important}.ct-stage svg{max-height:28svh}}
 @media(max-width:355px){.tupa-contour{--pad:13px}.tupa-contour .ct-brand{font-size:17px;gap:6px}.ct-brand i{display:block}.tupa-contour .ct-bar{padding-left:12px}.tupa-contour .ct-cbtn{padding:0 12px}.ct-brand svg{width:21px}.ct-meta{font-size:9px}.ct-reading{font-size:34px}.ct-ro{gap:6px}.ct-nav button{font-size:14px}.ct-rn{font-size:16px}.ct-rk{font-size:9px;letter-spacing:.07em;white-space:normal}.ct-mono.ct-meta{gap:3px}.ct-nav button{width:44px;height:44px}.ct-seg button b{margin-left:3px}.tupa-contour .ct-copy h1{font-size:clamp(42px,15vw,56px)}}
 </style>
@@ -199,4 +199,6 @@ const clickOutside = (e: MouseEvent) => { const r = cityDialog.value?.getBoundin
 <style>
 .app:has(.tupa-contour[data-entry="on"]) > :is(.orn,.snd,.sn-wrap,.vdock){visibility:hidden;pointer-events:none}
 .app:has(.tupa-contour[data-entry="on"]) > .dock{visibility:visible;z-index:130}
+/* a dica das cachoeiras encostava no Dock na entrada do hero */
+.app:has(.tupa-contour[data-entry="on"]) .casc-tip,.app:has(.tupa-contour[data-entry="on"]) .casc-mini{visibility:hidden;pointer-events:none}
 </style>
