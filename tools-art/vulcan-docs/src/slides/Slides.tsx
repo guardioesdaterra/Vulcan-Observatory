@@ -495,12 +495,14 @@ export default function Slides({
       setMsg("Não deu para preparar a imagem (armazenamento cheio).");
       return;
     }
-    window.open("/ferramentas/editor/#pintura", "_blank", "noopener");
+    // janela nomeada: reusa a mesma aba da Pintura em vez de abrir outra
+    window.open("/ferramentas/editor/#pintura", "vulcao-pintura");
     setMsg("Imagem enviada para a Pintura. Ao terminar, use \"Enviar para o Slides\" lá.");
   };
 
-  // volta da Pintura: aplica na camada que mandou, se ainda existir
-  React.useEffect(() => {
+  // volta da Pintura: aplica na camada que mandou, se ainda existir.
+  // Ao vivo: storage (outra aba), foco/visibilidade da aba e postMessage do editor.
+  const aplicarVoltaPintura = React.useCallback(() => {
     let bruto: string | null = null;
     try {
       bruto = localStorage.getItem(PONTE_VOLTA);
@@ -511,7 +513,11 @@ export default function Slides({
     try {
       const v = JSON.parse(bruto);
       const alvo = slides.some((s2) => s2.id === v.slideId && s2.els.some((e) => e.id === v.layerId));
-      if (!alvo) return;
+      localStorage.removeItem(PONTE_VOLTA);
+      if (!alvo) {
+        setMsg("A imagem voltou, mas a camada que a enviou não existe mais neste deck.");
+        return;
+      }
       aplicar((all) =>
         all.map((s2) =>
           s2.id === v.slideId
@@ -521,13 +527,36 @@ export default function Slides({
       );
       setCurrent(slides.findIndex((s2) => s2.id === v.slideId));
       setSelected(v.layerId);
-      localStorage.removeItem(PONTE_VOLTA);
       setMsg("Imagem atualizada pela Pintura.");
     } catch {
       /* payload inválido: ignora */
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [slides]);
+
+  React.useEffect(() => {
+    aplicarVoltaPintura();
+    const aoMudarStorage = (ev: StorageEvent) => {
+      if (ev.key === null || ev.key === PONTE_VOLTA) aplicarVoltaPintura();
+    };
+    const aoFocar = () => aplicarVoltaPintura();
+    const aoMensagem = (ev: MessageEvent) => {
+      if (ev.origin !== window.location.origin) return;
+      const d = ev.data as { tipo?: string } | null;
+      if (d && d.tipo === "vulcao-pintura-volta") aplicarVoltaPintura();
+    };
+    window.addEventListener("storage", aoMudarStorage);
+    window.addEventListener("focus", aoFocar);
+    document.addEventListener("visibilitychange", aoFocar);
+    window.addEventListener("message", aoMensagem);
+    return () => {
+      window.removeEventListener("storage", aoMudarStorage);
+      window.removeEventListener("focus", aoFocar);
+      document.removeEventListener("visibilitychange", aoFocar);
+      window.removeEventListener("message", aoMensagem);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aplicarVoltaPintura]);
 
   const startDrag = (e: React.PointerEvent, el: El, mode: "move" | "resize") => {
     if (somenteLeitura) {

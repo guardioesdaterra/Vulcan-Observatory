@@ -146,8 +146,26 @@ bAviso.className = 'ponte-aviso';
 barra.append(bEnviar, bAviso);
 document.body.appendChild(barra);
 
+// o app roda dentro da moldura /ferramentas/editor/ (iframe de mesma origem):
+// nesse caso a janela que abriu a aba é a de cima, e é ela que fecha
+const janelaDeFora = () => {
+  try { if (window.top && window.top !== window && window.top.opener) return window.top; } catch (_) { /* origem diferente */ }
+  return window;
+};
+
 const lerJson = (chave) => {
   try { return JSON.parse(localStorage.getItem(chave) || 'null'); } catch { return null; }
+};
+
+// quando a Pintura abre pelo handoff do Slides, o usuário já escolheu o modo:
+// entra direto no Photoshop-like em vez de parar na tela de escolha
+const escolherModoPintura = () => {
+  try {
+    const w = frame.contentWindow;
+    const cartao = [...w.document.querySelectorAll('.vo-mode-card')].find((b) => /photoshop/i.test(b.textContent || ''));
+    if (cartao) { cartao.click(); return true; }
+  } catch (_) { /* ainda carregando */ }
+  return false;
 };
 
 const pinturaPronta = () => {
@@ -157,6 +175,7 @@ const pinturaPronta = () => {
 // espera o miniPaint montar (ele carrega o canvas depois do load do iframe)
 const esperarPintura = (tentativas = 60) => new Promise((resolve) => {
   const tick = () => {
+    escolherModoPintura();
     if (pinturaPronta()) return resolve(true);
     if (tentativas-- <= 0) return resolve(false);
     setTimeout(tick, 250);
@@ -178,8 +197,8 @@ const soltarNaPintura = async (src, nome) => {
 
 // mensagens da ponte para quem veio do Slides
 const t = {
-  pt: { enviar: 'Enviar para o Slides', recebida: 'Imagem recebida do slide — edite e envie de volta.', semSlides: 'Esta imagem não veio de um slide.' },
-  en: { enviar: 'Send to Slides', recebida: 'Image received from the slide — edit and send it back.', semSlides: 'This image did not come from a slide.' },
+  pt: { enviar: 'Enviar para o Slides', recebida: 'Imagem recebida do slide — edite e envie de volta.', semSlides: 'Esta imagem não veio de um slide.', salva: 'Imagem pronta. Abra o deck no Slides para aplicá-la.' },
+  en: { enviar: 'Send to Slides', recebida: 'Image received from the slide — edit and send it back.', semSlides: 'This image did not come from a slide.', salva: 'Image ready. Open the deck in Slides to apply it.' },
 };
 const atualizarBarra = () => {
   const ida = lerJson(PONTE_IDA) || lerJson('vulcao.pintura.origem');
@@ -216,7 +235,23 @@ bEnviar.addEventListener('click', () => {
     // a origem real vem da ida; se já foi consumida, guardamos no histórico
     const origem = lerJson('vulcao.pintura.origem') || ida;
     localStorage.setItem(PONTE_VOLTA, JSON.stringify({ src, deckId: origem.deckId, slideId: origem.slideId, layerId: origem.layerId, ts: Date.now() }));
-    location.href = '/ferramentas/apresentacoes/?pintura=1';
+    // devolve o controle para a aba do Slides que abriu esta.
+    // O app roda dentro da moldura /ferramentas/editor/ (iframe), e é a janela de
+    // cima que tem o opener — então quem avisa e fecha é ela, não este documento.
+    const fora = janelaDeFora();
+    let abriu = null;
+    try { abriu = fora.opener && !fora.opener.closed ? fora.opener : null; } catch (_) { abriu = null; }
+    if (abriu) {
+      try {
+        abriu.postMessage({ tipo: 'vulcao-pintura-volta' }, location.origin);
+        abriu.focus();
+      } catch (_) { /* opener inacessível: cai no fechar */ }
+      setTimeout(() => { try { fora.close(); } catch (_) {} }, 200);
+    } else {
+      // aberto direto pelo menu: nada de navegar esta aba para o Slides; a imagem
+      // fica guardada e o deck aplica quando voltar ao foco
+      bAviso.textContent = t[lang].salva;
+    }
   } catch (_) { /* canvas inacessível */ }
 });
 
