@@ -23,6 +23,21 @@
       </div>
     </section>
 
+    <section aria-labelledby="lib-reels">
+      <div class="lib-head">
+        <h2 id="lib-reels" class="display">{{ en ? 'Collection reels' : 'Reels do acervo' }}</h2>
+        <p class="mono mut">{{ en ? 'Where the reels live. Each collection links to its own page; a reel is only tied to a record when that record says so.' : 'Onde ficam os reels. Cada coleção leva à sua página; um reel só é ligado a uma ficha quando a própria ficha diz isso.' }}</p>
+      </div>
+      <div class="lib-grid">
+        <article v-for="r in reels" :key="r.to" class="lib-card gl gl-panel">
+          <p class="mono lib-role">{{ en ? r.kindEn : r.kindPt }}</p>
+          <h3 class="display lib-rt">{{ en ? r.titleEn : r.titlePt }}</h3>
+          <p class="lib-p">{{ en ? r.noteEn : r.notePt }}</p>
+          <ul class="lib-src mono"><li><NuxtLink :to="r.to">{{ en ? r.linkEn : r.linkPt }}</NuxtLink></li></ul>
+        </article>
+      </div>
+    </section>
+
     <section aria-labelledby="lib-people">
       <div class="lib-head">
         <h2 id="lib-people" class="display">{{ en ? 'People and organizations in the film' : 'Pessoas e organizações no filme' }}</h2>
@@ -109,6 +124,15 @@ const libCounts = computed(() => {
 })
 
 import { FILM, PEOPLE, SOURCES_NOTE } from '~/content/library'
+// Diretório dos reels: aponta para as páginas que já existem. Nenhum vínculo
+// reel→ficha é afirmado aqui além do que a própria ficha publica.
+const reels = [
+  { to: '/biblioteca/documentarios/prata-ativa', kindPt: 'Documentário', kindEn: 'Documentary', titlePt: 'Prata Ativa', titleEn: 'Prata Ativa', notePt: 'A ficha reúne os cortes do filme, com minuto e fonte de cada fala.', noteEn: 'The record gathers the film cuts, each with its timestamp and source.', linkPt: 'Abrir a ficha e os cortes', linkEn: 'Open the record and the cuts' },
+  { to: '/videos/almg', kindPt: 'Arquivo', kindEn: 'Archive', titlePt: 'Assembleia Legislativa', titleEn: 'State assembly', notePt: 'Sessões e falas em vídeo do arquivo da ALMG.', noteEn: 'Sessions and statements from the ALMG video archive.', linkPt: 'Ver o arquivo da ALMG', linkEn: 'Open the ALMG archive' },
+  { to: '/videos/10.12', kindPt: 'Sessão', kindEn: 'Session', titlePt: 'Câmara · 10.12', titleEn: 'City council · 10.12', notePt: 'Falas da sessão da Câmara, separadas por tema.', noteEn: 'Statements from the council session, split by topic.', linkPt: 'Ver os reels da sessão', linkEn: 'Open the session reels' },
+  { to: '/videos', kindPt: 'Acervo', kindEn: 'Collection', titlePt: 'Todos os vídeos', titleEn: 'All videos', notePt: 'O acervo completo de vídeos publicados pelo Observatório.', noteEn: 'The full collection of videos published by the Observatory.', linkPt: 'Abrir o acervo', linkEn: 'Open the collection' },
+]
+
 import researchData from '~/content/library-research-preview.json'
 import territorialData from '~/content/library-culture-preview.json'
 import { FILM_GROUPS } from '~/content/film'
