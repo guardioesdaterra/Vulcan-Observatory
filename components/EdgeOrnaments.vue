@@ -4,10 +4,10 @@
     <i class="orn-cloud oc2" :style="cloud2Style" aria-hidden="true" />
     <i class="orn-cloud oc3" :style="nuvem" aria-hidden="true" />
     <i class="orn-cloud oc4" :style="nuvem" aria-hidden="true" />
-    <button v-if="sp.casc_a" type="button" class="orn-peg-hit a" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true" @focus="hint = 'a'" @blur="hint = ''" @mouseenter="hint = 'a'" @mouseleave="hint = ''" />
+    <button v-if="sp.casc_a" type="button" class="orn-peg-hit a" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="abrirGuia()" @focus="hint = 'a'; fimDaDica()" @blur="hint = ''" @mouseenter="hint = 'a'; fimDaDica()" @mouseleave="hint = ''" />
     <i v-if="sp.casc_a" class="orn-peg casc a deco" :style="casc1" aria-hidden="true" />
     <i v-if="sp.grove_a" class="orn-peg grove a" :style="grove2" aria-hidden="true" />
-    <button v-if="sp.casc_b" type="button" class="orn-peg-hit b" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true" @focus="hint = 'b'" @blur="hint = ''" @mouseenter="hint = 'b'" @mouseleave="hint = ''" />
+    <button v-if="sp.casc_b" type="button" class="orn-peg-hit b" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="abrirGuia()" @focus="hint = 'b'; fimDaDica()" @blur="hint = ''" @mouseenter="hint = 'b'; fimDaDica()" @mouseleave="hint = ''" />
     <i v-if="sp.casc_b" class="orn-peg casc b deco" :style="casc2" aria-hidden="true" />
     <i v-if="sp.grove_b" class="orn-peg grove b" :style="grove1" aria-hidden="true" />
     <i v-if="wolfOn" class="orn-peg lobo" :style="loboS" aria-hidden="true" />
@@ -15,6 +15,7 @@
   </div>
   <button v-if="show && !isVideos && !route.meta.quietLibraryOrnaments" type="button" class="casc-mini" :class="{ on: off }" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="guide = true"><i class="casc-mini-ico" aria-hidden="true" /><span class="casc-mini-txt">{{ t('Cachoeiras') }}</span></button>
   <span v-if="hint && show && !route.meta.quietLibraryOrnaments" class="casc-hint" :class="hint" aria-hidden="true">{{ t('Ver as cachoeiras da região') }}</span>
+  <button v-if="tipOn && show && !off && !isVideos && !route.meta.quietLibraryOrnaments" type="button" class="casc-tip" :class="tipLado" :aria-label="t('Abrir o guia de cachoeiras da região')" @click="abrirGuia()"><span :key="tipIdx" class="casc-tip-txt">{{ t(tips[tipIdx]) }}</span></button>
 </template>
 
 <script setup lang="ts">
@@ -27,13 +28,53 @@ const route = useRoute()
 const { t } = useLocale()
 const guide = useState<boolean>('vo-casc-guide', () => false)
 const hint = ref('')
+// Dicas rotativas ao redor das cachoeiras: aparecem sozinhas depois do carregamento,
+// alternam lado e texto a cada ~5s, e somem de vez na primeira interação (toque,
+// clique, foco ou hover nas cachoeiras, ou abrir o guia). A marca fica no
+// localStorage para não voltar na próxima visita.
+const tips = [
+  'Toque na cachoeira abre o guia',
+  'Estas quedas levam ao guia da região',
+  'O guia lista cachoeiras cidade por cidade',
+]
+const TIP_KEY = 'vo-casc-tip'
+const tipOn = ref(false)
+const tipIdx = ref(0)
+const tipLado = ref<'a' | 'b'>('a')
+let tipTimer: ReturnType<typeof setInterval> | null = null
+let tipEntra: ReturnType<typeof setTimeout> | null = null
+function fimDaDica() {
+  if (tipTimer) { clearInterval(tipTimer); tipTimer = null }
+  tipOn.value = false
+  try { localStorage.setItem(TIP_KEY, '1') } catch {}
+}
+const abrirGuia = () => { guide.value = true; fimDaDica() }
 // No mobile (<=767px) a página é full-bleed: rolado além do hero, o sprite fixo
 // cobriria texto e botões. As cachoeiras saem de cena suavemente e voltam ao
 // topo; o guia abre pelo toque nelas quando visíveis.
 const off = ref(false)
 const onScroll = () => { off.value = window.scrollY > window.innerHeight * 0.72 }
-onMounted(() => { onScroll(); addEventListener('scroll', onScroll, { passive: true }) })
-onBeforeUnmount(() => removeEventListener('scroll', onScroll))
+onMounted(() => {
+  onScroll()
+  addEventListener('scroll', onScroll, { passive: true })
+  let jaViu = false
+  try { jaViu = localStorage.getItem(TIP_KEY) === '1' } catch {}
+  if (jaViu) return
+  const reduz = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+  tipEntra = setTimeout(() => {
+    tipOn.value = true
+    if (!reduz) tipTimer = setInterval(() => {
+      tipIdx.value = (tipIdx.value + 1) % tips.length
+      tipLado.value = tipLado.value === 'a' ? 'b' : 'a'
+    }, 5200)
+  }, 2800)
+})
+onBeforeUnmount(() => {
+  removeEventListener('scroll', onScroll)
+  if (tipEntra) { clearTimeout(tipEntra); tipEntra = null }
+  if (tipTimer) { clearInterval(tipTimer); tipTimer = null }
+})
+watch(guide, (v) => { if (v) fimDaDica() })
 const site = useSiteConfig()
 const oc = computed(() => site.value.ornaments || {})
 const show = computed(() => !/^\/(?:mapa|pessoa|curriculo)(?:\/|$)/.test(route.path) && oc.value.enabled !== false)
@@ -118,6 +159,19 @@ html.dark .casc-mini { background:rgba(0,0,0,.58); color:#f5efe8; border-color:r
 .casc-hint.b { right:calc(var(--casc,110px) + 30px) }
 @keyframes cascHint { from { opacity:0; transform:translateY(6px) } }
 html.dark .casc-hint { background:rgba(0,0,0,.58); color:#f5efe8; border-color:rgba(255,255,255,.16) }
+/* dicas rotativas: mesmo traço do convite do hover, mas clicáveis e com troca de
+   texto; aparecem depois do carregamento e param na primeira interação */
+.casc-tip { position:fixed; z-index:81; bottom:14px; pointer-events:auto; cursor:pointer; padding:9px 15px; border-radius:99px; background:rgba(255,255,255,.62); color:#171210; border:1px solid rgba(255,255,255,.7); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 8px 26px rgba(0,0,0,.28); font:500 .68rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; animation:cascHint .4s var(--ease, ease) }
+.casc-tip.a { left:calc(var(--casc,110px) + 30px) }
+.casc-tip.b { right:calc(var(--casc,110px) + 30px) }
+.casc-tip-txt { display:inline-block; animation:cascTipIn .45s var(--ease, ease) }
+.casc-tip:hover { background:rgba(255,255,255,.78) }
+.casc-tip:focus-visible { outline:2px solid var(--acc, #ff4b1f); outline-offset:2px }
+html.dark .casc-tip { background:rgba(0,0,0,.58); color:#f5efe8; border-color:rgba(255,255,255,.16) }
+html.dark .casc-tip:hover { background:rgba(0,0,0,.72) }
+@keyframes cascTipIn { from { opacity:0; transform:translateY(4px) } }
+@media (max-width:800px) { .casc-tip { bottom:calc(var(--dock-h, 0px) + var(--casc,110px) + 10px + env(safe-area-inset-bottom, 0px)); max-width:calc(100vw - 36px) } .casc-tip.a { left:18px } .casc-tip.b { right:18px } }
+@media (prefers-reduced-motion: reduce) { .casc-tip, .casc-tip-txt { animation:none } }
 @media (max-width:800px) { .casc-hint { bottom:calc(var(--dock-h, 0px) + var(--casc,110px) + 10px + env(safe-area-inset-bottom, 0px)) } .casc-hint.a { left:18px } .casc-hint.b { right:18px } }
 @keyframes cascFlow { 0% { background-image:var(--f1) } 50% { background-image:var(--f2) } }
 @media (prefers-reduced-motion: reduce) { .orn-peg.casc { animation:none } }
