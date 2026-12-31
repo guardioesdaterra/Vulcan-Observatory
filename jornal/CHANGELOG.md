@@ -156,3 +156,9 @@ Gerado por scripts/jornal/snapshot.mjs. Uma seção por dia, só dados já públ
 - Processos ANM: 2.047 (0 desde 2026-12-29)
 - noticias: 218 (−6)
 - Notícias novas: 15
+
+## 2026-12-31
+
+- Processos ANM: 2.047 (0 desde 2026-12-30)
+- noticias: 213 (−5)
+- Notícias novas: 14
