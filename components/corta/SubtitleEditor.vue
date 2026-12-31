@@ -94,6 +94,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch 
 import { activeCue, clamp, cueStatistics, formats, parseSubtitles, parseTime, plainSubtitle, readSubtitleBytes, serializeSubtitles, subtitleIssues, timestamp, timing, transformTimings, visualLines } from '../../utils/corta/subtitle-document.mjs'
 import type { Cue, EditorMedia, TranscribeFile } from '../../utils/corta/subtitle-types'
 import { captionPresets, knownCaptionPreset, paintCaption } from '../../tools-art/corta/src/caption-presets.mjs'
+import type { AnimationMode } from '../../tools-art/corta/src/word-timing.mjs'
 import SubtitleIcon from './SubtitleIcon.vue'
 import SubtitleTimeline from './SubtitleTimeline.vue'
 import './subtitle-studio.css'
@@ -115,7 +116,7 @@ const offset=computed(()=>page.value*pageSize),visibleCues=computed(()=>cues.val
 const selectedIndex=computed(()=>cues.value.findIndex(c=>c.id===selected.value)),selectedCue=computed(()=>cues.value[selectedIndex.value])
 const maxCps=ref(20),maxLine=ref(42),encoding=ref('auto'),fps=ref(25),restoreDraft=ref(false),nativeSpell=ref(false),spellLang=ref(props.locale==='en'?'en':'pt-BR')
 const layout=ref('split'),mutedWave=ref(false),snap=ref(true),repeat=ref(false),autoSelect=ref(false)
-const captionStyle=ref('template'),captionAnimation=ref('auto'),stylePreview=ref<HTMLCanvasElement|null>(null)
+const captionStyle=ref('template'),captionAnimation=ref<AnimationMode>('auto'),stylePreview=ref<HTMLCanvasElement|null>(null)
 const styleNames:Record<string,[string,string]>={template:['Do template do reel','From the reel template'],vulcao:['Vulcão clássico','Classic Volcano'],documentary:['Documentário','Documentary'],contrast:['Alto contraste','High contrast'],reels:['Dourado','Gold'],'linha-de-campo':['1 · Linha de campo','1 · Field line'],'serifa-editorial':['2 · Serifa editorial','2 · Editorial serif'],'cartao-gelo':['3 · Cartão de gelo','3 · Ice card'],'sinal-verde':['4 · Sinal verde','4 · Green signal'],arquivo:['5 · Arquivo','5 · Archive'],'faixa-urbana':['6 · Faixa urbana','6 · Urban strip'],'voz-baixa':['7 · Voz baixa','7 · Low voice'],'dois-planos':['8 · Dois planos','8 · Two planes'],'pulso-de-leitura':['9 · Pulso de leitura','9 · Reading pulse'],'cartela-violeta':['10 · Cartela violeta','10 · Violet card']}
 const styleOptions=computed(()=>Object.keys(styleNames).filter(id=>id==='template'||knownCaptionPreset(id)).map(id=>({id,label:l(styleNames[id][0],styleNames[id][1])})))
 function drawStylePreview(){
