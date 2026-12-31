@@ -479,6 +479,56 @@ export default function Slides({
 
   const somenteLeitura = !!acesso && acesso.role !== "editor";
 
+  // Ponte com a Pintura (mesma origem, localStorage): manda a imagem do slide
+  // para o editor de imagem e recebe de volta a versão editada na mesma camada.
+  const PONTE_IDA = "vulcao.pintura.entrada";
+  const PONTE_VOLTA = "vulcao.pintura.volta";
+
+  const editarNaPintura = () => {
+    if (!sel || sel.kind !== "image" || !sel.src) return;
+    try {
+      localStorage.setItem(
+        PONTE_IDA,
+        JSON.stringify({ src: sel.src, slideId: slide.id, layerId: sel.id, deckId: deck.id, ts: Date.now() }),
+      );
+    } catch {
+      setMsg("Não deu para preparar a imagem (armazenamento cheio).");
+      return;
+    }
+    window.open("/ferramentas/editor/#pintura", "_blank", "noopener");
+    setMsg("Imagem enviada para a Pintura. Ao terminar, use \"Enviar para o Slides\" lá.");
+  };
+
+  // volta da Pintura: aplica na camada que mandou, se ainda existir
+  React.useEffect(() => {
+    let bruto: string | null = null;
+    try {
+      bruto = localStorage.getItem(PONTE_VOLTA);
+    } catch {
+      bruto = null;
+    }
+    if (!bruto) return;
+    try {
+      const v = JSON.parse(bruto);
+      const alvo = slides.some((s2) => s2.id === v.slideId && s2.els.some((e) => e.id === v.layerId));
+      if (!alvo) return;
+      aplicar((all) =>
+        all.map((s2) =>
+          s2.id === v.slideId
+            ? { ...s2, els: s2.els.map((e) => (e.id === v.layerId ? { ...e, src: v.src } : e)) }
+            : s2,
+        ),
+      );
+      setCurrent(slides.findIndex((s2) => s2.id === v.slideId));
+      setSelected(v.layerId);
+      localStorage.removeItem(PONTE_VOLTA);
+      setMsg("Imagem atualizada pela Pintura.");
+    } catch {
+      /* payload inválido: ignora */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const startDrag = (e: React.PointerEvent, el: El, mode: "move" | "resize") => {
     if (somenteLeitura) {
       setSelected(el.id);
@@ -969,6 +1019,24 @@ export default function Slides({
           )}
           {sel && (
             <>
+              {sel.kind === "image" && (
+                <button className="line-bg" title="Editar esta imagem na Pintura" onClick={editarNaPintura}>
+                  editar na Pintura
+                </button>
+              )}
+              {sel.kind === "text" && (
+                <button
+                  className="line-bg"
+                  title="Editar o texto no lugar"
+                  onClick={() => {
+                    pushHistory();
+                    setEditing(sel.id);
+                    setSelected(sel.id);
+                  }}
+                >
+                  editar texto
+                </button>
+              )}
               <span className="doc-tools-label">Lineart</span>
               <select
                 className="sl-select"
