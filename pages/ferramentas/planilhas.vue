@@ -1,5 +1,5 @@
 <template>
-  <ToolFrame src="/ferramentas/planilhas/app/?embed=1" title="Planilhas" />
+  <ToolFrame src="/ferramentas/vulcan-docs/app/?tool=planilhas&embed=1" title="Planilhas" />
 </template>
 
 <script setup lang="ts">
