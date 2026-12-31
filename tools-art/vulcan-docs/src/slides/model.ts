@@ -25,13 +25,19 @@ export type El = {
   // ajustes da imagem (CSS filter)
   filters?: { brightness: number; contrast: number; saturate: number; grayscale: boolean } | null;
   // animação de entrada no modo apresentação
-  anim?: "none" | "fade" | "up" | "scale" | "left" | null;
+  anim?: "none" | "fade" | "up" | "scale" | "left" | "blur" | null;
+  // animação contínua (GSAP)
+  loop?: "none" | "pulse" | "float" | "shine" | null;
+  // entra só no passo (fragmento do reveal)
+  frag?: boolean;
 };
 
 export type Slide = {
   id: string;
   bg: string;
   els: El[];
+  // animação do fundo no apresentador: paralaxe do lineart, ken burns, pulso
+  bgAnim?: "none" | "parallax" | "kenburns" | "pulse" | null;
 };
 
 export const SLIDE_W = 1280;

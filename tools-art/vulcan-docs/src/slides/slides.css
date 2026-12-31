@@ -414,3 +414,24 @@ html.embed .slides-top .top-actions {
   .ap-n { font-size: 11px; padding: 0 2px; }
   .ap-sep { margin: 0; }
 }
+
+/* ---------- apresentador com reveal.js (v7.1) ---------- */
+.ap-host { position: absolute; inset: 0; background: #000; }
+.ap-reveal { width: 100%; height: 100%; background: #000; }
+.ap-reveal .slides { text-align: left; }
+.ap-reveal .slides section.ap-sec {
+  padding: 0; height: 100%; display: block;
+  top: 0; left: 0;
+}
+.ap-reveal .slides section.ap-sec .ap-palco { margin: 0; }
+.ap-el { position: absolute; white-space: pre-wrap; line-height: 1.16; letter-spacing: -0.01em; }
+.ap-reveal .slides section .fragment { opacity: 0; visibility: hidden; }
+.ap-reveal .slides section .fragment.visible { opacity: 1; visibility: inherit; }
+/* o reveal desenha controles e progresso; no nosso apresentador não */
+.ap-reveal .controls, .ap-reveal .progress, .ap-reveal .slide-number { display: none !important; }
+
+/* o reveal pinta o body (reveal-viewport) e sobe z-index no .reveal */
+body.reveal-viewport, html.reveal-viewport { background: #000 !important; }
+.ap { background: #000 !important; }
+.ap-host, .ap-reveal, .ap-reveal .slides { background: #000; }
+.ap-bar { z-index: 60; }
