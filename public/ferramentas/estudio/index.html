@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Filmes do Vulcão · render na sua GPU</title>
-    <script type="module" crossorigin src="./assets/index-CyowafUj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DNSgU7rP.css">
+    <script type="module" crossorigin src="./assets/index-KmGWu0mj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B5zsUxOM.css">
   </head>
   <body>
     <div class="studio">
@@ -19,7 +19,11 @@
 <div class="story-foot"><select id="add-point"></select><button id="add-stop" class="ghost" type="button">+ parada</button></div>
 <div id="guide" class="guide" hidden><div class="guide-head"><button id="guide-toggle" class="guide-toggle" type="button"><b>Primeira vez aqui?</b><span>4 passos</span></button><button id="guide-close" class="x" type="button" title="esconder">×</button></div><ol id="guide-steps"><li data-g="1">Escolha o projeto no topo</li><li data-g="2">Clique numa parada para editar à direita</li><li data-g="3">Aperte Prévia para ver e ouvir</li><li data-g="4">Renderizar gera o MP4 na sua GPU</li></ol></div></aside>
 <main class="stage"><div class="frame"><canvas id="out" width="1080" height="1920"></canvas></div></main>
-<aside class="insp"><section class="inspector" id="inspector" hidden><h4 id="item-head">Nada selecionado</h4><div id="item-body"></div></section><nav><button data-tab="look" class="on">Visual</button><button data-tab="script">Roteiro</button><button data-tab="cam">Câmera</button><button data-tab="out">Saída</button></nav>
+<aside class="insp"><section class="inspector" id="inspector" hidden><h4 id="item-head">Nada selecionado</h4><div id="item-body"></div></section><nav><button data-tab="look" class="on">Visual</button><button data-tab="script">Roteiro</button><button data-tab="cam">Câmera</button><button data-tab="out">Saída</button><button data-tab="library">Biblioteca</button></nav>
+<section data-pane="library" hidden><div class="lib-head"><h4>Biblioteca</h4>
+<p class="lib-lede">Tudo que entra no filme num lugar: peças 3D, efeitos e filtros. Cada cartão tem o seu botão.</p></div>
+<label class="field lib-search"><span>Buscar</span><input id="lib-search" type="search" placeholder="nome, efeito, filtro" /></label>
+<div id="lib-body" class="lib-body"></div></section>
 <section data-pane="look"><div id="presets"></div><div id="custom"></div>
 <input id="look-name" type="text" placeholder="nome do template"><div class="row"><button id="look-del" hidden>Excluir</button><button id="look-save">Salvar estilo</button><button id="look-exp">Exportar estilo</button><label class="btn">Importar<input id="look-imp" type="file" accept="application/json" hidden></label></div><label class="field">
           <span>Brilho do terreno</span>
