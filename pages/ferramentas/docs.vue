@@ -1,5 +1,5 @@
 <template>
-  <ToolFrame src="/ferramentas/docs-novo/app/?embed=1" title="Vulcão Docs" />
+  <ToolFrame src="/ferramentas/docs-novo/?embed=1" title="Vulcão Docs" />
 </template>
 
 <script setup lang="ts">

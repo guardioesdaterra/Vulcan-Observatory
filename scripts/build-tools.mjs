@@ -12,13 +12,6 @@ const site = join(root, '.output/public');
 
 const APPS = [
   {dir: 'tools-art/converter', out: 'ferramentas/converter/app', nome: 'Converter e cortar', core: '@ffmpeg/core'},
-  // Um build, três rotas: o app lê o caminho para saber se abre planilha,
-  // apresentação ou documentos. O base do Vite é relativo por isso.
-  {
-    dir: 'tools-art/vulcan-docs',
-    outs: ['ferramentas/planilhas/app', 'ferramentas/apresentacoes/app', 'ferramentas/docs-novo/app'],
-    nome: 'Docs, Planilhas e Apresentações',
-  },
   // Editor de áudio: desde 30/12 o app publicado em /ferramentas/audio/app/ é o
   // nosso build do Wavacity (public/ferramentas/audio/app), então o build do
   // tools-art/audio saiu daqui — ele apagava a pasta e voltava o editor antigo.
@@ -36,17 +29,13 @@ const run = (cwd, ...args) => new Promise((resolve, reject) => {
 
 for (const app of (process.env.SKIP_APPS === '1' ? [] : APPS)) {
   const source = join(root, app.dir);
-  const outs = app.outs ?? [app.out];
-  const out = join(site, outs[0]);
+  const out = join(site, app.out);
   try { await access(join(source, 'package.json')); } catch { console.log(`sem ${app.dir}, pulando`); continue; }
   if (process.env.SKIP_INSTALL !== '1') await run(source, 'ci', '--ignore-scripts', '--no-audit', '--no-fund');
   await run(source, 'run', 'build');
-  for (const rel of outs) {
-    const destino = join(site, rel);
-    await rm(destino, {recursive: true, force: true});
-    await mkdir(destino, {recursive: true});
-    await cp(join(source, 'dist'), destino, {recursive: true});
-  }
+  await rm(out, {recursive: true, force: true});
+  await mkdir(out, {recursive: true});
+  await cp(join(source, 'dist'), out, {recursive: true});
   // núcleo wasm do ffmpeg.wasm, direto do pacote npm (versão travada no lockfile)
   if (app.core) {
     const from = join(source, 'node_modules', app.core, 'dist/esm');
@@ -61,7 +50,7 @@ for (const app of (process.env.SKIP_APPS === '1' ? [] : APPS)) {
   let html = await readFile(page, 'utf8');
   if (!html.includes('data-vulcao-route')) html = html.replace('</head>', '<link rel="canonical" href="https://vulcao.org/' + app.out + '/"></head>');
   await writeFile(page, html);
-  console.log(`${app.nome} incluído em ${outs.map((o) => `/${o}/`).join(', ')}.`);
+  console.log(`${app.nome} incluído em /${app.out}/.`);
 }
 
 
