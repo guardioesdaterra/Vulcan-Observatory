@@ -446,8 +446,25 @@ import '../../tema/site-header.css';
   }
   $('#lang').addEventListener('click', () => setLang(lang === 'pt' ? 'en' : 'pt'));
 
+  // ---------- rolagem das linhas de chips ----------
+  // A linha de formatos rola na horizontal. A faixa na borda direita avisa
+  // que ainda há formato fora do quadro (o W do WAV cortado, por exemplo).
+  function marcaRolagem() {
+    for (const el of document.querySelectorAll('.chips-scroll')) {
+      const mais =
+        el.scrollWidth - el.clientWidth > 2 &&
+        el.scrollLeft + el.clientWidth < el.scrollWidth - 2;
+      el.classList.toggle('mais', mais);
+    }
+  }
+  for (const el of document.querySelectorAll('.chips-scroll')) {
+    el.addEventListener('scroll', marcaRolagem, { passive: true });
+  }
+  window.addEventListener('resize', marcaRolagem);
+
   pintaPalco();
   sincronizaCta();
   setLang(lang);
+  marcaRolagem();
   montarTema();
 })();

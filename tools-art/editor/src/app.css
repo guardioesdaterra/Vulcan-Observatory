@@ -16,8 +16,19 @@ body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--s
 .kick { margin: 0 0 2px; font: 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--lava); }
 h1 { margin: 0; font-size: clamp(20px, 5vw, 26px); line-height: 1.1; }
 .lang { min-width: 44px; min-height: 44px; border: 1px solid var(--line); background: transparent; color: var(--mut); border-radius: 10px; font: 12px var(--mono); cursor: pointer; }
-.tabs { display: flex; gap: 6px; padding: 0 16px 12px; overflow-x: auto; }
-.tabs button { flex: 1 1 0; min-width: 96px; min-height: 44px; border: 1px solid var(--line); background: var(--card); color: var(--mut); border-radius: 10px; font: 600 14px var(--sans); cursor: pointer; }
+/* abas: as quatro cabem no telefone (390 -> 380px, 320 -> 312px) sem rolagem;
+   a rolagem fica só como rede de segurança abaixo de ~300px */
+.tabs { display: flex; gap: 4px; padding: 0 12px 10px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 6px; border: 1px solid var(--line); background: var(--card); color: var(--mut); border-radius: 10px; font: 600 13px var(--sans); white-space: nowrap; cursor: pointer; scroll-snap-align: center; }
+@media (max-width: 430px) {
+  .tabs { gap: 4px; padding: 0 10px 10px; }
+  .tabs button { font-size: 12.5px; padding: 0 4px; }
+}
+@media (max-width: 350px) {
+  .tabs { gap: 3px; padding: 0 8px 10px; }
+  .tabs button { font-size: 11.5px; padding: 0 3px; }
+}
 .tabs button[aria-selected="true"] { background: var(--lava); border-color: var(--lava); color: #160803; }
 .tabs button:focus-visible, .lang:focus-visible { outline: 2px solid var(--lava); outline-offset: 2px; }
 .note { margin: 0 16px 12px; color: var(--mut); font-size: 14px; }
