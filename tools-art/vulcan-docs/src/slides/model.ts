@@ -24,6 +24,8 @@ export type El = {
   pattern?: { kind: string; thickness: number; color: string } | null;
   // ajustes da imagem (CSS filter)
   filters?: { brightness: number; contrast: number; saturate: number; grayscale: boolean } | null;
+  // animação de entrada no modo apresentação
+  anim?: "none" | "fade" | "up" | "scale" | "left" | null;
 };
 
 export type Slide = {

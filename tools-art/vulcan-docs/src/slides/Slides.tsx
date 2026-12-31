@@ -14,6 +14,7 @@ import {
   IconTypography,
   IconFileTypePdf,
   IconPresentation,
+  IconPlayerPlay,
   IconPhoto,
   IconEye,
   IconEyeOff,
@@ -41,6 +42,7 @@ import {
   type Slide,
 } from "./model";
 import { printSlides, toPptx } from "./export";
+import Present, { type Trans } from "./Present";
 
 const COLORS = [PALETTE.paper, PALETTE.accent, PALETTE.peach, PALETTE.green, PALETTE.yellow, PALETTE.blue, PALETTE.mut];
 const BGS = [PALETTE.ink, PALETTE.ink2, PALETTE.ink3, "#2a1510", "#0f1a14", "#101828"];
@@ -48,7 +50,7 @@ const BGS = [PALETTE.ink, PALETTE.ink2, PALETTE.ink3, "#2a1510", "#0f1a14", "#10
 // Tudo fica no aparelho: a apresentação aberta e a lista de apresentações.
 const STORE = "vulcao.slides.v1";
 
-type Deck = { id: string; title: string; slides: Slide[]; updated: number };
+type Deck = { id: string; title: string; slides: Slide[]; updated: number; trans?: Trans };
 type Store = { decks: Deck[]; activeId: string };
 
 const novoDeck = (): Deck => ({
@@ -117,6 +119,7 @@ export default function Slides({
   const [msg, setMsg] = React.useState<string | null>(null);
   const [railOpen, setRailOpen] = React.useState(false);
   const [renaming, setRenaming] = React.useState<string | null>(null);
+  const [apresentando, setApresentando] = React.useState(false);
   const [history, setHistory] = React.useState<Slide[][]>([]);
   const [future, setFuture] = React.useState<Slide[][]>([]);
   const stageRef = React.useRef<HTMLDivElement>(null);
@@ -223,6 +226,12 @@ export default function Slides({
             },
       ),
     );
+
+  const setTransicao = (t: Trans) =>
+    setStore((st) => ({
+      ...st,
+      decks: st.decks.map((d) => (d.id === st.activeId ? { ...d, trans: t, updated: Date.now() } : d)),
+    }));
 
   const moverCamada = (id: string, dir: number) =>
     aplicar((all) =>
@@ -714,6 +723,19 @@ export default function Slides({
                 ›
               </button>
             </span>
+            <button className="ghost-btn presentar" onClick={() => setApresentando(true)}>
+              <IconPlayerPlay size={14} /> Apresentar
+            </button>
+            <select
+              className="sl-select trans"
+              title="Transição entre slides"
+              value={deck.trans ?? "fade"}
+              onChange={(ev) => setTransicao(ev.target.value as Trans)}
+            >
+              <option value="fade">transição: fade</option>
+              <option value="slide">transição: deslizar</option>
+              <option value="none">transição: nenhuma</option>
+            </select>
             <button
               className="ghost-btn"
               onClick={async () => {
@@ -879,6 +901,18 @@ export default function Slides({
                     {pt.nome}
                   </option>
                 ))}
+              </select>
+              <select
+                className="sl-select"
+                title="Animação de entrada desta camada"
+                value={sel.anim ?? "none"}
+                onChange={(ev) => patchCom(sel.id, { anim: ev.target.value as El["anim"] })}
+              >
+                <option value="none">entrada: nenhuma</option>
+                <option value="fade">entrada: surgir</option>
+                <option value="up">entrada: subir</option>
+                <option value="scale">entrada: crescer</option>
+                <option value="left">entrada: da esquerda</option>
               </select>
               {sel.pattern && (
                 <>
@@ -1067,7 +1101,15 @@ export default function Slides({
             </div>
           </div>
         </div>
-        {msg && <div className="slides-toast">{msg}</div>}
+        {apresentando && (
+        <Present
+          slides={slides}
+          start={current}
+          trans={deck.trans ?? "fade"}
+          onExit={() => setApresentando(false)}
+        />
+      )}
+      {msg && <div className="slides-toast">{msg}</div>}
       </main>
     </div>
   );

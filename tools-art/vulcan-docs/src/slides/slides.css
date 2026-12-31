@@ -349,3 +349,68 @@ html.embed .slides-top .top-actions {
 }
 .sl-slider input[type="range"]::-moz-range-track { height: 2px; background: rgba(255,255,255,.22); }
 .sl-slider input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 2px solid #141110; border-radius: 50%; background: var(--acc); }
+
+/* ---------- modo apresentação (v7) ---------- */
+.ap {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center;
+  background: #000; overflow: hidden;
+  touch-action: none; cursor: default;
+}
+.ap-palco { position: relative; }
+.ap-slide { position: absolute; inset: 0; transform-origin: top left; overflow: hidden; }
+.ap-el { position: absolute; white-space: pre-wrap; line-height: 1.16; letter-spacing: -0.01em; }
+
+/* entrada por elemento */
+.ap-in-fade { animation: apFade .5s var(--ease, cubic-bezier(.22,.61,.36,1)) both; }
+.ap-in-up { animation: apUp .55s cubic-bezier(.22,.61,.36,1) both; }
+.ap-in-scale { animation: apScale .55s cubic-bezier(.22,.61,.36,1) both; }
+.ap-in-left { animation: apLeft .55s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes apFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes apUp { from { opacity: 0; transform: translateY(26px) } to { opacity: 1; transform: none } }
+@keyframes apScale { from { opacity: 0; transform: scale(.94) } to { opacity: 1; transform: none } }
+@keyframes apLeft { from { opacity: 0; transform: translateX(-34px) } to { opacity: 1; transform: none } }
+
+/* troca de slide pelo View Transitions quando o navegador tem */
+.ap-fade .ap-slide { animation: apFade .28s ease both; }
+.ap-slide::view-transition-old(ap) { animation: apFade .28s ease reverse both; }
+::view-transition-group(ap) { animation-duration: .34s; }
+.ap-fade .ap-slide { view-transition-name: ap; }
+.ap-slide .ap-el { will-change: transform, opacity; }
+
+.ap-bar {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(20,17,16,.86); border: 1px solid rgba(255,255,255,.12);
+  border-radius: 999px; padding: 6px 10px; backdrop-filter: blur(10px);
+  opacity: .28; transition: opacity .2s ease;
+}
+.ap-bar:hover, .ap-bar:focus-within { opacity: 1; }
+.ap-bar button {
+  min-width: 34px; height: 34px; padding: 0 10px; border: 0; border-radius: 999px;
+  background: transparent; color: #f5efe8; cursor: pointer;
+  font: 500 13px var(--sans, system-ui); display: inline-flex; align-items: center; justify-content: center;
+}
+.ap-bar button:hover:not(:disabled) { background: rgba(255,255,255,.1); }
+.ap-bar button:disabled { opacity: .3; cursor: default; }
+.ap-n { font: 500 12px var(--sans, system-ui); color: #a8a09a; letter-spacing: .08em; padding: 0 4px; }
+.ap-sep { width: 1px; height: 18px; background: rgba(255,255,255,.14); margin: 0 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-el, .ap-slide { animation: none !important; }
+  ::view-transition-group(ap), .ap-slide::view-transition-old(ap) { animation: none !important; }
+}
+@media (max-width: 900px) {
+  .slides-top .presentar { order: -1; }
+  .slides-top .sl-select.trans { font-size: 10px; padding: 5px 20px 5px 8px; }
+}
+
+/* barra do apresentador: no celular os controles não podem quebrar linha */
+.ap-bar { white-space: nowrap; max-width: calc(100vw - 20px); }
+.ap-bar button, .ap-n { white-space: nowrap; }
+@media (max-width: 430px) {
+  .ap-bar { gap: 2px; padding: 5px 7px; bottom: 12px; }
+  .ap-bar button { min-width: 30px; height: 30px; padding: 0 7px; font-size: 12px; }
+  .ap-n { font-size: 11px; padding: 0 2px; }
+  .ap-sep { margin: 0; }
+}
