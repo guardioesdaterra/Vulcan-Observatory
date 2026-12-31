@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
 @media (hover: none) { .tf-dock-h { display: grid } }
 /* No celular a alça ocupa uma faixa no pé: o iframe termina acima dela para não
    cobrir botão nenhum da ferramenta (ex.: "Converter arquivo" no Conversor). */
-@media (hover: none) { .tf { inset: var(--tf-top, 68px) 0 34px } }
+@media (hover: none) { .tf { inset: var(--tf-top, 68px) 0 34px } .tf-dock-h { bottom: -32px } }
 </style>
 
 <style>

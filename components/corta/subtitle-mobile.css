@@ -129,5 +129,5 @@
    "Seu arquivo fica no dispositivo" no meio (o limite de 56% cortava a frase). */
 @media(max-width:440px){
   .sub-file-bar{flex-wrap:wrap;row-gap:1px}
-  .sub-file-bar>span:nth-child(2){max-width:none}
+  .sub-file-bar>span:nth-child(2){max-width:none!important}
 }
