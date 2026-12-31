@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T16:35:52.848Z",
+ "generated_at": "2026-12-31T19:59:51.486Z",
  "cities": [
   {
    "slug": "caldas",
@@ -15,9 +15,7 @@
     "ucs": 0,
     "osm_areas": 0
    },
-   "failed": [
-    "osmplaces"
-   ]
+   "failed": []
   },
   {
    "slug": "pocos-de-caldas",
@@ -40,7 +38,7 @@
    "name": "Águas da Prata",
    "uf": "SP",
    "counts": {
-    "news": 19,
+    "news": 20,
     "camara": 6,
     "photos": 18,
     "species": 299,
@@ -152,7 +150,7 @@
    "name": "Santo Antônio do Jardim",
    "uf": "SP",
    "counts": {
-    "news": 14,
+    "news": 15,
     "camara": 6,
     "photos": 3,
     "species": 456,

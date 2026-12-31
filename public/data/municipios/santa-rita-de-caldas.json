@@ -5,10 +5,10 @@
  "ibge": 3159209,
  "lat": -22.0289,
  "lon": -46.3311,
- "generated_at": "2026-12-31T16:35:52.848Z",
+ "generated_at": "2026-12-31T19:59:51.486Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "title": "Santa Rita de Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Santa Rita de Caldas é um município brasileiro do estado de Minas Gerais. Sua população recenseada pelo IBGE em 2022 era de 8 460 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "qid": "Q1755160",
    "url": "https://www.wikidata.org/wiki/Q1755160",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "items": [
     {
      "title": "Santa Rita de Caldas - Estrada para Caldas - Serra do São Bento ao Fundo - panoramio.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0289,-46.3311"
   },
   "inat": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "place_id": 22330,
    "place": "Santa Rita de Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=22330&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "name": "Câmara Municipal de Santa Rita de Caldas",
    "site": "https://santaritadecaldas.mg.gov.br/",
    "items": [
@@ -417,7 +417,7 @@
    "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "counts": {
     "agente_cultural": 1,
     "ponto_turistico": 1
@@ -453,7 +453,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -540,7 +540,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "links": [
     {
      "status": "official: escuta pública Lei Aldir Blanc",
@@ -559,7 +559,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "areas": [],
    "rivers": [
     {
@@ -581,7 +581,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "items": [
     {
      "title": "História",
@@ -615,7 +615,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "population": {
     "value": 8460,
     "year": 2022
@@ -637,7 +637,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "items": [
     {
      "title": "A cidade: história e informações do município",
@@ -650,7 +650,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "see": [
     {
      "name": "Gruta Santa Rita",
@@ -688,14 +688,14 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "items": [],
    "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "items": [
     {
      "name": "Complexo de Esportes, Lazer e Turismo José Milton Martins",
@@ -762,7 +762,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "items": [
     {
      "kind": "mapa",
@@ -797,7 +797,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -806,13 +806,20 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-31T16:35:52.848Z",
+   "fetched_at": "2026-12-31T19:59:51.486Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para Santa Rita de Caldas (MG): Dia de sol com aumento de nuvens a partir da tarde; não chove",
      "url": "https://g1.globo.com/mg/sul-de-minas/previsao-do-tempo/noticia/2026/12/31/previsao-do-tempo-hoje-para-santa-rita-de-caldas-mg-dia-de-sol-com-aumento-de-nuvens-a-partir-da-tarde-nao-chove.ghtml",
      "source": "g1 Sul de Minas",
      "date": "2026-12-31",
+     "collected": false
+    },
+    {
+     "title": "Previsão do tempo hoje para Santa Rita de Caldas (MG): Dia de sol com névoa fraca ao amanhecer",
+     "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxNX2hrLWJ6Q2lDWDBfYnllWVdYQ0p1M19pckpBT0ZhM3BIMTFDWF9ZT2gtZkVGT3l4Y0lLb1c4U1F2NVlST19ocU9TZENVSm1KRnBjSm1DdkdRRzJIUWJXdHdzT0J3ZEU5TEh2Y3dqVU9NOUhxbDg4aTlYOVBBZE9yTi1pNmVkSEpWbW5zaUc0SGFqQmxzQnRETExZbEp1cEl6ek0xMHFoSUxDaC1MRTFkenN4aFR0cnpEaFlQNFdQQlJmVElxTExMTmh3TFFyNEVvSVpUVkRNbXBnVFZ4dmVzTzF2OHJzOGd6cktQZWg4MnlUb01FX0FLOXB3dGNHZmtVdnQ3LWVjd2c0UjdrQWVQc3VUejZva0VYeTRMTWlCY25XQm42WW03OV9kTVFha3pVYlJuatIBwwJBVV95cUxPaWxvajhVMW4temZwbGhQaW1TVHV2TE53YjFXTGFFeGx5eUJGYVliT0x4cFdjdHVaUlhjbkt2cmE4TFhyNDdPbUFmZWVhdjVsUGpnTTF4dk54Y2xCd3BJZUVjdWtISnhzY3d0SXhLc0VuZ2xCckdtbU9XdktPSEpNM0JPeF81RkZVN2RJaVVsc1d1MkhUSFlxcjNWTEoyZnJyd2NSOWFwdXZKajJKdHRhVVFkRzlBV0NyWG1oQk5qTmFiVXM3ZTAxSVRMU2VrVXFtbnpOVGwwWVItd0R6QkwxSEthZmVrVVRYN3dKTU5CMDlzVzBwZk91NjFxbXBxQzJENTdjb1dIWE5pYWRoQmNybEFSSk9ReEhqUkVxTGFlVjBreUZrUENsVHcybHNESl9oZ3lyTTRLc09Dc0FvWVYzOENjbw?oc=5",
+     "source": "G1",
+     "date": "2026-12-30",
      "collected": false
     },
     {
@@ -827,13 +834,6 @@
      "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSFNxVkRRRmtMUi16ZWQya3hvUm9ib0x1ZG54ZHIyVjhwY3hIYkw2WUdKd1FlNmRTMXctaGF2V0xFOWhKeE5waWczb3EtSE1mUml4UWRWUXdSaHZoUWhVQlBqUmMxd0IzZ3RET2trTW00VTRuVmdoRFFfSHpOQU9KZlVLLTZPMEVpbXhXc0ZkTEZMekZBaWVoeU5aTjM4VzFuTl9nTk1wNDR6Uno4OGlnREUySjFfVmFoTmJubzRTWUJRdUJhSHBZb3hKUkZMbi11Z0o2eXBEYUU2cTBDTUZVZDYwY3lyazBnenA5ZkhwY2UxSGxpbDUwY3oxVWUwWlFCdHNVaTRLYmdPWTQ0NDJoZnRIem4zRmptNHlJ0gGqAkFVX3lxTE80YnprUjZkRVY1aXZvT050UGNsMGVyM1BGSkFLb2hFTGllcjZMNXVZY0prRVk4NXhrLUgyVUs0Zmxfd25jZ1NxLWU3MzBZUDJNNDRXMW5QNHV3aTczaVU4Wm5hbENqNUgxNVJ4eFVBZS1zV3lPTTJvQlVXcHpNankwWU1uMUNXbW9JS3ZFMzNrb29reUtpaDRsZzBBMzQ2OFMtOXdBMHNxTFdYcHBXcDFyWjlEV2VLazRkOUs5QkpKWUxEV3MyZkxMU1RxSUx0R29YcndCN3J4ZVBmVUtLTm82QWZFSXpRbUhudUV5eHkya0x2a3BtSVlsdndpNXlvaW9LelpwMFBqakFadGU3WGhMSjkxWnhQTm15T1dYS3VOMHRWWGdpSER1RlE?oc=5",
      "source": "G1",
      "date": "2026-12-20",
-     "collected": false
-    },
-    {
-     "title": "Previsão do tempo hoje para Santa Rita de Caldas (MG): Sol com aumento de nuvens e pancadas de chuva no fim da manhã e à tarde; à noite, temporal",
-     "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxOSTVkOC10QVdSZWIzdDRWYVEyQmlSWTZITVBWQXRiV1prS29vbHU3U0RieFlMLTVGb0xqZXdpdThpZmYtVm1KWDhRNVV6YTgwNFFQeTdITmxkM29GZUUtMTZ6NGxYNEYzUjM0azQzWERmSVlIZlZubjdNTC0xQ2RuWWw3Q1Y5QjByLVZpNHBBc044bnNUT045dTFaUlc3VHJlRHBHbmNGeXp3YVVjNG1qVGo1X2xhSG9kNWxpLUZUR2pTRWw3V2hEaWZTUVR0LS12TkZUbldQRGJwNV8xaDItUERtRS1FUmlfTG9keV9DcXBrUXRiTXdTLUYycUl4cjA3RVhVa29SLXZIYl9lVnpYSU9PdzF2UFhhM3NBMzRoNUtpYUdORFHSAbQCQVVfeXFMTjdSeXEtdm5VSC1zUkRfZWRvM1RudnFaQ2ttLWl5ZnR3U3g3YXZiXzBYVVZ6enZUaUhjUDIyMnk2eTkzYk9lV0czVzFudHE1TXF6Q21melFPb2NZRUd6Sjl5UXBPUzlzV1hpZ2Z5LXdEUmF3MU1MRUxQckRtU3VBM0YwR1JmWTk4bllfVE5lRWpneVRBWmZDdkR1YWk3LWtBZmVfSFpNVFd5ZHhGZ2NPcEhvaldXQ0xvNzV1Y3FiY1puQVpCNG5EdzIzS0JwUGxEaURONzZXa1RfNk15ZzdZN3BUY2xHRmszN0thYVR1cUJKeWZyT1hUc3lHT2c1Snh0SXU3QlJvUXNjOUJfeDdQbU5nV19pck9GeXlodXdhLThDVmhGLXFFUEE4OEk2M2ZwS2ducDM?oc=5",
-     "source": "G1",
-     "date": "2026-12-16",
      "collected": false
     }
    ]
