@@ -82,6 +82,7 @@
       <template v-else-if="panel==='issues'"><p>{{ issueCount }} {{ l('legendas com avisos. Avisos não bloqueiam o salvamento.','cues with warnings. Warnings do not block saving.') }}</p><ul class="sub-results"><li v-for="c in flagged.slice(0,200)" :key="c.id"><button type="button" @click="select(c.id,true);closePanel()">{{ stamp(c.start) }} · {{ issueLabels(c.id) }} · {{ plainSubtitle(c.text).slice(0,60) }}</button></li></ul></template>
       <template v-else-if="panel==='translate'"><p>{{ l('Abra as legendas no idioma original para comparar com a edição atual. O alinhamento usa o melhor trecho sobreposto. Nenhum texto é enviado para tradução.','Open original-language subtitles next to the current edit. Alignment picks the strongest overlapping cue. No text is sent for translation.') }}</p><div class="sub-dialog-actions"><button type="button" class="sub-primary" @click="pickSubtitle('translation')">{{ l('Abrir original','Open original') }}</button><button v-if="translations.length" type="button" class="sub-secondary" @click="translations=[]; closePanel()">{{ l('Remover original','Remove original') }}</button></div></template>
       <template v-else-if="panel==='transcribe'"><p>{{ l('Gera legendas no aparelho usando o mesmo Whisper do Corta, com WebGPU ou CPU. Revise o texto antes de usar.','Generate captions on this device with the same Whisper engine as Corta, using WebGPU or CPU. Review before using.') }}</p><label>{{ l('Idioma falado','Spoken language') }}<select v-model="transcriptionLanguage"><option value="portuguese">Português</option><option value="english">English</option><option value="spanish">Español</option></select></label><p v-if="asrStatus" role="status">{{ asrStatus }}</p><progress v-if="asr" :value="asrProgress" max="1"/><button v-if="asr" type="button" class="sub-secondary" @click="asr.abort()">{{ l('Cancelar','Cancel') }}</button><button v-else type="button" class="sub-primary" :disabled="!media" @click="startTranscription">{{ l('Gerar legendas','Generate captions') }}</button></template>
+      <template v-else-if="panel==='style'"><p>{{ l('O estilo escolhido vale para os reels deste projeto: a prévia do Corta e o vídeo salvo usam o mesmo desenho. “Do template do reel” mantém o tratamento histórico do reel.','The chosen style applies to this project\'s reels: the Corta preview and the saved video use the same drawing. “From the reel template” keeps the reel\'s historical treatment.') }}</p><label>{{ l('Estilo','Style') }}<select v-model="captionStyle" @change="nextTick(drawStylePreview)"><option v-for="o in styleOptions" :key="o.id" :value="o.id">{{ o.label }}</option></select></label><label>{{ l('Animação','Animation') }}<select v-model="captionAnimation" @change="nextTick(drawStylePreview)"><option value="auto">{{ l('Padrão do estilo','Style default') }}</option><option value="word">{{ l('Palavra por palavra','Word by word') }}</option><option value="off">{{ l('Desligada','Off') }}</option></select></label><canvas ref="stylePreview" class="sub-style-preview" width="270" height="480" :aria-label="l('Prévia do estilo','Style preview')"/><p class="sub-small">{{ l('Prévia do desenho da legenda; o enquadramento final é o do reel 9:16.','Preview of the caption drawing; the final framing is the 9:16 reel.') }}</p></template>
       <template v-else-if="panel==='confirm'"><p>{{ confirmation?.text }}</p><div class="sub-dialog-actions"><button type="button" class="sub-secondary" autofocus @click="closePanel">{{ l('Cancelar','Cancel') }}</button><button type="button" class="sub-primary" @click="runConfirmed">{{ l('Continuar','Continue') }}</button></div></template>
       <template v-else-if="panel==='help'"><p>{{ l('Selecione uma linha para editar sem mudar a reprodução. Dê dois cliques para ir até a linha. Arraste as bordas da legenda na onda para ajustar o tempo.','Select a row to edit without moving playback. Double-click to seek to a cue. Drag a cue edge on the waveform to change its timing.') }}</p><dl><dt>Ctrl/⌘ + ↑ / ↓</dt><dd>{{ l('Linha anterior/próxima','Previous/next cue') }}</dd><dt>Ctrl/⌘ + S</dt><dd>{{ l('Baixar legenda','Download subtitles') }}</dd><dt>Ctrl/⌘ + F / H</dt><dd>{{ l('Buscar / substituir','Find / replace') }}</dd><dt>Ctrl/⌘ + Z · Ctrl/⌘ + Shift + Z</dt><dd>{{ l('Desfazer / refazer','Undo / redo') }}</dd><dt>{{ l('Espaço · Insert · Delete','Space · Insert · Delete') }}</dt><dd>{{ l('Reproduzir · inserir · remover, fora do campo de texto','Play · insert · remove, outside text fields') }}</dd></dl><p>{{ l('Formatos de texto: SRT, VTT, ASS/SSA, SBV, TTML básico e MicroDVD. Estilos e posicionamento avançados não são renderizados como no aplicativo desktop.','Text formats: SRT, VTT, ASS/SSA, SBV, basic TTML, and MicroDVD. Advanced styling and placement are not rendered like the desktop app.') }}</p><a href="https://www.nikse.dk/subtitleedit" target="_blank" rel="noopener noreferrer">Subtitle Edit {{ l('(referência externa)','(external reference)') }} ↗</a></template>
       <p v-if="dialogMessage" role="status" class="sub-dialog-message">{{ dialogMessage }}</p>
@@ -92,11 +93,12 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { activeCue, clamp, cueStatistics, formats, parseSubtitles, parseTime, plainSubtitle, readSubtitleBytes, serializeSubtitles, subtitleIssues, timestamp, timing, transformTimings, visualLines } from '../../utils/corta/subtitle-document.mjs'
 import type { Cue, EditorMedia, TranscribeFile } from '../../utils/corta/subtitle-types'
+import { captionPresets, knownCaptionPreset, paintCaption } from '../../tools-art/corta/src/caption-presets.mjs'
 import SubtitleIcon from './SubtitleIcon.vue'
 import SubtitleTimeline from './SubtitleTimeline.vue'
 import './subtitle-studio.css'
 
-const props=withDefaults(defineProps<{ locale?:string; embedded?:boolean; busy?:boolean; source?:EditorMedia|null; initial?:Omit<Cue,'id'>[]; clip?:{start:number;end:number;title:string}|null; apply?: (cues:Cue[])=>boolean; applyLabel?:string; transcribe?:TranscribeFile }>(),{ locale:'pt',embedded:false,busy:false,source:null })
+const props=withDefaults(defineProps<{ locale?:string; embedded?:boolean; busy?:boolean; source?:EditorMedia|null; initial?:Omit<Cue,'id'>[]; clip?:{start:number;end:number;title:string}|null; apply?: (cues:Cue[],style?:{captionStyle:string;captionAnimation:string})=>boolean; applyLabel?:string; transcribe?:TranscribeFile }>(),{ locale:'pt',embedded:false,busy:false,source:null })
 const emit=defineEmits<{close:[]}>()
 const l=(pt:string,en:string)=>props.locale==='en'?en:pt
 const stamp=(n:number)=>timestamp(n,props.locale==='en'?'.':',')
@@ -113,6 +115,21 @@ const offset=computed(()=>page.value*pageSize),visibleCues=computed(()=>cues.val
 const selectedIndex=computed(()=>cues.value.findIndex(c=>c.id===selected.value)),selectedCue=computed(()=>cues.value[selectedIndex.value])
 const maxCps=ref(20),maxLine=ref(42),encoding=ref('auto'),fps=ref(25),restoreDraft=ref(false),nativeSpell=ref(false),spellLang=ref(props.locale==='en'?'en':'pt-BR')
 const layout=ref('split'),mutedWave=ref(false),snap=ref(true),repeat=ref(false),autoSelect=ref(false)
+const captionStyle=ref('template'),captionAnimation=ref('auto'),stylePreview=ref<HTMLCanvasElement|null>(null)
+const styleNames:Record<string,[string,string]>={template:['Do template do reel','From the reel template'],vulcao:['Vulcão clássico','Classic Volcano'],documentary:['Documentário','Documentary'],contrast:['Alto contraste','High contrast'],reels:['Dourado','Gold'],'linha-de-campo':['1 · Linha de campo','1 · Field line'],'serifa-editorial':['2 · Serifa editorial','2 · Editorial serif'],'cartao-gelo':['3 · Cartão de gelo','3 · Ice card'],'sinal-verde':['4 · Sinal verde','4 · Green signal'],arquivo:['5 · Arquivo','5 · Archive'],'faixa-urbana':['6 · Faixa urbana','6 · Urban strip'],'voz-baixa':['7 · Voz baixa','7 · Low voice'],'dois-planos':['8 · Dois planos','8 · Two planes'],'pulso-de-leitura':['9 · Pulso de leitura','9 · Reading pulse'],'cartela-violeta':['10 · Cartela violeta','10 · Violet card']}
+const styleOptions=computed(()=>Object.keys(styleNames).filter(id=>id==='template'||knownCaptionPreset(id)).map(id=>({id,label:l(styleNames[id][0],styleNames[id][1])})))
+function drawStylePreview(){
+ const canvas=stylePreview.value;if(!canvas)return
+ const ctx=canvas.getContext('2d');if(!ctx)return
+ const w=canvas.width,h=canvas.height
+ ctx.save();ctx.fillStyle='#101a15';ctx.fillRect(0,0,w,h);ctx.restore()
+ const text=selectedCue.value?.text||active.value[0]?.text||''
+ if(!text||captionStyle.value==='template')return
+ ctx.save();ctx.scale(w/1080,h/1920)
+ paintCaption(ctx,{text,time:Number.isFinite(selectedCue.value?.start)?selectedCue.value!.start+.02:0,animation:captionAnimation.value,width:1080,height:1920,preset:captionStyle.value})
+ ctx.restore()
+}
+watch([captionStyle,captionAnimation,()=>selectedCue.value?.text,()=>active.value[0]?.text],()=>nextTick(drawStylePreview))
 const time=ref(0),playing=ref(false),volume=ref(.85),muted=ref(false),speed=ref(1),videoError=ref(false)
 const ownMedia=shallowRef<EditorMedia|null>(null),media=computed(()=>props.embedded?props.source:ownMedia.value)
 const duration=computed(()=>media.value?.duration || Math.max(10,...cues.value.map(c=>c.end+1)))
@@ -160,7 +177,7 @@ function applyToClip(){
   const toApply=cues.value.map(c=>({...c,text:sourceFormat.value==='ass'||sourceFormat.value==='ssa'?plainSubtitle(c.text):c.text}))
   if(toApply.some(c=>!timing(c.start,c.end,props.source?.duration||duration.value))){say(l('Há legendas fora da duração do vídeo. Ajuste os tempos antes de aplicar.','Some cues extend past the video. Fix their times before applying.'),true);return}
   const current=lastBridge;lastBridge=cueSignature(toApply)
-  if(props.apply(toApply)){markSaved();say(l('Legendas aplicadas aos reels. Os tempos permanecem no vídeo de origem.','Subtitles applied to reels. Times stay relative to the source video.'))}
+  if(props.apply(toApply,{captionStyle:captionStyle.value,captionAnimation:captionAnimation.value})){markSaved();say(l('Legendas aplicadas aos reels. Os tempos permanecem no vídeo de origem.','Subtitles applied to reels. Times stay relative to the source video.'))}
   else {lastBridge=current;say(l('O Corta está ocupado. Tente novamente.','Corta is busy. Try again.'),true)}
 }
 function say(text:string,warn=false){status.value=text;isWarning.value=warn;if(panel.value)dialogMessage.value=text}
@@ -282,7 +299,7 @@ function download(){
   say(l('Arquivo de legendas baixado em UTF-8.','Subtitle file downloaded as UTF-8.'))
  }catch{say(l('Não consegui exportar. Verifique o FPS e o formato.','Could not export. Check FPS and format.'),true)}
 }
-function projectData(){return {version:1,filename:filename.value,format:format.value,sourceFormat:sourceFormat.value,metadata:metadata.value,cues:cues.value.map(({id,...c})=>c),selectedIndex:selectedIndex.value,time:time.value}}
+function projectData(){return {version:1,filename:filename.value,format:format.value,sourceFormat:sourceFormat.value,metadata:metadata.value,captionStyle:captionStyle.value,captionAnimation:captionAnimation.value,cues:cues.value.map(({id,...c})=>c),selectedIndex:selectedIndex.value,time:time.value}}
 function projectDownload(){downloadText(JSON.stringify(projectData(),null,2),`${safeName()}.legendas.json`,'application/json'); if(!props.embedded)markSaved();say(l('Projeto baixado sem a mídia.','Project downloaded without media.'))}
 function decodeProject(text:string){
  const o=JSON.parse(text)
@@ -291,10 +308,11 @@ function decodeProject(text:string){
    const bounds=timing(x.start,x.end);if(!bounds||typeof x.text!=='string'||x.text.length>20000)throw Error('format')
    return {...bounds,text:x.text,...(typeof x.marker==='string'?{marker:x.marker}:{}),...(typeof x.settings==='string'?{settings:x.settings}:{}),...(Array.isArray(x.ass)&&x.ass.every(s=>typeof s==='string')?{ass:x.ass}:{})}
  })
- return {rows,format:String(o.format),source:String(o.sourceFormat),metadata:(o.metadata&&typeof o.metadata==='object'&&!Array.isArray(o.metadata)?o.metadata:{}) as Record<string,unknown>,name:typeof o.filename==='string'?o.filename.slice(0,240):'',index:Number.isInteger(o.selectedIndex)?o.selectedIndex:0,time:Number.isFinite(o.time)?o.time:0}
+ return {rows,format:String(o.format),source:String(o.sourceFormat),metadata:(o.metadata&&typeof o.metadata==='object'&&!Array.isArray(o.metadata)?o.metadata:{}) as Record<string,unknown>,name:typeof o.filename==='string'?o.filename.slice(0,240):'',index:Number.isInteger(o.selectedIndex)?o.selectedIndex:0,time:Number.isFinite(o.time)?o.time:0,style:typeof o.captionStyle==='string'&&(o.captionStyle==='template'||knownCaptionPreset(o.captionStyle))?o.captionStyle:'template',animation:o.captionAnimation==='word'||o.captionAnimation==='off'?o.captionAnimation:'auto'}
 }
-function loadDocument(doc:{rows:Omit<Cue,'id'>[];format:string;source:string;metadata:Record<string,unknown>;name:string;index?:number;time?:number},clean=false){
+function loadDocument(doc:{rows:Omit<Cue,'id'>[];format:string;source:string;metadata:Record<string,unknown>;name:string;index?:number;time?:number;style?:string;animation?:string},clean=false){
  checkpoint();flushText();cues.value=sorted(addIds(doc.rows));format.value=doc.format;sourceFormat.value=doc.source;metadata.value=doc.metadata;filename.value=doc.name
+ captionStyle.value=doc.style||'template';captionAnimation.value=doc.animation==='word'||doc.animation==='off'?doc.animation:'auto';nextTick(drawStylePreview)
  const index=doc.index??0;select(cues.value[index]?.id??cues.value[0]?.id??null);if(doc.time!=null)seek(doc.time);if(clean)markSaved()
 }
 function pickSubtitle(mode:string){pickerMode=mode;subtitleInput.value?.click()}
@@ -362,6 +380,7 @@ async function startTranscription(){
  protect(l('Gerar legendas no lugar do texto atual?','Generate captions in place of the current text?'),()=>{showPanel('transcribe');void run()})
 }
 function showPanel(id:string){
+ if(id==='style')nextTick(drawStylePreview)
  panel.value=id;dialogMessage.value=''
  nextTick(()=>{if(dialog.value&&!dialog.value.open)dialog.value.showModal()})
 }
@@ -381,10 +400,10 @@ const menus=computed(()=>[
  {id:'video',label:l('Vídeo','Video'),items:[...(!props.embedded?[t('media','Abrir áudio ou vídeo','Open audio or video'),t('close-media','Fechar mídia','Close media')]:[]),t('play','Reproduzir / pausar','Play / pause','Space'),t('stop','Parar','Stop'),t('video-full','Tela cheia da prévia','Preview fullscreen')]},
  {id:'sync',label:l('Sincronização','Synchronization'),items:[t('sync','Deslocamento e dois pontos','Shift and two-point sync'),t('start','Definir início no cursor','Set start to playhead'),t('end','Definir fim no cursor','Set end to playhead'),t('ripple','Mover início e seguintes','Set start and shift following')]},
  {id:'translate',label:l('Traduzir','Translate'),items:[t('translate','Comparar com original local','Compare with local original')]},
- {id:'options',label:l('Opções','Options'),items:[...tools.value.slice(6,8),t('wave','Opções de onda','Waveform options'),t('full','Tela cheia do editor','Editor fullscreen')]},
+ {id:'options',label:l('Opções','Options'),items:[t('style','Estilo da legenda','Caption style'),...tools.value.slice(6,8),t('wave','Opções de onda','Waveform options'),t('full','Tela cheia do editor','Editor fullscreen')]},
  {id:'help',label:l('Ajuda','Help'),items:[tools.value[8]!]}
 ])
-const panelTitle=computed(()=>({find:l('Buscar','Find'),replace:l('Substituir','Replace'),spell:l('Ortografia','Spell check'),sync:l('Sincronização','Synchronization'),settings:l('Configurações','Settings'),wave:l('Opções de onda','Waveform options'),layout:l('Layout','Layout'),issues:l('Avisos de leitura','Reading warnings'),translate:l('Tradução e original','Translation and original'),transcribe:l('Transcrição local','Local transcription'),confirm:l('Confirmar troca','Confirm replacement'),help:l('Ajuda e atalhos','Help and shortcuts')})[panel.value])
+const panelTitle=computed(()=>({find:l('Buscar','Find'),replace:l('Substituir','Replace'),spell:l('Ortografia','Spell check'),sync:l('Sincronização','Synchronization'),settings:l('Configurações','Settings'),wave:l('Opções de onda','Waveform options'),layout:l('Layout','Layout'),issues:l('Avisos de leitura','Reading warnings'),translate:l('Tradução e original','Translation and original'),style:l('Estilo da legenda','Caption style'),transcribe:l('Transcrição local','Local transcription'),confirm:l('Confirmar troca','Confirm replacement'),help:l('Ajuda e atalhos','Help and shortcuts')})[panel.value])
 function can(id:string){
  if(id==='save'||id==='project')return !!cues.value.length
  if(id==='undo')return !!past.value.length

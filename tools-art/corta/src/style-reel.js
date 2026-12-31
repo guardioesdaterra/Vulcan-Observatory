@@ -1,4 +1,5 @@
 // Browser port of visual template 1: forest/paper, serif credit, photo strip, glass captions and torn-paper insert.
+import {captionPresets, knownCaptionPreset, paintCaption} from './caption-presets.mjs';
 const C={earth:'#183529',ink:'#10271c',dark:'#102b21',panel:'#234435',paper:'#f0e7c9',light:'#fdf7e5',gold:'#ffe187',muted:'#d3e2c4',edge:'#78917b'};
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 const sans='"Noto Sans", system-ui, sans-serif',serif='"Noto Serif Display", Georgia, serif';
@@ -79,8 +80,15 @@ function insert(ctx,clip,t){
  leaf(ctx,69,1641,2.4);leaf(ctx,863,1647,2.08);ctx.restore();ctx.globalAlpha=1;
  return alpha;
 }
-function subtitle(ctx,cue,y,ref,t){
+function subtitle(ctx,cue,y,ref,t,clip){
  if(!cue?.text)return;
+ // Um estilo explícito desenha com o renderizador compartilhado das predefinições
+ // (o mesmo da prévia e do export); 'template' mantém o tratamento histórico do reel.
+ const preset=clip?.captionStyle;
+ if(preset&&preset!=='template'&&knownCaptionPreset(preset)){
+  paintCaption(ctx,{text:cue.text,cue,time:t,animation:clip?.captionAnimation||'auto',width:1080,height:1920,preset,bottom:y});
+  return;
+ }
  const {lines,n}=fit(ctx,cue.text,906,90,sans,3,900);if(!lines.length)return;
  const height=Math.ceil(lines.length*n*1.13)+43;
  ctx.font=`900 ${n}px ${sans}`;const width=Math.ceil(Math.max(...lines.map(s=>ctx.measureText(s).width)))+65,left=(1080-width)/2,top=y-height;
@@ -101,6 +109,6 @@ function subtitle(ctx,cue,y,ref,t){
 export function drawReel(ctx,src,t,clip,cue){
  ctx.save();ctx.scale(ctx.canvas.width/1080,ctx.canvas.height/1920);
  ctx.fillStyle=C.earth;ctx.fillRect(0,0,1080,1920);ctx.imageSmoothingQuality='high';ctx.drawImage(src,0,0,1080,1920);
- const a=insert(ctx,clip,t);photos(ctx,clip.photos,t,clip.photoCredit);if(a<.12)title(ctx,clip,t);subtitle(ctx,cue,1584+208*a,src,t);
+ const a=insert(ctx,clip,t);photos(ctx,clip.photos,t,clip.photoCredit);if(a<.12)title(ctx,clip,t);subtitle(ctx,cue,1584+208*a,src,t,clip);
  ctx.restore();
 }

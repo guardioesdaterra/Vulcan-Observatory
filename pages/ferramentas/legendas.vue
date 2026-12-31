@@ -24,8 +24,8 @@ const initial = ref<Omit<Cue, 'id'>[]>([])
 const applyLabel = computed(() => (typeof route.query.rotulo === 'string' ? route.query.rotulo : undefined))
 // O Corta manda o vídeo aberto (File) por postMessage; aqui vira o `source` do editor.
 const source = ref<{ file: File; url: string; duration: number } | null>(null)
-const apply = (cues: Cue[]) => {
-  window.parent?.postMessage({ tipo: 'vo-legendas', cues: cues.map(({ id, ...c }) => c) }, location.origin)
+const apply = (cues: Cue[], style?: { captionStyle: string; captionAnimation: string }) => {
+  window.parent?.postMessage({ tipo: 'vo-legendas', cues: cues.map(({ id, ...c }) => c), ...(style ? { captionStyle: style.captionStyle, captionAnimation: style.captionAnimation } : {}) }, location.origin)
   return true
 }
 let onMessage: ((event: MessageEvent) => void) | null = null

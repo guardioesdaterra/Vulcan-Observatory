@@ -36,7 +36,7 @@ function setBusy(value){
  updateSummary();
 }
 function updateStep(n){document.querySelectorAll('.steps a').forEach((node,i)=>{if(i===n)node.setAttribute('aria-current','step');else node.removeAttribute('aria-current');});}
-function make(plan){return {...plan,id:`clip-${caps.next++}`,credit:'',fit:'cover',photos:[],photoCredit:'',poster:null};}
+function make(plan){return {...plan,id:`clip-${caps.next++}`,credit:'',fit:'cover',photos:[],photoCredit:'',poster:null,captionStyle:'template',captionAnimation:'auto'};}
 function untilEnd(value){return clamp(value,0,caps.media?.duration??Infinity);}
 function validate(c){return Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.start>=0&&c.end<=caps.media.duration+.015&&c.end-c.start>=.5;}
 const validCues=(c)=>caps.cues.filter(x=>x.end>c.start&&x.start<c.end);
@@ -70,6 +70,7 @@ function select(id,go=false){
  caps.selected=id;caps.caption=null;const c=current();show('edit-fields',!!c);
  if(c){
   for(const id of ['start','end','title','credit','call','fit','photo-credit'])$(id).value=id==='photo-credit'?c.photoCredit:id==='start'||id==='end'?Number.isFinite(c[id])?c[id].toFixed(2):'':c[id]??'';
+  $('caption-style').value=c.captionStyle||'template';$('caption-animation').value=c.captionAnimation||'auto';
   $('photos').value='';$('poster').value='';$('caption-edit').value='';
   if(go&&validate(c))seek(c.start+.13);else requestPreview();
  }else requestPreview();
@@ -178,6 +179,9 @@ window.addEventListener('message',(e)=>{
  const cues=data.cues.map(c=>({start:Number(c.start),end:Number(c.end),text:String(c.text||'')})).filter(c=>Number.isFinite(c.start)&&Number.isFinite(c.end)&&c.end>c.start&&c.text.trim());
  if(!cues.length){flash('error','O Estúdio não devolveu falas com texto e tempo.');return;}
  caps.cues=cues;caps.caption=null;
+ // O Estúdio de legendas manda o estilo escolhido junto com as falas.
+ const estilo=typeof data.captionStyle==='string'?data.captionStyle:null,anim=typeof data.captionAnimation==='string'?data.captionAnimation:null;
+ if(estilo||anim)for(const clip of caps.clips){if(estilo)clip.captionStyle=estilo;if(anim)clip.captionAnimation=anim;}
  // Sem corte marcado não existe onde mostrar as legendas: cria um corte com o vídeo inteiro.
  if(!caps.clips.length){const c=make({start:0,end:caps.media?.duration??cues.at(-1).end,title:'Vídeo com legendas',call:'',enabled:true});caps.clips.push(c);caps.selected=c.id;}
  select(caps.selected);updateCaptionList();requestPreview();
@@ -193,7 +197,7 @@ $('srt').addEventListener('change',async()=>{
   caps.words=[];caps.cues=cues;caps.caption=null;select(caps.selected);flash('error','');show('operation');operation(1,`${cues.length} legendas do SRT foram abertas para este vídeo.`);
  }catch(e){flash('error',errorMessage(e));}
 });
-for(const id of ['title','credit','call','fit','photo-credit'])$(id).addEventListener('input',()=>{const c=current();if(!c||caps.busy)return;c[id==='photo-credit'?'photoCredit':id]=$(id).value;updateList();requestPreview();});
+for(const id of ['title','credit','call','fit','photo-credit','caption-style','caption-animation'])$(id).addEventListener('input',()=>{const c=current();if(!c||caps.busy)return;const key=id==='photo-credit'?'photoCredit':id==='caption-style'?'captionStyle':id==='caption-animation'?'captionAnimation':id;c[key]=$(id).value;updateList();requestPreview();});
 for(const id of ['start','end'])$(id).addEventListener('change',()=>{const c=current();if(!c||caps.busy)return;c[id]=$(id).valueAsNumber;updateList();updateCaptionList();if(Number.isFinite(c[id]))requestPreview(id==='start'?c.start+.13:Math.max(0,c.end-.16));});
 for(const id of ['start','end'])$(`set-${id}`).addEventListener('click',()=>{const c=current();if(!c||caps.busy)return;c[id]=untilEnd(video.currentTime);$(id).value=c[id].toFixed(2);updateList();updateCaptionList();requestPreview();});
 $('caption-edit').addEventListener('input',()=>{if(!caps.caption||caps.busy)return;caps.caption.text=$('caption-edit').value;const list=$('caption-list');const b=list.querySelector('[aria-pressed=true] span');if(b)b.textContent=caps.caption.text||'(vazio)';requestPreview();});
@@ -229,7 +233,7 @@ async function saveToFolder(){
   if(folder.queryPermission&&(await folder.queryPermission({mode:'readwrite'}))!=='granted')throw Error('O navegador não concedeu permissão de escrita nesta pasta.');
   const width=Number($('size').value),height=Math.round(width*16/9),spec=await outputSpec(width,height,!!caps.media.audio);
   const names=await planNames(folder,clips,stamp,spec.extension,$('save-srt').checked);
-  await Promise.all([document.fonts.load('600 32px "Noto Serif Display"'),document.fonts.load('900 32px "Noto Sans"')]);
+  await Promise.all(['500','600','700','800','900'].map(w=>document.fonts.load(`${w} 32px "Noto Sans"`)).concat(['600','700'].map(w=>document.fonts.load(`${w} 32px "Noto Serif Display"`))));
   for(const [i,{c,keep}] of plans.entries()){
    signal.throwIfAborted();const {video:name,srt:srtName}=names[i];
    exportStatus(i/plans.length,`Salvando reel ${i+1} de ${plans.length} · ${spec.extension.toUpperCase()}`);
