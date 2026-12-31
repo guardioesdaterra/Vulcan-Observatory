@@ -83,7 +83,7 @@ function requestPreview(t){
  previewTimer=setTimeout(async()=>{
   if(!caps.media)return;
   const associated=current();const at=clamp(t??video.currentTime??0,0,Math.max(0,caps.media.duration-.02));
-  const c=associated?{...associated,renderDuration:validate(associated)?intervalDuration(timeline(associated)):30}:{start:0,title:'',fit:'cover'};
+  const c=associated?{...associated,renderDuration:validate(associated)?intervalDuration(timeline(associated)):30}:{start:0,title:'',fit:'cover',captionStyle:$('caption-style').value,captionAnimation:$('caption-animation').value};
   try{
    const tmp=document.createElement('canvas');tmp.width=frame.width;tmp.height=frame.height;
    await previewCanvas(caps.media,c,at,tmp,caps.cues);
@@ -197,7 +197,9 @@ $('srt').addEventListener('change',async()=>{
   caps.words=[];caps.cues=cues;caps.caption=null;select(caps.selected);flash('error','');show('operation');operation(1,`${cues.length} legendas do SRT foram abertas para este vídeo.`);
  }catch(e){flash('error',errorMessage(e));}
 });
-for(const id of ['title','credit','call','fit','photo-credit','caption-style','caption-animation'])$(id).addEventListener('input',()=>{const c=current();if(!c||caps.busy)return;const key=id==='photo-credit'?'photoCredit':id==='caption-style'?'captionStyle':id==='caption-animation'?'captionAnimation':id;c[key]=$(id).value;updateList();requestPreview();});
+for(const id of ['title','credit','call','fit','photo-credit','caption-style','caption-animation'])$(id).addEventListener('input',()=>{const c=current();if(!c||caps.busy)return;const key=id==='photo-credit'?'photoCredit':id==='caption-style'?'captionStyle':id==='caption-animation'?'captionAnimation':id;c[key]=$(id).value;updateList();requestPreview();
+ // Trocar estilo ou animação parado no mesmo quadro repinta a prévia na hora.
+ if(key==='captionStyle'||key==='captionAnimation'){clearTimeout(previewTimer);previewTimer=setTimeout(()=>requestPreview(video.currentTime),0);}});
 for(const id of ['start','end'])$(id).addEventListener('change',()=>{const c=current();if(!c||caps.busy)return;c[id]=$(id).valueAsNumber;updateList();updateCaptionList();if(Number.isFinite(c[id]))requestPreview(id==='start'?c.start+.13:Math.max(0,c.end-.16));});
 for(const id of ['start','end'])$(`set-${id}`).addEventListener('click',()=>{const c=current();if(!c||caps.busy)return;c[id]=untilEnd(video.currentTime);$(id).value=c[id].toFixed(2);updateList();updateCaptionList();requestPreview();});
 $('caption-edit').addEventListener('input',()=>{if(!caps.caption||caps.busy)return;caps.caption.text=$('caption-edit').value;const list=$('caption-list');const b=list.querySelector('[aria-pressed=true] span');if(b)b.textContent=caps.caption.text||'(vazio)';requestPreview();});
