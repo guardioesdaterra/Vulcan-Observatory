@@ -1,0 +1,789 @@
+import React from "react";
+import {
+  IconArrowLeft,
+  IconMenu2,
+  IconPlus,
+  IconTrash,
+  IconCopy,
+  IconBold,
+  IconItalic,
+  IconAlignLeft,
+  IconAlignCenter,
+  IconAlignRight,
+  IconLetterT,
+  IconTypography,
+  IconFileTypePdf,
+  IconPresentation,
+  IconPhoto,
+  IconArrowBackUp,
+  IconArrowForwardUp,
+} from "@tabler/icons-react";
+import WolfMark from "../WolfMark";
+import "./slides.css";
+import {
+  PALETTE,
+  SLIDE_H,
+  SLIDE_W,
+  blankSlide,
+  newImage,
+  newText,
+  uid,
+  type El,
+  type Slide,
+} from "./model";
+import { printSlides, toPptx } from "./export";
+
+const COLORS = [PALETTE.paper, PALETTE.accent, PALETTE.peach, PALETTE.green, PALETTE.yellow, PALETTE.blue, PALETTE.mut];
+const BGS = [PALETTE.ink, PALETTE.ink2, PALETTE.ink3, "#2a1510", "#0f1a14", "#101828"];
+
+// Tudo fica no aparelho: a apresentação aberta e a lista de apresentações.
+const STORE = "vulcao.slides.v1";
+
+type Deck = { id: string; title: string; slides: Slide[]; updated: number };
+type Store = { decks: Deck[]; activeId: string };
+
+const novoDeck = (): Deck => ({
+  id: uid(),
+  title: "Apresentação sem título",
+  slides: [blankSlide()],
+  updated: Date.now(),
+});
+
+const lerStore = (): Store => {
+  try {
+    const raw = typeof localStorage !== "undefined" ? localStorage.getItem(STORE) : null;
+    if (raw) {
+      const d = JSON.parse(raw) as Store;
+      if (d && Array.isArray(d.decks) && d.decks.length && d.decks.every((x) => Array.isArray(x.slides))) {
+        return d;
+      }
+    }
+  } catch {
+    /* estado corrompido: começa limpo */
+  }
+  const deck = novoDeck();
+  return { decks: [deck], activeId: deck.id };
+};
+
+const limitar = (e: El): El => ({
+  ...e,
+  x: Math.max(0, Math.min(SLIDE_W - e.w, Math.round(e.x))),
+  y: Math.max(0, Math.min(SLIDE_H - e.h, Math.round(e.y))),
+  w: Math.max(40, Math.min(SLIDE_W, Math.round(e.w))),
+  h: Math.max(28, Math.min(SLIDE_H, Math.round(e.h))),
+});
+
+export default function Slides({
+  embed = false,
+  onOpenDocs,
+}: {
+  embed?: boolean;
+  onOpenDocs?: () => void;
+}) {
+  const [store, setStore] = React.useState<Store>(lerStore);
+  const [current, setCurrent] = React.useState(0);
+  const [selected, setSelected] = React.useState<string | null>(null);
+  const [editing, setEditing] = React.useState<string | null>(null);
+  const [scale, setScale] = React.useState(0.6);
+  const [busy, setBusy] = React.useState(false);
+  const [msg, setMsg] = React.useState<string | null>(null);
+  const [railOpen, setRailOpen] = React.useState(false);
+  const [renaming, setRenaming] = React.useState<string | null>(null);
+  const [history, setHistory] = React.useState<Slide[][]>([]);
+  const [future, setFuture] = React.useState<Slide[][]>([]);
+  const stageRef = React.useRef<HTMLDivElement>(null);
+  const imageRef = React.useRef<HTMLInputElement>(null);
+  const saveT = React.useRef(0);
+  const drag = React.useRef<{ id: string; mode: "move" | "resize"; sx: number; sy: number; ox: number; oy: number; ow: number; oh: number } | null>(null);
+
+  const deck = store.decks.find((d) => d.id === store.activeId) ?? store.decks[0];
+  const slides = deck.slides;
+  const slide = slides[Math.min(current, slides.length - 1)] ?? slides[0];
+  const slidesRef = React.useRef(slides);
+  slidesRef.current = slides;
+
+  // gravação automática (debounce curto: arrastar não escreve a cada pixel)
+  React.useEffect(() => {
+    window.clearTimeout(saveT.current);
+    saveT.current = window.setTimeout(() => {
+      try {
+        localStorage.setItem(STORE, JSON.stringify(store));
+      } catch {
+        /* sem espaço: segue em memória */
+      }
+    }, 260);
+    return () => window.clearTimeout(saveT.current);
+  }, [store]);
+
+  const aviso = (texto: string) => {
+    setMsg(texto);
+    window.setTimeout(() => setMsg(null), 2400);
+  };
+
+  const escrever = React.useCallback(
+    (next: Slide[]) => {
+      setStore((st) => ({
+        ...st,
+        decks: st.decks.map((d) => (d.id === st.activeId ? { ...d, slides: next, updated: Date.now() } : d)),
+      }));
+    },
+    [],
+  );
+
+  const pushHistory = React.useCallback(() => {
+    setHistory((h) => [...h.slice(-49), slidesRef.current]);
+    setFuture([]);
+  }, []);
+
+  const aplicar = React.useCallback(
+    (fn: (atual: Slide[]) => Slide[]) => {
+      pushHistory();
+      escrever(fn(slidesRef.current));
+    },
+    [escrever, pushHistory],
+  );
+
+  const desfazer = React.useCallback(() => {
+    setHistory((h) => {
+      if (!h.length) return h;
+      const prev = h[h.length - 1];
+      setFuture((f) => [slidesRef.current, ...f].slice(0, 50));
+      escrever(prev);
+      return h.slice(0, -1);
+    });
+  }, [escrever]);
+
+  const refazer = React.useCallback(() => {
+    setFuture((f) => {
+      if (!f.length) return f;
+      setHistory((h) => [...h.slice(-49), slidesRef.current]);
+      escrever(f[0]);
+      return f.slice(1);
+    });
+  }, [escrever]);
+
+  const setSlides = (fn: (atual: Slide[]) => Slide[]) => aplicar(fn);
+  const setSlide = (over: Partial<Slide>) =>
+    aplicar((all) => all.map((s, i) => (i === current ? { ...s, ...over } : s)));
+
+  // altura de uma caixa de texto a partir do próprio texto (a caixa cresce em
+  // vez de vazar por cima dos vizinhos e roubar cliques)
+  const alturaTexto = (e: El) => {
+    if (e.kind === "image") return e.h;
+    const porLinha = Math.max(1, Math.floor(e.w / (e.size * 0.52)));
+    const linhas = String(e.text || "")
+      .split("\n")
+      .reduce((n, l) => n + Math.max(1, Math.ceil(l.length / porLinha)), 0);
+    return Math.max(40, Math.round(linhas * e.size * 1.2 + (e.fill ? 36 : 10)));
+  };
+
+  const patch = (id: string, over: Partial<El>) =>
+    escrever(
+      slidesRef.current.map((s, i) =>
+        i !== current
+          ? s
+          : {
+              ...s,
+              els: s.els.map((e) => {
+                if (e.id !== id) return e;
+                const next = limitar({ ...e, ...over });
+                if (next.kind === "text" && ("text" in over || "size" in over || "w" in over)) {
+                  next.h = Math.max(28, alturaTexto(next));
+                }
+                return limitar(next);
+              }),
+            },
+      ),
+    );
+
+  const patchCom = (id: string, over: Partial<El>) => {
+    pushHistory();
+    patch(id, over);
+  };
+
+  // escala do palco: 1280x720 cabe na largura disponível
+  React.useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const fit = () => {
+      const w = el.clientWidth - 48;
+      const h = el.clientHeight - 48;
+      setScale(Math.max(0.12, Math.min(w / SLIDE_W, h / SLIDE_H)));
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const sel = slide.els.find((e) => e.id === selected) ?? null;
+
+  // posição de um elemento novo: em cascata, sempre dentro do slide
+  const posicaoNova = (w: number, h: number) => {
+    const n = slide.els.length;
+    const passo = 36;
+    return {
+      x: Math.max(24, Math.min(SLIDE_W - w - 24, 96 + (n % 7) * passo)),
+      y: Math.max(24, Math.min(SLIDE_H - h - 24, 104 + (n % 7) * passo)),
+    };
+  };
+
+  const addEl = (over: Partial<El>) => {
+    const base = newText({ ...over });
+    const pos = posicaoNova(base.w, base.h);
+    const el = limitar({ ...base, ...pos, ...over, h: alturaTexto({ ...base, ...over }) });
+    aplicar((all) => all.map((s, i) => (i === current ? { ...s, els: [...s.els, el] } : s)));
+    setSelected(el.id);
+  };
+
+  const addImagem = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const src = String(reader.result || "");
+      if (!src) return;
+      const img = new Image();
+      img.onload = () => {
+        const maxW = SLIDE_W * 0.6;
+        const maxH = SLIDE_H * 0.6;
+        const k = Math.min(maxW / img.width, maxH / img.height, 1);
+        const w = Math.round(img.width * k);
+        const h = Math.round(img.height * k);
+        const pos = posicaoNova(w, h);
+        const el = limitar(newImage(src, { w, h, ...pos }));
+        aplicar((all) => all.map((s, i) => (i === current ? { ...s, els: [...s.els, el] } : s)));
+        setSelected(el.id);
+        aviso("Imagem adicionada");
+      };
+      img.src = src;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const novaApresentacao = () => {
+    const d = novoDeck();
+    setStore((st) => ({ decks: [d, ...st.decks], activeId: d.id }));
+    setCurrent(0);
+    setSelected(null);
+    setHistory([]);
+    setFuture([]);
+  };
+
+  const trocarDeck = (id: string) => {
+    setStore((st) => ({ ...st, activeId: id }));
+    setCurrent(0);
+    setSelected(null);
+    setHistory([]);
+    setFuture([]);
+  };
+
+  const apagarDeck = (id: string) => {
+    setStore((st) => {
+      const rest = st.decks.filter((d) => d.id !== id);
+      if (!rest.length) {
+        const d = novoDeck();
+        return { decks: [d], activeId: d.id };
+      }
+      return { decks: rest, activeId: st.activeId === id ? rest[0].id : st.activeId };
+    });
+    setCurrent(0);
+    setSelected(null);
+  };
+
+  const renomearDeck = (id: string, titulo: string) =>
+    setStore((st) => ({
+      ...st,
+      decks: st.decks.map((d) => (d.id === id ? { ...d, title: titulo.trim() || d.title } : d)),
+    }));
+
+  const irPara = (i: number) => {
+    setCurrent(Math.max(0, Math.min(slides.length - 1, i)));
+    setSelected(null);
+  };
+
+  const novoSlide = () => {
+    const novo = blankSlide();
+    aplicar((all) => [...all, novo]);
+    setCurrent(slides.length);
+    setSelected(null);
+  };
+
+  // arrastar / redimensionar. Sem captura de ponteiro: assim o duplo clique
+  // continua chegando no elemento (com captura, o segundo clique ia para a alça).
+  const scaleRef = React.useRef(scale);
+  scaleRef.current = scale;
+
+  const startDrag = (e: React.PointerEvent, el: El, mode: "move" | "resize") => {
+    e.stopPropagation();
+    setSelected(el.id);
+    if (mode === "move" && editing === el.id) return;
+    pushHistory();
+    drag.current = { id: el.id, mode, sx: e.clientX, sy: e.clientY, ox: el.x, oy: el.y, ow: el.w, oh: el.h };
+  };
+
+  React.useEffect(() => {
+    const move = (ev: PointerEvent) => {
+      const d = drag.current;
+      if (!d) return;
+      const k = scaleRef.current || 1;
+      const dx = (ev.clientX - d.sx) / k;
+      const dy = (ev.clientY - d.sy) / k;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      if (d.mode === "move") patch(d.id, { x: d.ox + dx, y: d.oy + dy });
+      else patch(d.id, { w: Math.max(80, d.ow + dx), h: Math.max(40, d.oh + dy) });
+    };
+    const up = () => {
+      drag.current = null;
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+  }, [current]);
+
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const meta = e.metaKey || e.ctrlKey;
+      if (meta && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        if (e.shiftKey) refazer();
+        else desfazer();
+        return;
+      }
+      if (editing) return;
+      if ((e.key === "Delete" || e.key === "Backspace") && selected) {
+        aplicar((all) => all.map((s, i) => (i === current ? { ...s, els: s.els.filter((x) => x.id !== selected) } : s)));
+        setSelected(null);
+      }
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected, editing, current, desfazer, refazer, aplicar]);
+
+  const exportPptx = async () => {
+    setBusy(true);
+    try {
+      const blob = await toPptx(slides, deck.title);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${deck.title.replace(/[^\p{L}\p{N} _-]+/gu, "").trim() || "apresentacao"}.pptx`;
+      a.rel = "noopener";
+      document.body.appendChild(a);
+      a.click();
+      window.setTimeout(() => {
+        a.remove();
+        URL.revokeObjectURL(url);
+      }, 20000);
+      aviso("PowerPoint gerado");
+    } catch (err) {
+      aviso("Não foi possível gerar o PowerPoint");
+      console.error(err);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const duplicarSlide = () => {
+    const copy: Slide = { id: uid(), bg: slide.bg, els: slide.els.map((e) => ({ ...e, id: uid() })) };
+    aplicar((all) => [...all.slice(0, current + 1), copy, ...all.slice(current + 1)]);
+    setCurrent(current + 1);
+    setSelected(null);
+  };
+
+  const excluirSlide = () => {
+    if (slides.length === 1) return;
+    aplicar((all) => all.filter((_, i) => i !== current));
+    setCurrent(Math.max(0, current - 1));
+    setSelected(null);
+  };
+
+  const trazerParaFrente = (frente: boolean) => {
+    if (!sel) return;
+    aplicar((all) =>
+      all.map((s, i) =>
+        i !== current
+          ? s
+          : { ...s, els: frente ? [...s.els.filter((e) => e.id !== sel.id), sel] : [sel, ...s.els.filter((e) => e.id !== sel.id)] },
+      ),
+    );
+  };
+
+  return (
+    <div className="shell slides-shell">
+      {embed && railOpen && <div className="scrim" onClick={() => setRailOpen(false)} />}
+      <aside className={"sidebar slides-rail" + (railOpen ? " open" : "")}>
+        <div className="ws">
+          <WolfMark size={22} />
+          <span className="ws-name">Vulcão Slides</span>
+          <span className="ws-pill">beta</span>
+        </div>
+        <div className="quick">
+          <div className="quick-row tool-link" onClick={onOpenDocs} role="button" tabIndex={0}>
+            <IconArrowLeft size={16} /> Documentos
+          </div>
+        </div>
+
+        <div className="rail-head">
+          <span>Apresentações</span>
+          <button className="rail-add" title="Nova apresentação" onClick={novaApresentacao}>
+            <IconPlus size={14} />
+          </button>
+        </div>
+        <div className="decks">
+          {store.decks.map((d) => (
+            <div
+              key={d.id}
+              className={"deck-row" + (d.id === deck.id ? " on" : "")}
+              onClick={() => trocarDeck(d.id)}
+              onDoubleClick={() => setRenaming(d.id)}
+              role="button"
+              tabIndex={0}
+            >
+              <IconPresentation size={14} />
+              {renaming === d.id ? (
+                <input
+                  className="deck-rename"
+                  autoFocus
+                  defaultValue={d.title}
+                  onBlur={(e) => {
+                    renomearDeck(d.id, e.target.value);
+                    setRenaming(null);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                    if (e.key === "Escape") setRenaming(null);
+                  }}
+                />
+              ) : (
+                <span className="deck-name">{d.title}</span>
+              )}
+              {store.decks.length > 1 && (
+                <button
+                  className="deck-del"
+                  title="Apagar apresentação"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    apagarDeck(d.id);
+                  }}
+                >
+                  <IconTrash size={12} />
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="rail-head">
+          <span>Slides</span>
+          <button className="rail-add" title="Novo slide" onClick={novoSlide}>
+            <IconPlus size={14} />
+          </button>
+        </div>
+        <div className="thumbs">
+          {slides.map((s, i) => (
+            <button
+              key={s.id}
+              className={"thumb" + (i === current ? " on" : "")}
+              onClick={() => irPara(i)}
+            >
+              <span className="thumb-n">{i + 1}</span>
+              <span className="thumb-canvas" style={{ background: s.bg }}>
+                {s.els.slice(0, 6).map((e) => (
+                  <i
+                    key={e.id}
+                    style={{
+                      left: `${(e.x / SLIDE_W) * 100}%`,
+                      top: `${(e.y / SLIDE_H) * 100}%`,
+                      width: `${(e.w / SLIDE_W) * 100}%`,
+                      height: `${Math.max(3, (e.h / SLIDE_H) * 100)}%`,
+                      background: e.kind === "image" ? PALETTE.blue : e.color,
+                      opacity: 0.75,
+                    }}
+                  />
+                ))}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="rail-foot">
+          <span className="save-dot" /> Salvo neste aparelho
+        </div>
+      </aside>
+
+      <main className="slides-main">
+        <header className="slides-top">
+          {embed && (
+            <button
+              className="embed-rail-toggle"
+              onClick={() => setRailOpen((v) => !v)}
+              aria-expanded={railOpen}
+              aria-label="Apresentações e slides"
+            >
+              <IconMenu2 size={15} />
+              <span>Slides</span>
+            </button>
+          )}
+          {embed && <span className="embed-deck">{deck.title}</span>}
+          <div className="crumbs">
+            <span>Observatório</span>
+            <i>/</i>
+            <span>Biblioteca</span>
+            <i>/</i>
+            <b>{deck.title}</b>
+          </div>
+          <div className="top-actions">
+            <span className="seg nav">
+              <button onClick={() => irPara(current - 1)} title="Slide anterior" aria-label="Slide anterior">
+                ‹
+              </button>
+              <button onClick={() => irPara(current + 1)} title="Próximo slide" aria-label="Próximo slide">
+                ›
+              </button>
+            </span>
+            <button className="ghost-btn" onClick={() => printSlides(slides, deck.title)}>
+              <IconFileTypePdf size={14} /> PDF
+            </button>
+            <button className="ghost-btn" onClick={exportPptx} disabled={busy}>
+              <IconPresentation size={14} /> PowerPoint
+            </button>
+            <button className="primary-btn" onClick={novoSlide}>
+              <IconPlus size={14} /> Slide
+            </button>
+          </div>
+        </header>
+
+        <div className="slides-tools">
+          <button className="line-bg" title="Desfazer (Ctrl+Z)" onClick={desfazer} disabled={!history.length}>
+            <IconArrowBackUp size={13} />
+          </button>
+          <button className="line-bg" title="Refazer (Ctrl+Shift+Z)" onClick={refazer} disabled={!future.length}>
+            <IconArrowForwardUp size={13} />
+          </button>
+          <span className="doc-tools-label">Texto</span>
+          <button className="line-bg" onClick={() => addEl({ text: "Título", size: 72, serif: true })}>
+            <IconTypography size={13} /> título
+          </button>
+          <button
+            className="line-bg"
+            onClick={() => addEl({ text: "Texto de apoio", size: 32, serif: false, color: PALETTE.peach })}
+          >
+            <IconLetterT size={13} /> texto
+          </button>
+          <button className="line-bg" title="Imagem do aparelho" onClick={() => imageRef.current?.click()}>
+            <IconPhoto size={13} /> imagem
+          </button>
+          <input
+            ref={imageRef}
+            type="file"
+            accept="image/*"
+            style={{ display: "none" }}
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) addImagem(f);
+              e.target.value = "";
+            }}
+          />
+          {sel && (
+            <>
+              <span className="doc-tools-label">Conteúdo</span>
+              <input
+                className="sl-text-field"
+                aria-label="Texto do elemento"
+                value={sel.kind === "image" ? "" : sel.text}
+                disabled={sel.kind === "image"}
+                placeholder={sel.kind === "image" ? "imagem" : "Escreva o texto"}
+                onFocus={pushHistory}
+                onChange={(e) => patch(sel.id, { text: e.target.value })}
+              />
+            </>
+          )}
+          <span className="doc-tools-label">Cor</span>
+          {COLORS.map((c) => (
+            <button
+              key={c}
+              className="swatch"
+              style={{ background: c }}
+              title={`Cor ${c}`}
+              onClick={() => sel && patchCom(sel.id, { color: c })}
+            />
+          ))}
+          <span className="doc-tools-label">Fundo</span>
+          {BGS.map((c) => (
+            <button
+              key={"bg" + c}
+              className="swatch page"
+              style={{ background: c }}
+              title={`Fundo do slide ${c}`}
+              onClick={() => setSlide({ bg: c })}
+            />
+          ))}
+          <span className="doc-tools-label">Fonte</span>
+          <button className="line-bg" title="Menor" onClick={() => sel && patchCom(sel.id, { size: Math.max(12, sel.size - 4) })}>
+            A−
+          </button>
+          <button className="line-bg" title="Maior" onClick={() => sel && patchCom(sel.id, { size: Math.min(160, sel.size + 4) })}>
+            A+
+          </button>
+          <button className={"line-bg" + (sel?.bold ? " on" : "")} onClick={() => sel && patchCom(sel.id, { bold: !sel.bold })}>
+            <IconBold size={13} />
+          </button>
+          <button className={"line-bg" + (sel?.italic ? " on" : "")} onClick={() => sel && patchCom(sel.id, { italic: !sel.italic })}>
+            <IconItalic size={13} />
+          </button>
+          <button className={"line-bg" + (sel?.serif ? " on" : "")} onClick={() => sel && patchCom(sel.id, { serif: !sel.serif })}>
+            serif
+          </button>
+          <button className="line-bg" onClick={() => sel && patchCom(sel.id, { align: "left" })}>
+            <IconAlignLeft size={13} />
+          </button>
+          <button className="line-bg" onClick={() => sel && patchCom(sel.id, { align: "center" })}>
+            <IconAlignCenter size={13} />
+          </button>
+          <button className="line-bg" onClick={() => sel && patchCom(sel.id, { align: "right" })}>
+            <IconAlignRight size={13} />
+          </button>
+          <button className="line-bg" title="Trazer para a frente" onClick={() => trazerParaFrente(true)} disabled={!sel}>
+            ↑frente
+          </button>
+          <button className="line-bg" title="Mandar para trás" onClick={() => trazerParaFrente(false)} disabled={!sel}>
+            ↓trás
+          </button>
+          <button
+            className="swatch clear"
+            title="Apagar elemento"
+            onClick={() => {
+              if (!sel) return;
+              aplicar((all) => all.map((s, i) => (i === current ? { ...s, els: s.els.filter((x) => x.id !== sel.id) } : s)));
+              setSelected(null);
+            }}
+          >
+            <IconTrash size={12} />
+          </button>
+          <span className="tools-spacer" />
+          <button className="line-bg" title="Duplicar slide" onClick={duplicarSlide}>
+            <IconCopy size={13} /> duplicar
+          </button>
+          <button className="line-bg danger" title="Excluir slide" onClick={excluirSlide}>
+            <IconTrash size={13} />
+          </button>
+          <span className="slide-count">
+            {current + 1} / {slides.length}
+          </span>
+        </div>
+
+        <div
+          className="stage"
+          ref={stageRef}
+          onClick={(ev) => {
+            const t = ev.target as HTMLElement;
+            if (t === ev.currentTarget || t.classList.contains("slide-canvas") || t.classList.contains("canvas-wrap"))
+              setSelected(null);
+          }}
+        >
+          <div className="canvas-wrap" style={{ width: SLIDE_W * scale, height: SLIDE_H * scale }}>
+            <div
+              className="slide-canvas"
+              style={{
+                width: SLIDE_W,
+                height: SLIDE_H,
+                transform: `scale(${scale})`,
+                background: slide.bg,
+                // as alças são medidas em px de tela, então não encolhem com o zoom
+                ["--sl-scale" as string]: scale,
+              } as React.CSSProperties}
+            >
+              {slide.els.map((e) => {
+                const isSel = e.id === selected;
+                const comum = {
+                  left: e.x,
+                  top: e.y,
+                  width: e.w,
+                  height: e.h,
+                } as React.CSSProperties;
+                if (e.kind === "image") {
+                  return (
+                    <div
+                      key={e.id}
+                      className={"sl-el img" + (isSel ? " on" : "")}
+                      style={comum}
+                      onPointerDown={(ev) => startDrag(ev, e, "move")}
+                      onClick={(ev) => ev.stopPropagation()}
+                    >
+                      <img src={e.src} alt="" draggable={false} />
+                      {isSel && (
+                        <>
+                          <span className="h nw" onPointerDown={(ev) => startDrag(ev, e, "resize")} />
+                          <span className="h ne" onPointerDown={(ev) => startDrag(ev, e, "resize")} />
+                          <span className="h sw" onPointerDown={(ev) => startDrag(ev, e, "resize")} />
+                          <span className="h se" onPointerDown={(ev) => startDrag(ev, e, "resize")} />
+                        </>
+                      )}
+                    </div>
+                  );
+                }
+                return (
+                  <div
+                    key={e.id}
+                    className={"sl-el" + (isSel ? " on" : "") + (editing === e.id ? " editing" : "")}
+                    style={{
+                      ...comum,
+                      color: e.color,
+                      fontSize: e.size,
+                      fontWeight: e.bold ? 700 : 400,
+                      fontStyle: e.italic ? "italic" : "normal",
+                      textAlign: e.align,
+                      fontFamily: e.serif ? '"Instrument Serif", Georgia, serif' : '"Inter Tight", system-ui, sans-serif',
+                      background: e.fill ?? "transparent",
+                      padding: e.fill ? 18 : 0,
+                    }}
+                    onPointerDown={(ev) => startDrag(ev, e, "move")}
+                    onClick={(ev) => ev.stopPropagation()}
+                    onDoubleClick={() => {
+                      pushHistory();
+                      setEditing(e.id);
+                      setSelected(e.id);
+                    }}
+                  >
+                    {editing === e.id ? (
+                      <div
+                        className="sl-input"
+                        contentEditable
+                        suppressContentEditableWarning
+                        autoFocus
+                        onBlur={(ev) => {
+                          patch(e.id, { text: ev.currentTarget.innerText });
+                          setEditing(null);
+                        }}
+                        onKeyDown={(ev) => {
+                          if (ev.key === "Escape") (ev.currentTarget as HTMLDivElement).blur();
+                        }}
+                      >
+                        {e.text}
+                      </div>
+                    ) : (
+                      e.text
+                    )}
+                    {isSel && editing !== e.id && (
+                      <>
+                        <span className="h nw" onPointerDown={(ev) => startDrag(ev, e, "resize")} />
+                        <span className="h ne" onPointerDown={(ev) => startDrag(ev, e, "resize")} />
+                        <span className="h sw" onPointerDown={(ev) => startDrag(ev, e, "resize")} />
+                        <span className="h se" onPointerDown={(ev) => startDrag(ev, e, "resize")} />
+                      </>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+        {msg && <div className="slides-toast">{msg}</div>}
+      </main>
+    </div>
+  );
+}

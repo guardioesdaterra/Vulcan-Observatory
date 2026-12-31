@@ -4,6 +4,6 @@
 
 <script setup lang="ts">
 definePageMeta({ dedicatedContribution: true })
-usePageTitle('Planilhas', 'Spreadsheets')
-useHead({ meta: [{ name: 'description', content: 'Planilhas no navegador, salvas no aparelho' }] })
+usePageTitle('Planilhas', 'Planilhas')
+useHead({ meta: [{ name: 'description', content: 'Planilha no navegador: fórmulas, formatação e exportação .xlsx' }] })
 </script>
