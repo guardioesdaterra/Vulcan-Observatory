@@ -298,3 +298,8 @@
   .sub-file-bar{flex-wrap:wrap;row-gap:1px}
   .sub-file-bar>span:nth-child(2){max-width:none}
 }
+
+/* Prévia do estilo de legenda no painel: mesma função de desenho da prévia e do
+   export do reel, em escala reduzida. */
+.sub-workspace .sub-style-preview{display:block;width:min(270px,100%);height:auto;margin:9px auto 4px;border:1px solid #6f533a;border-radius:8px;background:#101a15}
+.sub-workspace .sub-dialog .sub-small{margin:2px 0 0;font-size:11px;line-height:1.35;color:var(--sub-dim);text-align:center}
