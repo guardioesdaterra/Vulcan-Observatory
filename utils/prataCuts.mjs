@@ -1,7 +1,7 @@
 export const PRATA_COLLECTION = 'prata-ativa-2024'
 export const PRATA_FICHA = '/biblioteca/documentarios/prata-ativa/'
 export const PRATA_MEDIA_ROOT = 'https://vulcan-preview.earthguardians-host.workers.dev/api/reels/archive/'
-export const PRATA_CATALOG = 'https://vulcan-preview.earthguardians-host.workers.dev/api/reels/manifest'
+export const PRATA_CATALOG = 'https://vulcan-preview.earthguardians-host.workers.dev/api/reels/publications'
 export const prataCutId = n => `${PRATA_COLLECTION}-reel-${String(n).padStart(2, '0')}`
 export function parsePrataCuts(input, publication = '') {
   if (!/^[a-f0-9]{64}$/.test(publication) || !Array.isArray(input?.events)) return []
