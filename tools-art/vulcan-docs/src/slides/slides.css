@@ -447,3 +447,61 @@ body.reveal-viewport, html.reveal-viewport { background: #000 !important; }
   .slides-top .top-sel { flex: 1 1 100%; justify-content: flex-end; }
   .slides-top .top-sel .sl-select { max-width: 47vw; }
 }
+
+/* ---------- compartilhar e modo link (v8) ---------- */
+.sh-scrim {
+  position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.72);
+  display: grid; place-items: center; padding: 16px; backdrop-filter: blur(4px);
+}
+.sh {
+  width: min(560px, 100%); max-height: 88vh; overflow-y: auto;
+  background: #141110; border: 1px solid rgba(255,255,255,.12); border-radius: 16px;
+  padding: 18px; color: #f5efe8; font-family: "Inter Tight", system-ui, sans-serif;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+}
+.sh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.sh-top h2 { font: 400 26px "Instrument Serif", Georgia, serif; margin: 0; }
+.sh-top p { margin: 2px 0 0; color: #a8a09a; font-size: 13px; }
+.sh-x { background: none; border: 0; color: #a8a09a; font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
+.sh-estado {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin: 14px 0 6px; font-size: 12px; color: #a8a09a; letter-spacing: .04em; text-transform: uppercase;
+}
+.sh-dot { width: 8px; height: 8px; border-radius: 50%; background: #4a4a44; }
+.sh-dot.on { background: #5fd08f; }
+.sh-lista { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sh-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 10px 12px;
+}
+.sh-item.on { border-color: rgba(95,208,143,.4); background: rgba(95,208,143,.06); }
+.sh-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sh-info b { font-size: 14px; font-weight: 600; }
+.sh-info span { font-size: 12px; color: #a8a09a; }
+.sh-link {
+  font: 11px ui-monospace, monospace; color: #ff4b1f; margin-top: 4px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px;
+}
+.sh-acoes { display: flex; gap: 6px; flex: 0 0 auto; }
+.sh-btn {
+  background: rgba(255,255,255,.06); color: #f5efe8; border: 1px solid rgba(255,255,255,.14);
+  border-radius: 999px; padding: 6px 12px; font: 500 12px "Inter Tight", system-ui; cursor: pointer;
+}
+.sh-btn:hover:not(:disabled) { background: rgba(255,255,255,.12); }
+.sh-btn:disabled { opacity: .4; cursor: default; }
+.sh-btn.perigo { color: #ff8a6a; border-color: rgba(255,75,31,.4); }
+.sh-msg { font-size: 12px; color: #5fd08f; margin: 12px 0 0; }
+.sh-erro { font-size: 12px; color: #ff8a6a; margin: 8px 0 0; }
+.sh-nota { font-size: 11px; color: #6f6862; margin: 14px 0 0; line-height: 1.5; }
+
+.sh-banner {
+  margin: 8px 14px 0; padding: 8px 12px; border-radius: 10px;
+  background: rgba(95,208,143,.1); border: 1px solid rgba(95,208,143,.35);
+  color: #f5efe8; font: 500 12px "Inter Tight", system-ui;
+}
+.sh-banner.erro { background: rgba(255,75,31,.12); border-color: rgba(255,75,31,.45); }
+.sh-comentar { padding: 8px 14px 0; }
+.sh-comentar input {
+  width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px; padding: 10px 12px; color: #f5efe8; font: 400 13px "Inter Tight", system-ui;
+}
