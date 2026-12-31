@@ -43,6 +43,8 @@ import {
 } from "./model";
 import { printSlides, toPptx } from "./export";
 import Present, { type Trans } from "./Present";
+import Share from "./Share";
+import { comentar, lerDeck, resolverLink, type Papel } from "./api";
 
 const COLORS = [PALETTE.paper, PALETTE.accent, PALETTE.peach, PALETTE.green, PALETTE.yellow, PALETTE.blue, PALETTE.mut];
 const BGS = [PALETTE.ink, PALETTE.ink2, PALETTE.ink3, "#2a1510", "#0f1a14", "#101828"];
@@ -120,6 +122,21 @@ export default function Slides({
   const [railOpen, setRailOpen] = React.useState(false);
   const [renaming, setRenaming] = React.useState<string | null>(null);
   const [apresentando, setApresentando] = React.useState(false);
+  const [compartilhar, setCompartilhar] = React.useState(false);
+  // o backend de links só sobe com o token Mycelium; até lá o painel fica
+  // atrás de flag (?sharebeta=1 ou localStorage) para ninguém achar um botão
+  // que responde 503
+  const betaCompartilhar = React.useMemo(() => {
+    try {
+      if (new URLSearchParams(location.search).get("sharebeta") === "1") return true;
+      return localStorage.getItem("vulcao.slides.sharebeta") === "1";
+    } catch {
+      return false;
+    }
+  }, []);
+  const [acesso, setAcesso] = React.useState<{ role: Papel; jwt: string; deckId: string } | null>(null);
+  const [erroAcesso, setErroAcesso] = React.useState<string | null>(null);
+  const [comentario, setComentario] = React.useState("");
   const [history, setHistory] = React.useState<Slide[][]>([]);
   const [future, setFuture] = React.useState<Slide[][]>([]);
   const stageRef = React.useRef<HTMLDivElement>(null);
@@ -290,6 +307,36 @@ export default function Slides({
     };
   }, [slides, deck.title]);
 
+  // link público: ?share=<token> resolve o papel e carrega o deck do servidor
+  React.useEffect(() => {
+    let token: string | null = null;
+    try {
+      token = new URLSearchParams(location.search).get("share");
+    } catch {
+      token = null;
+    }
+    if (!token) return;
+    let vivo = true;
+    (async () => {
+      try {
+        const { jwt, deckId, role } = await resolverLink(token as string);
+        const r = await lerDeck(deckId, jwt);
+        const dados = r?.data;
+        if (!vivo) return;
+        if (dados?.decks?.length) {
+          setStore(dados as Store);
+          setCurrent(0);
+        }
+        setAcesso({ role, jwt, deckId });
+      } catch (e) {
+        if (vivo) setErroAcesso(String((e as Error).message));
+      }
+    })();
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
   // escala do palco: 1280x720 cabe na largura disponível
   React.useEffect(() => {
     const el = stageRef.current;
@@ -430,7 +477,13 @@ export default function Slides({
     return { x: bx, y: by, gx, gy };
   };
 
+  const somenteLeitura = !!acesso && acesso.role !== "editor";
+
   const startDrag = (e: React.PointerEvent, el: El, mode: "move" | "resize") => {
+    if (somenteLeitura) {
+      setSelected(el.id);
+      return;
+    }
     if (el.locked && mode === "move") {
       setSelected(el.id);
       return;
@@ -541,8 +594,9 @@ export default function Slides({
   };
 
   return (
-    <div className="shell slides-shell">
+    <div className={"shell slides-shell" + (somenteLeitura ? " so-leitura" : "")}>
       {embed && railOpen && <div className="scrim" onClick={() => setRailOpen(false)} />}
+      {!somenteLeitura && (
       <aside className={"sidebar slides-rail" + (railOpen ? " open" : "")}>
         <div className="ws">
           <WolfMark size={22} />
@@ -692,10 +746,22 @@ export default function Slides({
           <span className="save-dot" /> Salvo neste aparelho
         </div>
       </aside>
+      )}
 
       <main className="slides-main">
+        {erroAcesso && (
+          <div className="sh-banner erro">
+            Este link não abre: {erroAcesso}
+          </div>
+        )}
+        {acesso && (
+          <div className="sh-banner">
+            Você está vendo como <b>{acesso.role === "commenter" ? "comentarista" : acesso.role === "watcher" ? "assistente" : acesso.role === "editor" ? "editor" : "leitor"}</b>
+            {somenteLeitura ? " — só leitura" : " — pode editar este deck"}
+          </div>
+        )}
         <header className="slides-top">
-          {embed && (
+          {embed && !somenteLeitura && (
             <button
               className="embed-rail-toggle"
               onClick={() => setRailOpen((v) => !v)}
@@ -723,9 +789,15 @@ export default function Slides({
                 ›
               </button>
             </span>
+            {!acesso && betaCompartilhar && (
+              <button className="ghost-btn" onClick={() => setCompartilhar(true)}>
+                Compartilhar
+              </button>
+            )}
             <button className="ghost-btn presentar" onClick={() => setApresentando(true)}>
               <IconPlayerPlay size={14} /> Apresentar
             </button>
+            {!somenteLeitura && (
             <span className="top-sel">
             <select
               className="sl-select trans"
@@ -749,6 +821,7 @@ export default function Slides({
               <option value="none">transição: nenhuma</option>
             </select>
             </span>
+            )}
             <button
               className="ghost-btn"
               onClick={async () => {
@@ -765,13 +838,15 @@ export default function Slides({
             <button className="ghost-btn" onClick={exportPptx} disabled={busy}>
               <IconPresentation size={14} /> PowerPoint
             </button>
-            <button className="primary-btn" onClick={novoSlide}>
-              <IconPlus size={14} /> Slide
-            </button>
+            {!somenteLeitura && (
+              <button className="primary-btn" onClick={novoSlide}>
+                <IconPlus size={14} /> Slide
+              </button>
+            )}
           </div>
         </header>
 
-        <div className="slides-tools">
+        <div className="slides-tools" style={somenteLeitura ? { display: "none" } : undefined}>
           <button className="line-bg" title="Desfazer (Ctrl+Z)" onClick={desfazer} disabled={!history.length}>
             <IconArrowBackUp size={13} />
           </button>
@@ -1133,7 +1208,35 @@ export default function Slides({
             </div>
           </div>
         </div>
-        {apresentando && (
+        {acesso && (acesso.role === "commenter" || acesso.role === "editor") && (
+        <div className="sh-comentar">
+          <input
+            value={comentario}
+            placeholder="Comentar neste slide…"
+            onChange={(ev) => setComentario(ev.target.value)}
+            onKeyDown={async (ev) => {
+              if (ev.key !== "Enter" || !comentario.trim()) return;
+              const texto = comentario.trim();
+              setComentario("");
+              try {
+                await comentar(acesso.deckId, acesso.jwt, texto, slide.id);
+                setMsg("Comentário enviado");
+              } catch (e) {
+                setMsg("Não deu para comentar: " + (e as Error).message);
+              }
+            }}
+          />
+        </div>
+      )}
+      {compartilhar && (
+        <Share
+          deckIdLocal={deck.id}
+          titulo={deck.title}
+          dados={store}
+          onClose={() => setCompartilhar(false)}
+        />
+      )}
+      {apresentando && (
         <Present
           slides={slides}
           start={current}
