@@ -56,3 +56,19 @@ html.embed .lang, html.embed .lang-fab, html.embed .vk-btn, html.embed #lang { d
 .ext-btn { display: inline-block; min-height: 48px; padding: 14px 24px; border-radius: 12px; background: var(--lava); color: #160803; font: 700 16px var(--sans); text-decoration: none; }
 .ext-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .ext-nota { font-size: 13px; }
+
+/* ponte com o Slides */
+.ponte-pintura {
+  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: rgba(20, 17, 16, 0.92); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px; padding: 8px 10px; backdrop-filter: blur(8px);
+  font: 500 12px system-ui, sans-serif; color: #f5efe8;
+}
+.ponte-pintura[hidden] { display: none; }
+.ponte-btn {
+  background: #ff4b1f; color: #141110; border: 0; border-radius: 999px;
+  padding: 8px 14px; font: 600 12px system-ui, sans-serif; cursor: pointer;
+}
+.ponte-btn:hover { background: #ff6a44; }
+.ponte-aviso { color: #a8a09a; font-size: 11px; }

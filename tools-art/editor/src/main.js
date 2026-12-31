@@ -77,6 +77,8 @@ function open(tab, user = false) {
     if (!frame.getAttribute('src') || !frame.getAttribute('src').endsWith(tool.src)) { frame.dataset.carregada = '0'; frame.src = tool.src; }
   }
   localStorage.setItem('vo-editor-tab', t);
+  // a barra da ponte se atualiza sozinha no load do frame e no storage;
+  // nada de referenciar atualizarBarra aqui (ela é declarada depois e daria TDZ)
   avisarTema();
   if (location.hash !== '#' + t) history.replaceState(null, '', '#' + t);
 }
@@ -119,3 +121,109 @@ applyLang();
 open((location.hash || '').slice(1) || localStorage.getItem('vo-editor-tab') || 'pintura');
 
 montarTema();
+
+/* ---------------------------------------------------------------------------
+   Ponte com o Vulcão Slides (mesma origem, localStorage).
+   A Pintura é o miniPaint num iframe: ele expõe window.Layers e aceita imagem
+   por drop. Então a moldura (aqui) é quem faz a ponte — sem tocar no miniPaint.
+   - ida:   o Slides grava vulcao.pintura.entrada {src, deckId, slideId, layerId}
+            e abre /ferramentas/editor/#pintura
+   - volta: este botão lê o canvas composto e grava vulcao.pintura.volta,
+            depois abre o Slides, que aplica na camada de origem
+--------------------------------------------------------------------------- */
+const PONTE_IDA = 'vulcao.pintura.entrada';
+const PONTE_VOLTA = 'vulcao.pintura.volta';
+
+const barra = document.createElement('div');
+barra.className = 'ponte-pintura';
+barra.hidden = true;
+const bEnviar = document.createElement('button');
+bEnviar.type = 'button';
+bEnviar.className = 'ponte-btn';
+bEnviar.textContent = 'Enviar para o Slides';
+const bAviso = document.createElement('span');
+bAviso.className = 'ponte-aviso';
+barra.append(bEnviar, bAviso);
+document.body.appendChild(barra);
+
+const lerJson = (chave) => {
+  try { return JSON.parse(localStorage.getItem(chave) || 'null'); } catch { return null; }
+};
+
+const pinturaPronta = () => {
+  try { return !!(frame.contentWindow && frame.contentWindow.Layers && frame.contentWindow.Layers.canvas); } catch { return false; }
+};
+
+// espera o miniPaint montar (ele carrega o canvas depois do load do iframe)
+const esperarPintura = (tentativas = 60) => new Promise((resolve) => {
+  const tick = () => {
+    if (pinturaPronta()) return resolve(true);
+    if (tentativas-- <= 0) return resolve(false);
+    setTimeout(tick, 250);
+  };
+  tick();
+});
+
+const soltarNaPintura = async (src, nome) => {
+  const w = frame.contentWindow;
+  const blob = await (await fetch(src)).blob();
+  const file = new File([blob], nome || 'do-slides.png', { type: blob.type || 'image/png' });
+  const dt = new DataTransfer();
+  dt.items.add(file);
+  const alvo = w.document.querySelector('#canvas_minipaint') || w.document.body;
+  for (const tipo of ['dragenter', 'dragover', 'drop']) {
+    alvo.dispatchEvent(new w.DragEvent(tipo, { bubbles: true, cancelable: true, dataTransfer: dt }));
+  }
+};
+
+// mensagens da ponte para quem veio do Slides
+const t = {
+  pt: { enviar: 'Enviar para o Slides', recebida: 'Imagem recebida do slide — edite e envie de volta.', semSlides: 'Esta imagem não veio de um slide.' },
+  en: { enviar: 'Send to Slides', recebida: 'Image received from the slide — edit and send it back.', semSlides: 'This image did not come from a slide.' },
+};
+const atualizarBarra = () => {
+  const ida = lerJson(PONTE_IDA) || lerJson('vulcao.pintura.origem');
+  const naPintura = TOOLS.pintura && frame && !frame.hidden;
+  // a barra fica enquanto houver uma ida em aberto (antes ou depois de receber):
+  // é ela que devolve a imagem editada para o slide
+  barra.hidden = !(naPintura && ida);
+  if (!barra.hidden) {
+    bEnviar.textContent = t[lang].enviar;
+    bAviso.textContent = ida?.slideId ? t[lang].recebida : t[lang].semSlides;
+  }
+};
+
+// entrada: quando a Pintura fica pronta, joga a imagem que veio do slide
+const receberDoSlides = async () => {
+  const ida = lerJson(PONTE_IDA);
+  if (!ida || !ida.src) return;
+  const ok = await esperarPintura();
+  if (!ok) return;
+  try {
+    await soltarNaPintura(ida.src, `slide-${ida.slideId || 'x'}.png`);
+    // a origem fica guardada: o botão de volta precisa saber slide e camada
+    localStorage.setItem('vulcao.pintura.origem', JSON.stringify(ida));
+    localStorage.removeItem(PONTE_IDA);
+    atualizarBarra();
+  } catch (_) { /* se falhar, a imagem continua no slide */ }
+};
+
+bEnviar.addEventListener('click', () => {
+  try {
+    const w = frame.contentWindow;
+    const src = w.Layers.canvas.toDataURL('image/png');
+    const ida = lerJson(PONTE_IDA) || lerJson(PONTE_VOLTA) || {};
+    // a origem real vem da ida; se já foi consumida, guardamos no histórico
+    const origem = lerJson('vulcao.pintura.origem') || ida;
+    localStorage.setItem(PONTE_VOLTA, JSON.stringify({ src, deckId: origem.deckId, slideId: origem.slideId, layerId: origem.layerId, ts: Date.now() }));
+    location.href = '/ferramentas/apresentacoes/?pintura=1';
+  } catch (_) { /* canvas inacessível */ }
+});
+
+frame.addEventListener('load', () => {
+  frame.dataset.carregada = '1';
+  atualizarBarra();
+  receberDoSlides();
+});
+window.addEventListener('storage', (e) => { if (e.key === PONTE_IDA || e.key === PONTE_VOLTA) atualizarBarra(); });
+setTimeout(atualizarBarra, 500);
