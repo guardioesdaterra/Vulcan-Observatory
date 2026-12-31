@@ -66,4 +66,20 @@ async function save() {
 .ct-ck input { accent-color:#fff; width:1rem; height:1rem } .ct-ck:focus-within { outline:2px solid var(--acc); outline-offset:2px }
 .ct-act { display:flex; flex-wrap:wrap; gap:.6rem } .ct-m { margin:0; font-size:.8rem }
 .ct-cons { display:flex; gap:.7rem; align-items:flex-start; max-width:52ch; line-height:1.45; font-size:.92rem; cursor:pointer } .ct-cons input { width:1.2rem; height:1.2rem; margin-top:.15rem; flex:none; accent-color:var(--acc) }
+/* Os ornamentos em pixel art (EdgeOrnaments) ficam fixos nas margens laterais e a dica
+   "estas quedas levam ao guia" é fixa em baixo à esquerda. Nesta página o bloco de duas
+   colunas ia até à borda e o sprite tapava o fim do parágrafo e o select da cidade, e a
+   dica tapava o parágrafo. Aqui o conteúdo afasta-se das margens e a dica sai de cena;
+   as cachoeiras continuam clicáveis nas margens. Em telas estreitas a página é full-bleed e o
+   sprite tapava o select: os ornamentos saem e o botão "Cachoeiras" fica. Medido a
+   390/768/1024/1200/1280/1440/1536/1680. */
+@media (min-width:1200px) { .ct { padding-inline: clamp(1rem, 8vw, 128px) !important } }
+/* Entre 768 e 1199 os ornamentos continuam (são a forma de abrir o guia, porque o botão
+   "Cachoeiras" é escondido a partir de 768px); basta afastar o conteúdo 72px de cada lado,
+   que é onde eles vivem. */
+@media (min-width:768px) and (max-width:1199px) { .ct { padding-inline: 72px !important } }
+/* Abaixo de 768 a página é full-bleed e o sprite tapava o select: os ornamentos saem e o
+   botão "Cachoeiras" fica visível desde o topo (o .on do JS só aparece depois de rolar). */
+@media (max-width:767px) { :global(.orn) { display:none } :global(.casc-mini) { display:inline-flex !important; opacity:1 !important; visibility:visible !important; transform:none !important } }
+:global(.casc-tip) { display:none }
 </style>
