@@ -728,6 +728,17 @@ export default function Slides({
             </button>
             <select
               className="sl-select trans"
+              title="Animação do fundo deste slide"
+              value={slide.bgAnim ?? "none"}
+              onChange={(ev) => setSlide({ bgAnim: ev.target.value as Slide["bgAnim"] })}
+            >
+              <option value="none">fundo: parado</option>
+              <option value="parallax">fundo: paralaxe</option>
+              <option value="kenburns">fundo: ken burns</option>
+              <option value="pulse">fundo: pulsar</option>
+            </select>
+            <select
+              className="sl-select trans"
               title="Transição entre slides"
               value={deck.trans ?? "fade"}
               onChange={(ev) => setTransicao(ev.target.value as Trans)}
@@ -913,7 +924,26 @@ export default function Slides({
                 <option value="up">entrada: subir</option>
                 <option value="scale">entrada: crescer</option>
                 <option value="left">entrada: da esquerda</option>
+                <option value="blur">entrada: desfoque</option>
               </select>
+              <select
+                className="sl-select"
+                title="Animação contínua desta camada"
+                value={sel.loop ?? "none"}
+                onChange={(ev) => patchCom(sel.id, { loop: ev.target.value as El["loop"] })}
+              >
+                <option value="none">loop: nenhum</option>
+                <option value="pulse">loop: pulsar</option>
+                <option value="float">loop: flutuar</option>
+                <option value="shine">loop: respirar</option>
+              </select>
+              <button
+                className={"line-bg" + (sel.frag ? " on" : "")}
+                title="Esta camada entra só no passo (fragmento)"
+                onClick={() => patchCom(sel.id, { frag: !sel.frag })}
+              >
+                em etapas
+              </button>
               {sel.pattern && (
                 <>
                   <button
