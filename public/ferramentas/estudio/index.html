@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Filmes do Vulcão · render na sua GPU</title>
-    <script type="module" crossorigin src="./assets/index-KmGWu0mj.js"></script>
+    <script type="module" crossorigin src="./assets/index-DXOVU5FG.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-B5zsUxOM.css">
   </head>
   <body>
@@ -167,6 +167,17 @@
       <button id="tl-out" title="Menos zoom">−</button>
       <button id="tl-fit" title="Ver o filme inteiro">tudo</button>
       <button id="tl-in" title="Mais zoom">+</button>
+      <span class="tl-add">
+        <select id="add-track" title="Tipo da trilha nova">
+          <option value="fx">Efeitos</option>
+          <option value="cap">Legendas</option>
+          <option value="title">Títulos</option>
+          <option value="layer">Camadas</option>
+          <option value="audio">Áudio</option>
+        </select>
+        <button id="add-track-btn" title="Adicionar uma trilha deste tipo">+ trilha</button>
+        <button id="add-clip-btn" title="Criar um bloco deste tipo no playhead">+ bloco</button>
+      </span>
     </div>
   </div>
   <div class="tl-wrap">
