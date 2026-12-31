@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Filmes do Vulcão · render na sua GPU</title>
-    <script type="module" crossorigin src="./assets/index-BGTpbjCx.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B8RVdNrX.css">
+    <script type="module" crossorigin src="./assets/index-CyowafUj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DNSgU7rP.css">
   </head>
   <body>
     <div class="studio">
@@ -18,7 +18,7 @@
 <aside class="tools" id="tools"><h3>Roteiro do filme</h3><div id="story" class="story"></div>
 <div class="story-foot"><select id="add-point"></select><button id="add-stop" class="ghost" type="button">+ parada</button></div>
 <div id="guide" class="guide" hidden><div class="guide-head"><button id="guide-toggle" class="guide-toggle" type="button"><b>Primeira vez aqui?</b><span>4 passos</span></button><button id="guide-close" class="x" type="button" title="esconder">×</button></div><ol id="guide-steps"><li data-g="1">Escolha o projeto no topo</li><li data-g="2">Clique numa parada para editar à direita</li><li data-g="3">Aperte Prévia para ver e ouvir</li><li data-g="4">Renderizar gera o MP4 na sua GPU</li></ol></div></aside>
-<main class="stage"><div class="frame"><canvas id="out" width="1080" height="1920"></canvas><div id="datamsg" class="datamsg" hidden></div></div></main>
+<main class="stage"><div class="frame"><canvas id="out" width="1080" height="1920"></canvas></div></main>
 <aside class="insp"><section class="inspector" id="inspector" hidden><h4 id="item-head">Nada selecionado</h4><div id="item-body"></div></section><nav><button data-tab="look" class="on">Visual</button><button data-tab="script">Roteiro</button><button data-tab="cam">Câmera</button><button data-tab="out">Saída</button></nav>
 <section data-pane="look"><div id="presets"></div><div id="custom"></div>
 <input id="look-name" type="text" placeholder="nome do template"><div class="row"><button id="look-del" hidden>Excluir</button><button id="look-save">Salvar estilo</button><button id="look-exp">Exportar estilo</button><label class="btn">Importar<input id="look-imp" type="file" accept="application/json" hidden></label></div><label class="field">
@@ -116,6 +116,22 @@
         <label class="check"><input id="layers-markers" type="checkbox" checked /> Pontos e etiquetas</label>
         <p id="mining-hint" class="status" style="margin: -4px 0 6px"></p>
 
+        <div class="stops-head">
+          <span>Legendas do Estúdio</span>
+          <span class="stops-hint">falas com tempo do filme</span>
+        </div>
+        <label class="check"><input id="cap-on" type="checkbox" checked /> Legendas no vídeo</label>
+        <label class="field">
+          <span>Estilo</span>
+          <select id="cap-style"><option value="template">Do template do filme</option><option value="vulcao">Vulcão clássico</option><option value="documentary">Documentário</option><option value="contrast">Alto contraste</option><option value="reels">Dourado</option><option value="linha-de-campo">1 · Linha de campo</option><option value="serifa-editorial">2 · Serifa editorial</option><option value="cartao-gelo">3 · Cartão de gelo</option><option value="sinal-verde">4 · Sinal verde</option><option value="arquivo">5 · Arquivo</option><option value="faixa-urbana">6 · Faixa urbana</option><option value="voz-baixa">7 · Voz baixa</option><option value="dois-planos">8 · Dois planos</option><option value="pulso-de-leitura">9 · Pulso de leitura</option><option value="cartela-violeta">10 · Cartela violeta</option></select>
+        </label>
+        <label class="field">
+          <span>Animação</span>
+          <select id="cap-anim"><option value="auto">Padrão do estilo</option><option value="word">Palavra por palavra</option><option value="off">Desligada</option></select>
+        </label>
+        <p id="cap-info" class="status"></p>
+        <div class="row"><button id="cap-open" class="ghost" type="button">Abrir Estúdio de legendas</button><button id="cap-clear" class="ghost" type="button">Limpar falas</button></div>
+
         <footer>
           <p id="gpu" class="gpu"></p>
           <p class="note">
@@ -185,7 +201,6 @@
         }
       });
     </script>
-<script defer src="./legendas-overlay.js"></script>
 </body>
 
 </html>

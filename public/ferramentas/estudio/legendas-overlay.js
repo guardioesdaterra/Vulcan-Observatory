@@ -41,6 +41,8 @@
     if (texto) setTimeout(function () { el.hidden = true; }, 6000);
   }
 
+  window.__legendasAbrir = abrir;
+
   function abrir() {
     caixa.setAttribute('data-aberto', '1');
     var frame = caixa.querySelector('iframe');
@@ -92,8 +94,19 @@
       }).filter(function (c) { return c.end > c.start && c.text.trim(); });
       try { localStorage.setItem(CHAVE, JSON.stringify(falas)); } catch (_) {}
       fechar();
+      // O app do filme escuta este evento: as falas passam a ser queimadas no vídeo,
+      // em segundos do próprio filme (0 = primeiro quadro).
+      try {
+        window.dispatchEvent(new CustomEvent('vo-legendas-cues', {
+          detail: {
+            cues: falas,
+            captionStyle: typeof dados.captionStyle === 'string' ? dados.captionStyle : undefined,
+            captionAnimation: typeof dados.captionAnimation === 'string' ? dados.captionAnimation : undefined,
+          },
+        }));
+      } catch (_) {}
       aviso(falas.length + ' ' + (falas.length === 1 ? 'fala guardada' : 'falas guardadas') +
-        '. O filme ainda não queima legenda; use o SRT no editor ou no seu editor de vídeo.');
+        '. O filme queima estas falas em segundos do filme: confira o estilo em Saída › Legendas do Estúdio.');
     }
   });
 
