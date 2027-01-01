@@ -1,16 +1,16 @@
 <template>
   <div class="vo-redir">
-    <p>Esta página virou aba do editor: <NuxtLink to="/editor/video/">/editor/video/</NuxtLink>.</p>
+    <p>Esta página virou aba do editor: <NuxtLink to="/ferramentas/editor/#video">/ferramentas/editor/</NuxtLink>.</p>
   </div>
 </template>
 
 <script setup lang="ts">
-// Redirect permanente para /editor/video/.
+// Redirect permanente para a aba de video do editor.
 // A borda da Cloudflare já responde 301 nas URLs sem query; quando a URL chega com
 // query string (o Pages normaliza a barra final antes de a rota casar), o redirect
 // sai aqui, mantendo a query.
 definePageMeta({ dedicatedContribution: true })
-const DEST = '/editor/video/'
+const DEST = '/ferramentas/editor/#video'
 useHead(() => ({
   title: 'Vulcão Edits · Observatório do Vulcão',
   meta: [
