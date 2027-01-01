@@ -13,6 +13,7 @@ import { scrap, CSS, grainPng } from './collage.mjs'
 import { decorate, BACKDROP_CSS } from './backdrop.mjs'
 import { duo, vside, ptag, pal, POSTER_CSS } from './poster.mjs'
 import { dedupeNews } from './dedupe.mjs'
+import { dotMap } from './charts.mjs'
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d }
 const flag = (n) => process.argv.includes('--' + n)
