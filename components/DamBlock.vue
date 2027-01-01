@@ -102,7 +102,9 @@ const fmt = (d: string) => {
 .dm-split { margin:0 0 2rem } .dm-split p { margin:0 0 .6rem; color:var(--mut) }
 .dm-bar { display:flex; height:64px; margin-bottom:.5rem; gap:2px }
 .dm-bar span { display:flex; align-items:center; gap:.7rem; padding:0 1rem; min-width:0 }
-.dm-bar .p0 { background:#ff4b1f; color:#fff } .dm-bar .p1 { background:#efeae2; color:#0b0a09 }
+/* P33: o número e o rótulo da fatia laranja ficavam em branco sobre #ff4b1f (3,34:1).
+   Tinta escura, a mesma do resto do site sobre o laranja: 5,76:1. */
+.dm-bar .p0 { background:#ff4b1f; color:#1a0a04 } .dm-bar .p1 { background:#efeae2; color:#0b0a09 }
 .dm-bar b { font-size:2rem; font-weight:400 } .dm-bar em { font-style:normal; font-size:0.8125rem; letter-spacing:.1em; text-transform:uppercase }
 .dm-nav { display:flex; flex-wrap:wrap; gap:.5rem; margin:2rem 0 }
 .dm-nav a { min-height:44px; display:inline-flex; align-items:center; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; font-size:0.8125rem; text-decoration:none; color:var(--ink); transition:background .2s, color .2s }

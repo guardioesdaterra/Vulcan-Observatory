@@ -289,7 +289,7 @@ const reels = computed(() => props.posts
 .hn-q::placeholder{color:rgba(255,255,255,.36);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .hn-q:focus-visible{outline:none}
 .hn-find:focus-within{border-color:var(--acc)}
-.hn-sgo{min-height:36px;padding:0 1rem;border:0;border-radius:9px;background:var(--acc);color:#1a0a04;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.hn-sgo{min-height:44px;padding:0 1rem;border:0;border-radius:9px;background:var(--acc);color:#1a0a04;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
 .hn-sgo:hover{background:#ff6a3d}
 .hn-hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hn-empty{grid-column:1/-1;margin:.2rem 0;font-size:.7rem;color:var(--mut)}
@@ -313,7 +313,7 @@ const reels = computed(() => props.posts
 .hn-txt{margin:.1rem 0 0;color:rgba(255,255,255,.66);font-size:.86rem;line-height:1.5}
 .hn-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 .1rem}
 .hn-btns :deep(.btn),.hn-btns .hn-go-solid,.hn-btns :deep(.cb-l){border-radius:9px}
-.hn-go-solid{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 1.05rem;border:1px solid var(--acc);border-radius:9px;background:var(--acc);color:#1a0a04;font-size:.84rem;font-weight:600;text-decoration:none}
+.hn-go-solid{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.05rem;border:1px solid var(--acc);border-radius:9px;background:var(--acc);color:#1a0a04;font-size:.84rem;font-weight:600;text-decoration:none}
 .hn-go-solid:hover{background:#ff6a3d;border-color:#ff6a3d;color:#fff}
 .hn-btns :deep(.cb-l){min-height:40px;padding:0 1rem;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font-size:.84rem;text-transform:none;letter-spacing:0;border-radius:9px}
 .hn-btns :deep(.cb-l:hover){border-color:var(--acc);color:var(--acc)}
@@ -324,14 +324,14 @@ const reels = computed(() => props.posts
 .hn-art-k{margin:0 0 .2rem;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.42)}
 .hn-art-p{margin:0;font-size:.76rem;line-height:1.42;color:rgba(255,255,255,.72)}
 .hn-nav{display:flex;gap:.4rem;justify-content:flex-end;margin-top:auto;padding-top:.35rem}
-.hn-arrow-btn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);background:none;color:rgba(255,255,255,.75);cursor:pointer}
+.hn-arrow-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);background:none;color:rgba(255,255,255,.75);cursor:pointer}
 .hn-arrow-btn:hover{border-color:var(--acc);color:var(--acc)}
 
 .hn-panel{padding:clamp(.85rem,1.5vw,1.05rem);border-radius:13px;background:#101011;border:1px solid rgba(255,255,255,.07);min-width:0}
 .hn-ph{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.5rem}
 .hn-ph h3{margin:0;font-size:clamp(1.1rem,1.7vw,1.32rem);line-height:1.1;font-weight:400}
 .hn-sep{color:var(--acc);padding:0 .1rem}
-.hn-pill{display:inline-flex;align-items:center;gap:.25rem;min-height:28px;padding:.1rem .55rem;border:1px solid rgba(255,255,255,.18);border-radius:99px;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);text-decoration:none;white-space:nowrap}
+.hn-pill{display:inline-flex;align-items:center;gap:.25rem;min-height:36px;padding:.3rem .7rem;border:1px solid rgba(255,255,255,.18);border-radius:99px;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);text-decoration:none;white-space:nowrap}
 .hn-pill:hover{border-color:var(--acc);color:var(--acc)}
 .hn-panel-txt{margin:.1rem 0 .5rem;font-size:.76rem;line-height:1.45;color:rgba(255,255,255,.55)}
 .hn-note{margin-bottom:.45rem}
