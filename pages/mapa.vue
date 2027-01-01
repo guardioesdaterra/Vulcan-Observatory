@@ -20,7 +20,8 @@ useHead({ htmlAttrs: { class: 'mapa-pg' } })
 .mapa { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #07110d }
 .mapa > :first-child { position: absolute; inset: 0 }
 .mapa-bar { position: absolute; bottom: max(3rem, calc(env(safe-area-inset-bottom) + 2.6rem)); left: 50%; transform: translateX(-50%); justify-content: center; width: max-content; max-width: calc(100% - 2rem); z-index: 2; display: flex; gap: .25rem; flex-wrap: wrap; pointer-events: none }
-.mapa-open { pointer-events: auto; background: var(--bg); color: var(--ink); border: 1px solid var(--hair); border-radius: .35rem; padding: .4rem .6rem; font-size: .69rem; text-decoration: none }
+/* P35: alvos de toque. O atalho do mapa tinha 36 px de altura. */
+.mapa-open { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; background: var(--bg); color: var(--ink); border: 1px solid var(--hair); border-radius: .35rem; padding: .4rem .6rem; font-size: .69rem; text-decoration: none }
 .mapa-open:hover, .mapa-open:focus-visible { color: var(--acc-t) }
 /* No celular o mapa ja e a pagina inteira: o atalho para "outra aba" so empilha
    um segundo botao gigante embaixo do voltar, entao ele sai de cena. */

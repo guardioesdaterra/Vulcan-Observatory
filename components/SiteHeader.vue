@@ -273,7 +273,10 @@ html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
 .vh.tight .vh-tools > .vh-lang, .vh.tight .vh-tools > .vh-fs { display:none }
 .vh-tools { display:flex; align-items:center; gap:.45rem; white-space:nowrap }
 .vh-more { display:inline-flex; align-items:center; min-height:36px; padding:0 .9rem; border-radius:99px; border:1px solid color-mix(in srgb, currentColor 35%, transparent); font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; transition:background .25s, color .25s, border-color .25s }
-.vh-cta { display:inline-flex; align-items:center; gap:.45rem; min-height:36px; max-width:240px; padding:0 1rem; border-radius:99px; background:var(--acc); border:1px solid var(--acc); color:#fff; font:600 13px/1 var(--mono, monospace); white-space:nowrap; text-decoration:none }
+.vh-cta { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; max-width:240px; padding:0 1rem; border-radius:99px; background:var(--acc); border:1px solid var(--acc); color:var(--tool-action-ink, #1a0a04); font:600 13px/1 var(--mono, monospace); white-space:nowrap; text-decoration:none }
+/* P31: paginas que renderizam o header fora do wrapper .app (a /videos/, por exemplo) nao
+   recebem --tool-action-ink e ficavam com texto claro sobre o laranja (2,93:1) e 36 px de
+   altura. A tinta escura e os 44 px passam a ser o padrao do proprio componente. */
 .vh-cta:hover { filter:brightness(1.1) }
 /* No tema claro o botão de entrada ficava branco sobre laranja (3,12:1). A tinta escura é
    aplicada em --tool-action-ink, no bloco do header claro mais abaixo: uma regra solta

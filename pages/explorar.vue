@@ -117,7 +117,7 @@ usePageTitle('Explorar', 'Explore')
 .xp-index-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .8rem; align-items: baseline; padding: .35rem 0 }
 .xp-index-k { color: var(--mut); font-size: .54rem; letter-spacing: .16em; text-transform: uppercase; margin: 0 }
 .xp-index-l { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0 }
-.xp-index-l a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 .7rem; border: 1px solid var(--hair); border-radius: 99px; font: 600 .58rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-decoration: none; transition: border-color .2s, color .2s }
+.xp-index-l a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .7rem; border: 1px solid var(--hair); border-radius: 99px; font: 600 .58rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); text-decoration: none; transition: border-color .2s, color .2s }
 .xp-index-l a:hover, .xp-index-l a:focus-visible { border-color: var(--acc); color: var(--acc) }
 @media (max-width: 760px) { .xp-index-row { grid-template-columns: 1fr; gap: .4rem } }
 </style>
