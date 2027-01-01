@@ -223,7 +223,7 @@ const L = (pt: string, en: string) => locale.value === 'en' ? en : pt
 const label = (item: { l: string; en?: string }) => item.en ? L(item.l, item.en) : t(item.l)
 const { requestOpen } = useCommandSearch()
 const ctaParts = computed(() => t('Entrar · Boletim').split(' · ', 2))
-const cortaStudio = import.meta.dev ? '' : useRuntimeConfig().app.baseURL + 'editor/video/'
+const cortaStudio = import.meta.dev ? '' : useRuntimeConfig().app.baseURL + 'ferramentas/editor/#video'
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 onMounted(async () => { const r = await fetchVulcanMe(); if (mounted && r.kind === 'me') { me.value = r.me; scheduleFit() } })
 </script>

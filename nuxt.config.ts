@@ -61,9 +61,9 @@ export default defineNuxtConfig({
   // Editores do Vulcão: as URLs antigas das ferramentas viram /editor/*. O app em si continua
   // em /ferramentas/audio/app/ e /ferramentas/minipaint/v-<hash>/ (o pipeline publica ali).
   routeRules: {
-    '/ferramentas/minipaint': { redirect: { to: '/editor/imagem', statusCode: 301 } },
-    '/ferramentas/reels': { redirect: { to: '/editor/video', statusCode: 301 } },
-    '/ferramentas/audio': { redirect: { to: '/editor/audio', statusCode: 301 } },
+    '/ferramentas/minipaint': { redirect: { to: '/ferramentas/editor/#pintura', statusCode: 301 } },
+    '/ferramentas/reels': { redirect: { to: '/ferramentas/editor/#video', statusCode: 301 } },
+    '/ferramentas/audio': { redirect: { to: '/ferramentas/editor/#audio', statusCode: 301 } },
   },
   hooks: {
     'build:manifest'(manifest) {
