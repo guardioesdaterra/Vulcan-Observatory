@@ -3,6 +3,31 @@
  "city_name": "Caldas",
  "issues": [
   {
+   "id": "caldas-monthly-2026-12-31",
+   "kind": "monthly",
+   "number": 3,
+   "city": "caldas",
+   "city_name": "Caldas",
+   "label": "1 a 31 de dezembro de 2026",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "complete": true,
+   "data_as_of": "2026-12-31",
+   "pages": 4,
+   "headline": {
+    "noticias": 40,
+    "noticias_periodo": 10,
+    "camara": 4,
+    "cultura": 4
+   },
+   "file": "jornal-vulcao-caldas-monthly-2026-12-31.pdf",
+   "bytes": 1278273,
+   "html": "jornal-vulcao-caldas-monthly-2026-12-31.html",
+   "data_json": "jornal-vulcao-caldas-monthly-2026-12-31.json",
+   "data_csv": "jornal-vulcao-caldas-monthly-2026-12-31.csv",
+   "generated_at": "2027-01-01T14:57:13.598Z"
+  },
+  {
    "id": "caldas-weekly-2026-12-27",
    "kind": "weekly",
    "number": 4,

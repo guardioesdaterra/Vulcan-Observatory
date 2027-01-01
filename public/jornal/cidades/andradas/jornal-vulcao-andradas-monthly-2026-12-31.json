@@ -1,0 +1,416 @@
+{
+ "id": "andradas-monthly-2026-12-31",
+ "kind": "monthly",
+ "number": 3,
+ "city": "andradas",
+ "city_name": "Andradas",
+ "label": "1 a 31 de dezembro de 2026",
+ "start": "2026-12-01",
+ "end": "2026-12-31",
+ "complete": true,
+ "generated_at": "2027-01-01T14:57:15.689Z",
+ "data_as_of": "2026-12-31",
+ "featured": null,
+ "items": [
+  {
+   "section": "noticias",
+   "date": "2026-12-02",
+   "title": "Notícia - Prefeitura realiza Dia D de combate à dengue na Gramínea",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNDNHSVZBRHpPWkh4QnV5WHFUOTZ5eGowdTVGV2pnajVEYWNjOEc5WkZZYVVkR2gwdU9YLWx2a0cwTHdYOG5SQmRNUENnbklOelM0RTFDU3pzbU9PWVBQa2hpRGNRSFNwOHhKLUtMQ1prdzFnVkpBQjg3MmgwMFpMQTVHT0h3cHNkQVY4M0R6Y1B3Wi1PbUl0ZUdTRHhHNUNPVnpF?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-14",
+   "title": "Copasa mantém serviços de saneamento em Andradas (MG) mesmo após leilão para renovar concessão",
+   "source": "Repórter PB",
+   "url": "https://www.reporterpb.com.br/noticia-extra/2026/12/14/copasa-mantem-servicos-de-saneamento-em-andradas-mg-mesmo-apos-leilao-para-renovar-concessao/150280.html",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-15",
+   "title": "Prefeitura de Andradas consolida Plano Municipal de Cultu...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQYzJkYmhVRnJZN19IVXlOVkVaTHBNLXNWYzJUemRlNnVMS2lYTGk4WldlQ1gyZGtpVklpWXRjZWRwemh2elluUUFJNk9JeEZvZFRUYWJSMm1tUjFSVzhTS2N1UmRMM1NaaE5YVEEwMTdacnhKUnMtb0pKeVZKY0pBRHFReVZZSmlnYVZaUXZYUkdzTGdsRFRhNDRUVF9QWDhkcUtlSm1QZkZnaFVTZkRhdG1VcV8tY1NLZElqUnhxRmlxa1VrRkFXQzZVU0hpN2dXakp1UEVoQW44TzQ?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-16",
+   "title": "Chuva de 52,6 mm causa alagamentos de imóveis, escola e estradas em Andradas",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNR1pjcWlBZkZleDBSMVVqVWthQnd0Ti0yVUZoSHQ4b1dhS0xSdVZ0MmpTSTdKQ25FTkdxMEdMX3Z5SjRzYXhLcng5Y2VaeWJ3RTVoXzNTMlZRcUtPZ013dEtZUjNQdlFUNWU2RldBeXFjemMzdk1lOTJLMzVQOVA1N0ZQaVDSAZMBQVVfeXFMTzBFVjVxdE9MWnVTbFdXTmt4SWM4LW1ETDdTZVpiTDBiMVd3VElOdHZHeldQRnNPTExwYzAwUkJtcTBQbnFONzk1NVd5b2U2TGN2bnFXZmtVMHBlVl8zSE9tVTB5YW9PNGZicE4tWnhuYmpIdjVqYlNZcUJpakZ0enRDVHN4MTFfcXF6eHlkakhEeU9z?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-17",
+   "title": "Prefeitura mobiliza equipes para recuperar áreas atingida...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9uWEFOc005VjBuQ2VHMTBSRjN4dDlJMkFxelU0Q0VadXlLb0JsUkt1Uzc4UGNCeWJTdF9rRmJ4LXg0WHJCd3o0UmM5T0NSN3dUUWloZVpn?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-21",
+   "title": "Prefeitura de Andradas assina contrato com Santa Casa de Poços de Caldas para nova gestão do hospital",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcU1id1QtNkFMclVlRjhhbHdibFU4SkxyZHdGMjF3WkZZbXU3Z0c5eVNMTTlDVF9HWV9ScUdsWW5iNU8tTU9wUnhuVzBtcnkwb3dLUTYyTldMM21yRXdIZ0tFYkVOcWF1R3h4RnJSOXQ0cXZnLVFnem5SbU5oc01DZXRfQ21YREhrTmRLNWVqcG5mR1lLQ3I1ZnlnQzl3cXNNS0k3WDRQRmt5Q1dnejFsdHhEaWxic1BPU3F6WkFGZlZyRDlySml3a0llUV9QT0d2MmYtUWFGUE1hZw?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-22",
+   "title": "Prefeitura entrega espaço na Rodoviária para instalação d...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOS0tzNFpyZFR1cHVla2hNVUFpb2VQdDV1cHdLeWtMaTctZ2xtOEl4OGFZRUtCMXZ4eTJkcm93UjdFLTgzUHZwVFh1TTNnQUxoV0M5UmZzWUFITDM5UGpDTmRwVXBkRWpVX1IzQmU5Qk5CM2I5dnBKNXh6VTU1eW90N055dGdYSHVrOUNCN3BKR3RySUF0TXlCYlJsZnNaclVWMHFMZ3pKVFlrU0NvNzFKY0JOQ3FWU2oybFhaaUhwSmZ5Tm9ybXVpa3NMLUtNR1M1OHJYSWlWOEdJUjA?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-22",
+   "title": "Prefeiturade Andradas",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRjVtRmtuUEdMUjNhNGp3YXpOVHROQ1ZUWlhZMktIWGpzX0lmSnJ4YldTUnZyV2hTTWRISkd3aVdYUDlFa3dLMFdJWWhIdmEwWS0ySWlXeWVuZlhSbU9JcC1Ba2Z0R3puTWhPbGtnVTRhR3N1d2FicHVUWWZHNWJSUmNnQjhlQXZiTHVvNEd2c0lDaXg5VHJOb2U5QlBodGpTclQ1d2pNYVdFb1FFUlp4QVJGNA?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-22",
+   "title": "Previsão do tempo hoje para Andradas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNeVhlTjRZV29NU3dwWXYxNkVNMVJ1dWlhYklVNUNacXhVdk0wbHNxVjl0S0VGcVR4UGpGNXhabmhVTldLMzF0SVJKMl9YR2hSTEVNWHVwM2xDa3l5LXZTYXpEVEYzcnFWQ3lMSGVfaWZ4MlNzY2FJUFAtWFdCSGFMNzBoWWZXc2dzM2hEdHF3UHpLYzVrY0hydk01WUFwdjBpaUdIZzJRaUxqa2owclc5M1pEN0tPaGdhcmJnUnVEQ0IyTVFlRDl3OGJ2YmhGQ09RZVdGTWs0OFlSLXhGZEpCWUxsYWgwMEFEcTA0cGNlWFA0c0l0MnJmdHBtLXJOb3B5ZVU4SGI4dmJMQnI5eHYwbzBZandKX2_SAaYCQVVfeXFMT2ViQ2VSNzR3anFYdUt4dWVxSXNudmh2ZzdFMWl2LTdORHA5NUh5bjlrV1JnRG9GT2g3b0VEUUlHQVZMS2M3RE1aRVBhUlhuS3hGM3VjbG8zTWZIZThGZjl6d3F3YnBvaHJWZ2loSjJOakR2YTBtVDktU1pyaUNHTDZmNEwzQ1BRNHhBTFZjNXJfSnBkb2h6Rm0xTUp0U1JIX2VVaGFINWFfekNRMFdad29JenNTb2JNdmpmSlBERWxoV2V2bnNwMjNWVGxBVW9DZzBoQ3hUTWZ5bnlMeVhKV2VTWk1sTC1IZm5ZaDJMM18wRnRDTEs0YW9rSUw5cEFOM1JZYWhzY2FtSWJ2c05HY3RaN2VVT25uZkZVSDRFeTFHeGxGRHJn?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
+   "title": "Copasa recorre à Justiça neste sábado, 14, e impede, por ...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DZERpeEVqbFNCNk1oRnB5WnNEcWktNXZ0ejQyZnlyTFMwNFZHZkZUWHVacHQ3RGJXSDh4SWZjd1hoYWtqNThlZ0hpaHREeDJwdkloNnlR?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
+   "title": "Disputa judicial impede nova concessionária de assumir saneamento em Andradas, MG",
+   "source": "g1",
+   "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/23/disputa-judicial-impede-nova-concessionaria-de-assumir-saneamento-em-andradas-mg.ghtml",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
+   "title": "Prefeitura conclui recuperação da ponte do Bairro Cafundó e busca recursos para viabilizar obra no Bairro dos Lobos",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOVXNObkVIOVFpZkp6ZUdVLXRqNWdwcjdmWlVXcVlvWmZvY0g2QWFOZDdSTHYzcVNNdk5SX3dNbEZuX2tuakM0NE9XeVIwaHRkbWdEWXd6MVNQMjd0bFJxcTcydTY5dFNjQmxMYldHTU9QZW5tRlJITFF4cUFjR2NNZ3oxTlNwdGN5bTZtUGRQZG9KdmNnVkFWaHhnTDYyb0lOcEdfeWs1MUM5UFpQZnAxSjg1Si1VdUVsZVFVM1VFTk9tYWE2UlowbnJMYTQ2ZGxGSUVMcVV5OFJfQmtrcW82TmE5Z3lUMndZM1VHbGlxLWM3Zw?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
+   "title": "PREFEITURA MUNICIPAL DE ANDRADAS",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05eVp6RFFDODVrNzIxYkpydmdzRThtYTgyS2xuTXBveGRwOXpKclZwcEN3c2thTTNDX0JaeXo5VVJhSlpYcktKQTdOaDlmZw?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
+   "title": "PREFEITURA DE ANDRADAS CELEBRA CONVÊNIO COM A RECEITA FED...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQjB5NGtldjNlQTBFVkZIQjJ5VzgtQ3huaEZiQUNvU2E3THczRGRDNHN5ajdYeVlZUkVZM2JYcTIzLWx3aVhYbDVwNElvRXp0OW5wS216eTJ5My00MFFxLU1xci03ZTBINDFrdU1ScDVWSTNkYXo3X01mN21HWl8zQ3JkWHJETmo3MTBKT2c4bTNrZjJhRkFkSDV0eEtDUnZsX0lqYU1aWDdXcWhqNWZBS3FQMA?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
+   "title": "Prefeitura de Andradas inaugura UBS no Jardim Ipê e amplia atendimento em saúde preventiva",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSmpBVU5KLWtNcGYyMHQyT2V6M1ZEbnJIY3p5cEMwdGdGSWh5WkZoOW9ybmxvTGlxblBiSm1tMUNLaEpfVG5HbDQ4TERwZHZNTVo2OVhPbkhVME1IOFFpVWJORmhPVk15T2Z1OVRuYjgwckxCRHZlLU93OUJaTU8xRUkxSmRjc3lMVjFvOXlRZGR6MW1YdUgwX0h5N2JDVVl1VzA0alV4U3hqMmItcFJnbGNob1BXUUprWjBpdDhrQ2drU1VZd3M2ZHY1QlhzTXlT?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
+   "title": "PREFEITURA DE ANDRADAS PROMOVE PROGRAMA MEU DENTISTA É ME...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUzJEam9FeFN1ZEVqSVBvM3hJRl9HRUhDWnZTRHFreTdYRkJzTEk4WkpfeWJDNURsbEJ1QXpIZ2s2Vzg0Z0ZOdWNPRHNoaW15OXJCRi1pT0djRlczTDVSd3Rmanp1cEIySHlQbGhlRUZqWl9fb2E1RzZYbElqVm9ZWGJrNl80czRCc3hYVURlbUVEVzEtUDZFakFFSFdLR25ZUnpRZ0l2ejFSV2ZJWkFOOGRsSW1xQ0k?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-24",
+   "title": "Ponte de acesso ao Bairro dos Lobos, em Andradas, é totalmente interditada",
+   "source": "Portal da Cidade - Andradas",
+   "url": "https://andradas.portaldacidade.com/noticias/cidade/ponte-de-acesso-ao-bairro-dos-lobos-em-andradas-e-totalmente-interditada-0234",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-27",
+   "title": "Previsão do tempo hoje para Andradas (MG): Sol e muitas nuvens à tarde; à noite ocorrem pancadas de chuva",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNZzNQZ09jV2dyVm5NMnd1endYcjlqZ3NNczR3NEwzRzBYR3ZCQ0kxQ3R6WHJCVi0yMjh5OGJBN0pIWHJ2MWFvcC11YVB4R0Jwa3hQTnh4NHVpOVJseTFfZHMteXRuSzUzaHlrR003azMyRUZIaWlyT0VjbElmRnpiT2tHcDA0Wmc4aVZoTWJYRWRDOXJDR0R1T0xqVlZadDRDOEs5enItQXFBX1Z3SkpFekFJVEctNlEtekNqQm8xZ2tueTBodFNjMEZVWnhITm92TEVFNUlzQVY0RUZ1SXBMaW05cHFmVHl5SHRpeDVNTm95akhfd2NMRElPWHdpc1RWTDFkZVllbXFORXBLVFlhWDM4dHFRa3UtUkFCY0VHZElpOWd0LWZJZmpETTZjZ9IBvAJBVV95cUxNQkJWZnJsMlIxcHFERDl1S2Fuc0Jqc3ktUTdrbnlKazBZQV82RW1FUGxJWjFJS09xNzlkdmlYcm9FQVhmdzd0Z0g5WU5kTUxFcDI5MlJVelRXOXdkTm05d0xoZTBJSjdJajNCUU5ibkJKYUxlX0tuSEZwckFNNXYtcGszN3NCc0Z0TGJFN192TEdUTVVnTk1lS1BGbWFWRzNRNTgxVmhfUUdPUVFHaUdpSWgtbHhBQk16Z3paRTYwWFFRY1Q4cHlydlRHbGJSZDl5T05zYndVdWpzQTVCcFloMXpET1czZEkzY0JOUm9OajlRV1NEdGVOVHU2QUJBOU1kMm9RdmdydXotNkpTTlJ2WEZNdjdfeGptYmV5Um5qNktuZ3EybE9rVVdsUDcxNm1TMTJJN0x3SGl6V1NT?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-28",
+   "title": "Cabeça d’água deixa seis jovens ilhados em cachoeira de Andradas; bombeiros fazem resgate por tirolesa",
+   "source": "Notícias de São José do Rio Pardo",
+   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORjExS0dhUE10ajVPcVg3TjljWnB3OExacXQtakdhWm1nOVJqM2NQNmJwanhNVkFXVVVYYll3X2dHSmlCUEUzcU5hSDJ0b2VEaTJtREtreVhsTU9PS2w4akNnYkplbkNyLXgydUtOVHFEa0hqWWFJRVJSbGxGTV8ydndlSmFoZ3luRnMyanpFQy15QWhGbTg3ZHUydHR1RThaQm1sbHZ2X3h0bFlabjdtZk9JOEJYdw?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-28",
+   "title": "Seis jovens foram resgatados pelo Corpo de Bombeiros após ficarem ilhados por uma cabeça d’água na Cachoeira da Caixa d’Água, em Andradas, no Sul de Minas. A ocorrência foi registrada na tarde de domingo (27), após uma forte chuva elevar repentin",
+   "source": "Instagram",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8ydERPZDVtRTFYM1Q2R3BldWZCN2IzTjByR2FWSlRHblJOY09UX0lJRVk5Q0JRX0k0U1VMSG91N3Y4QlBGUFlJbGJkdXQyX2pOR3c?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-30",
+   "title": "Andradas encerra 2026 com destaque no turismo regional e reconhecimento gastronômico",
+   "source": "Portal da Cidade - Andradas / MG",
+   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOOWlhRkFMcF9EYktFdnNwWUlMOFptQ3lqU3k3UEJ2NWpjc25aN0xOQ3JXcWg4T1l3anc5REhjU2UwS2RIcmZlWGwtV2J4SUpfaXV3TzFMRXlXZ3hlX2ZMNkN4YldEdlpBRG9SOXV3LTJWbUgzUnVWVzJuSW53RUY5RjJzQ0xLTFNSVUo3akJOLUZ2MXJWNGltX0Y2dEJ5WWNFZmlIcDBoMzNyOUhXV2ZDbnhIUmNrbFhnc2xWMnNfNkl3UjZFQWVHVU11eEFFMmZ5Z3RfWTdDX24xZw?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-31",
+   "title": "Andradas passa a integrar o Polo das Frutas Vermelhas, criado por lei estadual",
+   "source": "Portal da Cidade - Andradas",
+   "url": "https://andradas.portaldacidade.com/noticias/agronegocio/andradas-passa-a-integrar-o-polo-das-frutas-vermelhas-criado-por-lei-estadual-3924",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 645 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17674",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 642 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17671",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 644 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17673",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 641 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17670",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 646 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17675",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 649 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17678",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 647 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17676",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 643 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17672",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Matérias Recebidas nº 135 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17664",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Matérias Recebidas nº 137 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17666",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 648 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17677",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 640 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17669",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 638 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17667",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 639 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17668",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Matérias Recebidas nº 136 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17665",
+   "license": ""
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Associação Amigos da Cultura de Andradas",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/11072235/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Capoeira Luanda - Núcleo Andradas",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/23860001/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Casa da Vó Nézia",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/75448/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Cineclube Andradas",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/254869/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Lucas Barboza Vicente",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/289666/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Matheus Piva Ribeiro",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/271606/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Museu Municipal de Andradas",
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10589186774",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Pico do Gavião",
+   "source": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9470833031",
+   "license": "ODbL"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Imprensa (Google News, Bing News, feeds oficiais)",
+   "collected": "2026-12-31",
+   "license": "títulos e links"
+  },
+  {
+   "name": "Câmara Municipal de Andradas",
+   "collected": "2026-12-31",
+   "license": "sapl",
+   "url": "https://www.andradas.mg.leg.br/"
+  },
+  {
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
+   "collected": "2026-12-31",
+   "license": "ODbL"
+  },
+  {
+   "name": "iNaturalist",
+   "collected": "2026-12-31",
+   "license": "CC0/CC BY-NC por observador",
+   "url": "https://www.inaturalist.org/observations?place_id=21674&quality_grade=research"
+  },
+  {
+   "name": "Wikipédia",
+   "collected": "2026-12-31",
+   "license": "CC BY-SA 4.0",
+   "url": "https://pt.wikipedia.org/wiki/Andradas"
+  },
+  {
+   "name": "IBGE · MUNIC",
+   "collected": "2026-12-31",
+   "license": "pesquisa pública"
+  },
+  {
+   "name": "PNAB / SNIC",
+   "collected": "2026-12-05",
+   "license": "links oficiais e de imprensa"
+  }
+ ]
+}

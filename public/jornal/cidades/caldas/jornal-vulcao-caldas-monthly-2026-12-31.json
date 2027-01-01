@@ -1,0 +1,200 @@
+{
+ "id": "caldas-monthly-2026-12-31",
+ "kind": "monthly",
+ "number": 3,
+ "city": "caldas",
+ "city_name": "Caldas",
+ "label": "1 a 31 de dezembro de 2026",
+ "start": "2026-12-01",
+ "end": "2026-12-31",
+ "complete": true,
+ "generated_at": "2027-01-01T14:57:12.409Z",
+ "data_as_of": "2026-12-31",
+ "featured": null,
+ "items": [
+  {
+   "section": "noticias",
+   "date": "2026-12-01",
+   "title": "Caldas declara situação de emergência nas áreas do Município afetadas por CHUVAS INTENSAS por 180 dias a partir de 30/11/2026",
+   "source": "Prefeitura Municipal de Caldas",
+   "url": "https://caldas.mg.gov.br/caldas-declara-situacao-de-emergencia-nas-areas-do-municipio-afetadas-por-chuvas-intensas-por-180-dias-a-partir-de-30-11-2026/",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-02",
+   "title": "INB encerra a 6ª Campanha de Doação de Sangue na Unidade em Descomissionamento de Caldas (MG)",
+   "source": "INB",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQLV9KMkpaQk1RVHVGVEhPNVZkNURRTkVmMm1jUnZCeGc1R2dESWE0T24xN0xCTzN3RmtscEt1MllySUlvTFFhdzNNUjBsb2E0NmhPdUF3Z0Z6WXdra3dCWkI2RlNkZEJqd2VYODdqWEVURl93WFNEdXhQcDJfZUhVOEpLdnRReHlvdVR0bFYzNHFGWGZ4dDVDVmRzYTdOQ2xKaXJFdk5nV0w5bEZwRkV5djVBSGx4NkpxRWF5cEJZR2N4aUotd3MyTFowMHBWTGdSclpJYQ?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-02",
+   "title": "Projetos de valorização cultural recebem aporte para serem executados em Caldas",
+   "source": "Prefeitura Municipal de Caldas",
+   "url": "https://caldas.mg.gov.br/projetos-de-valorizacao-cultural-ganham-verbas-para-serem-executados-em-caldas/",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-04",
+   "title": "Unidade da INB em Caldas (MG) recebe Ibama e ANSN em nova vistoria",
+   "source": "INB",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNazd6UDZ1Q3gtTjIzOUo5T2xiWUNYZVltVzczV3ZGX0hFX2pGd3loRzdVWG5CSkZqTEZaOC03c2RPTEwyMVNUVUxGdkJSWVJkdE5MOS10QVFWZF9wbkpWaWNCblBuZGNfOFltTUNnMDUwc2RTeWNhbk9udkhDa2dfdVE0a0Nsc3RCM2RIM2hRS2tGZHFmdjJiSlFZdmtqRi1TSWdtOGlmT3VKWjl5STVsbTV1ZkdwZTlZV1dfajYyaw?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-06",
+   "title": "Diretor da ANSN realiza visita técnica à Unidade em Descomissionamento de Caldas",
+   "source": "GOV.BR",
+   "url": "https://www.gov.br/ansn/pt-br/assuntos/noticias/2026/diretor-da-ansn-realiza-visita-tecnica-a-unidade-em-descomissionamento-de-caldas",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-10",
+   "title": "Órgãos federais fazem inspeção das atividades de descomissionamento da INB em Caldas",
+   "source": "Portal da Cidade - Andradas / MG",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOb0ZYaDVNX1FfSEFWM1FLMXhGSFRlWEI0dHJzUTg2N3JWRkVXMlZ3UG1fNWZZMkF0Xy1ZNzlwdW5OcDh6R2VRbFl5MExEWDhjanMxZmdyaUVuME9pUGJwRXo2RkV3OUZMc2draU80TmcwU3ltcDlHZmQ5NnNaY2JKUGp0YzdfcDN5ZlZDQllKaHJ3QTRidVBvWEVCLTJSSXdtdE9IWlo1aHBDV29vNG84SUFFYUV2ekNuZV9DS2FyYzl4UVdnLXFxXzc4Um5HN2M2UWIzVkE2OEk?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-14",
+   "title": "INB retira mais de 5 mil m³ de sedimentos da Barragem D4, em Caldas (MG)",
+   "source": "INB",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMkZRbXZmZ2dYR2FySXJiRGR6UU04Y0lPNUk5MENzOG9oSDR0RmFsQkdYZ2xPZENIUnA1aC1vYk1iTmVZaEstUnBNR3NKVVg5RzdWWmdnekR3Vk5WUE5DOEw1bmRvc2ljdGVjWktfRERSSnIwdUFxVXVMMjl1RlNPdndHd0ZycXBUY2drdVBDWmN3VUdKdWl0U1kyNTZtMWVsdk0xU0d3SS1TTjd2cEZoc0k3RG53bkV2TWRPc09tUk9GVWVP?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-18",
+   "title": "Meteoric obtém liminar para retomar análise de licença ambiental de projeto de terras raras em Minas",
+   "source": "Diário do Comércio",
+   "url": "https://diariodocomercio.com.br/legislacao/tjmg-libera-licenca-projeto-terras-raras-mg/",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-18",
+   "title": "Previsão do tempo hoje para Caldas (MG): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOSHN2ZFp2SjN4WEpoZGVCMmEtVERUUHd0RW4xTkNiQ3BOUzl5b25fR1R0Q1BIMkwtMDF6MXREeHZQVFNpMVVVUlV2VkhaRTRjaFZmXzE5VE5ZM01kNmZfUjFqYmptbU1rYnpuSmhHOFVDUGxpbXEycV81WUs0TnNlQVhTNnVaSy1jWTM0a0t4cE5TZ3ZvS0F2eFY1Z21tOC1mZlZ5WlZkR3k3TEM5SllyUEVjOVZyUnY2ME5RYWpQcXBVWXgxeHJYRnBiaVFCX3dZaHlqa1E2V3h1Sk1rYjktckZpQTQ3WVZMNXFRREhvSlBsR2NqXzlyeEJLX25aYnd3R2FTS2xrS0JhU2hTT1d3dHUweGVSbGJKQ05IZ2FfZjNPVjc5V2kxTlJEU1BkSEk5clVvNdIBwwJBVV95cUxOZjVMUEI3Q1FTWVBzU2c0V2JqTmlnbUFfa2c2NTd0dEI2RlJnLURCTWhELUhoMDFzMzV2bmVjTjhJSjNtd0h2NUxkTWZUbEQwRkZaYjRxdGZuc0g4MEg3dzJTRy05LXh0VGxtcjVVUnZaZTBId282aE9TTjk1TE5ncmc4RFJHVWJON3J1Z25tb2R2dEVjOEo4d2NKQV80VEc1MlU0R2RzMUphc2l5TjJPZmRKNEJpZlFUUGxxRU5YeHVVVjlXVUtjSk5VZUZZR1U0NjhsLWJxejU1dVFUck9zUVhzTHNBaGNfQ3BjLVhUalVXUHV1SXdHT2RGVTBMVmd3NEktaFJwell4WWtEai1aaXJMSS0tQVhPVU9zakdSbXVrUndvTEQzZGJsVkZ5WHFjOFdjQ0hobGtvTTRGM2hXaWc4cw?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
+   "title": "Previsão do tempo hoje para Caldas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxNcWptUFBpNW92Qzl1TV9FeUpaZ3k1cTdnT3E0UHJwdTRwNUpVdEppTjFXS3lRemhYanlNZU1lSDZLX0NfaTVLZ0tPUlJSY3pDREFzSTNKM25RYW91bFduTTAyZGtrMnhaV3o2WjdtdHVtOEMxQzhIWWZVenNJajE3TVRXSlNESVV5NGZ2ZWV5ZnlmWGNIZEdKMUo1d0haWlpxQkxzNTdJc3lsdExpMHdlU244NVpuUk0yUFluTFRuamxyZ2Q3Uldmcks0ZFpzZUhYaXVDbURSVmVLczdraFdHblBBNDNweWd4ZmxOZjR1WnljUkdUQUdSS2h2MDloc1NmZzlIQjZKTXF3UmgtTGlnYzROUndHUlpqa2F1Ql930gGsAkFVX3lxTE5uV2QwaGRTbGZLdEEweTFZUDFVcHpHeWpoaWVuU2FkMXg3Szc3U3NVNFR4LVA2NzFzbkNqX0gwNXZfZEFORU83a0U0eDVnSVZBTFBBX29selVzc3A3eF8xYzY1LWp2YWgxWVFnalJUVkR2OFYtNDNxU2dSZU1HeThMYlZ4aVE4UFpOMS01dHRvME9sTVN0X0NMYzNPcWY0a0JLUWVYc21tV19mcmlFRldSSERmQmNMQVo3eU1QU3pIMThqMTVCYkdDdzFBVHFrZk1KQXk1VW84RTVhOHlfRmhGenlNbGpJb1JTamdWSXkxbE9sdjlqNVg4Wl9yQkhlQWdWZURGV2RUa2dQSVp4aGxERWEwSjZKSDNIakFfY2JhdGUzMlBkWXpUUl9faw?oc=5",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-03-18",
+   "title": "Vereadores de Caldas participam de encontro com o governador Romeu Zema",
+   "source": "Câmara Municipal de Caldas",
+   "url": "https://camaracaldas.mg.gov.br/?pag=T1RVPU9EZz1PV0k9T1RrPU9UUT1OMlE9T0dNPU9XST1PR1U9T0dNPU9HWT1PV009T1dZPQ&id=199",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-03-13",
+   "title": "Câmara Municipal recebe formatura do curso Saúde com a Gente.",
+   "source": "Câmara Municipal de Caldas",
+   "url": "https://camaracaldas.mg.gov.br/?pag=T1RVPU9EZz1PV0k9T1RrPU9UUT1OMlE9T0dNPU9XST1PR1U9T0dNPU9HWT1PV009T1dZPQ&id=213",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-01-31",
+   "title": "Concurso da Viticultura de Caldas reforça articulação institucional e...",
+   "source": "Câmara Municipal de Caldas",
+   "url": "https://camaracaldas.mg.gov.br/?pag=T1RVPU9EZz1PV0k9T1RrPU9UUT1OMlE9T0dNPU9XST1PR1U9T0dNPU9HWT1PV009T1dZPQ&id=212",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2025-12-22",
+   "title": "Formatura da Escola Estadual Vicente Landi Júnior na Câmara Municipal",
+   "source": "Câmara Municipal de Caldas",
+   "url": "https://camaracaldas.mg.gov.br/?pag=T1RVPU9EZz1PV0k9T1RrPU9UUT1OMlE9T0dNPU9XST1PR1U9T0dNPU9HWT1PV009T1dZPQ&id=210",
+   "license": ""
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Barracão da Tomiko - artes e criatividade",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/1730197/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Casa da Cultura Caldas",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/251356/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Juliana De Almeida",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/287789/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Rafael Melo Ferreira",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/274016/",
+   "license": "ODbL"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Imprensa (Google News, Bing News, feeds oficiais)",
+   "collected": "2026-12-31",
+   "license": "títulos e links"
+  },
+  {
+   "name": "Câmara Municipal de Caldas",
+   "collected": "2026-12-31",
+   "license": "list",
+   "url": "https://camaracaldas.mg.gov.br/"
+  },
+  {
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
+   "collected": "2026-12-31",
+   "license": "ODbL"
+  },
+  {
+   "name": "iNaturalist",
+   "collected": "2026-12-31",
+   "license": "CC0/CC BY-NC por observador",
+   "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research"
+  },
+  {
+   "name": "Wikipédia",
+   "collected": "2026-12-31",
+   "license": "CC BY-SA 4.0",
+   "url": "https://pt.wikipedia.org/wiki/Caldas"
+  },
+  {
+   "name": "IBGE · MUNIC",
+   "collected": "2026-12-31",
+   "license": "pesquisa pública"
+  },
+  {
+   "name": "PNAB / SNIC",
+   "collected": "2026-12-05",
+   "license": "links oficiais e de imprensa"
+  }
+ ]
+}
