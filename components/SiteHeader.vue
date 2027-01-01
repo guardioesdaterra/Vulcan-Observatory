@@ -275,6 +275,10 @@ html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
 .vh-more { display:inline-flex; align-items:center; min-height:36px; padding:0 .9rem; border-radius:99px; border:1px solid color-mix(in srgb, currentColor 35%, transparent); font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; transition:background .25s, color .25s, border-color .25s }
 .vh-cta { display:inline-flex; align-items:center; gap:.45rem; min-height:36px; max-width:240px; padding:0 1rem; border-radius:99px; background:var(--acc); border:1px solid var(--acc); color:#fff; font:600 13px/1 var(--mono, monospace); white-space:nowrap; text-decoration:none }
 .vh-cta:hover { filter:brightness(1.1) }
+/* Botão de entrada do header: a pílula tinha 36 px de altura, abaixo dos 44 px recomendados
+   para toque no celular. A altura do header (58 px) não muda e nada encosta no logo nem no
+   tema; o mesmo valor já era usado abaixo de 355 px de largura. */
+html:root .app header.vh .vh-cta { min-height:44px }
 .vh-cta-ic { flex:none }
 .vh-cta-t { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .vh-more:hover { background:var(--acc); border-color:var(--acc); color:#fff }
