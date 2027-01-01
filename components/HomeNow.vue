@@ -289,7 +289,7 @@ const reels = computed(() => props.posts
 .hn-q::placeholder{color:rgba(255,255,255,.36);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .hn-q:focus-visible{outline:none}
 .hn-find:focus-within{border-color:var(--acc)}
-.hn-sgo{min-height:36px;padding:0 1rem;border:0;border-radius:9px;background:var(--acc);color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.hn-sgo{min-height:36px;padding:0 1rem;border:0;border-radius:9px;background:var(--acc);color:#1a0a04;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
 .hn-sgo:hover{background:#ff6a3d}
 .hn-hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .hn-empty{grid-column:1/-1;margin:.2rem 0;font-size:.7rem;color:var(--mut)}
@@ -313,7 +313,7 @@ const reels = computed(() => props.posts
 .hn-txt{margin:.1rem 0 0;color:rgba(255,255,255,.66);font-size:.86rem;line-height:1.5}
 .hn-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:.35rem 0 .1rem}
 .hn-btns :deep(.btn),.hn-btns .hn-go-solid,.hn-btns :deep(.cb-l){border-radius:9px}
-.hn-go-solid{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 1.05rem;border:1px solid var(--acc);border-radius:9px;background:var(--acc);color:#fff;font-size:.84rem;font-weight:600;text-decoration:none}
+.hn-go-solid{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 1.05rem;border:1px solid var(--acc);border-radius:9px;background:var(--acc);color:#1a0a04;font-size:.84rem;font-weight:600;text-decoration:none}
 .hn-go-solid:hover{background:#ff6a3d;border-color:#ff6a3d;color:#fff}
 .hn-btns :deep(.cb-l){min-height:40px;padding:0 1rem;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font-size:.84rem;text-transform:none;letter-spacing:0;border-radius:9px}
 .hn-btns :deep(.cb-l:hover){border-color:var(--acc);color:var(--acc)}
