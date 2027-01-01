@@ -61,7 +61,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
   color: inherit;
   background: none;
   border: 0;
-  padding: 0;
   cursor: help;
   text-decoration: underline dotted rgba(255, 75, 31, 0.7);
   text-underline-offset: 3px;
