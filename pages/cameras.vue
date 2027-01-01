@@ -317,7 +317,10 @@ main { position: relative; z-index: 1; color: var(--ink) }
 .cam-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 60rem; margin-top: 1rem; flex-wrap: wrap }
 .cam-src { color: #ffd9a8; text-decoration: underline; text-underline-offset: .2em }
 .cams-tip { color: var(--mut); text-align: center; margin: 0 0 clamp(3rem, 7vw, 5rem); text-transform: none; letter-spacing: .04em }
-.cams-tip-link { color: var(--acc-t); text-decoration: underline; text-underline-offset: .2em }
+/* Link de 40 px de altura ficava 4 px abaixo do padrão de 44 px do site. Padding com margem
+   negativa dá os 44 px de alvo sem mudar a linha em que o link está (display:inline-flex
+   empurrava o bloco inteiro em 24 px). */
+.cams-tip-link { padding: 12px 0; margin: -12px 0; color: var(--acc-t); text-decoration: underline; text-underline-offset: .2em }
 @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
 @media (max-width: 720px) {
   .cam-row { grid-template-columns: 1fr auto; }
