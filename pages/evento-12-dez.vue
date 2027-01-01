@@ -106,6 +106,9 @@ const countdown = computed(() => {
 </script>
 
 <style scoped>
+/* A decoração de cachoeira do canto é absoluta e passa da borda de propósito; sem isto a
+   página inteira ficava com 407 px de largura num aparelho de 390 e o texto era reduzido. */
+main.ev { overflow-x: clip }
 main.ev .ev-note { max-width:70ch; margin:.4rem 0 1rem; padding:.6rem .9rem; border:2px solid var(--acc); border-radius:14px }
 main.ev .ev-s { padding-top:clamp(2.5rem,6vw,5rem); scroll-margin-top:120px }
 main.ev .ev-n { display:flex; align-items:center; gap:.8rem } main.ev .ev-n b { color:var(--acc-t) } main.ev .ev-n i { flex:0 0 3rem; border-top:1px solid var(--ink) }
