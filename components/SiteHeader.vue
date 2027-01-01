@@ -275,9 +275,10 @@ html.light .vh.hero:not(.ls-glass) .vh-more { border-color:rgba(13,13,13,.28) }
 .vh-more { display:inline-flex; align-items:center; min-height:36px; padding:0 .9rem; border-radius:99px; border:1px solid color-mix(in srgb, currentColor 35%, transparent); font:500 13px/1 var(--sans); letter-spacing:.09em; text-transform:uppercase; transition:background .25s, color .25s, border-color .25s }
 .vh-cta { display:inline-flex; align-items:center; gap:.45rem; min-height:36px; max-width:240px; padding:0 1rem; border-radius:99px; background:var(--acc); border:1px solid var(--acc); color:#fff; font:600 13px/1 var(--mono, monospace); white-space:nowrap; text-decoration:none }
 .vh-cta:hover { filter:brightness(1.1) }
-/* No tema claro o botão de entrada ficava branco sobre laranja (3,12:1). Texto escuro, como o
-   tema escuro já faz, mantém o laranja exato e passa de 4,5:1. */
-html.light .app header.vh .vh-cta { color:#1a0a04 }
+/* No tema claro o botão de entrada ficava branco sobre laranja (3,12:1). A tinta escura é
+   aplicada em --tool-action-ink, no bloco do header claro mais abaixo: uma regra solta
+   `html.light .app header.vh .vh-cta` perdia na cascata para
+   `html:root .app header.vh.vh-shared :is(.vh-cta,.vh-lang button.on)`. */
 /* Botão de entrada do header: a pílula tinha 36 px de altura, abaixo dos 44 px recomendados
    para toque no celular. A altura do header (58 px) não muda e nada encosta no logo nem no
    tema; o mesmo valor já era usado abaixo de 355 px de largura. */
@@ -463,7 +464,8 @@ html.light:root .app header.vh.vh-shared {
   --acc-t:#b33000;
   --tool-focus:#b33000;
   --tool-action:#ff5a1f;
-  --tool-action-ink:#fff;
+  /* tinta escura sobre o laranja: 6,18:1 (era branco, 3,12:1) */
+  --tool-action-ink:#1a0a04;
 }
 html.light:root .app header.vh.vh-shared .vh-nav a[aria-current=page] { color:#b33000 !important; background:rgba(179,48,0,.12) !important }
 html.light:root .app header.vh.vh-shared .vh-lang { background:transparent !important; color:#0d0d0d !important }

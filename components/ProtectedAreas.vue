@@ -51,6 +51,9 @@ const ha = (n: number) => n.toLocaleString(en.value ? 'en-GB' : 'pt-BR') + ' ha'
 .pa-bar { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:1.2rem 0 }
 .pa-chip { min-height:44px; padding:0 1rem; border:1px solid var(--hair); border-radius:99px; background:transparent; color:var(--ink); font-size:.75rem; cursor:pointer }
 .pa-chip b { margin-left:.4rem; font-weight:600 } .pa-chip.on { border-color:var(--acc); background:var(--hair) }
+/* No tema claro o chip selecionado ficava com a tinta escura sobre --hair #83756b (4,15:1).
+   Sólido um tom mais escuro com texto branco mantém o chip cheio e sobe para 6,04:1. */
+html:not(.dark) .pa-chip.on { background:#6e6056; color:#fff }
 .pa-sel { display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; margin-left:auto } .pa-sel select { min-height:44px; background:var(--bg); color:var(--ink); border:1px solid var(--hair); border-radius:8px; padding:0 .6rem; font:inherit; max-width:60vw }
 .pa-list { list-style:none; margin:1rem 0; padding:0; display:grid; gap:0 }
 .pa-list li { padding:1.2rem 0; border-top:1px solid var(--hair); display:grid; gap:.45rem; max-width:80ch } .pa-list li p { margin:0 } .pa-list h3 { font-size:clamp(1.3rem,2.6vw,1.9rem); font-weight:400; margin:0; line-height:1.15 }
