@@ -165,7 +165,7 @@ onMounted(() => {
 .onb-chip:focus-visible, .onb-b:focus-visible, .onb-prefs summary:focus-visible, .onb-x:focus-visible { outline:3px solid var(--acc,#ff4b1f); outline-offset:2px }
 .onb > * { flex:none; position:relative; z-index:1 }
 .onb-nav { display:flex; align-items:center; gap:.6rem; position:sticky; bottom:-1px; z-index:2; margin-top:.4rem; padding:.7rem 0 .2rem; background:linear-gradient(180deg, rgba(11,9,9,0), rgba(11,9,9,.98) 45%); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px) } .onb-sp { flex:1 }
-.onb-b { all:unset; box-sizing:border-box; cursor:pointer; min-height:48px; display:inline-flex; align-items:center; padding:0 1.5rem; background:var(--acc,#ff4b1f); color:#fff; font:700 .85rem/1 var(--sans); letter-spacing:.1em; text-transform:uppercase }
+.onb-b { all:unset; box-sizing:border-box; cursor:pointer; min-height:48px; display:inline-flex; align-items:center; padding:0 1.5rem; background:var(--acc,#ff4b1f); color:#1a0a04; font:700 .85rem/1 var(--sans); letter-spacing:.1em; text-transform:uppercase }
 .onb-b.ghost { background:none; color:inherit; border:1px solid rgba(255,255,255,.35); border-radius:99px } .onb-b { border-radius:99px } .onb-b[disabled] { opacity:.45; cursor:not-allowed }
 @media (max-width:640px) { .onb-s { min-height:0 } }
 @media (prefers-reduced-motion:reduce) { .onb-bar b { transition:none } }
