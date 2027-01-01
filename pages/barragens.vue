@@ -390,7 +390,7 @@ const SOURCES = [
 .bg-moves li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; background: var(--acc); border-radius: 1px }
 .bg-moves li b { color: var(--ink); font-weight: 500 }
 .bg-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 1.4rem 0 1rem }
-.bg-chip { font: 500 0.8125rem/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 15px; border: 1px solid var(--hair); border-radius: 99px; background: none; color: var(--ink); cursor: pointer }
+.bg-chip { display: inline-flex; align-items: center; min-height: 44px; font: 500 0.8125rem/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 15px; border: 1px solid var(--hair); border-radius: 99px; background: none; color: var(--ink); cursor: pointer }
 .bg-chip:hover { border-color: var(--ink) }
 .bg-chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink) }
 .bg-filters input { background: none; border: 0; border-bottom: 1px solid var(--hair); color: var(--ink); padding: 8px 0; font: 400 0.9375rem var(--sans); min-width: 16rem; outline: 0 }
