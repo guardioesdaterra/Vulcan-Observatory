@@ -8,16 +8,16 @@
  "start": "2026-12-21",
  "end": "2026-12-27",
  "complete": true,
- "generated_at": "2026-12-27T17:28:32.305Z",
- "data_as_of": "2026-12-27",
+ "generated_at": "2027-01-01T14:53:21.881Z",
+ "data_as_of": "2026-12-31",
  "featured": null,
  "items": [
   {
    "section": "noticias",
-   "date": "2026-12-22",
+   "date": "2026-12-23",
    "title": "Previsão do tempo hoje para Caldas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
    "source": "G1",
-   "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPb01fejVlbmRpM1BIY3VHNl9JTm5yVWlVQ25SOFVSZDlZUzN6RXdSMVhFMFUzUDVnQ0ExWmtvQ2E0V2Vyd2NRcnk2SjktYmNCUG5GS3o5bHJRX2NGWDNIRlZ0dmNsT3dfNW53SzBQWm5wOVdjdDlYZWxEcF9CaG1oRW5ES0VZOFp1b002RGZ6ZkJQUGJUVF9ESkRFNm5CS0ZrekZHRlkxeFVaQXdOOUgyN2szT1hKMjZXUC1BbEUxMWl3MXVOX1ptMzZ5elcwVUR4TVFKVGJZakF3clE3dnA4bVd4YmhHa053T01oSFN0eWdXV3BLTmJZUnhMYkxMUzhXbWVuRDBtSXIyWnFXQVJnZzBxVkTSAaMCQVVfeXFMUE13bzA5ajFRdkVZb2Q2NWNpSVdfellIUjJoR2hnNWI4SkxwMmZDc0ZBZndkdWpFN0oxOGFZX3hiSUZYMVVqSjFpcHBpMFlObWtyMzdfRnNKakhLNzktNmVUS1psMVhaODhhZkNQRW5PY1VfUFBUNVFGSE1yalVTcjVLY05SZk1QVm5sZ3BYOHQ3QU9mVWpNaW94b2FtWWlkWHZEVnNIWC1UQTh0Ukhsa2NxYThhSnQxQjRCYWpjX0ZnN3dkZXV1eHV3alU0X0VxamZMRmtxR1dLbk84UmJqV3dfU0FORnU5ME5KTE5od1hpTS1oT25yckRUci1sbnpSS0JSdDNBZ3hjSEVLMUdvZGZWd2RTeVRvRUd5MUNUcW5uOE93?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxNcWptUFBpNW92Qzl1TV9FeUpaZ3k1cTdnT3E0UHJwdTRwNUpVdEppTjFXS3lRemhYanlNZU1lSDZLX0NfaTVLZ0tPUlJSY3pDREFzSTNKM25RYW91bFduTTAyZGtrMnhaV3o2WjdtdHVtOEMxQzhIWWZVenNJajE3TVRXSlNESVV5NGZ2ZWV5ZnlmWGNIZEdKMUo1d0haWlpxQkxzNTdJc3lsdExpMHdlU244NVpuUk0yUFluTFRuamxyZ2Q3Uldmcks0ZFpzZUhYaXVDbURSVmVLczdraFdHblBBNDNweWd4ZmxOZjR1WnljUkdUQUdSS2h2MDloc1NmZzlIQjZKTXF3UmgtTGlnYzROUndHUlpqa2F1Ql930gGsAkFVX3lxTE5uV2QwaGRTbGZLdEEweTFZUDFVcHpHeWpoaWVuU2FkMXg3Szc3U3NVNFR4LVA2NzFzbkNqX0gwNXZfZEFORU83a0U0eDVnSVZBTFBBX29selVzc3A3eF8xYzY1LWp2YWgxWVFnalJUVkR2OFYtNDNxU2dSZU1HeThMYlZ4aVE4UFpOMS01dHRvME9sTVN0X0NMYzNPcWY0a0JLUWVYc21tV19mcmlFRldSSERmQmNMQVo3eU1QU3pIMThqMTVCYkdDdzFBVHFrZk1KQXk1VW84RTVhOHlfRmhGenlNbGpJb1JTamdWSXkxbE9sdjlqNVg4Wl9yQkhlQWdWZURGV2RUa2dQSVp4aGxERWEwSjZKSDNIakFfY2JhdGUzMlBkWXpUUl9faw?oc=5",
    "license": ""
   },
   {
@@ -88,35 +88,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-27",
+   "collected": "2026-12-31",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de Caldas",
-   "collected": "2026-12-27",
+   "collected": "2026-12-31",
    "license": "list",
    "url": "https://camaracaldas.mg.gov.br/"
   },
   {
    "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
-   "collected": "2026-12-27",
+   "collected": "2026-12-31",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-27",
+   "collected": "2026-12-31",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-27",
+   "collected": "2026-12-31",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/Caldas"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-27",
+   "collected": "2026-12-31",
    "license": "pesquisa pública"
   },
   {
