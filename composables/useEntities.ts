@@ -16,7 +16,10 @@ export const CITIES = ['Caldas', 'Poços de Caldas', 'Águas da Prata', 'Andrada
 export async function useEntities() {
   const base = useRuntimeConfig().app.baseURL
   const { places, loaded } = usePlaces()
-  const { data } = await useFetch<{ generated_at: string; entities: Entity[] }>(`${base}data/entities.json`, { server: false, deep: false, default: () => ({ generated_at: '', entities: [] }) })
+  // Chave fixa: a lista é chamada de mais de um lugar (a home e /explorar) e, sem chave, cada
+  // chamada fazia a sua própria busca do arquivo de 305 KB. Com a mesma chave a segunda chamada
+  // reaproveita o resultado da primeira.
+  const { data } = await useFetch<{ generated_at: string; entities: Entity[] }>(`${base}data/entities.json`, { key: 'entities-json', server: false, deep: false, default: () => ({ generated_at: '', entities: [] }) })
   const collator = new Intl.Collator('pt-BR')
   const mapped = computed(() => {
     const KIND: Record<string, string> = { espaco_cultural: 'espaco_cultural', ponto_turistico: 'ponto_turistico', nascente: 'nascente' }
