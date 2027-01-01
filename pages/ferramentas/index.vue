@@ -2,31 +2,58 @@
   <main class="ft">
     <header class="ft-hero">
       <img class="ft-hero-mark" src="/marcas/titulos/hub-ferramentas.svg" :alt="L('Ferramentas', 'Tools')" width="218" height="48" />
-      <p class="ft-lede">{{ L('Conversor, editor, áudio, docs, quadro e pintura. Tudo no navegador, sem instalar.', 'Converter, editor, audio, docs, whiteboard and paint. All in the browser, nothing to install.') }}</p>
+      <p class="ft-lede">{{ L('Editor, conversor, docs, PDF e mais. Tudo no navegador, sem instalar e sem conta.', 'Editor, converter, docs, PDF and more. All in the browser, nothing to install, no account.') }}</p>
     </header>
-
 
     <section class="ft-here" aria-labelledby="ft-here-t">
       <h2 id="ft-here-t" class="chap"><b>01</b> <i /> {{ L('Roda aqui', 'Runs here') }}</h2>
-      <div class="ft-filtros" role="group" :aria-label="L('Filtrar por tipo', 'Filter by type')">
-        <button v-for="c in HUB_CATS" :key="c.id" type="button" class="chip" :class="{ on: hubCat === c.id }" :aria-pressed="hubCat === c.id" @click="hubCat = c.id">{{ L(c.pt, c.en) }}<i>{{ c.id === 'tudo' ? HUB.length : HUB.filter((t) => t.cat === c.id).length }}</i></button>
-      </div>
-      <div class="ft-grid ft-grid-here">
-        <NuxtLink v-for="t in hubLista" :id="'t-' + t.slug" :key="t.slug" :to="t.to" class="ft-tool" :style="{ '--tc': 'var(--tool-' + t.slug + ', var(--acc))' }">
-          <div class="ft-tool-top">
-            <img class="ft-tool-mark" :src="'/marcas/marcas/' + t.slug + '.svg'" alt="" aria-hidden="true" loading="lazy" />
-            <span class="ft-tool-cat">{{ L(t.catPt, t.catEn) }}</span>
+
+      <div class="ft-big-grid">
+        <article v-for="g in GRANDES" :key="g.slug" class="ft-big" :style="{ '--tc': 'var(--tool-' + g.slug + ', var(--acc))' }">
+          <div class="ft-big-top">
+            <img class="ft-tool-mark" :src="'/marcas/marcas/' + g.slug + '.svg'" alt="" aria-hidden="true" loading="lazy" />
+            <span class="ft-tool-cat">{{ L(g.catPt, g.catEn) }}</span>
           </div>
-          <img class="ft-tool-name" :src="'/marcas/nomes/' + t.slug + '.svg'" :alt="t.nome" loading="lazy" />
-          <p class="ft-tool-d">{{ L(t.pt, t.en) }}</p>
-        </NuxtLink>
+          <img class="ft-tool-name" :src="'/marcas/nomes/' + g.slug + '.svg'" :alt="g.nome" loading="lazy" />
+          <p class="ft-big-d">{{ L(g.pt, g.en) }}</p>
+          <ul class="ft-big-links">
+            <li v-for="(a, i) in g.acesso" :key="a.to">
+              <NuxtLink :to="a.to" class="ft-big-link" :class="{ principal: i === 0 }">
+                {{ L(a.pt, a.en) }} <span aria-hidden="true">→</span>
+              </NuxtLink>
+            </li>
+          </ul>
+        </article>
       </div>
+
+      <h3 class="ft-sub">{{ L('Outras ferramentas', 'Other tools') }}</h3>
+      <div class="ft-filtros" role="group" :aria-label="L('Filtrar por tipo', 'Filter by type')">
+        <button v-for="c in HUB_CATS" :key="c.id" type="button" class="chip" :class="{ on: hubCat === c.id }" :aria-pressed="hubCat === c.id" @click="hubCat = c.id">{{ L(c.pt, c.en) }}<i>{{ c.id === 'tudo' ? OUTRAS.length : OUTRAS.filter((t) => t.cat === c.id).length }}</i></button>
+      </div>
+      <ul class="ft-strip">
+        <li v-for="t in outrasLista" :id="'t-' + t.slug" :key="t.slug">
+          <NuxtLink :to="t.to" class="ft-strip-item" :style="{ '--tc': 'var(--tool-' + t.slug + ', var(--acc))' }">
+            <img class="ft-strip-mark" :src="'/marcas/marcas/' + t.slug + '.svg'" alt="" aria-hidden="true" loading="lazy" />
+            <span class="ft-strip-id">
+              <strong>{{ t.nome }}</strong>
+              <span>{{ L(t.pt, t.en) }}</span>
+            </span>
+            <span class="ft-strip-go" aria-hidden="true">→</span>
+          </NuxtLink>
+        </li>
+      </ul>
+      <p v-if="!outrasLista.length" class="ft-none">{{ L('Nenhuma ferramenta com esse filtro.', 'No tools with this filter.') }}</p>
     </section>
 
     <div class="divider-pixel" aria-hidden="true" />
 
-    <section aria-labelledby="ft-all-t">
-      <h2 id="ft-all-t" class="chap"><b>02</b> <i /> {{ L('O acervo inteiro', 'The whole stack') }}</h2>
+    <details class="ft-acervo" :open="acervoAberto" @toggle="onAcervoToggle">
+      <summary class="ft-acervo-sum">
+        <span class="chap"><b>02</b> <i /> {{ L('De onde vem cada ferramenta', 'Where each tool comes from') }}</span>
+        <span class="mono ft-acervo-count">{{ FERRAMENTAS.length }}</span>
+      </summary>
+      <p class="ft-acervo-lede">{{ L('Licença, código e projeto original de cada peça que roda aqui ou que serve de base.', 'Licence, code and original project for each piece that runs here or that we build on.') }}</p>
+
       <div class="filters">
         <label class="ft-search">
           <span class="sr">{{ L('Buscar ferramenta', 'Find a tool') }}</span>
@@ -56,15 +83,12 @@
         </article>
       </div>
       <p v-if="!lista.length" class="ft-none">{{ L('Nenhuma ferramenta com esse filtro.', 'No tools with this filter.') }}</p>
-    </section>
+    </details>
 
     <p class="ft-nota mono">{{ L('Cada ferramenta tem sua cor. O preto é o mesmo em tudo; o resto segue o tema.', 'Each tool has its colour. The black is the same everywhere; the rest follows the theme.') }}</p>
 
     <p class="ft-more">
       <NuxtLink to="/contribuir" class="btn">{{ L('Contribuir', 'Contribute') }}</NuxtLink>
-      <NuxtLink to="/ferramentas/editor/#pintura" class="btn line">{{ L('Vulcão Editor · imagem', 'Vulcão Editor · image') }}</NuxtLink>
-      <NuxtLink to="/ferramentas/editor/#audio" class="btn line">{{ L('Vulcão Áudio', 'Vulcão Audio') }}</NuxtLink>
-      <NuxtLink to="/ferramentas/editor/#video" class="btn line">{{ L('Vulcão Edits · vídeo e reels', 'Vulcão Edits · video and reels') }}</NuxtLink>
       <NuxtLink to="/ferramentas/legendas" class="btn line">{{ L('Vulcão Legendas · legendas de vídeo', 'Vulcão Legendas · video captions') }}</NuxtLink>
       <a href="https://github.com/VulcanObservatory" target="_blank" rel="noopener noreferrer" class="btn line">{{ L('Todos os repositórios', 'All repositories') }}</a>
     </p>
@@ -90,33 +114,79 @@ const lista = computed(() => {
 // Apps estáticos hospedados em public/ têm caminho terminando em barra e são abertos como página normal.
 const estatico = (p?: string) => !!p && p.endsWith('/')
 
-// Grade de marca: as nove ferramentas que rodam aqui, cada uma com a marca do kit.
-const HUB: { slug: string; nome: string; to: string; cat: string; pt: string; en: string }[] = [
-  // Uma entrada por destino real. O que virou aba do editor aponta para a aba,
-  // e a lista de forks (FERRAMENTAS, em content/ferramentas.ts) continua inteira abaixo.
-  { slug: 'editor', nome: 'Vulcão Editor', to: '/ferramentas/editor/#pintura', cat: 'imagem', pt: 'Editor de imagem: foto, camadas, filtros e PSD. Áudio e vídeo ficam nas abas ao lado.', en: 'Image editor: photo, layers, filters and PSD. Audio and video are in the tabs beside it.' },
-  { slug: 'audio', nome: 'Vulcão Áudio', to: '/ferramentas/editor/#audio', cat: 'audio', pt: 'Editor de áudio: corta, junta, aplica fade e normaliza', en: 'Audio editor: cut, join, fade and normalise' },
-  { slug: 'reels', nome: 'Vulcão Edits', to: '/ferramentas/editor/#video', cat: 'video', pt: 'Editor de vídeo: cortes, reels e legendas', en: 'Video editor: cuts, reels and captions' },
-  { slug: 'converter', nome: 'Conversor', to: '/ferramentas/converter/', cat: 'video', pt: 'Converte e corta vídeo e áudio no navegador', en: 'Converts and cuts video and audio in the browser' },
+// Os quatro programas grandes, cada um com os seus acessos. O resto vai na faixa compacta.
+type Acesso = { to: string; pt: string; en: string }
+const GRANDES: { slug: string; nome: string; catPt: string; catEn: string; pt: string; en: string; acesso: Acesso[] }[] = [
+  {
+    slug: 'editor',
+    nome: 'Vulcão Editor',
+    catPt: 'Imagem · Áudio · Vídeo',
+    catEn: 'Image · Audio · Video',
+    pt: 'Um editor só, três abas: imagem com camadas, filtros e PSD; áudio que corta, junta, aplica fade e normaliza; vídeo com cortes, reels e legendas.',
+    en: 'One editor, three tabs: image with layers, filters and PSD; audio that cuts, joins, fades and normalises; video with cuts, reels and captions.',
+    acesso: [
+      { to: '/ferramentas/editor/#pintura', pt: 'Abrir o editor', en: 'Open the editor' },
+      { to: '/ferramentas/editor/#audio', pt: 'Áudio', en: 'Audio' },
+      { to: '/ferramentas/editor/#video', pt: 'Vídeo e reels', en: 'Video and reels' },
+    ],
+  },
+  {
+    slug: 'converter',
+    nome: 'Conversor',
+    catPt: 'Vídeo e áudio',
+    catEn: 'Video and audio',
+    pt: 'Converte e corta vídeo e áudio direto no navegador, sem mandar arquivo para servidor nenhum.',
+    en: 'Converts and cuts video and audio right in the browser, without sending any file to a server.',
+    acesso: [{ to: '/ferramentas/converter/', pt: 'Abrir o conversor', en: 'Open the converter' }],
+  },
+  {
+    slug: 'docs',
+    nome: 'Vulcão Docs',
+    catPt: 'Textos · Planilhas · Slides',
+    catEn: 'Text · Sheets · Slides',
+    pt: 'Três modos do mesmo programa: livros em páginas e arquivos do Word, planilhas salvas no aparelho e slides com exportação para PowerPoint.',
+    en: 'Three modes of the same program: paged books and Word files, spreadsheets saved on the device, and slides with PowerPoint export.',
+    acesso: [
+      { to: '/ferramentas/docs/', pt: 'Abrir os textos', en: 'Open text' },
+      { to: '/ferramentas/planilhas/', pt: 'Planilhas', en: 'Sheets' },
+      { to: '/ferramentas/apresentacoes/', pt: 'Apresentações', en: 'Slides' },
+    ],
+  },
+  {
+    slug: 'pdf',
+    nome: 'PDF',
+    catPt: 'Ler · Juntar · Dividir',
+    catEn: 'Read · Merge · Split',
+    pt: 'Lê PDF sem sair do site e junta vários arquivos num só, ou tira páginas de um deles. O arquivo não sai do seu aparelho.',
+    en: 'Reads PDF without leaving the site and joins several files into one, or pulls pages out. The file never leaves your device.',
+    acesso: [
+      { to: '/ferramentas/pdf/', pt: 'Ler um PDF', en: 'Read a PDF' },
+      { to: '/ferramentas/pdf-juntar/', pt: 'Juntar e dividir', en: 'Merge and split' },
+    ],
+  },
+]
+
+// O que não é um dos quatro grandes aparece na faixa compacta.
+const OUTRAS = [
   { slug: 'legendas', nome: 'Vulcão Legendas', to: '/ferramentas/legendas/', cat: 'video', pt: 'Editor de legendas: tempos, atalhos, SRT/VTT e vídeo com a legenda queimada', en: 'Subtitle editor: timings, shortcuts, SRT/VTT and video with burned-in captions' },
   { slug: 'excalidraw', nome: 'Excalidraw', to: '/ferramentas/excalidraw/', cat: 'imagem', pt: 'Quadro branco livre, desenho à mão', en: 'Free whiteboard, freehand drawing' },
   { slug: 'pintura', nome: 'Pintura', to: '/ferramentas/pintura/', cat: 'imagem', pt: 'Pintura e foto: camadas, filtros, seleção e PSD', en: 'Painting and photo: layers, filters, selection and PSD' },
-  { slug: 'docs', nome: 'Docs', to: '/ferramentas/docs/', cat: 'docs', pt: 'Livros em páginas e arquivos do Word', en: 'Paged books and Word files' },
-  { slug: 'planilhas', nome: 'Planilhas', to: '/ferramentas/planilhas/', cat: 'docs', pt: 'Planilhas no navegador, salvas no aparelho', en: 'Spreadsheets in the browser, saved on the device' },
-  { slug: 'apresentacoes', nome: 'Apresentações', to: '/ferramentas/apresentacoes/', cat: 'docs', pt: 'Slides no navegador, com exportação para PowerPoint', en: 'Slides in the browser, with PowerPoint export' },
-  { slug: 'pdf', nome: 'Leitor PDF', to: '/ferramentas/pdf/', cat: 'docs', pt: 'Lê PDF sem sair do site', en: 'Reads PDF without leaving the site' },
-  { slug: 'juntar', nome: 'Juntar PDF', to: '/ferramentas/pdf-juntar/', cat: 'docs', pt: 'Une PDFs em um arquivo, ou tira páginas', en: 'Joins PDFs into one file, or pulls pages out' },
 ]
 const HUB_CATS = [
   { id: 'tudo', pt: 'Tudo', en: 'All' },
   { id: 'video', pt: 'Vídeo', en: 'Video' },
-  { id: 'audio', pt: 'Áudio', en: 'Audio' },
-  { id: 'docs', pt: 'Docs', en: 'Docs' },
   { id: 'imagem', pt: 'Imagem', en: 'Image' },
 ]
-const CAT_PT: Record<string, [string, string]> = { video: ['Vídeo', 'Video'], audio: ['Áudio', 'Audio'], docs: ['Docs', 'Docs'], imagem: ['Imagem', 'Image'] }
 const hubCat = ref('tudo')
-const hubLista = computed(() => (hubCat.value === 'tudo' ? HUB : HUB.filter((t) => t.cat === hubCat.value)).map((t) => ({ ...t, catPt: CAT_PT[t.cat]?.[0] ?? t.cat, catEn: CAT_PT[t.cat]?.[1] ?? t.cat })))
+const outrasLista = computed(() => (hubCat.value === 'tudo' ? OUTRAS : OUTRAS.filter((t) => t.cat === hubCat.value)))
+
+// O acervo começa fechado; a busca abre sozinha quando alguém procura alguma coisa.
+const acervoAberto = ref(false)
+function onAcervoToggle(event: Event) {
+  const el = event.target as HTMLDetailsElement
+  acervoAberto.value = el.open
+}
+watch(q, (termo) => { if (termo.trim()) acervoAberto.value = true })
 </script>
 
 <style scoped>
@@ -126,25 +196,47 @@ const hubLista = computed(() => (hubCat.value === 'tudo' ? HUB : HUB.filter((t) 
 .ft-hero-mark { display: block; width: min(100%, 520px); height: auto; image-rendering: pixelated }
 .ft-lede { max-width: 58ch; margin: 1.1rem 0 0; color: var(--mut); font-size: 1.0625rem }
 .ft-hero .divider-pixel { margin: 1.4rem 0 0 }
-.ft-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(1.2rem, 3vw, 2rem) }
-.ft-filtros .chip i { margin-left: 6px; opacity: .7 }
-.ft-tool { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px 16px; background: #1f1b19; border: 1px solid #3a3330; border-left: 3px solid var(--tc, var(--acc)); border-radius: 0; color: var(--ink); text-decoration: none; transition: border-color .2s, background .2s }
-.ft-tool-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px }
+
+/* quatro programas grandes */
+.ft-here { margin-top: clamp(2rem, 5vw, 3.4rem) }
+.ft-big-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px) }
+.ft-big { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 18px; background: #1f1b19; border: 1px solid #3a3330; border-left: 3px solid var(--tc, var(--acc)); color: var(--ink) }
+.ft-big-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px }
 .ft-tool-cat { font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--tc, var(--acc)) }
 .ft-tool-name { display: block; align-self: flex-start; height: clamp(26px, 6.2vw, 32px); width: auto; max-width: 100%; object-fit: contain; object-position: left center; image-rendering: pixelated }
-.ft-tool:hover, .ft-tool:focus-visible { border-color: color-mix(in srgb, var(--tc, var(--acc)) 55%, transparent); border-left-color: var(--tc, var(--acc)); transform: translateY(-2px) }
 .ft-tool-mark { display: block; align-self: flex-start; flex: none; height: clamp(30px, 7vw, 38px); width: auto; image-rendering: pixelated }
-.ft-tool-d { margin: 0; color: #a8a09a; font-size: .92rem; line-height: 1.4; flex: 1 }
-.ft-tool-go { font: 600 .74rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--tc, var(--acc)) }
-.ft :deep(.page-head) { padding-top: clamp(4.5rem, 9vw, 7rem) }
-.ft :deep(.page-head h1) { font-size: clamp(2.8rem, 8vw, 7rem); margin-bottom: .9rem }
-.ft :deep(.page-head .lede) { max-width: 58ch }
-.ft :deep(.page-head .divider-pixel) { margin-top: 1.2rem; margin-bottom: 1.2rem }
-.ft-intro { max-width: 62ch; font-size: 1.0625rem; color: var(--mut); margin: 0 0 clamp(2rem, 5vw, 3.5rem) }
+.ft-big-d { margin: 0; color: #a8a09a; font-size: .94rem; line-height: 1.45; flex: 1 }
+.ft-big-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 4px 0 0; padding: 0; list-style: none }
+.ft-big-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 600 .78rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--ink); border-bottom: 1px solid transparent }
+.ft-big-link:hover, .ft-big-link:focus-visible { border-bottom-color: currentColor }
+.ft-big-link.principal { padding: 0 18px; border: 1px solid var(--tc, var(--acc)); border-radius: 99px; color: var(--tc, var(--acc)) }
+.ft-big-link.principal:hover { background: color-mix(in srgb, var(--tc, var(--acc)) 16%, transparent) }
+
+/* faixa compacta */
+.ft-sub { margin: clamp(2rem, 4vw, 2.6rem) 0 .9rem; font: 600 .74rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--mut) }
+.ft-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1rem }
+.ft-filtros .chip i { margin-left: 6px; opacity: .7 }
+.ft-strip { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hair, #2a231c) }
+.ft-strip-item { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--hair, #2a231c); color: var(--ink); text-decoration: none }
+.ft-strip-item:hover, .ft-strip-item:focus-visible { background: color-mix(in srgb, var(--tc, var(--acc)) 9%, transparent) }
+.ft-strip-mark { width: auto; height: 26px; image-rendering: pixelated }
+.ft-strip-id { display: grid; gap: 3px; min-width: 0 }
+.ft-strip-id strong { font: 600 1rem/1.2 var(--sans) }
+.ft-strip-id span { font-size: .86rem; line-height: 1.35; color: #a8a09a }
+.ft-strip-go { color: var(--tc, var(--acc)); font-size: 1.1rem }
+
+/* acervo recolhido */
+.ft-acervo { margin-top: clamp(1.6rem, 3vw, 2.4rem); border-top: 1px solid var(--hair, #2a231c); border-bottom: 1px solid var(--hair, #2a231c) }
+.ft-acervo-sum { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(1rem, 2.4vw, 1.5rem) 4px; cursor: pointer; list-style: none }
+.ft-acervo-sum::-webkit-details-marker { display: none }
+.ft-acervo-sum .chap { margin: 0 }
+.ft-acervo-sum::after { content: "▾"; color: var(--acc-t); font-size: .9rem; transition: transform .2s }
+.ft-acervo[open] .ft-acervo-sum::after { transform: rotate(180deg) }
+.ft-acervo-count { color: var(--mut); font-size: .78rem }
+.ft-acervo-lede { max-width: 62ch; margin: .2rem 0 1.4rem; color: var(--mut); font-size: .92rem }
+
 .ft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(14px, 2vw, 24px) }
-.ft-grid-here { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)) }
 .ft-c { display: flex; flex-direction: column; gap: .55rem }
-.ft-c-here { border-color: var(--ink) }
 .ft-top { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem }
 .ft-name { margin: 0; font: 400 clamp(1.4rem, 2vw, 1.8rem)/1.05 var(--serif); letter-spacing: -.01em }
 .ft-d { margin: 0; font-size: .98rem; line-height: 1.45 }
@@ -160,8 +252,11 @@ const hubLista = computed(() => (hubCat.value === 'tudo' ? HUB : HUB.filter((t) 
 .ft-nota { margin: clamp(2rem,4vw,3rem) 0 1.2rem; color: var(--mut); font-size: .76rem; letter-spacing: .04em }
 .ft-more { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: clamp(2.5rem, 6vw, 4rem) }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+@media (max-width: 760px) {
+  .ft-big-grid { grid-template-columns: 1fr }
+}
 @media (max-width: 800px) {
-  .ft-grid, .ft-grid-here { grid-template-columns: 1fr }
+  .ft-grid { grid-template-columns: 1fr }
   .ft-search input { min-width: 100%; width: 100% }
 }
 </style>
