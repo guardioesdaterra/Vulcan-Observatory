@@ -55,7 +55,37 @@
 	<script src="bundle.js"></script>
 <link rel="icon" type="image/png" href="images/favicon.png" />
 	<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-	<style>.vo-launcher-mark{background:var(--vo-ember) url(images/favicon.svg?v=1) no-repeat center center!important;background-size:30px 30px!important}</style>
+	<style>.vo-launcher-mark{background:var(--vo-ember) url(images/favicon.svg?v=1) no-repeat center center!important;background-size:30px 30px!important}
+/* Painel de camadas e controles: o nome da camada selecionada e o balao do controle de
+   espessura ficavam em texto claro sobre o laranja (2,65:1 e 3,1:1). Tinta escura, que e o
+   que o resto do app e do site ja usam sobre o laranja. */
+html body .item.active .layer_name{color:#140a06!important;background:transparent!important}
+html body .elastic-slider__bubble{color:#140a06!important}
+/* Barra de opcoes da ferramenta no celular (a pilula acima da barra de baixo):
+   os controles do pincel - predefinicao, tamanho, fluxo, dureza, espacamento,
+   suavizacao, pressao - nao cabiam e ficavam cortados na borda da tela, sem
+   como alcancar. Agora a linha rola na horizontal e os rotulos ficam maiores
+   e mais claros. */
+html body.vo-phone .submenu{overflow:hidden!important}
+html body.vo-phone .submenu .attributes{
+	flex:1 1 auto!important;
+	min-width:0!important;
+	overflow-x:auto!important;
+	overflow-y:hidden!important;
+	-webkit-overflow-scrolling:touch;
+	overscroll-behavior-x:contain;
+	scrollbar-width:none;
+	padding-right:6px!important;
+}
+html body.vo-phone .submenu .attributes::-webkit-scrollbar{display:none;width:0;height:0}
+html body.vo-phone .submenu .attributes > *,
+html body.vo-phone .submenu .attributes .item{flex:0 0 auto!important}
+html body.vo-phone .attributes .item > label{
+	font-size:11px!important;
+	letter-spacing:.03em;
+	color:#c9c0b5!important;
+}
+</style>
 </head>
 <body>
 	<script>
