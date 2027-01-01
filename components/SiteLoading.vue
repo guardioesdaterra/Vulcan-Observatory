@@ -32,7 +32,10 @@ if (import.meta.client) {
     started = true
     try {
       await nextTick()
-      await bounded(bootMotionReady(), 1500)
+      // 1500 ms deixava a tela de carregamento presa nas páginas pesadas: medido no /explorar,
+      // o bootMotionReady estourava o teto e a splash só saía 1,2 s depois das fontes prontas.
+      // Nas páginas leves as animações ficam prontas em ~400 ms, então 500 ms não muda nada lá.
+      await bounded(bootMotionReady(), 500)
       // Let layout pick the first visible assets after hydration and the saved locale have applied.
       await bounded(new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))), 220)
       const images = [...document.querySelectorAll<HTMLImageElement>('.page-wrap img:not([loading="lazy"])')].filter(img => {
