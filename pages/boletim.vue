@@ -205,7 +205,13 @@ async function mergePdf() {
   } catch { mergeMsg.value = L('Não consegui montar o PDF agora.', 'Could not build the PDF right now.') } finally { merging.value = false }
 }
 const days = computed(() => (kind.value === 'weekly' ? 7 : 30))
-const cut = computed(() => { const d = new Date(); d.setDate(d.getDate() - days.value); return d.toISOString().slice(0, 10) })
+// O HTML desta página é gerado no build, e o período do texto ("desde dd/mm") era calculado com a
+// data do dia. No cliente a data já é outra, então o texto divergia do HTML e o Vue acusava
+// mismatch de hidratação. A data do build fica no payload e é usada até os dados ao vivo
+// carregarem; a partir daí vale a data de hoje.
+const cutOf = (offset: number) => { const d = new Date(); d.setDate(d.getDate() - offset); return d.toISOString().slice(0, 10) }
+const buildCut = useState('boletim-cut', () => cutOf(days.value))
+const cut = computed(() => (ready.value ? cutOf(days.value) : buildCut.value))
 const byDate = (a: It, b: It) => (a.date < b.date ? 1 : -1)
 const blocks = computed(() => cities.value.map((slug) => {
   const name = MUN_SLUGS.find((m) => m.slug === slug)?.name || slug
