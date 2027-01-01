@@ -408,6 +408,46 @@ useGsapScope(root, ({ gsap, SplitText, mm }) => {
 </script>
 
 <style scoped>
+
+/* P39 - custo de estilo/layout da home: as secoes fora da tela continuam sendo
+   recalculadas a cada mudanca de estilo. Com content-visibility:auto o navegador
+   pula estilo, layout e pintura do que nao esta visivel. O contain-intrinsic-size
+   de cada secao e a altura medida dela (390 e 1440), para a barra de rolagem e as
+   ancoras nao mudarem antes de a secao ser renderizada.
+   Medido em 390x844, CPU 4x, 1,6 Mbps: TBT 1164 -> 967 e 1167 -> 722; CLS 0 nos
+   dois casos; ancoras da home caem no mesmo ponto. */
+main.home > section.sec { content-visibility: auto }
+main.home > section#home-second, main.home > section.hn { contain-intrinsic-size: auto 2646px }
+main.home > section.ia-band { contain-intrinsic-size: auto 187px }
+main.home > .frail { contain-intrinsic-size: auto 97px }
+main.home > section#manifesto { contain-intrinsic-size: auto 1951px }
+main.home > section#caldera { contain-intrinsic-size: auto 2199px }
+main.home > section#camadas { contain-intrinsic-size: auto 3236px }
+main.home > section#terras-raras { contain-intrinsic-size: auto 5822px }
+main.home > section#barragem { contain-intrinsic-size: auto 11034px }
+main.home > section#cidades { contain-intrinsic-size: auto 1787px }
+main.home > section#mapa-vivo { contain-intrinsic-size: auto 1991px }
+main.home > section#biblioteca { contain-intrinsic-size: auto 1787px }
+main.home > section#diretorio { contain-intrinsic-size: auto 1787px }
+main.home > section#ciencia { contain-intrinsic-size: auto 1787px }
+main.home > section#historia { contain-intrinsic-size: auto 1787px }
+main.home > section#canais { contain-intrinsic-size: auto 1787px }
+@media (min-width: 768px) {
+  main.home > section#home-second, main.home > section.hn { contain-intrinsic-size: auto 1258px }
+  main.home > section.ia-band { contain-intrinsic-size: auto 259px }
+  main.home > .frail { contain-intrinsic-size: auto 58px }
+  main.home > section#manifesto { contain-intrinsic-size: auto 1967px }
+  main.home > section#camadas { contain-intrinsic-size: auto 1378px }
+  main.home > section#terras-raras { contain-intrinsic-size: auto 4234px }
+  main.home > section#barragem { contain-intrinsic-size: auto 8386px }
+  main.home > section#cidades { contain-intrinsic-size: auto 1859px }
+  main.home > section#mapa-vivo { contain-intrinsic-size: auto 1368px }
+  main.home > section#biblioteca { contain-intrinsic-size: auto 1859px }
+  main.home > section#diretorio { contain-intrinsic-size: auto 1859px }
+  main.home > section#ciencia { contain-intrinsic-size: auto 1859px }
+  main.home > section#historia { contain-intrinsic-size: auto 1859px }
+  main.home > section#canais { contain-intrinsic-size: auto 1859px }
+}
 .bl-cta { padding-block:clamp(2.5rem,6vw,4.5rem); display:grid; gap:1rem; justify-items:start }
 .bl-cta h2 { font-size:clamp(2rem,5vw,3.8rem); line-height:1.03; margin:0; max-width:18ch }
 .bl-cta-k { margin:0; letter-spacing:.14em; text-transform:uppercase; font-size:.8rem; color:var(--acc-t) }
