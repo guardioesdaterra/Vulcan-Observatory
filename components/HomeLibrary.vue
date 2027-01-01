@@ -124,7 +124,9 @@ const summary = computed(() => {
 .hl-clear:hover { border-color:rgba(255,75,31,.55); color:var(--acc-t, var(--acc)) }
 .hl-search kbd { font:600 .56rem/1 var(--sans); letter-spacing:.1em; color:var(--mut); border:1px solid var(--hair); padding:5px 8px; border-radius:6px }
 .hl-tabs { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px }
-.hl-chip { padding:9px 14px; border-radius:99px; border:1px solid var(--hair); background:transparent; color:var(--ink); font:600 .6rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; cursor:pointer }
+.hl-chip { position:relative; padding:9px 14px; border-radius:99px; border:1px solid var(--hair); background:transparent; color:var(--ink); font:600 .6rem/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; cursor:pointer }
+/* Chip de 32 px: o ::after invisível dá ~44 px de alvo sem mexer na altura da fileira. */
+.hl-chip::after { content:""; position:absolute; inset:-6px -2px; border-radius:99px }
 .hl-chip.on { background:var(--acc); border-color:var(--acc); color:#1a0a04 }
 .hl-sub { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:clamp(20px,2.6vw,32px) 0 10px }
 .hl-sub h4 { margin:0; font-family:var(--serif); font-size:clamp(19px,2vw,26px); font-weight:400 }
