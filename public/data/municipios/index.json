@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T16:50:33.324Z",
+ "generated_at": "2027-01-01T20:06:26.876Z",
  "cities": [
   {
    "slug": "caldas",
@@ -25,7 +25,7 @@
     "news": 40,
     "camara": 15,
     "photos": 18,
-    "species": 618,
+    "species": 621,
     "culture": 107,
     "pnab_links": 2,
     "ucs": 1,
@@ -38,7 +38,7 @@
    "name": "Águas da Prata",
    "uf": "SP",
    "counts": {
-    "news": 17,
+    "news": 19,
     "camara": 6,
     "photos": 18,
     "species": 299,
@@ -56,7 +56,7 @@
    "counts": {
     "news": 40,
     "camara": 15,
-    "photos": 18,
+    "photos": 0,
     "species": 115,
     "culture": 8,
     "pnab_links": 2,
@@ -86,7 +86,7 @@
    "name": "São João da Boa Vista",
    "uf": "SP",
    "counts": {
-    "news": 13,
+    "news": 12,
     "camara": 15,
     "photos": 18,
     "species": 290,
@@ -104,7 +104,7 @@
    "counts": {
     "news": 10,
     "camara": 6,
-    "photos": 18,
+    "photos": 0,
     "species": 3,
     "culture": 0,
     "pnab_links": 0,
@@ -118,10 +118,10 @@
    "name": "Bandeira do Sul",
    "uf": "MG",
    "counts": {
-    "news": 4,
+    "news": 5,
     "camara": 2,
     "photos": 15,
-    "species": 130,
+    "species": 136,
     "culture": 0,
     "pnab_links": 0,
     "ucs": 0,
@@ -134,7 +134,7 @@
    "name": "Divinolândia",
    "uf": "SP",
    "counts": {
-    "news": 9,
+    "news": 8,
     "camara": 0,
     "photos": 1,
     "species": 113,
@@ -168,7 +168,7 @@
    "counts": {
     "news": 8,
     "camara": 15,
-    "photos": 15,
+    "photos": 0,
     "species": 22,
     "culture": 3,
     "pnab_links": 0,

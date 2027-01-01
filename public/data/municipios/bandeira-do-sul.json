@@ -5,10 +5,10 @@
  "ibge": 3105301,
  "lat": -21.7278,
  "lon": -46.3858,
- "generated_at": "2027-01-01T16:50:33.324Z",
+ "generated_at": "2027-01-01T20:06:26.876Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "title": "Bandeira do Sul",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Bandeira do Sul é um município brasileiro do estado de Minas Gerais situado inteiramente dentro do bioma da Mata Atlântica. O estabelecimento e a ocupação do território estão diretamente correlacionados à expansão agrícola do Sul de Minas Gerais, confrontando ao norte com Botelhos, ao sul com Caldas, a leste com Campestre e a oeste com Poços de Caldas, a uma latitude 21º 43' 40\" sul e uma longitude 46° 23′ 9″ oeste, estando a uma altitude de 951 metros e possuindo uma área de 46,917km². Sua população estimada pelo IBGE em 2018 é de 5 713 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "qid": "Q1756203",
    "url": "https://www.wikidata.org/wiki/Q1756203",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [
     {
      "title": "Bandeira do Sul - MG, Brazil - panoramio.jpg",
@@ -196,7 +196,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7278,-46.3858"
   },
   "inat": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "place_id": null,
    "box": {
     "swlat": -21.8778,
@@ -208,10 +208,10 @@
    "area_note": "iNaturalist nao tem registro de municipio para Bandeira do Sul: os numeros cobrem uma caixa de 0.3 grau em volta do centro (-21.8778 a -21.5778, -46.5358 a -46.2358), que inclui area fora do municipio.",
    "url": "https://www.inaturalist.org/observations?swlat=-21.8778&swlng=-46.5358&nelat=-21.5778&nelng=-46.2358&quality_grade=research",
    "species_url": "https://www.inaturalist.org/observations?swlat=-21.8778&swlng=-46.5358&nelat=-21.5778&nelng=-46.2358&quality_grade=research&view=species",
-   "species_total": 130,
-   "observations_total": 199,
+   "species_total": 136,
+   "observations_total": 205,
    "by_group": {
-    "Aves": 42,
+    "Aves": 48,
     "Mammalia": 7,
     "Reptilia": 5,
     "Amphibia": 4,
@@ -335,7 +335,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "name": "Câmara Municipal de Bandeira do Sul",
    "site": "https://sapl.bandeiradosul.mg.leg.br/",
    "items": [
@@ -358,7 +358,7 @@
    "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
   },
   "culture": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -366,7 +366,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -446,7 +446,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -456,7 +456,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "areas": [],
    "rivers": [
     {
@@ -474,7 +474,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [
     {
      "title": "História",
@@ -526,7 +526,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "population": {
     "value": 5943,
     "year": 2022
@@ -548,12 +548,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "see": [],
    "stay": [],
    "source": "OpenStreetMap",
@@ -562,7 +562,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [
     {
      "name": "Cachoeira do Rio Pardo",
@@ -580,7 +580,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [
     {
      "name": "Biblioteca Municipal \"Jaqueline de Melo Reis\"",
@@ -627,7 +627,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [
     {
      "kind": "mapa",
@@ -662,7 +662,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -671,7 +671,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [
     {
      "title": "Estado de Minas Gerais PREFEITURA MUNICIPAL DE BANDEIRA DO SUL",
@@ -692,6 +692,13 @@
      "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPMzJxQWI4YjJ1a0o2NTA3Qnc0UlJ0MTRlclRkdHNOSm9DMWtSVG55MG1sOXBWdTQwMTN5VDVoQ1VFOFI3dUVKMmpfSkotbDNBQmRuZXI4WjJJNEl6M3NQV3ppQ1g5WEduLWh3S0FNZ2VzVnUtUm1XUmFNUFVxd0dYd05MTUxVVjlvLUtMWGxhd0ZUZ3MyalJTdEhIVUtZSzBvZVZoNTItbFZybGVhaGpGRmJ2dm05LXZBT1BLRUoxM3VqNzduM3dzSFdpQUc0dVpIbktmWWxOaVRiOTVTZ1FBbFNvUjJ3ZllZZlVvbDJ3QU5jYzRsNXZHemFZaGZfbHJEZ2VSYktjcTZWaVdPNVFGLTdSVWXSAaMCQVVfeXFMTXZlTVFVY2p1OWpwWDdSVzg2WXZUeWw5TGQwNFRvSGhLaHJqWk1qNzJKYVNEV19CQU9WQ2oya3AzMHA4aW0xQkJ1MXR4Mldib3VEWXd5YVVDX3gwODdPLTM1eDBxMGFDbVZJMHlUUE8wTHFuX2hGSWZsaVM0SUxLa3RDLXhKTVRDTWtRVjAxX3JjS1VTTWFmcFJaZDBFVE1UdV85MkxCbjMtZExFTHdpSUhpYlVOZWRfbDhkN0hMWGxzX2M4X3RxTnh3R3JZamk2WlJsZFg4UkNpQ2JfaGNNVW1vNGg3LWZUTDNnU3FoVVBZSTVzcFAtYXpTUVFUdE9uNGFQOV9uM2VNZ1l5SUhRWFZvQUF6TVhmOU43aGR4QU9FQlRB?oc=5",
      "source": "G1",
      "date": "2026-12-18",
+     "collected": false
+    },
+    {
+     "title": "Prefeitura de Bandeira do Sul, Minas Gerais, anuncia seletivo",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQTBoYmFKVl9vdUdKcjFsQ1BCaml4NzNMeHRxNk1WNWJoUDVkWFVPMUwyR0l0ZU5KbEZqdjlfbklmY3pYYW5pOHJrcXBiQ29QTGd6X3BHVFAzNkNGa1l3TTQ2dXZPenFsSUszSFBiSmQ0bDA5WEZDTW9SQjNCTWgxQ3FrVXFYNWIxUDVZaXpDbkZhSVFMNE5KT2prd29BREZmc2RUR2FoLXR3RUx2WWxKLUU5azg?oc=5",
+     "source": "Concursos no Brasil",
+     "date": "2026-12-17",
      "collected": false
     },
     {

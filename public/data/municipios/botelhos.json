@@ -5,10 +5,10 @@
  "ibge": 3108404,
  "lat": -21.6424,
  "lon": -46.3937,
- "generated_at": "2027-01-01T16:50:33.324Z",
+ "generated_at": "2027-01-01T20:06:26.876Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "title": "Botelhos",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Botelhos é um município brasileiro do sul do estado de Minas Gerais, na Região Sudeste do país. Localiza-se a oeste da capital do estado, distando, desta, cerca de 455 km. Ocupa uma área de 333.666 km² e sua população em 2022 era de 14 828 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "qid": "Q1756413",
    "url": "https://www.wikidata.org/wiki/Q1756413",
    "population": {
@@ -38,165 +38,8 @@
    "ibge": "3108404",
    "license": "CC0"
   },
-  "photos": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
-   "items": [
-    {
-     "title": "Fórum de Botelhos 01.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/F%C3%B3rum_de_Botelhos_01.jpg/960px-F%C3%B3rum_de_Botelhos_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:F%C3%B3rum_de_Botelhos_01.jpg",
-     "author": "Ernani Zimmermann Viana",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "date": "2017-10-27 15:56:37",
-     "description": "Sede da comarca do município de Botelhos, Minas Gerais."
-    },
-    {
-     "title": "Praça Botelhos 02.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Pra%C3%A7a_Botelhos_02.jpg/960px-Pra%C3%A7a_Botelhos_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Botelhos_02.jpg",
-     "author": "Ernani Zimmermann Viana",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "date": "2017-11-24 17:14:58",
-     "description": "Praça Gabriel Botelho em Botelhos"
-    },
-    {
-     "title": "Praça Botelhos 01.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Pra%C3%A7a_Botelhos_01.jpg/960px-Pra%C3%A7a_Botelhos_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Botelhos_01.jpg",
-     "author": "Ernani Zimmermann Viana",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "date": "2017-11-24 17:15:05",
-     "description": "Praça Gabriel Botelho em Botelhos"
-    },
-    {
-     "title": "Praça Gabriel Botelho 5.png",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Pra%C3%A7a_Gabriel_Botelho_5.png/960px-Pra%C3%A7a_Gabriel_Botelho_5.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Gabriel_Botelho_5.png",
-     "author": "Ernani Zimmermann Viana",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "date": "2018-01-18",
-     "description": "Praça Gabriel Botelho em Botelhos MG"
-    },
-    {
-     "title": "Praça Gabriel Botelho.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Pra%C3%A7a_Gabriel_Botelho.jpg/960px-Pra%C3%A7a_Gabriel_Botelho.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Gabriel_Botelho.jpg",
-     "author": "Ernani Zimmermann Viana",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "date": "2018-01-17 16:18:08",
-     "description": "Praça Gabriel Botelho em Botelhos."
-    },
-    {
-     "title": "Igreja Matriz Nossa Senhora Aparecida.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Igreja_Matriz_Nossa_Senhora_Aparecida.jpg/960px-Igreja_Matriz_Nossa_Senhora_Aparecida.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_Nossa_Senhora_Aparecida.jpg",
-     "author": "Andrelina Silva",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "date": "2018-10-04",
-     "description": "Igreja Matriz Nossa Senhora Aparecida em Bandeira do Sul."
-    },
-    {
-     "title": "ISS043-E-294550 - View of Earth.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/ISS043-E-294550_-_View_of_Earth.jpg/960px-ISS043-E-294550_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:ISS043-E-294550_-_View_of_Earth.jpg",
-     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
-     "license": "Public domain",
-     "license_url": null,
-     "date": "2015-06-08 17:11:05",
-     "description": "View of Earth taken during ISS Expedition 43."
-    },
-    {
-     "title": "ISS043-E-294551 - View of Earth.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/ISS043-E-294551_-_View_of_Earth.jpg/960px-ISS043-E-294551_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:ISS043-E-294551_-_View_of_Earth.jpg",
-     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
-     "license": "Public domain",
-     "license_url": null,
-     "date": "2015-06-08 17:11:05",
-     "description": "View of Earth taken during ISS Expedition 43."
-    },
-    {
-     "title": "ISS043-E-294552 - View of Earth.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/ISS043-E-294552_-_View_of_Earth.jpg/960px-ISS043-E-294552_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:ISS043-E-294552_-_View_of_Earth.jpg",
-     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
-     "license": "Public domain",
-     "license_url": null,
-     "date": "2015-06-08 17:11:05",
-     "description": "View of Earth taken during ISS Expedition 43."
-    },
-    {
-     "title": "ISS058-E-17333 - View of Earth.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/ISS058-E-17333_-_View_of_Earth.jpg/960px-ISS058-E-17333_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17333_-_View_of_Earth.jpg",
-     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
-     "license": "Public domain",
-     "license_url": null,
-     "date": "2019-02-17 22:05:04",
-     "description": "View of Earth taken during ISS Expedition 58."
-    },
-    {
-     "title": "ISS058-E-17331 - View of Earth.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/ISS058-E-17331_-_View_of_Earth.jpg/960px-ISS058-E-17331_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17331_-_View_of_Earth.jpg",
-     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
-     "license": "Public domain",
-     "license_url": null,
-     "date": "2019-02-17 22:05:03",
-     "description": "View of Earth taken during ISS Expedition 58."
-    },
-    {
-     "title": "ISS058-E-17334 - View of Earth.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/ISS058-E-17334_-_View_of_Earth.jpg/960px-ISS058-E-17334_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17334_-_View_of_Earth.jpg",
-     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
-     "license": "Public domain",
-     "license_url": null,
-     "date": "2019-02-17 22:05:04",
-     "description": "View of Earth taken during ISS Expedition 58."
-    },
-    {
-     "title": "ISS058-E-17332 - View of Earth.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/ISS058-E-17332_-_View_of_Earth.jpg/960px-ISS058-E-17332_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:ISS058-E-17332_-_View_of_Earth.jpg",
-     "author": "Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
-     "license": "Public domain",
-     "license_url": null,
-     "date": "2019-02-17 22:05:03",
-     "description": "View of Earth taken during ISS Expedition 58."
-    },
-    {
-     "title": "ISS065-E-363323 - View of Earth.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/ISS065-E-363323_-_View_of_Earth.jpg/960px-ISS065-E-363323_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:ISS065-E-363323_-_View_of_Earth.jpg",
-     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
-     "license": "Public domain",
-     "license_url": null,
-     "date": "2021-09-07 22:18:33",
-     "description": "View of Earth taken during ISS Expedition 65."
-    },
-    {
-     "title": "ISS065-E-363324 - View of Earth.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/ISS065-E-363324_-_View_of_Earth.jpg/960px-ISS065-E-363324_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:ISS065-E-363324_-_View_of_Earth.jpg",
-     "author": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center",
-     "license": "Public domain",
-     "license_url": null,
-     "date": "2021-09-07 22:18:34",
-     "description": "View of Earth taken during ISS Expedition 65."
-    }
-   ],
-   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
-   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.6424,-46.3937"
-  },
   "inat": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "place_id": 21734,
    "place": "Botelhos, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21734&quality_grade=research",
@@ -328,7 +171,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "name": "Câmara Municipal de Botelhos",
    "site": "https://www.botelhos.mg.leg.br/",
    "items": [
@@ -414,7 +257,7 @@
    "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "counts": {
     "agente_cultural": 3
    },
@@ -461,7 +304,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -555,7 +398,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -565,7 +408,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "areas": [],
    "rivers": [
     {
@@ -583,7 +426,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [
     {
      "title": "História",
@@ -629,7 +472,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "population": {
     "value": 14828,
     "year": 2022
@@ -651,12 +494,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "see": [
     {
      "name": "Cascata",
@@ -716,14 +559,14 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [],
    "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [
     {
      "name": "Bambuzeiro amarelo",
@@ -780,7 +623,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [
     {
      "kind": "mapa",
@@ -815,7 +658,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -824,7 +667,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2027-01-01T16:50:33.324Z",
+   "fetched_at": "2027-01-01T20:06:26.876Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para Botelhos (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
@@ -896,7 +739,8 @@
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "skipped": true
   },
   {
    "id": "inat",
