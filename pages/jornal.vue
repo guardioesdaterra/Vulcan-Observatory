@@ -144,6 +144,8 @@ const summary = (i: Issue) => { const d = i.diff!; const p = locale.value === 'e
 .jn-ca { display:grid; gap:.7rem }
 .jn-ce { display:grid; gap:.25rem; padding-top:.7rem; border-top:1px dashed var(--hair) }
 .jn-ck { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--acc) }
+/* Laranja cheio em texto pequeno sobre creme dá 3,34:1; no tema claro usa o tom escuro da paleta. */
+html.light .jn-ck { color:var(--acc-t) }
 .jn-cl { font-size:1.02rem; line-height:1.25 }
 .jn-cb { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.35rem }
 .jn-cm { color:var(--mut); font-size:.78rem; text-decoration:underline; text-underline-offset:3px }
