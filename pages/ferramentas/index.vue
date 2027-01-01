@@ -217,6 +217,8 @@ watch(q, (termo) => { if (termo.trim()) acervoAberto.value = true })
    montado nesta rota, para de vazar pelo vao; se nao estiver, a regra e inerte. */
 @media (min-width: 761px) {
   :global(html:has(main.ft) canvas.vdock-cv) {
+    /* --ft-edge so existia em .orn; sem a definicao aqui o var() invalida a mascara */
+    --ft-edge: calc(max(0px, (100% - 1440px) / 2) + var(--pad, 56px));
     -webkit-mask-image: linear-gradient(90deg, #000 0 var(--ft-edge), transparent var(--ft-edge) calc(100% - var(--ft-edge)), #000 calc(100% - var(--ft-edge)) 100%);
     mask-image: linear-gradient(90deg, #000 0 var(--ft-edge), transparent var(--ft-edge) calc(100% - var(--ft-edge)), #000 calc(100% - var(--ft-edge)) 100%);
   }
