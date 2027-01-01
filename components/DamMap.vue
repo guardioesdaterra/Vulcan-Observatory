@@ -381,7 +381,7 @@ watch(
 .dm-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block }
 .dm-ficha { border: 1px solid var(--hair); background: var(--surface); border-radius: var(--r); padding: 22px }
 .dm-lvl { display: inline-block; font: 500 0.6875rem/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; padding: 6px 10px; border-radius: 99px; margin-bottom: 0.9rem }
-.dm-lvl.ne3 { background: #ff3b12; color: #fff }
+.dm-lvl.ne3 { background: #ff3b12; color: #1a0a04 }
 .dm-lvl.ne2 { background: #ff6a2a; color: #1a0d06 }
 .dm-lvl.ne1 { background: #ffb020; color: #1a1405 }
 .dm-lvl.al { background: #8f7a3a; color: #0f0d08 }

@@ -404,7 +404,7 @@ const SOURCES = [
 .bg-table td.nm { color: var(--ink) }
 .bg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; vertical-align: middle }
 .bg-lvl { display: inline-block; font: 500 0.625rem/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 8px; border-radius: 99px; white-space: nowrap }
-.bg-lvl.ne3 { background: #ff3b12; color: #fff }
+.bg-lvl.ne3 { background: #ff3b12; color: #1a0a04 }
 .bg-lvl.ne2 { background: #ff6a2a; color: #1a0d06 }
 .bg-lvl.ne1 { background: #ffb020; color: #1a1405 }
 .bg-lvl.al { background: #8f7a3a; color: #0f0d08 }
