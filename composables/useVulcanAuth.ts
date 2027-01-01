@@ -11,10 +11,10 @@ export type VulcanMeResult = { kind: 'me'; me: VulcanMe } | { kind: 'out' } | { 
 const TOK = 'vo_tok'
 export const vulcanBase = () => (typeof location !== 'undefined' && (/github\.io$/.test(location.hostname) || /(^|\.)vulcao\.org$/.test(location.hostname)) ? 'https://vulcan-preview.earthguardians-host.workers.dev' : '')
 export const setVulcanToken = (t: string | null) => { try { t ? sessionStorage.setItem(TOK, t) : sessionStorage.removeItem(TOK) } catch { /* private mode */ } }
+export const vulcanToken = (): string | null => { try { return sessionStorage.getItem(TOK) } catch { return null } }
 export async function vulcanApi<T>(path: string, opts: any = {}): Promise<T> {
   const base = vulcanBase()
-  let tok: string | null = null
-  try { tok = base ? sessionStorage.getItem(TOK) : null } catch { /* private mode */ }
+  const tok: string | null = base ? vulcanToken() : null
   const r = await $fetch<T>(`${base}/api${path}`, { credentials: base ? 'omit' : 'include', ...opts, headers: { ...(opts.body instanceof FormData ? {} : { 'content-type': 'application/json' }), ...(tok ? { authorization: `Bearer ${tok}` } : {}), ...(opts.headers || {}) } })
   return r
 }
@@ -28,6 +28,12 @@ export function fetchVulcanMe(force = false): Promise<VulcanMeResult> {
   if (!force && cached) return Promise.resolve(cached)
   if (!force && inflight) return inflight
   inflight = (async () => {
+    // Visitante anônimo no site estático (GitHub Pages/vulcao.org): a chamada vai para o
+    // Worker de outra origem, sem cookie e sem token, então a resposta é sempre 401 — e o
+    // navegador registra isso como erro no console de TODAS as páginas. Sem token não há o
+    // que perguntar: já sabemos que está fora. No origin do Worker (mesma origem, cookie)
+    // a chamada continua acontecendo.
+    if (vulcanBase() && !vulcanToken()) { cached = { kind: 'out' }; return cached }
     try {
       const m = await vulcanApi<VulcanMe>('/auth/me')
       const r: VulcanMeResult = m && typeof (m as any).email === 'string' ? { kind: 'me', me: m } : { kind: 'offline' }
