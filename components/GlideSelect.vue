@@ -402,6 +402,9 @@ const rootStyle = computed(
   transition:background-color 100ms ease, transform 160ms cubic-bezier(.23,1,.32,1);
 }
 .gs-trigger:disabled { cursor:default }
+/* Chip de 32 px: o ::after invisível leva o alvo a ~44 px sem mudar o desenho nem a posição do menu. */
+.gs-trigger { position:relative }
+.gs-trigger::after { content:""; position:absolute; inset:-6px -2px; border-radius:inherit }
 .gs-trigger:active:not(:disabled) { transform:scale(.97) }
 .gs-trigger[aria-expanded="true"] { background:color-mix(in srgb, var(--gs-highlight) 60%, var(--gs-surface)) }
 @media (hover:hover) and (pointer:fine) { .gs-trigger:hover:not(:disabled) { background:color-mix(in srgb, var(--gs-highlight) 60%, var(--gs-surface)) } }

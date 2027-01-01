@@ -15,7 +15,7 @@ const { fz, inc, dec, reset } = useFaunaSize()
 
 <style scoped>
 .fz { display:inline-flex; align-items:center; border:1px solid var(--hair); border-radius:999px; overflow:hidden; font-size:0.8125rem; line-height:1; letter-spacing:.06em; text-transform:none; align-self:flex-start; background:transparent }
-.fz-b { all:unset; box-sizing:border-box; cursor:pointer; min-width:44px; min-height:36px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; color:var(--ink); font:inherit; font-weight:600 }
+.fz-b { all:unset; box-sizing:border-box; cursor:pointer; min-width:44px; min-height:44px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; color:var(--ink); font:inherit; font-weight:600 }
 .fz-b + .fz-b { border-left:1px solid var(--hair) }
 .fz-b:hover:not(:disabled), .fz-b:focus-visible { background:var(--acc); color:#0e0e0c }
 .fz-b:focus-visible { outline:2px solid var(--acc); outline-offset:2px }

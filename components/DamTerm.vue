@@ -53,6 +53,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 <style scoped>
 .dt { display: inline }
 .dt-b {
+  /* Termo sublinhado no meio do texto: 21 px de altura. O padding com margem negativa
+     dá 45 px de alvo de toque sem empurrar uma linha sequer. */
+  padding: 12px 0;
+  margin: -12px 0;
   font: inherit;
   color: inherit;
   background: none;
