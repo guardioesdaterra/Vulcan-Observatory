@@ -126,7 +126,7 @@ const summary = (i: Issue) => { const d = i.diff!; const p = locale.value === 'e
 .jn-g { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap:1.4rem }
 .jn-c { display:grid; gap:1rem; align-content:start; padding:1rem; border:1px solid var(--hair); border-radius:26px; background:var(--surface) }
 .jn-cover { position:relative; display:grid; align-content:space-between; gap:1rem; aspect-ratio:210/297; padding:1.1rem; border-radius:18px; overflow:hidden; background:#ffd23f; color:#0b0a09; text-decoration:none; transform:rotate(-1.2deg); box-shadow:0 10px 26px rgba(0,0,0,.2); transition:transform .3s }
-.jn-cover.alt { transform:rotate(1.2deg); background:#f6f2ea } .jn-cover.monthly { background:#ff4b1f; color:#fff } .jn-cover.monthly.alt { background:#0b0a09; color:#ffd23f }
+.jn-cover.alt { transform:rotate(1.2deg); background:#f6f2ea } .jn-cover.monthly { background:#ff4b1f; color:#1a0a04 } .jn-cover.monthly.alt { background:#0b0a09; color:#ffd23f }
 .jn-cover:hover { transform:rotate(0) translateY(-3px) }
 .jn-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
 .jn-k { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase }
@@ -144,6 +144,8 @@ const summary = (i: Issue) => { const d = i.diff!; const p = locale.value === 'e
 .jn-ca { display:grid; gap:.7rem }
 .jn-ce { display:grid; gap:.25rem; padding-top:.7rem; border-top:1px dashed var(--hair) }
 .jn-ck { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--acc) }
+/* Laranja cheio em texto pequeno sobre creme dá 3,34:1; no tema claro usa o tom escuro da paleta. */
+html.light .jn-ck { color:var(--acc-t) }
 .jn-cl { font-size:1.02rem; line-height:1.25 }
 .jn-cb { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.35rem }
 .jn-cm { color:var(--mut); font-size:.78rem; text-decoration:underline; text-underline-offset:3px }

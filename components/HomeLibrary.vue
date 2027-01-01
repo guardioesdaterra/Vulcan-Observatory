@@ -147,6 +147,8 @@ const summary = computed(() => {
 .hl-row em { font-family:var(--serif); font-style:normal; font-size:22px; line-height:1; color:var(--acc) }
 .hl-acv small { font-size:11.5px; line-height:1.35; color:var(--mut) }
 .hl-go { margin-top:auto; font:700 .5rem/1 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:#ffb59c }
+/* No tema claro o pêssego do tema escuro fica ilegível sobre o creme (1,54:1). */
+html.light .hl-go { color:var(--acc-t) }
 .hl-empty { margin:14px 0 0; font-size:14px; color:var(--mut) }
 .hl-sum { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:clamp(16px,2.2vw,24px); padding-top:14px; border-top:1px solid var(--hair); font:600 .54rem/1.6 var(--sans); letter-spacing:.13em; text-transform:uppercase; color:var(--mut) }
 .hl-sum b { color:var(--ink) }

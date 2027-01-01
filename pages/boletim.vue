@@ -228,6 +228,8 @@ const lede = computed(() => L(`Notícias, itens da Câmara, perguntas e pedidos 
 <style scoped>
 .bl-bar { display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; margin:0 0 2rem }
 .bl-seg { display:inline-flex; border:1.5px solid var(--ink); border-radius:99px; overflow:hidden } .bl-seg button { min-height:44px; padding:0 1.2rem; background:none; border:0; color:inherit; font:inherit; cursor:pointer } .bl-seg button.on { background:var(--acc); color:#fff }
+/* Texto branco sobre o laranja reprova (3,34:1); no tema claro usa texto escuro, como o resto do site. */
+html.light .bl-seg button.on { color:#1a0a04 }
 .bl-note { margin:2rem 0 } .bl-empty { margin:1rem 0 3rem; display:grid; gap:1rem; justify-items:start; max-width:44ch }
 .bl-c { margin:0 0 3rem; max-width:62rem } .bl-c h2 { font-size:clamp(1.8rem,3.6vw,2.8rem); line-height:1.05; margin:0 0 1rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.8rem } .bl-c h2 small { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--acc-t) }
 .bl-h { font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; margin:1.2rem 0 .4rem; font-weight:600 }
@@ -246,6 +248,7 @@ const lede = computed(() => L(`Notícias, itens da Câmara, perguntas e pedidos 
 .bl-dam { border:1.5px solid var(--ink); border-radius:14px; padding:1.1rem 1.2rem; margin:1.2rem 0 .6rem } .bl-dam .bl-h { margin-top:0 } :global(html.dark) .bl-dam { border-color:var(--acc) }
 .bl-daml { list-style:none; margin:0 0 .8rem; padding:0; display:grid; gap:.5rem } .bl-daml li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .8rem; justify-content:space-between } .bl-damn { font-weight:600 }
 .bl-lvl { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; border:1px solid var(--acc-t); color:var(--acc-t); border-radius:99px; padding:.18rem .6rem; white-space:nowrap } .bl-lvl.l2 { background:var(--acc); border-color:var(--acc); color:#fff }
+html.light .bl-lvl.l2 { color:#1a0a04 }
 .bl-dam .bl-src { margin-bottom:0 }
 @media (max-width:600px) { .bl-daml li { display:grid; gap:.3rem; justify-items:start } }
 </style>
