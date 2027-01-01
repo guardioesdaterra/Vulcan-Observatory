@@ -150,6 +150,31 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const folio = (n, sec) => `<div class="folio"><span>Jornal do Vulcão · ${esc(doc.name)} · ${esc(label)}</span><span>${esc(sec)}</span><span>${n}/${tot}</span></div>`
 
   // ====== CAPA (cartaz) ======
+  // mapa do entorno: processos da ANM em volta da cidade (a imagem que a capa não tinha)
+  const mapCard = (() => {
+    const gj = readJson(dataDir, 'eg-claims.geojson', { features: [] })
+    const cent = (geom) => { const ring = geom.type === 'Polygon' ? geom.coordinates[0] : geom.coordinates[0][0]; let x = 0, y = 0; ring.forEach((q) => { x += q[0]; y += q[1] }); return [x / ring.length, y / ring.length] }
+    if (!doc || !doc.lat || !doc.lon) return ''
+    const wide = [doc.lon - 0.52, doc.lat - 0.4, doc.lon + 0.52, doc.lat + 0.4]
+    const near = gj.features.map((x) => { const c = cent(x.geometry); return { lon: c[0], lat: c[1], ree: !!x.properties.ree } })
+      .filter((x) => x.lon >= wide[0] && x.lon <= wide[2] && x.lat >= wide[1] && x.lat <= wide[3])
+    if (!near.length) return ''
+    const q = (a, f) => { const b = [...a].sort((m, n) => m - n); return b[Math.min(b.length - 1, Math.max(0, Math.round(f * (b.length - 1))))] }
+    const W = 232, H = 142, kx = Math.cos((doc.lat * Math.PI) / 180)
+    const lo1 = q(near.map((x) => x.lon), 0.02), hi1 = q(near.map((x) => x.lon), 0.98)
+    const lo2 = q(near.map((x) => x.lat), 0.02), hi2 = q(near.map((x) => x.lat), 0.98)
+    const cx = (lo1 + hi1) / 2, cy = (lo2 + hi2) / 2
+    let hx = Math.max(((hi1 - lo1) / 2) * 1.1, 0.05), hy = Math.max(((hi2 - lo2) / 2) * 1.1, 0.035)
+    const want = W / H / kx
+    if ((hx * kx) / hy < want) hx = (hy * want) / kx
+    else hy = (hx * kx) / want
+    const box = [cx - hx, cy - hy, cx + hx, cy + hy]
+    const inBox = near.filter((x) => x.lon >= box[0] && x.lon <= box[2] && x.lat >= box[1] && x.lat <= box[3])
+    const pts = inBox.map((x) => ({ lon: x.lon, lat: x.lat, r: 2.2, c: x.ree ? '#ff4b1f' : '#0e0e0c', o: x.ree ? 1 : 0.35 }))
+    if (!pts.length) return ''
+    const nRee = inBox.filter((x) => x.ree).length
+    return scrap(`<div class="lbl" style="margin-bottom:7px">Processos da ANM no entorno · ${esc(doc.name)}</div><div style="display:flex;gap:12px;align-items:flex-start"><div style="flex:0 0 auto">${dotMap({ dots: pts, labels: [{ lon: doc.lon, lat: doc.lat, t: doc.name }], w: W, h: H, bbox: box, frame: false, grid: false, labelPos: 'corner' }).replace('<svg ', `<svg data-w0="${W}" data-h0="${H}" `)}</div><div id="mapright" style="flex:1;min-width:0"><div class="anton" style="font-size:34px;line-height:.95;color:#0e0e0c">${fmt(inBox.length)}</div><div class="lbl" style="color:#0e0e0c;margin-top:2px">processos minerários no entorno</div><div class="lbl" style="color:#0e0e0c;margin-top:6px">dos quais <b style="color:#ff4b1f">${fmt(nRee)}</b> de terras raras</div><div class="cap" style="margin-top:9px;color:#4a463d">Cada ponto é o centro de um processo (ANM/SIGMINE via EG-Maps). Posições aproximadas.</div></div></div>`, { seed: 311, rot: -.5, bg: '#f6f2ea', pad: 10, shadow: 5, tape: 1, tapeLeft: 90 })
+  })()
   const stats = [
     pop && { k: fmt(pop.value), l: `habitantes (${pop.year || 'Censo IBGE'})` },
     { k: fmt(newsAll.length), l: 'notícias no site sobre a cidade' },
@@ -158,10 +183,12 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     { k: fmt(camAll.length), l: 'itens coletados da Câmara' },
   ].filter(Boolean)
   const recNews = (newsWin.length ? newsWin : newsAll.slice().sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')))).slice(0, 2)
-  const kinds = Object.entries(cultura.reduce((m, c) => { const k = (c.kind || c.type || '').trim(); if (k) m[k] = (m[k] || 0) + 1; return m }, {})).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => `${n} ${k}`).join(' · ')
+  const kinds = Object.entries(cultura.reduce((m, c) => { const k = (c.kind || c.type || '').trim(); if (k) m[k] = (m[k] || 0) + 1; return m }, {})).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => `${n} ${k.toLowerCase().replace(/[_-]+/g, ' ').trim()}`).join(' · ')
   const nomeUp = esc(doc.name).toUpperCase()
   const nomeSz = nomeUp.length > 17 ? 82 : nomeUp.length > 12 ? 104 : 128
   const nomeLines = Math.ceil(nomeUp.length / Math.floor(690 / (nomeSz * 0.48)))
+  // nome curto deixa um vazio grande: sobe o bloco de números para a capa ficar equilibrada
+  const blkTop = Math.min(520, Math.round(140 + nomeLines * nomeSz * 0.92 + 92))
   const toc = `2 · Imprensa e Câmara no período<br>${G ? '3 · Geral da região<br>' : ''}${fp ? `${3 + G} · Destaque: ` + esc(fp.title_pt) + `<br>${4 + G} · O destaque em texto<br>` : ''}${fp && hasCom ? `${5 + G} · A comitiva no encontro<br>${6 + G}` : fp ? `${5 + G}` : `${3 + G}`} · Cultura, território e fontes`
   pages.push(`<section class="page post">
     <div class="abs" style="left:12px;top:10px;right:12px;height:36px;background:#000;border-radius:14px;color:#efeae2;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:5"><span class="lbl">Edição ${kindTxt} nº ${number}</span><span class="lbl">${esc(label).toUpperCase()}</span><span class="lbl">${esc(doc.name)} · ${esc(doc.uf)}</span></div>
@@ -169,20 +196,45 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
     <div class="abs" style="right:52px;top:62px;z-index:6">${ptag(kindTxt === 'semanal' ? 'Report semanal' : 'Report mensal', ACC)}</div>
     <div class="abs lbl" style="left:60px;top:68px;letter-spacing:.3em;color:#efeae2;z-index:6">JORNAL DO VULCÃO · REPORT DA CIDADE</div>
     <div class="abs mega" style="left:56px;top:106px;width:690px;font-size:${nomeSz}px;color:${ACC};z-index:6">${nomeUp}</div>
-    <div class="abs serif" style="left:60px;top:${140 + nomeLines * nomeSz * 0.92}px;width:480px;font-size:22px;line-height:1.15;color:#efeae2;z-index:6">O que a cidade viveu no período: imprensa, Câmara, cultura e território, cada item com fonte e data.</div>
-    <div class="abs" style="left:60px;right:230px;top:520px;bottom:150px;display:flex;flex-direction:column;z-index:6">
+    <div class="abs serif" style="left:60px;top:${140 + nomeLines * nomeSz * 0.92}px;width:486px;font-size:23px;line-height:1.16;color:#efeae2;z-index:6">O que a cidade viveu no período: imprensa, Câmara, cultura e território, cada item com fonte e data.</div>
+    <div class="abs" style="left:60px;right:230px;top:${blkTop}px;bottom:168px;display:flex;flex-direction:column;justify-content:space-between;z-index:6">
       <div class="pnum" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px 30px">
-        ${stats.map((st, i) => `<div style="height:64px;overflow:hidden"><div class="anton" style="font-size:36px;line-height:1;color:${i % 2 ? '#efeae2' : ACC}">${st.k}</div><div class="lbl" style="color:#b9b3a6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(st.l)}</div></div>`).join('')}
+        ${stats.map((st, i) => `<div style="height:80px;overflow:hidden"><div class="anton" style="font-size:34px;line-height:1;color:${i % 2 ? '#efeae2' : ACC}">${st.k}</div><div class="lbl" style="color:#b9b3a6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(st.l)}</div></div>`).join('')}
       </div>
       <div style="display:flex;gap:26px;border-top:2px solid ${ACC};padding-top:10px;margin-top:16px">
-        <div style="flex:1.4;min-width:0"><div class="lbl" style="color:#b9b3a6;margin-bottom:7px">${newsWin.length ? 'No período' : 'Manchetes mais recentes'}</div>${recNews.map((i) => `<div style="margin-bottom:7px"><span class="lbl" style="color:${ACC}">${dBR(String(i.published_at || i.date).slice(0, 10)).slice(0, 5)}</span> <span class="serif" style="font-size:12.5px;line-height:1.25;color:#efeae2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(String(i.title).length > 90 ? String(i.title).slice(0, 87) + '…' : i.title)}</span></div>`).join('') || '<div class="lbl" style="color:#b9b3a6">Sem manchetes coletadas.</div>'}</div>
-        <div style="flex:1;border-left:1px solid #3a372f;padding-left:22px"><div class="lbl" style="color:#b9b3a6;margin-bottom:7px">Cultura mapeada</div><div class="anton" style="font-size:34px;line-height:1;color:#efeae2">${fmt(cultura.length)}</div><div class="lbl" style="color:#b9b3a6;line-height:1.7">${kinds || 'sem equipamentos nesta coleta'}</div></div>
+        <div id="newslist" style="flex:1.4;min-width:0"><div class="lbl" style="color:#b9b3a6;margin-bottom:7px">${newsWin.length ? 'No período' : 'Manchetes mais recentes'}</div>${recNews.map((i, ix) => `<div id="ni-${ix}" style="margin-bottom:7px"><span class="lbl" style="color:${ACC}">${dBR(String(i.published_at || i.date).slice(0, 10)).slice(0, 5)}</span> <span class="serif" style="font-size:12.5px;line-height:1.25;color:#efeae2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(String(i.title).length > 90 ? String(i.title).slice(0, 87) + '…' : i.title)}</span></div>`).join('') || '<div class="lbl" style="color:#b9b3a6">Sem manchetes coletadas.</div>'}</div>
+        <div style="flex:1;border-left:1px solid #3a372f;padding-left:22px"><div class="lbl" style="color:#b9b3a6;margin-bottom:7px">Cultura mapeada</div><div class="anton" style="font-size:34px;line-height:1;color:#efeae2">${fmt(cultura.length)}</div><div class="lbl" style="color:#b9b3a6;line-height:1.6;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${kinds || 'sem equipamentos nesta coleta'}</div></div>
         <div style="flex:1;border-left:1px solid #3a372f;padding-left:22px"><div class="lbl" style="color:#b9b3a6;margin-bottom:7px">Câmara Municipal</div><div class="anton" style="font-size:34px;line-height:1;color:#efeae2">${fmt(camWin.length || camAll.length)}</div><div class="lbl" style="color:#b9b3a6;line-height:1.7">${camWin.length ? 'itens no período' : (camAll.length ? 'itens coletados no total' : 'sem coleta automática')}</div></div>
       </div>
-      <div style="margin-top:auto"><span class="anton" style="font-size:26px;color:${ACC};text-transform:uppercase">Dados abertos com fonte</span><div class="lbl" style="margin-top:8px;line-height:1.6;color:#b9b3a6">Toda ${kindTxt === 'semanal' ? 'semana, no domingo' : 'edição mensal, no dia 1º'}, uma edição nova de cada cidade.</div></div>
+      ${mapCard ? `<div id="mapcard" style="margin:12px 0 4px">${mapCard}</div>` : ''}
     </div>
-    <div class="abs serif" style="right:52px;top:520px;width:168px;font-size:14.5px;line-height:1.4;color:#efeae2;z-index:6"><span class="lbl" style="display:block;margin-bottom:6px;color:#b9b3a6">Nesta edição</span>${toc}</div>
+    <div class="abs" style="left:60px;right:52px;bottom:96px;z-index:6"><span class="anton" style="font-size:27px;color:${ACC};text-transform:uppercase">Dados abertos com fonte</span><div class="lbl" style="margin-top:8px;line-height:1.6;color:#b9b3a6">Toda ${kindTxt === 'semanal' ? 'semana, no domingo' : 'edição mensal, no dia 1º'}, uma edição nova de cada cidade.</div></div>
+    <div class="abs serif" style="right:52px;top:${blkTop}px;width:168px;font-size:14.5px;line-height:1.4;color:#efeae2;z-index:6"><span class="lbl" style="display:block;margin-bottom:6px;color:#b9b3a6">Nesta edição</span>${toc}</div>
     <div class="abs lbl" style="left:60px;right:52px;bottom:44px;z-index:9;line-height:1.6;font-size:8px;color:#b9b3a6">Fontes: imprensa regional (títulos e links), sites oficiais da Câmara e da prefeitura, IBGE, iNaturalist, Wikipédia, OpenStreetMap. Detalhes e licenças na última página.</div>
+    <script>
+    (() => {
+      const fit = () => {
+        const pg = document.querySelector('.page.post'); if (!pg) return;
+        const col = [...pg.children].find((e) => e.style && e.style.bottom === '168px' && e.style.display === 'flex'); if (!col) return;
+        const card = col.querySelector('#mapcard'), svg = card && card.querySelector('svg'), news = col.querySelector('#newslist');
+        if (!svg) return;
+        const W0 = +svg.dataset.w0, H0 = +svg.dataset.h0; let h = H0;
+        const setH = (v) => { h = v; svg.setAttribute('width', (W0 * v / H0).toFixed(1)); svg.setAttribute('height', v.toFixed(1)); };
+        for (let i = 0; i < 8; i++) {
+          const over = card.getBoundingClientRect().bottom - col.getBoundingClientRect().bottom;
+          if (over <= 0.5) break;
+          if (h > 118) { setH(Math.max(118, h - Math.ceil(over))); continue; }
+          const items = news ? news.querySelectorAll(':scope > div[id^="ni-"]') : [];
+          if (items.length > 1 && items[items.length - 1].style.display !== 'none') { items[items.length - 1].style.display = 'none'; continue; }
+          if (h > 92) { setH(Math.max(92, h - Math.ceil(over))); continue; }
+          break;
+        }
+      };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit).then(fit); else fit();
+      window.addEventListener('load', fit);
+      setTimeout(fit, 80);
+    })();
+    </script>
   </section>`)
 
   // ====== IMPRENSA + CÂMARA ======
@@ -369,7 +421,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const base = join(out, baseName)
     writeFileSync(base + '.html', printHtml)
     if (!flag('no-pdf')) {
-      execFileSync(chromeBin(), ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', '--allow-file-access-from-files', `--print-to-pdf=${base}.pdf`, 'file://' + base + '.html'], { stdio: 'ignore', timeout: 120000 })
+      execFileSync(chromeBin(), ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', '--allow-file-access-from-files', '--virtual-time-budget=4000', `--print-to-pdf=${base}.pdf`, 'file://' + base + '.html'], { stdio: 'ignore', timeout: 120000 })
       meta.file = `${baseName}.pdf`; meta.bytes = statSync(base + '.pdf').size
     }
     meta.html = `${baseName}.html`

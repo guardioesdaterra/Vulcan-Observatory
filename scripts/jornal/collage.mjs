@@ -14,11 +14,11 @@ export function tornClip(seed, amp = 1.1, step = 3.4) {
 }
 
 // Uma peça: sombra dura em preto + papel rasgado + fita opcional.
-export function scrap(html, { seed = 1, rot = 0, bg = '#f6f2ea', style = '', cls = '', tape = 0, shadow = 5, amp = 1.1, pad = 14 } = {}) {
+export function scrap(html, { seed = 1, rot = 0, bg = '#f6f2ea', style = '', cls = '', tape = 0, tapeLeft = null, shadow = 5, amp = 1.1, pad = 14 } = {}) {
   const clip = tornClip(seed, amp)
   const r = rng(seed * 7)
   const tapes = Array.from({ length: tape }, (_, i) => {
-    const left = i % 2 ? 62 + r() * 24 : 4 + r() * 24, rt = (r() - 0.5) * 24
+    const left = tapeLeft != null && i === 0 ? tapeLeft : i % 2 ? 62 + r() * 24 : 4 + r() * 24, rt = (r() - 0.5) * 24
     return `<i class="tape" style="left:${left.toFixed(0)}%;top:-9px;transform:rotate(${rt.toFixed(1)}deg)"></i>`
   }).join('')
   return `<div class="scrap ${cls}" style="transform:rotate(${rot}deg);${style}"><div class="sh" style="clip-path:${clip};transform:translate(${shadow}px,${shadow}px)"></div><div class="pp" style="clip-path:${clip};background:${bg};padding:${pad}px">${html}</div>${tapes}</div>`
