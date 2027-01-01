@@ -200,6 +200,17 @@ watch(q, (termo) => { if (termo.trim()) acervoAberto.value = true })
 /* quatro programas grandes */
 .ft-here { margin-top: clamp(2rem, 5vw, 3.4rem) }
 .ft-big-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px) }
+
+/* P37: o cenario pixelado (.orn, camada fixa atras do conteudo) nao pode
+   aparecer no vao entre as duas colunas de cartoes. As bordas ficam: mascara
+   so do miolo, da margem esquerda do conteudo ate a margem direita. */
+@media (min-width: 761px) {
+  :global(html:has(main.ft) .orn) {
+    --ft-edge: calc(max(0px, (100% - 1440px) / 2) + var(--pad, 56px));
+    -webkit-mask-image: linear-gradient(90deg, #000 0 var(--ft-edge), transparent var(--ft-edge) calc(100% - var(--ft-edge)), #000 calc(100% - var(--ft-edge)) 100%);
+    mask-image: linear-gradient(90deg, #000 0 var(--ft-edge), transparent var(--ft-edge) calc(100% - var(--ft-edge)), #000 calc(100% - var(--ft-edge)) 100%);
+  }
+}
 .ft-big { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 18px; background: #1f1b19; border: 1px solid #3a3330; border-left: 3px solid var(--tc, var(--acc)); color: var(--ink) }
 .ft-big-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px }
 .ft-tool-cat { font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--tc, var(--acc)) }
