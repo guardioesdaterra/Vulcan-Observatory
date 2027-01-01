@@ -369,7 +369,7 @@ watch(
 <style scoped>
 .dm-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px }
 .dm-layers { display: flex; gap: 8px; flex-wrap: wrap }
-.dm-chip { font: 500 0.8125rem/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 15px; border: 1px solid var(--hair); border-radius: 99px; background: none; color: var(--ink); cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s }
+.dm-chip { display: inline-flex; align-items: center; min-height: 44px; font: 500 0.8125rem/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 15px; border: 1px solid var(--hair); border-radius: 99px; background: none; color: var(--ink); cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s }
 .dm-chip:hover { border-color: var(--ink) }
 .dm-chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink) }
 .dm-hint { font: 400 0.6875rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mut); margin: 0 }

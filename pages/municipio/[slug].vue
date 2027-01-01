@@ -496,7 +496,7 @@ usePageTitle(() => doc.value?.name ?? name.value, () => doc.value?.name ?? name.
 .mp-cap { display:none; position:fixed; top:0; left:0; right:0; height:var(--stk-top, 82px); transition:height .45s var(--ease); background:var(--bg); z-index:19; pointer-events:none } .mp-cap.on { display:block }
 @media (prefers-reduced-motion:reduce) { .mp-nav, .mp-cap { transition:none } }
 :global(html.dark) .mp-cap { background:#000 }
-.mp-nav a { flex:none; display:inline-flex; align-items:center; min-height:40px; padding:0 1rem; border:1px solid var(--ink); border-radius:99px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); text-decoration:none }
+.mp-nav a { flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 1rem; border:1px solid var(--ink); border-radius:99px; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); text-decoration:none }
 .mp-nav a:hover { border-color:var(--acc) }
 .mp-nav a.on { border-color:var(--acc); color:var(--acc-t) }
 @media (prefers-reduced-motion: reduce) { .mp-nav a { transition:none } }
