@@ -5,10 +5,10 @@
  "ibge": 3549102,
  "lat": -21.9697,
  "lon": -46.7939,
- "generated_at": "2026-12-31T19:59:51.486Z",
+ "generated_at": "2027-01-01T16:50:33.324Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "title": "São João da Boa Vista",
    "description": "município brasileiro do estado de São Paulo",
    "extract": "São João da Boa Vista é um município brasileiro do estado de São Paulo. Localiza-se na região Centro-Leste do estado a uma latitude 21º58'09\" sul e a uma longitude 46º47'53\" oeste, estando a uma altitude de 767 metros. Segundo a estimativa do IBGE de 2024 sua população era de 95.762 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "qid": "Q925419",
    "url": "https://www.wikidata.org/wiki/Q925419",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "São João da Boa Vista (23525944).jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9697,-46.7939"
   },
   "inat": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "place_id": 25297,
    "place": "São João da Boa Vista, SP, BR",
    "url": "https://www.inaturalist.org/observations?place_id=25297&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "name": "Câmara Municipal de São João da Boa Vista",
    "site": "https://www.saojoaodaboavista.sp.leg.br/",
    "items": [
@@ -472,7 +472,7 @@
    "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
   },
   "culture": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "counts": {
     "espaco_cultural": 6,
     "agente_cultural": 10,
@@ -689,7 +689,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -783,7 +783,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "links": [
     {
      "status": "official: chamada pública 001/26",
@@ -802,7 +802,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "areas": [],
    "rivers": [
     {
@@ -828,7 +828,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "História",
@@ -918,7 +918,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "population": {
     "value": 92547,
     "year": 2022
@@ -940,7 +940,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "História dos bens tombados",
@@ -960,7 +960,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "see": [
     {
      "name": "Espiral Amarela",
@@ -1006,7 +1006,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "Cachoeira do Funíl",
@@ -1031,7 +1031,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "Centro Cultural Patrícia Rehder Galvão (Pagu)",
@@ -1168,7 +1168,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "kind": "guia",
@@ -1211,7 +1211,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "RESERVA PARTICULAR DO PATRIMÔNIO NATURAL FAZENDA ALEGRE",
@@ -1237,7 +1237,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "Chuva intensa acumula 35 mm em uma hora em São João da Boa Vista",
@@ -1255,9 +1255,9 @@
     },
     {
      "title": "Previsão do tempo hoje para São João da Boa Vista (SP): Sol, com nevoeiro de manhã; pancadas de chuva à tarde e à noite",
-     "url": "https://news.google.com/rss/articles/CBMixgJBVV95cUxQaVhnLTNZRV9jbFZOMFFycnVzdEtjVWlVelN1MVpsYlNlTWl2ZU8tRWNjYVpIZjk5SW85RUVfYnNnQTBvRmlEa0htVkNTT3MzenE0aGRRajNZUzllWlVGUmx4NG5hTzRoYnNZYVBxZWo4aHh5R0RJZHBKZEp0SGZkUTlFY2NUVUlTeEFvcmNyNnJyWnF0SmJXRnh5STYyQWRyLVpvLWN0NEJlVHF6eGlKODZCcFFWR1ZtRmtPVVRTck16TFNwQkZTRFFSeGQ5RjVINUtYbzBfNUhNVG0zblRxSkpPd2RwZWpsNmt6amFwWUNzaGYyX211aXhfUVBnWmZ0LUQ1ODVjVm1tQzE3WmZWNmE5b0RySS1uTFNBbERIZmt4eFZObzhGNm1PTnZzX2RDbjhMX3ZseWc3cXo1SV9uc2o4MThFUdIB1AJBVV95cUxPazR3bkJ5WndpOEdnVEdJNEJYTS1SUkJXUmlpYm8tSWswa2lkb0J5dU9hbms3WFpuXzRQSmFQNXJQRnp1alZ4Vk9OdUs0YWpnakhOX3M0Z0xsMDc2d2RhS2VjeU42SEFHa2FXQ0xRZXdJQncxWG11Y0U1SV90Wkh4RzI3WnZKNmVuS1JhZjZ1RnNxejNRNS1maWR4UGtWSFlNWUtqdnF5X2xvajh4U2p6RGRlMFNKQkJKNnZ0WGxTdDBvdmhlcVdLU05uWk9nazlnSHhKMXJOUUFSWGJVSzN0WUh2UHRtbGtGM0liNUYyWEI2UjdFVnp5RDlZV0ZTRTVsVVFrbl9oRkJHY055cURFems0RnUtdmNuLVRaWTE2WElTSWRPcnVlVFV1U3E1NDVYeDBBQ1NXbU1RbDR0RzNNakk0WDhwZDZsZmhnWGNsOEhiMVBz?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxQQXljZkFzY2ZtWHF3LVIweHdhckpVdzg3SHJNc2FWdTYzekhhVmRjVDFMZ1ZsWE1ZODFla25aOGRBbnV4ZWNZelpvcVJ6OVpqUTZpUE1HUWN3TWNJTEhwNWFUbTM4YklWRE5QUXdjY1dWREFuTHV2ZlNmWlFwbnpmckN3cklkUlpPNzdjSi1XM0tNOGhkbUlIZmNlSHoxNUxicVZfYTBOZkp2RFVheXRMaG9HMXR4ZnI0WjdJYlQ1RllyU1hXYWROVkQtYXdvZk5JdmFCUEp4MTJFdEI2TUJ1aUVDcGpONkRhV3BfQXBVV2VRVU8zZllwNnhETnFLZEs4YS10UDNsNlJPcjJhYzdfai05NVh6TC02N19zcWhwUnJmQk93S2fSAbQCQVVfeXFMTWIyS2NrcFR6WVdNVHAzSkJoWjZqc0lqVVdUMnVqYlFlY2k3ZXNXdDdWMjVNY0xyMFEzSHZILUJVNUlValEtQm4wNElxWkMzMUR4N1FXdEMwRFNjU2hTVTVZdkpadjhoMUFXLUR4Sy1GVmplendCZ2d6VlllOHljU05tYTJLTkZ0bGQ4M29lSGJoTDhSc3lIZldxTjJzdWRKNW41NHV0RUJKS2ZrOVJLMjB4SnVMdlVSZ2ViN1Z1QXZ5OFVqUXl3cDYxbEhZOFVBM3J6akVQRWNtZlU4WmI1NTJuc2ppU0pyT0VEc3lRTUFlOUFWSllYV1p1ZTZFVUlXOUc5aVhoRUhUZTcwTmxRZTRfaFJWQjZ4eXdTMzcyYVFFZkRKNHAwN0xBc2F6QnNvTlc1Z2c?oc=5",
      "source": "G1",
-     "date": "2026-12-23",
+     "date": "2026-12-22",
      "collected": false
     },
     {

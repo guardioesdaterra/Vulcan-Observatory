@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T19:59:51.486Z",
+ "generated_at": "2027-01-01T16:50:33.324Z",
  "cities": [
   {
    "slug": "caldas",
@@ -9,7 +9,7 @@
     "news": 40,
     "camara": 4,
     "photos": 18,
-    "species": 93,
+    "species": 94,
     "culture": 4,
     "pnab_links": 1,
     "ucs": 0,
@@ -38,7 +38,7 @@
    "name": "Águas da Prata",
    "uf": "SP",
    "counts": {
-    "news": 20,
+    "news": 17,
     "camara": 6,
     "photos": 18,
     "species": 299,
@@ -102,7 +102,7 @@
    "name": "Ibitiúra de Minas",
    "uf": "MG",
    "counts": {
-    "news": 11,
+    "news": 10,
     "camara": 6,
     "photos": 18,
     "species": 3,
@@ -198,7 +198,7 @@
    "name": "Vargem Grande do Sul",
    "uf": "SP",
    "counts": {
-    "news": 9,
+    "news": 7,
     "camara": 0,
     "photos": 0,
     "species": 44,

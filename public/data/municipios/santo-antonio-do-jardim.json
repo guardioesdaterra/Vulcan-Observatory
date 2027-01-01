@@ -5,10 +5,10 @@
  "ibge": 3548104,
  "lat": -22.1158,
  "lon": -46.68,
- "generated_at": "2026-12-31T19:59:51.486Z",
+ "generated_at": "2027-01-01T16:50:33.324Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "title": "Santo Antônio do Jardim",
    "description": "município brasileiro no estado de São Paulo",
    "extract": "Santo Antônio do Jardim é um município brasileiro do estado de São Paulo. Sua população estimada em 2025 pelo IBGE era de 6.243 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "qid": "Q1658504",
    "url": "https://www.wikidata.org/wiki/Q1658504",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "Próximo a Andradas - panoramio.jpg",
@@ -76,7 +76,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.1158,-46.68"
   },
   "inat": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "place_id": null,
    "box": {
     "swlat": -22.2658,
@@ -89,7 +89,7 @@
    "url": "https://www.inaturalist.org/observations?swlat=-22.2658&swlng=-46.83&nelat=-21.9658&nelng=-46.53&quality_grade=research",
    "species_url": "https://www.inaturalist.org/observations?swlat=-22.2658&swlng=-46.83&nelat=-21.9658&nelng=-46.53&quality_grade=research&view=species",
    "species_total": 456,
-   "observations_total": 1175,
+   "observations_total": 1176,
    "by_group": {
     "Aves": 148,
     "Mammalia": 14,
@@ -215,7 +215,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "name": "Câmara Municipal de Santo Antônio do Jardim",
    "site": "https://www.cmstojardim.sp.gov.br/",
    "items": [
@@ -254,7 +254,7 @@
    "what": "notícias do site da Câmara (leitura da página de notícias, sem feed disponível)"
   },
   "culture": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "counts": {
     "agente_cultural": 1
    },
@@ -277,7 +277,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -357,7 +357,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -367,7 +367,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "areas": [],
    "rivers": [],
    "springs": [],
@@ -380,7 +380,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "Formação territorial-administrativa",
@@ -462,7 +462,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "population": {
     "value": 6126,
     "year": 2022
@@ -484,12 +484,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "see": [],
    "stay": [],
    "source": "OpenStreetMap",
@@ -498,7 +498,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "Cachoeira Santo Antonio do Jardim",
@@ -516,7 +516,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "Área Visita \"T\" Leite, Hortifrutigranjeiros, Café",
@@ -603,7 +603,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "kind": "guia",
@@ -646,7 +646,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "RESERVA PARTICULAR DO PATRIMÔNIO NATURAL PARAÍSO",
@@ -664,7 +664,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "Notícia - Arte, sustentabilidade e cultura local no Projeto Jardim em Cena!",
@@ -689,9 +689,9 @@
     },
     {
      "title": "Previsão do tempo hoje para Santo Antônio do Jardim (SP): Sol, com nevoeiro de manhã; pancadas de chuva à tarde e à noite",
-     "url": "https://news.google.com/rss/articles/CBMixgJBVV95cUxQUEtTdS1OS0hfSUl4TW9IeUluckc5Ym5QbmQyMldpQUVYZ1VQWld1dFpXMmE2M1p3NUI4VnJfTk1DaDlzbnJLUFN2elhaajJfZ0FNMkJSNUpLZXo3aHFYV19tZ0ZhMXJ3RlctUVJGS19RekZfV3lOYjE5VEdPdWRyc1J1cVpSXzhOZXYta0dkcFVQaVFfOWxPUGxsZmNTXzQwMXpzLTlQN2pjNk9jWVd3d214aDU5Y1NuaXJwQnNnd2xfZXZYVE1zOTBlNXJLdVhEbkVEeEdzMldySExuelp6UmdpVFN6QldzQlZvM3ZTYmN1STdkUXlPZzJ2TmRHc1VkUUZzUFVGSURIbUd4VkhsODgzVlpLazVlY1N0ZmgzTEZERWY4T3kyM1lFc1VIRTdvUm1aOF9lZV94VkJvX2N0MmIwQzA4d9IB1AJBVV95cUxQZWsxQXpRMmpBemVZUm1XT21CMDYxVDd3dldGUzBKUTdFRUdlTThMLW4yX29UTDVsNFA4NXF5MmlmWmNrZXRQUUhfQ29vU0lQSVJQeWNpQ2VMMDJaZjNFMXZmNjZtbUM4cVZyWEM2Uk9vcjlCUExZWmYwS2dDWXVTLU9Hd0VxcjlxbTFVSVBadXNSMmd6T09EWGItTlZ1cFhfblpibnM0NEJYS21TcURlZ08tNTlVWHhPaVNrWFhiS1pLUVVPTWxrLUhQOFJvSlRhbk01SUtNYTd0N19KOHM4djBaU1pFYjgteW80T0ZlY3Npcy1JN1k4MVl0bFB2OF9NeHZkWVBJdTlIclpZRk95WXZPeGoxR0pPeEtjMWJHYXAzeXg5LXNKdzN6Rm5qZmEwUHNxREJrMDlrN1VLMGxPZUphbmR5bUx4R0ctQ2VuX0FVa2t3?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxPbFo1VjNHS29tei1oSk5PQ2VIQTUzWnBObUtiX0hxQzAwWU1NZWtyb2FmeDZZYVc1eXdWV1diNDYyOUNjZmJTTFJscE5yQWw3cU45S2JjTlF1RkVPakVzM3djazBaaHJMV3JzZy1JWjZFaUZ4YTJ3N0pQWUpuVV9IQktybUNoNTBMQ2RnM2s3NEl6b2hYR3JKX3pNLUFTNzdMWmJxX0ZjNUpMUWFDSWlyb0w4SFgyZFpSbVlTRUlJX093VWo1ZHRHMUx5LWxuNjktVkpIOFpOalRHOVdwWWhjeGRSUlY5VmFrczRVWlgtcEg2bFF4dmdiQmoyVG1vLWZKaXI1X01HbUtTQ0xvellqcHp0RllSdVk2LUhLLXZzck9iSEdEeUHSAbQCQVVfeXFMTWUwM3pNWFNmZEtUZHNVdk1JZlZNYVg1blJ0VWRTYk1vd1dueFZVZXhmU1FfaGc1Wi14NnZaU0tFby1kYmtMb1FHNmdNYXRsZ3Bkb0FPbXJEZUtqYVJqT3FheHBhMFZ3UkE3VGx4dEgyT25hU1dBWHhweTRjUG1LdFNKS25yWFZxTlZQczVpSE1wYURQeTlCRlo4cWFGWjNlcFVYWmRJRDNSOTlWNF9HTkt2X1lRSUUyNEpubWpiRG9tSkJwLUExNzBtZVVmT3U2Wm1VOEVzWGI1Q2RlUVNSUHVfQ1RRYVlYVTRpd1JvV2tDRWZHcXJaTGI1UW0zWmlrbnI5RDJsWWNma2xFaXg0RlNqdFNwbHA5XzdiMUt5RVNXUndyY2NWbm1vTUdOaDRuOHcxeEo?oc=5",
      "source": "G1",
-     "date": "2026-12-23",
+     "date": "2026-12-22",
      "collected": false
     },
     {

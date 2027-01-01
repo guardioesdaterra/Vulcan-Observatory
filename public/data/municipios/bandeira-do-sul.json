@@ -5,10 +5,10 @@
  "ibge": 3105301,
  "lat": -21.7278,
  "lon": -46.3858,
- "generated_at": "2026-12-31T19:59:51.486Z",
+ "generated_at": "2027-01-01T16:50:33.324Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "title": "Bandeira do Sul",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Bandeira do Sul é um município brasileiro do estado de Minas Gerais situado inteiramente dentro do bioma da Mata Atlântica. O estabelecimento e a ocupação do território estão diretamente correlacionados à expansão agrícola do Sul de Minas Gerais, confrontando ao norte com Botelhos, ao sul com Caldas, a leste com Campestre e a oeste com Poços de Caldas, a uma latitude 21º 43' 40\" sul e uma longitude 46° 23′ 9″ oeste, estando a uma altitude de 951 metros e possuindo uma área de 46,917km². Sua população estimada pelo IBGE em 2018 é de 5 713 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "qid": "Q1756203",
    "url": "https://www.wikidata.org/wiki/Q1756203",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "Bandeira do Sul - MG, Brazil - panoramio.jpg",
@@ -196,7 +196,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7278,-46.3858"
   },
   "inat": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "place_id": null,
    "box": {
     "swlat": -21.8778,
@@ -335,7 +335,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "name": "Câmara Municipal de Bandeira do Sul",
    "site": "https://sapl.bandeiradosul.mg.leg.br/",
    "items": [
@@ -358,7 +358,7 @@
    "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
   },
   "culture": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "counts": {},
    "total": 0,
    "items": [],
@@ -366,7 +366,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -446,7 +446,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -456,7 +456,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "areas": [],
    "rivers": [
     {
@@ -474,7 +474,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "História",
@@ -526,7 +526,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "population": {
     "value": 5943,
     "year": 2022
@@ -548,12 +548,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "see": [],
    "stay": [],
    "source": "OpenStreetMap",
@@ -562,7 +562,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "Cachoeira do Rio Pardo",
@@ -580,7 +580,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "Biblioteca Municipal \"Jaqueline de Melo Reis\"",
@@ -627,7 +627,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "kind": "mapa",
@@ -662,7 +662,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -671,13 +671,13 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
-     "title": "Previsão do tempo hoje para Bandeira do Sul (MG): Dia de sol com algumas nuvens e névoa ao amanhecer; noite com poucas nuvens",
-     "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxNdHZkaG94UENhYjlqa1IwamFMOHN3T1RHSEktNlMteGd0Y2p1RWNmZkNES2JtV2JzZ1J6ckd2NGdPS3N1NzR1NWdkU1BFYk9TOWMxU0NDcUZnS3VCOW5McTdpMGw4cVhYRzZ2eW9jSzlPUk5Hc3lCM1dqYVRmd0FLWVBQbURZc1hINFpwaHFXcWMwRXlBdXpVR0pKUi0tNGd3bmNpWDQ2akZ3VjdyUFVZbnRpQXE4OG5kdkhVWWZOVnd3S3VYODgxeFpxZHRSYU1KM1VzS1g1clRfcUZFUWRQNlpnclo0U0ozVUhGZUx5MFhXaldfcXJmSE8xak5XYXh3Y2pfTGFzbTlVWFVQUWU0OVF3Z3pLZXBBM0hjelMwN2tFTTVTcmxGaNIBtwJBVV95cUxOc19pVzk3Vm1pdW1sWXRLSnE4NnlTQWNEc2JFTU9ucV9PeFU1b0s0ZkNZT0piNUNwYVJ2Y29RTldqcEFnWG96alJFQVV6R2VENTRabmY3elU0dXNhMVQwUEF1X2twdVY3NGkteEdwekpnVk9XcVdRbnc4MHVVWm40N2FrMld1SHRNdEkwS0lvdTJON1lIMHZRTXdUM2ZiQmp0Zy16RWhZS3d2d2l4MU5GU2tvdERWRUxuNGNkcHlROHdIT2l0Qm9EU3d0ME1kLVFLSzdSdjdsb3hxeVdna3JrRXIzdkZfaUpRR0VsdmZFU2p0ckMwM09QX3hZNVRONkNyeGE4Z3BUYTNEZjdGRm1aTGk0VDc5U2RvWnhFcE9ncGNqcjdKRjZBcVBGWXV5SkY0bnJQbC1oVQ?oc=5",
-     "source": "G1",
-     "date": "2026-12-28",
+     "title": "Estado de Minas Gerais PREFEITURA MUNICIPAL DE BANDEIRA DO SUL",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVFkzYlZkZzJ4SWtXWXVhNVJnTUtMazAyeE5YNWl2SVRjbGFUeEdCS1NZQ3J5OHNTbkJudmF0S0dLQ0VEaFpmYzRVODNUREhUdzE4eVlyQTIyY040Wm1DX0dWWWdKc01pcWFhMXV2TG1Jay1BUEc1X2F0cjlTTmVvaTJLcEhtQjktSGdTNTBKYTB4US1JOGtOMjN3ZVhaWEJ2WU95Z3FRcmN2N25rOHFLVHZyREtBT3ZyeW1DQVRB?oc=5",
+     "source": "Prefeitura de Bandeira do Sul",
+     "date": "2027-01-01",
      "collected": false
     },
     {

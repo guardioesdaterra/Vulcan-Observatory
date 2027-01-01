@@ -5,10 +5,10 @@
  "ibge": 3151800,
  "lat": -21.7878,
  "lon": -46.5619,
- "generated_at": "2026-12-31T19:59:51.486Z",
+ "generated_at": "2027-01-01T16:50:33.324Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "title": "Poços de Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Poços de Caldas é um município brasileiro do estado de Minas Gerais, na Região Sudeste do país. Está localizado na Região Imediata de Poços de Caldas e na Região Geográfica Intermediária de Pouso Alegre. Segundo a estimativa do IBGE para 2024, possui 171 533 habitantes, sendo o 15º município mais populoso do estado e o mais populoso do Sul de Minas.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "qid": "Q817216",
    "url": "https://www.wikidata.org/wiki/Q817216",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "POÇOS DE CALDAS,M.G. DO ALTO DO BONDINHO - panoramio.jpg",
@@ -226,7 +226,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.7878,-46.5619"
   },
   "inat": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "place_id": 22254,
    "place": "Poços de Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=22254&quality_grade=research",
@@ -358,7 +358,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "name": "Câmara Municipal de Poços de Caldas",
    "site": "https://www.pocosdecaldas.mg.leg.br/",
    "items": [
@@ -456,7 +456,7 @@
    "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "counts": {
     "agente_cultural": 60,
     "outro": 1,
@@ -1790,7 +1790,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -1877,7 +1877,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "links": [
     {
      "status": "official: resultado preliminar da habilitação (edital de oportunidades)",
@@ -1896,7 +1896,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "areas": [
     {
      "name": "Parque Grande",
@@ -1943,7 +1943,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "História",
@@ -2049,7 +2049,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "population": {
     "value": 163742,
     "year": 2022
@@ -2071,7 +2071,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "Tombamentos: bens tombados no município",
@@ -2091,7 +2091,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "intro_pt": "O município fica sobre o Maciço Alcalino de Poços de Caldas. O artigo não atribui cada geossítio a um município; os abaixo estão no maciço.",
    "intro_en": "The municipality sits on the Poços de Caldas Alkaline Massif. The paper does not assign each geosite to a municipality; those below are in the massif.",
    "facts": [
@@ -2234,7 +2234,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "see": [
     {
      "name": "Balneário Doutor Mário Mourão",
@@ -2810,7 +2810,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "Cachoeira",
@@ -2953,7 +2953,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "Arte Ziriguidum",
@@ -3190,7 +3190,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "kind": "guia",
@@ -3233,7 +3233,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "name": "PARQUE NATURAL MUNICIPAL DA SERRA DE SÃO DOMINGOS",
@@ -3251,7 +3251,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2026-12-31T19:59:51.486Z",
+   "fetched_at": "2027-01-01T16:50:33.324Z",
    "items": [
     {
      "title": "Departamento Municipal de Eletricidade de Poços de Caldas – DME-PC",
@@ -3314,6 +3314,13 @@
      "url": "https://redeglobo.globo.com/sp/eptv/maiscaminhos/noticia/mais-caminhos-vista-recanto-japones-em-pocos-de-caldas.ghtml",
      "source": "Rede Globo",
      "date": "2026-12-28",
+     "collected": false
+    },
+    {
+     "title": "Previsão do tempo hoje para Poços de Caldas (MG): Sol e muitas nuvens à tarde; à noite ocorrem pancadas de chuva",
+     "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQNlZkd005WVZLdjlWVklmXzNpVTd4WlNwbE11THA2M25NVENhS3pVaVl6WTRiNE1tY0Uzd0RlNEIyOGFTMXo5czJ0dzE1TXZjUmpRbHAyV3h3V1UxV3FPMEZibTRZOGFNcy1ENVNmd0Q3VDV0LTM4WVM0S09nTVRZWW9fZUJnbDE0LVd0X3g4ekJ1WTN5MlNKcXVDZl9NVXIyQ29oQ2hlZTBxTDZCREVZVFdhWHE3WXlYSThabDh1a0plM1VObWpaWWprTUxrNm1HMmExNjhxWmRDR2toMDZYWXE0ZDBVQ2thNGU1N0VScFYxRGxjcDE0OWxXOUI5NWF1a0RucWZaXzRlajI4UFJmY2NDX1o0SEhXQTdPV0ZXMXM1UdIBsAJBVV95cUxQWHZOOW9jN2c1b3Rxd2FhWlZiY29RYXRHdndSbmQ0S3RxT0ZnX09UaERFd0VhMjNVd2FBdmNwT3Q5YllaSzZoXzIzd1NoWVptZDVvU253M2tENVhiXzVMdW5ZVUZSREt5NnVoUHJ6bm5sNXRyNExsUE4xS1FqYXVQU21UMW5GVkJTUzRDQVktSmgzU1hWNERRSnJ3OXR5NW9jWVNQWXNwVjhoSU05TV9FRE9haFZmRHJXWFZrRkVpNFcxdU8xbzVtWk5jNkQ2LUFsam9TNFRzbFYwUmdKdmkxVjFpNlFVQXN6dXJocWVLRmptYUpBOXhubHY4Z0c0Z3BXQmVDZlBzTHFWMG5CLVdNeTlBanlmaW5oSkI1QlQ3Nko4eDBXOWNQd1YwQXBudkZt?oc=5",
+     "source": "G1",
+     "date": "2026-12-27",
      "collected": false
     },
     {
@@ -3408,10 +3415,17 @@
      "collected": false
     },
     {
-     "title": "Justiça determina retomada do processo de licenciamento do Projeto Caldeira",
+     "title": "Justiça determina retomada do licenciamento ambiental do Projeto Caldeira",
      "url": "https://pocosja.com.br/noticia/cidade/caldas/2026/12/18/justica-retoma-licenciamento-projeto-caldeira/",
      "source": "Poços Já",
      "date": "2026-12-18",
+     "collected": false
+    },
+    {
+     "title": "Bebedouros instalados nas praças e parque forneceram 248 mil litros de água para população",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQS1BmNi1YSTJvSGlMa1J5eTBvU21xT2tFVEtFa3lLZmpnTFRadkFtWmx1S19GN1M4Nks2WkdjT2FlWG9Sa2xQbE9uSkpEOThvT0dxQW1ZMnY2Q0JTUWZSOEtVdGE5ZFc4a0JBdW9Oc2FTakZmMVZUOEdVWFNsandwWVJmbG1RWHowNlo0aldIbVRHeXBsZFF2SnFBNDFKMWthTXAzSDNlRGRUYkUzWU1WQTNTLWI1XzRWTlIxdzlHejJYM0ZESTIxTHFrczA?oc=5",
+     "source": "Prefeitura de Poços de Caldas",
+     "date": "2026-12-17",
      "collected": false
     },
     {
@@ -3485,8 +3499,8 @@
      "collected": false
     },
     {
-     "title": "Olhar Sulfuroso celebra memória, patrimônio e pertencimento em exposição fotográfica no Museu Histórico de Poços de Caldas",
-     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNeDhFWVFqcnFFdlpZYlR5WHloTF80d1BucjZMQmpBY0FMdUpKZmhYb09mUGhsX0k2TVJnUllDNmpHMkNBUHAyRjM4Q1MxdXN3NDJaWUItZGRocXhBM25hMjJMcUpMNzFsdEpPQzNWcnYxMFc0M3R1RUNKVUhJQlNpR2ZwSzcta1hfV3JOVlhnaDRqSEl1ZFBGZkdwYjdhb1RHZWJZaHZvRzFWeDRnZzJCd0ZCZUptNkdqR0xKa0VqakxIekNrODd0UFFyYmUzSEppUXhmbGV0aGxEWnlCZUZxcW9zVnpmWTJrQUE5UXRsVTM3Ym5iNFE?oc=5",
+     "title": "Rádio Libertas 99,5 FM lança novo site e amplia acesso à programação no ambiente digital",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNQnp3ZXRBSmdHRzc4Q29DSXNZMDBEb0FMUm1jRWdQMXhjTGhldk5lanMxR08xUVFGRjRZZEFaNmNCZnQ1el9zTmpJTWpxRFI1anE2bVlfV3RCY0VTSFp4UWZPSzZVMGJMVHhVMF9jakJYV2NCa19yYnhzOWdiZGFjR01BbTd6LVhLajV0eU9yS3hlVUNKSGdVS2ZGX0RZc2JDTjJTaEJhYjRuTklyMm9RUTF1R3BNWVJOVUtWS1JEYjc3ODhaNHp2WQ?oc=5",
      "source": "Prefeitura de Poços de Caldas",
      "date": "2026-12-14",
      "collected": false
@@ -3517,20 +3531,6 @@
      "url": "https://www.itatiaia.com.br/suldeminas/tcemg-suspende-licencas-de-instalacao-de-dois-projetos-de-terras-raras-em-pocos-de-caldas-e-caldas/",
      "source": "Rádio Itatiaia",
      "date": "2026-12-12",
-     "collected": false
-    },
-    {
-     "title": "TCE suspende licenciamento de mineração de terras raras no Sul de MG",
-     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/11/tce-suspende-licenciamento-de-projetos-de-mineracao-de-terras-raras-no-sul-de-mg.ghtml",
-     "source": "g1",
-     "date": "2026-12-11",
-     "collected": false
-    },
-    {
-     "title": "Terras raras: Prefeitura esclarece limites de sua atuação e apresenta ações de fiscalização e proteção ambiental",
-     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOMnFJSFY4cnBaQnpSRGh6ZVJoelI1NEhFR1lRcFJ1ZExnOVg4RUtFM3RQMmxnVS1vdVR0TV9IOHNQN2lfNW11dU5xNzRkazBabW5fYThJR09yUzVKZ283TzNFY0cwdEQ2WFNwY1NmVjNQVFE3TGY1WXV1YXBEc240a0xZVjNtbGJrd2RiYXFPbF9lQldFSHlGQzhveUdaTGNnU2xQWGtkZVd4TE5RYXdNZjBtQTlNd1BmcXFydGVJUHpiY19LQlNmV2Z0Vmlnb0lyd29UUDVGWjlOQnNsSTdvSGc0THo2ajBR?oc=5",
-     "source": "Prefeitura de Poços de Caldas",
-     "date": "2026-12-11",
      "collected": false
     }
    ]
