@@ -1,12 +1,12 @@
 {
  "schema": 1,
  "as_of": "2027-01-01",
- "generated_at": "2027-01-01T16:56:59.536Z",
+ "generated_at": "2027-01-01T19:24:43.030Z",
  "data_stamps": {
-  "summary": "2027-01-01T15:52:16.989Z",
+  "summary": "2027-01-01T18:53:38.229Z",
   "entities": null,
   "news": null,
-  "health": "2027-01-01T15:53:02.159Z"
+  "health": "2027-01-01T18:54:24.685Z"
  },
  "metrics": {
   "processos": 2047,
@@ -19,11 +19,11 @@
   "agentes_floresta": 22,
   "areas_protegidas": 5,
   "lugares": 81,
-  "noticias": 209,
+  "noticias": 213,
   "posts": 5,
   "pnab_links": 11,
   "canais": 41,
-  "fontes_ok": 28,
+  "fontes_ok": 29,
   "fontes_total": 32
  },
  "breakdowns": {
@@ -69,20 +69,20 @@
    "Andradas": 40,
    "Caldas": 40,
    "Poços de Caldas": 40,
-   "Águas da Prata": 17,
+   "Águas da Prata": 20,
    "Santo Antônio do Jardim": 15,
    "São João da Boa Vista": 13,
    "Divinolândia": 9,
    "Botelhos": 8,
    "São Sebastião da Grama": 8,
    "Vargem Grande do Sul": 7,
+   "Ibitiura de Minas": 5,
    "Bandeira do Sul": 4,
-   "Ibitiura de Minas": 4,
    "Santa Rita de Caldas": 4
   },
   "noticias_por_tema": {
-   "clima": 72,
-   "poder público": 70,
+   "clima": 73,
+   "poder público": 72,
    "água": 55,
    "radioatividade": 11,
    "terras raras": 11,

@@ -8,18 +8,10 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "complete": true,
- "generated_at": "2027-01-01T14:57:18.601Z",
- "data_as_of": "2026-12-31",
+ "generated_at": "2027-01-01T19:24:55.526Z",
+ "data_as_of": "2027-01-01",
  "featured": null,
  "items": [
-  {
-   "section": "noticias",
-   "date": "2026-12-16",
-   "title": "Previsão do tempo hoje para Ibitiúra de Minas (MG): Sol com aumento de nuvens e pancadas de chuva no fim da manhã e à tarde; à noite, temporal",
-   "source": "G1",
-   "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQOFNCTzROVmNOMndvSDlNMllXZUs0MUFWVVlkQUl4cldBbG8yOEkzTHBlM3RQdDFERlI4MkhOM1JSakxLUjhySldwdElYWnItR2hPV1pfOGl4N2RJU2ttMUtYMjNzSHJKdHNXZ2FDSExNbWRSUnVzUHdDRHFBcFJ2YjFUOTNuU1pWS1BpTk5wMmFodlkxT1dEVjMwYi0zaThCX29GRE1GS2xyNzE4Y3d5NFBheWFER2tfajNOWmdUQzBIb2x3SlpnMGNrRExOQzFJWEJDUkNMVVZhaVBHT044bUw0aUl0dzFOYmtiRDl4SzJUcmhfbUZzZXV6RWhkX3ZDU3dFSHh0R2dlZVFna0J5a1RTVmkyME3SAaYCQVVfeXFMTWlhSjU2elB3OU5GSHJod2MxRDc3WDNtck9XQlRWTHR2dmdVY3Job2NYYTFlZ0lYakFYdHZsNG9teTZlNFZMTXFRMWpHaVRtcGdDWXFYTjJvVEZ5b3ROb01QRlh6bmV3WEhLTWU5UGw1NngxekJHUkd4QXFnWldBeFBBNms4WHlVU2NOaFUtdHRoeFRQcGFwZExsLUF0X2d4dFJHVmxoZ3ZjeVZFX09VVlZkRDdkb2FjeWszVlZMMGZsbURrNGswTnVyUkxLWnA0Nks2emdlOEtzOEFVSmNjY1d0YjloaDBrQk9SejhSRlRFVldwdWNiOGVCdGhDdlJUMlNPV3NycDRmcEFTQjR5eWFvN1dqczhkZWdmUFZKSXh2YThvd25B?oc=5",
-   "license": ""
-  },
   {
    "section": "noticias",
    "date": "2026-12-16",
@@ -144,35 +136,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de Ibitiúra de Minas",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "ds",
    "url": "https://camaraibitiurademinas.mg.gov.br/"
   },
   {
    "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=21987&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/Ibiti%C3%BAra_de_Minas"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "pesquisa pública"
   },
   {

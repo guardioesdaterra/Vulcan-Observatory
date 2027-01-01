@@ -12,20 +12,20 @@
    "start": "2026-12-01",
    "end": "2026-12-31",
    "complete": true,
-   "data_as_of": "2026-12-31",
+   "data_as_of": "2027-01-01",
    "pages": 4,
    "headline": {
-    "noticias": 11,
-    "noticias_periodo": 10,
+    "noticias": 10,
+    "noticias_periodo": 9,
     "camara": 6,
     "cultura": 0
    },
    "file": "jornal-vulcao-ibitiura-de-minas-monthly-2026-12-31.pdf",
-   "bytes": 1336451,
+   "bytes": 1330665,
    "html": "jornal-vulcao-ibitiura-de-minas-monthly-2026-12-31.html",
    "data_json": "jornal-vulcao-ibitiura-de-minas-monthly-2026-12-31.json",
    "data_csv": "jornal-vulcao-ibitiura-de-minas-monthly-2026-12-31.csv",
-   "generated_at": "2027-01-01T14:57:19.512Z"
+   "generated_at": "2027-01-01T19:24:56.863Z"
   },
   {
    "id": "ibitiura-de-minas-weekly-2026-12-27",

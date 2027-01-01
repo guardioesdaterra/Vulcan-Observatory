@@ -12,7 +12,7 @@
    "start": "2026-12-01",
    "end": "2026-12-31",
    "complete": true,
-   "data_as_of": "2026-12-31",
+   "data_as_of": "2027-01-01",
    "pages": 4,
    "headline": {
     "noticias": 8,
@@ -21,11 +21,11 @@
     "cultura": 1
    },
    "file": "jornal-vulcao-sao-sebastiao-da-grama-monthly-2026-12-31.pdf",
-   "bytes": 1208978,
+   "bytes": 1211329,
    "html": "jornal-vulcao-sao-sebastiao-da-grama-monthly-2026-12-31.html",
    "data_json": "jornal-vulcao-sao-sebastiao-da-grama-monthly-2026-12-31.json",
    "data_csv": "jornal-vulcao-sao-sebastiao-da-grama-monthly-2026-12-31.csv",
-   "generated_at": "2027-01-01T14:57:24.027Z"
+   "generated_at": "2027-01-01T19:25:01.744Z"
   },
   {
    "id": "sao-sebastiao-da-grama-weekly-2026-12-27",

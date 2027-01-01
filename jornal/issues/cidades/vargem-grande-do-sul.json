@@ -12,20 +12,20 @@
    "start": "2026-12-01",
    "end": "2026-12-31",
    "complete": true,
-   "data_as_of": "2026-12-31",
+   "data_as_of": "2027-01-01",
    "pages": 4,
    "headline": {
-    "noticias": 9,
-    "noticias_periodo": 4,
+    "noticias": 7,
+    "noticias_periodo": 3,
     "camara": 0,
     "cultura": 0
    },
    "file": "jornal-vulcao-vargem-grande-do-sul-monthly-2026-12-31.pdf",
-   "bytes": 1214686,
+   "bytes": 1206252,
    "html": "jornal-vulcao-vargem-grande-do-sul-monthly-2026-12-31.html",
    "data_json": "jornal-vulcao-vargem-grande-do-sul-monthly-2026-12-31.json",
    "data_csv": "jornal-vulcao-vargem-grande-do-sul-monthly-2026-12-31.csv",
-   "generated_at": "2027-01-01T14:57:24.973Z"
+   "generated_at": "2027-01-01T19:25:02.898Z"
   },
   {
    "id": "vargem-grande-do-sul-weekly-2026-12-27",

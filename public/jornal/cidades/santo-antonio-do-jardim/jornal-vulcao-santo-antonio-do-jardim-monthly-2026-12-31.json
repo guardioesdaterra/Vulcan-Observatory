@@ -8,8 +8,8 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "complete": true,
- "generated_at": "2027-01-01T14:57:21.324Z",
- "data_as_of": "2026-12-31",
+ "generated_at": "2027-01-01T19:24:58.828Z",
+ "data_as_of": "2027-01-01",
  "featured": null,
  "items": [
   {
@@ -96,35 +96,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de Santo Antônio do Jardim",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "list",
    "url": "https://www.cmstojardim.sp.gov.br/"
   },
   {
    "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?swlat=-22.2658&swlng=-46.83&nelat=-21.9658&nelng=-46.53&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/Santo_Ant%C3%B4nio_do_Jardim"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "pesquisa pública"
   },
   {

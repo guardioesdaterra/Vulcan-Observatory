@@ -12,7 +12,7 @@
    "start": "2026-12-01",
    "end": "2026-12-31",
    "complete": true,
-   "data_as_of": "2026-12-31",
+   "data_as_of": "2027-01-01",
    "pages": 4,
    "headline": {
     "noticias": 8,
@@ -21,11 +21,11 @@
     "cultura": 3
    },
    "file": "jornal-vulcao-botelhos-monthly-2026-12-31.pdf",
-   "bytes": 1180800,
+   "bytes": 1183131,
    "html": "jornal-vulcao-botelhos-monthly-2026-12-31.html",
    "data_json": "jornal-vulcao-botelhos-monthly-2026-12-31.json",
    "data_csv": "jornal-vulcao-botelhos-monthly-2026-12-31.csv",
-   "generated_at": "2027-01-01T14:57:23.091Z"
+   "generated_at": "2027-01-01T19:25:00.793Z"
   },
   {
    "id": "botelhos-weekly-2026-12-27",

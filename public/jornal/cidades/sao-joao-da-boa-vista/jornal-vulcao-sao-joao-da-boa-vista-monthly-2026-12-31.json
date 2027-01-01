@@ -8,8 +8,8 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "complete": true,
- "generated_at": "2027-01-01T14:57:17.674Z",
- "data_as_of": "2026-12-31",
+ "generated_at": "2027-01-01T19:24:53.951Z",
+ "data_as_of": "2027-01-01",
  "featured": null,
  "items": [
   {
@@ -320,35 +320,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de São João da Boa Vista",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "sapl",
    "url": "https://www.saojoaodaboavista.sp.leg.br/"
   },
   {
    "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=25297&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/S%C3%A3o_Jo%C3%A3o_da_Boa_Vista"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "pesquisa pública"
   },
   {

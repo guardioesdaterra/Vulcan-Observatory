@@ -8,8 +8,8 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "complete": true,
- "generated_at": "2027-01-01T14:57:15.689Z",
- "data_as_of": "2026-12-31",
+ "generated_at": "2027-01-01T19:24:50.979Z",
+ "data_as_of": "2027-01-01",
  "featured": null,
  "items": [
   {
@@ -46,14 +46,6 @@
   },
   {
    "section": "noticias",
-   "date": "2026-12-17",
-   "title": "Prefeitura mobiliza equipes para recuperar áreas atingida...",
-   "source": "Prefeitura de Andradas",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9uWEFOc005VjBuQ2VHMTBSRjN4dDlJMkFxelU0Q0VadXlLb0JsUkt1Uzc4UGNCeWJTdF9rRmJ4LXg0WHJCd3o0UmM5T0NSN3dUUWloZVpn?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
    "date": "2026-12-21",
    "title": "Prefeitura de Andradas assina contrato com Santa Casa de Poços de Caldas para nova gestão do hospital",
    "source": "Prefeitura de Andradas",
@@ -74,14 +66,6 @@
    "title": "Prefeiturade Andradas",
    "source": "Prefeitura de Andradas",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRjVtRmtuUEdMUjNhNGp3YXpOVHROQ1ZUWlhZMktIWGpzX0lmSnJ4YldTUnZyV2hTTWRISkd3aVdYUDlFa3dLMFdJWWhIdmEwWS0ySWlXeWVuZlhSbU9JcC1Ba2Z0R3puTWhPbGtnVTRhR3N1d2FicHVUWWZHNWJSUmNnQjhlQXZiTHVvNEd2c0lDaXg5VHJOb2U5QlBodGpTclQ1d2pNYVdFb1FFUlp4QVJGNA?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-12-22",
-   "title": "Previsão do tempo hoje para Andradas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-   "source": "G1",
-   "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNeVhlTjRZV29NU3dwWXYxNkVNMVJ1dWlhYklVNUNacXhVdk0wbHNxVjl0S0VGcVR4UGpGNXhabmhVTldLMzF0SVJKMl9YR2hSTEVNWHVwM2xDa3l5LXZTYXpEVEYzcnFWQ3lMSGVfaWZ4MlNzY2FJUFAtWFdCSGFMNzBoWWZXc2dzM2hEdHF3UHpLYzVrY0hydk01WUFwdjBpaUdIZzJRaUxqa2owclc5M1pEN0tPaGdhcmJnUnVEQ0IyTVFlRDl3OGJ2YmhGQ09RZVdGTWs0OFlSLXhGZEpCWUxsYWgwMEFEcTA0cGNlWFA0c0l0MnJmdHBtLXJOb3B5ZVU4SGI4dmJMQnI5eHYwbzBZandKX2_SAaYCQVVfeXFMT2ViQ2VSNzR3anFYdUt4dWVxSXNudmh2ZzdFMWl2LTdORHA5NUh5bjlrV1JnRG9GT2g3b0VEUUlHQVZMS2M3RE1aRVBhUlhuS3hGM3VjbG8zTWZIZThGZjl6d3F3YnBvaHJWZ2loSjJOakR2YTBtVDktU1pyaUNHTDZmNEwzQ1BRNHhBTFZjNXJfSnBkb2h6Rm0xTUp0U1JIX2VVaGFINWFfekNRMFdad29JenNTb2JNdmpmSlBERWxoV2V2bnNwMjNWVGxBVW9DZzBoQ3hUTWZ5bnlMeVhKV2VTWk1sTC1IZm5ZaDJMM18wRnRDTEs0YW9rSUw5cEFOM1JZYWhzY2FtSWJ2c05HY3RaN2VVT25uZkZVSDRFeTFHeGxGRHJn?oc=5",
    "license": ""
   },
   {
@@ -111,14 +95,6 @@
   {
    "section": "noticias",
    "date": "2026-12-23",
-   "title": "PREFEITURA MUNICIPAL DE ANDRADAS",
-   "source": "Prefeitura de Andradas",
-   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05eVp6RFFDODVrNzIxYkpydmdzRThtYTgyS2xuTXBveGRwOXpKclZwcEN3c2thTTNDX0JaeXo5VVJhSlpYcktKQTdOaDlmZw?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-12-23",
    "title": "PREFEITURA DE ANDRADAS CELEBRA CONVÊNIO COM A RECEITA FED...",
    "source": "Prefeitura de Andradas",
    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOQjB5NGtldjNlQTBFVkZIQjJ5VzgtQ3huaEZiQUNvU2E3THczRGRDNHN5ajdYeVlZUkVZM2JYcTIzLWx3aVhYbDVwNElvRXp0OW5wS216eTJ5My00MFFxLU1xci03ZTBINDFrdU1ScDVWSTNkYXo3X01mN21HWl8zQ3JkWHJETmo3MTBKT2c4bTNrZjJhRkFkSDV0eEtDUnZsX0lqYU1aWDdXcWhqNWZBS3FQMA?oc=5",
@@ -135,9 +111,33 @@
   {
    "section": "noticias",
    "date": "2026-12-23",
+   "title": "PREFEITURA DE ANDRADAS PROMOVE MELHORIAS NA PRAÇA DO SETE DE SETEMBRO",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSXRKMEt4UkZjTmVWNFhHNHdoYnRYZ3ZVa2poTjhKX3BqTDVOTUJtNkVQX3BrVzI3X1JkRlJ5d0hCajVlV2d6bFowZ2ozdm5laGh6VDdHUmR2eHp3dGRGcUhtelp6X25rN0xOc2FkSG56OVVrcHRKREZBZzk4RkFYSUJ3SV9KOWxwcG5HMkhTWFozdUNhN1R0akNrU3RUTFFycml3YjA0cjZpTHN5Um1VLVdsMHU?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
    "title": "PREFEITURA DE ANDRADAS PROMOVE PROGRAMA MEU DENTISTA É ME...",
    "source": "Prefeitura de Andradas",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUzJEam9FeFN1ZEVqSVBvM3hJRl9HRUhDWnZTRHFreTdYRkJzTEk4WkpfeWJDNURsbEJ1QXpIZ2s2Vzg0Z0ZOdWNPRHNoaW15OXJCRi1pT0djRlczTDVSd3Rmanp1cEIySHlQbGhlRUZqWl9fb2E1RzZYbElqVm9ZWGJrNl80czRCc3hYVURlbUVEVzEtUDZFakFFSFdLR25ZUnpRZ0l2ejFSV2ZJWkFOOGRsSW1xQ0k?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
+   "title": "Prefeitura mobiliza equipes para recuperar áreas atingida...",
+   "source": "Prefeitura de Andradas",
+   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9uWEFOc005VjBuQ2VHMTBSRjN4dDlJMkFxelU0Q0VadXlLb0JsUkt1Uzc4UGNCeWJTdF9rRmJ4LXg0WHJCd3o0UmM5T0NSN3dUUWloZVpn?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-23",
+   "title": "Previsão do tempo hoje para Andradas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxPZDkzUS1yV3gxaDQyc3pQcDVxTVFDM0ZRaUJTZXlYU1c0dy14Q2hIaU5xbXJ4bUNoV21wVGN3UUFGcG8yaGVMbHc4Wk1adTFZVHpZNmJhcFV2Vlpzb0VUaU45OU9ySGtTRzZZNEhEcGNOOVVjRHFKNExiMGs2djdvVnVoeEVtV0Fza0ZsSDU2ak9YNFpleUxQZDBibWptOGVLcExET1JLRkVudTZsT20yX0VVM25Ic29wQ0R4RHl1V0FNS05XamZ5bDFMdkQ4Y1JNQmYtZ0RzN2wyeWgxSFN0SUlQWmlueWdocm9oRnN4V3V3Q0JuQVQ3N2RaU1RrOWM2azRZd09IVmExUG10VjJVUTd0WkVCQjVPS2JhOFVWRm7SAa8CQVVfeXFMUGw2WThuOWpfSlhhRGxWLWJqU0wzd1B4STd4MlNOTFlNUDV2VjZ3azl1ZS1pWjVrSEtRZWcwT3hkdmltckFQNkJEbEtOeDQwNXI2WVB0b1pnOC1MVEVnUmI2RFVWOXFONXNNbC1OUjRqd3VOeVNYMTNBRmpCWnl2ZWFMcDBLNzBad0lBTEFieG8tOWxfSUF6ZFVpSzZtZkl1cFJzNjNkS3Zqc0ZSS21jb0FpNEZUVGxnY0hpSEM3ajllaFZ1ZEVYWVR5NV9NVk1PUkJlbk04RWxvV1o4YnBVWXhDZzltdnRpeG4xeWtBZG92cXFVUFpLcTdiV18zSEJKLU9xaXk2SFU1a3FnNHRweERRMUYwUXFFM0E3YVpYOC10UUw1TGlBSGlSeHZDWEZr?oc=5",
    "license": ""
   },
   {
@@ -191,17 +191,9 @@
   {
    "section": "camara",
    "date": "2026-12-29",
-   "title": "Ofícios do Executivo nº 645 de 2026",
+   "title": "Ofícios do Executivo nº 640 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17674",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-12-29",
-   "title": "Ofícios do Executivo nº 642 de 2026",
-   "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17671",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17669",
    "license": ""
   },
   {
@@ -215,25 +207,17 @@
   {
    "section": "camara",
    "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 643 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17672",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
    "title": "Ofícios do Executivo nº 641 de 2026",
    "source": "Câmara Municipal de Andradas",
    "url": "https://sapl.andradas.mg.leg.br/materia/17670",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-12-29",
-   "title": "Ofícios do Executivo nº 646 de 2026",
-   "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17675",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-12-29",
-   "title": "Ofícios do Executivo nº 649 de 2026",
-   "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17678",
    "license": ""
   },
   {
@@ -247,30 +231,6 @@
   {
    "section": "camara",
    "date": "2026-12-29",
-   "title": "Ofícios do Executivo nº 643 de 2026",
-   "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17672",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-12-29",
-   "title": "Matérias Recebidas nº 135 de 2026",
-   "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17664",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-12-29",
-   "title": "Matérias Recebidas nº 137 de 2026",
-   "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17666",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-12-29",
    "title": "Ofícios do Executivo nº 648 de 2026",
    "source": "Câmara Municipal de Andradas",
    "url": "https://sapl.andradas.mg.leg.br/materia/17677",
@@ -279,17 +239,9 @@
   {
    "section": "camara",
    "date": "2026-12-29",
-   "title": "Ofícios do Executivo nº 640 de 2026",
+   "title": "Ofícios do Executivo nº 646 de 2026",
    "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17669",
-   "license": ""
-  },
-  {
-   "section": "camara",
-   "date": "2026-12-29",
-   "title": "Ofícios do Executivo nº 638 de 2026",
-   "source": "Câmara Municipal de Andradas",
-   "url": "https://sapl.andradas.mg.leg.br/materia/17667",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17675",
    "license": ""
   },
   {
@@ -303,9 +255,57 @@
   {
    "section": "camara",
    "date": "2026-12-29",
+   "title": "Matérias Recebidas nº 137 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17666",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 638 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17667",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Matérias Recebidas nº 135 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17664",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 649 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17678",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 645 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17674",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
    "title": "Matérias Recebidas nº 136 de 2026",
    "source": "Câmara Municipal de Andradas",
    "url": "https://sapl.andradas.mg.leg.br/materia/17665",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-12-29",
+   "title": "Ofícios do Executivo nº 642 de 2026",
+   "source": "Câmara Municipal de Andradas",
+   "url": "https://sapl.andradas.mg.leg.br/materia/17671",
    "license": ""
   },
   {
@@ -376,35 +376,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de Andradas",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "sapl",
    "url": "https://www.andradas.mg.leg.br/"
   },
   {
    "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=21674&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/Andradas"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "pesquisa pública"
   },
   {

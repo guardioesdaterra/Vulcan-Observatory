@@ -8,8 +8,8 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "complete": true,
- "generated_at": "2027-01-01T14:57:14.756Z",
- "data_as_of": "2026-12-31",
+ "generated_at": "2027-01-01T19:24:49.399Z",
+ "data_as_of": "2027-01-01",
  "featured": null,
  "items": [
   {
@@ -18,14 +18,6 @@
    "title": "Obra prevê contorno viário em Águas da Prata e melhorias na ligação com Poços de Caldas",
    "source": "pocosja",
    "url": "https://pocosja.com.br/noticia/cidade/2026/12/01/contorno-viario-aguas-da-prata/",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-12-01",
-   "title": "PREFEITURA DIVULGA PROGRAMAÇÃO ATUALIZADA DO “NATAL NO CA...",
-   "source": "Prefeitura de Águas da Prata",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQalY4WGxQVGtVSlFIR19ScFZ0cG01SDNGQnJBQ3lPczZPdVRSWkMxUTFKNjZqS2tMN05HclFKalIxOVFVRmdNbXpybE1CZ3ZhMUdTZ2pkamtGSjdzVmhOTVJLNVVIYUtMa1F1emxNTDNYbHdZUHZSX1NMMFg2dFdleG1HUU9RM3RLOFFra2k1a3F2VGt0WWRmZHJzTzdKVkxkbzQ4SzBpNldMTnAxd0huTjF4VFNCSUJ5MUJ3aG84enVKMmlBRWVjZHVadFZYcGh4TVFUVnpB?oc=5",
    "license": ""
   },
   {
@@ -71,14 +63,6 @@
   {
    "section": "noticias",
    "date": "2026-12-23",
-   "title": "Notícia - Prefeitura de Águas da Prata emite alerta de saúde pública sobre a prevenção à raiva humana e cui...",
-   "source": "Prefeitura de Águas da Prata",
-   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNZ284QmZBelRTRjkyMzdLR0FzSTMzbWttNmRvdEFCeVljVE5wOFNtX19QalAwVl82a0RFcTRKYlJaczdiLXBNemItQUx3SG81QkJGQnl5b0piV2RaVEU0TDlseDNabVZVNHAzZ1BEMVdza2RsSVFyQTNheGdMMmhUSTMzSmVVLTZQTk9QOEx0aF8ta0duWnZZRV9Jc01YS0c1QkVIZndZRFAwQmFKOXhrS3ZseHl1ZGo0QWh4bE9OZTR5RGd5NmtQVDYtcW9IWkdjbncwWm9nazR0Wl9PMVI2SW0tekp0LW1MWFV2MHV4UmQ1bXpjUF9zYXVUVHZzM08xbi1oVldxamRnblBSN09Bbmdn?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-12-23",
    "title": "Prefeitura de Águas da Prata orienta empresas e MEIs sobr...",
    "source": "Prefeitura de Águas da Prata",
    "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxNaDJzY3FRWlUwYlhvRjR0LVFvNkNOb2JISG5NX2paZVJrVVdfeEkzamw0OURDZGdWV21wLTQ4X250Uld6S2RHM0dQeGZkQmVISmxKZDBTd0UyOHhod1ZZZVhwbFZFQUZKRDMtWGMzSHlkc3U3TzJQR3cwNXRaeGg4X3pBaVNybDNqVHktMTZYWXZnY0VrWDJBcTBiMVUtM1pLNzl3aHNxbkMwZjcxcXp3cnBxU1VTa0FlNjVoUHJNMlFBMzliRXRlLWpsY29MVlZBOWdER3BMZzRWSklhR0FZOWUyc2pLVHNVdDRTN1dwdFBkMHd3cXEwZVZWVEhjdHhYRTNuRzdscDR2NDA0R1JiOFZoRVo?oc=5",
@@ -94,10 +78,10 @@
   },
   {
    "section": "noticias",
-   "date": "2026-12-29",
+   "date": "2026-12-31",
    "title": "Prefeitura Municipal de Águas da Prata",
    "source": "Prefeitura de Águas da Prata",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWERHNU01QnZlcHlPRzdjMUJjd1RJdjIxejVFQXlmRExqUmlMWjVhR3lEUzNhUm85QjRnMUkwS3kwX2tJVzdSVnFVVjVHd2pRczBDcENJRWtiOUJpbmZya1k0VERhQ1lESm44YnhSWjJoQnl5RWpteTlSVmlPaWl3M3N1dkpVdTNVRVdfS3RPeUFmMWZkbzJrUlBYaW9BdTgxOTd0M1A1elR1TThUdVgwSkZCeWQzSzQ0?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTThIMVI2bWZSaEx5eUhpYW9CNWxZNkowY0UtNEotMFFNMFZncUM3eWVnREp5aDFRX1d3MVBKNnNpLWNRVUE3RFdmVDZVNWctN3QzLVljUVRWcHFIYTdhLTIwbktueTNOM3pySmpmOFRGcERPTHNDSWRVTC0yMTI0d0RXa0F2YnJnWFIyN2lEazg2YmNEZFpzM3BURzVVUkI0M3NXSkpsX1lpbURZWEhPV0gyRFdCLThP?oc=5",
    "license": ""
   },
   {
@@ -232,35 +216,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de Águas da Prata",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "ds",
    "url": "https://www.cmaguasdaprata.sp.gov.br/"
   },
   {
    "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=24751&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/%C3%81guas_da_Prata"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "pesquisa pública"
   },
   {

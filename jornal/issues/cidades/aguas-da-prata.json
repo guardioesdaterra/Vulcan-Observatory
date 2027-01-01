@@ -12,20 +12,20 @@
    "start": "2026-12-01",
    "end": "2026-12-31",
    "complete": true,
-   "data_as_of": "2026-12-31",
+   "data_as_of": "2027-01-01",
    "pages": 4,
    "headline": {
-    "noticias": 20,
-    "noticias_periodo": 11,
+    "noticias": 17,
+    "noticias_periodo": 9,
     "camara": 6,
     "cultura": 12
    },
    "file": "jornal-vulcao-aguas-da-prata-monthly-2026-12-31.pdf",
-   "bytes": 1351634,
+   "bytes": 1351799,
    "html": "jornal-vulcao-aguas-da-prata-monthly-2026-12-31.html",
    "data_json": "jornal-vulcao-aguas-da-prata-monthly-2026-12-31.json",
    "data_csv": "jornal-vulcao-aguas-da-prata-monthly-2026-12-31.csv",
-   "generated_at": "2027-01-01T14:57:15.641Z"
+   "generated_at": "2027-01-01T19:24:50.744Z"
   },
   {
    "id": "aguas-da-prata-weekly-2026-12-27",

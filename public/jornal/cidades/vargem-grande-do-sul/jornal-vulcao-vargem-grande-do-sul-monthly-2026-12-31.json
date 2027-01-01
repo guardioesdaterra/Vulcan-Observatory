@@ -8,8 +8,8 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "complete": true,
- "generated_at": "2027-01-01T14:57:24.068Z",
- "data_as_of": "2026-12-31",
+ "generated_at": "2027-01-01T19:25:01.806Z",
+ "data_as_of": "2027-01-01",
  "featured": null,
  "items": [
   {
@@ -31,24 +31,16 @@
   {
    "section": "noticias",
    "date": "2026-12-28",
-   "title": "Moradores de Vargem Grande do Sul reclamam de água suja nas torneiras",
+   "title": "Água suja sai de torneiras e afeta rotina em Vargem Grande do Sul, SP",
    "source": "G1",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxPaDYxUHZpeG1PbjNHNVFfM2Jqa3VXTG4xRFJPOG5QczQ0dmpzbHZPRHBaamx0OWxlcTQxWlBaZFREY1k5bjl2SU5sRmNGSHZmdVBVRDFjVzVXRlY2c0pMZHd4SnJJWGUxYVRxTkwyYXhaZ1J6cm9KaGRXMzJORVFmT2VoWU5URGtoOGh4Y05FazlfQllaeDFSTVBqMkR0RGN4V1J3OEJpNFowejd4dzNjNEl2ZndoNS03cU80VktORWI1X1lScjd1dGczWTNQN0RfdHM3akZOMWtyWHltQmFnLVBrdEtzc1NWdWlPeGRvalVDXzdHOVHSAYQCQVVfeXFMUEI0LVJBMnpfUU05anhtaHdZVFhzZXVGUWJCSnBBWUFMQVRWYzdYSzRRbFhTOFFDZlJXU3ppOUU0QjQ1dUpQcGd3R0lNT1ZDYk45Q25NZnVzcFNxU2k3LTEzVkFhX3p0NXJhcFF6d1g1b0puclRpd0tkRTRCVFduM0hVeU1NODVjQkNkUkFHNVJ2MWtuUExaMTR1R2J0WUpIaS0tMkR4aGFQc1RRdXZPTUpPQjRobjhyTE5CUUxvOFU2b3VzQm83RlZVXzJsNThXUjRsR0otUzd2S2dTak80ZXgxNGxCV2RHUXVWcFJHa0w1a1dXcEM2Q2Y1SmJDYVJLLVRoM3E?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-12-28",
-   "title": "Vídeo: Água suja sai de torneiras e afeta rotina em Vargem Grande do Sul, SP | São Carlos e Araraquara",
-   "source": "G1",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOb2MyV1pBdkw2aVJWWjZpLXZDRnJXSE9uT0hsYU91S20zU0QySGgxNkFnUjA0ZmxlOE9MRmRhWWJsc2s3X0IwamRGRHFvQVFCeVBQS2FJaGtNVDVBbEpjQ0cxaExxZzRmNDljYklnN2NFaXBfV0ktUXdzZUtsUVV6LURFNFJzc29hRTVPZmo0Vk1EelRiWHJnZGV5SnFpenRuSWQ1ejNLRmRXZXpoSWxrRFI1YzZlSm8tTHB3bXZCZ0JmNGtSeklZQTBGOA?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOb2MyV1pBdkw2aVJWWjZpLXZDRnJXSE9uT0hsYU91S20zU0QySGgxNkFnUjA0ZmxlOE9MRmRhWWJsc2s3X0IwamRGRHFvQVFCeVBQS2FJaGtNVDVBbEpjQ0cxaExxZzRmNDljYklnN2NFaXBfV0ktUXdzZUtsUVV6LURFNFJzc29hRTVPZmo0Vk1EelRiWHJnZGV5SnFpenRuSWQ1ejNLRmRXZXpoSWxrRFI1YzZlSm8tTHB3bXZCZ0JmNGtSeklZQTBGONIB2gFBVV95cUxPOTVhOHNmQm5CU0MyWThlOThPVTlKTy1vVkpWUlNyU3l6ZWI4emlhN3RMcUs1NndZMWNtOU1kang1eVYwa3BIWEdzcmxsX3hvYmNTQWpOOWtSZUl0TVk0VFZ1QkxLWmdJbTd1R0ZycjUwV2VKd25XRS1GbW9xUFRVZjlTcWxtYmRfSnFzeEV0QXJNb05PdGhBa3dFcFdqZ2dRRXk2a0wxMWs2emowdnVkbVl4Q1YwOGxBSGpwWWMtZmhMOXVWNE9kd2F0Q1dkRW11RkdHX2hteU9DQQ?oc=5",
    "license": ""
   }
  ],
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "títulos e links"
   },
   {
@@ -59,24 +51,24 @@
   },
   {
    "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=25381&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/Vargem_Grande_do_Sul"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "pesquisa pública"
   },
   {

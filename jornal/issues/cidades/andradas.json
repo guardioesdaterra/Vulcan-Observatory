@@ -12,7 +12,7 @@
    "start": "2026-12-01",
    "end": "2026-12-31",
    "complete": true,
-   "data_as_of": "2026-12-31",
+   "data_as_of": "2027-01-01",
    "pages": 4,
    "headline": {
     "noticias": 40,
@@ -21,11 +21,11 @@
     "cultura": 8
    },
    "file": "jornal-vulcao-andradas-monthly-2026-12-31.pdf",
-   "bytes": 1376316,
+   "bytes": 1379018,
    "html": "jornal-vulcao-andradas-monthly-2026-12-31.html",
    "data_json": "jornal-vulcao-andradas-monthly-2026-12-31.json",
    "data_csv": "jornal-vulcao-andradas-monthly-2026-12-31.csv",
-   "generated_at": "2027-01-01T14:57:16.685Z"
+   "generated_at": "2027-01-01T19:24:52.294Z"
   },
   {
    "id": "andradas-weekly-2026-12-27",

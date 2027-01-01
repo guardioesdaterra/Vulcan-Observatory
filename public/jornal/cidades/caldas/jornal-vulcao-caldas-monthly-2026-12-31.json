@@ -8,8 +8,8 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "complete": true,
- "generated_at": "2027-01-01T14:57:12.409Z",
- "data_as_of": "2026-12-31",
+ "generated_at": "2027-01-01T19:24:46.111Z",
+ "data_as_of": "2027-01-01",
  "featured": null,
  "items": [
   {
@@ -82,6 +82,14 @@
    "title": "Previsão do tempo hoje para Caldas (MG): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
    "source": "G1",
    "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOSHN2ZFp2SjN4WEpoZGVCMmEtVERUUHd0RW4xTkNiQ3BOUzl5b25fR1R0Q1BIMkwtMDF6MXREeHZQVFNpMVVVUlV2VkhaRTRjaFZmXzE5VE5ZM01kNmZfUjFqYmptbU1rYnpuSmhHOFVDUGxpbXEycV81WUs0TnNlQVhTNnVaSy1jWTM0a0t4cE5TZ3ZvS0F2eFY1Z21tOC1mZlZ5WlZkR3k3TEM5SllyUEVjOVZyUnY2ME5RYWpQcXBVWXgxeHJYRnBiaVFCX3dZaHlqa1E2V3h1Sk1rYjktckZpQTQ3WVZMNXFRREhvSlBsR2NqXzlyeEJLX25aYnd3R2FTS2xrS0JhU2hTT1d3dHUweGVSbGJKQ05IZ2FfZjNPVjc5V2kxTlJEU1BkSEk5clVvNdIBwwJBVV95cUxOZjVMUEI3Q1FTWVBzU2c0V2JqTmlnbUFfa2c2NTd0dEI2RlJnLURCTWhELUhoMDFzMzV2bmVjTjhJSjNtd0h2NUxkTWZUbEQwRkZaYjRxdGZuc0g4MEg3dzJTRy05LXh0VGxtcjVVUnZaZTBId282aE9TTjk1TE5ncmc4RFJHVWJON3J1Z25tb2R2dEVjOEo4d2NKQV80VEc1MlU0R2RzMUphc2l5TjJPZmRKNEJpZlFUUGxxRU5YeHVVVjlXVUtjSk5VZUZZR1U0NjhsLWJxejU1dVFUck9zUVhzTHNBaGNfQ3BjLVhUalVXUHV1SXdHT2RGVTBMVmd3NEktaFJwell4WWtEai1aaXJMSS0tQVhPVU9zakdSbXVrUndvTEQzZGJsVkZ5WHFjOFdjQ0hobGtvTTRGM2hXaWc4cw?oc=5",
+   "license": ""
+  },
+  {
+   "section": "noticias",
+   "date": "2026-12-21",
+   "title": "Justiça de Minas libera continuidade do licenciamento de mina de terras raras na região",
+   "source": "Portal da Cidade - Andradas",
+   "url": "https://andradas.portaldacidade.com/noticias/cidade/justica-de-minas-libera-continuidade-do-licenciamento-de-mina-de-terras-raras-na-regiao-0612",
    "license": ""
   },
   {
@@ -160,35 +168,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de Caldas",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "list",
    "url": "https://camaracaldas.mg.gov.br/"
   },
   {
    "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/Caldas"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "pesquisa pública"
   },
   {

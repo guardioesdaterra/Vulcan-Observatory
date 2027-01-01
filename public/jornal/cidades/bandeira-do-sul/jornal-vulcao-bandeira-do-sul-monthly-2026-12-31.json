@@ -8,8 +8,8 @@
  "start": "2026-12-01",
  "end": "2026-12-31",
  "complete": true,
- "generated_at": "2027-01-01T14:57:19.555Z",
- "data_as_of": "2026-12-31",
+ "generated_at": "2027-01-01T19:24:56.915Z",
+ "data_as_of": "2027-01-01",
  "featured": null,
  "items": [
   {
@@ -18,14 +18,6 @@
    "title": "Previsão do tempo hoje para Bandeira do Sul (MG): Sol com muitas nuvens e pancadas de chuva à tarde; à noite ocorre temporal",
    "source": "G1",
    "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPMzJxQWI4YjJ1a0o2NTA3Qnc0UlJ0MTRlclRkdHNOSm9DMWtSVG55MG1sOXBWdTQwMTN5VDVoQ1VFOFI3dUVKMmpfSkotbDNBQmRuZXI4WjJJNEl6M3NQV3ppQ1g5WEduLWh3S0FNZ2VzVnUtUm1XUmFNUFVxd0dYd05MTUxVVjlvLUtMWGxhd0ZUZ3MyalJTdEhIVUtZSzBvZVZoNTItbFZybGVhaGpGRmJ2dm05LXZBT1BLRUoxM3VqNzduM3dzSFdpQUc0dVpIbktmWWxOaVRiOTVTZ1FBbFNvUjJ3ZllZZlVvbDJ3QU5jYzRsNXZHemFZaGZfbHJEZ2VSYktjcTZWaVdPNVFGLTdSVWXSAaMCQVVfeXFMTXZlTVFVY2p1OWpwWDdSVzg2WXZUeWw5TGQwNFRvSGhLaHJqWk1qNzJKYVNEV19CQU9WQ2oya3AzMHA4aW0xQkJ1MXR4Mldib3VEWXd5YVVDX3gwODdPLTM1eDBxMGFDbVZJMHlUUE8wTHFuX2hGSWZsaVM0SUxLa3RDLXhKTVRDTWtRVjAxX3JjS1VTTWFmcFJaZDBFVE1UdV85MkxCbjMtZExFTHdpSUhpYlVOZWRfbDhkN0hMWGxzX2M4X3RxTnh3R3JZamk2WlJsZFg4UkNpQ2JfaGNNVW1vNGg3LWZUTDNnU3FoVVBZSTVzcFAtYXpTUVFUdE9uNGFQOV9uM2VNZ1l5SUhRWFZvQUF6TVhmOU43aGR4QU9FQlRB?oc=5",
-   "license": ""
-  },
-  {
-   "section": "noticias",
-   "date": "2026-12-28",
-   "title": "Previsão do tempo hoje para Bandeira do Sul (MG): Dia de sol com algumas nuvens e névoa ao amanhecer; noite com poucas nuvens",
-   "source": "G1",
-   "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxNdHZkaG94UENhYjlqa1IwamFMOHN3T1RHSEktNlMteGd0Y2p1RWNmZkNES2JtV2JzZ1J6ckd2NGdPS3N1NzR1NWdkU1BFYk9TOWMxU0NDcUZnS3VCOW5McTdpMGw4cVhYRzZ2eW9jSzlPUk5Hc3lCM1dqYVRmd0FLWVBQbURZc1hINFpwaHFXcWMwRXlBdXpVR0pKUi0tNGd3bmNpWDQ2akZ3VjdyUFVZbnRpQXE4OG5kdkhVWWZOVnd3S3VYODgxeFpxZHRSYU1KM1VzS1g1clRfcUZFUWRQNlpnclo0U0ozVUhGZUx5MFhXaldfcXJmSE8xak5XYXh3Y2pfTGFzbTlVWFVQUWU0OVF3Z3pLZXBBM0hjelMwN2tFTTVTcmxGaNIBtwJBVV95cUxOc19pVzk3Vm1pdW1sWXRLSnE4NnlTQWNEc2JFTU9ucV9PeFU1b0s0ZkNZT0piNUNwYVJ2Y29RTldqcEFnWG96alJFQVV6R2VENTRabmY3elU0dXNhMVQwUEF1X2twdVY3NGkteEdwekpnVk9XcVdRbnc4MHVVWm40N2FrMld1SHRNdEkwS0lvdTJON1lIMHZRTXdUM2ZiQmp0Zy16RWhZS3d2d2l4MU5GU2tvdERWRUxuNGNkcHlROHdIT2l0Qm9EU3d0ME1kLVFLSzdSdjdsb3hxeVdna3JrRXIzdkZfaUpRR0VsdmZFU2p0ckMwM09QX3hZNVRONkNyeGE4Z3BUYTNEZjdGRm1aTGk0VDc5U2RvWnhFcE9ncGNqcjdKRjZBcVBGWXV5SkY0bnJQbC1oVQ?oc=5",
    "license": ""
   },
   {
@@ -48,35 +40,35 @@
  "sources": [
   {
    "name": "Imprensa (Google News, Bing News, feeds oficiais)",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "títulos e links"
   },
   {
    "name": "Câmara Municipal de Bandeira do Sul",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "sapl",
    "url": "https://sapl.bandeiradosul.mg.leg.br/"
   },
   {
    "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "ODbL"
   },
   {
    "name": "iNaturalist",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC0/CC BY-NC por observador",
    "url": "https://www.inaturalist.org/observations?swlat=-21.8778&swlng=-46.5358&nelat=-21.5778&nelng=-46.2358&quality_grade=research"
   },
   {
    "name": "Wikipédia",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "CC BY-SA 4.0",
    "url": "https://pt.wikipedia.org/wiki/Bandeira_do_Sul"
   },
   {
    "name": "IBGE · MUNIC",
-   "collected": "2026-12-31",
+   "collected": "2027-01-01",
    "license": "pesquisa pública"
   },
   {
