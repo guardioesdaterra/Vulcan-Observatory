@@ -1,7 +1,7 @@
 <template>
   <main class="subtitle-page">
     <SubtitleEditor :locale="uiLocale" :transcribe="transcribe" :embedded="embedded" :initial="initial" :source="source" :apply="apply" :apply-label="applyLabel" />
-    <nav v-if="!embedded" class="subtitle-return" :aria-label="l('Outras ferramentas','Other tools')"><NuxtLink to="/editor/video/">{{ l('Abrir Corta! para criar reels','Open Corta! to create reels') }} ↗</NuxtLink></nav>
+    <nav v-if="!embedded" class="subtitle-return" :aria-label="l('Outras ferramentas','Other tools')"><NuxtLink to="/ferramentas/editor/#video">{{ l('Abrir Corta! para criar reels','Open Corta! to create reels') }} ↗</NuxtLink></nav>
   </main>
 </template>
 <script setup lang="ts">

@@ -62,9 +62,9 @@
 
     <p class="ft-more">
       <NuxtLink to="/contribuir" class="btn">{{ L('Contribuir', 'Contribute') }}</NuxtLink>
-      <NuxtLink to="/editor/imagem" class="btn line">{{ L('Vulcão Editor · imagem', 'Vulcão Editor · image') }}</NuxtLink>
-      <NuxtLink to="/editor/audio" class="btn line">{{ L('Vulcão Áudio', 'Vulcão Audio') }}</NuxtLink>
-      <NuxtLink to="/editor/video" class="btn line">{{ L('Vulcão Edits · vídeo e reels', 'Vulcão Edits · video and reels') }}</NuxtLink>
+      <NuxtLink to="/ferramentas/editor/#pintura" class="btn line">{{ L('Vulcão Editor · imagem', 'Vulcão Editor · image') }}</NuxtLink>
+      <NuxtLink to="/ferramentas/editor/#audio" class="btn line">{{ L('Vulcão Áudio', 'Vulcão Audio') }}</NuxtLink>
+      <NuxtLink to="/ferramentas/editor/#video" class="btn line">{{ L('Vulcão Edits · vídeo e reels', 'Vulcão Edits · video and reels') }}</NuxtLink>
       <NuxtLink to="/ferramentas/legendas" class="btn line">{{ L('Vulcão Legendas · legendas de vídeo', 'Vulcão Legendas · video captions') }}</NuxtLink>
       <a href="https://github.com/VulcanObservatory" target="_blank" rel="noopener noreferrer" class="btn line">{{ L('Todos os repositórios', 'All repositories') }}</a>
     </p>
@@ -94,9 +94,9 @@ const estatico = (p?: string) => !!p && p.endsWith('/')
 const HUB: { slug: string; nome: string; to: string; cat: string; pt: string; en: string }[] = [
   // Uma entrada por destino real. O que virou aba do editor aponta para a aba,
   // e a lista de forks (FERRAMENTAS, em content/ferramentas.ts) continua inteira abaixo.
-  { slug: 'editor', nome: 'Vulcão Editor', to: '/editor/imagem/', cat: 'imagem', pt: 'Editor de imagem: foto, camadas, filtros e PSD. Áudio e vídeo ficam nas abas ao lado.', en: 'Image editor: photo, layers, filters and PSD. Audio and video are in the tabs beside it.' },
-  { slug: 'audio', nome: 'Vulcão Áudio', to: '/editor/audio/', cat: 'audio', pt: 'Editor de áudio: corta, junta, aplica fade e normaliza', en: 'Audio editor: cut, join, fade and normalise' },
-  { slug: 'reels', nome: 'Vulcão Edits', to: '/editor/video/', cat: 'video', pt: 'Editor de vídeo: cortes, reels e legendas', en: 'Video editor: cuts, reels and captions' },
+  { slug: 'editor', nome: 'Vulcão Editor', to: '/ferramentas/editor/#pintura', cat: 'imagem', pt: 'Editor de imagem: foto, camadas, filtros e PSD. Áudio e vídeo ficam nas abas ao lado.', en: 'Image editor: photo, layers, filters and PSD. Audio and video are in the tabs beside it.' },
+  { slug: 'audio', nome: 'Vulcão Áudio', to: '/ferramentas/editor/#audio', cat: 'audio', pt: 'Editor de áudio: corta, junta, aplica fade e normaliza', en: 'Audio editor: cut, join, fade and normalise' },
+  { slug: 'reels', nome: 'Vulcão Edits', to: '/ferramentas/editor/#video', cat: 'video', pt: 'Editor de vídeo: cortes, reels e legendas', en: 'Video editor: cuts, reels and captions' },
   { slug: 'converter', nome: 'Conversor', to: '/ferramentas/converter/', cat: 'video', pt: 'Converte e corta vídeo e áudio no navegador', en: 'Converts and cuts video and audio in the browser' },
   { slug: 'legendas', nome: 'Vulcão Legendas', to: '/ferramentas/legendas/', cat: 'video', pt: 'Editor de legendas: tempos, atalhos, SRT/VTT e vídeo com a legenda queimada', en: 'Subtitle editor: timings, shortcuts, SRT/VTT and video with burned-in captions' },
   { slug: 'excalidraw', nome: 'Excalidraw', to: '/ferramentas/excalidraw/', cat: 'imagem', pt: 'Quadro branco livre, desenho à mão', en: 'Free whiteboard, freehand drawing' },

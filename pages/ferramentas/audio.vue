@@ -1,16 +1,16 @@
 <template>
   <div class="vo-redir">
-    <p>Esta página virou aba do editor: <NuxtLink to="/editor/audio/">/editor/audio/</NuxtLink>.</p>
+    <p>Esta página virou aba do editor: <NuxtLink to="/ferramentas/editor/#audio">/ferramentas/editor/</NuxtLink>.</p>
   </div>
 </template>
 
 <script setup lang="ts">
-// Redirect permanente para /editor/audio/.
+// Redirect permanente para a aba de audio do editor.
 // A borda da Cloudflare já responde 301 nas URLs sem query; quando a URL chega com
 // query string (o Pages normaliza a barra final antes de a rota casar), o redirect
 // sai aqui, mantendo a query.
 definePageMeta({ dedicatedContribution: true })
-const DEST = '/editor/audio/'
+const DEST = '/ferramentas/editor/#audio'
 useHead(() => ({
   title: 'Vulcão Áudio · Observatório do Vulcão',
   meta: [
