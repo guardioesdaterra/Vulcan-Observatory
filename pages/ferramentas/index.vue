@@ -211,6 +211,16 @@ watch(q, (termo) => { if (termo.trim()) acervoAberto.value = true })
     mask-image: linear-gradient(90deg, #000 0 var(--ft-edge), transparent var(--ft-edge) calc(100% - var(--ft-edge)), #000 calc(100% - var(--ft-edge)) 100%);
   }
 }
+
+/* P40: a mesma mascara vale para o canvas do dock vulcao (canvas.vdock-cv), que
+   tambem desenha pixel art em tela cheia por baixo do conteudo. Se ele estiver
+   montado nesta rota, para de vazar pelo vao; se nao estiver, a regra e inerte. */
+@media (min-width: 761px) {
+  :global(html:has(main.ft) canvas.vdock-cv) {
+    -webkit-mask-image: linear-gradient(90deg, #000 0 var(--ft-edge), transparent var(--ft-edge) calc(100% - var(--ft-edge)), #000 calc(100% - var(--ft-edge)) 100%);
+    mask-image: linear-gradient(90deg, #000 0 var(--ft-edge), transparent var(--ft-edge) calc(100% - var(--ft-edge)), #000 calc(100% - var(--ft-edge)) 100%);
+  }
+}
 .ft-big { display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 18px; background: #1f1b19; border: 1px solid #3a3330; border-left: 3px solid var(--tc, var(--acc)); color: var(--ink) }
 .ft-big-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px }
 .ft-tool-cat { font: 600 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--tc, var(--acc)) }
