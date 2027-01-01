@@ -25,7 +25,10 @@ export default defineNuxtConfig({
   modules: ['@vueuse/nuxt'],
   // Visible links in the shared chrome and directories can otherwise fetch dozens of
   // unrelated route chunks on first load. Keep prefetch for pointer and keyboard intent.
-  experimental: { defaults: { nuxtLink: { prefetchOn: { visibility: false, interaction: true } } } },
+  // Ilhas: o HTML sai igual do servidor (SEO e links diretos preservados) e a hidratação das
+  // seções marcadas com hydrate-on-* espera a thread ociosa. Sem esta flag o atributo é ignorado
+  // e o site hidrata tudo de uma vez - era o caso da /explorar, com 2.720 nós abaixo da dobra.
+  experimental: { componentIslands: true, defaults: { nuxtLink: { prefetchOn: { visibility: false, interaction: true } } } },
   css: ['@fontsource/instrument-serif/400.css', '@fontsource/instrument-serif/400-italic.css', '@fontsource-variable/inter-tight', '@fontsource-variable/oswald', '~/assets/css/main.css'],
   app: {
     baseURL: base,

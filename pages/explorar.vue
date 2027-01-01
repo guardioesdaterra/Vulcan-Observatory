@@ -17,11 +17,15 @@
         </ul>
       </div>
     </nav>
-    <CityRing />
+    <!-- Tudo daqui para baixo fica abaixo da dobra (o corpo da página começa em 493 px e o
+         primeiro painel em 3.478 px num viewport de 844 px). O HTML do servidor continua igual,
+         para SEO e links diretos; só a hidratação dessas seções espera a thread ficar ociosa,
+         que é o que segurava a tela de carregamento por ~1,4 s. -->
+    <LazyCityRing hydrate-on-idle />
     <!-- Keep the scroll targets mounted through locale changes and in-site navigation. -->
-    <ExplorarPanels />
-    <AnmProcessos />
-    <FilmStatements />
+    <LazyExplorarPanels hydrate-on-idle />
+    <LazyAnmProcessos hydrate-on-idle />
+    <LazyFilmStatements hydrate-on-idle />
     <div class="chap mono dir-chap"><b>—</b><i /><span>{{ t('Diretório') }}</span></div>
     <h2 id="dir" class="display dir-h" style="font-size:clamp(2rem,5vw,4rem);line-height:1.02;margin:0 0 1.5rem;max-width:20ch">{{ t('Diretório de notícias, pesquisas e órgãos') }}</h2>
     <div class="filters" role="search">
