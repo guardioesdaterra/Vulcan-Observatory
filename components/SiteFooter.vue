@@ -22,6 +22,6 @@ const { t, locale } = useLocale()
 const route = useRoute()
 const readingPage = computed(() => /^\/(?:pessoa|curriculo)(?:\/|$)/.test(route.path))
 const reopen = () => window.dispatchEvent(new Event('vo:onboarding'))
-const cortaStudio = import.meta.dev ? '' : useRuntimeConfig().app.baseURL + 'editor/video/'
+const cortaStudio = import.meta.dev ? '' : useRuntimeConfig().app.baseURL + 'ferramentas/editor/#video'
 const legacy = useRuntimeConfig().app.baseURL + 'legacy/'
 </script>
