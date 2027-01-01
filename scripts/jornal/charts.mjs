@@ -100,7 +100,7 @@ export function dumbbell({ items, w = 360, rowH = 22, labelW = 118 }) {
 }
 
 // Mapa de pontos (lon/lat plano). dots: [{lon,lat,r,c}] labels: [{lon,lat,t}]
-export function dotMap({ dots, labels = [], w = 360, h = 300, bbox = null }) {
+export function dotMap({ dots, labels = [], w = 360, h = 300, bbox = null, dark = false, frame = true, grid = true, labelPos = 'point' }) {
   const xs = dots.map((d) => d.lon).concat(labels.map((l) => l.lon)), ys = dots.map((d) => d.lat).concat(labels.map((l) => l.lat))
   const b = bbox || [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
   const kx = Math.cos((((b[1] + b[3]) / 2) * Math.PI) / 180)
@@ -108,10 +108,16 @@ export function dotMap({ dots, labels = [], w = 360, h = 300, bbox = null }) {
   const s = Math.min((w - pad * 2) / spanX, (h - pad * 2) / spanY)
   const ox = (w - spanX * s) / 2, oy = (h - spanY * s) / 2
   const X = (lon) => ox + (lon - b[0]) * kx * s, Y = (lat) => oy + (b[3] - lat) * s
-  let g = `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`
-  for (let i = 1; i < 4; i++) g += `<line x1="${(w * i) / 4}" x2="${(w * i) / 4}" y1="0" y2="${h}" stroke="${C.ink}" stroke-opacity=".08"/><line y1="${(h * i) / 4}" y2="${(h * i) / 4}" x1="0" x2="${w}" stroke="${C.ink}" stroke-opacity=".08"/>`
+  const fr = dark ? C.paper : C.ink
+  let g = frame ? `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" fill="none" stroke="${fr}" stroke-opacity="${dark ? 0.3 : 1}" stroke-width="1.5"/>` : ''
+  if (grid) for (let i = 1; i < 4; i++) g += `<line x1="${(w * i) / 4}" x2="${(w * i) / 4}" y1="0" y2="${h}" stroke="${fr}" stroke-opacity=".08"/><line y1="${(h * i) / 4}" y2="${(h * i) / 4}" x1="0" x2="${w}" stroke="${fr}" stroke-opacity=".08"/>`
   dots.forEach((d) => { g += `<circle cx="${X(d.lon).toFixed(1)}" cy="${Y(d.lat).toFixed(1)}" r="${d.r || 2}" fill="${d.c || C.ink}" fill-opacity="${d.o ?? 0.55}"/>` })
-  labels.forEach((l) => { const x = X(l.lon), y = Y(l.lat); g += `<rect x="${x - 3}" y="${y - 3}" width="6" height="6" fill="${C.yellow}" stroke="${C.ink}" stroke-width="1.5"/>` + pill(x + 7, y + 3, String(l.t).toUpperCase(), C.ink, C.paper) })
+  labels.forEach((l, i) => {
+    const x = X(l.lon), y = Y(l.lat)
+    g += `<rect x="${x - 3}" y="${y - 3}" width="6" height="6" fill="${C.yellow}" stroke="${dark ? C.paper : C.ink}" stroke-width="1.5"/>`
+    if (labelPos === 'corner') { if (i === 0) g += pill(7, 17, String(l.t).toUpperCase(), dark ? C.paper : C.ink, dark ? C.ink : C.paper) }
+    else g += pill(x + 7, y + 3, String(l.t).toUpperCase(), dark ? C.paper : C.ink, dark ? C.ink : C.paper)
+  })
   return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg">${g}</svg>`
 }
 

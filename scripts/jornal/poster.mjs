@@ -30,5 +30,7 @@ export const POSTER_CSS = `
 .ptag { display:inline-block; padding:7px 15px 6px; border-radius:999px; font:800 12px/1 'Inter Tight Variable'; letter-spacing:.09em; text-transform:uppercase }
 .pnum .anton { line-height:.95 }
 .pnum .lbl { margin-top:4px; max-width:118px; line-height:1.4 }
-.pcap { font-size:8px; letter-spacing:.05em; color:#b9b3a6; line-height:1.4 }
+.pcap { font-size:9px; letter-spacing:.05em; color:#b9b3a6; line-height:1.4 }
+.page.post .lbl { font-size:9.5px }
+.page.post .cap { font-size:8.5px }
 `
