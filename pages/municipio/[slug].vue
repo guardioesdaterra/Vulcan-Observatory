@@ -535,7 +535,8 @@ usePageTitle(() => doc.value?.name ?? name.value, () => doc.value?.name ?? name.
 .mp-daml { list-style:none; margin:0 0 .8rem; padding:0; display:grid; gap:.5rem } .mp-daml li { display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .8rem; justify-content:space-between }
 .mp-damn { font-weight:600 }
 .mp-lvl { font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; border:1px solid var(--acc-t); color:var(--acc-t); border-radius:99px; padding:.18rem .6rem; white-space:nowrap }
-.mp-lvl.l2 { background:var(--acc); border-color:var(--acc); color:#fff }
+/* Branco sobre o laranja dava 3,34:1 no selo de nível 2; a tinta escura do resto do site dá 5,76:1. */
+.mp-lvl.l2 { background:var(--acc); border-color:var(--acc); color:#1a0a04 }
 .mp-dam .mp-src { margin-bottom:0 }
 @media (max-width:600px) { .mp-daml li { display:grid; gap:.3rem; justify-items:start } }
 .mp-refs { list-style:none; margin:0 0 1rem; padding:0; display:grid; gap:.4rem } .mp-refs a { color:var(--ink); text-decoration:underline; text-underline-offset:3px; overflow-wrap:anywhere } .mp-refs a:hover { color:var(--acc-t) }

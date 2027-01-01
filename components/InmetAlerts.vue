@@ -68,4 +68,15 @@ const list = computed(() => {
 .ia-src a, .ia-note a { color: inherit; border-bottom: 1px solid currentColor; text-decoration: none }
 .ia-note { margin-top: 0.9rem }
 @media (max-width: 640px) { .ia-top { gap: 0.35rem 0.6rem } .ia-w { flex-basis: 100% } }
+/* No tema claro a página do município mostra este bloco no corpo claro, sobre branco: as cores
+   fixas do tema escuro davam 1,20 no texto, 2,11 no texto de apoio, 2,81 no chip e 2,21 no
+   título do aviso. A faixa da home (variant home) fica sobre fundo escuro e não muda. */
+html:not(.dark) .ia-city { color: #171311; --mut: #50453d; --hair: rgba(23, 19, 17, 0.22) }
+html:not(.dark) .ia-city .ia-l3 { border-left-color: #c0341f }
+html:not(.dark) .ia-city .ia-l2 { border-left-color: #9a5410 }
+html:not(.dark) .ia-city .ia-l1 { border-left-color: #7d6310 }
+html:not(.dark) .ia-city .ia-l3 .ia-chip { color: #b3301d }
+html:not(.dark) .ia-city .ia-l2 .ia-chip { color: #8f4d0a }
+html:not(.dark) .ia-city .ia-l1 .ia-chip { color: #6f5606 }
+html:not(.dark) .ia-city .ia-l3 .ia-c { color: #a52b18 }
 </style>
