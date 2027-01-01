@@ -130,7 +130,12 @@ onMounted(() => {
   const forced = new URLSearchParams(location.search).get('onboarding') === '1'
   let seen = ''; try { seen = localStorage.getItem('vo-onboarded') || '' } catch {}
   let timer: ReturnType<typeof setTimeout> | undefined
-  const queue = () => { timer = setTimeout(() => { if (forced || route.path === '/') show() }, 1400) }
+  // P32: a boas-vindas esperava 1,4 s depois da revelação da tela de carregamento. Como a
+  // splash sai de uma vez (a classe vo-boot-loading é removida no evento, sem transição),
+  // esse tempo só empurrava o primeiro conteúdo grande para frente: medido no / com Slow 4G
+  // e CPU 4x, a revelação acontecia em 6,7 s e o modal pintava em 8,1 s. 400 ms mantêm o
+  // modal fora do instante da revelação sem segurar o visitante. A aparência não muda.
+  const queue = () => { timer = setTimeout(() => { if (forced || route.path === '/') show() }, 400) }
   if (forced || (!seen && route.path === '/')) {
     if (document.documentElement.classList.contains('vo-boot-loading')) addEventListener('vo:boot-revealed', queue, { once: true })
     else queue()
