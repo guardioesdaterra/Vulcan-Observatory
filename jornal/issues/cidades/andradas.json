@@ -3,6 +3,31 @@
  "city_name": "Andradas",
  "issues": [
   {
+   "id": "andradas-monthly-2027-01",
+   "kind": "monthly",
+   "number": 4,
+   "city": "andradas",
+   "city_name": "Andradas",
+   "label": "1 a 2 de janeiro de 2027 (até hoje)",
+   "start": "2027-01-01",
+   "end": "2027-01-02",
+   "complete": false,
+   "data_as_of": "2027-01-01",
+   "pages": 4,
+   "headline": {
+    "noticias": 40,
+    "noticias_periodo": 0,
+    "camara": 15,
+    "cultura": 8
+   },
+   "file": "jornal-vulcao-andradas-monthly-2027-01.pdf",
+   "bytes": 1370737,
+   "html": "jornal-vulcao-andradas-monthly-2027-01.html",
+   "data_json": "jornal-vulcao-andradas-monthly-2027-01.json",
+   "data_csv": "jornal-vulcao-andradas-monthly-2027-01.csv",
+   "generated_at": "2027-01-02T12:02:27.291Z"
+  },
+  {
    "id": "andradas-monthly-2026-12-31",
    "kind": "monthly",
    "number": 3,

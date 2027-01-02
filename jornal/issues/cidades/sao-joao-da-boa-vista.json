@@ -3,6 +3,31 @@
  "city_name": "São João da Boa Vista",
  "issues": [
   {
+   "id": "sao-joao-da-boa-vista-monthly-2027-01",
+   "kind": "monthly",
+   "number": 4,
+   "city": "sao-joao-da-boa-vista",
+   "city_name": "São João da Boa Vista",
+   "label": "1 a 2 de janeiro de 2027 (até hoje)",
+   "start": "2027-01-01",
+   "end": "2027-01-02",
+   "complete": false,
+   "data_as_of": "2027-01-01",
+   "pages": 4,
+   "headline": {
+    "noticias": 12,
+    "noticias_periodo": 0,
+    "camara": 15,
+    "cultura": 17
+   },
+   "file": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2027-01.pdf",
+   "bytes": 1355157,
+   "html": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2027-01.html",
+   "data_json": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2027-01.json",
+   "data_csv": "jornal-vulcao-sao-joao-da-boa-vista-monthly-2027-01.csv",
+   "generated_at": "2027-01-02T12:02:29.977Z"
+  },
+  {
    "id": "sao-joao-da-boa-vista-monthly-2026-12-31",
    "kind": "monthly",
    "number": 3,

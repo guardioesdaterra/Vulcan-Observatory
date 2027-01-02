@@ -1,0 +1,128 @@
+{
+ "id": "caldas-monthly-2027-01",
+ "kind": "monthly",
+ "number": 4,
+ "city": "caldas",
+ "city_name": "Caldas",
+ "label": "1 a 2 de janeiro de 2027 (até hoje)",
+ "start": "2027-01-01",
+ "end": "2027-01-02",
+ "complete": false,
+ "generated_at": "2027-01-02T12:02:21.574Z",
+ "data_as_of": "2027-01-01",
+ "featured": null,
+ "items": [
+  {
+   "section": "noticias",
+   "date": "2027-01-01",
+   "title": "Previsão do tempo hoje para Engenheiro Caldas (MG): Sol com aumento de nuvens ao longo do dia; à noite ocorrem pancadas de chuva",
+   "source": "G1",
+   "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxNUHB0QUkxYWJqcVVtQmFBd2lzRVlrUHlFWDJSLXdkSF9lZGVvam1kNElJeGlsRXpPVkxfeTB6cE5VeWhYaTc3ZGlJV3ZoR2hfS3cteGt6VGNEZERzZkpHa1k5YkVMb3lYa05IVGtEZ0dIdlNsaWVETnlPWFZHN3N4RlUtakVtbEM5WlctelVTNTVyZlFRdm44cDZUVVNKQVh4ci1TOFN1MFJZakFjM2RiWlZqVjM2ekFCNHVZV1JlTUFPWmVsZ0w0Q2pWNmtaMlRqQmdfZktjay1TdEp5dVA4MGNnb25mLUMxQWVlWFp2NHF5SUprMGRObzVacTVqbTVPNHBHSGNkczFiUTJfanB5eG82aXVJYk10SVkxWi1pdkMxbEVkRGNZ0gG2AkFVX3lxTFBfWTROQjliZWlzX0VXcnNoR1YyQWhzUU5YY2ExT1IwTXBsUXdqZVlXb014UGFQS29SQXA2WkVSZWpTTWpDNElyd3BZOWtLR25wMThUMFk0aFJJWlFhSkV2RS1JcGtKdGZ5MFZwcE5WMVJxeDlRb3hWUWxjUWpUYjdoR2xHc2tEaEJvTlFDNWZrc3JMQkdjLW9xNWVWcWNjckxMOFRUcTJLX1J3WFNfUEM1bWdMRVAzRkYxa3BhRzEyQXpORmhocTRaM3h4V1N3YkZKc0lwZk1KRGM1LTlZckpwOHBpUl9WM2I1S1Zub0llSEFITHUtMGNLUmZ3T2YySlNnSHNIUmZFeUN4RnNNVkVOUzZiM05qMm0wdXVIZzlSeVRHbnpqMk04cXpvOVlVbWp6QXA3eUE?oc=5",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-03-18",
+   "title": "Vereadores de Caldas participam de encontro com o governador Romeu Zema",
+   "source": "Câmara Municipal de Caldas",
+   "url": "https://camaracaldas.mg.gov.br/?pag=T1RVPU9EZz1PV0k9T1RrPU9UUT1OMlE9T0dNPU9XST1PR1U9T0dNPU9HWT1PV009T1dZPQ&id=199",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-03-13",
+   "title": "Câmara Municipal recebe formatura do curso Saúde com a Gente.",
+   "source": "Câmara Municipal de Caldas",
+   "url": "https://camaracaldas.mg.gov.br/?pag=T1RVPU9EZz1PV0k9T1RrPU9UUT1OMlE9T0dNPU9XST1PR1U9T0dNPU9HWT1PV009T1dZPQ&id=213",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2026-01-31",
+   "title": "Concurso da Viticultura de Caldas reforça articulação institucional e...",
+   "source": "Câmara Municipal de Caldas",
+   "url": "https://camaracaldas.mg.gov.br/?pag=T1RVPU9EZz1PV0k9T1RrPU9UUT1OMlE9T0dNPU9XST1PR1U9T0dNPU9HWT1PV009T1dZPQ&id=212",
+   "license": ""
+  },
+  {
+   "section": "camara",
+   "date": "2025-12-22",
+   "title": "Formatura da Escola Estadual Vicente Landi Júnior na Câmara Municipal",
+   "source": "Câmara Municipal de Caldas",
+   "url": "https://camaracaldas.mg.gov.br/?pag=T1RVPU9EZz1PV0k9T1RrPU9UUT1OMlE9T0dNPU9XST1PR1U9T0dNPU9HWT1PV009T1dZPQ&id=210",
+   "license": ""
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Barracão da Tomiko - artes e criatividade",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/1730197/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Casa da Cultura Caldas",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/251356/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Juliana De Almeida",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/287789/",
+   "license": "ODbL"
+  },
+  {
+   "section": "cultura",
+   "date": "",
+   "title": "Rafael Melo Ferreira",
+   "source": "mapa_cultura",
+   "url": "https://mapa.cultura.gov.br/agente/274016/",
+   "license": "ODbL"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Imprensa (Google News, Bing News, feeds oficiais)",
+   "collected": "2027-01-01",
+   "license": "títulos e links"
+  },
+  {
+   "name": "Câmara Municipal de Caldas",
+   "collected": "2027-01-01",
+   "license": "list",
+   "url": "https://camaracaldas.mg.gov.br/"
+  },
+  {
+   "name": "Agregador de cultura: Mapa da Cultura (MinC), Floresta Ativista, Fora do Eixo, Mídia Ninja e OpenStreetMap",
+   "collected": "2027-01-01",
+   "license": "ODbL"
+  },
+  {
+   "name": "iNaturalist",
+   "collected": "2027-01-01",
+   "license": "CC0/CC BY-NC por observador",
+   "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research"
+  },
+  {
+   "name": "Wikipédia",
+   "collected": "2027-01-01",
+   "license": "CC BY-SA 4.0",
+   "url": "https://pt.wikipedia.org/wiki/Caldas"
+  },
+  {
+   "name": "IBGE · MUNIC",
+   "collected": "2027-01-01",
+   "license": "pesquisa pública"
+  },
+  {
+   "name": "PNAB / SNIC",
+   "collected": "2026-12-05",
+   "license": "links oficiais e de imprensa"
+  }
+ ]
+}
