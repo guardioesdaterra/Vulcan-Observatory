@@ -9,12 +9,13 @@
     <p v-if="erro" class="pj-erro" role="alert">{{ erro }}</p>
     <p v-if="aviso" class="pj-ok" role="status">{{ aviso }}</p>
 
+    <div class="pj-win">
     <div class="pj-tabs" role="tablist" :aria-label="L('Modo', 'Mode')">
       <button type="button" role="tab" :aria-selected="modo === 'juntar'" class="pj-tab" :class="{ on: modo === 'juntar' }" @click="modo = 'juntar'">{{ L('Juntar', 'Merge') }}</button>
       <button type="button" role="tab" :aria-selected="modo === 'dividir'" class="pj-tab" :class="{ on: modo === 'dividir' }" @click="modo = 'dividir'">{{ L('Dividir', 'Split') }}</button>
     </div>
 
-    <section v-if="modo === 'juntar'" class="pj-pane">
+    <section v-if="modo === 'juntar'" class="pj-pane" :class="{ 'pj-vazia': !arquivos.length }">
       <label class="pj-file">
         <input type="file" accept="application/pdf,.pdf" multiple @change="addFiles" />
         <span class="btn lava">{{ L('Escolher PDFs', 'Choose PDFs') }}</span>
@@ -38,7 +39,7 @@
       </ol>
     </section>
 
-    <section v-else class="pj-pane">
+    <section v-else class="pj-pane" :class="{ 'pj-vazia': !unico }">
       <label class="pj-file">
         <input type="file" accept="application/pdf,.pdf" @change="setUnico" />
         <span class="btn lava">{{ L('Escolher PDF', 'Choose PDF') }}</span>
@@ -63,6 +64,7 @@
       · MIT ·
       <NuxtLink to="/ferramentas">{{ L('todas as ferramentas', 'all tools') }}</NuxtLink>
     </p>
+    </div>
   </main>
 </template>
 
@@ -243,6 +245,44 @@ async function dividir() {
   .pj-name { flex: 1 1 100%; order: -1; white-space: normal; word-break: break-all }
   .pj-range input { min-width: 100%; width: 100% }
   .pj-range { flex-direction: column; align-items: flex-start; gap: .2rem }
+  .pj-b { min-width: 44px; min-height: 44px }
+}
+
+/* P65: em janela larga o /ferramentas/pdf-juntar/ era uma coluna de controles no
+   canto de cima, com 260 px de vazio embaixo e sem a moldura de app que as outras
+   ferramentas ganharam no P59. Agora o miolo (abas, area de trabalho, rodape) vive
+   numa janela: cartao preto, borda de 1 px, raio 16, sombra, ocupando a altura que
+   sobra da tela. No estado vazio a area de escolher arquivo e um painel tracejado
+   de largura cheia, com o botao no centro. */
+@media (min-width: 900px) {
+  .pj { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: 20px }
+  .pj-win {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    width: min(1328px, calc(100% - 48px));
+    margin: 0 auto;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
+  }
+  .pj-tabs { padding: 6px 26px 12px; margin-bottom: 0; border-top: 0 }
+  .pj-pane { flex: 1 1 auto; padding: 18px 26px 22px; gap: 1rem }
+  .pj-vazia .pj-file {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 190px;
+    border: 1px dashed rgba(255, 255, 255, .22);
+    border-radius: 14px;
+    background: radial-gradient(120% 140% at 50% 0%, rgba(255, 74, 28, .07), transparent 72%);
+  }
+  .pj-vazia .pj-hint { text-align: center; max-width: 46ch; margin: 0 auto }
+  .pj-vazia .pj-actions { justify-content: center }
+  .pj-foot { margin: 0; padding: 13px 26px 15px; border-top: 1px solid var(--hair) }
   .pj-b { min-width: 44px; min-height: 44px }
 }
 </style>
