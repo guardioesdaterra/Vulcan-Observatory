@@ -3,7 +3,7 @@
 // Monta a edição de novembro/2026 a partir das notícias coletadas (public/data/entities.json),
 // do post do site sobre o Clímax MG e do relato do editor / comitiva (jornal/features.json).
 // Uso: node scripts/jornal/retro-issue.mjs --end 2026-11-30 [--out jornal/out] [--publish public/jornal] [--no-pdf]
-import { writeFileSync, mkdirSync, existsSync, copyFileSync, statSync } from 'node:fs'
+import { writeFileSync, readFileSync, mkdirSync, existsSync, copyFileSync, statSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
@@ -12,6 +12,7 @@ import { scrap, CSS, grainPng } from './collage.mjs'
 import { decorate, BACKDROP_CSS } from './backdrop.mjs'
 import { duo, vside, ptag, POSTER_CSS } from './poster.mjs'
 import { dedupeNews } from './dedupe.mjs'
+import { scoreItem, decide } from '../news-filter.mjs'
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d }
 const flag = (n) => process.argv.includes('--' + n)
@@ -34,23 +35,37 @@ function fontFaces(urlFor) {
 
 function chromeBin() { for (const c of [process.env.CHROME_BIN, '/opt/google/chrome/google-chrome', 'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser']) { if (!c) continue; try { execFileSync(c, ['--version'], { stdio: 'ignore' }); return c } catch {} } throw new Error('Chrome não encontrado') }
 
-export function buildRetro({ end, root = 'jornal', dataDir = 'public/data' }) {
+export function buildRetro({ end, root = 'jornal', dataDir = 'public/data', dump = null, feature = true }) {
   const start = end.slice(0, 8) + '01'
   const mesTxt = MESES[+end.slice(5, 7) - 1]
   const label = `1 a ${+end.slice(8, 10)} de ${mesTxt} de ${end.slice(0, 4)}`
   const idx = readJson(root, 'issues/index.json', { issues: [] }).issues
   const number = idx.filter((i) => i.kind === 'monthly' && i.id !== `monthly-${end}`).length + 1
 
-  const ents = readJson(dataDir, 'entities.json', [])
-  const list = Array.isArray(ents) ? ents : (ents.entities || [])
-  const newsRaw = list.filter((e) => e.type === 'noticia' && String(e.published_at || '').slice(0, 10) >= start && String(e.published_at || '').slice(0, 10) <= end)
+  // Duas origens possíveis: o dump histórico do mês (--dump, coleta com data própria) ou o
+  // entities.json do site. O dump é o caminho das retrospectivas: ele não é reescrito a cada 6h.
+  const dumpDoc = dump && existsSync(dump) ? JSON.parse(readFileSync(dump, 'utf8')) : null
+  let newsRaw, pubCount, coverage = ''
+  if (dumpDoc) {
+    const all = Array.isArray(dumpDoc.items) ? dumpDoc.items : []
+    const kept = all.filter((it) => decide(scoreItem({ title: it.title, snippet: it.snippet || '', municipal: it.city || null })).keep)
+    newsRaw = kept.map((it) => ({ type: 'noticia', published_at: `${it.date}T12:00:00-03:00`, title: it.title, url: it.link, source: { name: it.source }, city: it.city || '' }))
+    pubCount = all.length
+    const withItems = Object.values(dumpDoc.sources || {}).filter((x) => x.items).map((x) => `${x.name} (${fmt(x.items)})`)
+    const without = Object.values(dumpDoc.sources || {}).filter((x) => !x.items).map((x) => x.name)
+    coverage = `Cobertura parcial: ${fmt(pubCount)} publicações coletadas em ${withItems.join(', ') || 'nenhuma fonte com arquivo'}${without.length ? `; sem arquivo público no período: ${without.join(', ')}` : ''}.`
+  } else {
+    const ents = readJson(dataDir, 'entities.json', [])
+    const list = Array.isArray(ents) ? ents : (ents.entities || [])
+    newsRaw = list.filter((e) => e.type === 'noticia' && String(e.published_at || '').slice(0, 10) >= start && String(e.published_at || '').slice(0, 10) <= end)
+    pubCount = newsRaw.length
+  }
   const news = dedupeNews(newsRaw).sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')))
-  const pubCount = newsRaw.length
   const cities = [...new Set(news.map((e) => e.city).filter(Boolean))].sort()
 
   const posts = (readJson(dataDir, 'posts.json', {}) || {}).posts || []
   const featsExtra = readJson(root, 'features.json', { features: [] }).features || []
-  const fx = featsExtra[0] || null
+  const fx = feature ? (featsExtra[0] || null) : null
   const fp = fx && posts.find((p) => p.slug === fx.slug)
   const coverRel = fp && (fp.cover || '').replace(/^\//, '')
   const coverAbs = coverRel && existsSync(join(resolve(dataDir, '..'), coverRel)) ? join(resolve(dataDir, '..'), coverRel) : null
@@ -113,8 +128,8 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data' }) {
     <div class="abs" style="left:28px;top:26px;z-index:6">${ptag('Destaque · ' + dBR(pf0), ACC1)}</div>
     ${vside('Clímax MG · 19 a 21 de novembro · Belo Horizonte', 'right:16px;top:80px;bottom:540px')}
     <div class="abs mega" style="left:54px;top:668px;font-size:130px;color:${ACC1};z-index:6">CLÍMAX MG</div>
-    <div class="abs anton" style="left:58px;top:788px;width:660px;font-size:30px;line-height:1.04;color:#efeae2;z-index:6;text-transform:uppercase">${esc(fp.title_pt)}</div>
-    <div class="abs serif" style="left:60px;top:934px;width:660px;font-size:18px;line-height:1.25;color:#efeae2;z-index:6">${esc(fp.excerpt_pt || '')}</div>
+    ${fp ? `<div class="abs anton" style="left:58px;top:788px;width:660px;font-size:30px;line-height:1.04;color:#efeae2;z-index:6;text-transform:uppercase">${esc(fp.title_pt)}</div>` : ''}
+    ${fp ? `<div class="abs serif" style="left:60px;top:934px;width:660px;font-size:18px;line-height:1.25;color:#efeae2;z-index:6">${esc(fp.excerpt_pt || '')}</div>` : ''}
     <div class="abs pcap" style="left:60px;right:60px;bottom:46px;z-index:7">Participantes do encontro em frente à tela do Clímax MG · ${CRED}</div>
     ${folio(4, 'Destaque')}</section>`)
 
@@ -127,14 +142,14 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data' }) {
     ${folio(5, 'Destaque em texto')}</section>`)
 
   // ====== A COMITIVA NO ENCONTRO (colagem, com respiro) ======
-  const xsrc = (fx.extra_sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''}`).join('<br>')
+  const xsrc = ((fx && fx.extra_sources) || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''}`).join('<br>')
   pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">Clímax MG · 19 a 21 de novembro · Belo Horizonte</div><div class="anton" style="font-size:44px">A COMITIVA NO ENCONTRO</div>`, { seed: 501, rot: 1, bg: '#ff4b1f', tape: 1, pad: 14, shadow: 6 })}</div>
     ${vside('Relato do editor / comitiva', 'right:10px;top:70px;bottom:110px;opacity:.85')}
-    <div class="abs" style="left:28px;top:170px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:6px">Relato do editor / comitiva</div><div style="font-size:12.5px;line-height:1.58">${esc(fx.relato_pt || '')}</div><div class="cap" style="font-size:8.5px">Registro, álbum e perfis: ${xsrc}</div>`, { seed: 502, rot: -.4, bg: '#f6f2ea', pad: 18, shadow: 5, tape: 1 })}</div>
+    <div class="abs" style="left:28px;top:170px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:6px">${fx ? 'Relato do editor / comitiva' : 'Sobre esta edição'}</div><div style="font-size:12.5px;line-height:1.58">${fx ? esc(fx.relato_pt || '') : esc(coverage || 'Edição retrospectiva montada a partir das fontes com arquivo público no período.')}</div><div class="cap" style="font-size:8.5px">Registro, álbum e perfis: ${xsrc}</div>`, { seed: 502, rot: -.4, bg: '#f6f2ea', pad: 18, shadow: 5, tape: 1 })}</div>
     <div class="abs" style="left:28px;top:596px;width:358px">${scrap(`<div class="ht color" style="height:200px"><img src="@@P3@@"></div><div class="cap">${CRED}</div>`, { seed: 507, rot: -1.4, bg: '#f6f2ea', tape: 2, pad: 9, shadow: 6 })}</div>
     <div class="abs" style="left:408px;top:590px;width:358px">${scrap(`<div class="ht color" style="height:200px"><img src="@@P4@@"></div><div class="cap">${CRED}</div>`, { seed: 508, rot: 1.2, bg: '#f6f2ea', tape: 2, pad: 9, shadow: 6 })}</div>
-    <div class="abs" style="left:28px;top:860px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:6px">Parlamentares</div><table class="t" style="font-size:11.5px"><tr><th>Nome</th><th>Mandato</th><th>Participação</th></tr>${(fx.parlamentares || []).map((x) => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.mandato)}</td><td>${esc(x.tipo)}</td></tr>`).join('')}</table><div class="cap" style="font-size:8.5px">Presença e apoio informados pelo editor, não verificados. Mandatos conforme ALMG e Câmara dos Deputados.</div>`, { seed: 506, rot: .4, bg: '#ffd23f', pad: 16, shadow: 5, tape: 1 })}</div>
+    <div class="abs" style="left:28px;top:860px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:6px">Parlamentares</div><table class="t" style="font-size:11.5px"><tr><th>Nome</th><th>Mandato</th><th>Participação</th></tr>${((fx && fx.parlamentares) || []).map((x) => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.mandato)}</td><td>${esc(x.tipo)}</td></tr>`).join('')}</table><div class="cap" style="font-size:8.5px">Presença e apoio informados pelo editor, não verificados. Mandatos conforme ALMG e Câmara dos Deputados.</div>`, { seed: 506, rot: .4, bg: '#ffd23f', pad: 16, shadow: 5, tape: 1 })}</div>
     ${folio(6, 'A comitiva')}</section>`)
 
   // ====== O CONTEXTO (colagem) ======
@@ -174,16 +189,18 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data' }) {
     makeHtml: (faces, imgMap) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jornal do Vulcão · ${esc(label)} · retrospectiva</title><style>${CSS(faces, grainPng())}${BACKDROP_CSS(grainPng())}${POSTER_CSS}</style></head><body>${decorate(pages, [...`retro${end}`].reduce((a, c) => a + c.charCodeAt(0), 0)).join('\n').replace(/@@P\d@@/g, (tk) => { const ph = FOTOS.find((x) => x.token === tk); return ph ? ((imgMap && imgMap[tk]) || 'file://' + ph.path) : '' })}</body></html>`,
     raw, csv,
     fotos: FOTOS,
-    meta: { id: `monthly-${end}`, kind: 'monthly', number, label, start, window_start: start, end, complete: true, retrospective: true, data_as_of: '2026-12-07', pages: pages.length, headline_metrics: { noticias_mes: news.length, cidades: cities.length } },
+    meta: { id: `monthly-${end}`, kind: 'monthly', number, label, start, window_start: start, end, complete: true, retrospective: true, coverage: coverage || null, data_as_of: dumpDoc ? dumpDoc.generated_at.slice(0, 10) : '2026-12-07', pages: pages.length, headline_metrics: { noticias_mes: news.length, cidades: cities.length } },
   }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const end = arg('end', '2026-11-30')
+  const dump = arg('dump', null) ? resolve(arg('dump')) : null
+  const feature = !flag('no-feature')
   const root = arg('root', 'jornal'), dataDir = arg('data', 'public/data'), out = resolve(arg('out', 'jornal/out'))
   const pub = arg('publish', null)
   mkdirSync(out, { recursive: true })
-  const { makeHtml, meta, raw, csv, fotos } = buildRetro({ end, root, dataDir })
+  const { makeHtml, meta, raw, csv, fotos } = buildRetro({ end, root, dataDir, dump, feature })
   const baseName = `jornal-vulcao-monthly-${end}`
   const printHtml = makeHtml(fontFaces((p) => 'file://' + p))
   assertClean(printHtml, `jornal-retro-${end}`)
