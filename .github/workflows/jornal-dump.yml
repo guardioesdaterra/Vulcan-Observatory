@@ -1,0 +1,50 @@
+name: Jornal · coleta histórica (dump por mês)
+
+# Guarda de forma durável as notícias de meses passados, para as edições retrospectivas.
+# O coletor diário reescreve entities.json a cada 6h; este dump é o arquivo que sobrevive.
+on:
+  workflow_dispatch:
+    inputs:
+      from: { description: 'Mês inicial AAAA-MM', default: '2026-01', required: true }
+      to:   { description: 'Mês final AAAA-MM', default: '2026-10', required: true }
+      source: { description: 'ids separados por vírgula (vazio = todas as fontes com arquivo)', required: false }
+permissions: { contents: write }
+concurrency: { group: jornal-dump, cancel-in-progress: false }
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Coletar e gravar o dump
+        run: |
+          ARGS="--from ${{ github.event.inputs.from }} --to ${{ github.event.inputs.to }} --out jornal/dumps"
+          if [ -n "${{ github.event.inputs.source }}" ]; then ARGS="$ARGS --source ${{ github.event.inputs.source }}"; fi
+          node scripts/jornal/historical-dump.mjs $ARGS
+      - name: Resumo do dump
+        run: |
+          node -e "
+            const d=require('./jornal/dumps/index.json');
+            console.log('meses:', d.months.length);
+            for (const m of d.months) console.log(m.month, m.count, JSON.stringify(Object.fromEntries(Object.entries(m.by_source).map(([k,v])=>[k, v.items ?? v.error]))));
+          "
+      - name: Guardar no R2 (durable)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+        run: |
+          EP="https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com"
+          aws s3 cp jornal/dumps/ "s3://${{ secrets.R2_BUCKET }}/jornal/dumps/" --recursive --endpoint-url "$EP"
+      - name: Commitar o dump num branch próprio (não no master)
+        run: |
+          git config user.name guardioesdaterra
+          git config user.email guardioesdaterra@users.noreply.github.com
+          git checkout -B jornal/dumps-2026
+          git add jornal/dumps
+          if git diff --cached --quiet; then echo "sem mudanças"; exit 0; fi
+          git commit -m "jornal: dump histórico ${{ github.event.inputs.from }} a ${{ github.event.inputs.to }}"
+          git push -f origin jornal/dumps-2026
+      - uses: actions/upload-artifact@v4
+        with: { name: jornal-dump, path: jornal/dumps/*.json, retention-days: 30 }
