@@ -245,17 +245,17 @@
    "retrospective": true,
    "coverage": "Cobertura parcial: 1.159 publicações coletadas em Portal Onda Poços (489), Poços Já (652), Prefeitura de Caldas (2), Prefeitura de Santa Rita de Caldas (16).",
    "data_as_of": "2027-01-02",
-   "pages": 8,
+   "pages": 4,
    "headline_metrics": {
     "noticias_mes": 132,
     "cidades": 1
    },
    "file": "jornal-vulcao-monthly-2026-10-31.pdf",
-   "bytes": 1551604,
+   "bytes": 707154,
    "html": "jornal-vulcao-monthly-2026-10-31.html",
    "data_json": "jornal-vulcao-monthly-2026-10-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-10-31.csv",
-   "generated_at": "2027-01-02T13:18:46.978Z",
+   "generated_at": "2027-01-02T14:04:01.034Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -266,7 +266,7 @@
   {
    "id": "monthly-2026-09-30",
    "kind": "monthly",
-   "number": 13,
+   "number": 14,
    "label": "1 a 30 de setembro de 2026",
    "start": "2026-09-01",
    "window_start": "2026-09-01",
@@ -275,17 +275,17 @@
    "retrospective": true,
    "coverage": "Cobertura parcial: 1.149 publicações coletadas em Portal Onda Poços (495), Poços Já (617), Prefeitura de Caldas (11), Prefeitura de Santa Rita de Caldas (26).",
    "data_as_of": "2027-01-02",
-   "pages": 8,
+   "pages": 4,
    "headline_metrics": {
     "noticias_mes": 157,
     "cidades": 2
    },
    "file": "jornal-vulcao-monthly-2026-09-30.pdf",
-   "bytes": 1546093,
+   "bytes": 698368,
    "html": "jornal-vulcao-monthly-2026-09-30.html",
    "data_json": "jornal-vulcao-monthly-2026-09-30.json",
    "data_csv": "jornal-vulcao-monthly-2026-09-30.csv",
-   "generated_at": "2027-01-02T13:18:45.251Z",
+   "generated_at": "2027-01-02T14:03:59.700Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -296,7 +296,7 @@
   {
    "id": "monthly-2026-08-31",
    "kind": "monthly",
-   "number": 12,
+   "number": 14,
    "label": "1 a 31 de agosto de 2026",
    "start": "2026-08-01",
    "window_start": "2026-08-01",
@@ -305,17 +305,17 @@
    "retrospective": true,
    "coverage": "Cobertura parcial: 1.162 publicações coletadas em Portal Onda Poços (462), Poços Já (669), Prefeitura de Caldas (8), Prefeitura de Santa Rita de Caldas (23).",
    "data_as_of": "2027-01-02",
-   "pages": 8,
+   "pages": 4,
    "headline_metrics": {
     "noticias_mes": 148,
     "cidades": 2
    },
    "file": "jornal-vulcao-monthly-2026-08-31.pdf",
-   "bytes": 1564990,
+   "bytes": 717295,
    "html": "jornal-vulcao-monthly-2026-08-31.html",
    "data_json": "jornal-vulcao-monthly-2026-08-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-08-31.csv",
-   "generated_at": "2027-01-02T13:18:43.525Z",
+   "generated_at": "2027-01-02T14:03:58.370Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -326,7 +326,7 @@
   {
    "id": "monthly-2026-07-31",
    "kind": "monthly",
-   "number": 11,
+   "number": 14,
    "label": "1 a 31 de julho de 2026",
    "start": "2026-07-01",
    "window_start": "2026-07-01",
@@ -335,17 +335,17 @@
    "retrospective": true,
    "coverage": "Cobertura parcial: 1.003 publicações coletadas em Portal Onda Poços (404), Poços Já (588), Prefeitura de Caldas (7), Prefeitura de Santa Rita de Caldas (4).",
    "data_as_of": "2027-01-02",
-   "pages": 8,
+   "pages": 4,
    "headline_metrics": {
     "noticias_mes": 125,
     "cidades": 2
    },
    "file": "jornal-vulcao-monthly-2026-07-31.pdf",
-   "bytes": 1559084,
+   "bytes": 711868,
    "html": "jornal-vulcao-monthly-2026-07-31.html",
    "data_json": "jornal-vulcao-monthly-2026-07-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-07-31.csv",
-   "generated_at": "2027-01-02T13:18:41.779Z",
+   "generated_at": "2027-01-02T14:03:57.076Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -356,7 +356,7 @@
   {
    "id": "monthly-2026-06-30",
    "kind": "monthly",
-   "number": 10,
+   "number": 14,
    "label": "1 a 30 de junho de 2026",
    "start": "2026-06-01",
    "window_start": "2026-06-01",
@@ -365,17 +365,17 @@
    "retrospective": true,
    "coverage": "Cobertura parcial: 1.014 publicações coletadas em Portal Onda Poços (401), Poços Já (582), Prefeitura de Caldas (13), Prefeitura de Santa Rita de Caldas (18).",
    "data_as_of": "2027-01-02",
-   "pages": 8,
+   "pages": 4,
    "headline_metrics": {
     "noticias_mes": 109,
     "cidades": 2
    },
    "file": "jornal-vulcao-monthly-2026-06-30.pdf",
-   "bytes": 1549521,
+   "bytes": 700421,
    "html": "jornal-vulcao-monthly-2026-06-30.html",
    "data_json": "jornal-vulcao-monthly-2026-06-30.json",
    "data_csv": "jornal-vulcao-monthly-2026-06-30.csv",
-   "generated_at": "2027-01-02T13:18:40.114Z",
+   "generated_at": "2027-01-02T14:03:55.727Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -386,7 +386,7 @@
   {
    "id": "monthly-2026-05-31",
    "kind": "monthly",
-   "number": 9,
+   "number": 14,
    "label": "1 a 31 de maio de 2026",
    "start": "2026-05-01",
    "window_start": "2026-05-01",
@@ -395,17 +395,17 @@
    "retrospective": true,
    "coverage": "Cobertura parcial: 1.051 publicações coletadas em Portal Onda Poços (401), Poços Já (620), Prefeitura de Caldas (10), Prefeitura de Santa Rita de Caldas (20).",
    "data_as_of": "2027-01-02",
-   "pages": 8,
+   "pages": 4,
    "headline_metrics": {
     "noticias_mes": 124,
     "cidades": 2
    },
    "file": "jornal-vulcao-monthly-2026-05-31.pdf",
-   "bytes": 1584902,
+   "bytes": 734466,
    "html": "jornal-vulcao-monthly-2026-05-31.html",
    "data_json": "jornal-vulcao-monthly-2026-05-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-05-31.csv",
-   "generated_at": "2027-01-02T13:18:38.421Z",
+   "generated_at": "2027-01-02T14:03:54.485Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -416,7 +416,7 @@
   {
    "id": "monthly-2026-04-30",
    "kind": "monthly",
-   "number": 8,
+   "number": 14,
    "label": "1 a 30 de abril de 2026",
    "start": "2026-04-01",
    "window_start": "2026-04-01",
@@ -425,17 +425,17 @@
    "retrospective": true,
    "coverage": "Cobertura parcial: 984 publicações coletadas em Portal Onda Poços (361), Poços Já (607), Prefeitura de Caldas (4), Prefeitura de Santa Rita de Caldas (12).",
    "data_as_of": "2027-01-02",
-   "pages": 8,
+   "pages": 4,
    "headline_metrics": {
     "noticias_mes": 93,
     "cidades": 1
    },
    "file": "jornal-vulcao-monthly-2026-04-30.pdf",
-   "bytes": 1563897,
+   "bytes": 716558,
    "html": "jornal-vulcao-monthly-2026-04-30.html",
    "data_json": "jornal-vulcao-monthly-2026-04-30.json",
    "data_csv": "jornal-vulcao-monthly-2026-04-30.csv",
-   "generated_at": "2027-01-02T13:18:36.677Z",
+   "generated_at": "2027-01-02T14:03:53.232Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -446,7 +446,7 @@
   {
    "id": "monthly-2026-03-31",
    "kind": "monthly",
-   "number": 7,
+   "number": 14,
    "label": "1 a 31 de março de 2026",
    "start": "2026-03-01",
    "window_start": "2026-03-01",
@@ -455,17 +455,17 @@
    "retrospective": true,
    "coverage": "Cobertura parcial: 1.094 publicações coletadas em Portal Onda Poços (366), Poços Já (685), Prefeitura de Caldas (12), Prefeitura de Santa Rita de Caldas (31).",
    "data_as_of": "2027-01-02",
-   "pages": 8,
+   "pages": 4,
    "headline_metrics": {
     "noticias_mes": 129,
     "cidades": 2
    },
    "file": "jornal-vulcao-monthly-2026-03-31.pdf",
-   "bytes": 1560743,
+   "bytes": 710537,
    "html": "jornal-vulcao-monthly-2026-03-31.html",
    "data_json": "jornal-vulcao-monthly-2026-03-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-03-31.csv",
-   "generated_at": "2027-01-02T13:18:34.996Z",
+   "generated_at": "2027-01-02T14:03:51.909Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -476,7 +476,7 @@
   {
    "id": "monthly-2026-02-28",
    "kind": "monthly",
-   "number": 6,
+   "number": 14,
    "label": "1 a 28 de fevereiro de 2026",
    "start": "2026-02-01",
    "window_start": "2026-02-01",
@@ -485,17 +485,17 @@
    "retrospective": true,
    "coverage": "Cobertura parcial: 1.099 publicações coletadas em Portal Onda Poços (313), Poços Já (763), Prefeitura de Caldas (5), Prefeitura de Santa Rita de Caldas (18).",
    "data_as_of": "2027-01-02",
-   "pages": 8,
+   "pages": 4,
    "headline_metrics": {
     "noticias_mes": 118,
     "cidades": 2
    },
    "file": "jornal-vulcao-monthly-2026-02-28.pdf",
-   "bytes": 1594878,
+   "bytes": 749177,
    "html": "jornal-vulcao-monthly-2026-02-28.html",
    "data_json": "jornal-vulcao-monthly-2026-02-28.json",
    "data_csv": "jornal-vulcao-monthly-2026-02-28.csv",
-   "generated_at": "2027-01-02T13:18:33.230Z",
+   "generated_at": "2027-01-02T14:03:50.636Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -506,7 +506,7 @@
   {
    "id": "monthly-2026-01-31",
    "kind": "monthly",
-   "number": 5,
+   "number": 14,
    "label": "1 a 31 de janeiro de 2026",
    "start": "2026-01-01",
    "window_start": "2026-01-01",
@@ -515,17 +515,17 @@
    "retrospective": true,
    "coverage": "Cobertura parcial: 1.064 publicações coletadas em Portal Onda Poços (359), Poços Já (690), Prefeitura de Caldas (7), Prefeitura de Santa Rita de Caldas (8).",
    "data_as_of": "2027-01-02",
-   "pages": 8,
+   "pages": 4,
    "headline_metrics": {
     "noticias_mes": 80,
     "cidades": 1
    },
    "file": "jornal-vulcao-monthly-2026-01-31.pdf",
-   "bytes": 1553730,
+   "bytes": 706060,
    "html": "jornal-vulcao-monthly-2026-01-31.html",
    "data_json": "jornal-vulcao-monthly-2026-01-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-01-31.csv",
-   "generated_at": "2027-01-02T13:18:31.512Z",
+   "generated_at": "2027-01-02T14:03:49.366Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
