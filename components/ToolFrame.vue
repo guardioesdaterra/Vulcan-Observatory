@@ -83,6 +83,9 @@ onBeforeUnmount(() => {
 /* No celular a alça ocupa uma faixa no pé: o iframe termina acima dela para não
    cobrir botão nenhum da ferramenta (ex.: "Converter arquivo" no Conversor). */
 @media (hover: none) { .tf { inset: var(--tf-top, 68px) 0 34px } .tf-dock-h { bottom: -32px } }
+/* P51: a alca do dock tem 26 px de altura. A area de toque cresce para cima
+   (nao ha espaco embaixo, ela encosta no pe da tela); o desenho nao muda. */
+.tf-dock-h::after{content:'';position:absolute;inset:-12px -8px}
 .tf-h1-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 

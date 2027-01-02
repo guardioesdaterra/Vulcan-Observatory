@@ -42,6 +42,14 @@ export default defineNuxtPlugin(() => {
       b.textContent = aberto ? '▾' : '▴'
       b.setAttribute('aria-expanded', String(aberto))
     })
+    // P51: a alca tem 22 px de altura. A area de toque cresce para cima (ela encosta
+    // no pe da tela, nao ha espaco embaixo) sem mudar o desenho.
+    if (!document.getElementById('vo-dock-handle-hit')) {
+      const st = document.createElement('style')
+      st.id = 'vo-dock-handle-hit'
+      st.textContent = '.vo-dock-handle::after{content:"";position:absolute;inset:-12px -6px}'
+      document.head.appendChild(st)
+    }
     document.body.appendChild(b)
   }
 
