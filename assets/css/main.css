@@ -395,3 +395,14 @@ html.tool-page .casc-tip { display: none }
    tela), 52x52 no canto. O texto do botao nao muda. */
 html.tool-page .fab { padding: 0; width: 52px; height: 52px; display: grid; place-items: center; font-size: 26px; line-height: 1; right: 14px; bottom: 14px }
 html.tool-page .fab .fab-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0 }
+
+/* P63: nas tool-pages o dock do vulcao (nav.vdock, 120 px) ficava sempre visivel por cima
+   do pe da ferramenta e podia cobrir o ultimo controle em tela baixa. Ali ele passa a
+   aparecer so quando e chamado: ponteiro chegando no pe da tela ou toque na alca (P51).
+   A regra do dono de "dock nunca escondido" e do hero da home; na home e no resto do site
+   nada muda, porque tudo aqui so vale com html.tool-page.
+   Por que !important: o componente escreve transform e opacity inline, e sem !important
+   o CSS perde (no editor o dock ficava piscando em 0.11 de opacidade). Medido em 1440 no
+   editor e no conversor: escondido = visibility hidden / opacidade 0; chamado = visivel. */
+html.tool-page nav.vdock { visibility: hidden !important; opacity: 0 !important }
+html.tool-page.tool-dock-up nav.vdock { visibility: visible !important; opacity: 1 !important }
