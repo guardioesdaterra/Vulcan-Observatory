@@ -388,3 +388,10 @@ html.tool-page.tool-dock-up .orn { opacity: 1 }
    do estudio de legendas, o fim do cartao de estado vazio do leitor de PDF), entao ali sai.
    No resto do site continua. */
 html.tool-page .casc-tip { display: none }
+
+/* P62: nas paginas de ferramenta o botao Contribuir (160x52) fica por cima do canto do
+   conteudo — no leitor de PDF ele cobria a borda da area de soltar arquivo. Ali ele passa
+   a ter o mesmo tratamento que o celular ja usa (so o +, rotulo preservado para leitor de
+   tela), 52x52 no canto. O texto do botao nao muda. */
+html.tool-page .fab { padding: 0; width: 52px; height: 52px; display: grid; place-items: center; font-size: 26px; line-height: 1; right: 14px; bottom: 14px }
+html.tool-page .fab .fab-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0 }
