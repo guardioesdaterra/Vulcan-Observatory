@@ -1,0 +1,19 @@
+{
+  "name": "vulcao-mcp",
+  "version": "1.0.0",
+  "description": "Local MCP server and CLI for the Vulcão tools: a scoped command surface per tool, driven from the page",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "bin": { "vulcao": "bin/vulcao" },
+  "scripts": {
+    "serve": "node src/cli.mjs serve",
+    "mcp": "node src/server.mjs",
+    "test": "node test/daemon.test.mjs && node test/mcp.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "ws": "^8.23.4",
+    "zod": "^4.6.7"
+  },
+  "engines": { "node": ">=20" }
+}
