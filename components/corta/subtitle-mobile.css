@@ -131,3 +131,11 @@
   .sub-file-bar{flex-wrap:wrap;row-gap:1px}
   .sub-file-bar>span:nth-child(2){max-width:none!important}
 }
+
+
+/* P52: no celular a barra de menus do estudio tinha botoes de 40 px. Vao para 44 px,
+   que e o minimo de alvo de toque. A barra cresce 4 px, continua em uma linha e nao
+   gera rolagem horizontal (medido em 390: barra 49 -> 53 px, uma linha, overflow 0). */
+@media (max-width: 900px) {
+  .sub-menu-bar button { min-height: 44px }
+}
