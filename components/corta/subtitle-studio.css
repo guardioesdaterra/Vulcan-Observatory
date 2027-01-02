@@ -303,3 +303,21 @@
    export do reel, em escala reduzida. */
 .sub-workspace .sub-style-preview{display:block;width:min(270px,100%);height:auto;margin:9px auto 4px;border:1px solid #6f533a;border-radius:8px;background:#101a15}
 .sub-workspace .sub-dialog .sub-small{margin:2px 0 0;font-size:11px;line-height:1.35;color:var(--sub-dim);text-align:center}
+
+/* P64: no celular os alvos de toque do estudio estavam em 40 px, abaixo do minimo
+   de 44 px do site. O P52 e o P52b foram escritos em subtitle-mobile.css, que
+   nenhuma rota importa (o SubtitleEditor carrega este arquivo), entao nunca
+   chegaram ao ar. Medido em 390 no /ferramentas/legendas/: icones 29x40 -> 44x44,
+   barra de menus 49 -> 53 px, barra de ferramentas 105 -> 113 px, uma linha,
+   sem rolagem horizontal e sem sobreposicao entre os botoes. */
+@media(max-width:760px){
+  .sub-header-btn{width:44px;height:44px}
+  .sub-menu-group>button{min-height:44px}
+  .sub-tool-icons button{width:44px;height:44px}
+  .sub-format select{height:44px}
+  .sub-primary,.sub-apply{height:44px}
+  .sub-workspace input,.sub-workspace select,.sub-workspace textarea{min-height:44px}
+}
+@media(max-width:440px){
+  .sub-tool-icons button{flex-basis:44px;padding-inline:0}
+}
