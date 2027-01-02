@@ -130,11 +130,15 @@ function drawStylePreview(){
  paintCaption(ctx,{text,time:Number.isFinite(selectedCue.value?.start)?selectedCue.value!.start+.02:0,animation:captionAnimation.value,width:1080,height:1920,preset:captionStyle.value})
  ctx.restore()
 }
-watch([captionStyle,captionAnimation,()=>selectedCue.value?.text,()=>active.value[0]?.text],()=>nextTick(drawStylePreview))
 const time=ref(0),playing=ref(false),volume=ref(.85),muted=ref(false),speed=ref(1),videoError=ref(false)
 const ownMedia=shallowRef<EditorMedia|null>(null),media=computed(()=>props.embedded?props.source:ownMedia.value)
 const duration=computed(()=>media.value?.duration || Math.max(10,...cues.value.map(c=>c.end+1)))
 const active=computed(()=>activeCue(cues.value,time.value)),activeIds=computed(()=>new Set(active.value.map(c=>c.id)))
+// P44: este watch ficava acima da declaracao de `active`. O watch avalia os
+// getters na hora, entao `active.value` estourava TDZ na inicializacao do app
+// ("Cannot access 'Ke' before initialization") e a /ferramentas/legendas/ nao
+// montava: a pagina aparecia, mas nenhum botao respondia. Movido para depois.
+watch([captionStyle,captionAnimation,()=>selectedCue.value?.text,()=>active.value[0]?.text],()=>nextTick(drawStylePreview))
 const issues=computed(()=>subtitleIssues(cues.value,maxCps.value,maxLine.value,props.locale)),flagged=computed(()=>cues.value.filter(c=>issues.value.get(c.id)?.length)),issueCount=computed(()=>flagged.value.length)
 const stats=computed(()=>cueStatistics(selectedCue.value?.text||'',selectedCue.value?selectedCue.value.end-selectedCue.value.start:0,props.locale))
 const translations=shallowRef<Omit<Cue,'id'>[]>([])
