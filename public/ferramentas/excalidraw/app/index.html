@@ -59,4 +59,6 @@ a.plus-banner,button.collab-button{display:none!important}.exc-region-item:has(a
      Ele (a) carregava um rastreador de terceiro dentro da ferramenta e (b) quebrava
      em todo embed: o listener chamava sa_event(action, ...) com `action` indefinido,
      gerando ReferenceError na inicializacao. O app nao usa mais nada dele. --><script>/* copia do Observatorio: sem colaboracao ao vivo (nao ha backend) e sem o anuncio/conta do Excalidraw+ */
-(function(){var pat=/^(Live collaboration|Sign up|Excalidraw\+)/i;function hide(){var els=document.querySelectorAll('.welcome-screen-menu-item,.dropdown-menu-item,[role=menuitem]');for(var i=0;i<els.length;i++){var el=els[i];if(pat.test((el.textContent||'').trim())){el.style.display='none';}}}document.addEventListener('DOMContentLoaded',hide);new MutationObserver(hide).observe(document.documentElement,{childList:true,subtree:true});hide();})();</script></body></html>
+(function(){var pat=/^(Live collaboration|Sign up|Excalidraw\+)/i;function hide(){var els=document.querySelectorAll('.welcome-screen-menu-item,.dropdown-menu-item,[role=menuitem]');for(var i=0;i<els.length;i++){var el=els[i];if(pat.test((el.textContent||'').trim())){el.style.display='none';}}}document.addEventListener('DOMContentLoaded',hide);new MutationObserver(hide).observe(document.documentElement,{childList:true,subtree:true});hide();})();</script><script src="/agent/vulcao-agent.js"></script>
+<script src="/agent/adapters/excalidraw.js"></script>
+</body></html>
