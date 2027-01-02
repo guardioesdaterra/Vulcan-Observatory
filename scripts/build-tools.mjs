@@ -14,7 +14,7 @@ const APPS = [
   {dir: 'tools-art/converter', out: 'ferramentas/converter/app', nome: 'Converter e cortar', core: '@ffmpeg/core'},
   // Docs, Planilhas e Apresentações: um build, uma pasta; as três páginas do site
   // abrem o mesmo app com ?tool= e ?embed=1.
-  {dir: 'tools-art/vulcan-docs', out: 'ferramentas/vulcan-docs/app', nome: 'Docs, Planilhas e Apresentações'},
+  {dir: 'tools-art/vulcan-docs', out: 'ferramentas/vulcan-docs/app', nome: 'Docs, Planilhas e Apresentações', agent: ['slides.js', 'sheets.js', 'docs.js']},
   // Editor de áudio: desde 30/12 o app publicado em /ferramentas/audio/app/ é o
   // nosso build do Wavacity (public/ferramentas/audio/app), então o build do
   // tools-art/audio saiu daqui — ele apagava a pasta e voltava o editor antigo.
@@ -52,6 +52,12 @@ for (const app of (process.env.SKIP_APPS === '1' ? [] : APPS)) {
   const page = join(out, 'index.html');
   let html = await readFile(page, 'utf8');
   if (!html.includes('data-vulcao-route')) html = html.replace('</head>', '<link rel="canonical" href="https://vulcao.org/' + app.out + '/"></head>');
+  // superficie de agentes: o build recria a pagina, entao as tags entram aqui (senao o
+  // patch em public/ seria apagado a cada build)
+  if (app.agent && !html.includes('/agent/vulcao-agent.js')) {
+    const tags = '<script src="/agent/vulcao-agent.js"></script>\n' + app.agent.map((a) => '<script src="/agent/adapters/' + a + '"></script>\n').join('');
+    html = html.includes('</body>') ? html.replace('</body>', tags + '</body>') : html + tags;
+  }
   await writeFile(page, html);
   console.log(`${app.nome} incluído em /${app.out}/.`);
 }
