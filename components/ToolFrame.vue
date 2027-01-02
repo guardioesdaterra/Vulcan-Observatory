@@ -100,6 +100,22 @@ html.tool-page { --dock-h: 0px !important }
 html.tool-page, html.tool-page body { overflow: hidden !important; overscroll-behavior: none }
 /* app com cabecalho proprio: o do site sai e a ferramenta comeca no topo */
 html.tool-headerless header.vh { display: none !important }
+/* P59: na janela larga a ferramenta comecava colada no cabecalho e ia ate as bordas,
+   o que le como iframe solto e nao como app. Entra uma moldura de app: 12 px de margem,
+   cantos de 16 px, fio de borda e sombra, sobre um fundo um tom acima do preto puro.
+   A area util perde 24 px de largura e ganha 10 de altura. Medido em 1440 no conversor,
+   no editor e no docs: nada de rolagem nova, nada de estouro horizontal. */
+@media (min-width: 900px) {
+  html.tool-page, html.tool-page body { background: #0b0a09 }
+  html.tool-page .tf {
+    inset: calc(var(--tf-top, 68px) + 10px) 12px 12px;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, .10);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .55);
+  }
+}
 /* O dock e as cachoeiras: as regras vivem em assets/css/main.css, porque precisam
    valer tambem nas paginas de ferramenta que nao usam ToolFrame. */
 </style>
