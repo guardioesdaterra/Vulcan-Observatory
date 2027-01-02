@@ -5,6 +5,10 @@
 <style>html,body{margin:0;height:100%;background:#0b0908;color:#f6ece4;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .vo-ed-switch{display:flex;gap:2px;padding:4px 8px;background:#0b0908;border-bottom:1px solid #1c1714;font-size:12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;height:44px;box-sizing:border-box;align-items:center}
 .vo-ed-switch::-webkit-scrollbar{display:none}
+/* P53: a barra de modos do editor nao tinha caminho de volta para o site.
+   Entra um "voltar para Ferramentas" no inicio da barra, com a altura toda (44 px). */
+.vo-ed-back{align-self:stretch;margin-block:-4px;display:flex;align-items:center;gap:6px;padding:0 12px 0 4px;color:rgba(246,236,228,.82);text-decoration:none;white-space:nowrap;font-weight:600;font-size:12px}
+.vo-ed-back:hover{color:#f6ece4}
 .vo-ed-tab{position:relative;display:flex;flex-direction:column;gap:1px;padding:5px 12px;border-radius:8px;color:rgba(246,236,228,.66);text-decoration:none;white-space:nowrap}
 /* P49: as abas Imagem/Audio/Video tem 28 px de altura dentro de uma barra de 44 px.
    A area de toque cresce na vertical (invisivel, o desenho nao muda) para 44 px. */
@@ -20,6 +24,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 </head><body>
-<nav class="vo-ed-switch" aria-label="Editores"><a class="vo-ed-tab" href="/editor/imagem"><span class="vo-ed-name">Imagem</span><span class="vo-ed-kind">foto e desenho</span></a><a class="vo-ed-tab" href="/editor/audio"><span class="vo-ed-name">Áudio</span><span class="vo-ed-kind">som e música</span></a><a class="vo-ed-tab is-here" href="/editor/video" aria-current="page"><span class="vo-ed-name">Vídeo</span><span class="vo-ed-kind">reels e legendas</span></a></nav>
+<nav class="vo-ed-switch" aria-label="Editores"><a class="vo-ed-back" href="/ferramentas/"><span aria-hidden="true">←</span> Ferramentas</a><a class="vo-ed-tab" href="/editor/imagem"><span class="vo-ed-name">Imagem</span><span class="vo-ed-kind">foto e desenho</span></a><a class="vo-ed-tab" href="/editor/audio"><span class="vo-ed-name">Áudio</span><span class="vo-ed-kind">som e música</span></a><a class="vo-ed-tab is-here" href="/editor/video" aria-current="page"><span class="vo-ed-name">Vídeo</span><span class="vo-ed-kind">reels e legendas</span></a></nav>
 <iframe class="vo-ed-frame" src="/ferramentas/reels/app/?embed=1" title="Vulcão Edits" allow="clipboard-write; microphone; fullscreen" loading="eager"></iframe>
 </body></html>
