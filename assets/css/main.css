@@ -381,3 +381,10 @@ html.tool-page .dock .dk::before { content:''; position:absolute; inset:-10px 0 
 html.tool-page .vdock-hint, html.tool-page .casc-mini { display: none !important }
 html.tool-page .orn { opacity: 0; transition: opacity .3s var(--ease, ease); pointer-events: none }
 html.tool-page.tool-dock-up .orn { opacity: 1 }
+
+
+/* P57: a pista "toque na cachoeira abre o guia" e fixa no rodape e cobre a ultima faixa
+   de conteudo. Nas paginas de ferramenta ela cai em cima de campo de trabalho (o campo FIM
+   do estudio de legendas, o fim do cartao de estado vazio do leitor de PDF), entao ali sai.
+   No resto do site continua. */
+html.tool-page .casc-tip { display: none }
