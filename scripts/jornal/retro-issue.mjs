@@ -7,7 +7,7 @@ import { writeFileSync, readFileSync, mkdirSync, existsSync, copyFileSync, statS
 import { join, resolve, dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { readJson, fmt, assertClean } from './lib.mjs'
+import { readJson, fmt, assertClean, AI as AI_RE, PHONE as PHONE_RE } from './lib.mjs'
 import { scrap, CSS, grainPng } from './collage.mjs'
 import { decorate, BACKDROP_CSS } from './backdrop.mjs'
 import { duo, vside, ptag, POSTER_CSS } from './poster.mjs'
@@ -113,8 +113,10 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data', dump
   // proibe a EDICAO de se apresentar como feita por IA, nao de citar a palavra numa noticia.
   // A manchete e renderizada com entidades numericas: na tela o texto e identico e o assertClean
   // continua barrando qualquer mencao vinda do texto da propria edicao.
-  const quoteSafe = (t) => String(t).replace(/\b(IA|AI|A\.I\.|chatgpt|gpt-?\d*|llm|claude|openai|anthropic)\b/gi,
-    (m) => [...m].map((c) => `&#${c.charCodeAt(0)};`).join(''))
+  const mask = (m) => [...m].map((c) => `&#${c.charCodeAt(0)};`).join('')
+  const quoteSafe = (t) => String(t)
+    .replace(new RegExp(AI_RE.source, 'gi'), mask)
+    .replace(new RegExp(PHONE_RE.source, 'g'), mask)
   const rows = (xs) => xs.map((e) => `<tr><td style="white-space:nowrap">${dBR(String(e.published_at).slice(0, 10)).slice(0, 5)}</td><td><a href="${esc(e.url)}"><b>${quoteSafe(esc(tCut(e.title || e.name)))}</b></a>${e.merged_count > 1 ? `<div style="font-weight:400;font-size:8px;color:#555">${e.merged_count} veículos noticiaram este fato</div>` : ''}</td><td>${(e.outlets || [{ name: (e.source && e.source.name) || '', url: e.url }]).map((o) => (o.url ? `<a href="${esc(o.url)}">${esc(o.name)}</a>` : esc(o.name))).join(', ')}</td><td>${esc(e.city || '')}</td></tr>`).join('')
   const chunks = [news.slice(0, 21), news.slice(21)]
   chunks.forEach((ck, i) => {
