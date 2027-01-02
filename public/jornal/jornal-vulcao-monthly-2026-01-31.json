@@ -1,0 +1,743 @@
+{
+ "id": "monthly-2026-01-31",
+ "kind": "monthly",
+ "number": 5,
+ "label": "1 a 31 de janeiro de 2026",
+ "start": "2026-01-01",
+ "end": "2026-01-31",
+ "complete": true,
+ "retrospective": true,
+ "generated_at": "2027-01-02T13:18:19.600Z",
+ "featured": null,
+ "items": [
+  {
+   "section": "noticias",
+   "date": "2026-01-31",
+   "title": "Bombeiros realizam cobertura emergencial em área de deslizamento de terra",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/bombeiros-realizam-cobertura-emergencial-em-area-de-deslizamento-de-terra/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-31",
+   "title": "Governo de Minas alerta para atuação de ciclone e risco de chuvas intensas no estado",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/governo-de-minas-alerta-para-atuacao-de-ciclone-e-risco-de-chuvas-intensas-no-estado/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-29",
+   "title": "Cidade mineira confirma terceiro vazamento em mina em menos de uma semana",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/minas-gerais/2026/01/29/cidade-mineira-confirma-terceiro-vazamento-em-mina-em-menos-de-uma-semana/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-29",
+   "title": "Concessionária alerta para chuva intensa e risco de granizo nas rodovias da região",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/01/29/concessionaria-alerta-para-chuva-intensa-e-risco-de-granizo-nas-rodovias-da-regiao/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-29",
+   "title": "Educação de Minas abre seleção para professores receberem bolsa de R$ 2,1 mil em especialização",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/educacao/2026/01/29/educacao-de-minas-abre-selecao-para-professores-receberem-bolsa-de-r-21-mil-em-especializacao/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-29",
+   "title": "Reservatórios do Sudeste têm recuperação lenta mesmo após chuvas volumosas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/01/29/reservatorios-do-sudeste-tem-recuperacao-lenta-mesmo-apos-chuvas-volumosas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-28",
+   "title": "Biblioteca Centenário recebe “A Profissão de Barbeiro”, do escritor poços-caldense Hernani Pasculli Filho",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cultura/2026/01/28/biblioteca-centenario-recebe-a-profissao-de-barbeiro-do-escritor-pocos-caldense-hernani-pasculli-filho/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-28",
+   "title": "Ciclone no Sudeste deve trazer chuvas intensas para o sul de Minas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/01/28/ciclone-no-sudeste-deve-trazer-chuvas-intensas-para-o-sul-de-minas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-28",
+   "title": "Homem arrastado por enxurrada em Santa Rita de Caldas é a quarta morte oficial por chuvas no estado",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/minas-gerais/2026/01/28/homem-arrastado-por-enxurrada-em-santa-rita-de-caldas-e-a-quarta-morte-oficial-por-chuvas-no-estado/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-28",
+   "title": "Justiça de Minas autoriza adolescente a ter dois pais no registro civil",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/minas-gerais/2026/01/28/justica-de-minas-autoriza-adolescente-a-ter-dois-pais-no-registro-civil/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-27",
+   "title": "Após alerta sobre “colapso no sistema”, Floramar extingue linha e anuncia mudanças em rotas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/01/27/apos-alerta-sobre-colapso-no-sistema-floramar-extingue-linha-e-anuncia-mudancas-em-rotas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-27",
+   "title": "Mais alterações são feitas em horários de ônibus nos bairros de Poços; confira",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/mais-alteracoes-sao-feitas-em-horarios-de-onibus-nos-bairros-de-pocos-confira/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-27",
+   "title": "Minas Gerais espera receber mais de 14 milhões de foliões neste carnaval",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/selecoes/2026/01/27/minas-gerais-espera-receber-mais-de-14-milhoes-de-folioes-neste-carnaval/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-26",
+   "title": "Cava da Vale provoca alagamentos",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/cava-da-vale-provoca-alagamentos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-26",
+   "title": "Chuvas castigam o sul de Minas, causam estragos e obrigam resgates",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/minas-gerais/2026/01/26/chuvas-castigam-o-sul-de-minas-causam-estragos-e-obrigam-resgates/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-26",
+   "title": "Cidade de MG registra dois vazamentos em minas da Vale em menos de 24 horas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/minas-gerais/2026/01/26/cidade-de-mg-registra-dois-vazamentos-em-minas-da-vale-em-menos-de-24-horas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-26",
+   "title": "Defesa Civil alerta para riscos de deslizamentos durante o período chuvoso",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/defesa-civil-alerta-para-riscos-de-deslizamentos-durante-o-periodo-chuvoso/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-26",
+   "title": "Mãe e filha queimadas em incêndio criminoso recebem alta da UTI",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/01/26/mae-e-filha-queimadas-em-incendio-criminoso-recebem-alta-da-uti/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-26",
+   "title": "Saiba como consultar e quitar multa eleitoral",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/01/26/saiba-como-consultar-e-quitar-multa-eleitoral/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-26",
+   "title": "Terça-feira pode ter temporal no sul de Minas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/01/26/terca-feira-pode-ter-temporal-no-sul-de-minas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-25",
+   "title": "♐️ Sagitário: guia da semana de 26/01 a 01/02",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/01/25/sagitario-guia-da-semana-de-26-01-a-01-02/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-25",
+   "title": "Chuvas diminuem nesta semana; veja a previsão completa",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/01/25/chuvas-diminuem-nesta-semana-veja-a-previsao-completa/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-25",
+   "title": "Copasa inicia série de reuniões com prefeitos para aprofundar diálogo sobre universalização do saneamento",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/colunas/coluna-mg/2026/01/25/copasa-inicia-serie-de-reunioes-com-prefeitos-para-aprofundar-dialogo-sobre-universalizacao-do-saneamento/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-25",
+   "title": "Prazo para adesão ao Mais Médicos Especialistas termina no domingo (25)",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/prazo-para-adesao-ao-mais-medicos-especialistas-termina-no-domingo-25/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-24",
+   "title": "Alcoa conquista certificação Top Employer pela quarta vez consecutiva",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/01/24/alcoa-conquista-certificacao-top-employer-pela-quarta-vez-consecutiva/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-24",
+   "title": "Vender a Copasa pode até ser opção, mas retirar direitos dos mineiros, não",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/colunas/coluna-mg/2026/01/24/vender-a-copasa-pode-ate-ser-opcao-mas-retirar-direitos-dos-mineiros-nao/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-23",
+   "title": "GOLPE: falsos gerentes bancários enganam vítimas em Poços",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/golpe-falsos-gerentes-bancarios-enganam-vitimas-em-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-22",
+   "title": "Piso do magistério tem reajuste de 5,4% e vai a R$ 5,1 mil em 2026",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/educacao/2026/01/22/piso-do-magisterio-tem-reajuste-de-54-e-vai-a-r-51-mil-em-2026/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-22",
+   "title": "Previsão do tempo: Zona de Convergência do Atlântico Sul traz mais chuvas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/01/22/previsao-do-tempo-zona-de-convergencia-do-atlantico-sul-traz-mais-chuvas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-22",
+   "title": "Secretaria de Educação de Poços diz que analisa impactos de nova lei sobre carreira do magistério",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/secretaria-de-educacao-de-pocos-diz-que-analisa-impactos-de-nova-lei-sobre-carreira-do-magisterio/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-21",
+   "title": "Chuva persistente e risco de temporais atingem o Sudeste",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/01/21/chuva-persistente-e-risco-de-temporais-atingem-o-sudeste/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-21",
+   "title": "Interrupções no fornecimento de energia em Poços são esclarecidas pela DME",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/interrupcoes-no-fornecimento-de-energia-em-pocos-sao-esclarecidas-pela-dme/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-21",
+   "title": "Previsão do tempo: quinta-feira pode ter temporal",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/01/21/previsao-do-tempo-quinta-feira-pode-ter-temporal/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-20",
+   "title": "Anvisa determina recolhimento e suspensão de produtos alimentícios contendo glitter",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/01/20/anvisa-determina-recolhimento-e-suspensao-de-produtos-alimenticios-contendo-glitter/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-20",
+   "title": "Temporal causa inundação e interdita avenida em Águas da Prata; veja imagens",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/01/20/temporal-causa-inundacao-e-interdita-avenida-em-aguas-da-prata-veja-imagens/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-19",
+   "title": "♐️ Sagitário: guia da semana de 19 a 25/01",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/01/19/sagitario-guia-da-semana-de-19-a-25-01/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-19",
+   "title": "Céu de 2026: eclipses, chuvas de estrelas e “alinhamentos” planetários visíveis do Brasil",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/astronomia/2026/01/19/ceu-de-2026-eclipses-chuvas-de-estrelas-e-alinhamentos-planetarios-visiveis-do-brasil/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-19",
+   "title": "Governo de Minas alerta para semana de instabilidade e volumes elevados de chuva em todo o estado",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/governo-de-minas-alerta-para-semana-de-instabilidade-e-volumes-elevados-de-chuva-em-todo-o-estado/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-19",
+   "title": "Hemocentro de Poços de Caldas reforça campanha por doadores em janeiro",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/01/19/hemocentro-de-pocos-de-caldas-reforca-campanha-por-doadores-em-janeiro/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-19",
+   "title": "Procon Poços divulga nova pesquisa de preço do botijão de gás",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/01/19/procon-pocos-divulga-nova-pesquisa-de-preco-do-botijao-de-gas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-19",
+   "title": "Região de Poços de Caldas: trechos rodoviários com intervenções programadas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/01/19/regiao-de-pocos-de-caldas-trechos-rodoviarios-com-intervencoes-programadas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-19",
+   "title": "Transparência ou bloqueio: o fim do ‘orçamento secreto’ nas prefeituras mineiras",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/01/19/transparencia-ou-bloqueio-o-fim-do-orcamento-secreto-nas-prefeituras-mineiras/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-18",
+   "title": "♐️ Sagitário: guia deste domingo (18/01)",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/01/18/cancer-guia-deste-domingo-18-01/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-17",
+   "title": "Menino sugado por tubulação durante chuva é localizado na manhã deste sábado (17)",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/menino-sugado-por-tubulacao-durante-chuva-e-localizado-na-manha-deste-sabado-17/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-17",
+   "title": "Sábado de chuvas fortes em Poços e região; veja a previsão do tempo",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/01/17/sabado-de-chuvas-fortes-em-pocos-e-regiao-veja-a-previsao-do-tempo/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-16",
+   "title": "♐️ Sagitário: guia do fim de semana (17 e 18/01)",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/01/16/sagitario-guia-do-fim-de-semana-17-e-18-01/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-16",
+   "title": "Bombeiros e Defesa Civil esclarecem que obra no Complexo Santa Cruz não usa explosivos",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/01/16/bombeiros-e-defesa-civil-esclarecem-que-obra-no-complexo-santa-cruz-nao-usa-explosivos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-16",
+   "title": "Com aumento no número de voluntários, Instituto Alcoa amplia seu impacto social",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/01/16/com-aumento-no-numero-de-voluntarios-instituto-alcoa-amplia-seu-impacto-social/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-16",
+   "title": "Denúncia de maus-tratos a animal termina com prisão em Caconde",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/pocos-ja-pet/2026/01/16/denuncia-de-maus-tratos-a-animal-termina-com-prisao-em-caconde/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-16",
+   "title": "Em meio a alerta nacional, reservatórios de Poços de Caldas mantêm bom nível de armazenamento",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/01/16/em-meio-a-alerta-nacional-reservatorios-de-pocos-de-caldas-mantem-bom-nivel-de-armazenamento/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-16",
+   "title": "FAB classifica pouso de emergência em Poços de Caldas como ‘incidente aeronáutico’",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/01/16/fab-classifica-pouso-de-emergencia-em-pocos-de-caldas-como-incidente-aeronautico/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-16",
+   "title": "Urgente: Após falha no motor, avião faz pouso de emergência em Poços de Caldas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/01/16/piloto-faz-pouso-de-emergencia-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-15",
+   "title": "Criança desaparece em enxurrada enquanto brincava na rua em cidade do Sul de Minas",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/crianca-desaparece-em-enxurrada-enquanto-brincava-na-rua-em-cidade-do-sul-de-minas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-15",
+   "title": "Garoto de 7 anos é sugado por tubulação e desparece durante temporal no sul de Minas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/01/15/garoto-de-7-anos-e-sugado-por-tubulacao-e-desparece-durante-temporal-no-sul-de-minas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-15",
+   "title": "Poços recebe R$ 27,2 milhões do governo federal em dezembro, com maior valor para a Saúde",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/01/15/pocos-recebe-r-272-milhoes-do-governo-federal-em-dezembro-com-maior-valor-para-a-saude/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-15",
+   "title": "Rompimento de adutora afeta abastecimento de água na região leste de Poços",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/rompimento-de-adutora-afeta-abastecimento-de-agua-na-regiao-leste-de-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-14",
+   "title": "MEC vai pesquisar impacto da restrição de celulares nas escolas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/educacao/2026/01/14/mec-vai-pesquisar-impacto-da-restricao-de-celulares-nas-escolas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-14",
+   "title": "Vereador de Poços propõe isenção de IPTU em ruas esburacadas ou sem iluminação",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/vereador-de-pocos-propoe-isencao-de-iptu-em-ruas-esburacadas-ou-sem-iluminacao/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-13",
+   "title": "Bombeiros resgatam criança de 10 anos que cai em ribeirão após bicicleta perder freio",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/andradas/2026/01/13/bombeiros-resgatam-crianca-de-10-anos-que-cai-em-ribeirao-apos-bicicleta-perder-freio/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-13",
+   "title": "Chuva com ventos fortes provoca queda de árvores e postes em cidade do Sul de Minas",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/chuva-com-ventos-fortes-provoca-queda-de-arvores-e-postes-em-cidade-do-sul-de-minas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-12",
+   "title": "Alcoa e Instituto Alcoa | Projeto Cambará, com foco no desenvolvimento regional, tem inscrições abertas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/01/12/alcoa-e-instituto-alcoa-projeto-cambara-com-foco-no-desenvolvimento-regional-tem-inscricoes-abertas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-12",
+   "title": "Feam rejeita apelos da Câmara de Poços e justifica aprovação de licenças para mineração",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/meio-ambiente/2026/01/12/feam-rejeita-apelos-da-camara-de-pocos-e-justifica-aprovacao-de-licencas-para-mineracao/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-11",
+   "title": "♒️ Aquário: guia da semana de 12 a 18/01",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/01/11/aquario-guia-da-semana-de-12-a-18-01/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-11",
+   "title": "Chuvas fortes e tempestades; confira a previsão do tempo para a semana em Poços de Caldas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/01/11/chuvas-fortes-e-tempestades-confira-a-previsao-do-tempo-para-a-semana-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-09",
+   "title": "♐️ Sagitário: guia do fim de semana (10 a 11/01)",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/01/09/sagitario-guia-do-fim-de-semana-10-a-11-01/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-09",
+   "title": "Anvisa determina apreensão de lote falsificado do medicamento Mounjaro",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/anvisa-determina-apreensao-de-lote-falsificado-do-medicamento-mounjaro/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-09",
+   "title": "DME orienta sobre cuidados em período de chuvas",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/dme-orienta-sobre-cuidados-em-periodo-de-chuvas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-09",
+   "title": "Homem transexual é indenizado por falha de serviço bancário",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/minas-gerais/2026/01/09/homem-transexual-e-indenizado-por-falha-de-servico-bancario/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-09",
+   "title": "Nick Cruz Trio encerra projeto cultural com show gratuito no Parque Municipal de Poços",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/nick-cruz-trio-encerra-projeto-cultural-com-show-gratuito-no-parque-municipal-de-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-08",
+   "title": "Corpo de jovem desaparecida desde o Réveillon é encontrado às margens do Rio Sapucaí",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/minas-gerais/2026/01/08/corpo-de-jovem-desaparecida-desde-o-reveillon-e-encontrado-as-margens-do-rio-sapucai/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-07",
+   "title": "PROCON abre processo para apurar irregularidades em listas de materiais escolares em Poços",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/procon-abre-processo-para-apurar-irregularidades-em-listas-de-materiais-escolares-em-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-05",
+   "title": "Açougueiro será indenizado em quase R$ 30 mil por fraturar o punho após queda em calçada",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/acougueiro-sera-indenizado-em-quase-r-30-mil-por-fraturar-o-punho-apos-queda-em-calcada/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-05",
+   "title": "Saque-aniversário do FGTS 2026 começa a ser liberado",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/saque-aniversario-do-fgts-2026-comeca-a-ser-liberado/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-04",
+   "title": "♐️ Sagitário: guia da semana de 05 a 11/01",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/01/04/sagitario-guia-da-semana-de-05-a-11-01/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-04",
+   "title": "Mulher com deficiência é resgatada de cárcere privado",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/mulher-com-deficiencia-e-resgatada-de-carcere-privado/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-03",
+   "title": "Janeiro terá chuvas acima da média no sul de Minas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/01/03/janeiro-tera-chuvas-acima-da-media-no-sul-de-minas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-02",
+   "title": "♐️ Sagitário: guia do fim de semana (03 a 04/01)",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/01/02/virgem-guia-do-fim-de-semana-03-a-04-01/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-02",
+   "title": "Alistamento Militar 2026 está com inscrições abertas: prazo, obrigatoriedade e novidades para homens e mulheres",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/01/02/alistamento-militar-2026-esta-com-inscricoes-abertas-prazo-obrigatoriedade-e-novidades-para-homens-e-mulheres/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-02",
+   "title": "Alistamento militar de 2026 já teve início",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/alistamento-militar-de-2026-ja-teve-inicio/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-01-02",
+   "title": "Novo salário mínimo entra em vigor",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/01/02/novo-salario-minimo-entra-em-vigor/",
+   "license": "",
+   "city": "Poços de Caldas"
+  }
+ ],
+ "sources": [
+  "Imprensa regional (coletas do Observatório)",
+  "Mídia NINJA",
+  "Instagram @minasninja",
+  "INB (inb.gov.br)",
+  "g1 Minas",
+  "Fiocruz (Rev Bras Med Trab)",
+  "Relato do editor / comitiva"
+ ]
+}

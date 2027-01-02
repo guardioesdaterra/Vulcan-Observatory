@@ -1,0 +1,1148 @@
+{
+ "id": "monthly-2026-07-31",
+ "kind": "monthly",
+ "number": 11,
+ "label": "1 a 31 de julho de 2026",
+ "start": "2026-07-01",
+ "end": "2026-07-31",
+ "complete": true,
+ "retrospective": true,
+ "generated_at": "2027-01-02T13:18:40.298Z",
+ "featured": null,
+ "items": [
+  {
+   "section": "noticias",
+   "date": "2026-07-31",
+   "title": "Avenida João Pinheiro terá novas redes de água",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/31/avenida-joao-pinheiro-tera-novas-redes-de-agua/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-31",
+   "title": "Com foco em prevenção, simulado prático de evacuação de emergência é concluído em Poços",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/31/com-foco-em-prevencao-simulado-pratico-de-evacuacao-de-emergencia-e-concluido-em-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-31",
+   "title": "Feira da FEARPO terá horário especial neste sábado (1º)",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/feira-da-fearpo-tera-horario-especial-neste-sabado-1o/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-31",
+   "title": "Golpes do PIX preocupam bares, restaurantes e hotéis no Sul de Minas; entidades alertam empresários",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/golpes-do-pix-preocupam-bares-restaurantes-e-hoteis-no-sul-de-minas-entidades-alertam-empresarios/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-31",
+   "title": "Planetas alinhados, eclipses, cometa e chuva de meteoros agitam o céu de agosto",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/astronomia/2026/07/31/planetas-alinhados-eclipses-cometa-e-chuva-de-meteoros-agitam-o-ceu-de-agosto/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-30",
+   "title": "Anvisa determina apreensão de lote falsificado de Mounjaro",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/saude/2026/07/30/anvisa-determina-apreensao-de-lote-falsificado-de-mounjaro/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-30",
+   "title": "Como engajar os brasileiros na proteção da fauna? Pesquisa inédita será apresentada em Poços de Caldas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/meio-ambiente/2026/07/30/como-engajar-os-brasileiros-na-protecao-da-fauna-pesquisa-inedita-sera-apresentada-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-30",
+   "title": "Meteoric firma parceria estratégica com sul-coreana POSCO e fortalece o papel do Projeto Caldeira na cadeia global de terras raras",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/07/30/meteoric-firma-parceria-estrategica-com-sul-coreana-posco-e-fortalece-o-papel-do-projeto-caldeira-na-cadeia-global-de-terras-raras/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-30",
+   "title": "Mobilização pede criação de centro de acolhimento para pessoas com deficiência",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/30/mobilizacao-pede-criacao-de-centro-de-acolhimento-para-pessoas-com-deficiencia/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-30",
+   "title": "Pesquisa da Unifal-MG reestrutura Cata-Treco em Poços de Caldas e amplia atendimento",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/30/pesquisa-da-unifal-mg-reestrutura-cata-treco-em-pocos-de-caldas-e-amplia-atendimento/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-29",
+   "title": "Câmara convoca secretário para esclarecer obras viárias em Poços de Caldas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/29/camara-convoca-secretario-para-esclarecer-obras-viarias-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-29",
+   "title": "FEAM faz vistoria em área destinada à exploração de terras raras em Poços de Caldas",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/feam-faz-vistoria-em-area-destinada-a-exploracao-de-terras-raras-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-29",
+   "title": "Feam vistoria área de mineração em Poços de Caldas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/meio-ambiente/2026/07/29/feam-vistoria-area-de-mineracao-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-29",
+   "title": "Lua cheia atrapalha, mas chuva dupla de meteoros promete espetáculo nesta quinta e sexta-feira",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/astronomia/2026/07/29/lua-cheia-atrapalha-mas-chuva-dupla-de-meteoros-promete-espetaculo-nesta-quinta-e-sexta-feira/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-29",
+   "title": "Recesso escolar termina e aulas da rede municipal de Poços retornam nesta quinta-feira",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/educacao/2026/07/29/recesso-escolar-termina-e-aulas-da-rede-municipal-de-pocos-retornam-nesta-quinta-feira/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-28",
+   "title": "O monotrilho de Poços de Caldas: de obra parada a laboratório de mobilidade sustentável",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/artigos-de-opiniao-pocos-ja/2026/07/28/o-monotrilho-de-pocos-de-caldas-de-obra-parada-a-laboratorio-de-mobilidade-sustentavel/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-28",
+   "title": "Poços ganha destaque em reportagem do Jornal Nacional sobre terras raras",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/pocos-ganha-destaque-em-reportagem-do-jornal-nacional-sobre-terras-raras/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-28",
+   "title": "Sudeste tem dias de calor e ar seco, mas semana termina com uma frente fria",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/07/28/sudeste-tem-dias-de-calor-e-ar-seco-mas-semana-termina-com-uma-frente-fria/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-28",
+   "title": "Trecho da Rio Grande do Sul será interditado nesta quarta-feira",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/28/trecho-da-rio-grande-do-sul-sera-interditado-nesta-quarta-feira/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-28",
+   "title": "Viridis formaliza parceria com 12 projetos culturais e esportivos de Poços de Caldas",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/viridis-formaliza-parceria-com-12-projetos-culturais-e-esportivos-de-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-28",
+   "title": "Voluntários da Alcoa promovem ação especial com pessoas com deficiência visual em Poços de Caldas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/28/voluntarios-da-alcoa-pocos-promovem-acao-de-inclusao-com-pessoas-com-deficiencia-visual/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-27",
+   "title": "🏹 Sagitário: guia da semana (27/07 a 02/08)",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/07/27/aquario-guia-da-semana-27-07-a-02-08/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-26",
+   "title": "Poços de Caldas registra 90 notificações de Síndrome Respiratória Aguda Grave em 2026",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/pocos-de-caldas-registra-90-notificacoes-de-sindrome-respiratoria-aguda-grave-em-2026/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-25",
+   "title": "Concerto de encerramento do Festival de Inverno reúne Banda Sinfônica e convidados",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/divirtase/2026/07/25/concerto-de-encerramento-do-festival-de-inverno-reune-banda-sinfonica-e-convidados/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-25",
+   "title": "Minas Gerais registra aumento de 30,5% nos casos de pessoas desaparecidas, aponta anuário",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/minas-gerais-registra-aumento-de-305-nos-casos-de-pessoas-desaparecidas-aponta-anuario/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-25",
+   "title": "Mulheres podem comprar e usar spray de pimenta para defesa pessoal",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/mulheres-podem-comprar-e-usar-spray-de-pimenta-para-defesa-pessoal/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-24",
+   "title": "Alcoa realiza Simulado de Evacuação de Emergência no Jardim Kennedy II, em Poços de Caldas",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/alcoa-realiza-simulado-de-evacuacao-de-emergencia-no-jardim-kennedy-ii-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-24",
+   "title": "Araçá Quarteto celebra 10 anos com show inédito no Festival de Inverno",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/divirtase/2026/07/24/araca-quarteto-celebra-10-anos-com-show-inedito-no-festival-de-inverno/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-24",
+   "title": "Brasil continua fora do Mapa da Fome, aponta relatório da ONU",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/24/brasil-continua-fora-do-mapa-da-fome-aponta-relatorio-da-onu/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-24",
+   "title": "Comissão da Câmara debate terras raras e cobra atuação da prefeitura",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/meio-ambiente/2026/07/24/comissao-da-camara-debate-terras-raras-e-cobra-atuacao-da-prefeitura/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-24",
+   "title": "Comissão de Terras Raras reforça a importância de estudos independentes",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/comissao-de-terras-raras-reforca-a-importancia-de-estudos-independentes/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-24",
+   "title": "Negociação coletiva dos trabalhadores no comércio de Poços termina sem acordo; estado de greve é mantido",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/24/negociacao-coletiva-dos-trabalhadores-no-comercio-de-pocos-termina-sem-acordo-estado-de-greve-e-mantido/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-24",
+   "title": "Vivência une sustentabilidade, saberes indígenas e celebração à Pachamama em Caldas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/24/vivencia-une-sustentabilidade-saberes-indigenas-e-celebracao-a-pachamama-em-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-23",
+   "title": "Ambulatório da Dor ganha segunda equipe multiprofissional e amplia atendimentos",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/saude/2026/07/23/ambulatorio-da-dor-ganha-segunda-equipe-multiprofissional-e-amplia-atendimentos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-23",
+   "title": "Festival de Inverno chega ao parque municipal neste final de semana",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/divirtase/2026/07/23/festival-de-inverno-chega-ao-parque-municipal-neste-final-de-semana/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-23",
+   "title": "Festival de Inverno tem música, teatro e cinema nesta quinta",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/divirtase/2026/07/23/festival-de-inverno-tem-musica-teatro-e-cinema-nesta-quinta/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-23",
+   "title": "Negociações salariais de funcionários do comércio seguem sem acordo em Poços",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/negociacoes-salariais-de-funcionarios-do-comercio-seguem-sem-acordo-em-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-23",
+   "title": "Prouni: prazo para comprovar informações de inscrição termina nesta sexta (24)",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/prouni-prazo-para-comprovar-informacoes-de-inscricao-termina-nesta-sexta-24/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-23",
+   "title": "Virada do tempo no Sudeste: frente fria traz chuva e queda nas temperaturas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/previsao_do_tempo/2026/07/23/virada-do-tempo-no-sudeste-frente-fria-traz-chuva-e-queda-nas-temperaturas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-22",
+   "title": "Caminhão com 4 mil litros de leite capota em ribanceira na rodovia de Água da Prata",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/22/caminhao-com-4-mil-litros-de-leite-capota-em-ribanceira-na-rodovia-de-agua-da-prata/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-22",
+   "title": "DME alerta para riscos de pipas na rede elétrica",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/dme-alerta-para-riscos-de-pipas-na-rede-eletrica/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-22",
+   "title": "Festival de Inverno de Poços termina neste domingo (26) com concerto gratuito",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/festival-de-inverno-de-pocos-termina-neste-domingo-26-com-concerto-gratuito/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-21",
+   "title": "Cemitério, fiscalizações e perturbação do sossego são debatidos em reunião na prefeitura",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/21/cemiterio-fiscalizacoes-e-perturbacao-do-sossego-sao-debatidos-em-reuniao-na-prefeitura/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-21",
+   "title": "Ministério do Trabalho promove debate sobre a NR-1 e as relações de trabalho em Poços de Caldas",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/ministerio-do-trabalho-promove-debate-sobre-a-nr-1-e-as-relacoes-de-trabalho-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-21",
+   "title": "Perdas de água em Poços de Caldas chegam a 35%; DMAE investe em tecnologia para reduzir desperdício",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/perdas-de-agua-em-pocos-de-caldas-chegam-a-35-dmae-investe-em-tecnologia-para-reduzir-desperdicio/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-21",
+   "title": "Por que se perde água tratada durante o abastecimento em Poços?",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/21/por-que-se-perde-agua-tratada-durante-o-abastecimento-em-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-20",
+   "title": "17ª Meia Maratona das Águas reúne 233 atletas e reforça integração entre Caldas e Poços de Caldas",
+   "source": "Prefeitura de Caldas",
+   "url": "https://caldas.mg.gov.br/17a-meia-maratona-das-aguas-reune-233-atletas-e-reforca-integracao-entre-caldas-e-pocos-de-caldas/",
+   "license": "",
+   "city": "Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-20",
+   "title": "Após mais de dois meses parado, Relógio Floral de Poços volta a funcionar",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/apos-mais-de-dois-meses-parado-relogio-floral-de-pocos-volta-a-funcionar/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-20",
+   "title": "Poços recebe R$ 86 mil em royalties da mineração: 0,023% do total de R$ 460 milhões distribuído pela ANM",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/07/20/pocos-recebe-r-86-mil-em-royalties-da-mineracao-0023-do-total-de-r-460-milhoes-distribuido-pela-anm/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-20",
+   "title": "Prouni 2026/2: prazo para confirmar informações termina na sexta (24)",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/prouni-2026-2-prazo-para-confirmar-informacoes-termina-na-sexta-24/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-20",
+   "title": "Queimada perto da rede elétrica? DMED alerta que risco de acidente é real",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/20/queimada-perto-da-rede-eletrica-dmed-alerta-que-risco-de-acidente-e-real/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-20",
+   "title": "Queimadas representam ameaça à rede elétrica durante meses de estiagem",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/queimadas-representam-ameaca-a-rede-eletrica-durante-meses-de-estiagem/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-20",
+   "title": "Royalties da mineração: saiba quanto Poços de Caldas recebeu da ANM em junho",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/royalties-da-mineracao-saiba-quanto-pocos-de-caldas-recebeu-da-anm-em-junho/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-20",
+   "title": "Veja quem foram os vencedores da 17ª Meia Maratona das Águas Poços/Pocinhos",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/veja-quem-foram-os-vencedores-da-17a-meia-maratona-das-aguas-pocos-pocinhos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-19",
+   "title": "♐🌍Sagitário: guia da semana (20 a 26/07)",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/07/19/sagitario-guia-da-semana-20-a-26-07/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-19",
+   "title": "Vítimas de acidente na BR-146 são identificadas; velório de uma delas começou neste domingo",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/vitimas-de-acidente-na-br-146-sao-identificadas-velorio-de-uma-delas-comecou-neste-domingo/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-17",
+   "title": "Áreas de descarte de entulho em Poços ficam em zona de proteção de mananciais; prefeitura negocia realocação",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/17/areas-de-descarte-de-entulho-em-pocos-ficam-em-zona-de-protecao-de-mananciais-prefeitura-negocia-realocacao/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-17",
+   "title": "Clima: Temperatura em Poços de Caldas deve aumentar na próxima semana",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/clima-temperatura-em-pocos-de-caldas-deve-aumentar-na-proxima-semana/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-17",
+   "title": "Estudo do DMAE aponta viabilidade de gerar energia a partir do esgoto em Poços",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/17/estudo-do-dmae-aponta-viabilidade-de-gerar-energia-a-partir-do-esgoto-em-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-17",
+   "title": "FEARPO terá horário ampliado neste sábado durante o Festival de Inverno",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/fearpo-tera-horario-ampliado-neste-sabado-durante-o-festival-de-inverno/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-17",
+   "title": "Incêndio atinge secador de café em Andradas; cerca de 70 sacas são queimadas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/17/incendio-atinge-secador-de-cafe-em-andradas-cerca-de-70-sacas-sao-queimadas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-17",
+   "title": "Sistema Faemg Senar lança 1º Relatório de Sustentabilidade",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/colunas/coluna-mg/2026/07/17/sistema-faemg-senar-lanca-1o-relatorio-de-sustentabilidade/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-16",
+   "title": "Defesa Civil interdita loja incendiada; não há risco de desabamentos",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/16/defesa-civil-interdita-loja-incendiada-nao-ha-risco-de-desabamentos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-16",
+   "title": "Defesa Civil interdita quatro residências após incêndio em imóvel em Poços de Caldas",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/defesa-civil-interdita-quatro-residencias-apos-incendio-em-imovel-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-16",
+   "title": "Projeto quer instalar ecobarreiras em rios e córregos de Poços para conter lixo",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/16/projeto-quer-instalar-ecobarreiras-em-rios-e-corregos-de-pocos-para-conter-lixo/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-16",
+   "title": "Terras raras: projeção de PIB regional e 30 mil empregos não tem estudo técnico, diz Secretaria",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/07/16/terras-raras-projecao-de-pib-regional-e-30-mil-empregos-nao-tem-estudo-tecnico-diz-secretaria/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-15",
+   "title": "Bombeiros mineiros resgatam 23 venezuelanos dos escombros após terremoto",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/15/bombeiros-mineiros-resgatam-23-venezuelanos-dos-escombros-apos-terremoto/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-15",
+   "title": "Margens do ribeirão na João Pinheiro continuam recebendo implantação de gabiões",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/15/margens-do-ribeirao-na-joao-pinheiro-continuam-recebendo-implantacao-de-gabioes/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-15",
+   "title": "Meteoric amplia estimativa de recursos minerais do Projeto Caldeira e fortalece base técnica para nova etapa de desenvolvimento",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/07/15/meteoric-amplia-estimativa-de-recursos-minerais-do-projeto-caldeira-e-fortalece-base-tecnica-para-nova-etapa-de-desenvolvimento/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-15",
+   "title": "Olimpíada Nacional de Eficiência Energética tem inscrições abertas; DME quer mobilizar estudantes de Poços",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/15/olimpiada-nacional-de-eficiencia-energetica-tem-inscricoes-abertas-dme-quer-mobilizar-estudantes-de-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-15",
+   "title": "Terras raras: prefeitura não tem estudos próprios e admite limitação técnica para fiscalizar impactos hídricos",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/15/terras-raras-prefeitura-nao-tem-estudos-proprios-e-admite-limitacao-tecnica-para-fiscalizar-impactos-hidricos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-14",
+   "title": "Código de Obras deve ser enviado à Câmara em agosto; licenciamento simplificado é a principal mudança",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/14/codigo-de-obras-deve-ser-enviado-a-camara-em-agosto-licenciamento-simplificado-e-a-principal-mudanca/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-14",
+   "title": "Quase metade da água tratada em Poços é perdida na distribuição; “Desafio”, diz DMAE",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/14/quase-metade-da-agua-tratada-em-pocos-e-perdida-na-distribuicao-desafio-diz-dmae/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-14",
+   "title": "Sem alternativas viáveis, prefeitura admite dificuldades para substituir capina química em Poços",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/14/sem-alternativas-viaveis-prefeitura-admite-dificuldades-para-substituir-capina-quimica-em-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-13",
+   "title": "GOLPE: Suspeitos usam e-mails falsos do PROCON para aplicar golpes em empresários de Poços",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/golpe-suspeitos-usam-e-mails-falsos-do-procon-para-aplicar-golpes-em-empresarios-de-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-13",
+   "title": "Inverno exige atenção redobrada para prevenir doenças respiratórias",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/inverno-exige-atencao-redobrada-para-prevenir-doencas-respiratorias/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-13",
+   "title": "Motorista adormece ao volante e colide contra poste em Poços de Caldas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/13/motorista-adormece-ao-volante-e-colide-contra-poste-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-13",
+   "title": "Projeto prevê concessão de 20 anos para instalação de crematório em Poços",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/13/projeto-preve-concessao-de-20-anos-para-instalacao-de-crematorio-em-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-13",
+   "title": "Vereadores de Poços representam contra EXP Parking no Ministério Público",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/vereadores-de-pocos-representam-contra-exp-parking-no-ministerio-publico/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-12",
+   "title": "♐ Sagitário: guia da semana (13 a 19/07)",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/07/12/sagitario-guia-da-semana-13-a-19-07/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-11",
+   "title": "Anvisa determina apreensão de lotes falsificados do Mounjaro",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/saude/2026/07/11/anvisa-determina-apreensao-de-lotes-falsificados-do-mounjaro/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-11",
+   "title": "Justiça mantém decisão que encerra escolas cívico-militares em Minas Gerais",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/justica-mantem-decisao-que-encerra-escolas-civico-militares-em-minas-gerais/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-10",
+   "title": "Brincadeira tem Hora leva samba e pagode ao Parque Ecológico neste domingo",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/divirtase/2026/07/10/brincadeira-tem-hora-leva-samba-e-pagode-ao-parque-ecologico-neste-domingo/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-10",
+   "title": "Definidas as datas para exigência do CRLV 2026 em MG; veja cronograma",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/definidas-as-datas-para-exigencia-do-crlv-2026-em-mg-veja-cronograma/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-10",
+   "title": "Meteoric participa de debates sobre minerais críticos e sustentabilidade no 1º Fórum Econômico da Transformação Ecológica Brasileira",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/07/10/meteoric-participa-de-debates-sobre-minerais-criticos-e-sustentabilidade-no-1o-forum-economico-da-transformacao-ecologica-brasileira/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-10",
+   "title": "Ponte do Cemitério da Saudade terá sentido único a partir deste domingo",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/10/ponte-do-cemiterio-da-saudade-tera-sentido-unico-a-partir-deste-domingo/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-10",
+   "title": "Prefeitura suspende aplicativo da zona azul e determina medidas cautelares após vazamento de dados",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/10/prefeitura-suspende-aplicativo-da-zona-azul-e-determina-medidas-cautelares-apos-vazamento-de-dados/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-09",
+   "title": "Deputados federais aprovam projeto que proíbe cobrança de tarifa mínima de água e esgoto",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/09/deputados-federais-aprovam-projeto-que-proibe-cobranca-de-tarifa-minima-de-agua-e-esgoto/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-09",
+   "title": "Justiça determina interdição total do Presídio de Poços de Caldas",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/justica-determina-interdicao-total-do-presidio-de-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-09",
+   "title": "MPMG defende manutenção da nulidade da nomeação de ex-prefeito para presidência da DME",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/mpmg-defende-manutencao-da-nulidade-da-nomeacao-de-ex-prefeito-para-presidencia-da-dme/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-09",
+   "title": "Procuradoria de Justiça aponta que ex-prefeito deve devolver valores recebidos no DME",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/09/procuradoria-de-justica-aponta-que-ex-prefeito-deve-devolver-valores-recebidos-no-dme/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-09",
+   "title": "Secretário deve ir à Câmara para explicar obras em trevo e avenidas",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/09/secretario-deve-ir-a-camara-para-explicar-obras-em-trevo-e-avenidas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-09",
+   "title": "Sigma Lithium apresenta resultados de monitoramento ambiental independente e reforça compromisso com o desenvolvimento do Vale do Jequitinhonha",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/colunas/coluna-mg/2026/07/09/sigma-lithium-apresenta-resultados-de-monitoramento-ambiental-independente-e-reforca-compromisso-com-o-desenvolvimento-do-vale-do-jequitinhonha/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-09",
+   "title": "TRE-MG inicia convocação de 215 mil mesários; Mensagem poderá ser por WhatsApp",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/eleicoes/2026/07/09/tre-mg-inicia-convocacao-de-215-mil-mesarios-mensagem-podera-ser-por-whatsapp/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-09",
+   "title": "Vereador pede esclarecimentos sobre execução noturna das obras na João Pinheiro",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/09/vereador-pede-esclarecimentos-sobre-execucao-noturna-das-obras-na-joao-pinheiro/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-08",
+   "title": "Comunidade da zona leste se mobiliza para debater impactos da mineração de terras raras",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/meio-ambiente/2026/07/08/comunidade-da-zona-leste-se-mobiliza-para-debater-impactos-da-mineracao-de-terras-raras/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-08",
+   "title": "Secretário destaca programação do Dia E da Educação e comenta ação sobre participação de servidores",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/secretario-destaca-programacao-do-dia-e-da-educacao-e-comenta-acao-sobre-participacao-de-servidores/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-07",
+   "title": "Alcoa entrega kits de introdução à robótica em oito escolas de Poços",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/07/alcoa-entrega-de-kits-de-introducao-a-robotica-em-oito-escolas-de-pocos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-07",
+   "title": "Alcoa impulsiona inovação na educação pública com entrega de kits de introdução à robótica",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/alcoa-impulsiona-inovacao-na-educacao-publica-com-entrega-de-kits-de-introducao-a-robotica/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-07",
+   "title": "Câmara aprova moção de repúdio ao prefeito por excluir vereadores de reunião sobre terras raras",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/07/camara-aprova-mocao-de-repudio-ao-prefeito-por-excluir-vereadores-de-reuniao-sobre-terras-raras/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-07",
+   "title": "CRLV 2026 começa a ser exigido em Minas Gerais a partir de setembro; veja o cronograma",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/minas-gerais/2026/07/07/crlv-2026-comeca-a-ser-exigido-em-minas-gerais-a-partir-de-setembro-veja-o-cronograma/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-07",
+   "title": "Deficiência auditiva: Poços tem 4,5 mil pacientes em acompanhamento e 700 na fila por aparelhos",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/saude/2026/07/07/deficiencia-auditiva-pocos-tem-45-mil-pacientes-em-acompanhamento-e-700-na-fila-por-aparelhos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-07",
+   "title": "Emissário de esgoto no Osório tem corrosão avançada; DMAE promete reparos em 30 dias",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/07/emissario-de-esgoto-no-osorio-tem-corrosao-avancada-dmae-promete-reparos-em-30-dias/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-07",
+   "title": "Empresas DME anunciam nova composição da Diretoria e dos Conselhos",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/07/empresas-dme-anunciam-nova-composicao-da-diretoria-e-conselhos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-06",
+   "title": "Cesta básica tem queda de 9,49% em Poços de Caldas, aponta pesquisa do Procon",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/economia/2026/07/06/cesta-basica-tem-queda-de-949-em-pocos-de-caldas-aponta-pesquisa-do-procon/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-06",
+   "title": "Comissão de Terras Raras vai convocar secretário, universidades e moradores para debate dos impactos da exploração no município",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/meio-ambiente/2026/07/06/comissao-de-terras-raras-vai-convocar-secretario-universidades-e-moradores-para-debate-dos-impactos-da-exploracao-no-municipio/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-06",
+   "title": "Para garantir água a novos condomínios, Poços projeta ampliar capacidade do Sistema Cipó",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/06/para-garantir-agua-a-novos-condominios-pocos-projeta-ampliar-capacidade-do-sistema-cipo/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-06",
+   "title": "Poços tem 22 sirenes nas barragens; rotas de fuga sinalizadas e sistema monitorado",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/06/pocos-tem-22-sirenes-nas-barragens-rotas-de-fuga-sinalizadas-e-sistema-monitorado/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-06",
+   "title": "Prefeitura de Poços promove melhorias no Cemitério Municipal",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/prefeitura-de-pocos-promove-melhorias-no-cemiterio-municipal/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-06",
+   "title": "Serviço na rede de esgoto interdita meia pista da Rio Grande do Sul",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/06/servico-na-rede-de-esgoto-interdita-meia-pista-da-rio-grande-do-sul/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-05",
+   "title": "♐Sagitário: guia da semana (06 a 12/07)",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/esoterismo/horoscopo/2026/07/05/sagitario-guia-da-semana-06-a-12-07/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-05",
+   "title": "Pessoas com insuficiência de recursos poderão ter gratuidade em Cartórios de Registro Civil",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/pessoas-com-insuficiencia-de-recursos-poderao-ter-gratuidade-em-cartorios-de-registro-civil/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-04",
+   "title": "CEREST Regional de Poços fica acima da média nacional em avaliação do Ministério da Saúde",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/cerest-regional-de-pocos-fica-acima-da-media-nacional-em-avaliacao-do-ministerio-da-saude/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-03",
+   "title": "Após reportagem da Onda, equipe do DME realiza manutenção na iluminação externa das Thermas Antônio Carlos",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/apos-reportagem-da-onda-equipe-do-dme-realiza-manutencao-na-iluminacao-externa-das-thermas-antonio-carlos/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-03",
+   "title": "Carro bate em poste na avenida Alcoa e passageira fica ferida",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/03/motorista-perde-o-controle-e-bate-carro-em-poste-passageira-ficou-ferida/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-03",
+   "title": "Cemitério recebe postes de iluminação; prefeitura ainda promete muros mais altos e câmeras",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/cidade/2026/07/03/cemiterio-recebe-postes-de-iluminacao-prefeitura-ainda-promete-muros-mais-altos-e-cameras/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-03",
+   "title": "Expo-Arte de Rua terá horário especial de funcionamento até o fim de julho",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/divirtase/2026/07/03/expo-arte-de-rua-tera-horario-especial-de-funcionamento-ate-o-fim-de-julho/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-03",
+   "title": "Passageira fica ferida após carro bater em poste em Poços de Caldas",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/passageira-fica-ferida-apos-carro-bater-em-poste-em-pocos-de-caldas/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-03",
+   "title": "Posto de combustíveis no Marco Divisório é flagrado funcionando mesmo após interdição",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/posto-de-combustiveis-no-marco-divisorio-e-flagrado-funcionando-mesmo-apos-interdicao/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-03",
+   "title": "Vereador questiona recondução nas diretorias do Grupo DME",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/03/vereador-questiona-reconducao-nas-diretorias-do-grupo-dme/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-02",
+   "title": "Relógio Floral de Poços de Caldas continua parado e sem previsão de voltar a funcionar",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/relogio-floral-de-pocos-de-caldas-continua-parado-e-sem-previsao-de-voltar-a-funcionar/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-01",
+   "title": "ATENÇÃO! Estendido o prazo do edital para concessão de horários de uso do Copas e Poliesportivo para treinos do público em geral",
+   "source": "Prefeitura de Caldas",
+   "url": "https://caldas.mg.gov.br/edital-para-concessao-de-horarios-de-uso-do-copas-e-poliesportivo-para-treinos-do-publico-em-geral/",
+   "license": "",
+   "city": "Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-01",
+   "title": "Câmara recebe projetos da nova Política Municipal do Meio Ambiente e do Código Ambiental",
+   "source": "Poços Já",
+   "url": "https://pocosja.com.br/noticia/politica/2026/07/01/camara-recebe-projetos-da-nova-politica-municipal-do-meio-ambiente-e-o-codigo-ambiental/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-01",
+   "title": "Representantes da OAB Poços de Caldas visitam Alcoa",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/representantes-da-oab-pocos-de-caldas-visitam-alcoa/",
+   "license": "",
+   "city": "Poços de Caldas"
+  },
+  {
+   "section": "noticias",
+   "date": "2026-07-01",
+   "title": "Sicredi encerra 2025 com R$ 98,2 bilhões em crédito para economia verde",
+   "source": "Portal Onda Poços",
+   "url": "https://ondapocos.com.br/sicredi-encerra-2025-com-r-982-bilhoes-em-credito-para-economia-verde/",
+   "license": "",
+   "city": "Poços de Caldas"
+  }
+ ],
+ "sources": [
+  "Imprensa regional (coletas do Observatório)",
+  "Mídia NINJA",
+  "Instagram @minasninja",
+  "INB (inb.gov.br)",
+  "g1 Minas",
+  "Fiocruz (Rev Bras Med Trab)",
+  "Relato do editor / comitiva"
+ ]
+}
