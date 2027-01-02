@@ -145,8 +145,8 @@ export function ymd(date) { return date.toISOString().slice(0, 10) }
 export function addDays(s, n) { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return ymd(d) }
 
 // Barreiras de conteúdo: nada de telefone, nada de menção a IA.
-const PHONE = /(\+?55\s?)?\(?\b\d{2}\)?[\s.-]?9?\d{4}[\s.-]\d{4}\b/
-const AI = /\b(IA|AI|A\.I\.|intelig[eê]ncia artificial|chatgpt|gpt-?\d*|llm|claude|openai|anthropic|opencode)\b/
+export const PHONE = /(\+?55\s?)?\(?\b\d{2}\)?[\s.-]?9?\d{4}[\s.-]\d{4}\b/
+export const AI = /\b(IA|AI|A\.I\.|intelig[eê]ncia artificial|chatgpt|gpt-?\d*|llm|claude|openai|anthropic|opencode)\b/
 export function assertClean(text, label = 'issue') {
   const t = String(text).replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ')
   const p = t.match(PHONE); if (p) throw new Error(`${label}: padrão de telefone encontrado: ${p[0]}`)
