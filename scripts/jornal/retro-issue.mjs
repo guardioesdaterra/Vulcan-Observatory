@@ -40,7 +40,8 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data', dump
   const mesTxt = MESES[+end.slice(5, 7) - 1]
   const label = `1 a ${+end.slice(8, 10)} de ${mesTxt} de ${end.slice(0, 4)}`
   const idx = readJson(root, 'issues/index.json', { issues: [] }).issues
-  const number = idx.filter((i) => i.kind === 'monthly' && i.id !== `monthly-${end}`).length + 1
+  const jaNoIndice = idx.find((i) => i.id === `monthly-${end}`)
+  const number = (jaNoIndice && jaNoIndice.number) || idx.filter((i) => i.kind === 'monthly' && i.id !== `monthly-${end}`).length + 1
 
   // Duas origens possíveis: o dump histórico do mês (--dump, coleta com data própria) ou o
   // entities.json do site. O dump é o caminho das retrospectivas: ele não é reescrito a cada 6h.
@@ -91,7 +92,7 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data', dump
 
   // ====== CAPA (cartaz) ======
   pages.push(`<section class="page post">
-    <div class="abs" style="left:12px;top:10px;right:12px;height:36px;background:#000;border-radius:14px;color:#efeae2;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:5"><span class="lbl">Edição mensal nº ${number} · retrospectiva</span><span class="lbl">${esc(label).toUpperCase()}</span><span class="lbl">PLANALTO ALCALINO · MG</span></div>
+    <div class="abs" style="left:12px;top:10px;right:12px;height:36px;background:#000;border-radius:14px;color:#efeae2;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:5"><span class="lbl">${dumpDoc ? 'Edição mensal · retrospectiva' : `Edição mensal nº ${number} · retrospectiva`}</span><span class="lbl">${esc(label).toUpperCase()}</span><span class="lbl">PLANALTO ALCALINO · MG</span></div>
     ${vside('Retrospectiva · Planalto Alcalino · Minas Gerais', 'left:16px;top:64px;bottom:470px')}
     <div class="abs" style="right:56px;top:56px;z-index:6">${ptag('Retrospectiva', ACC0)}</div>
     <div class="abs lbl" style="left:60px;top:64px;letter-spacing:.3em;color:#efeae2;z-index:6">JORNAL DO VULCÃO</div>
@@ -192,7 +193,7 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data', dump
     <div class="abs" style="left:28px;top:160px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Fontes desta edição</div><table class="t" style="font-size:11px"><tr><th>Fonte</th><th>Coletado em</th><th>Licença / tipo</th></tr>${srcRows}</table><div class="cap">Cada afirmação desta edição vem de uma das fontes acima, com data. O relato da comitiva é identificado como relato próprio.</div>`, { seed: 602, rot: -.3, bg: '#f6f2ea', pad: 14, shadow: 5, tape: 1 })}</div>
     ${snapNote ? `<div class="abs" style="left:28px;top:520px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:4px">Sobre os números de mineração</div><div style="font-size:11px;line-height:1.5">${esc(snapNote)}</div>`, { seed: 603, rot: .4, bg: '#f6f2ea', pad: 14, shadow: 5 })}</div>` : ''}
     <div class="abs" style="left:28px;top:730px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Método</div><div style="font-size:10.5px;line-height:1.5">Toda semana (domingo) e todo mês (dia 1º) o Observatório fecha uma edição com o que as fontes públicas publicaram no período. Esta retrospectiva usa o mesmo método para o mês anterior ao início da série diária. Rascunhos e dados sem fonte não entram. O histórico de edições fica aberto no site.${coverage ? `<br><br><b>Cobertura</b>: ${esc(coverage)}` : ''}</div>`, { seed: 604, rot: .6, bg: '#f6f2ea', pad: 14, shadow: 5 })}</div>
-    <div class="abs" style="left:408px;top:730px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Expediente</div><div style="font-size:10px;line-height:1.45">Jornal do Vulcão · Observatório do Planalto Alcalino, Earth Guardians<br>Edição mensal nº ${number} · ${esc(label)}<br>Fechada em 08/12/2026.<br>Site: guardioesdaterra.github.io/Vulcan-Observatory</div>`, { seed: 605, rot: -.6, bg: '#ffd23f', pad: 14, shadow: 5, tape: 1 })}</div>
+    <div class="abs" style="left:408px;top:730px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Expediente</div><div style="font-size:10px;line-height:1.45">Jornal do Vulcão · Observatório do Planalto Alcalino, Earth Guardians<br>${dumpDoc ? 'Edição mensal retrospectiva' : `Edição mensal nº ${number}`} · ${esc(label)}<br>Fechada em ${dumpDoc ? dBR(dumpDoc.generated_at.slice(0, 10)) : '08/12/2026'}.<br>Site: vulcao.org/jornal</div>`, { seed: 605, rot: -.6, bg: '#ffd23f', pad: 14, shadow: 5, tape: 1 })}</div>
     ${folio(tot, 'Fontes')}</section>`)
 
   const rawNews = news.map((e) => ({ section: 'noticias', date: String(e.published_at || '').slice(0, 10), title: e.title || e.name || '', source: (e.source && e.source.name) || '', url: e.url || '', license: '', city: e.city || '' }))
