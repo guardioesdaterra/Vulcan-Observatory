@@ -374,6 +374,10 @@ html:not(.dark) .vh.open .vh-sheet { background:var(--surface) }
    Fica no CSS global de propósito: Legendas, Leitor PDF, Juntar PDF e Rádio não usam ToolFrame. */
 html.tool-page nav.dock { transform: translateY(150%) scale(.68) !important; transition: transform .3s var(--ease, ease) }
 html.tool-page.tool-dock-up nav.dock { transform: scale(.68) !important }
+/* P48: em pagina de ferramenta o dock e reduzido a 68%, o que encolhe os alvos de
+   toque dos 50 px para 34 px. A area de toque cresce na vertical (o desenho nao
+   muda) para voltar a passar dos 44 px exigidos. */
+html.tool-page .dock .dk::before { content:''; position:absolute; inset:-10px 0 }
 html.tool-page .vdock-hint, html.tool-page .casc-mini { display: none !important }
 html.tool-page .orn { opacity: 0; transition: opacity .3s var(--ease, ease); pointer-events: none }
 html.tool-page.tool-dock-up .orn { opacity: 1 }
