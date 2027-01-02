@@ -217,7 +217,7 @@ async function dividir() {
 .pj-h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 .5rem }
 .pj-lede { margin: 0; max-width: 62ch; color: var(--mut) }
 .pj-tabs { display: flex; gap: .5rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair); padding: .8rem 0; margin-bottom: 1.2rem }
-.pj-tab { border: 1px solid var(--hair); background: transparent; color: var(--ink); border-radius: 99px; padding: 10px 18px; font: 500 .8rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer }
+.pj-tab { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--hair); background: transparent; color: var(--ink); border-radius: 99px; padding: 10px 18px; font: 500 .8rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer }
 .pj-tab.on { background: #d03608; border-color: #d03608; color: #fff }
 .pj-pane { display: flex; flex-direction: column; gap: .9rem }
 .pj-file { position: relative; display: inline-flex; align-self: flex-start }
