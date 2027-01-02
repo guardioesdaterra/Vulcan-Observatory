@@ -3,7 +3,7 @@
 // Gera PDF A4 + página HTML pública por cidade a partir de public/data/municipios/<slug>.json.
 // Uso: node scripts/jornal/city-issue.mjs --kind weekly|monthly [--end AAAA-MM-DD] [--city slug|all]
 //        [--root jornal] [--data public/data] [--out jornal/out] [--publish public/jornal] [--no-pdf]
-import { writeFileSync, mkdirSync, existsSync, copyFileSync, statSync, readdirSync } from 'node:fs'
+import { writeFileSync, mkdirSync, existsSync, copyFileSync, statSync, readdirSync, rmSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
@@ -75,7 +75,7 @@ function inWindow(items, per, key = 'date') {
   return (items || []).filter((i) => { const d = String(i[key] || '').slice(0, 10); return d >= per.start && d <= per.end })
 }
 
-export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root = 'jornal', pub = null }) {
+export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root = 'jornal', pub = null, slot = '' }) {
   const per = period(kind, end)
   const doc = readJson(dataDir, `municipios/${city.slug}.json`, null)
   if (!doc) throw new Error('sem dados da cidade: ' + city.slug)
@@ -84,8 +84,10 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
 
   const idxPath = join(root, 'issues/cidades', city.slug + '.json')
   const idx = readJson(root, 'issues/cidades/' + city.slug + '.json', { issues: [] }).issues
-  const id = `${city.slug}-${kind}-${end}`
-  const number = idx.filter((i) => i.kind === kind && i.id !== id).length + 1
+  // slot 'current': mensal do mes corrente com id fixo (cidade-monthly-AAAA-MM), reescrita todo dia.
+  const slotId = `${city.slug}-${kind}-${end.slice(0, 7)}`
+  const id = slot === 'current' ? slotId : `${city.slug}-${kind}-${end}`
+  const number = idx.filter((i) => i.kind === kind && i.id !== id && i.id !== slotId).length + 1
 
   const label = kind === 'weekly' ? `${dLab(per.start)} a ${dLab(end)} de ${end.slice(0, 4)} (semana)` : `1 a ${+end.slice(8, 10)} de ${MESES[+end.slice(5, 7) - 1]} de ${end.slice(0, 4)}${per.complete ? '' : ' (até hoje)'}`
   const kindTxt = kind === 'weekly' ? 'semanal' : 'mensal'
@@ -376,7 +378,7 @@ export function buildCityIssue({ kind, end, city, dataDir = 'public/data', root 
   const csv = ['section,date,title,source,url,license', ...items.map((i) => [i.section, i.date, i.title, i.source, i.url, i.license].map(csvEsc).join(','))].join('\n') + '\n'
 
   // mensal que só repete a semanal não vira edição
-  if (kind === 'monthly') {
+  if (kind === 'monthly' && slot !== 'current') {
     const weeklyRaw = latestWeeklyRaw(root, pub, city.slug, end)
     if (weeklyRaw && repeatsWeekly(per, items, weeklyRaw)) {
       return { skip: { id, kind, city: city.slug, city_name: doc.name, reason: 'mensal-repete-semanal', window: [per.start, per.end], weekly: weeklyRaw.id, weekly_window: [weeklyRaw.start, weeklyRaw.end] } }
@@ -395,6 +397,7 @@ function chromeBin() { for (const c of [process.env.CHROME_BIN, '/opt/google/chr
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const kind = arg('kind', 'weekly'), end = arg('end', ymd(new Date(Date.now() - 3 * 3600e3)))
+  const slot = arg('slot', '')
   const root = arg('root', 'jornal'), dataDir = arg('data', 'public/data'), out = resolve(arg('out', 'jornal/out'))
   const pub = arg('publish', null)
   const muniIdx = readJson(dataDir, 'municipios/index.json', { cities: [] })
@@ -413,10 +416,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 
   const results = []
   for (const city of cities) {
-    const built = buildCityIssue({ kind, end, city, dataDir, root, pub })
+    const built = buildCityIssue({ kind, end, city, dataDir, root, pub, slot })
     if (built.skip) { results.push(built.skip); console.log(JSON.stringify({ city: city.slug, skipped: built.skip.reason, id: built.skip.id, weekly: built.skip.weekly })); continue }
     const { makeHtml, meta, raw, csv, fotos, feat } = built
-    const baseName = `jornal-vulcao-${city.slug}-${kind}-${end}`
+    const baseName = `jornal-vulcao-${meta.id}`
     const printHtml = makeHtml(fontFaces((p) => 'file://' + p))
     assertClean(printHtml, `jornal-cidade-${city.slug}-${kind}-${end}`)
     const base = join(out, baseName)
@@ -451,6 +454,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       cur.issues = cur.issues.filter((i) => i.id !== meta.id).concat([meta]).sort((a, b) => b.end.localeCompare(a.end) || a.kind.localeCompare(b.kind))
       writeFileSync(idxPath, JSON.stringify(cur, null, 1))
       writeFileSync(join(dir, 'index.json'), JSON.stringify(cur))
+      // mes fechado: a versao final substitui o slot diario do mes
+      if (slot !== 'current' && meta.complete) {
+        const sId = `${city.slug}-${kind}-${end.slice(0, 7)}`
+        if (cur.issues.some((i) => i.id === sId)) {
+          cur.issues = cur.issues.filter((i) => i.id !== sId)
+          writeFileSync(idxPath, JSON.stringify(cur, null, 1)); writeFileSync(join(dir, 'index.json'), JSON.stringify(cur))
+          for (const ext of ['.pdf', '.html', '.json', '.csv']) { const f = join(dir, `jornal-vulcao-${sId}${ext}`); if (existsSync(f)) rmSync(f) }
+        }
+      }
       // índice geral das cidades
       const prevAll = readJson(pub, 'cidades/index.json', { updated: '' })
       const all = { updated: prevAll.updated > end ? prevAll.updated : end, cities: [] }

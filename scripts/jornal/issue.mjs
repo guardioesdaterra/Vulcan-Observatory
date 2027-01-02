@@ -2,7 +2,7 @@
 // Gera uma edição do Jornal do Vulcão (PDF A4) a partir de jornal/ (snapshots, diffs) e public/data.
 // Uso: node scripts/jornal/issue.mjs --kind weekly|monthly [--end AAAA-MM-DD] [--root jornal] [--data public/data]
 //        [--out jornal/out] [--publish public/jornal] [--no-pdf]
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, statSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, statSync, rmSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
@@ -71,7 +71,7 @@ function delta(m, key) {
   return `<span class="pillb ${x.delta > 0 ? 'up' : ''}">${sign(x.delta)}</span>`
 }
 
-export function buildIssue({ kind, end, root, dataDir, publishDir }) {
+export function buildIssue({ kind, end, root, dataDir, publishDir, slot = '' }) {
   const per = period(kind, end)
   const snaps = listSnapshots(root)
   const cur = snaps.filter((s) => s.as_of <= end).pop()
@@ -93,7 +93,12 @@ export function buildIssue({ kind, end, root, dataDir, publishDir }) {
   const D = mergeDiffs(root, partialBase ? addDays(baseSnap.as_of, 1) : per.start, per.end)
   const d = loadData(dataDir)
   const idx = readJson(root, 'issues/index.json', { issues: [] }).issues
-  const number = idx.filter((i) => i.kind === kind && i.id !== `${kind}-${end}`).length + 1
+  // slot 'current': a mensal do mes corrente tem UM id fixo (monthly-AAAA-MM) e o arquivo e
+  // reescrito todo dia, cobrindo do dia 1 ate hoje. Ao fechar o mes, a versao final usa
+  // monthly-AAAA-MM-DD e o slot e apagado (ver prune abaixo).
+  const slotId = `${kind}-${end.slice(0, 7)}`
+  const id = slot === 'current' ? slotId : `${kind}-${end}`
+  const number = idx.filter((i) => i.kind === kind && i.id !== id && i.id !== slotId).length + 1
   const isoWeekFull = new Date(per.start + 'T12:00:00Z').getUTCDay() === 1 && new Date(end + 'T12:00:00Z').getUTCDay() === 0 && !partialBase
   const winTxt = `${dShort(effStart)} a ${dShort(end)} ${end.slice(0, 4)}`
   const dLab = (x) => { const [, m, d] = x.split('-').map(Number); return `${d} de ${MESES[m - 1]}` }
@@ -316,21 +321,22 @@ export function buildIssue({ kind, end, root, dataDir, publishDir }) {
 
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jornal do Vulcão · ${esc(label)}</title><style>${CSS(fontFaces(), grainPng())}${BACKDROP_CSS(grainPng())}${POSTER_CSS}table.t-src td{padding:${srcFit.padY}px 4px}</style></head><body>${decorate(pages, [...`${kind}${end}`].reduce((a, c) => a + c.charCodeAt(0), 0)).join('\n')}</body></html>`
   assertClean(html, `jornal-${kind}-${end}`)
-  return { html, meta: { id: `${kind}-${end}`, kind, number, label, start: effStart, window_start: per.start, end: per.end, complete: per.complete, base: baseSnap.as_of, compare_since: baseSnap.as_of, partial_window: partialBase, data_as_of: cur.as_of, pages: pages.length, headline_metrics: { processos: cur.metrics.processos, terras_raras: cur.metrics.terras_raras, noticias: cur.metrics.noticias }, diff: { processos_novos: nNew, processos_saidas: nOut, fase_mudou: nCh, noticias_novas: D.noticias.added.size } } }
+  return { html, meta: { id, kind, number, label, start: effStart, window_start: per.start, end: per.end, complete: per.complete, base: baseSnap.as_of, compare_since: baseSnap.as_of, partial_window: partialBase, data_as_of: cur.as_of, pages: pages.length, headline_metrics: { processos: cur.metrics.processos, terras_raras: cur.metrics.terras_raras, noticias: cur.metrics.noticias }, diff: { processos_novos: nNew, processos_saidas: nOut, fase_mudou: nCh, noticias_novas: D.noticias.added.size } } }
 }
 
 function chromeBin() { for (const c of [process.env.CHROME_BIN, '/opt/google/chrome/google-chrome', 'google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser']) { if (!c) continue; try { execFileSync(c, ['--version'], { stdio: 'ignore' }); return c } catch {} } throw new Error('Chrome não encontrado (defina CHROME_BIN)') }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const kind = arg('kind', 'weekly'), end = arg('end', ymd(new Date(Date.now() - 3 * 3600e3)))
+  const slot = arg('slot', '')
   const root = arg('root', 'jornal'), dataDir = arg('data', 'public/data'), out = resolve(arg('out', 'jornal/out'))
   mkdirSync(out, { recursive: true })
-  const { html, meta } = buildIssue({ kind, end, root, dataDir })
-  const base = join(out, `jornal-vulcao-${kind}-${end}`)
+  const { html, meta } = buildIssue({ kind, end, root, dataDir, slot })
+  const base = join(out, `jornal-vulcao-${meta.id}`)
   writeFileSync(base + '.html', html)
   if (!flag('no-pdf')) {
     execFileSync(chromeBin(), ['--headless=new', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', '--allow-file-access-from-files', `--print-to-pdf=${base}.pdf`, 'file://' + base + '.html'], { stdio: 'ignore', timeout: 120000 })
-    meta.file = `jornal-vulcao-${kind}-${end}.pdf`; meta.bytes = statSync(base + '.pdf').size
+    meta.file = `jornal-vulcao-${meta.id}.pdf`; meta.bytes = statSync(base + '.pdf').size
     const pub = arg('publish', null)
     if (pub) {
       mkdirSync(pub, { recursive: true }); copyFileSync(base + '.pdf', join(pub, meta.file))
@@ -339,6 +345,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       idx.issues = idx.issues.filter((i) => i.id !== meta.id).concat([{ ...meta, generated_at: new Date().toISOString() }]).sort((a, b) => b.end.localeCompare(a.end))
       writeFileSync(ip, JSON.stringify(idx, null, 1))
       mkdirSync(join(pub), { recursive: true }); writeFileSync(join(pub, 'index.json'), JSON.stringify(idx))
+      // mes fechado: a versao final substitui o slot diario do mes
+      if (slot !== 'current' && meta.complete) {
+        const sId = `${kind}-${end.slice(0, 7)}`
+        if (idx.issues.some((i) => i.id === sId)) {
+          idx.issues = idx.issues.filter((i) => i.id !== sId)
+          writeFileSync(ip, JSON.stringify(idx, null, 1)); writeFileSync(join(pub, 'index.json'), JSON.stringify(idx))
+          for (const ext of ['.pdf', '.html', '.json', '.csv']) { const f = join(pub, `jornal-vulcao-${sId}${ext}`); if (existsSync(f)) rmSync(f) }
+        }
+      }
     }
   }
   console.log(JSON.stringify(meta))

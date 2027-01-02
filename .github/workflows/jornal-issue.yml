@@ -3,10 +3,12 @@ on:
   schedule:
     - cron: '30 11 * * 0'   # domingo 08:30 BRT: edição semanal
     - cron: '0 12 1 * *'    # dia 1, 09:00 BRT: edição mensal do mês anterior
+    - cron: '45 19 * * *'   # todo dia 16:45 BRT, depois da coleta: reescreve a mensal do mês corrente (dia 1 até hoje)
   workflow_dispatch:
     inputs:
       kind: { description: 'weekly ou monthly', default: 'weekly', required: true }
       end:  { description: 'Data final AAAA-MM-DD (vazio = hoje; mensal = fim do mês anterior)', required: false }
+      slot: { description: "current = reescreve a mensal do mes corrente (um arquivo por mes, dia 1 ate hoje)", required: false }
 permissions: { contents: write }
 concurrency: { group: jornal-data, cancel-in-progress: false }
 jobs:
@@ -26,16 +28,27 @@ jobs:
         id: p
         run: |
           KIND="${{ github.event.inputs.kind }}"
-          if [ -z "$KIND" ]; then if [ "${{ github.event.schedule }}" = "0 12 1 * *" ]; then KIND=monthly; else KIND=weekly; fi; fi
+          SLOT="${{ github.event.inputs.slot }}"
+          if [ -z "$KIND" ]; then
+            case "${{ github.event.schedule }}" in
+              "0 12 1 * *") KIND=monthly ;;
+              "45 19 * * *") KIND=monthly; SLOT=current ;;
+              *) KIND=weekly ;;
+            esac
+          fi
           END="${{ github.event.inputs.end }}"
-          if [ -z "$END" ]; then if [ "$KIND" = monthly ] && [ -z "${{ github.event.inputs.kind }}" ]; then END=$(date -d "$(date +%Y-%m-01) -1 day" +%F); else END=$(TZ=America/Sao_Paulo date +%F); fi; fi
-          echo "kind=$KIND" >> "$GITHUB_OUTPUT"; echo "end=$END" >> "$GITHUB_OUTPUT"
+          if [ -z "$END" ]; then
+            if [ "$SLOT" = current ]; then END=$(TZ=America/Sao_Paulo date +%F)
+            elif [ "$KIND" = monthly ] && [ -z "${{ github.event.inputs.kind }}" ]; then END=$(date -d "$(date +%Y-%m-01) -1 day" +%F)
+            else END=$(TZ=America/Sao_Paulo date +%F); fi
+          fi
+          echo "kind=$KIND" >> "$GITHUB_OUTPUT"; echo "slot=$SLOT" >> "$GITHUB_OUTPUT"; echo "end=$END" >> "$GITHUB_OUTPUT"
       - run: node scripts/jornal/backfill.mjs && node scripts/jornal/snapshot.mjs
       - name: Gerar PDF
-        run: node scripts/jornal/issue.mjs --kind "${{ steps.p.outputs.kind }}" --end "${{ steps.p.outputs.end }}" --publish public/jornal
+        run: node scripts/jornal/issue.mjs --kind "${{ steps.p.outputs.kind }}" --end "${{ steps.p.outputs.end }}" --slot "${{ steps.p.outputs.slot }}" --publish public/jornal
         env: { CHROME_BIN: google-chrome }
       - name: Gerar edições por cidade (PDF + página web pública)
-        run: node scripts/jornal/city-issue.mjs --kind "${{ steps.p.outputs.kind }}" --end "${{ steps.p.outputs.end }}" --publish public/jornal
+        run: node scripts/jornal/city-issue.mjs --kind "${{ steps.p.outputs.kind }}" --end "${{ steps.p.outputs.end }}" --slot "${{ steps.p.outputs.slot }}" --publish public/jornal
         env: { CHROME_BIN: google-chrome }
       - uses: actions/upload-artifact@v4
         with: { name: jornal-pdf, path: jornal/out/*.pdf }
