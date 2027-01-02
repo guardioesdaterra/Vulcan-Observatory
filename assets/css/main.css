@@ -167,6 +167,10 @@ footer.foot { background:var(--dk) !important; background-image:none !important;
 footer.foot .fs-row.fs-foot { color:var(--dk-ink); padding:0 0 .5rem }
 footer.foot .big { font:400 clamp(44px,9vw,148px)/.92 var(--serif); letter-spacing:-.03em; color:var(--dk-ink) }
 footer.foot .big i { color:var(--acc) }
+/* P43: o P42 trocou --dk-mut no tema claro; o rodape usa essa cor de proposito
+   (texto claro sobre superficie escura). Aqui ela volta ao valor original dentro
+   do rodape, para o texto de apoio nao ficar escuro sobre escuro (2,05:1). */
+html.light .foot, html.light footer.foot { --dk-mut:#bdb5ae }
 footer.foot .mono { color:var(--dk-mut); margin-top:clamp(24px,5vh,56px) !important }
 footer.foot a { color:var(--dk-ink); text-decoration:none; border-bottom:1px solid var(--dk-hair); transition:border-color .2s, color .2s }
 footer.foot a:hover { color:var(--acc); border-color:var(--acc) }
