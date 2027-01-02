@@ -5,6 +5,10 @@
 <style>html,body{margin:0;height:100%;background:#0b0908;color:#f6ece4;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .vo-ed-switch{display:flex;gap:2px;padding:4px 8px;background:#0b0908;border-bottom:1px solid #1c1714;font-size:12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;height:44px;box-sizing:border-box;align-items:center}
 .vo-ed-switch::-webkit-scrollbar{display:none}
+/* P53: a barra de modos do editor nao tinha caminho de volta para o site.
+   Entra um "voltar para Ferramentas" no inicio da barra (44 px de alvo). */
+.vo-ed-back{align-self:stretch;margin-block:-4px;display:flex;align-items:center;gap:6px;padding:0 12px 0 4px;color:rgba(246,236,228,.82);text-decoration:none;white-space:nowrap;font-weight:600;font-size:12px}
+.vo-ed-back:hover{color:#f6ece4}
 .vo-ed-tab{position:relative;display:flex;flex-direction:column;gap:1px;padding:5px 12px;border-radius:8px;color:rgba(246,236,228,.66);text-decoration:none;white-space:nowrap}
 /* P49: as abas Imagem/Audio/Video tem 28 px de altura dentro de uma barra de 44 px.
    A area de toque cresce na vertical (invisivel, o desenho nao muda) para 44 px. */
@@ -15,11 +19,16 @@
 .vo-ed-kind{font-size:10px;opacity:.7}
 .vo-ed-tab.is-here .vo-ed-kind{opacity:.85}
 @media (max-width:480px){.vo-ed-kind{display:none}.vo-ed-tab{padding:7px 10px}}
-.vo-ed-frame{display:block;width:100%;height:calc(100dvh - 44px);border:0}
+/* P53: faixa discreta avisando que este editor e a versao antiga (30 px, a barra nao muda). */
+.vo-ed-velho{display:flex;align-items:center;gap:8px;height:30px;box-sizing:border-box;margin:0;padding:0 10px;background:#0b0908;border-bottom:1px solid #1c1714;color:rgba(246,236,228,.6);font-size:11.5px;line-height:1}
+.vo-ed-velho b{font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,138,74,.85);font-size:10.5px}
+.vo-ed-velho a{color:#f6ece4;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.vo-ed-frame{display:block;width:100%;height:calc(100dvh - 74px);border:0}
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 </head><body>
-<nav class="vo-ed-switch" aria-label="Editores"><a class="vo-ed-tab is-here" href="/editor/imagem" aria-current="page"><span class="vo-ed-name">Imagem</span><span class="vo-ed-kind">foto e desenho</span></a><a class="vo-ed-tab" href="/editor/audio"><span class="vo-ed-name">Áudio</span><span class="vo-ed-kind">som e música</span></a><a class="vo-ed-tab" href="/editor/video"><span class="vo-ed-name">Vídeo</span><span class="vo-ed-kind">reels e legendas</span></a></nav>
+<nav class="vo-ed-switch" aria-label="Editores"><a class="vo-ed-back" href="/ferramentas/"><span aria-hidden="true">←</span> Ferramentas</a><a class="vo-ed-tab is-here" href="/editor/imagem" aria-current="page"><span class="vo-ed-name">Imagem</span><span class="vo-ed-kind">foto e desenho</span></a><a class="vo-ed-tab" href="/editor/audio"><span class="vo-ed-name">Áudio</span><span class="vo-ed-kind">som e música</span></a><a class="vo-ed-tab" href="/editor/video"><span class="vo-ed-name">Vídeo</span><span class="vo-ed-kind">reels e legendas</span></a></nav>
+<p class="vo-ed-velho"><b>Versão antiga</b><a href="/ferramentas/editor/#imagem">Abrir a nova, no mesmo lugar →</a></p>
 <iframe class="vo-ed-frame" src="/ferramentas/minipaint/app/" title="Editor de imagem do Vulcão" allow="clipboard-write; microphone; fullscreen" loading="eager"></iframe>
 </body></html>
