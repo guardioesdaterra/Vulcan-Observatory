@@ -248,14 +248,14 @@
    "pages": 4,
    "headline_metrics": {
     "noticias_mes": 132,
-    "cidades": 1
+    "cidades": 4
    },
    "file": "jornal-vulcao-monthly-2026-10-31.pdf",
-   "bytes": 706172,
+   "bytes": 706668,
    "html": "jornal-vulcao-monthly-2026-10-31.html",
    "data_json": "jornal-vulcao-monthly-2026-10-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-10-31.csv",
-   "generated_at": "2027-01-02T14:20:46.199Z",
+   "generated_at": "2027-01-02T14:54:32.957Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -278,14 +278,14 @@
    "pages": 4,
    "headline_metrics": {
     "noticias_mes": 157,
-    "cidades": 2
+    "cidades": 4
    },
    "file": "jornal-vulcao-monthly-2026-09-30.pdf",
-   "bytes": 697645,
+   "bytes": 698369,
    "html": "jornal-vulcao-monthly-2026-09-30.html",
    "data_json": "jornal-vulcao-monthly-2026-09-30.json",
    "data_csv": "jornal-vulcao-monthly-2026-09-30.csv",
-   "generated_at": "2027-01-02T14:20:45.121Z",
+   "generated_at": "2027-01-02T14:54:31.486Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -311,11 +311,11 @@
     "cidades": 2
    },
    "file": "jornal-vulcao-monthly-2026-08-31.pdf",
-   "bytes": 716308,
+   "bytes": 716265,
    "html": "jornal-vulcao-monthly-2026-08-31.html",
    "data_json": "jornal-vulcao-monthly-2026-08-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-08-31.csv",
-   "generated_at": "2027-01-02T14:20:44.112Z",
+   "generated_at": "2027-01-02T14:54:30.160Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -338,14 +338,14 @@
    "pages": 4,
    "headline_metrics": {
     "noticias_mes": 125,
-    "cidades": 2
+    "cidades": 3
    },
    "file": "jornal-vulcao-monthly-2026-07-31.pdf",
-   "bytes": 710479,
+   "bytes": 713376,
    "html": "jornal-vulcao-monthly-2026-07-31.html",
    "data_json": "jornal-vulcao-monthly-2026-07-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-07-31.csv",
-   "generated_at": "2027-01-02T14:20:43.049Z",
+   "generated_at": "2027-01-02T14:54:28.841Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -371,11 +371,11 @@
     "cidades": 2
    },
    "file": "jornal-vulcao-monthly-2026-06-30.pdf",
-   "bytes": 699298,
+   "bytes": 699239,
    "html": "jornal-vulcao-monthly-2026-06-30.html",
    "data_json": "jornal-vulcao-monthly-2026-06-30.json",
    "data_csv": "jornal-vulcao-monthly-2026-06-30.csv",
-   "generated_at": "2027-01-02T14:20:42.048Z",
+   "generated_at": "2027-01-02T14:54:27.483Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -398,14 +398,14 @@
    "pages": 4,
    "headline_metrics": {
     "noticias_mes": 124,
-    "cidades": 2
+    "cidades": 4
    },
    "file": "jornal-vulcao-monthly-2026-05-31.pdf",
-   "bytes": 733475,
+   "bytes": 735973,
    "html": "jornal-vulcao-monthly-2026-05-31.html",
    "data_json": "jornal-vulcao-monthly-2026-05-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-05-31.csv",
-   "generated_at": "2027-01-02T14:20:41.014Z",
+   "generated_at": "2027-01-02T14:54:26.239Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -428,14 +428,14 @@
    "pages": 4,
    "headline_metrics": {
     "noticias_mes": 93,
-    "cidades": 1
+    "cidades": 3
    },
    "file": "jornal-vulcao-monthly-2026-04-30.pdf",
-   "bytes": 715838,
+   "bytes": 718129,
    "html": "jornal-vulcao-monthly-2026-04-30.html",
    "data_json": "jornal-vulcao-monthly-2026-04-30.json",
    "data_csv": "jornal-vulcao-monthly-2026-04-30.csv",
-   "generated_at": "2027-01-02T14:20:40.000Z",
+   "generated_at": "2027-01-02T14:54:24.959Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -458,14 +458,14 @@
    "pages": 4,
    "headline_metrics": {
     "noticias_mes": 129,
-    "cidades": 2
+    "cidades": 3
    },
    "file": "jornal-vulcao-monthly-2026-03-31.pdf",
-   "bytes": 709806,
+   "bytes": 710266,
    "html": "jornal-vulcao-monthly-2026-03-31.html",
    "data_json": "jornal-vulcao-monthly-2026-03-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-03-31.csv",
-   "generated_at": "2027-01-02T14:20:39.026Z",
+   "generated_at": "2027-01-02T14:54:23.693Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -488,14 +488,14 @@
    "pages": 4,
    "headline_metrics": {
     "noticias_mes": 118,
-    "cidades": 2
+    "cidades": 5
    },
    "file": "jornal-vulcao-monthly-2026-02-28.pdf",
-   "bytes": 748184,
+   "bytes": 767286,
    "html": "jornal-vulcao-monthly-2026-02-28.html",
    "data_json": "jornal-vulcao-monthly-2026-02-28.json",
    "data_csv": "jornal-vulcao-monthly-2026-02-28.csv",
-   "generated_at": "2027-01-02T14:20:38.002Z",
+   "generated_at": "2027-01-02T14:54:22.373Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",
@@ -518,14 +518,14 @@
    "pages": 4,
    "headline_metrics": {
     "noticias_mes": 80,
-    "cidades": 1
+    "cidades": 4
    },
    "file": "jornal-vulcao-monthly-2026-01-31.pdf",
-   "bytes": 704937,
+   "bytes": 705102,
    "html": "jornal-vulcao-monthly-2026-01-31.html",
    "data_json": "jornal-vulcao-monthly-2026-01-31.json",
    "data_csv": "jornal-vulcao-monthly-2026-01-31.csv",
-   "generated_at": "2027-01-02T14:20:36.965Z",
+   "generated_at": "2027-01-02T14:54:21.075Z",
    "photos": [
     "foto-climax-plenaria-pb.jpg",
     "foto-climax-grupo-tela-pb.jpg",

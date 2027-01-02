@@ -7,7 +7,7 @@
  "end": "2026-10-31",
  "complete": true,
  "retrospective": true,
- "generated_at": "2027-01-02T14:20:45.274Z",
+ "generated_at": "2027-01-02T14:54:31.680Z",
  "featured": null,
  "items": [
   {
@@ -233,7 +233,7 @@
    "source": "Poços Já",
    "url": "https://pocosja.com.br/noticia/cidade/2026/10/28/ponte-sobre-o-rio-verde-em-caldas-passa-por-ampliacao-e-reforco-estrutural/",
    "license": "",
-   "city": "Poços de Caldas"
+   "city": "Caldas"
   },
   {
    "section": "noticias",
@@ -656,7 +656,7 @@
    "source": "Poços Já",
    "url": "https://pocosja.com.br/noticia/cidade/2026/10/16/andradas-aprova-lei-que-proibe-uso-de-vias-publicas-para-mineracao/",
    "license": "",
-   "city": "Poços de Caldas"
+   "city": "Andradas"
   },
   {
    "section": "noticias",
@@ -800,7 +800,7 @@
    "source": "Portal Onda Poços",
    "url": "https://ondapocos.com.br/perseguicao-policial-termina-com-carro-invadindo-casa-em-divinolandia/",
    "license": "",
-   "city": "Poços de Caldas"
+   "city": "Divinolândia"
   },
   {
    "section": "noticias",
@@ -863,7 +863,7 @@
    "source": "Portal Onda Poços",
    "url": "https://ondapocos.com.br/temporal-em-andradas-derruba-arvores-danifica-imoveis-e-causa-falta-de-energia/",
    "license": "",
-   "city": "Poços de Caldas"
+   "city": "Andradas"
   },
   {
    "section": "noticias",
@@ -1160,7 +1160,7 @@
    "source": "Portal Onda Poços",
    "url": "https://ondapocos.com.br/lynas-anuncia-compra-da-meteoric-e-assume-projeto-de-terras-raras-em-caldas/",
    "license": "",
-   "city": "Poços de Caldas"
+   "city": "Caldas"
   },
   {
    "section": "noticias",
