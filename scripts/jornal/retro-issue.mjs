@@ -48,8 +48,11 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data', dump
   let newsRaw, pubCount, coverage = ''
   if (dumpDoc) {
     const all = Array.isArray(dumpDoc.items) ? dumpDoc.items : []
-    const kept = all.filter((it) => decide(scoreItem({ title: it.title, snippet: it.snippet || '', municipal: it.city || null })).keep)
-    newsRaw = kept.map((it) => ({ type: 'noticia', published_at: `${it.date}T12:00:00-03:00`, title: it.title, url: it.link, source: { name: it.source }, city: it.city || '' }))
+    // A cidade do item vem do TEXTO da noticia (o filtro do site decide), nao da cidade da fonte:
+    // senao a capa diria "1 cidade com noticia" quando as duas fontes sao da mesma cidade.
+    const scored = all.map((it) => ({ it, s: scoreItem({ title: it.title, snippet: it.snippet || '', municipal: it.city || null }) }))
+    const kept = scored.filter((x) => decide(x.s).keep)
+    newsRaw = kept.map(({ it, s }) => ({ type: 'noticia', published_at: `${it.date}T12:00:00-03:00`, title: it.title, url: it.link, source: { name: it.source }, city: (s.primary && s.primary !== 'Região') ? s.primary : (it.city || '') }))
     pubCount = all.length
     const withItems = Object.values(dumpDoc.sources || {}).filter((x) => x.items).map((x) => `${x.name} (${fmt(x.items)})`)
     const without = Object.values(dumpDoc.sources || {}).filter((x) => !x.items).map((x) => x.name)
