@@ -1,5 +1,8 @@
 <template>
   <div class="tf" :style="{ '--tf-top': top + 'px' }">
+    <!-- P50: as paginas de ferramenta nao tinham h1 (12 rotas). Este fica so para
+         leitor de tela e buscador: nao muda nada na tela. -->
+    <h1 class="tf-h1-sr">{{ title }}</h1>
     <iframe :src="src" :title="title" allow="clipboard-write; fullscreen" loading="eager" />
     <button v-if="!headerless" class="tf-dock-h" type="button" :aria-expanded="dockUp" :aria-label="L('Abrir a navegação do Vulcão', 'Open Vulcan navigation')" @click="toggleDock"><span aria-hidden="true">{{ dockUp ? '▾' : '▴' }}</span></button>
   </div>
@@ -80,6 +83,7 @@ onBeforeUnmount(() => {
 /* No celular a alça ocupa uma faixa no pé: o iframe termina acima dela para não
    cobrir botão nenhum da ferramenta (ex.: "Converter arquivo" no Conversor). */
 @media (hover: none) { .tf { inset: var(--tf-top, 68px) 0 34px } .tf-dock-h { bottom: -32px } }
+.tf-h1-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 
 <style>
