@@ -21,15 +21,19 @@ const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ?
 const flag = (n) => process.argv.includes('--' + n)
 
 // Fontes com arquivo público por data. Testadas uma a uma em 02/01/2027:
+// - ondapocos.com.br (Portal Onda Poços): imprensa regional, idem (dominio certo; o antigo
+//   portalondapocos.com.br nao existe).
 // - pocosja.com.br: imprensa regional, /wp-json/wp/v2/posts responde com after/before.
 // - caldas.mg.gov.br: prefeitura de Caldas, idem.
 // - santaritadecaldas.mg.gov.br: prefeitura de Santa Rita de Caldas, idem.
-// Fora da lista (sem arquivo utilizável, conferido): Portal Onda Poços e Poços.com (fora do ar),
+// Fora da lista (sem arquivo utilizável, conferido em 02/01/2027): Poços.com (pocos.com.br
+// responde 503 no http e nada no https),
 // Gazeta de Varginha e Varginha Online (sem API), g1 Sul de Minas (só RSS recente),
 // Prefeitura de Poços de Caldas (API ignora filtro de data), Câmara de Poços, Andradas,
 // Águas da Prata, São João da Boa Vista, Divinolândia, Bandeira do Sul, Santo Antônio do Jardim,
 // Botelhos, São Sebastião da Grama, Vargem Grande do Sul, Ibitiúra.
 export const SOURCES = [
+  { id: 'ondapocos', name: 'Portal Onda Poços', kind: 'imprensa', wp: 'https://ondapocos.com.br', city: 'Poços de Caldas' },
   { id: 'pocosja', name: 'Poços Já', kind: 'imprensa', wp: 'https://www.pocosja.com.br', city: 'Poços de Caldas' },
   { id: 'caldas-pref', name: 'Prefeitura de Caldas', kind: 'oficial', wp: 'https://caldas.mg.gov.br', city: 'Caldas' },
   { id: 'santa-rita-pref', name: 'Prefeitura de Santa Rita de Caldas', kind: 'oficial', wp: 'https://santaritadecaldas.mg.gov.br', city: 'Santa Rita de Caldas' },
@@ -120,10 +124,23 @@ export async function buildDump({ from, to, out, only = null }) {
         console.log(JSON.stringify({ month: ym, source: src.id, error: String(e.message || e) }))
       }
     }
-    items.sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title))
-    const doc = { month: ym, label: `${MESES[Number(ym.slice(5, 7)) - 1]} de ${ym.slice(0, 4)}`, generated_at: index.generated_at, sources: perSource, count: items.length, items }
+    // Mescla com o que já existe: uma coleta por fonte (--source) não apaga as outras.
+    const prevPath = join(out, `${ym}.json`)
+    let merged = items
+    let mergedSources = { ...perSource }
+    if (existsSync(prevPath)) {
+      try {
+        const prev = JSON.parse(readFileSync(prevPath, 'utf8'))
+        const ids = new Set(sources.map((s) => s.id))
+        const keep = (prev.items || []).filter((it) => !ids.has(it.source_id))
+        merged = [...keep, ...items]
+        mergedSources = { ...(prev.sources || {}), ...perSource }
+      } catch { /* arquivo corrompido: segue com o que acabou de ser coletado */ }
+    }
+    merged.sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title))
+    const doc = { month: ym, label: `${MESES[Number(ym.slice(5, 7)) - 1]} de ${ym.slice(0, 4)}`, generated_at: index.generated_at, sources: mergedSources, count: merged.length, items: merged }
     writeFileSync(join(out, `${ym}.json`), JSON.stringify(doc, null, 1))
-    index.months.push({ month: ym, count: items.length, by_source: perSource })
+    index.months.push({ month: ym, count: merged.length, by_source: mergedSources })
     console.log(JSON.stringify({ month: ym, total: items.length }))
   }
   writeFileSync(join(out, 'index.json'), JSON.stringify(index, null, 1))
