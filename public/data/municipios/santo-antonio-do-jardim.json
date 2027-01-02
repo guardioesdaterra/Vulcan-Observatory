@@ -5,10 +5,10 @@
  "ibge": 3548104,
  "lat": -22.1158,
  "lon": -46.68,
- "generated_at": "2027-01-01T20:06:26.876Z",
+ "generated_at": "2027-01-02T15:36:13.183Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "title": "Santo Antônio do Jardim",
    "description": "município brasileiro no estado de São Paulo",
    "extract": "Santo Antônio do Jardim é um município brasileiro do estado de São Paulo. Sua população estimada em 2025 pelo IBGE era de 6.243 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "qid": "Q1658504",
    "url": "https://www.wikidata.org/wiki/Q1658504",
    "population": {
@@ -39,7 +39,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "Próximo a Andradas - panoramio.jpg",
@@ -76,7 +76,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.1158,-46.68"
   },
   "inat": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "place_id": null,
    "box": {
     "swlat": -22.2658,
@@ -88,12 +88,12 @@
    "area_note": "iNaturalist nao tem registro de municipio para Santo Antônio do Jardim: os numeros cobrem uma caixa de 0.3 grau em volta do centro (-22.2658 a -21.9658, -46.83 a -46.53), que inclui area fora do municipio.",
    "url": "https://www.inaturalist.org/observations?swlat=-22.2658&swlng=-46.83&nelat=-21.9658&nelng=-46.53&quality_grade=research",
    "species_url": "https://www.inaturalist.org/observations?swlat=-22.2658&swlng=-46.83&nelat=-21.9658&nelng=-46.53&quality_grade=research&view=species",
-   "species_total": 456,
-   "observations_total": 1176,
+   "species_total": 457,
+   "observations_total": 1177,
    "by_group": {
     "Aves": 148,
     "Mammalia": 14,
-    "Reptilia": 15,
+    "Reptilia": 16,
     "Amphibia": 7,
     "Insecta": 185,
     "Plantae": 47,
@@ -215,7 +215,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "name": "Câmara Municipal de Santo Antônio do Jardim",
    "site": "https://www.cmstojardim.sp.gov.br/",
    "items": [
@@ -254,7 +254,7 @@
    "what": "notícias do site da Câmara (leitura da página de notícias, sem feed disponível)"
   },
   "culture": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "counts": {
     "agente_cultural": 1
    },
@@ -277,7 +277,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -357,7 +357,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "links": [],
    "snc": {
     "name": "Sistema Nacional de Cultura, adesão do município",
@@ -367,7 +367,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "areas": [],
    "rivers": [],
    "springs": [],
@@ -380,7 +380,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "Formação territorial-administrativa",
@@ -462,7 +462,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "population": {
     "value": 6126,
     "year": 2022
@@ -484,12 +484,12 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [],
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "see": [],
    "stay": [],
    "source": "OpenStreetMap",
@@ -498,7 +498,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "name": "Cachoeira Santo Antonio do Jardim",
@@ -516,7 +516,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "name": "Área Visita \"T\" Leite, Hortifrutigranjeiros, Café",
@@ -603,7 +603,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "kind": "guia",
@@ -646,7 +646,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "name": "RESERVA PARTICULAR DO PATRIMÔNIO NATURAL PARAÍSO",
@@ -664,8 +664,15 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
+    {
+     "title": "Previsão do tempo para Santo Antônio do Jardim indica sol com nuvens e chuva à noite",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdHE4OF9CVE1jRnBIazd3NUpKTnRYdlktWnBBVGwzTXhYTzc4VlR1S0dfZnNveGlCYjhkamZ4X21SeDdUYjFrSnlweUZoMDczLU1mdlNQOUloMkJVZi1BdWlmd1pzdm9sYmNXOUJaYW9IRUxXM1F3UEVVb0VXMkxqM3ZWdS1lUkVIa0NzWWliUEpfcV9PWG9vRkVRZXpCamNhVUxYbUQyVWs0NjJmbmJNODZTMkZBNndna24zTU5tX1k?oc=5",
+     "source": "Portal VV8",
+     "date": "2027-01-02",
+     "collected": false
+    },
     {
      "title": "Notícia - Arte, sustentabilidade e cultura local no Projeto Jardim em Cena!",
      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQME9ST3RXMUxwSlZsSDRJdWdtR3RXS1dzS0pfck9WN0EtVUVtVHNLMzlZY2xEMTYwMjMyeDNkZzBmQlZNcEtmdDlhUFBBQ3BsQjlqTDdwTU9nV1ZhS3ZmN1FPMlRGSW5LQVBxaU5ZSFFIQmpiNnVmbERfTFFqMktBMVhYSnFWRjI3SlZSNThyZDJTR1V2OTNHTDUybHNIelZIOXlHWjBFRklVUjA?oc=5",
@@ -682,9 +689,9 @@
     },
     {
      "title": "Previsão do tempo hoje para Santo Antônio do Jardim (SP): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-     "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxOM1FaZWJGR0g4U1J0Vl8tRElGLWJ0SHZiYi14M2V3QjFNNFktU1Y0ZmJJOVh1UGVxejZuWGZrRXNjYzhFck5jT1l5TFJTYTJQUnEwaWxFTnZYdmpCRGxhVnpvWGM0bFdSZHl6aGRHX2VBbDZaa0ZHR2tNWE9MUUxXZXhZREtFRzQ3NW95Q0cwdjVzanRZUWp0ZnhOLW45WXlNb25UQ2ZOSXFVb2l1SXVxQmsxX29HMGJaRWdRYTZyTVloTVozdTZrTHdMZEpZZVkxZHdsUk56ckM0WjJMYTNtTHhvcE0wd2ZkUWFSSGJRekdrejk5djM0MFAzVEFaYmNVWi1KYXpyMWtRVzJBUEtxWFg4WGZjZmdEUkladWpmX2F5NGZTSDJndHhhNUhfdktZX0E4d3l1ZkfSAccCQVVfeXFMT2lTZDNYR2ptX0xsQUZvaEFRQ19Oa0psaExHUnpnU21LMFNIVG1Ed0xCZ2lGZGxSdmVYeVRXY2c0YjZTaUotSEVsX2hFbzlNaEJhR20tTGQ3RE9yWk1PVHBaOEhOSzRvV2pKbXBXbjlJd3pEMmdkYzNqdDlqNGE1UHJaaVFJZmVjNTFkOE5uaTZLRERTZXNIeWRpSHA2Z1M1S2hseG5WVWI2YjR5Ull2UU9xZkpzcjFxbG03YlowaFo3bU95TzlLNkhmR2hCUENSVzQ4TTNIZWZYeTdwMGNmVUdkWWdLaVRac3FhOGF4V29Ec29oT0o4NGt0aTJoOUl6YTl6V2FEM3FNSmZYQ0Fqb2VrLVZqeW0wV2taUTFBckNCdFo4cEdxU0hDVGRfTk0xNHJzYUVoZFpRT3lmLVlaX3ZyckdtOFZB?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPeGM5ejJjOGVyWFI4N0VVTFRhdEY3bXQzWmY2aS1LcVVuekpnSzN1SXdCTXJLZW9qVlhUdkVud1hTamZQTkJ3UTBOWWh2am1KVlNBOGpjSHVTbWd6VjhGeTY0ZFFhWGdHNGt6TDBsWEdBdjgyc1BpOVBwYUI2aGotRTktQWlGUmNnUkt1U01JZGFOT1FoLU1IVTlvY0lJMm1USHVQV01CRGpxZjV1eS1haGQ1MTNEN1hXNHpsN251dmlTbFNsZmdTakxpMk9XdG9mUFdIZnFRYVE0LVoxT3RYeWpTN1pRZWZJSktZMjlkRzUyQ0tvS1VKSlA2R1U1M0pqM0ROUkRwaWJSU29ITnRybEFLNzhoWDlmQUJ4U2VCVEF5a3AtanlwOGViWURMUlXSAb4CQVVfeXFMTzJmVW1QVUlpM3ZycGhyS0Rzc212Z09iVHVnbi1NQWNrM0x4UVAwR2VPQXZuaXNwUXVqd09fb0UtVVhBNEdPalE1RlY3YzBWbDN1SUhxcTFNZlRocmJjTjhMNGg3bHpaQ3ZkSVp3WUtzcWVtTHkzT040c1NwMXNwNUQ5dGFtYWotS3FnQ2hBTnNnd1FEeWFtVzRCY01FQkp4R0JIX2NrZUxNXzVfdVRfOEJGcldaNmwyY2JmaW9UQ3cxSktmdFdMVGlxZERQQUp0MjFxY3FILURJM3NBOEFIUVBQNVV3T084czdiZWhIRDhNUE1OYkV0c3pFajlhYmFzaWt2Y2FPcmpkNXlRcXFqRzQ5eGhuTHlNemxUZHhIRnZrTmNmdXNUS0hyck9CR1Y1YkhIMXRUR05HZy0tMTd3?oc=5",
      "source": "G1",
-     "date": "2026-12-24",
+     "date": "2026-12-27",
      "collected": false
     },
     {
@@ -730,15 +737,15 @@
      "collected": false
     },
     {
-     "title": "Prefeitura Municipalde Santo Antônio do Jardim",
-     "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQSEtvek81bktBOVRIUVNNTGxPd1pnQ2JHeXpfeWlGNHJtWDRCaGQ5WkU0b2RRQ19jdE4ydFZ3N2g2OW9sUXVnQktjNFhqejVKUTBCb1NOZWZSTkNGa2lHamFad1puWTJTYldDR0JnVzFWQjBOWWJiY3Q3WGV2M1B3WWpzUU9qaWlSazRYckNzbkhVT0VIakMtWU9EbDRhLThMVGFpamdBMlI0d29hZHFfU0xhNmRSWWpiT2w0a1Vsdl9fQWV4QUVaZnNFQnhJTHJkVDRCaDZHUVhmejc5aUpwSlN1MHVwV0wwT2tocklYWTJCbXdVWE5BaTlRYlFkaGd3YmpLVg?oc=5",
+     "title": "Legislação - Decreto nº 5.186, de 25 de junho de 2026“Dispoõe sobre a aprovação do Manual de Procedimentos par...",
+     "url": "https://news.google.com/rss/articles/CBMi2wNBVV95cUxQV0toZ1U1U0RPNUxhdkhydUVveGV5Nm5jWHdxdDRpTGkxUEdLOFZtaHBIZmppQl8xcFQ1WG9LeG5wZms0UF81QU9XMGcwZHY2M2lTTEtkT2VfQ3NlV1FFTHNiaUVJWXhsSmdiWHFVWnltYktMOE9wM1FOQ3dEVllqejk0SEJMNzBBb1BiZHpwWHc4ZGpXTzVmX2hNX0gzLTVGdG1PbDE1SGxQZHV6OGhwYmtfSlgtcjdUcTBHUVZKenZJRVZsNEVxaldfc3AwVDlRaW14eXdvcXR0THlFTklGZjZZNEZkc192ekpOSFlVeVRDSDA3RnBydTRqdVlpVWh5aktNUzUwdlNWb253RmpCcDBsM2NlSFZ2Q1J1NTRpbGlGQ3VEMWtiU05FR1U3Wjh2UTVDM1lZODJwRVlBeFdpOGlGX1JQN19YSHZpS0lnNU41c281Y1Q2LU83cFM5QkFSdmtpb3lfbUlVdXdvcWZKUUliekZlSzlqRzBiYnlpSFN0TmFCRHpudUhxRW5VZFUzd2ozMEVra1oydzE1dkY4U1FIZHFlb3lpT1RmYll3R2l5bjhzTXFUbDNJcmNnclM0M05pZlRtcHFfRFJoZ1NVNzVSLXYyWHlKOWpN?oc=5",
      "source": "Prefeitura de Santo Antônio do Jardim",
      "date": "2026-07-01",
      "collected": false
     },
     {
-     "title": "Legislação - Decreto nº 5.186, de 25 de junho de 2026“Dispoõe sobre a aprovação do Manual de Procedimentos par...",
-     "url": "https://news.google.com/rss/articles/CBMi2wNBVV95cUxQV0toZ1U1U0RPNUxhdkhydUVveGV5Nm5jWHdxdDRpTGkxUEdLOFZtaHBIZmppQl8xcFQ1WG9LeG5wZms0UF81QU9XMGcwZHY2M2lTTEtkT2VfQ3NlV1FFTHNiaUVJWXhsSmdiWHFVWnltYktMOE9wM1FOQ3dEVllqejk0SEJMNzBBb1BiZHpwWHc4ZGpXTzVmX2hNX0gzLTVGdG1PbDE1SGxQZHV6OGhwYmtfSlgtcjdUcTBHUVZKenZJRVZsNEVxaldfc3AwVDlRaW14eXdvcXR0THlFTklGZjZZNEZkc192ekpOSFlVeVRDSDA3RnBydTRqdVlpVWh5aktNUzUwdlNWb253RmpCcDBsM2NlSFZ2Q1J1NTRpbGlGQ3VEMWtiU05FR1U3Wjh2UTVDM1lZODJwRVlBeFdpOGlGX1JQN19YSHZpS0lnNU41c281Y1Q2LU83cFM5QkFSdmtpb3lfbUlVdXdvcWZKUUliekZlSzlqRzBiYnlpSFN0TmFCRHpudUhxRW5VZFUzd2ozMEVra1oydzE1dkY4U1FIZHFlb3lpT1RmYll3R2l5bjhzTXFUbDNJcmNnclM0M05pZlRtcHFfRFJoZ1NVNzVSLXYyWHlKOWpN?oc=5",
+     "title": "Prefeitura Municipalde Santo Antônio do Jardim",
+     "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQSEtvek81bktBOVRIUVNNTGxPd1pnQ2JHeXpfeWlGNHJtWDRCaGQ5WkU0b2RRQ19jdE4ydFZ3N2g2OW9sUXVnQktjNFhqejVKUTBCb1NOZWZSTkNGa2lHamFad1puWTJTYldDR0JnVzFWQjBOWWJiY3Q3WGV2M1B3WWpzUU9qaWlSazRYckNzbkhVT0VIakMtWU9EbDRhLThMVGFpamdBMlI0d29hZHFfU0xhNmRSWWpiT2w0a1Vsdl9fQWV4QUVaZnNFQnhJTHJkVDRCaDZHUVhmejc5aUpwSlN1MHVwV0wwT2tocklYWTJCbXdVWE5BaTlRYlFkaGd3YmpLVg?oc=5",
      "source": "Prefeitura de Santo Antônio do Jardim",
      "date": "2026-07-01",
      "collected": false

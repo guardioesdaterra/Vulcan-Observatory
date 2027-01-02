@@ -5,10 +5,10 @@
  "ibge": 3102605,
  "lat": -22.0711,
  "lon": -46.5703,
- "generated_at": "2027-01-01T20:06:26.876Z",
+ "generated_at": "2027-01-02T15:36:13.183Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "title": "Andradas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Andradas é um município brasileiro do estado de Minas Gerais, situado na microrregião de Poços de Caldas. Sua população recenseada em 2022 era de 40 553 habitantes. A área municipal é de 469,396 km² e a densidade demográfica, 86,39 habitantes por quilômetro quadrado. É a Capital Mineira do Vinho desde setembro de 2025.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "qid": "Q1754887",
    "url": "https://www.wikidata.org/wiki/Q1754887",
    "population": {
@@ -38,8 +38,195 @@
    "ibge": "3102605",
    "license": "CC0"
   },
+  "photos": {
+   "fetched_at": "2027-01-02T15:36:13.183Z",
+   "items": [
+    {
+     "title": "Andradas - MG - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Andradas_-_MG_-_panoramio.jpg/960px-Andradas_-_MG_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Andradas_-_MG_-_panoramio.jpg",
+     "author": "Valtair Gomes",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "16 March 2007 (original upload date)",
+     "description": "Andradas - MG"
+    },
+    {
+     "title": "Andradas - Vôo Livre - Pico do Gavião - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Andradas_-_V%C3%B4o_Livre_-_Pico_do_Gavi%C3%A3o_-_panoramio.jpg/960px-Andradas_-_V%C3%B4o_Livre_-_Pico_do_Gavi%C3%A3o_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Andradas_-_V%C3%B4o_Livre_-_Pico_do_Gavi%C3%A3o_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 April 2007",
+     "description": "Andradas - Vôo Livre - Pico do Gavião"
+    },
+    {
+     "title": "Andradas - Decolagens no Pico do Gavião - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Andradas_-_Decolagens_no_Pico_do_Gavi%C3%A3o_-_panoramio.jpg/960px-Andradas_-_Decolagens_no_Pico_do_Gavi%C3%A3o_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Andradas_-_Decolagens_no_Pico_do_Gavi%C3%A3o_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 April 2007",
+     "description": "Andradas - Decolagens no Pico do Gavião"
+    },
+    {
+     "title": "Andradas - Circuito de Vôo Livre - panoramio.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Andradas_-_Circuito_de_V%C3%B4o_Livre_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "page": "https://commons.wikimedia.org/wiki/File:Andradas_-_Circuito_de_V%C3%B4o_Livre_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "8 May 2008 (original upload date)",
+     "description": "Andradas - Circuito de Vôo Livre"
+    },
+    {
+     "title": "Andradas - Vôo Livre - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Andradas_-_V%C3%B4o_Livre_-_panoramio.jpg/960px-Andradas_-_V%C3%B4o_Livre_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Andradas_-_V%C3%B4o_Livre_-_panoramio.jpg",
+     "author": "Fadbrício da Silva",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "date": "Taken on 1 April 2007",
+     "description": "Andradas - Vôo Livre"
+    },
+    {
+     "title": "ICASA-Indrústria ceramica Andradense s.a. - panoramio.jpg",
+     "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/ICASA-Indr%C3%BAstria_ceramica_Andradense_s.a._-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "page": "https://commons.wikimedia.org/wiki/File:ICASA-Indr%C3%BAstria_ceramica_Andradense_s.a._-_panoramio.jpg",
+     "author": "Celso Patricio",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "28 September 2008 (original upload date)",
+     "description": "ICASA-Indrústria ceramica Andradense s.a."
+    },
+    {
+     "title": "Próximo a Andradas - panoramio.jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Pr%C3%B3ximo_a_Andradas_-_panoramio.jpg/960px-Pr%C3%B3ximo_a_Andradas_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pr%C3%B3ximo_a_Andradas_-_panoramio.jpg",
+     "author": "JP Negri",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "date": "Taken on 2 July 2011",
+     "description": "Próximo a Andradas"
+    },
+    {
+     "title": "Pico do Gavião (23917594835).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Pico_do_Gavi%C3%A3o_%2823917594835%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823917594835%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23917594835).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 23:00",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    },
+    {
+     "title": "Pico do Gavião (23917595025).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Pico_do_Gavi%C3%A3o_%2823917595025%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823917595025%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23917595025).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 23:00",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    },
+    {
+     "title": "Pico do Gavião (23549756569).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Pico_do_Gavi%C3%A3o_%2823549756569%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823549756569%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23549756569).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 23:02",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    },
+    {
+     "title": "Pico do Gavião (23621926300).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Pico_do_Gavi%C3%A3o_%2823621926300%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823621926300%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23621926300).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 23:01",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    },
+    {
+     "title": "Pico do Gavião (23621925700).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Pico_do_Gavi%C3%A3o_%2823621925700%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823621925700%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23621925700).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 23:00",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    },
+    {
+     "title": "Pico do Gavião (23549756899).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Pico_do_Gavi%C3%A3o_%2823549756899%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823549756899%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23549756899).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 23:02",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    },
+    {
+     "title": "Pico do Gavião (23809302582).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Pico_do_Gavi%C3%A3o_%2823809302582%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823809302582%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23809302582).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 22:59",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    },
+    {
+     "title": "Pico do Gavião (23621926820).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Pico_do_Gavi%C3%A3o_%2823621926820%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823621926820%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23621926820).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 23:03",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    },
+    {
+     "title": "Pico do Gavião (23809304662).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Pico_do_Gavi%C3%A3o_%2823809304662%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823809304662%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23809304662).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 23:03",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    },
+    {
+     "title": "Pico do Gavião (23809304852).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Pico_do_Gavi%C3%A3o_%2823809304852%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823809304852%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23809304852).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 23:04",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    },
+    {
+     "title": "Pico do Gavião (23549762019).jpg",
+     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Pico_do_Gavi%C3%A3o_%2823549762019%29.jpg/960px-Pico_do_Gavi%C3%A3o_%2823549762019%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "page": "https://commons.wikimedia.org/wiki/File:Pico_do_Gavi%C3%A3o_(23549762019).jpg",
+     "author": "Cesar I. Martins from Jundiai, Brazil",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "date": "2015-12-22 23:16",
+     "description": "www.pedaisdojapy.com.br Pico do Gavião, saindo de Aguas da Prata - SP"
+    }
+   ],
+   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
+   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0711,-46.5703"
+  },
   "inat": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "place_id": 21674,
    "place": "Andradas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21674&quality_grade=research",
@@ -171,16 +358,23 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "name": "Câmara Municipal de Andradas",
    "site": "https://www.andradas.mg.leg.br/",
    "items": [
     {
-     "title": "Ofícios do Executivo nº 640 de 2026",
-     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 528/2026/Gabinete da Presidência, Indicação n.º 189/2026 apresentada pelo Vereador Diego Felisberto dos Reis, protocolizado nesta Prefeitura sob o n.º 13.893/2026.",
+     "title": "Ofícios do Executivo nº 642 de 2026",
+     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 530/2026/Gabinete da Presidência, Indicação n.º 191/2026 apresentada pela Vereadora Valéria de Lima Sousa, protocolizado nesta Prefeitura sob o n.º 13.895/2026.",
      "type": "Ofícios do Executivo",
      "date": "2026-12-29",
-     "url": "https://sapl.andradas.mg.leg.br/materia/17669"
+     "url": "https://sapl.andradas.mg.leg.br/materia/17671"
+    },
+    {
+     "title": "Ofícios do Executivo nº 649 de 2026",
+     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 548/2026/Gabinete da Presidência, Indicação n.º 199/2026 apresentado pelo Vereador Carlos Roberto da Silva, protocolizado nesta Prefeitura sob o n.º 14.203/2026.",
+     "type": "Ofícios do Executivo",
+     "date": "2026-12-29",
+     "url": "https://sapl.andradas.mg.leg.br/materia/17678"
     },
     {
      "title": "Ofícios do Executivo nº 644 de 2026",
@@ -190,11 +384,46 @@
      "url": "https://sapl.andradas.mg.leg.br/materia/17673"
     },
     {
+     "title": "Matérias Recebidas nº 135 de 2026",
+     "text": "Ofício 68/2026/VEREADOR, Ademir Assunto: Solicita providencias em caráter de urgência para restabelecer a passagem na ponde de madeira do bairro do Pântano",
+     "type": "Matérias Recebidas",
+     "date": "2026-12-29",
+     "url": "https://sapl.andradas.mg.leg.br/materia/17664"
+    },
+    {
+     "title": "Ofícios do Executivo nº 645 de 2026",
+     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 534/2026/Gabinete da Presidência, Indicação n.º 195/2026 apresentada pelo Vereador Luiz Gustavo Gonçalves Xavier, protocolizado nesta Prefeitura sob o n.º 13.905/2026.",
+     "type": "Ofícios do Executivo",
+     "date": "2026-12-29",
+     "url": "https://sapl.andradas.mg.leg.br/materia/17674"
+    },
+    {
+     "title": "Ofícios do Executivo nº 640 de 2026",
+     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 528/2026/Gabinete da Presidência, Indicação n.º 189/2026 apresentada pelo Vereador Diego Felisberto dos Reis, protocolizado nesta Prefeitura sob o n.º 13.893/2026.",
+     "type": "Ofícios do Executivo",
+     "date": "2026-12-29",
+     "url": "https://sapl.andradas.mg.leg.br/materia/17669"
+    },
+    {
+     "title": "Matérias Recebidas nº 137 de 2026",
+     "text": "À Divisão de Gabinete para que se oficie a Casa Legislativa solicitando a dilação no prazo legal.",
+     "type": "Matérias Recebidas",
+     "date": "2026-12-29",
+     "url": "https://sapl.andradas.mg.leg.br/materia/17666"
+    },
+    {
      "title": "Ofícios do Executivo nº 643 de 2026",
      "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 533/2026/Gabinete da Presidência, Indicação n.º 194/2026 apresentada pela Vereadora Valéria de Lima Sousa, protocolizado nesta Prefeitura sob o n.º 13.904/2026.",
      "type": "Ofícios do Executivo",
      "date": "2026-12-29",
      "url": "https://sapl.andradas.mg.leg.br/materia/17672"
+    },
+    {
+     "title": "Ofícios do Executivo nº 648 de 2026",
+     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 536/2026/Gabinete da Presidência, Indicação n.º 197/2026 apresentado pelo Vereador Luiz Gustavo Gonçalves Xavier, protocolizado nesta Prefeitura sob o n.º 13.907/2026.",
+     "type": "Ofícios do Executivo",
+     "date": "2026-12-29",
+     "url": "https://sapl.andradas.mg.leg.br/materia/17677"
     },
     {
      "title": "Ofícios do Executivo nº 641 de 2026",
@@ -211,18 +440,11 @@
      "url": "https://sapl.andradas.mg.leg.br/materia/17676"
     },
     {
-     "title": "Ofícios do Executivo nº 648 de 2026",
-     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 536/2026/Gabinete da Presidência, Indicação n.º 197/2026 apresentado pelo Vereador Luiz Gustavo Gonçalves Xavier, protocolizado nesta Prefeitura sob o n.º 13.907/2026.",
+     "title": "Ofícios do Executivo nº 638 de 2026",
+     "text": "Ofício 769/2026/Gabinete do Prefeito encaminha solicitação de dilação de prazo por 15 (quinze) dias úteis do requerimento n.º 147/2026, formulado pela vereadora Valéria de Lima Sousa, ofício n.° 527/2026/Gabinete da Presidência, de 24/11/2026, protocolizado nesta Prefeitura Municipal sob o n.° 13.892/2026.",
      "type": "Ofícios do Executivo",
      "date": "2026-12-29",
-     "url": "https://sapl.andradas.mg.leg.br/materia/17677"
-    },
-    {
-     "title": "Ofícios do Executivo nº 646 de 2026",
-     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 532/2026/Gabinete da Presidência, Indicação n.º 193/2026 apresentada pela Vereadora Valéria de Lima Sousa, protocolizado nesta Prefeitura sob o n.º 13.898/2026.",
-     "type": "Ofícios do Executivo",
-     "date": "2026-12-29",
-     "url": "https://sapl.andradas.mg.leg.br/materia/17675"
+     "url": "https://sapl.andradas.mg.leg.br/materia/17667"
     },
     {
      "title": "Ofícios do Executivo nº 639 de 2026",
@@ -232,39 +454,11 @@
      "url": "https://sapl.andradas.mg.leg.br/materia/17668"
     },
     {
-     "title": "Matérias Recebidas nº 137 de 2026",
-     "text": "À Divisão de Gabinete para que se oficie a Casa Legislativa solicitando a dilação no prazo legal.",
-     "type": "Matérias Recebidas",
-     "date": "2026-12-29",
-     "url": "https://sapl.andradas.mg.leg.br/materia/17666"
-    },
-    {
-     "title": "Ofícios do Executivo nº 638 de 2026",
-     "text": "Ofício 769/2026/Gabinete do Prefeito encaminha solicitação de dilação de prazo por 15 (quinze) dias úteis do requerimento n.º 147/2026, formulado pela vereadora Valéria de Lima Sousa, ofício n.° 527/2026/Gabinete da Presidência, de 24/11/2026, protocolizado nesta Prefeitura Municipal sob o n.° 13.892/2026.",
+     "title": "Ofícios do Executivo nº 646 de 2026",
+     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 532/2026/Gabinete da Presidência, Indicação n.º 193/2026 apresentada pela Vereadora Valéria de Lima Sousa, protocolizado nesta Prefeitura sob o n.º 13.898/2026.",
      "type": "Ofícios do Executivo",
      "date": "2026-12-29",
-     "url": "https://sapl.andradas.mg.leg.br/materia/17667"
-    },
-    {
-     "title": "Matérias Recebidas nº 135 de 2026",
-     "text": "Ofício 68/2026/VEREADOR, Ademir Assunto: Solicita providencias em caráter de urgência para restabelecer a passagem na ponde de madeira do bairro do Pântano",
-     "type": "Matérias Recebidas",
-     "date": "2026-12-29",
-     "url": "https://sapl.andradas.mg.leg.br/materia/17664"
-    },
-    {
-     "title": "Ofícios do Executivo nº 649 de 2026",
-     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 548/2026/Gabinete da Presidência, Indicação n.º 199/2026 apresentado pelo Vereador Carlos Roberto da Silva, protocolizado nesta Prefeitura sob o n.º 14.203/2026.",
-     "type": "Ofícios do Executivo",
-     "date": "2026-12-29",
-     "url": "https://sapl.andradas.mg.leg.br/materia/17678"
-    },
-    {
-     "title": "Ofícios do Executivo nº 645 de 2026",
-     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 534/2026/Gabinete da Presidência, Indicação n.º 195/2026 apresentada pelo Vereador Luiz Gustavo Gonçalves Xavier, protocolizado nesta Prefeitura sob o n.º 13.905/2026.",
-     "type": "Ofícios do Executivo",
-     "date": "2026-12-29",
-     "url": "https://sapl.andradas.mg.leg.br/materia/17674"
+     "url": "https://sapl.andradas.mg.leg.br/materia/17675"
     },
     {
      "title": "Matérias Recebidas nº 136 de 2026",
@@ -272,20 +466,13 @@
      "type": "Matérias Recebidas",
      "date": "2026-12-29",
      "url": "https://sapl.andradas.mg.leg.br/materia/17665"
-    },
-    {
-     "title": "Ofícios do Executivo nº 642 de 2026",
-     "text": "Ofício 759/2026/Gabinete do Prefeito em resposta ao Ofício n.º 530/2026/Gabinete da Presidência, Indicação n.º 191/2026 apresentada pela Vereadora Valéria de Lima Sousa, protocolizado nesta Prefeitura sob o n.º 13.895/2026.",
-     "type": "Ofícios do Executivo",
-     "date": "2026-12-29",
-     "url": "https://sapl.andradas.mg.leg.br/materia/17671"
     }
    ],
    "method": "sapl",
    "what": "matérias legislativas mais recentes (SAPL, API aberta da Câmara)"
   },
   "culture": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "counts": {
     "agente_cultural": 6,
     "ponto_turistico": 2
@@ -393,7 +580,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -480,7 +667,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "links": [
     {
      "status": "official: editais PNAB Andradas, resultado preliminar",
@@ -499,7 +686,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "areas": [],
    "rivers": [
     {
@@ -517,7 +704,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "História",
@@ -615,7 +802,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "population": {
     "value": 40553,
     "year": 2022
@@ -637,7 +824,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "Patrimônio histórico de Andradas",
@@ -657,7 +844,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "see": [
     {
      "name": "Parque Municipal Ricardo Sasseron",
@@ -787,7 +974,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "name": "Cachoeira da Aldeia",
@@ -863,7 +1050,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "name": "Área de Lazer Delmiro Bassi",
@@ -970,7 +1157,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "kind": "guia",
@@ -1013,7 +1200,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -1022,7 +1209,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "Andradas passa a integrar o Polo das Frutas Vermelhas, criado por lei estadual",
@@ -1039,16 +1226,9 @@
      "collected": false
     },
     {
-     "title": "Seis jovens foram resgatados pelo Corpo de Bombeiros após ficarem ilhados por uma cabeça d’água na Cachoeira da Caixa d’Água, em Andradas, no Sul de Minas. A ocorrência foi registrada na tarde de domingo (27), após uma forte chuva elevar repentin",
-     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8ydERPZDVtRTFYM1Q2R3BldWZCN2IzTjByR2FWSlRHblJOY09UX0lJRVk5Q0JRX0k0U1VMSG91N3Y4QlBGUFlJbGJkdXQyX2pOR3c?oc=5",
-     "source": "Instagram",
-     "date": "2026-12-28",
-     "collected": false
-    },
-    {
-     "title": "Cabeça d’água deixa seis jovens ilhados em cachoeira de Andradas",
-     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/28/cabeca-dagua-deixa-seis-jovens-ilhados-em-cachoeira-de-andradas.ghtml",
-     "source": "g1",
+     "title": "Bombeiros resgatam seis jovens ilhados após cabeça d'água em cachoeira de Andradas (MG)",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORjExS0dhUE10ajVPcVg3TjljWnB3OExacXQtakdhWm1nOVJqM2NQNmJwanhNVkFXVVVYYll3X2dHSmlCUEUzcU5hSDJ0b2VEaTJtREtreVhsTU9PS2w4akNnYkplbkNyLXgydUtOVHFEa0hqWWFJRVJSbGxGTV8ydndlSmFoZ3luRnMyanpFQy15QWhGbTg3ZHUydHR1RThaQm1sbHZ2X3h0bFlabjdtZk9JOEJYdw?oc=5",
+     "source": "Notícias de São José do Rio Pardo",
      "date": "2026-12-28",
      "collected": false
     },
@@ -1060,9 +1240,9 @@
      "collected": false
     },
     {
-     "title": "Bombeiros resgatam seis jovens ilhados após cabeça d'água em cachoeira de Andradas (MG)",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxORjExS0dhUE10ajVPcVg3TjljWnB3OExacXQtakdhWm1nOVJqM2NQNmJwanhNVkFXVVVYYll3X2dHSmlCUEUzcU5hSDJ0b2VEaTJtREtreVhsTU9PS2w4akNnYkplbkNyLXgydUtOVHFEa0hqWWFJRVJSbGxGTV8ydndlSmFoZ3luRnMyanpFQy15QWhGbTg3ZHUydHR1RThaQm1sbHZ2X3h0bFlabjdtZk9JOEJYdw?oc=5",
-     "source": "Notícias de São José do Rio Pardo",
+     "title": "Cabeça d’água deixa seis jovens ilhados em cachoeira de Andradas",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/28/cabeca-dagua-deixa-seis-jovens-ilhados-em-cachoeira-de-andradas.ghtml",
+     "source": "g1",
      "date": "2026-12-28",
      "collected": false
     },
@@ -1074,17 +1254,24 @@
      "collected": false
     },
     {
+     "title": "Jovens são resgatados após cabeça d’água em cachoeira em Andradas",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNnZubmU1ODVqa2Q0RkJvdzlLQnh6Rlg4TDRKdXZYZUhyYVotenBEODlVTVFrVW9YQXVtTXhDaXVkT0VtMHAtNjhLWk9Ja2t5YUdXUFlPUEVIeWxXQjVaR3RiQjI3ZF9fazZvT1BMSF9WQkNTZ2pnUF9hSlhTNmg5T0xSOVlqY01yeTNLRTJ5dXBCODlyTHd4Q1ZndkRfS0Y5TXJHUWxXcUlOalRFcnc?oc=5",
+     "source": "Conexão 424",
+     "date": "2026-12-28",
+     "collected": false
+    },
+    {
+     "title": "Seis jovens foram resgatados pelo Corpo de Bombeiros após ficarem ilhados por uma cabeça d’água na Cachoeira da Caixa d’Água, em Andradas, no Sul de Minas. A ocorrência foi registrada na tarde de domingo (27), após uma forte chuva elevar repentin",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8ydERPZDVtRTFYM1Q2R3BldWZCN2IzTjByR2FWSlRHblJOY09UX0lJRVk5Q0JRX0k0U1VMSG91N3Y4QlBGUFlJbGJkdXQyX2pOR3c?oc=5",
+     "source": "Instagram",
+     "date": "2026-12-28",
+     "collected": false
+    },
+    {
      "title": "Previsão do tempo hoje para Andradas (MG): Sol e muitas nuvens à tarde; à noite ocorrem pancadas de chuva",
      "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxNZzNQZ09jV2dyVm5NMnd1endYcjlqZ3NNczR3NEwzRzBYR3ZCQ0kxQ3R6WHJCVi0yMjh5OGJBN0pIWHJ2MWFvcC11YVB4R0Jwa3hQTnh4NHVpOVJseTFfZHMteXRuSzUzaHlrR003azMyRUZIaWlyT0VjbElmRnpiT2tHcDA0Wmc4aVZoTWJYRWRDOXJDR0R1T0xqVlZadDRDOEs5enItQXFBX1Z3SkpFekFJVEctNlEtekNqQm8xZ2tueTBodFNjMEZVWnhITm92TEVFNUlzQVY0RUZ1SXBMaW05cHFmVHl5SHRpeDVNTm95akhfd2NMRElPWHdpc1RWTDFkZVllbXFORXBLVFlhWDM4dHFRa3UtUkFCY0VHZElpOWd0LWZJZmpETTZjZ9IBvAJBVV95cUxNQkJWZnJsMlIxcHFERDl1S2Fuc0Jqc3ktUTdrbnlKazBZQV82RW1FUGxJWjFJS09xNzlkdmlYcm9FQVhmdzd0Z0g5WU5kTUxFcDI5MlJVelRXOXdkTm05d0xoZTBJSjdJajNCUU5ibkJKYUxlX0tuSEZwckFNNXYtcGszN3NCc0Z0TGJFN192TEdUTVVnTk1lS1BGbWFWRzNRNTgxVmhfUUdPUVFHaUdpSWgtbHhBQk16Z3paRTYwWFFRY1Q4cHlydlRHbGJSZDl5T05zYndVdWpzQTVCcFloMXpET1czZEkzY0JOUm9OajlRV1NEdGVOVHU2QUJBOU1kMm9RdmdydXotNkpTTlJ2WEZNdjdfeGptYmV5Um5qNktuZ3EybE9rVVdsUDcxNm1TMTJJN0x3SGl6V1NT?oc=5",
      "source": "G1",
      "date": "2026-12-27",
-     "collected": false
-    },
-    {
-     "title": "Previsão do tempo hoje para Andradas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-     "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNdmtfWDdGTkh2MnZaa01tY1U1T0gtZ0NBN1dBM2hkekVvV3FFRUh0RXYtS2FJUFRybFlvel9YZDM0QzFxWF9FdFY5WVN1dXpoVkI3QzgxRGJPYUtvX0lpNk5HRHlZWmVzSWxvU252b0RiOS1Pa1o0eE5SR3BYbUtGVExEY2dPU0J2VFFmR0tzbUVtaC02bHZKSXB1cUl4dGNRMlB5d2MwajdjdGZWX3dNQm04THY0cll3aVJuSWloTkw3VEc0ZHFRcXJsWGRySlY4TTZQUVJJdHlOOWJNZEk0ZjV3N3hRenVEbm1UQUtJSVFxM0xQVV8wazdlNUprblZzT1BXX0o4TjR1WkVib3lkQXBtWERVQXN1ZVUzeVc3QnbSAa8CQVVfeXFMTTZ6WlF2MUJfQTg5OHdXWmxadkEzeExmaHQtQjlqTnp6Um1MTktuM0phYkE1TGFheHAwai1SYWVzYkNQZXpObExERkFfeEdSVFIxN01rLWEzd1p2TGp1NFJsMkVUOE9Yb040S05jUEJ1NDNuYTY0WV9NeWxfZHRETnRZaWtnYkpJX1FXbXBFdGtoa2tmbHFzc2QzRmVkUDM5dC1EX0xFTWZvcUcxdXlNNlc5a2ROYWVHY1R6c3V0SlFxNmM2Q3k0eGFuT2RGb2x6S19pbHVoM0dxakVTR0JYTTloVF9hZUZCcy1Nd2FMaVRLQ203cjlKNUY0ZlFqVGtOYkhDYVN4b1dsSlNiZjlhWVB0cFhTalJpbWg2amRWNC1hb190anYxdnhtQUZrcWhF?oc=5",
-     "source": "G1",
-     "date": "2026-12-24",
      "collected": false
     },
     {
@@ -1095,8 +1282,29 @@
      "collected": false
     },
     {
-     "title": "PREFEITURA DE ANDRADAS PROMOVE PROGRAMA MEU DENTISTA É ME...",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUzJEam9FeFN1ZEVqSVBvM3hJRl9HRUhDWnZTRHFreTdYRkJzTEk4WkpfeWJDNURsbEJ1QXpIZ2s2Vzg0Z0ZOdWNPRHNoaW15OXJCRi1pT0djRlczTDVSd3Rmanp1cEIySHlQbGhlRUZqWl9fb2E1RzZYbElqVm9ZWGJrNl80czRCc3hYVURlbUVEVzEtUDZFakFFSFdLR25ZUnpRZ0l2ejFSV2ZJWkFOOGRsSW1xQ0k?oc=5",
+     "title": "Previsão do tempo hoje para Andradas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
+     "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNdmtfWDdGTkh2MnZaa01tY1U1T0gtZ0NBN1dBM2hkekVvV3FFRUh0RXYtS2FJUFRybFlvel9YZDM0QzFxWF9FdFY5WVN1dXpoVkI3QzgxRGJPYUtvX0lpNk5HRHlZWmVzSWxvU252b0RiOS1Pa1o0eE5SR3BYbUtGVExEY2dPU0J2VFFmR0tzbUVtaC02bHZKSXB1cUl4dGNRMlB5d2MwajdjdGZWX3dNQm04THY0cll3aVJuSWloTkw3VEc0ZHFRcXJsWGRySlY4TTZQUVJJdHlOOWJNZEk0ZjV3N3hRenVEbm1UQUtJSVFxM0xQVV8wazdlNUprblZzT1BXX0o4TjR1WkVib3lkQXBtWERVQXN1ZVUzeVc3QnbSAa8CQVVfeXFMTTZ6WlF2MUJfQTg5OHdXWmxadkEzeExmaHQtQjlqTnp6Um1MTktuM0phYkE1TGFheHAwai1SYWVzYkNQZXpObExERkFfeEdSVFIxN01rLWEzd1p2TGp1NFJsMkVUOE9Yb040S05jUEJ1NDNuYTY0WV9NeWxfZHRETnRZaWtnYkpJX1FXbXBFdGtoa2tmbHFzc2QzRmVkUDM5dC1EX0xFTWZvcUcxdXlNNlc5a2ROYWVHY1R6c3V0SlFxNmM2Q3k0eGFuT2RGb2x6S19pbHVoM0dxakVTR0JYTTloVF9hZUZCcy1Nd2FMaVRLQ203cjlKNUY0ZlFqVGtOYkhDYVN4b1dsSlNiZjlhWVB0cFhTalJpbWg2amRWNC1hb190anYxdnhtQUZrcWhF?oc=5",
+     "source": "G1",
+     "date": "2026-12-24",
+     "collected": false
+    },
+    {
+     "title": "Copasa recorre à Justiça neste sábado, 14, e impede, por ...",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DZERpeEVqbFNCNk1oRnB5WnNEcWktNXZ0ejQyZnlyTFMwNFZHZkZUWHVacHQ3RGJXSDh4SWZjd1hoYWtqNThlZ0hpaHREeDJwdkloNnlR?oc=5",
+     "source": "Prefeitura de Andradas",
+     "date": "2026-12-23",
+     "collected": false
+    },
+    {
+     "title": "Disputa judicial impede nova concessionária de assumir saneamento em Andradas, MG",
+     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/23/disputa-judicial-impede-nova-concessionaria-de-assumir-saneamento-em-andradas-mg.ghtml",
+     "source": "g1",
+     "date": "2026-12-23",
+     "collected": false
+    },
+    {
+     "title": "Prefeitura conclui recuperação da ponte do Bairro Cafundó e busca recursos para viabilizar obra no Bairro dos Lobos",
+     "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOVXNObkVIOVFpZkp6ZUdVLXRqNWdwcjdmWlVXcVlvWmZvY0g2QWFOZDdSTHYzcVNNdk5SX3dNbEZuX2tuakM0NE9XeVIwaHRkbWdEWXd6MVNQMjd0bFJxcTcydTY5dFNjQmxMYldHTU9QZW5tRlJITFF4cUFjR2NNZ3oxTlNwdGN5bTZtUGRQZG9KdmNnVkFWaHhnTDYyb0lOcEdfeWs1MUM5UFpQZnAxSjg1Si1VdUVsZVFVM1VFTk9tYWE2UlowbnJMYTQ2ZGxGSUVMcVV5OFJfQmtrcW82TmE5Z3lUMndZM1VHbGlxLWM3Zw?oc=5",
      "source": "Prefeitura de Andradas",
      "date": "2026-12-23",
      "collected": false
@@ -1109,29 +1317,8 @@
      "collected": false
     },
     {
-     "title": "Prefeitura conclui recuperação da ponte do Bairro Cafundó e busca recursos para viabilizar obra no Bairro dos Lobos",
-     "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOVXNObkVIOVFpZkp6ZUdVLXRqNWdwcjdmWlVXcVlvWmZvY0g2QWFOZDdSTHYzcVNNdk5SX3dNbEZuX2tuakM0NE9XeVIwaHRkbWdEWXd6MVNQMjd0bFJxcTcydTY5dFNjQmxMYldHTU9QZW5tRlJITFF4cUFjR2NNZ3oxTlNwdGN5bTZtUGRQZG9KdmNnVkFWaHhnTDYyb0lOcEdfeWs1MUM5UFpQZnAxSjg1Si1VdUVsZVFVM1VFTk9tYWE2UlowbnJMYTQ2ZGxGSUVMcVV5OFJfQmtrcW82TmE5Z3lUMndZM1VHbGlxLWM3Zw?oc=5",
-     "source": "Prefeitura de Andradas",
-     "date": "2026-12-23",
-     "collected": false
-    },
-    {
-     "title": "PREFEITURA DE ANDRADAS PROMOVE MELHORIAS NA PRAÇA DO SETE DE SETEMBRO",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSXRKMEt4UkZjTmVWNFhHNHdoYnRYZ3ZVa2poTjhKX3BqTDVOTUJtNkVQX3BrVzI3X1JkRlJ5d0hCajVlV2d6bFowZ2ozdm5laGh6VDdHUmR2eHp3dGRGcUhtelp6X25rN0xOc2FkSG56OVVrcHRKREZBZzk4RkFYSUJ3SV9KOWxwcG5HMkhTWFozdUNhN1R0akNrU3RUTFFycml3YjA0cjZpTHN5Um1VLVdsMHU?oc=5",
-     "source": "Prefeitura de Andradas",
-     "date": "2026-12-23",
-     "collected": false
-    },
-    {
-     "title": "Previsão do tempo hoje para Andradas (MG): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
-     "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxPZDkzUS1yV3gxaDQyc3pQcDVxTVFDM0ZRaUJTZXlYU1c0dy14Q2hIaU5xbXJ4bUNoV21wVGN3UUFGcG8yaGVMbHc4Wk1adTFZVHpZNmJhcFV2Vlpzb0VUaU45OU9ySGtTRzZZNEhEcGNOOVVjRHFKNExiMGs2djdvVnVoeEVtV0Fza0ZsSDU2ak9YNFpleUxQZDBibWptOGVLcExET1JLRkVudTZsT20yX0VVM25Ic29wQ0R4RHl1V0FNS05XamZ5bDFMdkQ4Y1JNQmYtZ0RzN2wyeWgxSFN0SUlQWmlueWdocm9oRnN4V3V3Q0JuQVQ3N2RaU1RrOWM2azRZd09IVmExUG10VjJVUTd0WkVCQjVPS2JhOFVWRm7SAa8CQVVfeXFMUGw2WThuOWpfSlhhRGxWLWJqU0wzd1B4STd4MlNOTFlNUDV2VjZ3azl1ZS1pWjVrSEtRZWcwT3hkdmltckFQNkJEbEtOeDQwNXI2WVB0b1pnOC1MVEVnUmI2RFVWOXFONXNNbC1OUjRqd3VOeVNYMTNBRmpCWnl2ZWFMcDBLNzBad0lBTEFieG8tOWxfSUF6ZFVpSzZtZkl1cFJzNjNkS3Zqc0ZSS21jb0FpNEZUVGxnY0hpSEM3ajllaFZ1ZEVYWVR5NV9NVk1PUkJlbk04RWxvV1o4YnBVWXhDZzltdnRpeG4xeWtBZG92cXFVUFpLcTdiV18zSEJKLU9xaXk2SFU1a3FnNHRweERRMUYwUXFFM0E3YVpYOC10UUw1TGlBSGlSeHZDWEZr?oc=5",
-     "source": "G1",
-     "date": "2026-12-23",
-     "collected": false
-    },
-    {
-     "title": "Copasa recorre à Justiça neste sábado, 14, e impede, por ...",
-     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DZERpeEVqbFNCNk1oRnB5WnNEcWktNXZ0ejQyZnlyTFMwNFZHZkZUWHVacHQ3RGJXSDh4SWZjd1hoYWtqNThlZ0hpaHREeDJwdkloNnlR?oc=5",
+     "title": "Prefeitura de Andradas consolida Plano Municipal de Cultu...",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQYzJkYmhVRnJZN19IVXlOVkVaTHBNLXNWYzJUemRlNnVMS2lYTGk4WldlQ1gyZGtpVklpWXRjZWRwemh2elluUUFJNk9JeEZvZFRUYWJSMm1tUjFSVzhTS2N1UmRMM1NaaE5YVEEwMTdacnhKUnMtb0pKeVZKY0pBRHFReVZZSmlnYVZaUXZYUkdzTGdsRFRhNDRUVF9QWDhkcUtlSm1QZkZnaFVTZkRhdG1VcV8tY1NLZElqUnhxRmlxa1VrRkFXQzZVU0hpN2dXakp1UEVoQW44TzQ?oc=5",
      "source": "Prefeitura de Andradas",
      "date": "2026-12-23",
      "collected": false
@@ -1144,16 +1331,23 @@
      "collected": false
     },
     {
-     "title": "Prefeitura mobiliza equipes para recuperar áreas atingida...",
-     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9uWEFOc005VjBuQ2VHMTBSRjN4dDlJMkFxelU0Q0VadXlLb0JsUkt1Uzc4UGNCeWJTdF9rRmJ4LXg0WHJCd3o0UmM5T0NSN3dUUWloZVpn?oc=5",
+     "title": "PREFEITURA DE ANDRADAS PROMOVE MELHORIAS NA PRAÇA DO SETE DE SETEMBRO",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSXRKMEt4UkZjTmVWNFhHNHdoYnRYZ3ZVa2poTjhKX3BqTDVOTUJtNkVQX3BrVzI3X1JkRlJ5d0hCajVlV2d6bFowZ2ozdm5laGh6VDdHUmR2eHp3dGRGcUhtelp6X25rN0xOc2FkSG56OVVrcHRKREZBZzk4RkFYSUJ3SV9KOWxwcG5HMkhTWFozdUNhN1R0akNrU3RUTFFycml3YjA0cjZpTHN5Um1VLVdsMHU?oc=5",
      "source": "Prefeitura de Andradas",
      "date": "2026-12-23",
      "collected": false
     },
     {
-     "title": "Disputa judicial impede nova concessionária de assumir saneamento em Andradas, MG",
-     "url": "https://g1.globo.com/mg/sul-de-minas/noticia/2026/12/23/disputa-judicial-impede-nova-concessionaria-de-assumir-saneamento-em-andradas-mg.ghtml",
-     "source": "g1",
+     "title": "PREFEITURA DE ANDRADAS PROMOVE PROGRAMA MEU DENTISTA É ME...",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUzJEam9FeFN1ZEVqSVBvM3hJRl9HRUhDWnZTRHFreTdYRkJzTEk4WkpfeWJDNURsbEJ1QXpIZ2s2Vzg0Z0ZOdWNPRHNoaW15OXJCRi1pT0djRlczTDVSd3Rmanp1cEIySHlQbGhlRUZqWl9fb2E1RzZYbElqVm9ZWGJrNl80czRCc3hYVURlbUVEVzEtUDZFakFFSFdLR25ZUnpRZ0l2ejFSV2ZJWkFOOGRsSW1xQ0k?oc=5",
+     "source": "Prefeitura de Andradas",
+     "date": "2026-12-23",
+     "collected": false
+    },
+    {
+     "title": "Prefeitura mobiliza equipes para recuperar áreas atingida...",
+     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9uWEFOc005VjBuQ2VHMTBSRjN4dDlJMkFxelU0Q0VadXlLb0JsUkt1Uzc4UGNCeWJTdF9rRmJ4LXg0WHJCd3o0UmM5T0NSN3dUUWloZVpn?oc=5",
+     "source": "Prefeitura de Andradas",
      "date": "2026-12-23",
      "collected": false
     },
@@ -1172,6 +1366,13 @@
      "collected": false
     },
     {
+     "title": "Previsão do tempo hoje para Andradas (MG): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+     "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNeVhlTjRZV29NU3dwWXYxNkVNMVJ1dWlhYklVNUNacXhVdk0wbHNxVjl0S0VGcVR4UGpGNXhabmhVTldLMzF0SVJKMl9YR2hSTEVNWHVwM2xDa3l5LXZTYXpEVEYzcnFWQ3lMSGVfaWZ4MlNzY2FJUFAtWFdCSGFMNzBoWWZXc2dzM2hEdHF3UHpLYzVrY0hydk01WUFwdjBpaUdIZzJRaUxqa2owclc5M1pEN0tPaGdhcmJnUnVEQ0IyTVFlRDl3OGJ2YmhGQ09RZVdGTWs0OFlSLXhGZEpCWUxsYWgwMEFEcTA0cGNlWFA0c0l0MnJmdHBtLXJOb3B5ZVU4SGI4dmJMQnI5eHYwbzBZandKX2_SAaYCQVVfeXFMT2ViQ2VSNzR3anFYdUt4dWVxSXNudmh2ZzdFMWl2LTdORHA5NUh5bjlrV1JnRG9GT2g3b0VEUUlHQVZMS2M3RE1aRVBhUlhuS3hGM3VjbG8zTWZIZThGZjl6d3F3YnBvaHJWZ2loSjJOakR2YTBtVDktU1pyaUNHTDZmNEwzQ1BRNHhBTFZjNXJfSnBkb2h6Rm0xTUp0U1JIX2VVaGFINWFfekNRMFdad29JenNTb2JNdmpmSlBERWxoV2V2bnNwMjNWVGxBVW9DZzBoQ3hUTWZ5bnlMeVhKV2VTWk1sTC1IZm5ZaDJMM18wRnRDTEs0YW9rSUw5cEFOM1JZYWhzY2FtSWJ2c05HY3RaN2VVT25uZkZVSDRFeTFHeGxGRHJn?oc=5",
+     "source": "G1",
+     "date": "2026-12-22",
+     "collected": false
+    },
+    {
      "title": "Prefeitura de Andradas assina contrato com Santa Casa de Poços de Caldas para nova gestão do hospital",
      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcU1id1QtNkFMclVlRjhhbHdibFU4SkxyZHdGMjF3WkZZbXU3Z0c5eVNMTTlDVF9HWV9ScUdsWW5iNU8tTU9wUnhuVzBtcnkwb3dLUTYyTldMM21yRXdIZ0tFYkVOcWF1R3h4RnJSOXQ0cXZnLVFnem5SbU5oc01DZXRfQ21YREhrTmRLNWVqcG5mR1lLQ3I1ZnlnQzl3cXNNS0k3WDRQRmt5Q1dnejFsdHhEaWxic1BPU3F6WkFGZlZyRDlySml3a0llUV9QT0d2MmYtUWFGUE1hZw?oc=5",
      "source": "Prefeitura de Andradas",
@@ -1186,24 +1387,17 @@
      "collected": false
     },
     {
-     "title": "Prefeitura de Andradas consolida Plano Municipal de Cultu...",
-     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQYzJkYmhVRnJZN19IVXlOVkVaTHBNLXNWYzJUemRlNnVMS2lYTGk4WldlQ1gyZGtpVklpWXRjZWRwemh2elluUUFJNk9JeEZvZFRUYWJSMm1tUjFSVzhTS2N1UmRMM1NaaE5YVEEwMTdacnhKUnMtb0pKeVZKY0pBRHFReVZZSmlnYVZaUXZYUkdzTGdsRFRhNDRUVF9QWDhkcUtlSm1QZkZnaFVTZkRhdG1VcV8tY1NLZElqUnhxRmlxa1VrRkFXQzZVU0hpN2dXakp1UEVoQW44TzQ?oc=5",
-     "source": "Prefeitura de Andradas",
-     "date": "2026-12-15",
-     "collected": false
-    },
-    {
      "title": "Copasa mantém serviços de saneamento em Andradas (MG) mesmo após leilão para renovar concessão",
      "url": "https://www.reporterpb.com.br/noticia-extra/2026/12/14/copasa-mantem-servicos-de-saneamento-em-andradas-mg-mesmo-apos-leilao-para-renovar-concessao/150280.html",
-     "source": "Repórter PB",
+     "source": "reporterpb.com.br",
      "date": "2026-12-14",
      "collected": false
     },
     {
-     "title": "Notícia - Prefeitura realiza Dia D de combate à dengue na Gramínea",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQNDNHSVZBRHpPWkh4QnV5WHFUOTZ5eGowdTVGV2pnajVEYWNjOEc5WkZZYVVkR2gwdU9YLWx2a0cwTHdYOG5SQmRNUENnbklOelM0RTFDU3pzbU9PWVBQa2hpRGNRSFNwOHhKLUtMQ1prdzFnVkpBQjg3MmgwMFpMQTVHT0h3cHNkQVY4M0R6Y1B3Wi1PbUl0ZUdTRHhHNUNPVnpF?oc=5",
-     "source": "Prefeitura de Andradas",
-     "date": "2026-12-02",
+     "title": "Painel S.A.: Copasa mantém serviços de saneamento em Andradas (MG) mesmo após leilão para renovar concessão",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQaVF1QTJXN01wdnNlYms1YkZGVHFtY05nRU5RRHpIa3BKREl3c1RQU2lMSTk5QkFBd0FHU09WSmpIeTdvNnJjVjlaVjlQajJ0OUpBOGFoOGgyWjFwYVJ6LUhyeTBReklJLVdDMjJfalVyTVc4SG5rcWtDRVJPS1ozRERwc0c0aV93ekI2N29mR2FQRHk4R3A3ZVBpenlBZm9yYm4wUkU4SExyMmdqZVA1a3hRNjJQVVRwUzhZQ2JIVGFqbUJEM1dOTXRDelNtNnUxdUMyUWlUVVZRZTZDcnIzeFBVZjdRakR5?oc=5",
+     "source": "Folha de S.Paulo",
+     "date": "2026-12-14",
      "collected": false
     },
     {
@@ -1221,16 +1415,16 @@
      "collected": false
     },
     {
-     "title": "Homem é levado pela enxurrada durante chuva em Andradas",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTmVXcXh3d2VVdFVZamdEOFZxLW56eEhELTRiLThKTWR2MEFTeWRPWU9wRTBSTVJBR0NjRm9IcDBOZjBla2FMM0tMejZJZUtmUGt5cE1qeUZWMTlwbVRwZTItZm12YVd4em9vWXYxbVZDZV9UNHVGdFZGdkJVYzlGNGRGb0lzLWV1cUFvdEN0VEFQR0lTejNWOTdjSTg0aU81Vk5CcS1RVF_SAa4BQVVfeXFMUFBwZE5pTzk2SmdOUXdxM3lUaWNvSWpCdWVuM0hiMUwtMmdhSkpJdW1hZmhjLUlveTduaGJ1T3VNczhDc1pPV19CQ0lXLWhnUXAzNUgteS1HQjEwRXBCVDJRZjVOT0NZVHRPUUlxYzBLSUQ2ZTVTV2E2aGFLcDFJZ1k2TW81Y2tkM2FhUGVJbUtzRnFtTWF4TUJ4SGJuNW9ZTzFMUFA3Z2dvTDJJZFNR?oc=5",
-     "source": "Estado de Minas",
+     "title": "Chuva provoca desabamento de casa, arrasta homem e destrói ponte em Andradas (MG)",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcXNuckxmVndtdUZjZGxiQ191ZWE4TFRzTVJWaVJJWlpZaF8zNklkbGphUkFva2M4QTlKaXg5bnBrV25zZ1NBTWhIRnhYQkVDMjRNS2doUHV2clBQTnNUaVVSeFg0cDlzcS00RWhydXhzV1N0dW0tUnc2U19hZmRuOGROQkNGOE1SWi00el9QaHNWbXBsLUtGV0d2bjFLM1JrQ0pyYkxoUDM4bVNDbU1VVGdCelNpR2paMWVR?oc=5",
+     "source": "Terra Brasil Notícias",
      "date": "2026-11-29",
      "collected": false
     },
     {
-     "title": "Chuva provoca desabamento de casa, arrasta homem e destrói ponte em Andradas (MG)",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNcXNuckxmVndtdUZjZGxiQ191ZWE4TFRzTVJWaVJJWlpZaF8zNklkbGphUkFva2M4QTlKaXg5bnBrV25zZ1NBTWhIRnhYQkVDMjRNS2doUHV2clBQTnNUaVVSeFg0cDlzcS00RWhydXhzV1N0dW0tUnc2U19hZmRuOGROQkNGOE1SWi00el9QaHNWbXBsLUtGV0d2bjFLM1JrQ0pyYkxoUDM4bVNDbU1VVGdCelNpR2paMWVR?oc=5",
-     "source": "Terra Brasil Notícias",
+     "title": "Homem é levado pela enxurrada durante chuva em Andradas",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTmVXcXh3d2VVdFVZamdEOFZxLW56eEhELTRiLThKTWR2MEFTeWRPWU9wRTBSTVJBR0NjRm9IcDBOZjBla2FMM0tMejZJZUtmUGt5cE1qeUZWMTlwbVRwZTItZm12YVd4em9vWXYxbVZDZV9UNHVGdFZGdkJVYzlGNGRGb0lzLWV1cUFvdEN0VEFQR0lTejNWOTdjSTg0aU81Vk5CcS1RVF_SAa4BQVVfeXFMUFBwZE5pTzk2SmdOUXdxM3lUaWNvSWpCdWVuM0hiMUwtMmdhSkpJdW1hZmhjLUlveTduaGJ1T3VNczhDc1pPV19CQ0lXLWhnUXAzNUgteS1HQjEwRXBCVDJRZjVOT0NZVHRPUUlxYzBLSUQ2ZTVTV2E2aGFLcDFJZ1k2TW81Y2tkM2FhUGVJbUtzRnFtTWF4TUJ4SGJuNW9ZTzFMUFA3Z2dvTDJJZFNR?oc=5",
+     "source": "Estado de Minas",
      "date": "2026-11-29",
      "collected": false
     },
@@ -1296,13 +1490,6 @@
      "source": "Prefeitura de Andradas",
      "date": "2026-08-28",
      "collected": false
-    },
-    {
-     "title": "Prefeitura de Andradas inicia campanha de vacinação antir...",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNekxPTEpVSldMNDd4VHFRSVoxWjZuTzFtREJpeGNHcWhHV3FadktPV0xrOHg3anpCQzcwUkJ3VlFuUl9vU3ZKN0hOa0d3b1lOejE3UWlkcGtTdDA4UXl3MXRHakZ0dDBCUzJKM01zN214V0hhbk9hZTktTjcteVJEeUswOURtREFCWFZ3UWJoS0VTcXNiS2RiNFhXZDYtbW91VnpkTG9TQU8tdnBlZVBvc2NFck5qck9FclJlczJsVWlTb292?oc=5",
-     "source": "Prefeitura de Andradas",
-     "date": "2026-08-17",
-     "collected": false
     }
    ]
   }
@@ -1318,8 +1505,7 @@
   },
   {
    "id": "photos",
-   "ok": true,
-   "skipped": true
+   "ok": true
   },
   {
    "id": "inat",

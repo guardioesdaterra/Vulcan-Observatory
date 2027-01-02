@@ -5,10 +5,10 @@
  "ibge": 3159209,
  "lat": -22.0289,
  "lon": -46.3311,
- "generated_at": "2027-01-01T20:06:26.876Z",
+ "generated_at": "2027-01-02T15:36:13.183Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "title": "Santa Rita de Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Santa Rita de Caldas é um município brasileiro do estado de Minas Gerais. Sua população recenseada pelo IBGE em 2022 era de 8 460 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "qid": "Q1755160",
    "url": "https://www.wikidata.org/wiki/Q1755160",
    "population": {
@@ -38,195 +38,8 @@
    "ibge": "3159209",
    "license": "CC0"
   },
-  "photos": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
-   "items": [
-    {
-     "title": "Santa Rita de Caldas - Estrada para Caldas - Serra do São Bento ao Fundo - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Santa_Rita_de_Caldas_-_Estrada_para_Caldas_-_Serra_do_S%C3%A3o_Bento_ao_Fundo_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Estrada_para_Caldas_-_Serra_do_S%C3%A3o_Bento_ao_Fundo_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Estrada_para_Caldas_-_Serra_do_S%C3%A3o_Bento_ao_Fundo_-_panoramio.jpg",
-     "author": "Fadbrício da Silva",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 15 July 2006",
-     "description": "Santa Rita de Caldas - Estrada para Caldas - Serra do São Bento ao Fundo"
-    },
-    {
-     "title": "Caldas - Fim de Tarde - Pedra Branca - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Caldas_-_Fim_de_Tarde_-_Pedra_Branca_-_panoramio.jpg/960px-Caldas_-_Fim_de_Tarde_-_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Caldas_-_Fim_de_Tarde_-_Pedra_Branca_-_panoramio.jpg",
-     "author": "Fadbrício da Silva",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 21 May 2006",
-     "description": "Caldas - Fim de Tarde - Pedra Branca"
-    },
-    {
-     "title": "Santa Rita de Caldas - Interior da Mata Pedra Branca - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Santa_Rita_de_Caldas_-_Interior_da_Mata_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Interior_da_Mata_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Interior_da_Mata_Pedra_Branca_-_panoramio.jpg",
-     "author": "Fadbrício da Silva",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 24 December 2006",
-     "description": "Santa Rita de Caldas - Interior da Mata Pedra Branca"
-    },
-    {
-     "title": "Santa Rita de Caldas - Cajarana - Árvore Centenária na Mata Pedra Branca - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Santa_Rita_de_Caldas_-_Cajarana_-_%C3%81rvore_Centen%C3%A1ria_na_Mata_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Cajarana_-_%C3%81rvore_Centen%C3%A1ria_na_Mata_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Cajarana_-_%C3%81rvore_Centen%C3%A1ria_na_Mata_Pedra_Branca_-_panoramio.jpg",
-     "author": "Fadbrício da Silva",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 24 December 2006",
-     "description": "Santa Rita de Caldas - Cajarana - Árvore Centenária na Mata Pedra Branca"
-    },
-    {
-     "title": "Santa Rita de Caldas - Subida da Serra para Pedra Branca - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Santa_Rita_de_Caldas_-_Subida_da_Serra_para_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Subida_da_Serra_para_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Subida_da_Serra_para_Pedra_Branca_-_panoramio.jpg",
-     "author": "Fadbrício da Silva",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 24 December 2006",
-     "description": "Santa Rita de Caldas - Subida da Serra para Pedra Branca"
-    },
-    {
-     "title": "Caldas - Chuva vista da Pedra Branca - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Caldas_-_Chuva_vista_da_Pedra_Branca_-_panoramio.jpg/960px-Caldas_-_Chuva_vista_da_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Caldas_-_Chuva_vista_da_Pedra_Branca_-_panoramio.jpg",
-     "author": "Fadbrício da Silva",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 24 December 2006",
-     "description": "Caldas - Chuva vista da Pedra Branca"
-    },
-    {
-     "title": "Santa Rita de Caldas - Pedra Sofá na Mata da Pedra Branca - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Santa_Rita_de_Caldas_-_Pedra_Sof%C3%A1_na_Mata_da_Pedra_Branca_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Pedra_Sof%C3%A1_na_Mata_da_Pedra_Branca_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Pedra_Sof%C3%A1_na_Mata_da_Pedra_Branca_-_panoramio.jpg",
-     "author": "Fadbrício da Silva",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 21 May 2006",
-     "description": "Santa Rita de Caldas - Pedra Sofá na Mata da Pedra Branca"
-    },
-    {
-     "title": "Santa Rita de Caldas - Consultório Anti-Estresse - Funciona apenas nos finais de semana - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Santa_Rita_de_Caldas_-_Consult%C3%B3rio_Anti-Estresse_-_Funciona_apenas_nos_finais_de_semana_-_panoramio.jpg/960px-Santa_Rita_de_Caldas_-_Consult%C3%B3rio_Anti-Estresse_-_Funciona_apenas_nos_finais_de_semana_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Santa_Rita_de_Caldas_-_Consult%C3%B3rio_Anti-Estresse_-_Funciona_apenas_nos_finais_de_semana_-_panoramio.jpg",
-     "author": "Fadbrício da Silva",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "date": "Taken on 3 December 2006",
-     "description": "Santa Rita de Caldas - Consultório Anti-Estresse - Funciona apenas nos finais de semana"
-    },
-    {
-     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio.jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio.jpg",
-     "author": "José Marques de Oliv…",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "date": "Taken on 8 August 2015",
-     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
-    },
-    {
-     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (1).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%281%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(1).jpg",
-     "author": "José Marques de Oliv…",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "date": "Taken on 8 August 2015",
-     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
-    },
-    {
-     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (2).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%282%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(2).jpg",
-     "author": "José Marques de Oliv…",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "date": "Taken on 8 August 2015",
-     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
-    },
-    {
-     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (3).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%283%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(3).jpg",
-     "author": "José Marques de Oliv…",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "date": "Taken on 8 August 2015",
-     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
-    },
-    {
-     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (4).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%284%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(4).jpg",
-     "author": "José Marques de Oliv…",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "date": "Taken on 8 August 2015",
-     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
-    },
-    {
-     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (5).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%285%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(5).jpg",
-     "author": "José Marques de Oliv…",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "date": "Taken on 8 August 2015",
-     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
-    },
-    {
-     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (6).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%286%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(6).jpg",
-     "author": "José Marques de Oliv…",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "date": "Taken on 8 August 2015",
-     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
-    },
-    {
-     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (7).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%287%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(7).jpg",
-     "author": "José Marques de Oliv…",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "date": "Taken on 8 August 2015",
-     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
-    },
-    {
-     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (8).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%288%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(8).jpg",
-     "author": "José Marques de Oliv…",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "date": "Taken on 8 August 2015",
-     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
-    },
-    {
-     "title": "Ibitiúra de Minas - State of Minas Gerais, Brazil - panoramio (9).jpg",
-     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%289%29.jpg/960px-Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais%2C_Brazil_-_panoramio_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-     "page": "https://commons.wikimedia.org/wiki/File:Ibiti%C3%BAra_de_Minas_-_State_of_Minas_Gerais,_Brazil_-_panoramio_(9).jpg",
-     "author": "José Marques de Oliv…",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "date": "Taken on 9 August 2015",
-     "description": "Ibitiúra de Minas - State of Minas Gerais, Brazil"
-    }
-   ],
-   "license_note": "Wikimedia Commons: cada foto com autoria e licença própria",
-   "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-22.0289,-46.3311"
-  },
   "inat": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "place_id": 22330,
    "place": "Santa Rita de Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=22330&quality_grade=research",
@@ -358,7 +171,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "name": "Câmara Municipal de Santa Rita de Caldas",
    "site": "https://santaritadecaldas.mg.gov.br/",
    "items": [
@@ -417,7 +230,7 @@
    "what": "notícias do site da Câmara (feed RSS)"
   },
   "culture": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "counts": {
     "agente_cultural": 1,
     "ponto_turistico": 1
@@ -453,7 +266,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -540,7 +353,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "links": [
     {
      "status": "official: escuta pública Lei Aldir Blanc",
@@ -559,7 +372,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "areas": [],
    "rivers": [
     {
@@ -581,7 +394,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "História",
@@ -615,7 +428,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "population": {
     "value": 8460,
     "year": 2022
@@ -637,7 +450,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "A cidade: história e informações do município",
@@ -650,7 +463,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "osmplaces": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "see": [
     {
      "name": "Gruta Santa Rita",
@@ -688,14 +501,14 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [],
    "source": "OpenStreetMap (ODbL), Google Maps e lugares aprovados no mapa do Vulcan",
    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "name": "Complexo de Esportes, Lazer e Turismo José Milton Martins",
@@ -762,7 +575,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "kind": "mapa",
@@ -797,7 +610,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [],
    "extra": [],
    "source": "MMA, Cadastro Nacional de Unidades de Conservação (CNUC), arquivo cnuc_2026_07.csv (CC BY)",
@@ -806,12 +619,19 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
-     "title": "Previsão do tempo hoje para Santa Rita de Caldas (MG): Sol com algumas nuvens; não chove",
-     "url": "https://g1.globo.com/mg/sul-de-minas/previsao-do-tempo/noticia/2027/01/01/previsao-do-tempo-hoje-para-santa-rita-de-caldas-mg-dia-de-sol-com-nevoa-fraca-ao-amanhecer-e-a-noite.ghtml",
+     "title": "Previsão do tempo hoje para Santa Rita de Caldas (MG): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+     "url": "https://g1.globo.com/mg/sul-de-minas/previsao-do-tempo/noticia/2027/01/02/previsao-do-tempo-hoje-para-santa-rita-de-caldas-mg-sol-com-muitas-nuvens-e-periodos-de-ceu-nublado-noite-com-pancadas-de-chuva.ghtml",
      "source": "g1 Sul de Minas",
+     "date": "2027-01-02",
+     "collected": false
+    },
+    {
+     "title": "Previsão do tempo hoje para Santa Rita de Caldas (MG): Sol com algumas nuvens; não chove",
+     "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNeG13Q3pYc0NqaW5qT3NWOHFwVHBIV3ZBUnpVTUJtTmZqbFJDQVpoYUhiSlFNRm96aVNCNEZsWE11T2RnZFoyUU1PMFhjZkZOYmhpV2J6SXplQnZhNl80VFNGWEVSZWJTYWNNY0c2YWFySFdaU01jY0U4dHBLdksyRmtiM0haNXV0eWM4ek9tM2ZCWmNDbWlueGJVSG1sUk1MY2dOVVYzbFZRTU00T1ZqWVJ3UDVYRGRZRkRPX0Y3WUZpY2NZWFdFUndSWjIzcTVWcFhuYTBqejQ3UVhnLVdRaGtiRTVXZG91Y251RlNFbmQ3Yy01UXdia0pQOVhTWk9vVF9ENkhDZnltdUZNOXfSAZwCQVVfeXFMT012U1AwMUFNNF9ycVp0dDVPWk0tcE1LZWZVVUZHaE5ad2tGcGU3cVBSb19wLTl2cV9qcFIwNFcyYVp2cTl1SDNyOFVWMTR2dEZ0ekNleHladXNnazdhVHRRTVlaMU5XcFVVYy1SaENuQ09hVTV2Snd5TUIzdENhMF93a0k4MXBBWkQxY29INjlZMHprbFVGTE5VRVpSVG10Mm5fNUJQbDEtVThqekhhd1pVaVNvek1NLVE0WC1oaDNUcDZ2Y3JCcnJuMTdITUF2T2hrT2JTT0RhUGdSdzFCTC11dlMtUlBnZTJPRlpCMGJOMnpzVUQzVDVtRVkydEFYODBXRE9vekdLRC0xTjdwX21uUVcxUFJ4SUIzSlA?oc=5",
+     "source": "G1",
      "date": "2027-01-01",
      "collected": false
     },
@@ -820,13 +640,6 @@
      "url": "https://news.google.com/rss/articles/CBMisAJBVV95cUxOQ2dabVl3VTQ0ZWVFelZsZzlSVXpQa3UtLWw1bndmbmo4bngyem4xd3FwbGJGbzJSV2tfTDBGMzdrREdVMWNtSkdWamZ4T05qQVQxeVpOZHVrblJGRjBUUGtIYVV1REdiMHFCQ3plU1ByeThzZHVVNk13cmFCYzNkeGxnWnZ5T0x2UnJNM3lvZFJGMllRUC1rc00yQUtUZm16dG4td1FScUZBNENaNk9RVHgyY0xHTkJjTTVqZXVmdHpCZm1sQmdHSUdkQ1lHQUMxaFduR0xud1IwVFdqZ2Y1U3ZQSnJEZGxxZWhvNTRYT0syLXU0M0Y5SENSSkJ1X0NsZXJabUFpUWJJY1hyRS1LQVVnTWJIMUF3UWZPX2tkZnJnU0Utb2dCQXU2TTBZbEVZ0gG_AkFVX3lxTFAwUTFsX0RpTjNpNGlwejZrZjYtUUlKa3FFY3FEVEd2Z2VEakZUSjlWbzQxVVZOQkJRQXhCMUNPdXNlQUMzX2R6RmVTX2ZRVVZaWXplejd6V21sVEQ0d1R4MEtYRFQxQ3M3SXJJN01OanFpb2pCOWRUV3NaZlQyNE5SLW05clJSMTF0WkdCYWZYSDNnUVowRngwYnREd3RScXp5eG5sdFpsalpHYlMzcnl0TXo5cUozbzVVcWkwMDVtS3lsb0dFOG1XRlNZOXRJSXRVaHdLN1k2QU9ZS1BaR21kWGN2QzB6V1FQRXZZLW1wbGRjTzVaMFhKUVFYcDdlVzFqMTRJZmJTQTRXQUJIVGxFVVl1TlRuVlpMa3pQYTFvMlg0WlhPSE9RYUZKY3BweUZFai1RaEQxUTNoakNwMHc?oc=5",
      "source": "G1",
      "date": "2026-12-24",
-     "collected": false
-    },
-    {
-     "title": "Previsão do tempo hoje para Santa Rita de Caldas (MG): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
-     "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPSFNxVkRRRmtMUi16ZWQya3hvUm9ib0x1ZG54ZHIyVjhwY3hIYkw2WUdKd1FlNmRTMXctaGF2V0xFOWhKeE5waWczb3EtSE1mUml4UWRWUXdSaHZoUWhVQlBqUmMxd0IzZ3RET2trTW00VTRuVmdoRFFfSHpOQU9KZlVLLTZPMEVpbXhXc0ZkTEZMekZBaWVoeU5aTjM4VzFuTl9nTk1wNDR6Uno4OGlnREUySjFfVmFoTmJubzRTWUJRdUJhSHBZb3hKUkZMbi11Z0o2eXBEYUU2cTBDTUZVZDYwY3lyazBnenA5ZkhwY2UxSGxpbDUwY3oxVWUwWlFCdHNVaTRLYmdPWTQ0NDJoZnRIem4zRmptNHlJ0gGqAkFVX3lxTE80YnprUjZkRVY1aXZvT050UGNsMGVyM1BGSkFLb2hFTGllcjZMNXVZY0prRVk4NXhrLUgyVUs0Zmxfd25jZ1NxLWU3MzBZUDJNNDRXMW5QNHV3aTczaVU4Wm5hbENqNUgxNVJ4eFVBZS1zV3lPTTJvQlVXcHpNankwWU1uMUNXbW9JS3ZFMzNrb29reUtpaDRsZzBBMzQ2OFMtOXdBMHNxTFdYcHBXcDFyWjlEV2VLazRkOUs5QkpKWUxEV3MyZkxMU1RxSUx0R29YcndCN3J4ZVBmVUtLTm82QWZFSXpRbUhudUV5eHkya0x2a3BtSVlsdndpNXlvaW9LelpwMFBqakFadGU3WGhMSjkxWnhQTm15T1dYS3VOMHRWWGdpSER1RlE?oc=5",
-     "source": "G1",
-     "date": "2026-12-20",
      "collected": false
     },
     {
@@ -850,7 +663,8 @@
   },
   {
    "id": "photos",
-   "ok": true
+   "ok": true,
+   "skipped": true
   },
   {
    "id": "inat",

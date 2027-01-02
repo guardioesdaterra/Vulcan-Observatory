@@ -5,10 +5,10 @@
  "ibge": 3110301,
  "lat": -21.9167,
  "lon": -46.3833,
- "generated_at": "2027-01-01T20:06:26.876Z",
+ "generated_at": "2027-01-02T15:36:13.183Z",
  "blocks": {
   "wikipedia": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "title": "Caldas",
    "description": "município brasileiro do estado de Minas Gerais",
    "extract": "Caldas é um município brasileiro do interior do estado de Minas Gerais, localizado na Região Geográfica Imediata de Poços de Caldas, no Sul de Minas. De acordo com o censo realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE) em 2022, sua população é de 14 217 habitantes.",
@@ -25,7 +25,7 @@
    }
   },
   "wikidata": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "qid": "-1",
    "url": "https://www.wikidata.org/wiki/-1",
    "population": null,
@@ -36,7 +36,7 @@
    "license": "CC0"
   },
   "photos": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "Pocinhos do Rio Verde - MG - panoramio.jpg",
@@ -223,7 +223,7 @@
    "url": "https://commons.wikimedia.org/wiki/Special:NearBy#/coord/-21.9167,-46.3833"
   },
   "inat": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "place_id": 21758,
    "place": "Caldas, MG, BR",
    "url": "https://www.inaturalist.org/observations?place_id=21758&quality_grade=research",
@@ -312,7 +312,7 @@
      "count": 2,
      "url": "https://www.inaturalist.org/taxa/48715",
      "photo": "https://inaturalist-open-data.s3.amazonaws.com/photos/111494893/square.jpg",
-     "photo_credit": "(c) Federico Calledda, bazı hakları saklıdır (CC BY-NC), yükleyen: Federico Calledda",
+     "photo_credit": "(c) Federico Calledda, some rights reserved (CC BY-NC), uploaded by Federico Calledda",
      "photo_license": "cc-by-nc"
     },
     {
@@ -355,7 +355,7 @@
    "license": "dados CC0/CC BY-NC por observador; fotos conforme crédito"
   },
   "camara": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "name": "Câmara Municipal de Caldas",
    "site": "https://camaracaldas.mg.gov.br/",
    "items": [
@@ -384,7 +384,7 @@
    "what": "notícias do site da Câmara (leitura da página de notícias, sem feed disponível)"
   },
   "culture": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "counts": {
     "agente_cultural": 4
    },
@@ -443,7 +443,7 @@
    "note": "Agregador: dados do Mapa da Cultura (MinC), da Floresta Ativista, do Fora do Eixo e da Mídia Ninja, além do OpenStreetMap, com fonte e data em cada item."
   },
   "munic": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "survey": "IBGE, Pesquisa de Informações Básicas Municipais (MUNIC) 2021, bloco Cultura",
    "items": [
     {
@@ -530,7 +530,7 @@
    ]
   },
   "pnab": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "links": [
     {
      "status": "news: 33 projetos contemplados, termos assinados",
@@ -545,7 +545,7 @@
    "checked": "2026-12-05"
   },
   "osm": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "areas": [],
    "rivers": [
     {
@@ -575,7 +575,7 @@
    "note": "Contagem de elementos mapeados no OSM, não é medição oficial. Nascentes mapeadas são aproximadas."
   },
   "wikisections": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "História",
@@ -627,7 +627,7 @@
    "note": "Trechos do artigo da Wikipédia, cortados no fim de uma frase. Autoria: colaboradores da Wikipédia (histórico no link)."
   },
   "ibge": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "population": {
     "value": 14217,
     "year": 2022
@@ -649,7 +649,7 @@
    "source": "IBGE, Censo Demográfico 2022 (SIDRA, tabela 4714) e estimativa de população (tabela 6579)"
   },
   "heritage": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "Descubra Caldas: pontos de visita do município",
@@ -662,7 +662,7 @@
    "note": "Bens e lugares levantados em páginas primárias (prefeitura, dossiês técnicos). Cada item mostra fonte e data."
   },
   "geopark": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "intro_pt": "O artigo trata de um geossítio descrito com o nome Pedra Branca, e cita uma tese sobre a Pedra Branca em Caldas (MG).",
    "intro_en": "The paper covers a geosite named Pedra Branca and cites a thesis on Pedra Branca in Caldas (MG).",
    "facts": [
@@ -716,7 +716,7 @@
    }
   },
   "osmplaces": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "see": [
     {
      "name": "Gruta",
@@ -783,7 +783,7 @@
    "note": "Dados colaborativos do OpenStreetMap: nome, categoria e link para o objeto no mapa. Podem estar incompletos."
   },
   "falls": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "name": "Cachoeira Antônio Monteiro",
@@ -841,7 +841,7 @@
    "note": "Só cachoeiras com nome e fonte. Pode estar incompleto: quem conhece uma cachoeira que falta pode sugeri-la no mapa."
   },
   "gmapsplaces": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "name": "Aldeia Ibiramã Kiriri do Acré",
@@ -955,7 +955,7 @@
    "note": "Nome, categoria, coordenada e link do Google Maps, com a data da coleta. Achados já listados no OpenStreetMap não se repetem. Comunidades indígenas aparecem com a categoria \"Aldeia indígena\", cada uma pelo seu nome, e não como ponto turístico."
   },
   "visit": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "kind": "guia",
@@ -998,7 +998,7 @@
    "note": "Atalhos por cidade. Não copiamos conteúdo de sites comerciais; cada cartão leva à fonte original."
   },
   "cnuc": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [],
    "extra": [
     {
@@ -1026,7 +1026,7 @@
    "total_in_cnuc": 3576
   },
   "news": {
-   "fetched_at": "2027-01-01T20:06:26.876Z",
+   "fetched_at": "2027-01-02T15:36:13.183Z",
    "items": [
     {
      "title": "Previsão do tempo hoje para Engenheiro Caldas (MG): Sol com aumento de nuvens ao longo do dia; à noite ocorrem pancadas de chuva",
@@ -1037,9 +1037,9 @@
     },
     {
      "title": "Previsão do tempo hoje para Caldas (MG): Sol com muitas nuvens e períodos de céu nublado; noite com pancadas de chuva",
-     "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxNcWptUFBpNW92Qzl1TV9FeUpaZ3k1cTdnT3E0UHJwdTRwNUpVdEppTjFXS3lRemhYanlNZU1lSDZLX0NfaTVLZ0tPUlJSY3pDREFzSTNKM25RYW91bFduTTAyZGtrMnhaV3o2WjdtdHVtOEMxQzhIWWZVenNJajE3TVRXSlNESVV5NGZ2ZWV5ZnlmWGNIZEdKMUo1d0haWlpxQkxzNTdJc3lsdExpMHdlU244NVpuUk0yUFluTFRuamxyZ2Q3Uldmcks0ZFpzZUhYaXVDbURSVmVLczdraFdHblBBNDNweWd4ZmxOZjR1WnljUkdUQUdSS2h2MDloc1NmZzlIQjZKTXF3UmgtTGlnYzROUndHUlpqa2F1Ql930gGsAkFVX3lxTE5uV2QwaGRTbGZLdEEweTFZUDFVcHpHeWpoaWVuU2FkMXg3Szc3U3NVNFR4LVA2NzFzbkNqX0gwNXZfZEFORU83a0U0eDVnSVZBTFBBX29selVzc3A3eF8xYzY1LWp2YWgxWVFnalJUVkR2OFYtNDNxU2dSZU1HeThMYlZ4aVE4UFpOMS01dHRvME9sTVN0X0NMYzNPcWY0a0JLUWVYc21tV19mcmlFRldSSERmQmNMQVo3eU1QU3pIMThqMTVCYkdDdzFBVHFrZk1KQXk1VW84RTVhOHlfRmhGenlNbGpJb1JTamdWSXkxbE9sdjlqNVg4Wl9yQkhlQWdWZURGV2RUa2dQSVp4aGxERWEwSjZKSDNIakFfY2JhdGUzMlBkWXpUUl9faw?oc=5",
+     "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPb01fejVlbmRpM1BIY3VHNl9JTm5yVWlVQ25SOFVSZDlZUzN6RXdSMVhFMFUzUDVnQ0ExWmtvQ2E0V2Vyd2NRcnk2SjktYmNCUG5GS3o5bHJRX2NGWDNIRlZ0dmNsT3dfNW53SzBQWm5wOVdjdDlYZWxEcF9CaG1oRW5ES0VZOFp1b002RGZ6ZkJQUGJUVF9ESkRFNm5CS0ZrekZHRlkxeFVaQXdOOUgyN2szT1hKMjZXUC1BbEUxMWl3MXVOX1ptMzZ5elcwVUR4TVFKVGJZakF3clE3dnA4bVd4YmhHa053T01oSFN0eWdXV3BLTmJZUnhMYkxMUzhXbWVuRDBtSXIyWnFXQVJnZzBxVkTSAaMCQVVfeXFMUE13bzA5ajFRdkVZb2Q2NWNpSVdfellIUjJoR2hnNWI4SkxwMmZDc0ZBZndkdWpFN0oxOGFZX3hiSUZYMVVqSjFpcHBpMFlObWtyMzdfRnNKakhLNzktNmVUS1psMVhaODhhZkNQRW5PY1VfUFBUNVFGSE1yalVTcjVLY05SZk1QVm5sZ3BYOHQ3QU9mVWpNaW94b2FtWWlkWHZEVnNIWC1UQTh0Ukhsa2NxYThhSnQxQjRCYWpjX0ZnN3dkZXV1eHV3alU0X0VxamZMRmtxR1dLbk84UmJqV3dfU0FORnU5ME5KTE5od1hpTS1oT25yckRUci1sbnpSS0JSdDNBZ3hjSEVLMUdvZGZWd2RTeVRvRUd5MUNUcW5uOE93?oc=5",
      "source": "G1",
-     "date": "2026-12-23",
+     "date": "2026-12-22",
      "collected": false
     },
     {
@@ -1071,45 +1071,10 @@
      "collected": false
     },
     {
-     "title": "Previsão do tempo hoje para Engenheiro Caldas (MG): Chuva forte de manhã; aberturas de sol à tarde e pancadas de chuva que vão até a noite",
-     "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxOSHN2ZFp2SjN4WEpoZGVCMmEtVERUUHd0RW4xTkNiQ3BOUzl5b25fR1R0Q1BIMkwtMDF6MXREeHZQVFNpMVVVUlV2VkhaRTRjaFZmXzE5VE5ZM01kNmZfUjFqYmptbU1rYnpuSmhHOFVDUGxpbXEycV81WUs0TnNlQVhTNnVaSy1jWTM0a0t4cE5TZ3ZvS0F2eFY1Z21tOC1mZlZ5WlZkR3k3TEM5SllyUEVjOVZyUnY2ME5RYWpQcXBVWXgxeHJYRnBiaVFCX3dZaHlqa1E2V3h1Sk1rYjktckZpQTQ3WVZMNXFRREhvSlBsR2NqXzlyeEJLX25aYnd3R2FTS2xrS0JhU2hTT1d3dHUweGVSbGJKQ05IZ2FfZjNPVjc5V2kxTlJEU1BkSEk5clVvNdIBwwJBVV95cUxOZjVMUEI3Q1FTWVBzU2c0V2JqTmlnbUFfa2c2NTd0dEI2RlJnLURCTWhELUhoMDFzMzV2bmVjTjhJSjNtd0h2NUxkTWZUbEQwRkZaYjRxdGZuc0g4MEg3dzJTRy05LXh0VGxtcjVVUnZaZTBId282aE9TTjk1TE5ncmc4RFJHVWJON3J1Z25tb2R2dEVjOEo4d2NKQV80VEc1MlU0R2RzMUphc2l5TjJPZmRKNEJpZlFUUGxxRU5YeHVVVjlXVUtjSk5VZUZZR1U0NjhsLWJxejU1dVFUck9zUVhzTHNBaGNfQ3BjLVhUalVXUHV1SXdHT2RGVTBMVmd3NEktaFJwell4WWtEai1aaXJMSS0tQVhPVU9zakdSbXVrUndvTEQzZGJsVkZ5WHFjOFdjQ0hobGtvTTRGM2hXaWc4cw?oc=5",
-     "source": "G1",
-     "date": "2026-12-18",
-     "collected": false
-    },
-    {
-     "title": "INB retira mais de 5 mil m³ de sedimentos da Barragem D4, em Caldas (MG)",
-     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMkZRbXZmZ2dYR2FySXJiRGR6UU04Y0lPNUk5MENzOG9oSDR0RmFsQkdYZ2xPZENIUnA1aC1vYk1iTmVZaEstUnBNR3NKVVg5RzdWWmdnekR3Vk5WUE5DOEw1bmRvc2ljdGVjWktfRERSSnIwdUFxVXVMMjl1RlNPdndHd0ZycXBUY2drdVBDWmN3VUdKdWl0U1kyNTZtMWVsdk0xU0d3SS1TTjd2cEZoc0k3RG53bkV2TWRPc09tUk9GVWVP?oc=5",
-     "source": "INB",
-     "date": "2026-12-14",
-     "collected": false
-    },
-    {
      "title": "Órgãos federais fazem inspeção das atividades de descomissionamento da INB em Caldas",
      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOb0ZYaDVNX1FfSEFWM1FLMXhGSFRlWEI0dHJzUTg2N3JWRkVXMlZ3UG1fNWZZMkF0Xy1ZNzlwdW5OcDh6R2VRbFl5MExEWDhjanMxZmdyaUVuME9pUGJwRXo2RkV3OUZMc2draU80TmcwU3ltcDlHZmQ5NnNaY2JKUGp0YzdfcDN5ZlZDQllKaHJ3QTRidVBvWEVCLTJSSXdtdE9IWlo1aHBDV29vNG84SUFFYUV2ekNuZV9DS2FyYzl4UVdnLXFxXzc4Um5HN2M2UWIzVkE2OEk?oc=5",
      "source": "Portal da Cidade - Andradas / MG",
      "date": "2026-12-10",
-     "collected": false
-    },
-    {
-     "title": "Diretor da ANSN realiza visita técnica à Unidade em Descomissionamento de Caldas",
-     "url": "https://www.gov.br/ansn/pt-br/assuntos/noticias/2026/diretor-da-ansn-realiza-visita-tecnica-a-unidade-em-descomissionamento-de-caldas",
-     "source": "GOV.BR",
-     "date": "2026-12-06",
-     "collected": false
-    },
-    {
-     "title": "Unidade da INB em Caldas (MG) recebe Ibama e ANSN em nova vistoria",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNazd6UDZ1Q3gtTjIzOUo5T2xiWUNYZVltVzczV3ZGX0hFX2pGd3loRzdVWG5CSkZqTEZaOC03c2RPTEwyMVNUVUxGdkJSWVJkdE5MOS10QVFWZF9wbkpWaWNCblBuZGNfOFltTUNnMDUwc2RTeWNhbk9udkhDa2dfdVE0a0Nsc3RCM2RIM2hRS2tGZHFmdjJiSlFZdmtqRi1TSWdtOGlmT3VKWjl5STVsbTV1ZkdwZTlZV1dfajYyaw?oc=5",
-     "source": "INB",
-     "date": "2026-12-04",
-     "collected": false
-    },
-    {
-     "title": "INB encerra a 6ª Campanha de Doação de Sangue na Unidade em Descomissionamento de Caldas (MG)",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQLV9KMkpaQk1RVHVGVEhPNVZkNURRTkVmMm1jUnZCeGc1R2dESWE0T24xN0xCTzN3RmtscEt1MllySUlvTFFhdzNNUjBsb2E0NmhPdUF3Z0Z6WXdra3dCWkI2RlNkZEJqd2VYODdqWEVURl93WFNEdXhQcDJfZUhVOEpLdnRReHlvdVR0bFYzNHFGWGZ4dDVDVmRzYTdOQ2xKaXJFdk5nV0w5bEZwRkV5djVBSGx4NkpxRWF5cEJZR2N4aUotd3MyTFowMHBWTGdSclpJYQ?oc=5",
-     "source": "INB",
-     "date": "2026-12-02",
      "collected": false
     },
     {
@@ -1152,13 +1117,6 @@
      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPMG9KcHltZGFLRF96dXNLdURjWTVNNERNTjM3M0JpSlM0V1ppd0E1VXlDckgzdzctb3daZFBRVHB2UmxrX0xFbXFPTlFGWFNVUTVxMUFHeW5kUnhSUkI0YTBJUndGVjBIZzY5NnloTFR5X0dXQ0VlNVRPN05nazhxY3ROOFZvSTd1R3Y0djJsUkY5NnlldGg4cktkZl8?oc=5",
      "source": "Brasil Mineral",
      "date": "2026-10-14",
-     "collected": false
-    },
-    {
-     "title": "Estudos reforçam qualidade das águas em Caldas (MG) e Santa Quitéria (CE)",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObnhUUXVyYlRFZXhEaFI3TWQybDBYR3RZY0d5YXllQ0FRMWFGQnVWeDBzOVhSNl85bHJYY0FLeVptc2xDM1U2VHBzbklFcWZMa1hMYnFOMnYzTGItdUdNdjlUQVRRLVZjcGI2UDRyUUlwWGVoTV9nY1JKczdHcVdxa1hWWXF1eC1mVWhqb0pQMFJhNHZYODljREc2Rk5CNE5UZWdmM3RPR3hXYVVTTkYwQWZ3Z2hZWm5GdDhoeTVKZzlTd0xMVVE?oc=5",
-     "source": "INB",
-     "date": "2026-10-13",
      "collected": false
     },
     {
@@ -1306,6 +1264,27 @@
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONXd6eWNLYllEV3NpODZPLTIwQWNGbTJtWUEyMDRoSW1md0NENE9CejlzUGxBN3NObXNJZEdIY0ZvcU5FaXV1SUpUcExmbG4wSlI1QXlWTmd2d0h5dzhsVEtCc1BvVHZfLXMtcHBzX0R5d3RjQnpFUVBTcnVZX19fa0pXWU1OZjdVMkVEUmN6MXROZHRQZmJRNDdQNEc3aWplNkljYUIyVXFVZzl1MWRIYnhXME5IVmM?oc=5",
      "source": "Prefeitura de Caldas",
      "date": "2026-03-04",
+     "collected": false
+    },
+    {
+     "title": "Programa Territórios Empreendedores do Sebrae trouxe reconhecimento e valorização para os municípios da Região Vulcânica",
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQVEQ4OEMzY21Ib002WGF4Mmo1SEdXWGtXVk5jeFJ2SDZIM0lMN1pCSFJHcm03OFMwRjhmNzM5VE9EUFJIdjJDRm5RMkFjZG9LOUsyaUJldC1RWW1nal9FTnp0YWJ0UXpLQXM2Q3ZhZmE3Q3NGdUpuZVNGenVvam9JQXlSTXZHRExJdC1fTVN2OUQxUV93WGZmS2JzamhXUlpkdHlHM2s5Y2p0Wk5CV2hHY2VtQWpTcWFmUThOZHpIdFkyNmFpcnF2YWgwdlZJLTIycEl4UU1kWVpjcTlRZDNj?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-03-03",
+     "collected": false
+    },
+    {
+     "title": "Caldas lança Calendário Turístico 2026 e estrutura novos produtos para fortalecer o turismo regional e a economia local",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNRkJtYk5jLVpkNFl6VnBnb2V5cGQ4WkNHXzNjZWxlTnU4TFM3RTJTQTNWY3g5NzhyOHRxWWRIaWZWbEstOXhJRXA2SUI2R3ViN1BpWExST2tzaGlhZkZUTHpjMlVfeUttOGtQTXExNkU5V0tVSkFsNkp4czJpYW9fcUJrbXBWSHVudkVtX0o3ejVqT1pnaVBEeVl0TzlYTW8xX0x5QlpiV1VnOFZ5MmozWHRxTzNITHBoOVV5MUlfT1BlSG1tNm1vdXNnYjUzX3VPTG9rRGlfTWU1SkNtS1E?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-02-13",
+     "collected": false
+    },
+    {
+     "title": "Balneário de Pocinhos do Rio Verde – SERVIÇOS, PREÇOS E HORÁRIOS",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOaXE4YUZZVXNnQ1UteE9MbXNYUWdiUnc2d1BBRDJfYnR2SjJHTmthMkZBSlp1S2VGQVV6NW9Hdmt1YlBnbnlpT1YteXItTTNpeWdXNjhXQkZiM1Fxa1JoeHl0ZDBFNWNHdTRoeDFlSGZQM2Z6Y2YtdkFqVncxZ1FabGR2MU0?oc=5",
+     "source": "Prefeitura de Caldas",
+     "date": "2026-02-11",
      "collected": false
     }
    ]
