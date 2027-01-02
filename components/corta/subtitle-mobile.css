@@ -136,6 +136,12 @@
 /* P52: no celular a barra de menus do estudio tinha botoes de 40 px. Vao para 44 px,
    que e o minimo de alvo de toque. A barra cresce 4 px, continua em uma linha e nao
    gera rolagem horizontal (medido em 390: barra 49 -> 53 px, uma linha, overflow 0). */
+/* P52b: alem do menu, os icones da barra (40) e o botao de tela cheia (40) tambem vao
+   para 44 px. Medido em 390: menu 49 -> 53 px de altura, barra de icones 105 -> 109,
+   tela cheia 40 -> 44, nenhuma rolagem horizontal. */
 @media (max-width: 900px) {
-  .sub-menu-bar button { min-height: 44px }
+  .sub-menu-bar button,
+  .sub-tool-icons button,
+  .sub-header-btn { min-height: 44px }
+  .sub-header-btn { height: 44px }
 }
