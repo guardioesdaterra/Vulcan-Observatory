@@ -1,0 +1,82 @@
+# Observatório do Vulcão — API para agentes
+
+Este documento descreve como um agente cria um token, com que escopo, e o que
+consegue fazer com ele hoje. O idioma principal do Observatório é português do
+Brasil.
+
+Base da API: https://vulcan-preview.earthguardians-host.workers.dev
+
+Estado em 2 de janeiro de 2027: backend no ar. O Vulcão Slides é a única
+superfície com ação por token. Os outros escopos estão registrados no catálogo e
+ainda não têm rota: pedir um deles não dá acesso a nada além do catálogo.
+
+## Como funciona o token
+
+1. O dono da conta cria o token com a própria sessão do site (cookie), em
+   `POST /api/tokens` com `{"name": "...", "scopes": ["slides:deck:write"]}`.
+   A resposta traz o segredo uma única vez, no formato `vk_...`. O servidor
+   guarda apenas o hash; não existe forma de recuperar o segredo depois.
+2. O agente usa o segredo no cabeçalho: `Authorization: Bearer vk_...`.
+3. O token vale só para o dono que o criou e só para os escopos pedidos.
+   Token não recebe `service_role` nem acesso a dado de outra pessoa.
+
+Rotas de administração do token (exigem a sessão do dono, nunca o próprio token):
+
+- `POST /api/tokens` — cria; devolve o segredo uma vez.
+- `GET /api/tokens` — lista os tokens do dono, sem segredo.
+- `POST /api/tokens/:id/rotate` — troca o segredo de forma atômica.
+- `DELETE /api/tokens/:id` — revoga.
+- `GET /api/scopes` — catálogo público de escopos (não exige autenticação).
+
+## Escopos
+
+| Escopo | Superfície | Estado | O que faz |
+| --- | --- | --- | --- |
+| `slides:deck:write` | Slides | funcional | criar e editar decks pela API de agentes |
+| `slides:asset:read` | Slides | funcional | resolver fontes e assets do Slides |
+| `slides:share` | Slides | registrado | links de compartilhamento; hoje as rotas de link usam a sessão do dono |
+| `slides:export` | Slides | registrado | exportar deck (PDF/PNG); hoje a exportação acontece no editor |
+| `rede:read` | Rede | registrado | ler o feed da Rede |
+| `rede:post` | Rede | registrado | publicar na Rede do Vulcão |
+| `rede:comment` | Rede | registrado | comentar na Rede |
+| `pintura:edit` | Pintura | registrado | editar imagem no Pintura |
+| `dj:control` | DJ | registrado | operar o DJ: trocar música, aplicar efeitos |
+| `corta:edit` | Corta | registrado | cortar e exportar vídeo no Corta |
+| `estudio:edit` | Estúdio | registrado | editar no Estúdio de legendas |
+| `legendas:edit` | Legendas | registrado | transcrever e estilizar legendas |
+
+"Registrado" quer dizer que o escopo existe no catálogo e pode ser pedido, mas
+ainda não há rota que o respeite. Não documente como disponível antes de estar.
+
+## Vulcão Slides
+
+Para o aplicativo do próprio site (não para agentes): `POST /api/slides/token`
+usa o cookie de sessão do dono e devolve `{ "jwt": "..." }`, um token curto de
+10 minutos com a claim do dono. Esse é o caminho do botão de compartilhar dentro
+do editor.
+
+Para agentes, com `Authorization: Bearer vk_...` e escopo `slides:deck:write`:
+
+- `POST /api/slides/deck` com `{"title": "..."}` — cria e devolve o id.
+- `PUT /api/slides/deck/:id` com `{"data": {...}}` — salva o deck.
+- `GET /api/slides/deck/:id` — lê o deck.
+
+Com escopo `slides:asset:read`: `GET /api/slides/schema`, `/api/slides/components`,
+`/api/slides/themes`, `/api/slides/fonts`.
+
+## Erros
+
+- `401` com `{"error":"unauthorized"}` — sem token ou sem sessão.
+- `401` `TOKEN_EXPIRED` — token vencido; crie outro.
+- `403` `FORBIDDEN_SCOPE` — o token não tem o escopo pedido.
+
+## Limites conhecidos (2 de janeiro de 2027)
+
+- As rotas respondem hoje no host `*.workers.dev`. O mesmo caminho em
+  `vulcao.org/api/...` não está exposto.
+- O editor do Slides no site chama a API em outro domínio e ainda não envia o
+  cookie de sessão nessa chamada; por isso criar link de compartilhamento pela
+  interface pode responder "Entre na sua conta do Observatório" mesmo com a
+  sessão aberta.
+- A API é para o dono da conta. Não há token de organização nem acesso a dados de
+  outra pessoa.

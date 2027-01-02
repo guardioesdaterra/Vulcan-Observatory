@@ -19,6 +19,12 @@
 - [Leitor de estudos](https://vulcao.org/leitor/): estudos e pareceres.
 - [Perguntas sem resposta](https://vulcao.org/perguntas/): questões ainda em aberto.
 
+## API para agentes
+
+- [Documentação completa da API](https://vulcao.org/llms-full.txt): tokens com escopo, expiração e revogação, e as rotas do Vulcão Slides.
+- Escopos publicados em https://vulcan-preview.earthguardians-host.workers.dev/api/scopes. Hoje só o Slides tem ação por token; os demais escopos estão registrados e ainda sem ação.
+- Nenhum token dá acesso além do dono que o criou e do escopo pedido. O segredo aparece uma vez, na criação.
+
 ## Optional
 
 - [Pessoas](https://vulcao.org/pessoas/): diretório público, com perfis carregados na navegação.
