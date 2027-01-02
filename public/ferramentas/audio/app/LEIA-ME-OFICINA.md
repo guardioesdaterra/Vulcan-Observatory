@@ -169,3 +169,24 @@ do fundo, e a aba ativa em laranja queimado (#241305) com barrinha acesa no topo
   cada um), as medições de DOM (editor e mixer) saíram idênticas, e a bateria de ações (cortar,
   desfazer, medir, tocar, parar, zoom, recentes, MP3 na memória, ida e volta ao início) deu o mesmo
   resultado nos dois arquivos.
+
+## 15. window.vulcaoHost.openFile(file): abrir arquivo pelo caminho do menu Abrir (telas30)
+
+- **Para que serve.** Outro agente (ou o resto da casa) consegue abrir um áudio no editor sem clicar:
+  `const r = await window.vulcaoHost.openFile(new File([bytes], 'musica.wav'))` → devolve
+  `{ path: '/tmp/musica.wav', bytes, nome }`. Arquivo novo: `vulcao-host.js` (uma linha no
+  `index.html`, nada de interface).
+- **Como funciona.** É o mesmo caminho do botão "Abrir arquivo": dispara o Ctrl+O no canvas, o app
+  chama `showFileDialog(multiple, dialog)` e entrega o handle do diálogo (que só ele tem). A ponte
+  segura esse handle em vez de abrir o seletor de arquivo, grava os bytes em `/tmp/<nome>` com
+  `FS.writeFile(path, bytes, {canOwn:true})` e a mesma regra de desempate do app (`/tmp/2-<nome>`
+  quando o nome já existe), e responde com `ccall('OpenFileCallback', ...)` com o caminho e, em
+  seguida, com `null` para fechar o diálogo — exatamente a sequência do `input.onchange` do app.
+- **Testado com arquivo real** (editor de desktop, 1280x800): `fixture/1-vocal.wav` de 1 587 644
+  bytes abriu como `musica.wav`; o painel Relatório do arquivo passou a mostrar 9,0 s, pico −2,5 dBFS,
+  −12,0 LUFS, 1,3 LU, 0 clipes, e a onda apareceu na pista. Um segundo `openFile` com o mesmo nome
+  também abriu (o app apaga o temporário depois de importar, então o caminho se repete).
+- **Dois detalhes.** Em arquivo com pulso o app abre o próprio diálogo "Music Import" (bpm detectado,
+  Yes/No); ele não bloqueia a importação nem um `openFile` seguinte. No celular (`?mobile=1`) o
+  editor é o fluxo de app e não usa o wasm: lá a função recusa na hora e aponta para
+  `VULCAO_MOBILE.carregarEm`.
