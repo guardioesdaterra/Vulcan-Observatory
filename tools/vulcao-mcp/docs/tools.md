@@ -87,13 +87,16 @@ Escopo `estudio:edit` · comandos `audio.*` · estado: **bloqueado por um gancho
 - Gancho necessário: `window.vulcaoHost = { openFile: async (file) => {...} }`, usando o mesmo
   caminho do menu Abrir.
 
-## DJ — `/dj/convidado/desktop`
-Escopo `dj:control` · comandos `dj.*` · estado: **parcial; carga bloqueada por gancho**
+## DJ — `/dj/convidado/`
+Escopo `dj:control` · comandos `dj.load`, `dj.status` (shell) e `dj-frame.*` (mesa) · estado: **carga funcional**
 
-- `status` lista os decks e o que está carregado; `play`, `cue`, `record` apertam os controles.
-- `load {deck, url|base64}` responde `needs_host_hook`: a mesa roda em iframe `sandbox` sem
-  `allow-same-origin`, o estado é do app, e drop sintético não carrega faixa.
-- Gancho necessário: `window.vulcaoHost = { load: async (deck, file) => {...} }` dentro do frame.
+- `dj.load {deck, url|base64, name}` chama `window.vulcaoHost.load(deck, File)` do shell e devolve
+  `{deck, queued:true}` na hora — a mesa decodifica na main thread e pode segurar a thread por
+  segundos, então o comando não espera a promessa (uma chamada que esperava estourou 30 s).
+- Prove: `vulcao.run("dj.load", {deck:"B", base64: wav})` pôs a faixa "tom-agente-b" na biblioteca
+  da mesa (print). O `dj.load` direto no hook, com deck A, também apareceu como "tom-agente".
+- `dj-frame.js` (carregado dentro do frame `/dj/convidado/desktop`) dá `status`, `play`, `cue`,
+  `record`. Não é possível ler o DOM da mesa pelo shell: o frame é sandbox sem allow-same-origin.
 
 ## Sem superfície
 

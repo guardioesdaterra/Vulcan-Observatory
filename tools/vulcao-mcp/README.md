@@ -110,7 +110,8 @@ Run against the live site on 2026-01-02, driving the real pages:
 | reels | `video.open` | the app read the video (0:02) and enabled the cut buttons |
 | docs | `doc.read` + `doc.append` | title read, text typed and rendered in the page |
 | scopes | narrow grant | `sheets` command returned `scope_denied` |
-| audio / dj | `open` / `load` | answered `needs_host_hook`, as designed, instead of failing obscurely |
+| dj | `dj.load` with a generated WAV | the mixer library listed the new track (screenshot) |
+| audio | `open` | still `needs_host_hook`: the hook is not published yet |
 
 Transport and MCP: `test/daemon.test.mjs` (9 checks: token, origin, routing,
 timeouts) and `test/mcp.test.mjs` (real MCP client: tools/list, calls, refusal
@@ -128,13 +129,25 @@ PC it is one command (`vulcao serve`, then `vulcao.pair` in the tab).
   a synthetic drop or click opens nothing. Needs `window.vulcaoHost.openFile(file)`
   in the app; until then `audio.open` answers `needs_host_hook` and `audio.status`
   works.
-- **dj** (`/dj/convidado/desktop`): the mixer runs in a sandboxed frame with no
-  same-origin access, and synthetic drops do not load a track. `dj.status`,
-  `dj.play`, `dj.cue` and `dj.record` work; `dj.load` needs
-  `window.vulcaoHost.load(deck, file)` inside the frame.
+- **dj**: the shell exposes `window.vulcaoHost.load(deck, File)` and `dj.load` uses
+  it (proven: the track shows up in the mixer's library). The call returns
+  `{queued:true}` immediately because the mixer decodes on the main thread. The
+  frame itself is sandboxed, so `dj-frame.js` has to be loaded inside it for
+  `status`, `play`, `cue` and `record`.
 - **docs** (`?tool=docs`): read and type work through the TipTap editor;
   creating pages and exporting have no command yet.
 - **radio**: read-only index; nothing to expose.
+
+## How the tests enable the surface
+
+The runtime draws no interface at all: no button, no badge, nothing over the
+page. For a real user gesture in tests, `test/enable-harness.js` arms a
+one-shot transparent overlay: the next trusted click enables agent mode and the
+overlay removes itself, so a screenshot before and after is identical. Checked
+at 1440 and 390 on the DJ shell and on the Excalidraw board.
+
+In normal use the tab pairs once with `vulcao.pair({token})` and reconnects by
+itself; nothing is drawn then either.
 
 ## Layout
 
@@ -148,5 +161,5 @@ src/catalog.mjs               command catalogue, scopes, destructive list
 src/api.mjs                   vk_ token calls to the Worker
 docs/tools.md                 per-tool documentation (for llms.txt)
 docs/patch-plan.md            the two lines each site page needs
-test/                         transport and MCP tests
+test/                         transport and MCP tests, plus the enable harness
 ```
