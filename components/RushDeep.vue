@@ -109,6 +109,12 @@ const ree2223 = computed(() => (d.value?.years_ree_since_2020 ?? []).filter((r: 
   .rd-s { padding:1rem .9rem }
 }
 .rd-src, .rd-note, .rd-leg { color:var(--dk-mut); font-size:.72rem; line-height:1.55; max-width:74ch }
+
+/* P42: fora de uma secao escura (que o tema claro inverte), os textos de apoio
+   deste bloco usavam --dk-mut (#bdb5ae), que e cor para superficie escura. No
+   tema claro sobre o papel (#f0dfd0) isso dava 1,6:1. Aqui a variavel e trocada
+   so nesse contexto; dentro de .dark/.vbg nada muda. */
+:global(html.light) .rd:not(.dark *):not(.vbg *) { --dk-mut: var(--mut) }
 .rd-src { margin:1rem 0 0 } .rd-src a, .rd-refs a { color:var(--acc-t) }
 .rd-ex, .rd-card { border:1px solid var(--dk-hair); border-radius:16px; padding:clamp(.9rem,3vw,1.5rem); background:rgba(255,255,255,.04) }
 .rd-tabs { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.9rem }
