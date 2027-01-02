@@ -14,6 +14,9 @@ código dos editores.
 | `/ferramentas/converter/app/index.html` | `vulcao-agent.js` + `adapters/converter.js` |
 | `/ferramentas/legendas/index.html` | `vulcao-agent.js` + `adapters/legendas.js` |
 | `/ferramentas/reels/app/index.html` | `vulcao-agent.js` + `adapters/reels.js` |
+| `/ferramentas/vulcan-docs/app/index.html` (tool=docs) | `vulcao-agent.js` + `adapters/docs.js` |
+| `/ferramentas/audio/app/index.html` | `vulcao-agent.js` + `adapters/audio.js` |
+| `/dj/convidado/desktop` | `vulcao-agent.js` + `adapters/dj.js` (dentro do frame) |
 
 Servir os arquivos em `/agent/` (mesma origem). Exemplo:
 
@@ -26,15 +29,13 @@ Servir os arquivos em `/agent/` (mesma origem). Exemplo:
 Sem `defer` depois dos scripts do app, ou com `defer` se preferirem; o runtime
 não depende da ordem porque só registra comandos e espera o clique de ativação.
 
-## Sem publicar ainda
+## Ganchos que faltam no app (2 arquivos, poucas linhas)
 
-- `audio` (`/ferramentas/audio/app/`): precisa de um gancho no app para abrir
-  arquivo sem diálogo nativo (`window.vulcaoHost.openFile(File)`).
-- `dj` (`/dj/convidado/desktop`): roda em iframe `sandbox` sem
-  `allow-same-origin`; precisa de superfície dentro do próprio frame e canal
-  `postMessage` com origem conferida.
-- `docs` (`/ferramentas/vulcan-docs/app/?tool=docs`): páginas em IndexedDB;
-  hoje só digitação pela interface.
+- **áudio**: `window.vulcaoHost = { openFile: async (file) => {…} }` usando o
+  mesmo caminho do menu Abrir (`FS.writeFile` + `ccall("OpenFileCallback", …)`
+  com o handle do diálogo). Sem isso `audio.open` responde `needs_host_hook`.
+- **DJ**: `window.vulcaoHost = { load: async (deck, file) => {…} }` dentro do
+  frame sandbox. Sem isso `dj.load` responde `needs_host_hook`.
 
 ## Ordem sugerida
 

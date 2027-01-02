@@ -92,6 +92,40 @@ export const TOOLS = {
       'subs.detect': { summary: 'start topic + subtitle detection' }
     }
   },
+  docs: {
+    title: 'Vulcão Docs (textos)',
+    appUrl: 'https://vulcao.org/ferramentas/vulcan-docs/app/?tool=docs&embed=1',
+    page: 'vulcan-docs',
+    scopes: ['docs:write'],
+    commands: {
+      'doc.read': { summary: 'read the open page (title and text)' },
+      'doc.append': { summary: 'type text at the cursor', args: { text: 'string', newParagraph: 'bool' } },
+      'doc.replace': { summary: 'replace the whole page text', args: { text: 'string' }, destructive: true }
+    }
+  },
+  audio: {
+    title: 'VULCÃO ÁUDIO',
+    appUrl: 'https://vulcao.org/ferramentas/audio/app/',
+    page: 'audio',
+    scopes: ['estudio:edit'],
+    commands: {
+      status: { summary: 'engine state and whether the app exposes the open hook' },
+      open: { summary: 'open an audio file (needs window.vulcaoHost.openFile)', args: { url: 'string', base64: 'string' } }
+    }
+  },
+  dj: {
+    title: 'DJ-VULCÃO',
+    appUrl: 'https://vulcao.org/dj/convidado/desktop',
+    page: 'dj',
+    scopes: ['dj:control'],
+    commands: {
+      status: { summary: 'decks and what is loaded' },
+      load: { summary: 'load a track into a deck (needs window.vulcaoHost.load)', args: { deck: 'A|B|C|D', url: 'string', base64: 'string' } },
+      play: { summary: 'press play' },
+      cue: { summary: 'press CUE' },
+      record: { summary: 'toggle recording' }
+    }
+  },
   pintura: {
     title: 'Editor de imagem (miniPaint)',
     appUrl: 'https://vulcao.org/ferramentas/minipaint/app/',
@@ -108,10 +142,14 @@ export const TOOLS = {
 /* Tools with no command surface yet, kept here so the gap is visible in
  * `vulcao commands` and in the MCP tool list. */
 export const NOT_YET = {
-  audio: { title: 'VULCÃO ÁUDIO', appUrl: 'https://vulcao.org/editor/audio/', why: 'the engine only opens files through a native file dialog; needs a host hook (openFile) in the app' },
-  dj: { title: 'DJ-VULCÃO', appUrl: 'https://vulcao.org/dj/convidado/', why: 'the mixer runs in a sandboxed frame with no same-origin access; needs an in-frame command surface' },
-  docs: { title: 'Vulcão Docs (textos)', appUrl: 'https://vulcao.org/ferramentas/docs/', why: 'pages are stored in IndexedDB by the editor; only UI typing works today' },
   radio: { title: 'Rádio', appUrl: 'https://vulcao.org/radio', why: 'read-only index of stations; no editing actions to expose' }
+};
+
+/* Tools whose surface exists but whose file entry point still needs one small
+ * hook inside the app. The command answers needs_host_hook until it lands. */
+export const NEEDS_HOOK = {
+  audio: 'window.vulcaoHost.openFile(file) — the engine imports through its Emscripten FS and an internal dialog handle',
+  dj: 'window.vulcaoHost.load(deck, file) — the mixer is sandboxed and reacts only to its own drop/library code'
 };
 
 export const DESTRUCTIVE = new Set(

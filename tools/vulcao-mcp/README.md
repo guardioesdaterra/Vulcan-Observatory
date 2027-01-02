@@ -108,7 +108,9 @@ Run against the live site on 2026-01-02, driving the real pages:
 | subtitles | `subs.open` with SRT text | 2 cues parsed with timings |
 | pintura | `image.open` + `export_png` | 640×480 → 964×588 image, 63 KB PNG out |
 | reels | `video.open` | the app read the video (0:02) and enabled the cut buttons |
+| docs | `doc.read` + `doc.append` | title read, text typed and rendered in the page |
 | scopes | narrow grant | `sheets` command returned `scope_denied` |
+| audio / dj | `open` / `load` | answered `needs_host_hook`, as designed, instead of failing obscurely |
 
 Transport and MCP: `test/daemon.test.mjs` (9 checks: token, origin, routing,
 timeouts) and `test/mcp.test.mjs` (real MCP client: tools/list, calls, refusal
@@ -120,14 +122,18 @@ PC it is one command (`vulcao serve`, then `vulcao.pair` in the tab).
 
 ## Gaps
 
-- **audio** (`/editor/audio`): the engine opens files only through a native
-  dialog. Needs a host hook (`window.vulcaoHost.openFile(File)`), then the same
-  pattern as the other tools.
+- **audio** (`/ferramentas/audio/app/`): the engine imports through its
+  Emscripten FS and an internal dialog handle (`showFileDialog` does
+  `FS.writeFile` then `ccall("OpenFileCallback", …)`). No public entry point, and
+  a synthetic drop or click opens nothing. Needs `window.vulcaoHost.openFile(file)`
+  in the app; until then `audio.open` answers `needs_host_hook` and `audio.status`
+  works.
 - **dj** (`/dj/convidado/desktop`): the mixer runs in a sandboxed frame with no
-  same-origin access. Needs a command surface inside that frame and a
-  `postMessage` channel that checks the origin.
-- **docs** (`?tool=docs`): pages live in IndexedDB inside the editor; today only
-  UI typing works.
+  same-origin access, and synthetic drops do not load a track. `dj.status`,
+  `dj.play`, `dj.cue` and `dj.record` work; `dj.load` needs
+  `window.vulcaoHost.load(deck, file)` inside the frame.
+- **docs** (`?tool=docs`): read and type work through the TipTap editor;
+  creating pages and exporting have no command yet.
 - **radio**: read-only index; nothing to expose.
 
 ## Layout

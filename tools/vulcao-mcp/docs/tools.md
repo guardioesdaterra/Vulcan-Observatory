@@ -69,12 +69,34 @@ Escopo `pintura:edit` · comandos `pintura.*` · estado: **parcial**
   (provado: PNG de 63 KB).
 - Filtros e camadas ainda não têm comando; os menus abrem por clique real, não por evento sintético.
 
-## Sem superfície ainda
+## Docs (textos) — `/ferramentas/docs/`
+Escopo `docs:write` · comandos `docs.*` · estado: **funcional para ler e digitar**
 
-- **Áudio** (`/editor/audio/`): o motor só abre arquivo por diálogo nativo; precisa de gancho no app.
-- **DJ** (`/dj/convidado/`): roda em iframe `sandbox` sem `allow-same-origin`; precisa de superfície
-  dentro do frame.
-- **Docs** (`/ferramentas/docs/`): páginas em IndexedDB; só digitação pela interface.
+- `doc.read` (título e texto), `doc.append {text, newParagraph?}` (digita pelo editor TipTap),
+  `doc.replace {text}` (substitui a página inteira; pede confirmação).
+- Prove: `doc.read` devolveu "Página inicial" e `doc.append` escreveu "Escrito por um agente." na página.
+- Criar página nova e exportar ainda não têm comando.
+
+## Áudio — `/ferramentas/audio/app/`
+Escopo `estudio:edit` · comandos `audio.*` · estado: **bloqueado por um gancho no app**
+
+- `status` funciona e diz se o gancho existe; `open {url|base64}` responde `needs_host_hook`.
+- O motor importa arquivo escrevendo no FS do Emscripten e chamando `OpenFileCallback` com um
+  handle de diálogo que só o app tem (`window.showFileDialog` faz exatamente isso). Não há entrada
+  pública, e clique sintético/drop sintético não abre nada.
+- Gancho necessário: `window.vulcaoHost = { openFile: async (file) => {...} }`, usando o mesmo
+  caminho do menu Abrir.
+
+## DJ — `/dj/convidado/desktop`
+Escopo `dj:control` · comandos `dj.*` · estado: **parcial; carga bloqueada por gancho**
+
+- `status` lista os decks e o que está carregado; `play`, `cue`, `record` apertam os controles.
+- `load {deck, url|base64}` responde `needs_host_hook`: a mesa roda em iframe `sandbox` sem
+  `allow-same-origin`, o estado é do app, e drop sintético não carrega faixa.
+- Gancho necessário: `window.vulcaoHost = { load: async (deck, file) => {...} }` dentro do frame.
+
+## Sem superfície
+
 - **Rádio**: índice de leitura, sem ações.
 
 ## Escopos
@@ -83,5 +105,5 @@ Do catálogo do token: `slides:deck:write`, `slides:asset:read`, `slides:share`,
 `pintura:edit`, `estudio:edit`, `legendas:edit`, `corta:edit`, `dj:control`, `rede:post`,
 `rede:comment`, `rede:read`.
 
-Fora do catálogo hoje (precisam entrar para o token cobrir essas ferramentas):
+Fora do catálogo hoje (pedidos à infra em 02/01):
 `sheets:write`, `excalidraw:write`, `pdf:edit`, `converter:run`, `docs:write`.

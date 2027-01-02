@@ -43,7 +43,7 @@ function print(obj) {
 
 async function main() {
   if (cmd === 'help' || cmd === '--help' || cmd === '-h') {
-    process.stdout.write(`vulcao <command>\n\n  serve [--port 8787]   start the local daemon\n  status                connected tabs and tools\n  commands [--json]     command catalogue\n  token                 print the local token (also ~/.vulcao/token)\n  gaps                  tools with no command surface yet\n  mcp                   MCP server on stdio\n  <tool.command> [--args '<json>'] [--timeout 60000]\n\nExamples\n  vulcao slides.deck.create --args '{"title":"Relatório"}' --timeout 30000\n  vulcao excalidraw.scene.add --args '{"elements":[]}'\n  vulcao pdf.pdf.merge --args '{"urls":["/a.pdf","/b.pdf"]}'\n`);
+    process.stdout.write(`vulcao <command>\n\n  serve [--port 8787]   start the local daemon\n  status                connected tabs and tools\n  commands [--json]     command catalogue\n  token                 print the local token (also ~/.vulcao/token)\n  gaps                  tools with no command surface yet\n  mcp                   MCP server on stdio\n  <tool.command> [--args '<json>'] [--timeout 60000]\n\nWhere a command has to run:\n  slides, sheets, excalidraw   a NEUTRAL vulcao.org tab (any page with the runtime,\n                               and the tool's own page CLOSED). The app rewrites its\n                               saved state when it unloads and would overwrite the\n                               agent's write. The daemon prefers a neutral tab and\n                               warns when only the app tab is open.\n  pdf, pdf-read, converter, subtitles, reels, pintura\n                               the tool's own page.\n\nExamples\n  vulcao slides.deck.create --args '{"title":"Relatório"}' --timeout 30000\n  vulcao excalidraw.scene.add --args '{"elements":[]}'\n  vulcao pdf.pdf.merge --args '{"urls":["/a.pdf","/b.pdf"]}'\n`);
     return;
   }
   if (cmd === 'token') { process.stdout.write(TOKEN + '\n'); return; }
@@ -54,7 +54,7 @@ async function main() {
   if (cmd === 'serve') {
     const d = createDaemon({ port: PORT, token: TOKEN, log: (m) => process.stderr.write(`[vulcao] ${m}\n`) });
     await d.listen();
-    process.stderr.write(`\n  Vulcão daemon on ${BASE}\n  token: ${TOKEN}   (in ~/.vulcao/token)\n\n  Open a tool with the agent script loaded and pair it once:\n    ${TOOLS.slides.appUrl}\n\n  Ctrl+C to stop.\n\n`);
+    process.stderr.write(`\n  Vulcão daemon on ${BASE}\n  token: ${TOKEN}   (in ~/.vulcao/token)\n\n  Open a tool with the agent script loaded and pair it once:\n    ${TOOLS.slides.appUrl}\n\n  Writes to slides/sheets/excalidraw run from a NEUTRAL vulcao.org tab\n  (e.g. https://vulcao.org/ferramentas/) with the tool's own page closed:\n  the app rewrites its saved state on unload and would overwrite them.\n\n  Ctrl+C to stop.\n\n`);
     process.on('SIGINT', () => { d.close(); process.exit(0); });
     return;
   }
@@ -72,6 +72,7 @@ async function main() {
   }
   const timeoutMs = Number(flag('timeout', 60000));
   const out = await local('/call', { name, args, timeoutMs });
+  if (out.warning) process.stderr.write(`vulcao: aviso: ${out.warning}\n`);
   print(out.result !== undefined ? out.result : out);
 }
 
