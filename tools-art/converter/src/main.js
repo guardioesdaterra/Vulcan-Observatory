@@ -18,6 +18,8 @@ import '../../tema/site-header.css';
   const I18N = {
     pt: {
       choose: 'Escolher vídeos ou áudios', dropHint: 'ou arraste para cá. Vários de uma vez.',
+      dropFmt: 'MP4 · MOV · MKV · WebM · MP3 · WAV · M4A · OGG · FLAC',
+      dropNote: 'Nenhum arquivo sai do seu aparelho.',
       tabConv: 'Converter', tabCut: 'Cortar', qHigh: 'Alta', qMid: 'Média', qLow: 'Baixa', rKeep: 'Original',
       goConv: 'Converter arquivo', goCut: 'Cortar trecho', goConvN: (n) => `Converter ${n} arquivos`, goCutN: (n) => `Cortar ${n} arquivos`,
       cancel: 'Cancelar', log: 'Detalhes técnicos', done: 'Pronto', zip: 'Baixar todos (.zip)', close: 'Fechar',
@@ -32,6 +34,8 @@ import '../../tema/site-header.css';
     },
     en: {
       choose: 'Choose videos or audio', dropHint: 'or drop them here. Several at once.',
+      dropFmt: 'MP4 · MOV · MKV · WebM · MP3 · WAV · M4A · OGG · FLAC',
+      dropNote: 'No file leaves your device.',
       tabConv: 'Convert', tabCut: 'Cut', qHigh: 'High', qMid: 'Medium', qLow: 'Low', rKeep: 'Original',
       goConv: 'Convert file', goCut: 'Cut clip', goConvN: (n) => `Convert ${n} files`, goCutN: (n) => `Cut ${n} files`,
       cancel: 'Cancel', log: 'Technical details', done: 'Ready', zip: 'Download all (.zip)', close: 'Close',

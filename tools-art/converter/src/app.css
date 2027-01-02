@@ -92,12 +92,35 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink); 
   .chips-scroll { gap: 4px; flex-wrap: wrap; overflow-x: visible; }
   .chip { padding: 0 8px; font-size: 12px; }
   .chip.sm { padding: 0 8px; font-size: 11.5px; }
+  /* a linha de formatos cabe em uma linha no telefone com o espacamento menor */
+  .bd-f { font-size: 10.5px; letter-spacing: .03em }
 }
 
 @media (min-width: 900px) {
   .app { max-width: 1080px; margin: 0 auto; }
   .stage { min-height: 52dvh; }
   .stage video { max-height: 62dvh; }
+  /* P58: na janela larga o vazio do conversor era um retangulo preto grande com um cartao
+     pequeno em cima e a barra colada nas bordas. Aqui o vazio vira um painel centrado
+     (cartao maior, com os formatos aceitos e a linha de privacidade) e a barra vira cartao
+     arredondado. Medido em 1440: cartao 520x155 -> 620x263, vao ate a barra 424 -> 151 px,
+     zero rolagem e zero estouro horizontal. */
+  .stage-empty { flex: 1 1 auto; }
+  .big-drop {
+    width: min(620px, 100%);
+    padding: 54px 28px;
+    border-radius: 24px;
+    background: radial-gradient(120% 130% at 50% 0%, rgba(255, 74, 28, .08), rgba(255, 255, 255, .025) 62%);
+  }
+  .bd-ic { font-size: 42px }
+  .bd-t { font-size: 20px }
+  .bd-s { font-size: 14px }
+  .bar {
+    margin: 0 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(11, 10, 9, .94), #0b0a09);
+  }
 }
 
 /* embutido: o topo do site ja traz PT/EN e o tema */
