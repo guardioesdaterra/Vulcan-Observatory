@@ -26,8 +26,14 @@
     <div class="pf-stage" :class="{ empty: !doc }">
       <p v-if="erro" class="pf-erro" role="alert">{{ erro }}</p>
       <div v-if="!doc && !erro" class="pf-drop" @dragover.prevent @drop.prevent="onDrop">
+        <span class="pf-drop-ic mono" aria-hidden="true">PDF</span>
         <p class="display pf-drop-t">{{ L('Arraste um PDF aqui', 'Drop a PDF here') }}</p>
         <p class="mut">{{ L('ou use o botão acima. O arquivo não sai do seu aparelho.', 'or use the button above. The file does not leave your device.') }}</p>
+        <label class="pf-file pf-drop-cta">
+          <input type="file" accept="application/pdf,.pdf" @change="onFile" />
+          <span class="btn lava">{{ L('Escolher PDF', 'Choose PDF') }}</span>
+        </label>
+        <p class="mono pf-drop-f">{{ L('PDF · várias páginas · zoom e giro', 'PDF · many pages · zoom and rotate') }}</p>
       </div>
       <canvas ref="cv" class="pf-cv" :hidden="!doc" />
       <p v-if="carregando" class="mono pf-load" role="status">{{ L('Abrindo…', 'Opening…') }}</p>
@@ -175,6 +181,16 @@ onBeforeUnmount(() => window.removeEventListener('keydown', teclas))
 .pf-stage { position: relative; display: grid; place-items: center; min-height: 40vh; background: var(--surface); border: 1px solid var(--hair); border-radius: var(--r); padding: clamp(10px, 2vw, 24px); overflow: auto }
 .pf-cv { max-width: 100%; height: auto; background: #fff; box-shadow: 0 6px 30px rgba(0,0,0,.25) }
 .pf-drop { text-align: center; padding: clamp(2rem, 8vw, 5rem) 1rem }
+/* P61: o vazio do leitor era um retangulo de 560 px com uma linha no meio. Vira painel de
+   soltar: largura maxima, borda tracejada (diz que aceita arrastar), sigla PDF, o botao
+   tambem aqui dentro (na janela larga a barra fica longe) e uma linha do que ele faz.
+   O minmax(0,1fr) e necessario: sem ele a coluna do grid cresce para o max-content do
+   titulo e o painel estourava a area em 390 (412 px dentro de 350). */
+.pf-stage { grid-template-columns: minmax(0, 1fr) }
+.pf-drop { box-sizing: border-box; width: min(680px, 100%); border: 1px dashed var(--hair); border-radius: var(--r); background: radial-gradient(120% 130% at 50% 0%, rgba(255, 74, 28, .07), transparent 62%) }
+.pf-drop-ic { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 1.1rem; border: 1px solid var(--hair); border-radius: 16px; color: var(--acc-t); font-weight: 700; font-size: .72rem; letter-spacing: .12em }
+.pf-drop-cta { display: inline-flex; margin-top: 1.4rem; cursor: pointer }
+.pf-drop-f { margin: 1.1rem 0 0; color: var(--mut); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase }
 .pf-drop-t { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 .6rem }
 .pf-erro { color: var(--acc-t); margin: 0 0 1rem }
 .pf-load { color: var(--mut); margin: .8rem 0 0 }
