@@ -1,3 +1,4 @@
+import { handleClimaPocos } from './camera-clima-pocos.mjs';
 import { handleApi } from './api.mjs';
 import { runBoletim } from './boletim.mjs';
 // Parse a single-range "bytes=a-b" header. Returns an R2 range option, 'invalid', or null when absent/multi-range (serve whole file).
@@ -40,6 +41,7 @@ export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(runBoletim(env).catch((e) => console.error('boletim', e.message))); },
   async fetch(req, env) {
     const u = new URL(req.url);
+    if (req.method === 'GET' && u.pathname === '/api/cameras/clima-pocos') return handleClimaPocos();
     if (u.pathname === '/api' || u.pathname.startsWith('/api/')) return handleApi(req, env);
     // Public videos (e.g. Câmara sessions) live in the VIDEOS bucket, outside the site mirror that r2-sync manages.
     if (u.pathname === '/videos' || u.pathname.startsWith('/videos/')) {
