@@ -83,7 +83,9 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data', dump
   const snapNote = snap && snap.metrics ? `O Observatório começou a série diária de processos da ANM em 05/12/2026: por isso esta edição retroativa não traz variações de novembro. Em 07/12/2026 a região tinha ${fmt(snap.metrics.processos)} processos minerários ativos, ${fmt(snap.metrics.terras_raras)} associados a terras raras e ${fmt(snap.metrics.noticias)} notícias no site.` : ''
 
   const pages = []
-  const tot = 8
+  // Retrospectiva (sem post de destaque) nao tem o bloco do Climax: 4 paginas em vez de 8.
+  const temDestaque = !!(feature && fx)
+  const tot = temDestaque ? 8 : 4
   const ACC0 = '#37b06c', ACC1 = '#ff4b1f'
   const folio = (n, sec) => `<div class="folio"><span>Jornal do Vulcão · ${esc(label)} · Planalto Alcalino, MG</span><span>${esc(sec)}</span><span>${n}/${tot}</span></div>`
 
@@ -93,17 +95,17 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data', dump
     ${vside('Retrospectiva · Planalto Alcalino · Minas Gerais', 'left:16px;top:64px;bottom:470px')}
     <div class="abs" style="right:56px;top:56px;z-index:6">${ptag('Retrospectiva', ACC0)}</div>
     <div class="abs lbl" style="left:60px;top:64px;letter-spacing:.3em;color:#efeae2;z-index:6">JORNAL DO VULCÃO</div>
-    <div class="abs mega" style="left:54px;top:100px;font-size:146px;color:${ACC0};z-index:6">NOVEMBRO</div>
-    <div class="abs mega" style="left:54px;top:232px;font-size:146px;color:#efeae2;z-index:6">2026</div>
-    <div class="abs serif" style="left:60px;top:400px;width:500px;font-size:21px;line-height:1.15;color:#efeae2;z-index:6">O mês que a região viveu: imprensa das sete cidades, o encontro Clímax MG em Belo Horizonte e o relato da comitiva, cada item com fonte e data.</div>
+    <div class="abs mega" style="left:54px;top:100px;font-size:${temDestaque ? 146 : 104}px;color:${ACC0};z-index:6">${temDestaque ? 'NOVEMBRO' : esc(mesTxt.toUpperCase())}</div>
+    <div class="abs mega" style="left:54px;top:${temDestaque ? 232 : 196}px;font-size:${temDestaque ? 146 : 104}px;color:#efeae2;z-index:6">${esc(end.slice(0, 4))}</div>
+    <div class="abs serif" style="left:60px;top:400px;width:500px;font-size:21px;line-height:1.15;color:#efeae2;z-index:6">${temDestaque ? 'O mês que a região viveu: imprensa das sete cidades, o encontro Clímax MG em Belo Horizonte e o relato da comitiva, cada item com fonte e data.' : 'O mês que a região viveu, montado a partir das fontes públicas que têm arquivo: cada item com data, veículo e link.'}</div>
     <div class="abs pnum" style="left:60px;top:516px;display:flex;gap:30px;z-index:6">
       <div><div class="anton" style="font-size:52px;color:${ACC0}">${fmt(news.length)}</div><div class="lbl" style="color:#b9b3a6">histórias no mês (${fmt(pubCount)} publicações), com fonte e data</div></div>
       <div><div class="anton" style="font-size:52px;color:#efeae2">${cities.length}</div><div class="lbl" style="color:#b9b3a6">cidades com notícia no mês</div></div>
-      <div><div class="anton" style="font-size:52px;color:#efeae2">3</div><div class="lbl" style="color:#b9b3a6">dias de encontro Clímax MG (19 a 21/11)</div></div>
+      <div><div class="anton" style="font-size:52px;color:#efeae2">${temDestaque ? '3' : fmt(pubCount)}</div><div class="lbl" style="color:#b9b3a6">${temDestaque ? 'dias de encontro Clímax MG (19 a 21/11)' : 'publicações coletadas no mês'}</div></div>
     </div>
-    <div class="abs serif" style="right:52px;top:516px;width:172px;font-size:14.5px;line-height:1.35;color:#efeae2;z-index:6">2–3 · O mês em notícias<br>4 · Destaque: Clímax MG<br>5 · O destaque em texto<br>6 · A comitiva<br>7 · O contexto<br>8 · Fontes e expediente</div>
-    ${hasCapa ? duo('@@P1@@', ACC0, 'left:0;right:0;top:690px;bottom:76px', true) : ''}
-    <div class="abs pcap" style="left:60px;right:60px;bottom:46px;z-index:7">Plenária do Encontro Estadual Clímax MG · ${CRED}</div>
+    <div class="abs serif" style="right:52px;top:516px;width:172px;font-size:14.5px;line-height:1.35;color:#efeae2;z-index:6">${temDestaque ? '2–3 · O mês em notícias<br>4 · Destaque: Clímax MG<br>5 · O destaque em texto<br>6 · A comitiva<br>7 · O contexto<br>8 · Fontes' : '2–3 · O mês em notícias<br>4 · Fontes e expediente'}</div>
+    ${temDestaque && hasCapa ? duo('@@P1@@', ACC0, 'left:0;right:0;top:690px;bottom:76px', true) : ''}
+    ${temDestaque ? `<div class="abs pcap" style="left:60px;right:60px;bottom:46px;z-index:7">Plenária do Encontro Estadual Clímax MG · ${CRED}</div>` : `<div class="abs pcap" style="left:60px;right:60px;bottom:46px;z-index:7">Retrospectiva montada a partir das fontes públicas com arquivo no período.</div>`}
     ${folio(1, 'Capa')}
   </section>`)
 
@@ -127,6 +129,7 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data', dump
     ${folio(2 + i, 'O mês em notícias')}</section>`)
   })
 
+  if (temDestaque) {
   // ====== DESTAQUE: CLÍMAX MG (cartaz) ======
   const paras = fp ? String(fp.body_pt || '').split(/\n\n+/).map((x) => `<p style="margin:0 0 10px">${esc(x)}</p>`).join('') : ''
   const fsrc = fp ? (fp.sources || []).map((x) => `${esc(x.name)}${x.url ? ` (<a href="${esc(x.url)}">${esc(x.url)}</a>)` : ''} · ${esc(x.license || '')} · coletado em ${dBR(x.collected_at)}`).join('<br>') : ''
@@ -169,24 +172,28 @@ export function buildRetro({ end, root = 'jornal', dataDir = 'public/data', dump
     <div class="abs" style="left:28px;top:700px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Por que isso é assunto daqui</div><div style="font-size:11.5px;line-height:1.55">A mineração de terras raras em Poços de Caldas foi um dos temas das 12 rodas de escuta que o Clímax MG fez pelos territórios mineiros em 2026 (Mídia NINJA, 11/11/2026). O encontro estadual fechou o ciclo com a Carta-manifesto do Clímax MG, construída em grupo e apresentada a parlamentares e gestores no Parlamento Clímax, no dia 21/11 (Mídia NINJA, 24/11/2026).</div>`, { seed: 505, rot: .3, bg: '#f6f2ea', pad: 16, shadow: 5, tape: 1 })}</div>
     ${folio(7, 'O contexto')}</section>`)
 
+  }
+
   // ====== FONTES E EXPEDIENTE ======
-  const srcRows = [
-    ['Imprensa regional (Google News, Bing News, feeds oficiais)', 'até 07/12/2026', 'títulos e links'],
-    ['Mídia NINJA · Encontro Estadual Clímax MG (2 matérias)', '06/12/2026', 'editorial'],
-    ['Instagram @minasninja · cards da caravana (3 posts)', '06/12/2026', 'posts públicos'],
-    ['INB — Unidade em Descomissionamento de Caldas (inb.gov.br)', '08/12/2026', 'site oficial'],
-    ['g1 Minas — rompimentos de barragem (11/03/2026)', '08/12/2026', 'editorial'],
-    ['Fiocruz — Rev Bras Med Trab 17(1), 2020', '08/12/2026', 'artigo científico'],
-    ['Relato do editor / comitiva (Clímax MG)', '08/12/2026', 'relato próprio'],
-  ].map((s) => `<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join('')
+  const srcRows = (dumpDoc
+    ? Object.values(dumpDoc.sources || {}).map((x) => [x.name, x.kind === 'oficial' ? 'fonte oficial' : 'imprensa', x.items ? `${fmt(x.items)} publicações` : 'sem arquivo público no período'])
+    : [
+      ['Imprensa regional (Google News, Bing News, feeds oficiais)', 'títulos e links', 'coleta do Observatório'],
+      ['Mídia NINJA · Encontro Estadual Clímax MG (2 matérias)', '06/12/2026', 'editorial'],
+      ['Instagram @minasninja · cards da caravana (3 posts)', '06/12/2026', 'posts públicos'],
+      ['INB — Unidade em Descomissionamento de Caldas (inb.gov.br)', '08/12/2026', 'site oficial'],
+      ['g1 Minas — rompimentos de barragem (11/03/2026)', '08/12/2026', 'editorial'],
+      ['Fiocruz — Rev Bras Med Trab 17(1), 2020', '08/12/2026', 'artigo científico'],
+      ['Relato do editor / comitiva (Clímax MG)', '08/12/2026', 'relato próprio'],
+    ]).map((s) => `<tr><td><b>${esc(s[0])}</b></td><td>${esc(s[1])}</td><td>${esc(s[2])}</td></tr>`).join('')
   pages.push(`<section class="page">
     <div class="abs" style="left:24px;top:22px;right:24px">${scrap(`<div class="lbl" style="margin-bottom:3px">${esc(label)} · retrospectiva</div><div class="anton" style="font-size:44px">FONTES E EXPEDIENTE</div>`, { seed: 601, rot: 1.1, bg: '#ffd23f', tape: 1, pad: 14, shadow: 6 })}</div>
     ${vside('De onde vem cada afirmação', 'right:10px;top:70px;bottom:110px;opacity:.85')}
     <div class="abs" style="left:28px;top:160px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:5px">Fontes desta edição</div><table class="t" style="font-size:11px"><tr><th>Fonte</th><th>Coletado em</th><th>Licença / tipo</th></tr>${srcRows}</table><div class="cap">Cada afirmação desta edição vem de uma das fontes acima, com data. O relato da comitiva é identificado como relato próprio.</div>`, { seed: 602, rot: -.3, bg: '#f6f2ea', pad: 14, shadow: 5, tape: 1 })}</div>
     ${snapNote ? `<div class="abs" style="left:28px;top:520px;width:738px">${scrap(`<div class="lbl" style="margin-bottom:4px">Sobre os números de mineração</div><div style="font-size:11px;line-height:1.5">${esc(snapNote)}</div>`, { seed: 603, rot: .4, bg: '#f6f2ea', pad: 14, shadow: 5 })}</div>` : ''}
-    <div class="abs" style="left:28px;top:730px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Método</div><div style="font-size:10.5px;line-height:1.5">Toda semana (domingo) e todo mês (dia 1º) o Observatório fecha uma edição com o que as fontes públicas publicaram no período. Esta retrospectiva usa o mesmo método para o mês anterior ao início da série diária. Rascunhos e dados sem fonte não entram. O histórico de edições fica aberto no site.</div>`, { seed: 604, rot: .6, bg: '#f6f2ea', pad: 14, shadow: 5 })}</div>
+    <div class="abs" style="left:28px;top:730px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Método</div><div style="font-size:10.5px;line-height:1.5">Toda semana (domingo) e todo mês (dia 1º) o Observatório fecha uma edição com o que as fontes públicas publicaram no período. Esta retrospectiva usa o mesmo método para o mês anterior ao início da série diária. Rascunhos e dados sem fonte não entram. O histórico de edições fica aberto no site.${coverage ? `<br><br><b>Cobertura</b>: ${esc(coverage)}` : ''}</div>`, { seed: 604, rot: .6, bg: '#f6f2ea', pad: 14, shadow: 5 })}</div>
     <div class="abs" style="left:408px;top:730px;width:358px">${scrap(`<div class="lbl" style="margin-bottom:5px">Expediente</div><div style="font-size:10px;line-height:1.45">Jornal do Vulcão · Observatório do Planalto Alcalino, Earth Guardians<br>Edição mensal nº ${number} · ${esc(label)}<br>Fechada em 08/12/2026.<br>Site: guardioesdaterra.github.io/Vulcan-Observatory</div>`, { seed: 605, rot: -.6, bg: '#ffd23f', pad: 14, shadow: 5, tape: 1 })}</div>
-    ${folio(8, 'Fontes')}</section>`)
+    ${folio(tot, 'Fontes')}</section>`)
 
   const rawNews = news.map((e) => ({ section: 'noticias', date: String(e.published_at || '').slice(0, 10), title: e.title || e.name || '', source: (e.source && e.source.name) || '', url: e.url || '', license: '', city: e.city || '' }))
   const csvEsc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
