@@ -1,0 +1,333 @@
+{
+ "generated_at": "2027-01-02T12:44:53.118Z",
+ "from": "2026-01",
+ "to": "2026-10",
+ "sources": [
+  {
+   "id": "ondapocos",
+   "name": "Portal Onda Poços",
+   "kind": "imprensa",
+   "wp": "https://ondapocos.com.br"
+  },
+  {
+   "id": "pocosja",
+   "name": "Poços Já",
+   "kind": "imprensa",
+   "wp": "https://www.pocosja.com.br"
+  },
+  {
+   "id": "caldas-pref",
+   "name": "Prefeitura de Caldas",
+   "kind": "oficial",
+   "wp": "https://caldas.mg.gov.br"
+  },
+  {
+   "id": "santa-rita-pref",
+   "name": "Prefeitura de Santa Rita de Caldas",
+   "kind": "oficial",
+   "wp": "https://santaritadecaldas.mg.gov.br"
+  }
+ ],
+ "months": [
+  {
+   "month": "2026-01",
+   "count": 1064,
+   "by_source": {
+    "ondapocos": {
+     "name": "Portal Onda Poços",
+     "kind": "imprensa",
+     "items": 359,
+     "total": 359
+    },
+    "pocosja": {
+     "name": "Poços Já",
+     "kind": "imprensa",
+     "items": 690,
+     "total": 690
+    },
+    "caldas-pref": {
+     "name": "Prefeitura de Caldas",
+     "kind": "oficial",
+     "items": 7,
+     "total": 7
+    },
+    "santa-rita-pref": {
+     "name": "Prefeitura de Santa Rita de Caldas",
+     "kind": "oficial",
+     "items": 8,
+     "total": 8
+    }
+   }
+  },
+  {
+   "month": "2026-02",
+   "count": 1099,
+   "by_source": {
+    "ondapocos": {
+     "name": "Portal Onda Poços",
+     "kind": "imprensa",
+     "items": 313,
+     "total": 313
+    },
+    "pocosja": {
+     "name": "Poços Já",
+     "kind": "imprensa",
+     "items": 763,
+     "total": 764
+    },
+    "caldas-pref": {
+     "name": "Prefeitura de Caldas",
+     "kind": "oficial",
+     "items": 5,
+     "total": 5
+    },
+    "santa-rita-pref": {
+     "name": "Prefeitura de Santa Rita de Caldas",
+     "kind": "oficial",
+     "items": 18,
+     "total": 18
+    }
+   }
+  },
+  {
+   "month": "2026-03",
+   "count": 1094,
+   "by_source": {
+    "ondapocos": {
+     "name": "Portal Onda Poços",
+     "kind": "imprensa",
+     "items": 366,
+     "total": 366
+    },
+    "pocosja": {
+     "name": "Poços Já",
+     "kind": "imprensa",
+     "items": 685,
+     "total": 685
+    },
+    "caldas-pref": {
+     "name": "Prefeitura de Caldas",
+     "kind": "oficial",
+     "items": 12,
+     "total": 12
+    },
+    "santa-rita-pref": {
+     "name": "Prefeitura de Santa Rita de Caldas",
+     "kind": "oficial",
+     "items": 31,
+     "total": 31
+    }
+   }
+  },
+  {
+   "month": "2026-04",
+   "count": 984,
+   "by_source": {
+    "ondapocos": {
+     "name": "Portal Onda Poços",
+     "kind": "imprensa",
+     "items": 361,
+     "total": 361
+    },
+    "pocosja": {
+     "name": "Poços Já",
+     "kind": "imprensa",
+     "items": 607,
+     "total": 607
+    },
+    "caldas-pref": {
+     "name": "Prefeitura de Caldas",
+     "kind": "oficial",
+     "items": 4,
+     "total": 4
+    },
+    "santa-rita-pref": {
+     "name": "Prefeitura de Santa Rita de Caldas",
+     "kind": "oficial",
+     "items": 12,
+     "total": 12
+    }
+   }
+  },
+  {
+   "month": "2026-05",
+   "count": 1051,
+   "by_source": {
+    "ondapocos": {
+     "name": "Portal Onda Poços",
+     "kind": "imprensa",
+     "items": 401,
+     "total": 401
+    },
+    "pocosja": {
+     "name": "Poços Já",
+     "kind": "imprensa",
+     "items": 620,
+     "total": 621
+    },
+    "caldas-pref": {
+     "name": "Prefeitura de Caldas",
+     "kind": "oficial",
+     "items": 10,
+     "total": 10
+    },
+    "santa-rita-pref": {
+     "name": "Prefeitura de Santa Rita de Caldas",
+     "kind": "oficial",
+     "items": 20,
+     "total": 20
+    }
+   }
+  },
+  {
+   "month": "2026-06",
+   "count": 1014,
+   "by_source": {
+    "ondapocos": {
+     "name": "Portal Onda Poços",
+     "kind": "imprensa",
+     "items": 401,
+     "total": 401
+    },
+    "pocosja": {
+     "name": "Poços Já",
+     "kind": "imprensa",
+     "items": 582,
+     "total": 582
+    },
+    "caldas-pref": {
+     "name": "Prefeitura de Caldas",
+     "kind": "oficial",
+     "items": 13,
+     "total": 13
+    },
+    "santa-rita-pref": {
+     "name": "Prefeitura de Santa Rita de Caldas",
+     "kind": "oficial",
+     "items": 18,
+     "total": 19
+    }
+   }
+  },
+  {
+   "month": "2026-07",
+   "count": 1003,
+   "by_source": {
+    "ondapocos": {
+     "name": "Portal Onda Poços",
+     "kind": "imprensa",
+     "items": 404,
+     "total": 404
+    },
+    "pocosja": {
+     "name": "Poços Já",
+     "kind": "imprensa",
+     "items": 588,
+     "total": 588
+    },
+    "caldas-pref": {
+     "name": "Prefeitura de Caldas",
+     "kind": "oficial",
+     "items": 7,
+     "total": 7
+    },
+    "santa-rita-pref": {
+     "name": "Prefeitura de Santa Rita de Caldas",
+     "kind": "oficial",
+     "items": 4,
+     "total": 4
+    }
+   }
+  },
+  {
+   "month": "2026-08",
+   "count": 1162,
+   "by_source": {
+    "ondapocos": {
+     "name": "Portal Onda Poços",
+     "kind": "imprensa",
+     "items": 462,
+     "total": 463
+    },
+    "pocosja": {
+     "name": "Poços Já",
+     "kind": "imprensa",
+     "items": 669,
+     "total": 670
+    },
+    "caldas-pref": {
+     "name": "Prefeitura de Caldas",
+     "kind": "oficial",
+     "items": 8,
+     "total": 8
+    },
+    "santa-rita-pref": {
+     "name": "Prefeitura de Santa Rita de Caldas",
+     "kind": "oficial",
+     "items": 23,
+     "total": 23
+    }
+   }
+  },
+  {
+   "month": "2026-09",
+   "count": 1149,
+   "by_source": {
+    "ondapocos": {
+     "name": "Portal Onda Poços",
+     "kind": "imprensa",
+     "items": 495,
+     "total": 498
+    },
+    "pocosja": {
+     "name": "Poços Já",
+     "kind": "imprensa",
+     "items": 617,
+     "total": 618
+    },
+    "caldas-pref": {
+     "name": "Prefeitura de Caldas",
+     "kind": "oficial",
+     "items": 11,
+     "total": 11
+    },
+    "santa-rita-pref": {
+     "name": "Prefeitura de Santa Rita de Caldas",
+     "kind": "oficial",
+     "items": 26,
+     "total": 26
+    }
+   }
+  },
+  {
+   "month": "2026-10",
+   "count": 1159,
+   "by_source": {
+    "ondapocos": {
+     "name": "Portal Onda Poços",
+     "kind": "imprensa",
+     "items": 489,
+     "total": 490
+    },
+    "pocosja": {
+     "name": "Poços Já",
+     "kind": "imprensa",
+     "items": 652,
+     "total": 653
+    },
+    "caldas-pref": {
+     "name": "Prefeitura de Caldas",
+     "kind": "oficial",
+     "items": 2,
+     "total": 2
+    },
+    "santa-rita-pref": {
+     "name": "Prefeitura de Santa Rita de Caldas",
+     "kind": "oficial",
+     "items": 16,
+     "total": 16
+    }
+   }
+  }
+ ]
+}
