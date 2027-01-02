@@ -69,6 +69,8 @@
 </template>
 
 <script setup lang="ts">
+useHead({ script: [{ src: '/agent/vulcao-agent.js' }, { src: '/agent/adapters/pdf.js' }] })
+
 const { locale } = useLocale()
 const L = (pt: string, en: string) => (locale.value === 'en' ? en : pt)
 usePageTitle('Juntar e dividir PDF', 'Merge and split PDF')

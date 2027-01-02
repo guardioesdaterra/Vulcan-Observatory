@@ -5,6 +5,8 @@
   </main>
 </template>
 <script setup lang="ts">
+useHead({ script: [{ src: '/agent/vulcao-agent.js' }, { src: '/agent/adapters/legendas.js' }] })
+
 import SubtitleEditor from '../../components/corta/SubtitleEditor.vue'
 import { loadCortaAssets } from '../../utils/corta/load-corta'
 import type { Cue, TranscribeFile } from '../../utils/corta/subtitle-types'
